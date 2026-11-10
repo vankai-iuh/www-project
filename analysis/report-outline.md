@@ -13,14 +13,14 @@
 | **Chương 1: Giới thiệu đề tài** | | | |
 | 1.1 Tổng quan · 1.2 Mục tiêu · 1.3 Phạm vi · 1.6 Ý nghĩa thực tiễn | `analysis/overview.md` _(chưa tạo)_ | | ⚪ |
 | 1.4 Đối tượng sử dụng | `analysis/actors.md` | | 🟡 |
-| 1.5 Công nghệ sử dụng | `docs/decisions/` (ADR-001 Multi-tenant SaaS, ADR tech stack) | | 🟡 |
+| 1.5 Công nghệ sử dụng | `docs/decisions/` (ADR-001 Multi-tenant SaaS, ADR-004 tech stack — đang đề xuất) | | 🟡 |
 | **Chương 2: Cơ sở lý thuyết & công nghệ** | | | |
 | 2.1 Kiến trúc · 2.2 Front-end · 2.3 Back-end · 2.4 CSDL | `analysis/theory.md` _(chưa tạo, viết sau khi chốt tech stack)_ | | ⚪ |
 | **Chương 3: Phân tích & thiết kế** | | | |
 | 3.1 Khảo sát nghiệp vụ (kịch bản) | `analysis/scenario-narrative.md` (văn xuôi, dán vào báo cáo) · chi tiết quy tắc: `analysis/scenario.md` | | 🔵 |
 | 3.2.1 Yêu cầu chức năng (theo actor) | `analysis/actors.md` + FR trong `analysis/uc/` | | ⚪ |
 | 3.2.2 Yêu cầu phi chức năng | `analysis/nfr.md` | | ⚪ |
-| 3.3.1 Sơ đồ Use Case tổng quát | `analysis/use-case-diagram.png` + mô tả trong `analysis/use-cases.md` (VP: `design/vp/common.vpp`) | | ⚪ |
+| 3.3.1 Sơ đồ Use Case tổng quát | `analysis/use-case-diagram.md` (mô tả để vẽ) → `analysis/use-case-diagram.png` (VP: `design/vp/common.vpp`) | | 🟡 |
 | 3.3.2 Danh sách & đặc tả UC theo actor | `analysis/use-cases.md` + `analysis/uc/UC-xx-*.md` | | ⚪ |
 | 3.4 Activity Diagram | `design/activity/UC-xx-*.md` + `.png` (VP) | | ⚪ |
 | 3.x Sequence Diagram _(bổ sung, chưa có trong .docx)_ | `design/sequence/UC-xx-*.md` + `.png` (VP) | | ⚪ |
