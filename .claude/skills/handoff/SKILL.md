@@ -11,6 +11,7 @@ description: Kết thúc phiên làm việc - cập nhật docs/STATUS.md và t�
    - Chuyển task xong sang "Đã xong", cập nhật "Đang làm" và "Tiếp theo".
    - Thêm câu hỏi mới vào bảng `Q-xx`.
    - Giữ file ≤ 80 dòng: nếu dài quá, rút gọn mục "Đã xong" (lịch sử đã có trong handoff).
+4b. Kiểm tra `docs/progress.md` đã có mục cho mọi thay đổi trong phiên; thiếu thì bổ sung.
 5. Nếu trong phiên có quyết định quan trọng (công nghệ, kiến trúc, quy tắc nghiệp vụ), tạo `docs/decisions/NNN-ten.md` theo mẫu `000-template.md`.
 6. Nếu phát hiện quy tắc / thuật ngữ chung mới mà mọi phiên đều cần biết, đề xuất (không tự ý) bổ sung vào `CLAUDE.md`.
 7. Báo lại danh sách file đã cập nhật và gợi ý commit message (tiếng Anh), ví dụ: `docs: handoff UC-03 menu setup`. Không tự commit trừ khi người dùng yêu cầu.
