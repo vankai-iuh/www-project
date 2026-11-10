@@ -4,6 +4,10 @@
 # Office temp files
 ~$*
 
+# Visual Paradigm backup / lock files
+*.vpp.bak*
+*.vpp.lck
+
 # IDE
 .idea/
 *.iml
