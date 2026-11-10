@@ -76,6 +76,7 @@ Chị **công bố** thực đơn trước hạn 17:00 Thứ Sáu 23/10. Từ l�
 
 - An Phát kỷ niệm ngày thành lập vào Thứ Tư 18/11, nên Phúc Lộc đề xuất dùng Suất cải thiện thay cho Suất thường ngày đó. Giá thay đổi nên chị Lan phải bấm đồng ý.
 - Nếu một ngày không cần phục vụ, chị Mai đánh dấu **ngày không phục vụ** trước giờ mở đặt món.
+- Khi Phúc Lộc đổi cơ cấu suất bằng một phiên bản bảng giá mới, các tuần đã khởi tạo tự cập nhật theo cơ cấu mới, và chị Mai được báo những ô mới cần điền. Nếu tới giờ mở đặt món mà vẫn còn ô trống, ca vẫn mở: ô trống lấy món mặc định, không có món mặc định thì dòng đó tạm ẩn trong ngày, và chị Lan được báo suất ăn hôm đó thiếu món nào.
 - Nếu hết nguyên liệu sau giờ mở đặt món, chị Mai được **đổi sang món khác trên cùng dòng**. Hệ thống lưu lịch sử thay đổi và báo cho những nhân viên bị ảnh hưởng.
 
 ## 10. Nhân viên đặt món (UC-32, UC-33)
@@ -110,7 +111,7 @@ Bảng kê đã tạo thì không bị sửa. Nếu sau đó phát sinh chênh l
 
 ## 14. Sự cố và thay đổi giữa kỳ hợp đồng (UC-31, UC-20, UC-30)
 
-09:30 Thứ Năm 05/11, khu công nghiệp mất điện cả ngày và nhà máy cho công nhân nghỉ, trong khi ca Trưa đã chốt 250 suất lúc 09:00. Chị Lan đề xuất **hủy phục vụ đột xuất**. Bếp đã sơ chế xong, nên anh Tâm xác nhận việc hủy và ghi "tính tiền 125 suất thường", tức 50%. Đơn ngày 05/11 chuyển sang *Đã hủy* với giá trị 4.125.000đ, và khoản này đi vào bảng kê tháng 11.
+09:30 Thứ Năm 05/11, khu công nghiệp mất điện cả ngày và nhà máy cho công nhân nghỉ, trong khi ca Trưa đã chốt 250 suất lúc 09:00. Chị Lan đề xuất **hủy phục vụ đột xuất**. Bếp đã sơ chế xong, nên anh Tâm xác nhận việc hủy và ghi "tính tiền 125 suất thường", tức 50%. Đơn ngày 05/11 chuyển sang *Đã hủy* với giá trị 4.125.000đ, và khoản này đi vào bảng kê tháng 11. Việc hủy chỉ làm được trước khi xe xuất giao; khi suất ăn đã trên đường giao, hai bên xử lý bằng số suất thực nhận hoặc khiếu nại đơn.
 
 Ngày 10/11, chị Lan báo anh Tâm rằng từ **01/12** công ty chuyển văn phòng sang Lô B, đường số 5, Phường Tân Hưng, và nghỉ Thứ Hai 30/11 để chuyển đồ. Ngày 12/11, anh Tâm lập **phụ lục PL-01 – Đổi địa chỉ giao hàng**, hiệu lực từ 01/12. Phường Tân Hưng nằm trong khu vực giao của Phúc Lộc nên hệ thống không cảnh báo. Ngày 13/11, chị Lan xác nhận phụ lục. Chị Mai đánh dấu 30/11 là **ngày không phục vụ** trên thực đơn tuần 49. Từ 01/12, thực đơn và phiếu giao nhận hiện địa chỉ mới, còn các đơn cũ vẫn giữ địa chỉ cũ.
 

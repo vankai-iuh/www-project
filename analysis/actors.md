@@ -10,4 +10,4 @@
 | NCC – Bếp | `SUPPLIER_KITCHEN` | Ngân hàng món, ca, thực đơn phục vụ & món mặc định, soạn giúp cơ cấu gói (UC-28), thực đơn tuần, lịch phục vụ, phiếu tổng hợp, danh sách phát suất (dán nhãn), đơn bổ sung | UC-25 → 30, 35, 36, 40 |
 | NCC – Giao hàng | `SUPPLIER_DELIVERY` | Phiếu giao nhận, Xuất giao / Đã giao, đánh dấu hoàn thành (dùng điện thoại) | UC-37 |
 | Quản trị nền tảng | `PLATFORM_ADMIN` | Xác minh NCC, hỗ trợ, xử lý vi phạm, danh mục hệ thống, dashboard | UC-06, 07, 08, 09, 10 |
-| Hệ thống (tự động) | — | Chốt đơn khi đóng ca, chuyển trạng thái hợp đồng / bảng giá / phụ lục, tạo bảng kê, gửi thông báo | UC-21, 22, 34 |
+| Hệ thống (tự động) | — | Chốt đơn khi đóng ca, chuyển trạng thái hợp đồng / bảng giá / phụ lục, tạo bảng kê, gửi thông báo. Trên sơ đồ Use Case vẽ thành actor ngoài **Bộ hẹn giờ** (`analysis/use-case-diagram.md`) | UC-21, 22, 34 |
