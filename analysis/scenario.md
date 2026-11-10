@@ -2,7 +2,7 @@
 
 > Bản hoàn chỉnh, dùng cho báo cáo mục **3.1 Khảo sát nghiệp vụ** và làm đầu vào cho đặc tả UC.
 > Nguồn: `analysis/research/System specification scenario.md` (bản research gốc của nhóm) và quy trình thực đơn tham khảo của CaterSoft.
-> Mọi đề xuất bổ sung đã được team xác nhận (Q-01 → Q-51, xem mục 5). Kịch bản sẵn sàng làm đầu vào cho đặc tả UC.
+> Đã chốt Q-01 → Q-56 (xem mục 5); còn mở: Q-57. Kịch bản sẵn sàng làm đầu vào cho đặc tả UC.
 
 ## 1. Bối cảnh
 
@@ -541,7 +541,13 @@ Thuật ngữ "điểm dự trù" trong CaterSoft tương ứng với thực đ�
    - Ngày không phục vụ và ngày đặc biệt của A **không chép** sang B.
    - Thực đơn tuần của B phải **chưa công bố**. Sau khi chép, F rà lại rồi công bố như bình thường.
 6. Cập nhật cấu trúc của các tuần đã khởi tạo:
-   - **Đổi cơ cấu suất** (phiên bản bảng giá mới, GĐ4): khi phiên bản có hiệu lực, hệ thống **tự cập nhật** cơ cấu cho các ngày chưa mở đặt món (Q-53 ✅). Món ở slot còn tồn tại được giữ, slot mới để trống, slot bị bỏ thì biến mất. F nhận thông báo danh sách ô cần điền. Nếu tới giờ mở đặt món mà vẫn còn ô trống, hệ thống nhắc F và báo cho A, như khi chưa công bố thực đơn (bước 3).
+   - **Đổi cơ cấu suất** (phiên bản bảng giá mới, GĐ4): khi phiên bản có hiệu lực, hệ thống **tự cập nhật** cơ cấu cho các ngày chưa mở đặt món (Q-53 ✅). Món ở slot còn tồn tại được giữ, slot mới để trống, slot bị bỏ thì biến mất. F nhận thông báo danh sách ô cần điền, và được nhắc lại trước giờ mở đặt món. Nếu tới giờ mở đặt món mà vẫn còn ô trống, **ca vẫn mở bình thường** (Q-55 ✅):
+     - Ô trống tự lấy **món mặc định** của thực đơn phục vụ cho slot đó (UC-27), nếu có.
+     - Nếu không có món mặc định, slot bị **ẩn** trong ngày đó. "Số món được chọn" của nhóm món giảm xuống bằng số món còn lại; nhóm món không còn món nào thì ẩn luôn. Phần không còn món chính nào thì nhân viên không chọn được phần đó.
+     - Giá suất **không đổi**, vì cơ cấu và gói vẫn là của phiên bản bảng giá đã xác nhận; slot bị ẩn chỉ là thiếu món trong ngày.
+     - Hệ thống ghi lịch sử (ô nào được điền tự động, slot nào bị ẩn) và thông báo cho F và A.
+
+     Ví dụ: phiên bản bảng giá mới thêm slot *Tráng miệng thêm* (loại Tráng miệng) vào nhóm Món phụ của Suất thường, áp dụng từ Thứ Hai 02/11. Tới 14:00 Chủ nhật 01/11 (giờ mở đặt món của ngày 02/11), F chưa điền ô này và thực đơn phục vụ cũng chưa có món mặc định cho slot mới. Ca vẫn mở; ngày 02/11 Suất thường hiện như cũ (không có Tráng miệng thêm), giá vẫn theo phiên bản mới. A nhận thông báo "Suất thường 02/11 thiếu 1 món: Tráng miệng thêm".
    - **Sửa khung** (ca, thực đơn phục vụ, ngày áp dụng, món mặc định): F dùng **Cập nhật cấu hình mới nhất**. Hệ thống đồng bộ ca và thực đơn phục vụ; các món đã xếp trong ô được giữ nguyên. Thao tác này chỉ áp dụng cho các ngày chưa mở đặt món.
 
 | Trạng thái thực đơn tuần | Ý nghĩa |
@@ -660,7 +666,8 @@ Quy tắc (Q-49 ✅):
 | Thời điểm | Xử lý |
 |---|---|
 | **Ca còn mở** (chưa chốt) | Hủy toàn bộ lượt đặt của ca. Nhân viên nhận thông báo. Không phát sinh đơn |
-| **Đã chốt** | Đơn (gồm cả đơn bổ sung) chuyển sang `CANCELLED`. Hai bên ghi **số suất vẫn tính tiền** đã thỏa thuận, vì F có thể đã mua nguyên liệu hoặc đã nấu. Số này đi vào bảng kê như một đơn bình thường |
+| **Đã chốt, chưa Xuất giao** (đơn `CLOSED`) | Đơn (gồm cả đơn bổ sung đã được F chấp nhận) chuyển sang `CANCELLED`. Hai bên ghi **số suất vẫn tính tiền** đã thỏa thuận, vì F có thể đã mua nguyên liệu hoặc đã nấu. Số này đi vào bảng kê như một đơn bình thường. Đơn bổ sung còn chờ F chấp nhận (`PENDING_ACCEPTANCE`) thì chuyển `REJECTED`, lý do "ca bị hủy" (Q-56 ✅) |
+| **Đã Xuất giao** (`DELIVERING` trở đi) | Không hủy được nữa. Suất ăn đã trên đường giao, nên hai bên xử lý qua **số suất thực nhận** khi nhận hàng (GĐ11) hoặc **khiếu nại đơn** |
 
 Ví dụ: 09:30 Thứ Năm 05/11, khu công nghiệp mất điện cả ngày, nhà máy cho công nhân nghỉ. Ca Trưa đã chốt lúc 09:00 với 250 suất. Chị Lan đề xuất hủy; anh Tâm xác nhận và ghi "tính tiền 125 suất thường" (50%, vì bếp đã sơ chế xong). Đơn 05/11 chuyển `CANCELLED` với giá trị 125 × 33.000 = **4.125.000đ**.
 
@@ -680,16 +687,26 @@ Ví dụ: 09:30 Thứ Năm 05/11, khu công nghiệp mất điện cả ngày, n
 
 Đơn hàng có **loại đơn**: `REGULAR` (đơn thường, sinh ra khi chốt ca) hoặc `SUPPLEMENTARY` (đơn bổ sung do Admin DN lập).
 
-| Trạng thái đơn hàng | Ý nghĩa |
-|---|---|
-| `PENDING_ACCEPTANCE` | Chỉ có ở đơn bổ sung: chờ F chấp nhận |
-| `REJECTED` | Chỉ có ở đơn bổ sung: F từ chối hoặc quá hạn chót |
-| `CLOSED` | Đã chốt số lượng (hoặc F đã chấp nhận đơn bổ sung), F đang chuẩn bị |
-| `DELIVERING` | Tài xế đã bấm Xuất giao |
-| `DELIVERED` | Tài xế đã bấm Đã giao; có giờ giao thực tế |
-| `COMPLETED` | Hoàn thành: A xác nhận số thực nhận, hoặc F đánh dấu sau 2 giờ. Sau 24 giờ thì đơn được **khóa khiếu nại** |
-| `DISPUTED` | A khiếu nại số lượng hoặc chất lượng |
-| `CANCELLED` | Hủy phục vụ đột xuất sau khi chốt (Q-37); có thể kèm số suất vẫn tính tiền |
+Đây là **bảng trạng thái đơn hàng duy nhất** trong tài liệu (Q-56 ✅), dùng để vẽ State Machine. Trạng thái khởi đầu:
+
+- Đơn thường (`REGULAR`): hệ thống tạo ở trạng thái `CLOSED` khi chốt ca (GĐ10). Ca không có ai đặt thì không tạo đơn (Q-47).
+- Đơn bổ sung (`SUPPLEMENTARY`): Admin DN lập, đơn ở trạng thái `PENDING_ACCEPTANCE` (GĐ10).
+
+| Trạng thái đơn hàng | Ý nghĩa | Chuyển sang |
+|---|---|---|
+| `PENDING_ACCEPTANCE` | Chỉ có ở đơn bổ sung: chờ F chấp nhận | `CLOSED` (F bấm Chấp nhận trước hạn chót) · `REJECTED` (F từ chối kèm lý do; hệ thống tự chuyển khi quá hạn chót; hoặc ca bị hủy phục vụ đột xuất) |
+| `REJECTED` | Chỉ có ở đơn bổ sung: F từ chối, quá hạn chót, hoặc ca bị hủy | — (trạng thái cuối; A lập đơn bổ sung khác nếu còn trong hạn) |
+| `CLOSED` | Đã chốt số lượng (hoặc F đã chấp nhận đơn bổ sung), F đang chuẩn bị | `DELIVERING` (tài xế bấm Xuất giao) · `CANCELLED` (hủy phục vụ đột xuất được bên kia xác nhận, Q-37) |
+| `DELIVERING` | Tài xế đã bấm Xuất giao | `DELIVERED` (tài xế bấm Đã giao; hệ thống ghi giờ giao thực tế, Q-40) |
+| `DELIVERED` | Tài xế đã bấm Đã giao; có giờ giao thực tế | `COMPLETED` (A xác nhận số thực nhận; hoặc F đánh dấu Hoàn thành sau 2 giờ kể từ giờ giao thực tế, Q-14) |
+| `COMPLETED` | Hoàn thành: A xác nhận số thực nhận, hoặc F đánh dấu sau 2 giờ. Sau 24 giờ thì đơn được **khóa khiếu nại** và đủ điều kiện vào bảng kê | `DISPUTED` (A khiếu nại trong 24 giờ, Q-30) · — (quá 24 giờ: trạng thái cuối) |
+| `DISPUTED` | A khiếu nại số lượng hoặc chất lượng; đơn tạm tách khỏi bảng kê | `COMPLETED` (hai bên thống nhất số suất chấp nhận, Q-28; không mở lại 24 giờ khiếu nại) |
+| `CANCELLED` | Hủy phục vụ đột xuất sau khi chốt (Q-37); có thể kèm số suất vẫn tính tiền | — (trạng thái cuối; số suất tính tiền vào bảng kê, Q-54) |
+
+Ghi chú:
+
+- Chu kỳ **Ngày**: A thanh toán sau khi đơn `COMPLETED` và trước khi tài xế bàn giao (bước 3). Thanh toán không phải trạng thái của đơn mà là trạng thái của **bảng kê** (GĐ12).
+- Mốc 24 giờ khiếu nại tính từ **lần đầu** đơn `COMPLETED`. Đơn trở lại `COMPLETED` sau khiếu nại thì không mở lại thời hạn; nếu vẫn sai, A dùng yêu cầu hỗ trợ (GĐ13).
 
 **Phát suất tại nhà ăn** (UC-40, Q-34 ✅).
 
@@ -958,7 +975,7 @@ Quy tắc tính số liệu:
 | Q-51 ✅ | Chống nhận hộ: mã QR là mã ngẫu nhiên có ký số; chỉ hợp lệ đúng ngày, ca và khung giờ phát; quét một lần; đổi hoặc hủy lượt đặt thì sinh mã mới; ghi người tick, và bắt chọn lý do khi tick cho người có tài khoản. | UC-40 |
 | Q-35 ✅ | Số suất dự kiến min–max trong hợp đồng **chỉ là thông tin**, không ràng buộc, không cảnh báo | UC-18 |
 | Q-36 ✅ | Bảng kê đã tạo không sửa; chênh lệch ghi thành **khoản điều chỉnh** (âm/dương) vào bảng kê kỳ sau (hợp đồng đã kết thúc thì tạo bảng kê điều chỉnh riêng). Chu kỳ Tuần/Tháng/Quý tạo bảng kê trễ 1 ngày, chỉ gom đơn đã qua hạn khiếu nại | UC-22 |
-| Q-37 ✅ | **Hủy phục vụ đột xuất**: một bên đề xuất, bên kia xác nhận. Chưa chốt: hủy lượt đặt. Đã chốt: đơn `CANCELLED`, hai bên ghi số suất vẫn tính tiền | UC-31 |
+| Q-37 ✅ | **Hủy phục vụ đột xuất**: một bên đề xuất, bên kia xác nhận. Chưa chốt: hủy lượt đặt. Đã chốt (đơn `CLOSED`, chưa Xuất giao): đơn `CANCELLED`, hai bên ghi số suất vẫn tính tiền (Q-56) | UC-31 |
 | Q-38 ✅ | **Chép thực đơn tuần** sang hợp đồng khác, chỉ chép vào các dòng khớp cơ cấu. Không làm phiếu tổng hợp theo bếp | UC-29 |
 | Q-39 ✅ | **Báo cáo**: NCC có doanh thu, công nợ, thống kê món; doanh nghiệp có chi phí, chi phí theo phòng ban / nhân viên, công nợ với NCC; quản trị có dashboard tổng quan. Xem trên màn hình và xuất Excel. Số liệu khớp với bảng kê | UC-23, UC-24, UC-10 |
 | Q-40 ✅ | Vòng đời đơn: `CLOSED` → `DELIVERING` (Xuất giao) → `DELIVERED` (Đã giao, ghi giờ thực tế) → `COMPLETED` (A xác nhận, hoặc F đánh dấu sau 2 giờ); khóa khiếu nại sau 24 giờ. Bỏ `RECEIVED` | UC-37, UC-38 |
@@ -974,6 +991,9 @@ Quy tắc tính số liệu:
 | Q-52 ✅ | **Bỏ ngày phục vụ ở cấp ca** (đơn giản hóa Q-41, 27/10/2026). Ngày phục vụ của ca = hợp ngày áp dụng của các thực đơn phục vụ; chỉ còn ràng buộc ngày áp dụng ⊆ phạm vi hợp đồng | UC-26, UC-27 |
 | Q-53 ✅ | **Cơ cấu suất chi tiết khai một lần trong gói** (27/10 đề xuất, chốt 10/11/2026): phần → nhóm món → slot, số món được chọn, **loại món** của slot. Khai ở gói mẫu (UC-28), chép vào bảng giá của từng doanh nghiệp, thuộc phiên bản bảng giá. Thực đơn phục vụ chỉ gắn gói + ngày áp dụng + món mặc định; bỏ kiểm tra khớp. Phiên bản đổi cơ cấu chỉ áp dụng cho ngày chưa mở đặt món; tuần đã khởi tạo tự cập nhật | UC-16, UC-17, UC-27, UC-28, UC-29, UC-30 |
 | Q-54 ✅ | Bảng kê **chu kỳ Ngày** tạo khi đơn `COMPLETED` bất kể ai làm (A xác nhận hoặc F đánh dấu Hoàn thành), hoặc khi đơn `CANCELLED` có số suất tính tiền | UC-22, UC-31, UC-37, UC-38 |
+| Q-55 ✅ | **Ô món trống lúc mở đặt món** (sau khi cơ cấu tự cập nhật, Q-53; chốt 10/11/2026): ca vẫn mở. Ô trống lấy món mặc định của thực đơn phục vụ; không có thì ẩn slot, nhóm món giảm "số món được chọn" cho vừa số món còn lại. Giá không đổi; ghi lịch sử, báo F và A | UC-27, UC-29, UC-32 |
+| Q-56 ✅ | **Bảng chuyển trạng thái đơn hàng** (chốt 10/11/2026, GĐ11). Hủy phục vụ đột xuất chỉ áp dụng cho đơn `CLOSED`; đơn bổ sung đang `PENDING_ACCEPTANCE` thì chuyển `REJECTED` (lý do "ca bị hủy"). Đơn đã Xuất giao xử lý qua nhận hàng và khiếu nại | UC-31, UC-34, UC-36, UC-37, UC-38, UC-39 |
+| Q-57 | **Ai vận hành quầy phát suất?** GĐ11 bước 4 ghi "tài khoản có quyền phát suất" nhưng `actors.md` chưa có vai trò này. Đề xuất: Admin DN gán quyền **Phát suất** cho một tài khoản nhân viên (giống cách gán Trưởng bộ phận, Q-50); tài khoản này chỉ quét QR / tra cứu và tick trong ca, không xem cột chi phí. Chưa chốt thì sơ đồ Use Case gộp quầy phát vào UC-40 | UC-04, UC-40 |
 
 ## 6. Ngoài phạm vi giai đoạn 1
 

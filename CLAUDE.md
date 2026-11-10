@@ -36,13 +36,10 @@ Hóa đơn điện tử VAT, thanh toán trực tuyến qua cổng thanh toán, 
 
 ## Tech stack
 
-> TODO: team chốt rồi cập nhật tại đây (và ghi lý do vào `docs/decisions/`).
+> **Chưa chốt.** Đề xuất ở `docs/decisions/004-tech-stack.md` (ADR-004, trạng thái Đề xuất), chờ nhóm chốt rồi cập nhật tại đây.
 
 - Kiến trúc: **Multi-tenant SaaS** (ADR-001), mọi dữ liệu nghiệp vụ gắn tenant.
-- Backend: _chưa chốt_ (Spring Boot? Jakarta EE?)
-- Frontend: _chưa chốt_
-- Database: _chưa chốt_
-- Build: _chưa chốt_ (Maven/Gradle)
+- Đề xuất (ADR-004): Java 21 · Spring Boot 3 (Spring MVC + Thymeleaf, Spring Security, Spring Data JPA) · MySQL 8 + Flyway · Maven
 
 ## Cấu trúc thư mục
 

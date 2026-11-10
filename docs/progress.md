@@ -3,6 +3,18 @@
 > Mỗi lần thay đổi tài liệu hoặc code thì thêm **một mục ở đầu file**. File này là "ảnh chụp" tiến độ theo thời gian; trạng thái hiện tại xem `docs/STATUS.md`.
 > Mẫu: `## YYYY-MM-DD HH:MM — <người> — <tóm tắt>` · Nội dung · Mã liên quan · File · Tiến độ.
 
+## 2026-11-10 — Mai Văn Khai + Claude — Q-55, Q-56, mô tả sơ đồ Use Case, đề xuất ADR-004
+
+- **Nội dung**:
+  - **Q-55**: tới giờ mở đặt món mà còn ô món trống (sau khi cơ cấu tự cập nhật, Q-53) thì ca vẫn mở. Ô trống lấy món mặc định của thực đơn phục vụ; không có thì ẩn slot, nhóm món giảm "số món được chọn". Giá không đổi; ghi lịch sử, báo F và A.
+  - **Q-56**: bảng trạng thái đơn hàng ở GĐ11 có thêm cột "Chuyển sang" và trạng thái khởi đầu. Hủy phục vụ đột xuất chỉ áp dụng cho đơn `CLOSED`; đơn bổ sung `PENDING_ACCEPTANCE` → `REJECTED`. Mốc 24 giờ khiếu nại tính từ lần đầu `COMPLETED`.
+  - **Q-57 (đề xuất, chưa chốt)**: vai trò vận hành quầy phát suất chưa có trong `actors.md`.
+  - Mô tả sơ đồ Use Case tổng quát cho VP: 10 actor (có actor ngoài *Bộ hẹn giờ* thay cho "Hệ thống"), 8 generalization, 5 package, 40 UC, 54 association, không dùng include/extend.
+  - ADR-004 tech stack ở trạng thái **Đề xuất** (Spring Boot 3 + Thymeleaf + MySQL 8 + Maven), kèm 4 câu hỏi cho buổi họp.
+- **Mã**: Q-55 ✅ · Q-56 ✅ · Q-57 · Q-37 · ADR-004 · UC-01 → UC-40
+- **File**: `analysis/scenario.md` (GĐ8, GĐ10, GĐ11, mục 5), `analysis/scenario-narrative.md` (§9, §14), `analysis/use-case-diagram.md` (mới), `analysis/actors.md`, `analysis/report-outline.md`, `docs/decisions/004-tech-stack.md` (mới), `CLAUDE.md`, `docs/STATUS.md`
+- **Tiến độ**: Q đã chốt **56/57** · UC: 40 (5 nhóm), chưa phân công, chưa đặc tả
+
 ## 2026-11-10 — Mai Văn Khai + Claude — Handoff đầu tiên, sửa đường dẫn file mẫu
 
 - **Nội dung**:
