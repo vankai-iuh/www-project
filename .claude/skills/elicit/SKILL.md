@@ -50,7 +50,7 @@ Câu hỏi riêng của dự án, luôn phải kiểm tra:
 
 ## Bước 4 — Ghi lại ngay
 
-- Tạo hoặc cập nhật `analysis/uc/UC-xx-<ten>.md` từ `analysis/uc/_template.md`, đúng thứ tự của báo cáo: Quy trình → Quy tắc nghiệp vụ → Đặc tả.
+- Tạo hoặc cập nhật `analysis/uc/UC-xx-<ten>.md` từ `analysis/uc/_template.md`, theo mục **Khung đặc tả Use Case** trong `CLAUDE.md` (thứ tự báo cáo: Quy trình → Quy tắc nghiệp vụ → Đặc tả use case → Các trạng thái; đánh số luồng chính, thay thế `3a.1`, ngoại lệ `4.1`).
 - Phân loại yêu cầu thu được (mục 4 của tài liệu):
   - Business → `analysis/overview.md` (Chương 1: mục tiêu, vấn đề cần giải quyết).
   - Stakeholder → `analysis/actors.md`.
@@ -58,7 +58,7 @@ Câu hỏi riêng của dự án, luôn phải kiểm tra:
   - Transition (đào tạo, chuyển dữ liệu như import Excel nhân viên, triển khai) → ghi chú trong file UC hoặc Chương 4.
 - Câu hỏi chưa có lời giải → thêm `Q-xx` vào `docs/STATUS.md` và ghi mã đó trong file UC.
 - Câu hỏi hay, dùng lại được → bổ sung vào `analysis/question-bank.md` (mục 6.3).
-- Cập nhật cột Đặc tả trong `analysis/use-cases.md` (🟡 / 🔵).
+- Cập nhật cột Đặc tả trong `analysis/use-cases.md` (Đang đặc tả / Chờ review).
 
 ## Bước 5 — Xác nhận
 

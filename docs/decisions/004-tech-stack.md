@@ -9,7 +9,7 @@
 - Môn **Lập trình WWW Java**: ứng dụng web viết bằng Java.
 - Kiến trúc **Multi-tenant SaaS** (ADR-001): mọi dữ liệu gắn tenant, mọi truy vấn lọc tenant (NFR-01, NFR-10).
 - Nghiệp vụ cần: tác vụ theo giờ chạy đúng, idempotent, chạy bù (chốt đơn 09:00, bảng kê 00:00 — NFR-03, NFR-06); xuất **PDF** hợp đồng (UC-18); import/xuất **Excel** (UC-04, UC-33, UC-23, UC-24, UC-40); **mã QR** ký số (UC-40, Q-51); gửi **email** (Q-43); nhật ký thao tác (NFR-09); nhiều vai trò (`actors.md`).
-- Nhóm 5 người, 40 UC (23 Must), thời gian một học kỳ: cần một stack ít cấu hình, một codebase, nhiều tài liệu.
+- Nhóm 5 người, 42 UC (giai đoạn 1 gồm 26 UC, 23 Must), thời gian một học kỳ: cần một stack ít cấu hình, một codebase, nhiều tài liệu.
 
 ## Quyết định (đề xuất)
 
@@ -20,7 +20,7 @@
 | Ngôn ngữ / runtime | Java 21 (LTS) | |
 | Framework | Spring Boot 3.x (bản ổn định mới nhất lúc khởi tạo project) | |
 | Web | Spring MVC + **Thymeleaf** + Bootstrap 5; JavaScript thuần / htmx cho vài màn hình động (lưới thực đơn tuần, quét QR) | Giao diện |
-| Bảo mật | Spring Security (form login, phân quyền theo vai trò, chọn tổ chức khi đăng nhập — Q-45) | NFR-01 |
+| Bảo mật | Spring Security (form login, phân quyền theo vai trò; một email một tài khoản, không chọn tổ chức — Q-45) | NFR-01 |
 | Dữ liệu | Spring Data JPA (Hibernate 6) · **MySQL 8** · Flyway (migration) | |
 | Multi-tenant | Chung một DB, cột `tenant_id` trên bảng nghiệp vụ, lọc tự động bằng `@TenantId` / Hibernate filter | ADR-001, NFR-10 |
 | Tác vụ theo giờ | Spring `@Scheduled` + bảng nhật ký lần chạy (idempotent, chạy bù khi khởi động) | NFR-06 |

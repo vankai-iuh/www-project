@@ -20,7 +20,7 @@
 
 - [WHAT] Hồ sơ NCC công khai gồm những trường nào? (Q-01)
 - [HOW] Tìm kiếm lọc theo tiêu chí gì: khu vực, năng lực, giá, loại suất?
-- [WHAT] Form lời mời hợp tác gồm những gì? (Q-05 ✅: form liên hệ ngắn)
+- [WHAT] Form lời mời hợp tác gồm những gì? (Q-05, đã chốt: form liên hệ ngắn)
 - [HOW] Hai bên liên hệ ngoài hệ thống thì NCC tìm doanh nghiệp để gửi bảng giá bằng cách nào? (Q-27)
 - [WHAT] Món ăn: có ảnh không, có thông tin dị ứng / calo không? Món đã dùng trong thực đơn có xóa được không?
 
