@@ -3,6 +3,289 @@
 > Mỗi lần thay đổi tài liệu hoặc code thì thêm **một mục ở đầu file**. File này là "ảnh chụp" tiến độ theo thời gian; trạng thái hiện tại xem `docs/STATUS.md`.
 > Mẫu: `## YYYY-MM-DD HH:MM — <người> — <tóm tắt>` · Nội dung · Mã liên quan · File · Tiến độ.
 
+## 2026-11-13 — Mai Văn Khai + Claude — Handoff phiên 11/11 → 13/11
+
+- **Nội dung**: tạo handoff tổng hợp ADR-006, Q-58 → Q-75, bản nháp đặc tả 26 UC, sơ đồ Use Case 26 UC và bản Word kịch bản xuất lại; `STATUS.md` trỏ tới handoff mới. Chưa commit.
+- **Mã**: ADR-006 · Q-58 → Q-75 · UC-21, UC-41, UC-42
+- **File**: `docs/handoff/2026-11-13-mai-van-khai-adr006-dac-ta-26-uc.md` (mới), `docs/STATUS.md`
+- **Tiến độ**: Q đã chốt **74/75** · Phạm vi giai đoạn 1: 26 UC · Đặc tả: 26/26 bản nháp chờ review · Bản rà soát điểm mù: 57/134 chờ quyết
+
+## 2026-11-13 — Mai Văn Khai + Claude — Q-75; xuất lại kịch bản Word (B4); cập nhật STATUS (B5)
+
+- **Nội dung**:
+  - Người dùng chấp nhận giả định G-27, ghi thành **Q-75**: doanh nghiệp `DISABLED` không tính vào ràng buộc duy nhất của mã số thuế, để bên đúng đăng ký lại; mở khóa bị chặn nếu mã số thuế đã thuộc doanh nghiệp khác đang hoạt động; email của tài khoản thuộc doanh nghiệp bị khóa vẫn bị giữ. Sửa `scenario.md` (GĐ1 mã số thuế và khóa doanh nghiệp, mục 5 dòng Q-60 và Q-75) và bản nháp (G-27, BR-01.1, BR-42.7).
+  - Xuất lại `analysis/report/KichBanNghiepVu - Nhom 14.docx` từ `scenario.md`:
+    - Gói Word (styles, footer số trang, lề A4) lấy từ file chuẩn `DacTaHeThong - Nhom 14.docx`; trang bìa giữ của bản cũ, cập nhật dòng phạm vi và ngày 13/11/2026; không có header; bìa không đánh số trang.
+    - Mục lục có liên kết tới 22 mục cấp 1 và cấp 2; đề mục cấp 3 sinh từ các đoạn mở đầu in đậm (32 mục).
+    - Times New Roman 13; đoạn văn First line 1.2 cm, before 6 pt, Multiple 1.3; danh sách treo 0.635 cm, các mục liền nhau không cách; bảng Table Grid viền đen, dòng tiêu đề tô `B7B7B7` và lặp lại khi sang trang, chữ trong ô dùng No Spacing (căn trái để cột hẹp không giãn chữ), độ rộng cột tính theo từ dài nhất để không ngắt giữa từ.
+    - Kết quả 58 trang; kiểm tra bằng `validate.py` của skill docx (đạt) và xem bản PDF xuất bằng LibreOffice. Bản cũ (11/11/2026) được sao lưu ngoài repo trước khi ghi đè.
+  - `docs/STATUS.md` cập nhật theo 26 UC, Q-60 → Q-75, bản nháp 26 UC và file Word mới.
+- **Mã**: Q-75 (mới), Q-45, Q-60, Q-61 · UC-01, UC-02, UC-42 · G-27
+- **File**: `analysis/scenario.md`, `analysis/uc/_draft-uc-must.md`, `analysis/report/KichBanNghiepVu - Nhom 14.docx`, `docs/STATUS.md`
+- **Tiến độ**: Q đã chốt **74/75** (Q-57 giai đoạn 2) · Phạm vi giai đoạn 1: 26 UC · Đặc tả: 26/26 bản nháp chờ review · Bản rà soát điểm mù: 26/134 đã quyết, 51 chuyển giai đoạn 2 hoặc không còn áp dụng, 57 chờ quyết
+
+## 2026-11-13 — Mai Văn Khai + Claude — B3: đặc tả theo Q-60 → Q-73; viết UC-21, UC-41, UC-42
+
+- **Nội dung**:
+  - Bản nháp đặc tả có đủ **26 UC giai đoạn 1**. Mục 1 sắp lại theo 8 bước (thêm UC-41, UC-42 ở bước 1; bước 8 Kết thúc hợp đồng có UC-21).
+  - Sửa UC hiện có theo các quyết định đã chốt:
+    - UC-01, UC-02: mã số thuế theo loại tổ chức, chỉ tính tổ chức đã kích hoạt, kiểm tra lại khi kích hoạt, bản đăng ký chờ quá 7 ngày tự hủy (Q-60); hồ sơ nhân viên tạm `ADMIN-01` (Q-62); bếp B01 (Q-63); lần gửi xác minh `SUBMITTED` / `RESUBMITTED` (Q-65).
+    - UC-03: doanh nghiệp bị khóa không đăng nhập được, hết phiên sau 30 phút, đổi quyền có hiệu lực ngay, tài khoản quản trị là dữ liệu khởi tạo (Q-61, Q-64). UC-04: Q-62, Q-64, Q-72. UC-06: `NEEDS_INFO`, danh sách chờ xét (Q-65). UC-11: một bếp (Q-63).
+    - UC-13, UC-14, UC-16, UC-17, UC-18: quan hệ hợp tác `ACTIVE` / `ENDED`, bảng giá `CANCELLED`, lời mời bị hủy khi khóa doanh nghiệp (Q-66, Q-73); hợp đồng kế tiếp, thời hạn không giao nhau (Q-67).
+    - UC-19, UC-26, UC-27, UC-29, UC-32, UC-34: thiết lập khung và thực đơn tuần từ khi hợp đồng `CONFIRMED`, đặt món cho ngày trong thời hạn (Q-67); UC-29 cảnh báo điền trùng món trong nhóm có lựa chọn (Q-73); UC-32 hủy lượt đặt khi hợp đồng bị hủy hoặc chấm dứt.
+    - UC-22: bảng kê cuối đúng lịch và bảng kê bổ sung "Trễ" (Q-70).
+    - Bổ sung phần kết thúc ("quay lại bước …" / "Kết thúc use case") cho các luồng thay thế còn thiếu trong các UC trên.
+  - Viết mới theo khung CLAUDE.md: **UC-41** Quản lý tài khoản cá nhân & thông báo, **UC-42** Khóa / mở khóa doanh nghiệp (mục 3.1), **UC-21** Hết hạn & chấm dứt hợp đồng (mục 3.8: chấm dứt đơn phương, thỏa thuận, từ chối, rút, hết hạn, hủy hợp đồng chưa hiệu lực, kết thúc quan hệ hợp tác).
+  - Giả định: G-05, G-08 ghi đã chốt (Q-65, Q-66); thêm **G-25 → G-28** chờ nhóm duyệt (G-18 → G-24 để dành cho đề xuất S-03 của bản rà soát đặc tả). Quan trọng nhất là G-27: doanh nghiệp bị khóa không tính vào ràng buộc duy nhất của mã số thuế, để bên đúng đăng ký lại.
+  - Mục 3 thêm quy ước thông báo chung (Q-71, NFR-13). `use-cases.md`: cột Đặc tả của UC-21, UC-41, UC-42 thành "Chờ review".
+- **Mã**: Q-60 → Q-73 · UC-01 → UC-04, UC-06, UC-11, UC-13, UC-14, UC-16 → UC-19, UC-21, UC-22, UC-26, UC-27, UC-29, UC-32, UC-34, UC-41, UC-42 · G-25 → G-28
+- **File**: `analysis/uc/_draft-uc-must.md`, `analysis/use-cases.md`
+- **Tiến độ**: Q đã chốt **73/74** (Q-57 giai đoạn 2) · Đặc tả: **26/26** bản nháp chờ review · Giả định chờ duyệt: G-01 → G-03, G-06, G-07, G-09, G-11 → G-17, G-25 → G-28
+
+## 2026-11-13 — Mai Văn Khai + Claude — Chốt Q-73; đồng bộ tài liệu và sơ đồ cho UC-42 (giai đoạn 1 gồm 26 UC)
+
+- **Nội dung**:
+  - Người dùng xác nhận **Q-73** (các chi tiết Claude bổ sung khi ghi Q-60 → Q-72 và Q-74), chuyển sang Đã chốt. Thêm quy tắc Q-73(5) vào GĐ8: điền trùng món trong nhóm có lựa chọn thì cảnh báo, không chặn.
+  - Phạm vi giai đoạn 1 thành **26 UC**: thêm UC-42 *Khóa / mở khóa doanh nghiệp* (Should, module `account`, Quản trị nền tảng). Cập nhật ADR-006 (dòng cập nhật, bảng mục 1, ưu tiên 23 Must + 3 Should, actor, 3 phần phụ mới ở mục 4, hệ quả), ADR-003, ADR-004 (42 UC).
+  - CLAUDE.md: actor Quản trị nền tảng thêm UC-42; thuật ngữ Hợp đồng theo Q-67 (thiết lập khung và thực đơn tuần từ khi hợp đồng được xác nhận, đặt món cho ngày trong thời hạn, hợp đồng kế tiếp); quy tắc tiền điều kiện UC giao dịch; phần phụ giai đoạn 2 thêm nhiều bếp, chép khung, khóa doanh nghiệp đang có hợp đồng.
+  - Tài liệu chung: `use-cases.md` (dòng UC-42, nhóm 1 được 16 điểm, bảng phạm vi), `actors.md`, `glossary.md` (trạng thái doanh nghiệp, bếp, quan hệ hợp tác, hợp đồng, bảng kê cuối và bổ sung; thêm Lần gửi xác minh, Hàng đợi thông báo), `nfr.md` (NFR-01 phiên 30 phút; thêm NFR-13 hàng đợi thông báo), `conclusion.md` (dòng UC-42, 3 hạn chế mới, phần phụ), `report-outline.md`, `scenario-narrative.md` (Q-60 mã số thuế, Q-67 thiết lập khung từ 09/10, Q-69 ngày chấm dứt 31/03 vẫn phục vụ, Q-70 bảng kê cuối 02/04 và bảng kê bổ sung "Trễ", Q-66 quan hệ hợp tác).
+  - Sơ đồ Use Case tổng quát: thêm UC-42 dưới UC-06, nối Quản trị nền tảng, «include» UC-03; lưới hàng 90 px để giữ khổ A4. Kết quả: 26 UC, 31 association, 21 «include», 1 «extend», 4 generalization.
+  - Chưa làm (bước sau): B3 sửa bản nháp đặc tả theo Q-60 → Q-73 và viết UC-21, UC-41, UC-42; B4 xuất lại docx kịch bản; B5 STATUS.
+- **Mã**: Q-73, Q-60, Q-61, Q-63 → Q-71 · UC-42 (mới), UC-06, UC-21, UC-22 · NFR-01, NFR-13 (mới) · ADR-003, ADR-004, ADR-006
+- **File**: `analysis/scenario.md`, `analysis/scenario-narrative.md`, `CLAUDE.md`, `docs/decisions/006-pham-vi-giai-doan-1.md`, `docs/decisions/003-moscow-development-scope.md`, `docs/decisions/004-tech-stack.md`, `analysis/use-cases.md`, `analysis/actors.md`, `analysis/glossary.md`, `analysis/nfr.md`, `analysis/conclusion.md`, `analysis/report-outline.md`, `analysis/use-case-diagram.md`, `analysis/use-case-diagrams/gen_uc_overview.py`, `analysis/use-case-diagrams/UC-00-tong-quat.svg`, `analysis/use-case-diagrams/UC-00-tong-quat.png`
+- **Tiến độ**: Q đã chốt **73/74** (Q-57 giai đoạn 2) · Phạm vi giai đoạn 1: 26 UC (23 Must, 3 Should) · Đặc tả: 23/26 bản nháp chờ review (còn UC-21, UC-41, UC-42) · Bản rà soát điểm mù: 26/134 đã quyết, 51 chuyển giai đoạn 2 hoặc không còn áp dụng, 57 chờ quyết
+
+## 2026-11-13 — Mai Văn Khai + Claude — Nguyên liệu và định lượng sang giai đoạn 2 (Q-42); Số lượng chọn dùng chung cho mọi nhóm món (Q-74)
+
+- **Nội dung**:
+  - Theo yêu cầu người dùng, **danh mục nguyên liệu và định lượng** chuyển sang giai đoạn 2; giai đoạn 1 chỉ quản lý món (mã, tên, nhóm món, mô tả, ảnh, trạng thái). UC-25 đổi tên thành "Quản lý ngân hàng món & danh mục nhóm món". Bảng định lượng mẫu và quy tắc Q-42 chép sang `scenario-phase2.md` GĐ2; R-23 chuyển giai đoạn 2.
+  - Đánh giá rủi ro rồi người dùng chốt **Q-74** (phương án (2) của R-25): mọi nhóm món, cả Món chính lẫn Món phụ, có Số lượng chọn n, mặc định 1, 1 ≤ n ≤ số cơ cấu món; nhỏ hơn thì nhân viên chọn từ 1 tới n món (bắt buộc ít nhất 1), bằng thì cả nhóm đi kèm. Chống bẫy mặc định: form hiện nghĩa của n, thêm cơ cấu món thì hỏi lại n, bảng giá và so sánh phiên bản ghi nghĩa. Lượt đặt lưu mọi món đã chọn; đơn ghi số phần theo từng món thuộc nhóm có lựa chọn. Q-55 áp cho mọi nhóm. Loại món chỉ còn dùng để hiển thị, ghi dòng đơn theo món chính và ẩn phần.
+  - Kịch bản: GĐ2 (định nghĩa, ba bảng G01 → G03 có n ở mọi dòng, G02 nhóm Tráng miệng n = 2), GĐ8 (Q-55, ví dụ Tráng miệng 3), GĐ9, GĐ10; mục 5 thêm Q-74, ghi "Sửa bởi Q-74" ở Q-11, Q-55, Q-58; Q-73 thêm mục (5) đề xuất cảnh báo khi điền trùng món trong nhóm có lựa chọn. `scenario-phase2.md`: ghi chú Q-74 cho đặt hộ, phiếu tổng hợp, đơn bổ sung, danh sách phát suất, thống kê món.
+  - Bản nháp đặc tả: viết lại UC-25 (bỏ định lượng, BR-25.3/25.4 ghi giai đoạn 2, luồng đánh số lại); UC-28 (BR-28.4, BR-28.10 mới, luồng thay thế 9a, ngoại lệ 12.3; bổ sung kết thúc luồng 3b.2, 3b.2.1); BR-16.8, UC-17 bước 2, BR-29.9 và luồng 9b, UC-32 (B3, BR-32.5, bước 4 → 6, ngoại lệ 6.3), UC-34 (BR-34.6, bước 4). Các thay đổi theo Q-60 → Q-72 vẫn chưa đưa vào bản nháp.
+  - Đồng bộ: CLAUDE.md (thuật ngữ Ngân hàng món ăn, Loại món, Số lượng chọn; tác nhân NCC; phần phụ giai đoạn 2), ADR-006, `use-cases.md`, `use-case-diagram.md`, `actors.md`, `glossary.md` (Loại món, Yêu cầu nhóm món, Định lượng, thêm Nguyên liệu), `conclusion.md`, `scenario-narrative.md`, bản rà soát đặc tả (S-03: G-20 không còn áp dụng; tên UC-25). Sơ đồ Use Case tổng quát chạy lại với tên UC-25 mới (25 UC, 30 association, 20 include, 1 extend, 4 generalization).
+- **Mã**: Q-42, Q-74 (mới), Q-11, Q-55, Q-58, Q-73 · UC-25, UC-28, UC-16, UC-17, UC-29, UC-32, UC-34; giai đoạn 2: UC-23, UC-33, UC-35, UC-36, UC-40 · R-23, R-25 · ADR-006
+- **File**: `analysis/scenario.md`, `analysis/scenario-phase2.md`, `analysis/scenario-narrative.md`, `analysis/uc/_draft-uc-must.md`, `CLAUDE.md`, `docs/decisions/006-pham-vi-giai-doan-1.md`, `analysis/use-cases.md`, `analysis/use-case-diagram.md`, `analysis/actors.md`, `analysis/glossary.md`, `analysis/conclusion.md`, `analysis/review/2026-11-12-blind-spot-review.md`, `analysis/review/2026-11-12-uc-spec-review.md`, `analysis/use-case-diagrams/UC-00-tong-quat.svg`, `analysis/use-case-diagrams/UC-00-tong-quat.png`
+- **Tiến độ**: Q đã chốt **72/74** (Q-57 giai đoạn 2, Q-73 đề xuất) · Bản rà soát điểm mù: 26/134 đã quyết, 51 chuyển giai đoạn 2 hoặc không còn áp dụng, 57 chờ quyết
+
+## 2026-11-13 — Mai Văn Khai + Claude — Bỏ hẳn email ở nhiều tổ chức (Q-45) và đổi email (Q-72)
+
+- **Nội dung**:
+  - Theo yêu cầu người dùng: **một email chỉ có một tài khoản** trên toàn nền tảng, không phân biệt tổ chức, ở mọi giai đoạn. Tính năng một email có tài khoản ở nhiều tổ chức (chọn tổ chức khi đăng nhập) bị bỏ hẳn, không còn ở giai đoạn 2. Đổi email cũng bỏ hẳn (người dùng chọn).
+  - Kịch bản: viết lại đoạn email ở GĐ1 (tài khoản bị vô hiệu hóa vẫn giữ email; người chuyển công ty dùng email khác), sửa UC-41 và GĐ6, Q-45 ghi "Bỏ hẳn", Q-72 áp dụng mọi giai đoạn, mục 6 thêm dòng "Đã bỏ hẳn". `scenario-phase2.md`: xóa đoạn Q-45 và đoạn đổi email, ghi chú đã bỏ.
+  - Đồng bộ: CLAUDE.md (bỏ khỏi danh sách giai đoạn 2, thêm vào "Không làm"), ADR-006 (dòng cập nhật, xóa dòng Q-45 ở bảng phần phụ), ADR-004 (dòng Spring Security), `use-cases.md`, `conclusion.md` (thêm hạn chế), bản nháp đặc tả (BR-01.6, BR-03.1, BR-04.1, G-04), bản rà soát điểm mù (R-133, R-134).
+- **Mã**: Q-45, Q-72 · UC-01, UC-02, UC-03, UC-04, UC-41 · R-133, R-134 · ADR-004, ADR-006
+- **File**: `analysis/scenario.md`, `analysis/scenario-phase2.md`, `CLAUDE.md`, `docs/decisions/006-pham-vi-giai-doan-1.md`, `docs/decisions/004-tech-stack.md`, `analysis/use-cases.md`, `analysis/conclusion.md`, `analysis/uc/_draft-uc-must.md`, `analysis/review/2026-11-12-blind-spot-review.md`
+- **Tiến độ**: Q đã chốt **71/73** (Q-57 giai đoạn 2, Q-73 đề xuất) · Bản rà soát điểm mù: 26/134 đã quyết, 50 chuyển giai đoạn 2 hoặc không còn áp dụng, 58 chờ quyết
+
+## 2026-11-13 — Mai Văn Khai + Claude — Q-60 → Q-73: đưa quyết định rà soát điểm mù vào kịch bản
+
+- **Nội dung**:
+  - Người dùng quyết thêm R-35, R-44, R-49, R-105, R-106, R-107, R-131, R-132, R-134, và chốt cách làm R-03 (khóa doanh nghiệp ngay ở giai đoạn 1 bằng **UC mới UC-42**, chỉ khi không có hợp đồng chưa kết thúc), R-05 (giai đoạn 1 mỗi NCC một bếp).
+  - Kịch bản: thêm Q-60 → Q-72 (đã chốt) và Q-73 (đề xuất, chi tiết do Claude bổ sung khi ghi kịch bản):
+    - GĐ1: mã số thuế theo loại tổ chức, chỉ tính tổ chức đã kích hoạt, đăng ký chờ quá 7 ngày tự hủy (Q-60); trạng thái và khóa doanh nghiệp (Q-61); hồ sơ nhân viên tạm của Admin (Q-62); một bếp (Q-63); phiên 30 phút, đổi quyền có hiệu lực ngay (Q-64); lần gửi xác minh (Q-65); tài khoản cá nhân, email không đổi được (Q-72, Q-73).
+    - GĐ3: quan hệ hợp tác `ACTIVE` / `ENDED` (Q-66); bảng giá thêm trạng thái `CANCELLED`.
+    - GĐ5, GĐ7: hợp đồng kế tiếp, thiết lập khung khi hợp đồng `CONFIRMED` (Q-67); hủy hợp đồng `CONFIRMED` sang `CANCELLED` (Q-68).
+    - GĐ12, GĐ14: bảng kê cuối và bảng kê bổ sung "Trễ" (Q-70); ngày chấm dứt là ngày phục vụ cuối, một yêu cầu chấm dứt đang mở (Q-69).
+    - Mục 4: quy ước thông báo theo vai trò và hàng đợi thông báo (Q-71); bảng sự kiện thông báo giai đoạn 1 ở cuối mục 4.
+    - Ghi chú "sửa bởi" ở Q-09, Q-10, Q-44.
+  - `scenario-phase2.md`: thêm đổi email, nhiều bếp, khóa doanh nghiệp đang có hợp đồng, chép khung từ hợp đồng cũ.
+  - Bản rà soát điểm mù: điền quyết định cho 9 mục mới; ghi mã Q cho các mục đã đưa vào kịch bản.
+  - Chưa làm (bước sau): đồng bộ ADR-006 (26 UC), CLAUDE.md, actors, use-cases, glossary, nfr, conclusion, sơ đồ Use Case có UC-42; đặc tả UC-21, UC-41, UC-42 và sửa các UC bị ảnh hưởng; xuất lại docx kịch bản.
+- **Mã**: Q-60 → Q-73 (mới), Q-09, Q-10, Q-43, Q-44 · UC-01, 02, 03, 04, 06, 11, 13, 14, 16, 18, 19, 21, 22, 26, 27, 29, 32, 41, 42 (mới) · R-01 → R-12, R-35, R-44, R-49, R-105 → R-107, R-131, R-132, R-134
+- **File**: `analysis/scenario.md`, `analysis/scenario-phase2.md`, `analysis/review/2026-11-12-blind-spot-review.md`
+- **Tiến độ**: Q đã chốt **71/73** (Q-57 giai đoạn 2, Q-73 đề xuất) · Phạm vi giai đoạn 1: 26 UC (thêm UC-42, chưa cập nhật các file khác) · Bản rà soát điểm mù: 26/134 đã quyết, 50 chuyển giai đoạn 2 hoặc không còn áp dụng, 58 chờ quyết
+
+## 2026-11-13 — Mai Văn Khai + Claude — ADR-006: giai đoạn 1 còn 25 UC, vẫn đủ vòng đời quy trình
+
+- **Nội dung**:
+  - Chốt **ADR-006**: giai đoạn 1 gồm 25 UC (23 Must cộng UC-21 Hết hạn & chấm dứt hợp đồng, UC-41 Tài khoản cá nhân & thông báo); 16 UC chuyển giai đoạn 2 (UC-05, 07, 08, 09, 10, 15, 20, 23, 24, 30, 31, 33, 35, 36, 39, 40), chỉ liệt kê ở Hướng phát triển. Sửa một phần ADR-003.
+  - Actor giai đoạn 1: Khách, Admin doanh nghiệp, Nhân viên, NCC (một tài khoản Admin NCC làm mọi chức năng phía NCC), Quản trị nền tảng, Bộ hẹn giờ. NCC – Quản lý, Bếp, Giao hàng gộp thành NCC; Trưởng bộ phận sang giai đoạn 2.
+  - Phần phụ chuyển giai đoạn 2: chép thực đơn tuần, nhân bản gói suất, mẫu hợp đồng riêng của NCC, import Excel nhân viên, email có tài khoản ở nhiều tổ chức (giai đoạn 1 email duy nhất toàn nền tảng), đặt nhiều ngày một lần, khoản điều chỉnh bảng kê, nhân viên không có email và đặt hộ. Q-57 chuyển giai đoạn 2.
+  - Kịch bản: tách nội dung giai đoạn 2 sang `analysis/scenario-phase2.md` (nguyên văn, theo GĐ); `scenario.md` để lại câu dẫn "giai đoạn 2" tại chỗ; ví dụ bảng kê tính lại không có đơn bổ sung và khiếu nại (932 / 215 / 255 suất, 49.891.000đ). Viết lại `scenario-narrative.md` cho giai đoạn 1.
+  - Sơ đồ Use Case tổng quát vẽ lại: 25 UC, 7 actor (gồm *Người dùng*), 4 generalization, 30 association, 20 «include» Đăng nhập, 1 «extend».
+  - Bản nháp đặc tả 23 UC: gộp actor NCC; bỏ các luồng và quy tắc của phần phụ đã chuyển (UC-01 1a, UC-03 4a, UC-04 3a, UC-18 5a, UC-28 3a, UC-29 6a, UC-32 3a, UC-22 3a); đổi tên UC-29 "Khởi tạo, điền & công bố thực đơn tuần", UC-22 "Bảng kê theo kỳ & ghi nhận thanh toán"; G-04, G-10 không còn áp dụng; tham chiếu tới UC giai đoạn 2 ghi "giai đoạn 2".
+  - Bản rà soát điểm mù: 47 mục ghi "Chuyển giai đoạn 2 (ADR-006)", 3 mục "Không còn áp dụng ở giai đoạn 1" (R-26, R-74, R-133), 22 mục thêm ghi chú. Bản rà soát đặc tả: S-01, S-20 đã xử lý, S-11 không còn áp dụng, 6 mục thêm ghi chú.
+- **Mã**: ADR-006 (mới), ADR-003 · Q-02, Q-34, Q-36, Q-38, Q-45, Q-49, Q-50, Q-57 · UC-01 → UC-41
+- **File**: `docs/decisions/006-pham-vi-giai-doan-1.md` (mới), `docs/decisions/003-moscow-development-scope.md`, `analysis/scenario-phase2.md` (mới), `analysis/scenario.md`, `analysis/scenario-narrative.md`, `CLAUDE.md`, `analysis/actors.md`, `analysis/use-cases.md`, `analysis/glossary.md`, `analysis/conclusion.md`, `analysis/report-outline.md`, `analysis/use-case-diagram.md`, `analysis/use-case-diagrams/gen_uc_overview.py`, `analysis/use-case-diagrams/UC-00-tong-quat.svg`, `analysis/use-case-diagrams/UC-00-tong-quat.png`, `analysis/uc/_draft-uc-must.md`, `analysis/review/2026-11-12-blind-spot-review.md`, `analysis/review/2026-11-12-uc-spec-review.md`, `docs/STATUS.md`
+- **Tiến độ**: Q đã chốt **58/59** (Q-57 chuyển giai đoạn 2) · Phạm vi giai đoạn 1: 25 UC · Đặc tả: 23/25 bản nháp chờ review (còn UC-21, UC-41) · Bản rà soát điểm mù: 17/134 đã quyết, 50 chuyển giai đoạn 2 hoặc không còn áp dụng, 67 chờ quyết
+
+## 2026-11-13 — Mai Văn Khai + Claude — Q-59: sửa nhóm món của món đang dùng, giải R-21
+
+- **Nội dung**:
+  - Chốt **Q-59**, giải R-21 (viết lại theo thuật ngữ Q-58):
+    - Thêm nhóm cho món luôn được. Bỏ một nhóm khỏi món bị chặn nếu món đang ở ô thực đơn tuần từ hôm nay trở đi thuộc nhóm đó, hoặc là món mặc định của cơ cấu món thuộc nhóm đó. Hệ thống liệt kê các chỗ đang dùng để Bếp đổi món trước.
+    - Ngừng dùng một nhóm món chỉ chặn dùng mới; gói, bảng giá và thực đơn đang dùng nhóm giữ nguyên.
+  - Kịch bản: thêm quy tắc vào GĐ2 (ngân hàng món) và dòng Q-59 ở mục 5.
+  - Bản nháp đặc tả UC-25: thêm BR-25.7, bổ sung BR-25.6, luồng 3e và ngoại lệ 3a.2.1.
+  - Bản rà soát điểm mù: điền quyết định cho R-21.
+- **Mã**: Q-59 (mới), Q-58 · UC-25, UC-27, UC-29 · R-21
+- **File**: `analysis/scenario.md`, `analysis/uc/_draft-uc-must.md`, `analysis/review/2026-11-12-blind-spot-review.md`, `docs/STATUS.md`
+- **Tiến độ**: Q đã chốt **58/59** (còn mở Q-57) · Đặc tả: 23/41 bản nháp chờ review · Bản rà soát điểm mù: 5/134 mục đã quyết
+
+## 2026-11-13 — Mai Văn Khai + Claude — Q-58: cấu thành cơ cấu suất theo mô hình CaterSoft, giải R-24
+
+- **Nội dung**:
+  - Đối chiếu kịch bản với tài liệu tham khảo CaterSoft (trang Cơ cấu phần, nhóm món; Quản lý món ăn; Áp thiết lập vào thực đơn tuần) và màn hình "Chỉnh sửa yêu cầu nhóm món". Kịch bản cũ đảo hai thuật ngữ và gom dòng khác loại vào một nhóm Món phụ.
+  - Nhóm chốt **Q-58**:
+    - Thuật ngữ: **Nhóm món** là danh mục món (Món mặn, Món chay, Cơm, Canh, Canh chay, Xào, Xào chay, Tráng miệng), do NCC tự quản lý; một món thuộc nhiều nhóm. **Loại món** là Món chính hoặc Món phụ.
+    - Cấu trúc: phần gồm các yêu cầu nhóm món (nhóm món, loại món, số lượng chọn, cơ cấu món); đúng một nhóm Món chính mỗi phần.
+    - Cơ cấu món là mục của danh mục cơ cấu món của NCC; mỗi dòng nhận diện bằng cặp (mã gói, cơ cấu món). Mã gói cố định và không tái sử dụng.
+    - Số lượng chọn chỉ ở nhóm Món chính, nhân viên chọn từ 1 tới n món; nhóm Món phụ luôn đi kèm.
+    - Chỉ có tên hiển thị chung của cơ cấu món; tên riêng theo thực đơn phục vụ đưa vào Ngoài phạm vi giai đoạn 1.
+  - Viết lại GĐ2 (ngân hàng món theo nhóm món, cơ cấu suất, bảng G01–G03) và sửa GĐ4, GĐ7–GĐ11 theo thuật ngữ mới; số liệu ví dụ không đổi.
+  - Bản nháp đặc tả: viết lại UC-28; sửa UC-25 (danh mục nhóm món), UC-16, UC-17, UC-27, UC-29, UC-32, UC-34.
+  - Bản rà soát điểm mù: điền quyết định cho R-19, R-20, R-24, R-25; ghi chú phần đã chốt ở R-27, R-38.
+  - Cần xuất lại `KichBanNghiepVu - Nhom 14.docx` sau khi kịch bản ổn định.
+- **Mã**: Q-58 (mới), Q-11, Q-38, Q-53, Q-55 · UC-16, UC-17, UC-25, UC-27, UC-28, UC-29, UC-32, UC-34 · R-19, R-20, R-24, R-25, R-27, R-38
+- **File**: `analysis/scenario.md`, `analysis/scenario-narrative.md`, `CLAUDE.md`, `analysis/glossary.md`, `analysis/use-cases.md`, `analysis/uc/_draft-uc-must.md`, `analysis/review/2026-11-12-blind-spot-review.md`, `docs/STATUS.md`
+- **Tiến độ**: Q đã chốt **57/58** (còn mở Q-57) · Đặc tả: 23/41 bản nháp chờ review · Bản rà soát điểm mù: 4/134 mục đã quyết
+
+## 2026-11-11 — Mai Văn Khai + Claude — Bản nháp đặc tả 23 UC xương sống (Must)
+
+- **Nội dung**:
+  - Chọn 23 UC mức Must (ADR-003) làm UC xương sống, xếp theo 7 bước triển khai: tham gia nền tảng → NCC chuẩn bị dữ liệu → kết nối → bảng giá và hợp đồng → chuẩn bị vận hành → đặt món, chốt đơn, giao nhận → thanh toán.
+  - Đặc tả đủ 23 UC theo khung trong `CLAUDE.md`: Quy trình, Quy tắc nghiệp vụ (`BR-xx.n`), bảng đặc tả (luồng chính, thay thế, ngoại lệ), Các trạng thái. Nguồn là `scenario.md`.
+  - Ghi 17 giả định (G-01 → G-17) cho những điểm kịch bản chưa nêu, vd trạng thái tài khoản người dùng, khóa đăng nhập, giới hạn file, điều kiện lập hợp đồng. Các giả định này cần nhóm xác nhận khi review.
+  - Bản nháp nằm trong một file tạm. Sau khi review mới tách thành từng file UC và đưa vào báo cáo.
+  - Cột Đặc tả của 23 UC Must trong `use-cases.md` chuyển sang "Chờ review".
+- **Mã**: UC-01, 02, 03, 04, 06, 11, 12, 13, 14, 16, 17, 18, 19, 22, 25, 26, 27, 28, 29, 32, 34, 37, 38 · ADR-003
+- **File**: `analysis/uc/_draft-uc-must.md` (mới), `analysis/use-cases.md`, `docs/STATUS.md`
+- **Tiến độ**: Q đã chốt **56/57** · UC: 41, chưa phân công · Đặc tả: 23/41 bản nháp chờ review
+
+## 2026-11-11 — Mai Văn Khai + Claude — Lấy báo cáo chính làm chuẩn định dạng cho mọi report
+
+- **Nội dung**:
+  - Đọc định dạng của `analysis/report/DacTaHeThong - Nhom 14.docx` và ghi vào `CLAUDE.md` thành chuẩn chung, thay cho các ngoại lệ ghi ở mục trước. Chuẩn gồm:
+    - Trang và lề: A4; lề 2.5 / 2.5 / 3 / 2 cm.
+    - Đoạn văn: Normal Times New Roman 13; First line 1.2 cm; before 6 pt; after 0; Multiple 1.3.
+    - Đề mục: Heading 1 cỡ 14 in đậm, before 24 pt. Heading 2/3 cỡ 13 in đậm, before 10 pt.
+    - Danh sách: các mục liên tiếp không có khoảng cách.
+    - Bảng: ô before 6 pt, Multiple 1.3; tô xám `B7B7B7`.
+    - Không có header; footer chỉ có số trang ở giữa.
+    - Bìa theo mẫu của trường.
+  - Định dạng lại `KichBanNghiepVu - Nhom 14.docx` theo chuẩn trên:
+    - Heading 1 về cỡ 14; style Normal và các heading theo file chuẩn.
+    - Ô bảng dùng before 6 pt, Multiple 1.3. Danh sách bỏ khoảng cách giữa các mục.
+    - Bỏ header; footer chỉ còn số trang. Dòng tiêu đề bảng tô `B7B7B7`.
+    - Kết quả 55 trang. Trang bìa riêng của file vẫn giữ, chờ nhóm quyết định có đổi sang bìa trường hay không.
+- **Mã**: —
+- **File**: `CLAUDE.md`, `analysis/report/KichBanNghiepVu - Nhom 14.docx`
+- **Tiến độ**: Q đã chốt **56/57** · UC: 41, chưa phân công, chưa đặc tả
+
+## 2026-11-11 00:05 — Mai Văn Khai + Claude — Chốt các ngoại lệ định dạng Word
+
+- **Nội dung**: nhóm đồng ý 4 ngoại lệ khi định dạng lại bản Word kịch bản và ghi vào `CLAUDE.md`, mục "Văn phong và định dạng tài liệu".
+  - Tiêu đề trang bìa được dùng cỡ chữ lớn hơn 13.
+  - Header/footer dùng cỡ 10–11.
+  - Ô bảng giãn dòng gọn (before/after 0, khoảng 1.1).
+  - Spacing after 0 pt.
+  - Gạch đầu dòng không thụt dòng đầu. Đề mục giữ khoảng cách của style.
+- **Mã**: —
+- **File**: `CLAUDE.md`
+- **Tiến độ**: Q đã chốt **56/57** · UC: 41, chưa phân công, chưa đặc tả
+
+## 2026-11-10 23:55 — Mai Văn Khai + Claude — Bỏ emoji trong tài liệu, định dạng lại bản Word kịch bản
+
+- **Nội dung**:
+  - Thay toàn bộ emoji và ký hiệu trạng thái trong tài liệu Markdown bằng chữ, theo nguyên tắc mới trong `CLAUDE.md`.
+    - Cột trạng thái (`use-cases.md`, `report-outline.md`, `nfr.md`, `conclusion.md`, `STATUS.md`): Chưa làm, Đang đặc tả, Đang viết, Chờ review, Đã chốt.
+    - `scenario.md`: bỏ dấu đã chốt sau mã Q trong văn bản. Bảng mục 5 thêm cột **Trạng thái** (Đã chốt / Đề xuất). Ma trận quyền dùng "x", cột bắt buộc dùng "Có". Ô chọn ghi bằng chữ; cột "Đã nhận" ghi "Chưa".
+    - `scenario-review.md`, `progress.md`, handoff, `actors.md`, `question-bank.md`: dấu đã chốt đổi thành "(đã chốt)" hoặc bỏ đi.
+  - Định dạng lại `KichBanNghiepVu - Nhom 14.docx` trên chính file hiện có (giữ nguyên các chỉnh sửa đã làm trong WPS).
+    - Chỉ dùng Times New Roman, cỡ 13 cho thân bài, bảng, đề mục và mục lục.
+    - Đoạn văn thân bài: First line 1.2 cm, Spacing before 6 pt, after 0, Line spacing Multiple 1.3. Gạch đầu dòng và đoạn thụt lề cũng dùng before 6 pt, after 0, Multiple 1.3, nhưng không thụt dòng đầu.
+    - Bỏ ký hiệu; thêm cột Trạng thái ở bảng mục 5, giống `scenario.md`. Nới cột ở 6 bảng để không bị ngắt giữa chữ.
+    - Giữ nguyên cỡ chữ của tiêu đề trang bìa và của header/footer. Ô bảng giữ giãn dòng gọn. Kết quả: 49 trang.
+- **Mã**: —
+- **File**: `analysis/scenario.md`, `analysis/scenario-review.md`, `analysis/use-cases.md`, `analysis/report-outline.md`, `analysis/nfr.md`, `analysis/conclusion.md`, `analysis/actors.md`, `analysis/question-bank.md`, `docs/STATUS.md`, `docs/progress.md`, `docs/handoff/2026-11-10-mai-van-khai-q55-q56-uc-diagram.md`, `.claude/skills/elicit/SKILL.md`, `CLAUDE.md`, `analysis/report/KichBanNghiepVu - Nhom 14.docx`
+- **Tiến độ**: Q đã chốt **56/57** · UC: 41, chưa phân công, chưa đặc tả
+
+## 2026-11-10 — Mai Văn Khai + Claude — Thêm nguyên tắc văn phong và định dạng tài liệu
+
+- **Nội dung**:
+  - Thêm mục **Văn phong và định dạng tài liệu** vào `CLAUDE.md`.
+  - Văn phong trang trọng, chuyên nghiệp. Không dùng icon hay emoji.
+  - Khi xuất `.docx`/`.pdf`: chỉ dùng Times New Roman, cỡ chữ 13. Đoạn văn: First line 1.2 cm, Spacing before 6 pt, Line spacing Multiple 1.3. Đề mục, gạch đầu dòng và ô bảng không thụt đầu dòng.
+  - Bỏ ký hiệu ngôi sao trong `CLAUDE.md` (thay bằng `[chính]`) và ký hiệu trạng thái trong `analysis/uc/_template.md`.
+- **Mã**: —
+- **File**: `CLAUDE.md`, `analysis/uc/_template.md`
+- **Tiến độ**: Q đã chốt **56/57** · UC: 41, chưa phân công, chưa đặc tả
+
+## 2026-11-10 — Mai Văn Khai + Claude — Đưa mẫu đặc tả Use Case của giảng viên vào CLAUDE.md
+
+- **Nội dung**:
+  - Đọc `analysis/references/Mẫu Phân Tích Đặc Tả UseCase.docx` và chép khung vào `CLAUDE.md`, mục mới **Khung đặc tả Use Case**. Thứ tự: Tiêu đề → Quy trình (B1…Bn) → Quy tắc nghiệp vụ → Đặc tả use case (bảng 2 cột: Mô tả, Actor, Tiền/Hậu điều kiện, luồng chính/thay thế/ngoại lệ theo cột Actor | Hệ thống) → Các trạng thái.
+  - Thêm quy tắc viết luồng. Luồng chính đánh số liên tục qua hai cột. Ngoại lệ đánh số `4.1` như trong mẫu. Thay thế đánh số `3a.1`; mẫu để trống phần này nên quy ước này do nhóm tự đặt.
+  - Viết lại `analysis/uc/_template.md` theo đúng khung trên. Các phần FR, Dữ liệu, Câu hỏi còn mở chuyển xuống mục "Bổ sung", chỉ dùng trong file làm việc. Quy tắc nghiệp vụ đổi từ bảng sang gạch đầu dòng `BR-XX.n`, giống mẫu.
+  - Skill `/elicit` bước 4 trỏ tới khung trong `CLAUDE.md`.
+- **Mã**: —
+- **File**: `CLAUDE.md`, `analysis/uc/_template.md`, `.claude/skills/elicit/SKILL.md`
+- **Tiến độ**: Q đã chốt **56/57** · UC: 41, chưa phân công, chưa đặc tả
+
+## 2026-11-10 21:35 — Mai Văn Khai + Claude — Xuất kịch bản nghiệp vụ ra Word để gửi nhóm
+
+- **Nội dung**: chuyển `analysis/scenario.md` sang Word để thành viên đọc.
+  - Định dạng: A4; Times New Roman 13 (bảng 12); giãn dòng 1,3; căn đều; lề trên/dưới 2,5 cm, trái 3 cm, phải 2 cm; header/footer 1,5 cm.
+  - Đánh số mục 1. / 1.1. / 1.1.1.: mục `##` thành cấp 1, GĐ thành cấp 2, đoạn mở đầu in đậm trong mỗi GĐ thành cấp 3.
+  - Có trang bìa, mục lục bấm được, header tên đề tài, footer "Trang x / y". Ký hiệu đã chốt dạng emoji đổi thành dấu tích thường.
+  - Nội dung giữ nguyên, 45 trang.
+- **Mã**: —
+- **File**: `analysis/report/KichBanNghiepVu - Nhom 14.docx` (mới)
+- **Tiến độ**: Q đã chốt **56/57** · UC: 41, chưa phân công, chưa đặc tả
+
+## 2026-11-10 — Mai Văn Khai + Claude — Rà soát quan hệ Use Case: «include» Đăng nhập, «extend», tách UC-03
+
+- **Nội dung**:
+  - Xóa 6 sơ đồ PlantUML phụ (`UC-A0`, `UC-N1…N5`) và `_common.iuml`.
+  - Theo quyết định của nhóm, mọi UC do người dùng đã đăng nhập thực hiện đều «include» **UC-03 Đăng nhập**, tổng **36 include**. Không include: UC-01, UC-02 (Khách đăng ký), UC-12 (Khách tìm kiếm không cần đăng nhập), UC-34 (chỉ Bộ hẹn giờ). UC-21 và UC-22 có include; nhánh do Bộ hẹn giờ kích hoạt ghi chú trong đặc tả.
+  - **Tách UC-03** thành UC-03 *Đăng nhập* (Must, S) và **UC-41** *Quản lý tài khoản cá nhân & thông báo* (Should, S), để «include» chỉ bắt buộc phần đăng nhập. Tổng 41 UC: 23 Must · 8 Should · 10 Could.
+  - Thêm 3 «extend»: UC-13 → UC-12 (gửi lời mời từ trang hồ sơ NCC), UC-30 → UC-29 (điều chỉnh trên lưới thực đơn tuần), UC-07 → UC-39 (khiếu nại không thống nhất thì gửi yêu cầu hỗ trợ).
+  - Rà 8 generalization giữa actor: giữ nguyên, ghi lý do từng quan hệ. Ghi thêm các quan hệ đã xét nhưng không thêm, kèm lý do (`use-case-diagram.md` mục 2.2–2.3).
+  - Script vẽ «include» / «extend» theo ký hiệu VP: nét đứt, mũi tên mở, có nhãn. Include gom vào 2 trục và một mũi tên chung vào UC-03.
+- **Mã**: UC-03, UC-41 (mới), UC-07, UC-12, UC-13, UC-29, UC-30, UC-39 · ADR-003, ADR-005
+- **File**: `analysis/use-case-diagram.md`, `analysis/use-case-diagrams/gen_uc_overview.py`, `UC-00-tong-quat.svg/.png`, 6 sơ đồ PlantUML + `_common.iuml` (xóa), `analysis/use-cases.md`, `analysis/actors.md`, `analysis/conclusion.md`, `analysis/scenario.md` (mục 3), `docs/decisions/003-*.md`, `004-*.md`, `005-*.md`, `CLAUDE.md`, `docs/STATUS.md`
+- **Tiến độ**: Q đã chốt **56/57** · UC: **41** (5 nhóm), chưa phân công, chưa đặc tả · Sơ đồ UC tổng quát: xong (chờ review)
+
+## 2026-11-10 — Mai Văn Khai + Claude — Vẽ lại sơ đồ Use Case tổng quát theo mẫu Visual Paradigm
+
+- **Nội dung**:
+  - Bản PlantUML chưa đúng ý nhóm, nên vẽ lại sơ đồ tổng quát theo mẫu `analysis/references/mau-usecase.svg`:
+    - style: Helvetica 12px, ovan trắng viền đen, actor đầu `#7acff5`, boundary tiêu đề đậm, generalization tam giác rỗng;
+    - khổ A4 ngang;
+    - actor doanh nghiệp và nhân viên bên trái; NCC, quản trị, Bộ hẹn giờ bên phải;
+    - có đủ 8 quan hệ kế thừa, *Người dùng* đặt dưới cùng ở giữa.
+  - Sơ đồ do script `gen_uc_overview.py` sinh ra, script đọc bảng UC/actor từ `use-case-diagram.md` mục 3. Nội dung giữ nguyên: 40 UC, 10 actor, 54 association.
+  - Bố cục 3 cột: cột trái chứa UC chỉ nối phía doanh nghiệp, cột giữa chứa UC dùng chung hai phía (lệch nửa hàng), cột phải chứa UC chỉ nối phía NCC. Nhờ vậy dây ngang không cắt ovan. Đã rà theo `Common-mistakes-draw-UseCase-diagrams.md`; không dùng «include» "Đăng nhập" như trong mẫu.
+  - Xóa `UC-00-tong-quat.puml`. Các sơ đồ phụ PlantUML (`UC-A0`, `UC-N1…N5`) chưa theo style mẫu, chờ nhóm quyết định.
+- **Mã**: ADR-005 (cập nhật) · UC-01 → UC-40
+- **File**: `analysis/use-case-diagrams/gen_uc_overview.py` (mới), `UC-00-tong-quat.svg/.png` (sinh lại), `UC-00-tong-quat.puml` (xóa), `analysis/use-case-diagram.md`, `analysis/report-outline.md`, `docs/decisions/005-plantuml-use-case-activity.md`, `CLAUDE.md`, `docs/STATUS.md`
+- **Tiến độ**: Q đã chốt **56/57** · UC: 40, chưa phân công, chưa đặc tả · Sơ đồ UC tổng quát: xong (chờ review)
+
+## 2026-11-10 — Mai Văn Khai + Claude — ADR-005: vẽ sơ đồ Use Case bằng PlantUML
+
+- **Nội dung**:
+  - ADR-005: sơ đồ **Use Case** và **Activity** do Claude vẽ bằng PlantUML (`.puml` → `.png` + `.svg`). Sequence, Class, ERD vẫn dùng VP (ADR-002).
+  - Đã vẽ 7 sơ đồ Use Case trong `analysis/use-case-diagrams/`: tổng quát (40 UC, 54 association, 5 package), phân cấp tác nhân (8 generalization), 5 sơ đồ theo nhóm UC. Đã rà ảnh theo `Common-mistakes-draw-UseCase-diagrams.md`.
+  - Sơ đồ tổng quát: mỗi package chia 2 cột (UC dùng chung hai phía để ở cột phải); phân cấp tác nhân tách ra sơ đồ riêng cho đỡ dây chéo. Giới hạn còn lại ghi ở `use-case-diagram.md` mục 4.
+  - Template Activity chuyển sang PlantUML (có khung mẫu swimlane, if, fork). **Chưa vẽ Activity**, chờ đặc tả UC.
+- **Mã**: ADR-005, ADR-002 · UC-01 → UC-40
+- **File**: `analysis/use-case-diagrams/` (mới: `_common.iuml`, 7 `.puml`, 7 `.png`, 7 `.svg`), `analysis/use-case-diagram.md`, `analysis/report-outline.md`, `analysis/actors.md`, `design/activity/_template.md`, `docs/decisions/005-plantuml-use-case-activity.md` (mới), `docs/decisions/002-visual-paradigm-diagrams.md`, `CLAUDE.md`, `docs/STATUS.md`
+- **Tiến độ**: Q đã chốt **56/57** · UC: 40 (5 nhóm), chưa phân công, chưa đặc tả · Sơ đồ UC: 7/7 (chờ team review)
+
+## 2026-11-10 — Mai Văn Khai + Claude — Quy ước đọc tài liệu lỗi khi vẽ Use Case
+
+- **Nội dung**: thêm vào `CLAUDE.md` (mục Quy ước → Diagram): trước khi soạn mô tả hoặc vẽ sơ đồ Use Case phải đọc `analysis/references/Common-mistakes-draw-UseCase-diagrams.md` và rà theo các lỗi trong đó.
+- **Mã**: ADR-002
+- **File**: `CLAUDE.md`, `docs/progress.md`
+- **Tiến độ**: Q đã chốt **56/57** · UC: 40 (5 nhóm), chưa phân công, chưa đặc tả
+
+## 2026-11-10 — Mai Văn Khai + Claude — Handoff phiên Q-55/Q-56, sang nhánh `uc-spec`
+
+- **Nội dung**: tạo handoff cho phiên chiều 10/11. Ghi nhận nhánh `khai/setup-analysis-phase` đã merge vào `main` (PR #2); bước C (đặc tả UC) bắt đầu trên nhánh `uc-spec`.
+- **Mã**: Q-55, Q-56, Q-57 · ADR-004
+- **File**: `docs/handoff/2026-11-10-mai-van-khai-q55-q56-uc-diagram.md` (mới), `docs/STATUS.md`
+- **Tiến độ**: Q đã chốt **56/57** · UC: 40 (5 nhóm), chưa phân công, chưa đặc tả
+
 ## 2026-11-10 — Mai Văn Khai + Claude — Q-55, Q-56, mô tả sơ đồ Use Case, đề xuất ADR-004
 
 - **Nội dung**:
@@ -11,7 +294,7 @@
   - **Q-57 (đề xuất, chưa chốt)**: vai trò vận hành quầy phát suất chưa có trong `actors.md`.
   - Mô tả sơ đồ Use Case tổng quát cho VP: 10 actor (có actor ngoài *Bộ hẹn giờ* thay cho "Hệ thống"), 8 generalization, 5 package, 40 UC, 54 association, không dùng include/extend.
   - ADR-004 tech stack ở trạng thái **Đề xuất** (Spring Boot 3 + Thymeleaf + MySQL 8 + Maven), kèm 4 câu hỏi cho buổi họp.
-- **Mã**: Q-55 ✅ · Q-56 ✅ · Q-57 · Q-37 · ADR-004 · UC-01 → UC-40
+- **Mã**: Q-55 (đã chốt) · Q-56 (đã chốt) · Q-57 · Q-37 · ADR-004 · UC-01 → UC-40
 - **File**: `analysis/scenario.md` (GĐ8, GĐ10, GĐ11, mục 5), `analysis/scenario-narrative.md` (§9, §14), `analysis/use-case-diagram.md` (mới), `analysis/actors.md`, `analysis/report-outline.md`, `docs/decisions/004-tech-stack.md` (mới), `CLAUDE.md`, `docs/STATUS.md`
 - **Tiến độ**: Q đã chốt **56/57** · UC: 40 (5 nhóm), chưa phân công, chưa đặc tả
 
@@ -30,7 +313,7 @@
   - Bảng kê **chu kỳ Ngày** tạo khi đơn `COMPLETED` bất kể ai làm (A xác nhận hoặc F đánh dấu Hoàn thành), hoặc khi đơn `CANCELLED` có số suất tính tiền. Trước đây chỉ tạo khi A xác nhận, nên bị sót 2 trường hợp.
   - NFR-03 sửa theo Q-36 (bảng kê trễ 1 ngày) và Q-54. Điền NFR-04 (hiệu năng: đặt món ≤ 2 s với ≥ 100 người dùng, chốt đơn ≤ 1 phút, quét QR ≤ 1 s, xuất file ≤ 10 s) và NFR-05 (khả dụng 06:00–22:00, sao lưu hằng ngày, chạy bù, danh sách phát suất dự phòng).
   - Bảng trạng thái hợp đồng chỉ còn ở GĐ5, thêm cột "Chuyển sang" (gồm `TERMINATING` → `ACTIVE` khi rút lại thông báo, Q-32). Bỏ bảng lặp ở GĐ14.
-- **Mã**: Q-54 ✅ · NFR-03, NFR-04, NFR-05 · UC-21, UC-22, UC-31, UC-37, UC-38
+- **Mã**: Q-54 (đã chốt) · NFR-03, NFR-04, NFR-05 · UC-21, UC-22, UC-31, UC-37, UC-38
 - **File**: `analysis/scenario.md` (GĐ5, GĐ12, GĐ14, mục 5), `analysis/nfr.md`, `analysis/scenario-narrative.md` (§13), `docs/STATUS.md`
 - **Tiến độ**: Q đã chốt **54/54** · UC: 40 (5 nhóm, có mức ưu tiên), chưa phân công
 
@@ -43,7 +326,7 @@
   - Phiên bản bảng giá đổi cơ cấu chỉ áp dụng cho ngày chưa mở đặt món; các tuần đã khởi tạo tự cập nhật cơ cấu.
   - Ngày đặc biệt dùng được mọi gói trong bảng giá, kể cả gói chưa gắn thực đơn phục vụ. Chép món sang khách khác (Q-38) khớp tốt hơn vì gói chép từ cùng gói mẫu.
   - UC-28 đổi thành "Thiết lập gói suất mẫu & cơ cấu suất", actor NCC Quản lý (Bếp soạn giúp), **giữ ở nhóm 4**; chuyển từ GĐ7 sang GĐ2.
-- **Mã**: Q-53 ✅ (sửa Q-21) · UC-16, UC-17, UC-27, UC-28, UC-29, UC-30
+- **Mã**: Q-53 (đã chốt, sửa Q-21) · UC-16, UC-17, UC-27, UC-28, UC-29, UC-30
 - **File**: `analysis/scenario.md` (mục 3, GĐ2, GĐ4, GĐ7, GĐ8, mục 5), `analysis/use-cases.md`, `analysis/actors.md`, `analysis/glossary.md`, `analysis/scenario-narrative.md` (§3, §8, §9), `CLAUDE.md`
 - **Tiến độ**: Q đã chốt **53/53**
 
@@ -53,7 +336,7 @@
   - Ca không còn trường "ngày phục vụ trong tuần". Ngày phục vụ của ca = hợp các ngày áp dụng của các thực đơn phục vụ trong ca.
   - Chỉ còn một ràng buộc: ngày áp dụng của thực đơn phục vụ ⊆ phạm vi hợp đồng. Bỏ ràng buộc "mỗi ngày của ca phải có ít nhất 1 thực đơn phục vụ".
   - Q-41 (lồng nhau 3 cấp) được thay bằng Q-52.
-- **Mã**: Q-52 ✅ (thay Q-41) · UC-26, UC-27
+- **Mã**: Q-52 (đã chốt, thay Q-41) · UC-26, UC-27
 - **File**: `analysis/scenario.md` (GĐ7, mục 5), `analysis/use-cases.md` (UC-26), `analysis/scenario-narrative.md`, `analysis/scenario-review.md`, `docs/STATUS.md`
 - **Tiến độ**: Q đã chốt **52/52** · Đang đánh giá lại: nơi khai cơ cấu suất (Q-21)
 
@@ -101,9 +384,9 @@
   - Giữ: hủy yêu cầu đang chờ, đặt nhiều ngày cùng lúc, hạn chót đơn bổ sung 60 phút.
   - Bỏ: chỉ số vận hành của NCC (kể cả khỏi bộ sắp xếp tìm kiếm và căn cứ xử lý vi phạm), thông tin dị ứng / đánh dấu chay của món.
   - Kịch bản không còn nhãn [ĐX] nào.
-- **Mã**: Q-45 ✅, Q-49 ✅ · UC-03, UC-04, UC-05, UC-06, UC-07, UC-09, UC-30
+- **Mã**: Q-45 (đã chốt), Q-49 (đã chốt) · UC-03, UC-04, UC-05, UC-06, UC-07, UC-09, UC-30
 - **File**: `analysis/scenario.md`, `analysis/scenario-review.md`, `docs/STATUS.md`
-- **Tiến độ**: Q đã chốt **51/51** ✅ · UC: 36 (nháp) · **Kịch bản hoàn tất, sẵn sàng đặc tả UC**
+- **Tiến độ**: Q đã chốt **51/51** · UC: 36 (nháp) · **Kịch bản hoàn tất, sẵn sàng đặc tả UC**
 
 ## 2026-10-25 16:11 — Mai Văn Khai + Claude — Chốt nhóm B (trừ Q-45)
 
@@ -116,7 +399,7 @@
   - Nhân viên luôn không thấy giá.
   - Ca 0 suất: chỉ thông báo, không tạo đơn.
   - Khiếu nại treo: không xử lý ở giai đoạn 1.
-- **Mã**: Q-40 → Q-44 ✅, Q-46 → Q-48 ✅ · UC-01, UC-02, UC-09, UC-15, UC-16, UC-19 → UC-22, UC-24
+- **Mã**: Q-40 → Q-44 (đã chốt), Q-46 → Q-48 (đã chốt) · UC-01, UC-02, UC-09, UC-15, UC-16, UC-19 → UC-22, UC-24
 - **File**: `analysis/scenario.md` (mục 4, GĐ1, GĐ2, GĐ4, GĐ7, GĐ10, GĐ11, mục 5), `analysis/glossary.md`, `analysis/scenario-review.md`, `docs/STATUS.md`
 - **Tiến độ**: Q đã chốt **49/51** · Còn: Q-45, Q-49
 
@@ -130,7 +413,7 @@
   - Báo cáo xem trên màn hình và xuất Excel.
   - Quy tắc: số liệu báo cáo khớp với bảng kê. Báo cáo chi phí theo nhân viên có thêm các dòng chênh lệch (suất bổ sung, giao nhận, hủy đột xuất).
   - Thêm module `report`.
-- **Mã**: Q-39 ✅ · UC-34, UC-35, UC-36 (mới)
+- **Mã**: Q-39 (đã chốt) · UC-34, UC-35, UC-36 (mới)
 - **File**: `analysis/scenario.md` (GĐ15, mục 3, mục 5), `analysis/use-cases.md`, `analysis/scenario-review.md`, `CLAUDE.md`, `design/architecture.md`, `docs/STATUS.md`
 - **Tiến độ**: Q đã chốt **41/51** · Còn: Q-40 → Q-49 · UC: 36 (nháp)
 
@@ -142,7 +425,7 @@
   - Thêm **hủy phục vụ đột xuất** (UC-33): đơn `CANCELLED` kèm số suất vẫn tính tiền.
   - Thêm chức năng **chép thực đơn tuần** sang hợp đồng khác.
   - Sửa số liệu bảng kê tháng 10 theo kết quả khiếu nại ngày 28/10 (48 → 45 suất), tổng mới **49.942.000đ**.
-- **Mã**: Q-35 ✅, Q-36 ✅, Q-37 ✅, Q-38 ✅ · UC-12, UC-18, UC-23, UC-33 (mới)
+- **Mã**: Q-35 (đã chốt), Q-36 (đã chốt), Q-37 (đã chốt), Q-38 (đã chốt) · UC-12, UC-18, UC-23, UC-33 (mới)
 - **File**: `analysis/scenario.md` (GĐ5, GĐ8, GĐ10, GĐ11, GĐ12, mục 3, mục 5), `analysis/use-cases.md`, `analysis/glossary.md`, `analysis/scenario-review.md`, `docs/STATUS.md`
 - **Tiến độ**: Q đã chốt **40/51** · Còn: Q-39 → Q-49 · UC: 33 (nháp)
 
@@ -151,7 +434,7 @@
 - **Nội dung**:
   - Chốt vai trò Trưởng bộ phận: đặt hộ và xem danh sách phát suất cho phòng ban mình phụ trách.
   - Chốt quy tắc chống nhận hộ.
-- **Mã**: Q-50 ✅, Q-51 ✅ · UC-31, UC-32
+- **Mã**: Q-50 (đã chốt), Q-51 (đã chốt) · UC-31, UC-32
 - **File**: `analysis/scenario.md` (GĐ9, GĐ11, mục 5), `analysis/actors.md`, `docs/STATUS.md`
 - **Tiến độ**: Q đã chốt **36/51** · Còn: Q-35 → Q-49
 
@@ -169,7 +452,7 @@
   - Chỉ nhân viên có tài khoản mới có mã QR của lượt đặt.
   - Nhân viên không có tài khoản (đặt hộ, thử việc) xác nhận nhận suất bằng tra cứu mã NV / họ tên và tick tại quầy. Hệ thống ghi người tick.
   - Bỏ phương án phiếu in và QR trên thẻ nhân viên.
-- **Mã**: Q-34 ✅ (sửa), Q-51 (sửa) · UC-32
+- **Mã**: Q-34 (đã chốt, sửa), Q-51 (sửa) · UC-32
 - **File**: `analysis/scenario.md` (GĐ11, mục 5), `analysis/actors.md`, `analysis/glossary.md`, `analysis/use-cases.md`, `analysis/scenario-review.md`
 - **Tiến độ**: Q đã chốt **34/51** · Còn: Q-35 → Q-51
 
@@ -180,7 +463,7 @@
   - Quầy phát quét mã thì hệ thống tự đánh dấu đã nhận (xanh / đỏ / vàng).
   - Bỏ phương án QR cố định tại quầy.
   - Cập nhật quy tắc chống nhận hộ (Q-51): mã ngẫu nhiên có ký số, chỉ hợp lệ đúng ngày và ca, quét một lần, đối chiếu họ tên và mã NV.
-- **Mã**: Q-34 ✅ (sửa), Q-51 (sửa, chờ xác nhận) · UC-32
+- **Mã**: Q-34 (đã chốt, sửa), Q-51 (sửa, chờ xác nhận) · UC-32
 - **File**: `analysis/scenario.md` (GĐ11, mục 5), `analysis/use-cases.md`, `analysis/actors.md`, `analysis/glossary.md`, `analysis/scenario-review.md`
 - **Tiến độ**: Q đã chốt **34/51** · Còn: Q-35 → Q-51
 
@@ -192,7 +475,7 @@
   - Nhân viên tự quét QR tại quầy để nhận suất: màn hình xanh / đỏ / vàng; người không có tài khoản thì được tick.
   - NCC xem danh sách phát suất để dán nhãn tên lên từng suất.
   - Đề xuất quy tắc chống nhận hộ (Q-51).
-- **Mã**: Q-34 ✅ (mở rộng), Q-50, Q-51 (mới, chờ xác nhận) · UC-31, UC-32
+- **Mã**: Q-34 (đã chốt, mở rộng), Q-50, Q-51 (mới, chờ xác nhận) · UC-31, UC-32
 - **File**: `analysis/scenario.md` (GĐ6, GĐ9, GĐ11, mục 5), `analysis/use-cases.md`, `analysis/actors.md`, `analysis/glossary.md`, `analysis/scenario-review.md`, `docs/STATUS.md`
 - **Tiến độ**: Q đã chốt **34/51** · Còn: Q-35 → Q-51
 
@@ -204,7 +487,7 @@
   - Email nhân viên không bắt buộc: công nhân không có email vẫn có hồ sơ để được đặt hộ.
   - Admin đặt hộ theo từng người (trên màn hình hoặc import Excel), hệ thống ghi người đặt.
   - Danh sách phát suất kèm xác nhận từng người đã nhận (tick, đề xuất thêm quét QR). Việc này không ảnh hưởng tiền phải trả.
-- **Mã**: Q-33 ✅, Q-34 ✅ · UC-04 (mở rộng), UC-30, UC-31, UC-32 (mới)
+- **Mã**: Q-33 (đã chốt), Q-34 (đã chốt) · UC-04 (mở rộng), UC-30, UC-31, UC-32 (mới)
 - **File**: `analysis/scenario.md` (GĐ1, GĐ6, GĐ9, GĐ11, mục 3, mục 5), `analysis/use-cases.md`, `analysis/actors.md`, `analysis/glossary.md`, `analysis/scenario-review.md`, `docs/STATUS.md`
 - **Tiến độ**: Q đã chốt **34/49** · Còn: Q-35 → Q-49 · UC: 32 (nháp)
 
@@ -218,7 +501,7 @@
     - 5 giả định nhỏ (Q-49).
   - Thêm 7 NFR về rủi ro kỹ thuật (NFR-06 → NFR-12).
   - Dọn tài liệu: nhãn [ĐX] trên các mục đã chốt, tiêu đề GĐ3, thực đơn tuần chọn theo hợp đồng thay vì theo bếp.
-- **Mã**: Q-30 ✅, Q-31 ✅, Q-32 ✅, Q-33 → Q-49 (mới, mở) · NFR-06 → NFR-12
+- **Mã**: Q-30 (đã chốt), Q-31 (đã chốt), Q-32 (đã chốt), Q-33 → Q-49 (mới, mở) · NFR-06 → NFR-12
 - **File**: `analysis/scenario.md`, `analysis/scenario-review.md` (mới), `analysis/nfr.md`, `docs/STATUS.md`
 - **Tiến độ**: Q đã chốt **32/49** · Còn: Q-33 → Q-49
 
@@ -230,7 +513,7 @@
   - Thêm **yêu cầu hỗ trợ** (UC-29), trao đổi theo luồng tin nhắn với quản trị.
   - Xử lý vi phạm 3 mức do quản trị quyết định thủ công, gỡ được. Khi tạm khóa, hợp đồng đang hiệu lực vẫn vận hành.
   - Đưa 3 giả định nhỏ thành Q-30, Q-31, Q-32.
-- **Mã**: Q-03 ✅, Q-15 ✅, Q-28 ✅, Q-29 ✅, Q-30 → Q-32 (giả định) · UC-06, UC-22, UC-23, UC-29 (mới)
+- **Mã**: Q-03 (đã chốt), Q-15 (đã chốt), Q-28 (đã chốt), Q-29 (đã chốt), Q-30 → Q-32 (giả định) · UC-06, UC-22, UC-23, UC-29 (mới)
 - **File**: `analysis/scenario.md` (GĐ11–GĐ13, mục 3, mục 5), `analysis/use-cases.md`, `analysis/actors.md`, `analysis/glossary.md`, `docs/STATUS.md`
 - **Tiến độ**: Q đã chốt **29/32** · Còn: Q-30, Q-31, Q-32 · UC: 29 (nháp)
 
@@ -240,7 +523,7 @@
   - Hợp đồng tạo từ mẫu: Phần A dữ liệu có cấu trúc, gồm thêm người đại diện, loại bữa, số ngày báo trước khi chấm dứt; Phần B là 10 điều khoản văn bản sửa được. PDF không in bảng giá.
   - Gia hạn thủ công bằng phụ lục. Hết hạn thì quan hệ hợp tác vẫn còn, có thể lập hợp đồng mới.
   - Chấm dứt trước hạn: thỏa thuận hoặc đơn phương có báo trước; thêm trạng thái `TERMINATING`.
-- **Mã**: Q-02 ✅, Q-04 ✅ · UC-12, UC-13, UC-14
+- **Mã**: Q-02 (đã chốt), Q-04 (đã chốt) · UC-12, UC-13, UC-14
 - **File**: `analysis/scenario.md` (GĐ5, GĐ14, mục 5), `analysis/glossary.md`, `docs/STATUS.md`
 - **Tiến độ**: Q đã chốt **25/27** · Còn: Q-03, Q-15
 
@@ -249,7 +532,7 @@
 - **Nội dung**:
   - Chốt phương án kết nối hai chiều.
   - Bỏ mọi mốc thời hạn của lời mời, yêu cầu kết nối và link đăng ký (trước đây 7 ngày, 14 ngày, 30 ngày). Thay trạng thái `EXPIRED` bằng `CANCELLED`: bên gửi được hủy yêu cầu đang chờ.
-- **Mã**: Q-27 ✅ · UC-08, UC-25, UC-28
+- **Mã**: Q-27 (đã chốt) · UC-08, UC-25, UC-28
 - **File**: `analysis/scenario.md` (GĐ3, mục 5), `docs/STATUS.md`
 - **Tiến độ**: Q đã chốt **23/27** · Còn: Q-02, Q-03, Q-04, Q-15
 
@@ -270,7 +553,7 @@
   - Giấy ATTP là file đính kèm tùy chọn, chỉ tăng uy tín. Bỏ quy tắc tự ẩn NCC khi giấy hết hạn. Xác minh NCC dựa trên MST và đăng ký kinh doanh.
   - Đề xuất mới: NCC gửi bảng giá trực tiếp cho doanh nghiệp khi không có lời mời (Q-27).
   - Gỡ dòng tham chiếu tới file UC-10/UC-11 chưa tồn tại.
-- **Mã**: Q-05 ✅, Q-07 ✅ (sửa), Q-16 ✅ (sửa), Q-26 ✅ (mới), Q-27 (mới) · UC-02, UC-05, UC-08, UC-10, UC-25
+- **Mã**: Q-05 (đã chốt), Q-07 (đã chốt, sửa), Q-16 (đã chốt, sửa), Q-26 (đã chốt, mới), Q-27 (mới) · UC-02, UC-05, UC-08, UC-10, UC-25
 - **File**: `analysis/scenario.md` (GĐ1–GĐ3, GĐ5, GĐ13, mục 5), `analysis/question-bank.md`, `docs/STATUS.md`
 - **Tiến độ**: Q đã chốt **22/27** · Còn: Q-02, Q-03, Q-04, Q-15, Q-27
 
@@ -281,7 +564,7 @@
   - NCC phải được xác minh mới hiện trên trang tìm kiếm; bổ sung bộ lọc tìm kiếm.
   - NCC chấp nhận hoặc từ chối lời mời trên hệ thống.
   - Thêm quy tắc ghi nhật ký tiến độ.
-- **Mã**: Q-01 ✅, Q-07 ✅, Q-08 ✅ · UC-02, UC-05, UC-07, UC-25, UC-26
+- **Mã**: Q-01 (đã chốt), Q-07 (đã chốt), Q-08 (đã chốt) · UC-02, UC-05, UC-07, UC-25, UC-26
 - **File**: `analysis/scenario.md` (GĐ1–GĐ3, mục 5), `docs/STATUS.md`, `CLAUDE.md`, `docs/progress.md`
 - **Tiến độ**: Q đã chốt **20/25** · Còn: Q-02, Q-03, Q-04, Q-05, Q-15 · UC: 27 (nháp, chưa đặc tả)
 
@@ -292,5 +575,5 @@
   - ADR-001 Multi-tenant SaaS, ADR-002 Visual Paradigm.
   - Kịch bản hoàn chỉnh `analysis/scenario.md` (14 giai đoạn).
   - Đã chốt: bảng giá theo gói và cơ cấu cam kết; địa chỉ giao và chu kỳ thanh toán nằm trong hợp đồng; phụ lục hợp đồng; đơn bổ sung suất ăn; ngày không phục vụ.
-- **Mã**: Q-06, Q-09 → Q-14, Q-16 → Q-25 ✅
+- **Mã**: Q-06, Q-09 → Q-14, Q-16 → Q-25 (đã chốt)
 - **Tiến độ**: Q đã chốt **17/25** · UC: 27 (nháp)

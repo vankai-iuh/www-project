@@ -27,7 +27,7 @@ Dưới đây là tổng hợp các lỗi và sai lầm thường gặp nhất k
 * **Vẽ ngược chiều mũi tên `<<extend>>`:** Mũi tên nét đứt phải trỏ từ **Extending Use Case \\(\rightarrow\\) Base Use Case** (chức năng tùy chọn/rẽ nhánh chèn vào Base Use Case).
 * **Dùng sai quan hệ Association:** Vẽ đường nối Association giữa các Use Case với nhau (Association chỉ được dùng để kết nối giữa Actor và Use Case).
 * **Nối trực tiếp Use Case con với Actor:** Trong quan hệ kế thừa (Generalization), nối trực tiếp Use Case con với biểu tượng Actor thay vì để Use Case con kế thừa từ Use Case cha.
-* **Lạm dụng `<<include>>` / `<<extend>>` để chẻ nhỏ chức năng:** Phân rã một Use Case thành nhiều Use Case quá nhỏ khiến từng Use Case đơn lẻ không còn mang lại giá trị độc lập.
+<!-- * **Lạm dụng `<<include>>` / `<<extend>>` để chẻ nhỏ chức năng:** Phân rã một Use Case thành nhiều Use Case quá nhỏ khiến từng Use Case đơn lẻ không còn mang lại giá trị độc lập. -->
 
 ---
 
