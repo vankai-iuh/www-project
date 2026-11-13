@@ -2,7 +2,7 @@
 
 - **Ngày**: 2026-10-24
 - **Người quyết định**: Nhóm 14
-- **Trạng thái**: Đã chốt (thay thế quy ước Mermaid trước đó)
+- **Trạng thái**: Đã chốt (thay thế quy ước Mermaid trước đó). **Sửa một phần bởi ADR-005 (2026-11-10)**: sơ đồ Use Case và Activity chuyển sang PlantUML; ADR này còn áp dụng cho Sequence, Class, ERD, kiến trúc.
 
 ## Bối cảnh
 
