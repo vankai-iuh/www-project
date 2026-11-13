@@ -10,29 +10,33 @@ Nền tảng kết nối **Doanh nghiệp** với **Nhà cung cấp suất ăn c
 - Báo cáo nộp: `analysis/report/DacTaHeThong - Nhom 14.docx` (mẫu gốc ở `analysis/references/`). Dàn ý và nguồn từng mục: `analysis/report-outline.md` (đọc file này, không mở .docx).
 - Kịch bản nghiệp vụ hoàn chỉnh: [analysis/scenario.md](analysis/scenario.md) (bản research gốc: `analysis/research/System specification scenario.md`)
 
-### Tác nhân (actors)
+### Tác nhân (actors) giai đoạn 1 (ADR-006)
 
 | Tác nhân | Vai trò chính |
 |---|---|
 | Khách (Guest) | Tìm kiếm & xem hồ sơ NCC công khai, đăng ký tài khoản |
-| Doanh nghiệp (Admin/HR) | Đăng ký tài khoản công ty, tìm NCC, gửi lời mời hợp tác, xác nhận bảng giá & hợp đồng, tạo/import tài khoản nhân viên, nhận món & thanh toán |
-| Nhân viên doanh nghiệp | Xem thực đơn, đăng ký suất ăn trong thời gian mở ca |
-| Nhà cung cấp (NCC) | Quản lý món/định lượng, bảng giá, tạo hợp đồng (PDF + email), thiết lập ca, cơ cấu phần, thực đơn tuần, giao món |
-| Quản trị nền tảng | Hỗ trợ, cảnh báo / vô hiệu hóa NCC vi phạm |
+| Doanh nghiệp (Admin DN) | Đăng ký tài khoản công ty, tìm NCC, gửi lời mời hợp tác, xác nhận bảng giá & hợp đồng, tạo tài khoản nhân viên (từng người), nhận món & thanh toán, chấm dứt hợp đồng |
+| Nhân viên doanh nghiệp | Xem thực đơn, tự đặt suất ăn trong thời gian mở ca (phải có email) |
+| Nhà cung cấp (NCC) | **Một tài khoản Admin NCC** làm mọi chức năng: hồ sơ, ngân hàng món, gói suất, bảng giá, hợp đồng (PDF + email), ca, thực đơn tuần, giao món, ghi nhận thanh toán |
+| Quản trị nền tảng (Admin hệ thống) | Xác minh NCC, khóa / mở khóa doanh nghiệp (UC-42) |
+
+Bộ hẹn giờ là actor hệ thống (chốt đơn, chuyển trạng thái bảng giá và hợp đồng, tạo bảng kê). Vai trò giai đoạn 2: Trưởng bộ phận, nhân viên NCC có phân quyền (Bếp, Giao hàng), nhân viên quầy phát suất.
 
 ### Thuật ngữ cốt lõi (dùng thống nhất trong mọi tài liệu và code)
 
-- **Ngân hàng món ăn**: danh mục món của NCC, mỗi món có mã (vd `M01`) và **định lượng** nguyên liệu.
+- **Ngân hàng món ăn**: danh mục món của NCC, mỗi món có mã (vd `M01`) và thuộc một hoặc nhiều **nhóm món**. Danh mục nguyên liệu và **định lượng** của món thuộc giai đoạn 2 (Q-42).
+- **Nhóm món**: danh mục phân loại món do NCC quản lý (vd Món mặn, Món chay, Cơm, Canh, Xào, Tráng miệng), dùng để lọc món khi điền thực đơn tuần (Q-58). **Loại món** là vai trò của một nhóm món trong phần: **Món chính** hoặc **Món phụ**; loại món không quyết định việc chọn món, chỉ dùng để hiển thị, ghi dòng đơn theo món chính và ẩn phần khi không còn món chính (Q-74). Thuật ngữ theo mô hình tham khảo CaterSoft.
 - **Ca ăn**: sáng/trưa/chiều/tối…, có giờ mở–đóng đặt món (khóa = chốt số lượng).
 - **Thực đơn phục vụ**: một gói suất ăn trong ca, có giá/phần (vd Suất thường 35.000đ).
-- **Cơ cấu suất** = **Cơ cấu phần** (vd Phần mặn, Phần chay) → gồm các **Nhóm món** (chính/phụ) → gồm các **Cơ cấu món** (mỗi cơ cấu món = 1 dòng/slot trên thực đơn tuần, có **loại món**). Khai **một lần trong gói suất** (Q-53), thực đơn phục vụ chỉ dùng lại. Cơ cấu dùng để ràng buộc lựa chọn khi nhân viên đặt món, qua thuộc tính "số món được chọn" của nhóm món (Q-11).
-- **Thực đơn tuần**: khởi tạo bằng cách chép khung cấu trúc ca/cơ cấu sang tuần mới, sau đó điền món vào từng slot.
+- **Cơ cấu suất** = các **Cơ cấu phần** (vd Phần mặn, Phần chay) → mỗi phần gồm các **yêu cầu nhóm món** (nhóm món + loại Món chính/Món phụ + số lượng chọn; đúng một nhóm Món chính mỗi phần) → mỗi yêu cầu gồm các **Cơ cấu món**. Cơ cấu món là mục trong **danh mục cơ cấu món** của NCC (vd "Món mặn 1"), thuộc đúng một nhóm món; mỗi cơ cấu món trong phần = 1 dòng trên thực đơn tuần, chỉ nhận món thuộc nhóm món đó (Q-58). Khai **một lần trong gói suất** (Q-53), thực đơn phục vụ chỉ dùng lại. **Số lượng chọn** n có ở mọi nhóm món, cả Món chính lẫn Món phụ, mặc định 1, với 1 ≤ n ≤ số cơ cấu món của nhóm: nhỏ hơn thì nhân viên chọn từ 1 tới n món (bắt buộc ít nhất 1), bằng thì cả nhóm đi kèm (Q-11, Q-74). Mỗi dòng nhận diện bằng cặp (mã gói, cơ cấu món), dùng khi tự cập nhật cơ cấu (Q-53) và chép thực đơn (Q-38, giai đoạn 2).
+- **Thực đơn tuần**: khởi tạo bằng cách chép khung cấu trúc ca/cơ cấu sang tuần mới, sau đó điền món vào từng dòng (cơ cấu món).
 - **Bảng giá (có phiên bản)**: tính theo **gói suất** = cơ cấu suất + đơn giá (Q-06, Q-21, Q-53); đổi cơ cấu = phiên bản mới. Giá gắn với cơ cấu, không gắn với món; ngày có cấu trúc khác dùng gói khác. Chỉ có hiệu lực khi Doanh nghiệp xác nhận; áp theo ngày phục vụ (Q-18); đơn đã chốt giữ giá cũ.
-- **Hợp đồng**: chứa **địa chỉ giao hàng** (mặc định địa chỉ công ty, sửa được) và **chu kỳ thanh toán Ngày/Tuần/Tháng/Quý** (Q-16, Q-24); thay đổi khi đang hiệu lực đi qua phụ lục. Chỉ chuyển sang *Hiệu lực* khi Doanh nghiệp xác nhận trên hệ thống (kèm bản scan nếu có). Mọi giao dịch (khung, thực đơn, ca, đơn, đặt món) chỉ phát sinh khi hợp đồng đang hiệu lực (Q-09). Một doanh nghiệp có thể hợp tác nhiều NCC, mỗi cặp DN–NCC tối đa 1 hợp đồng hiệu lực (Q-10); dữ liệu giao dịch tách theo hợp đồng.
+- **Hợp đồng**: chứa **địa chỉ giao hàng** (mặc định địa chỉ công ty, sửa được) và **chu kỳ thanh toán Ngày/Tuần/Tháng/Quý** (Q-16, Q-24); thay đổi khi đang hiệu lực đi qua phụ lục (giai đoạn 2; giai đoạn 1 lập hợp đồng mới). Chỉ chuyển sang *Hiệu lực* khi Doanh nghiệp xác nhận trên hệ thống (kèm bản scan nếu có). Khung (ca, thực đơn phục vụ) và thực đơn tuần thiết lập được từ khi Doanh nghiệp xác nhận hợp đồng (*Chờ hiệu lực*, *Hiệu lực*, *Sắp chấm dứt*); đặt món và đơn hàng chỉ phát sinh cho ngày phục vụ nằm trong thời hạn hợp đồng (Q-09, sửa bởi Q-67). Một doanh nghiệp có thể hợp tác nhiều NCC; với mỗi cặp DN–NCC, thời hạn các hợp đồng chưa kết thúc không giao nhau, nên được lập hợp đồng kế tiếp khi hợp đồng cũ còn hiệu lực (Q-10, Q-67); dữ liệu giao dịch tách theo hợp đồng.
 
 ### Ngoài phạm vi giai đoạn 1
 
-Hóa đơn điện tử VAT, thanh toán trực tuyến qua cổng thanh toán, chữ ký số, giao hàng qua bên thứ ba.
+- **Giai đoạn 2** (ADR-006): 16 UC (UC-05, 07, 08, 09, 10, 15, 20, 23, 24, 30, 31, 33, 35, 36, 39, 40) và các phần phụ: sao chép (chép thực đơn tuần, nhân bản gói suất, mẫu hợp đồng riêng), import Excel nhân viên, đặt nhiều ngày một lần, khoản điều chỉnh bảng kê, danh mục nguyên liệu và định lượng của món, nhiều bếp của một NCC, chép khung từ hợp đồng cũ, khóa doanh nghiệp đang có hợp đồng. Báo cáo chỉ liệt kê ở Hướng phát triển; nội dung nghiệp vụ lưu ở `analysis/scenario-phase2.md`.
+- Không làm: hóa đơn điện tử VAT, thanh toán trực tuyến qua cổng thanh toán, chữ ký số, giao hàng qua bên thứ ba, một email có tài khoản ở nhiều tổ chức (Q-45 bỏ hẳn: một email chỉ có một tài khoản trên toàn nền tảng), đổi email (Q-72).
 
 ## Tech stack
 
@@ -45,11 +49,13 @@ Hóa đơn điện tử VAT, thanh toán trực tuyến qua cổng thanh toán, 
 
 ```
 analysis/            Giai đoạn 1: thu thập & đặc tả yêu cầu
-  report-outline.md  ⭐ Dàn ý báo cáo .docx ↔ file nguồn Markdown ↔ phụ trách
-  scenario.md        ⭐ Kịch bản nghiệp vụ hoàn chỉnh theo 15 giai đoạn, dữ liệu mẫu, trạng thái (bản chuẩn)
+  report-outline.md  [chính] Dàn ý báo cáo .docx ↔ file nguồn Markdown ↔ phụ trách
+  scenario.md        [chính] Kịch bản nghiệp vụ hoàn chỉnh theo 15 giai đoạn, dữ liệu mẫu, trạng thái (bản chuẩn giai đoạn 1)
+  scenario-phase2.md Nội dung nghiệp vụ của các tính năng giai đoạn 2 (ADR-006), chưa triển khai
   scenario-narrative.md  Cùng kịch bản viết dạng văn xuôi liền mạch (cho báo cáo 3.1, người mới)
-  use-cases.md       ⭐ Danh sách UC + module + phụ trách + trạng thái (ma trận truy vết)
+  use-cases.md       [chính] Danh sách UC + module + phụ trách + trạng thái (ma trận truy vết)
   uc/UC-xx-*.md      Mỗi UC một file, tạo từ uc/_template.md
+  use-case-diagram.md  Mô tả sơ đồ Use Case; ảnh + script sinh sơ đồ trong use-case-diagrams/
   glossary.md        Thuật ngữ ↔ tên trong code (entity/bảng)
   actors.md, nfr.md  Tác nhân & vai trò; yêu cầu phi chức năng
   question-bank.md   Ngân hàng câu hỏi 5W+1H theo module (dùng với /elicit)
@@ -58,13 +64,13 @@ analysis/            Giai đoạn 1: thu thập & đặc tả yêu cầu
   report/            Tài liệu đặc tả hoàn chỉnh để nộp
 design/              Giai đoạn 2: thiết kế
   architecture.md    DS-01 kiến trúc · database/erd.md DS-02 · api.md DS-03 · class-diagram.md DS-04
-  activity/UC-xx-*.md  Activity diagram theo UC (báo cáo mục 3.4)
+  activity/UC-xx-*.puml/.md  Activity diagram theo UC, PlantUML (báo cáo mục 3.4)
   sequence/UC-xx-*.md  Sequence diagram theo UC, tạo từ sequence/_template.md · ui/ wireframe
-  vp/                Project Visual Paradigm (.vpp), mỗi module một file + common.vpp
+  vp/                Project Visual Paradigm (.vpp) cho Sequence/Class/ERD, mỗi module một file + common.vpp
 development/         Giai đoạn 3: mã nguồn (package theo module nghiệp vụ)
 docs/           Context dùng chung cho team & Claude
   progress.md   Nhật ký tiến độ: mỗi lần thay đổi một mục, mới nhất ở trên
-  STATUS.md     ⭐ Trạng thái hiện tại: giai đoạn, task đã xong/đang làm/tiếp theo, ai phụ trách
+  STATUS.md     [chính] Trạng thái hiện tại: giai đoạn, task đã xong/đang làm/tiếp theo, ai phụ trách
   decisions/    Quyết định đã chốt (ADR): NNN-ten-quyet-dinh.md
   handoff/      Tóm tắt cuối mỗi phiên: YYYY-MM-DD-<tên>-<chủ-đề>.md
 ```
@@ -82,9 +88,66 @@ docs/           Context dùng chung cho team & Claude
 
 - **Ngôn ngữ**: tài liệu viết bằng tiếng Việt; code, tên biến, tên bảng, commit message bằng tiếng Anh.
 - **Module nghiệp vụ** (dùng cho UC, thiết kế và package code): `account`, `supplier`, `contract`, `menu`, `order`, `payment`, `report`.
-- **Diagram** (ADR-002): mọi sơ đồ vẽ bằng **Visual Paradigm**. File `.vpp` trong `design/vp/` tách theo module (không merge được, báo nhóm trước khi sửa `common.vpp`). Mỗi sơ đồ = ảnh PNG export + file `.md` cùng tên mô tả bằng chữ. **Claude soạn mô tả** (dùng tên phần tử VP, đủ chi tiết để vẽ không cần đoán), **thành viên vẽ** trong VP theo mô tả đó.
+- **Diagram**: mỗi sơ đồ = ảnh + file `.md` cùng tên mô tả bằng chữ.
+  - **Use Case và Activity** (ADR-005): **Claude vẽ**, nguồn là văn bản trong Git; sau khi render, Claude xem lại ảnh và chỉnh bố cục cho tới khi đọc được.
+    - **Use Case tổng quát**: theo **style mẫu Visual Paradigm** `analysis/references/mau-usecase.svg` (Helvetica 12px, ovan trắng viền đen, actor đầu `#7acff5`, generalization tam giác rỗng, «include»/«extend» nét đứt mũi tên mở); khổ A4 ngang; actor doanh nghiệp bên trái, NCC và quản trị bên phải. Sinh bằng `python3 analysis/use-case-diagrams/gen_uc_overview.py` (đọc mục 2.3 và mục 3 của `analysis/use-case-diagram.md`; toạ độ trong `ROWS`/`ACTORS`). Mọi UC của người dùng đã đăng nhập «include» **UC-03 Đăng nhập** (trừ UC-01, 02, 12, 34); mỗi quan hệ actor/UC phải có lý do ghi ở mục 2.2–2.3.
+    - **Activity**: PlantUML (`brew install plantuml`; `PLANTUML_LIMIT_SIZE=16384 plantuml -tpng *.puml`), nằm trong `design/activity/`, chỉ vẽ khi UC đã có đặc tả.
+  - **Sơ đồ Use Case**: trước khi viết hay sửa, **bắt buộc đọc** `analysis/references/Common-mistakes-draw-UseCase-diagrams.md` và rà ảnh theo đó (tên UC là cụm động từ; actor là vai trò, nằm ngoài boundary; không lấy nút bấm/CRUD nhỏ làm UC; chiều mũi tên «include» base → included, «extend» extending → base; không association giữa hai UC; có boundary đặt tên; không dồn mọi thứ vào một bản vẽ).
+  - **Sequence, Class, ERD, kiến trúc** (ADR-002): vẽ bằng **Visual Paradigm**. File `.vpp` trong `design/vp/` tách theo module (không merge được, báo nhóm trước khi sửa `common.vpp`). **Claude soạn mô tả** (dùng tên phần tử VP, đủ chi tiết để vẽ không cần đoán), **thành viên vẽ** trong VP theo mô tả đó.
 - **Định dạng tài liệu làm việc**: Markdown. Chỉ xuất `.docx`/`.pdf` khi nộp báo cáo (đặt trong `analysis/report/`).
 - **Mã truy vết** (ghi trong tài liệu, thiết kế, code và test để grep được):
   - Use case: `UC-01`, `UC-02`… · Yêu cầu chức năng: `FR-01.1` · Phi chức năng: `NFR-01`
   - Thiết kế: `DS-01` · Quyết định: `ADR-001` · Câu hỏi nghiệp vụ còn mở: `Q-01`
 - **Git**: mỗi người làm trên branch riêng (`<tên>/<UC-xx>-mo-ta-ngan`), merge vào `main` qua pull request. Luôn `git pull` trước khi bắt đầu phiên.
+
+## Văn phong và định dạng tài liệu
+
+Áp dụng cho mọi tài liệu của dự án: Markdown trong `analysis/`, `design/`, `docs/` và bản `.docx`/`.pdf` nộp trong `analysis/report/`.
+
+- **Văn phong**: trang trọng, chuyên nghiệp. Viết câu đầy đủ, không dùng văn nói, tiếng lóng hay từ cảm thán. Dùng thuật ngữ thống nhất theo mục *Thuật ngữ cốt lõi* và `analysis/glossary.md`.
+- **Không dùng icon hay emoji**, kể cả ký hiệu trạng thái như dấu tích, ngôi sao hay chấm tròn màu. Thay bằng chữ, ví dụ "Đã chốt", "Đang làm", "Chưa bắt đầu".
+- **Định dạng trình bày** khi xuất `.docx`/`.pdf` (Markdown không định dạng được phông chữ). **File chuẩn: `analysis/report/DacTaHeThong - Nhom 14.docx`** (báo cáo chính). Mọi report khác dùng đúng định dạng của file này; khi có chỗ chưa rõ thì mở file chuẩn ra đối chiếu. Các thông số của file chuẩn:
+  - Trang: A4. Lề trên 2.5 cm, dưới 2.5 cm, trái 3 cm, phải 2 cm. Header/footer cách mép 1.5 cm.
+  - Phông chữ: chỉ dùng **Times New Roman** cho toàn bộ văn bản.
+  - Đoạn văn (style Normal): cỡ **13**, căn đều hai bên; First line **1.2 cm**; Spacing before **6 pt**; after **0 pt**; Line spacing **Multiple 1.3**.
+  - Đề mục: Heading 1 cỡ **14** in đậm, before 24 pt, dạng "CHƯƠNG 1: TÊN CHƯƠNG" (chữ in hoa). Heading 2 và Heading 3 cỡ 13 in đậm, before 10 pt, dạng "1.1. Tên mục" và "1.1.1. Tên mục". Đề mục thụt dòng đầu 1.2 cm như đoạn văn.
+  - Danh sách (style List Paragraph): đánh số "1." hoặc gạch đầu dòng, treo 0.635 cm, không thụt dòng đầu; các mục liên tiếp không có khoảng cách (contextual spacing).
+  - Bảng (Table Grid): viền đơn màu đen. Chữ trong ô cỡ 13, không thụt dòng đầu, before 6 pt, Multiple 1.3 (style No Spacing). Dòng tiêu đề nhóm tô xám `B7B7B7`. Nới cột khi chữ cỡ 13 bị ngắt giữa từ.
+  - Không có header. Footer chỉ có số trang, căn giữa, cỡ 13.
+  - Trang bìa: mẫu bìa trường (Bộ Công Thương, trường, khoa, logo, tên báo cáo, môn, đề tài, giảng viên, lớp, bảng thành viên STT / Họ và tên / MSSV, địa điểm và ngày). Chữ trên bìa cỡ 13 in đậm.
+
+## Khung đặc tả Use Case
+
+Theo mẫu `analysis/references/Mẫu Phân Tích Đặc Tả UseCase.docx` (ví dụ trong mẫu: "Quản lý doanh thu và báo cáo đặt phòng"). Mọi đặc tả UC, cả file `analysis/uc/UC-xx-*.md` lẫn báo cáo mục 3.3.2, viết **đúng thứ tự và tên mục** sau. Bản chép sẵn: `analysis/uc/_template.md`. Sửa khung thì sửa cả hai nơi.
+
+1. **Tiêu đề** (Heading 2 trong báo cáo): `UC-xx <Tên use case>`, tên là cụm động từ.
+2. **Quy trình \<tên nghiệp vụ\>**: các bước `B1: …`, `B2: …` ở mức nghiệp vụ, gồm cả việc người dùng làm lẫn việc hệ thống làm.
+3. **Quy tắc nghiệp vụ**: gạch đầu dòng, mỗi ý một quy tắc, dạng `BR-xx.n: <quy tắc>. Giúp <lý do>` (lý do nếu cần; ghi nguồn `Q-xx` nếu có).
+4. **Đặc tả use case:** một bảng 2 cột:
+
+| Use case: UC-xx \<Tên use case\> | |
+|---|---|
+| Mô tả: | Chức năng "\<Tên\>" cho phép \<actor\> \<làm gì\>… |
+| Actor: | \<vai trò trong `analysis/actors.md`\> |
+| Tiền điều kiện: | \<mỗi điều kiện một dòng\> |
+| Hậu điều kiện: | \<kết quả khi thành công\> |
+| **Luồng sự kiện chính (Basic flows)** | |
+| **\<Actor\>** | **Hệ thống** |
+| 1. \<Actor\> chọn "…" | 2. Hệ thống … |
+| 3. \<Actor\> … | 4. Hệ thống … |
+| | 5. Hệ thống … |
+| **Luồng sự kiện thay thế (Alternative Flows)** | |
+| **\<Actor\>** | **Hệ thống** |
+| 3a.1 \<Actor\> … | 3a.2 Hệ thống …, quay lại bước 4. |
+| **Luồng sự kiện ngoại lệ (Exception Flows)** | |
+| | 4.1 Nếu \<điều kiện\>. Hệ thống thông báo: "…" và kết thúc use case. |
+
+5. **Các trạng thái:** bảng `Trạng thái | Ý nghĩa`. Mã tiếng Anh viết hoa, dùng đúng mã trong `analysis/scenario.md`. Bỏ mục này nếu UC không đổi trạng thái đối tượng nào.
+
+Quy tắc viết:
+
+- Đánh số liên tục 1, 2, 3… qua cả hai cột. Hành động của actor ở cột trái, phản hồi của hệ thống ở cột phải, cùng một hàng. Hệ thống làm nhiều bước liền nhau thì để trống ô actor.
+- **Thay thế** (đi đường khác nhưng vẫn đạt hậu điều kiện): đánh số `<bước>a.<n>` (vd `3a.1`). **Ngoại lệ** (lỗi, không đạt hậu điều kiện): đánh số `<bước>.<n>` (vd `4.1`), mở đầu bằng "Nếu …". Cả hai kết thúc bằng "quay lại bước X" hoặc "kết thúc use case".
+- Thông báo của hệ thống đặt trong ngoặc kép, đúng câu chữ sẽ hiện trên màn hình.
+- Tiền điều kiện: UC cần đăng nhập ghi "Người dùng đã đăng nhập với vai trò …" (do «include» UC-03). UC giao dịch thêm điều kiện hợp đồng: UC thiết lập khung và thực đơn tuần ghi "Hợp đồng DN–NCC đã được xác nhận (Chờ hiệu lực, Hiệu lực hoặc Sắp chấm dứt)"; UC đặt món, chốt đơn, giao nhận ghi "Ngày phục vụ nằm trong thời hạn hợp đồng DN–NCC" (Q-09, Q-67).
+- File `.md` làm việc có thêm phần **Bổ sung**, không chép vào bảng đặc tả của báo cáo: bảng thông tin đầu file (mã, module, phụ trách, trạng thái, liên quan), **Yêu cầu chức năng** `FR-xx.n` (cho báo cáo mục 3.2.1), **Dữ liệu** (đầu vào ERD), **Câu hỏi còn mở** `Q-xx`.

@@ -1,7 +1,7 @@
 # Chương 5 – Kết luận
 
 > Nguồn cho báo cáo mục 5.1 → 5.3. **Viết hoàn chỉnh khi kết thúc development**; hiện chỉ là khung và danh sách theo dõi.
-> Quy tắc (xem "Mức ưu tiên phát triển" trong `analysis/use-cases.md`): cả 40 UC đều được đặc tả và thiết kế đầy đủ. UC nào **chưa code hoặc code chưa đủ** thì ghi vào 5.2 và 5.3.
+> Quy tắc (ADR-006, `analysis/use-cases.md` mục "Phạm vi theo giai đoạn"): giai đoạn 1 gồm 26 UC (25 UC theo ADR-006 cộng UC-42, Q-61), được đặc tả, thiết kế và code đầy đủ. UC giai đoạn 1 nào **chưa code hoặc code chưa đủ** thì ghi vào 5.2. Các UC và tính năng giai đoạn 2 chỉ liệt kê ở 5.3.
 
 ## 5.1 Kết quả đạt được
 
@@ -9,31 +9,50 @@ _(Điền cuối dự án: các UC đã hoàn thành, luồng nghiệp vụ ch�
 
 ## 5.2 Hạn chế
 
-Bảng theo dõi UC chưa triển khai. Cột **Trạng thái code** cập nhật từ cột Code trong `analysis/use-cases.md`; cuối dự án chỉ giữ lại các dòng chưa xong.
+**UC giai đoạn 1 chưa hoàn thành.** Cột Trạng thái code lấy từ cột Code trong `analysis/use-cases.md`; cuối dự án chỉ giữ lại các dòng chưa xong.
 
 | UC | Tên | Ưu tiên | Trạng thái code | Cách thay thế tạm trong bản demo | Ảnh hưởng |
 |---|---|---|---|---|---|
-| UC-05 | Quản lý tài khoản nhân viên NCC | Could | ⚪ | Mỗi NCC dùng một tài khoản Quản lý | NCC không tách quyền Bếp / Giao hàng |
-| UC-07 | Gửi & xử lý yêu cầu hỗ trợ | Could | ⚪ | Liên hệ ngoài hệ thống | |
-| UC-08 | Xử lý vi phạm NCC | Could | ⚪ | | |
-| UC-09 | Quản lý danh mục hệ thống | Could | ⚪ | Dữ liệu khởi tạo sẵn (Phường/Xã, loại bữa, mẫu hợp đồng) | Không sửa danh mục qua giao diện |
-| UC-10 | Dashboard tổng quan nền tảng | Could | ⚪ | | |
-| UC-15 | NCC mời doanh nghiệp kết nối | Could | ⚪ | Doanh nghiệp chủ động gửi lời mời (UC-13) | Chỉ còn kết nối một chiều |
-| UC-23 | Báo cáo NCC | Could | ⚪ | | |
-| UC-24 | Báo cáo doanh nghiệp | Could | ⚪ | | |
-| UC-30 | Điều chỉnh lịch phục vụ | Could | ⚪ | | |
-| UC-31 | Hủy phục vụ đột xuất | Could | ⚪ | | |
-| UC-20 | Phụ lục hợp đồng | Should | ⚪ | | |
-| UC-21 | Hết hạn & chấm dứt hợp đồng | Should | ⚪ | | |
-| UC-33 | Đặt hộ nhân viên | Should | ⚪ | | |
-| UC-35 | Phiếu tổng hợp sản xuất | Should | ⚪ | | |
-| UC-36 | Đơn bổ sung suất ăn | Should | ⚪ | | |
-| UC-39 | Khiếu nại đơn | Should | ⚪ | | |
-| UC-40 | Danh sách phát suất & QR | Should | ⚪ | | |
+| UC-21 | Hết hạn & chấm dứt hợp đồng | Should | Chưa làm | | |
+| UC-41 | Tài khoản cá nhân & thông báo | Should | Chưa làm | Admin đặt lại mật khẩu; thông báo chỉ gửi email | Người dùng không tự đổi hồ sơ, không có hộp thông báo trong hệ thống |
+| UC-42 | Khóa / mở khóa doanh nghiệp | Should | Chưa làm | Quản trị khóa doanh nghiệp trực tiếp trong dữ liệu | Không khóa được tổ chức giả mạo trên giao diện quản trị |
+
+**Hạn chế do phạm vi giai đoạn 1** (ADR-006):
+
+- Mỗi NCC chỉ có một tài khoản Admin NCC; bếp và tài xế dùng chung tài khoản này.
+- Mọi nhân viên doanh nghiệp phải có email để tự đặt món; chưa có đặt hộ.
+- Một email chỉ có một tài khoản trên toàn nền tảng và không đổi được (Q-45, Q-72): người chuyển công ty phải dùng email khác; tài khoản Admin NCC không đổi được email.
+- Hợp đồng không sửa được khi đang hiệu lực (chưa có phụ lục); hết hạn thì lập hợp đồng mới. Hợp đồng kế tiếp phải lập khung thực đơn lại, chưa chép được từ hợp đồng cũ (Q-67).
+- Mỗi NCC chỉ có một bếp (Q-63).
+- Quản trị chỉ khóa được doanh nghiệp không có hợp đồng chưa kết thúc (Q-61).
+- Doanh nghiệp không khiếu nại đơn trên hệ thống sau khi đơn hoàn thành; số suất chốt một lần khi nhận hàng.
+- Danh mục hệ thống (Phường/Xã, loại bữa, mẫu hợp đồng mặc định, bộ nhóm món mặc định) là dữ liệu khởi tạo sẵn, chưa sửa qua giao diện.
 
 Hạn chế khác (kỹ thuật, hiệu năng, kiểm thử): _(điền cuối dự án)_
 
 ## 5.3 Hướng phát triển
 
-- Hoàn thiện các UC còn lại ở mục 5.2.
-- Các tính năng ngoài phạm vi giai đoạn 1 (CLAUDE.md): hóa đơn điện tử VAT, thanh toán trực tuyến qua cổng thanh toán, chữ ký số, giao hàng qua bên thứ ba.
+**Giai đoạn 2** (ADR-006; nội dung nghiệp vụ ở `analysis/scenario-phase2.md`):
+
+| UC | Tên | Mục tiêu |
+|---|---|---|
+| UC-05 | Quản lý tài khoản nhân viên NCC | Admin NCC tạo tài khoản và gắn quyền Quản lý, Bếp, Giao hàng cho nhân viên |
+| UC-07 | Gửi & xử lý yêu cầu hỗ trợ | Doanh nghiệp và NCC gửi yêu cầu lên nền tảng, trao đổi với quản trị |
+| UC-08 | Xử lý vi phạm NCC | Quản trị cảnh báo, tạm khóa, vô hiệu hóa NCC vi phạm |
+| UC-09 | Quản lý danh mục hệ thống | Quản trị sửa Phường/Xã, loại bữa, mẫu hợp đồng mặc định qua giao diện |
+| UC-10 | Dashboard tổng quan nền tảng | Quản trị theo dõi số tổ chức, hợp đồng, suất ăn, yêu cầu hỗ trợ |
+| UC-15 | NCC mời doanh nghiệp kết nối | NCC chủ động mời, kèm bảng giá và link đăng ký |
+| UC-20 | Phụ lục hợp đồng | Đổi địa chỉ giao, chu kỳ thanh toán, gia hạn, thông tin pháp lý khi hợp đồng đang hiệu lực |
+| UC-23 | Báo cáo NCC | Doanh thu, công nợ, thống kê món, xuất Excel |
+| UC-24 | Báo cáo doanh nghiệp | Chi phí, chi phí theo phòng ban và nhân viên, công nợ |
+| UC-30 | Điều chỉnh lịch phục vụ | Ngày đặc biệt, ngày không phục vụ, đổi món đột xuất |
+| UC-31 | Hủy phục vụ đột xuất | Hủy ca khi có sự cố, ghi số suất vẫn tính tiền |
+| UC-33 | Đặt hộ nhân viên | Admin, Trưởng bộ phận đặt thay nhân viên không có tài khoản; import Excel |
+| UC-35 | Phiếu tổng hợp sản xuất & dự trù nguyên liệu | Tính số phần từng món và nguyên liệu cần chuẩn bị từ định lượng |
+| UC-36 | Đơn bổ sung suất ăn | Thêm suất sau khi ca đã chốt, NCC chấp nhận |
+| UC-39 | Khiếu nại đơn | Doanh nghiệp khiếu nại số suất trong 24 giờ, hai bên thống nhất |
+| UC-40 | Phát & nhận suất ăn | Danh sách phát suất, mã QR, quầy phát |
+
+Tính năng phụ của UC giai đoạn 1 chuyển giai đoạn 2: chép thực đơn tuần sang khách hàng khác, nhân bản gói suất mẫu, mẫu hợp đồng riêng của NCC, import Excel nhân viên, đặt nhiều ngày một lần, khoản điều chỉnh bảng kê, tên riêng của cơ cấu món theo thực đơn phục vụ, danh mục nguyên liệu và định lượng của món (Q-42), nhiều bếp của một NCC (Q-63), chép khung từ hợp đồng cũ (Q-67), khóa doanh nghiệp đang có hợp đồng (Q-61).
+
+**Ngoài phạm vi** (CLAUDE.md): hóa đơn điện tử VAT, thanh toán trực tuyến qua cổng thanh toán, chữ ký số, giao hàng qua bên thứ ba, một email có tài khoản ở nhiều tổ chức (Q-45), đổi email (Q-72).

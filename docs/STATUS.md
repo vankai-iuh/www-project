@@ -1,8 +1,8 @@
 # STATUS — Trạng thái dự án
 
 > File này là "trí nhớ chung" của team. Giữ **ngắn** (≤ 80 dòng): chỉ trạng thái hiện tại.
-> Lịch sử chi tiết nằm trong `docs/handoff/` (mới nhất: `2026-11-10-mai-van-khai-hoan-thien-kich-ban.md`), quyết định nằm trong `docs/decisions/`.
-> Cập nhật lần cuối: 2026-11-10 (chiều) — bởi: Mai Văn Khai
+> Lịch sử chi tiết nằm trong `docs/handoff/` (mới nhất: `2026-11-13-mai-van-khai-adr006-dac-ta-26-uc.md`), quyết định nằm trong `docs/decisions/`.
+> Cập nhật lần cuối: 2026-11-13 — bởi: Mai Văn Khai
 
 ## Giai đoạn hiện tại
 
@@ -10,9 +10,9 @@
 
 | Giai đoạn | Trạng thái |
 |---|---|
-| 1. Đặc tả yêu cầu | 🟡 Đang làm |
-| 2. Thiết kế | ⚪ Chưa bắt đầu |
-| 3. Develop | ⚪ Chưa bắt đầu |
+| 1. Đặc tả yêu cầu | Đang làm |
+| 2. Thiết kế | Chưa bắt đầu |
+| 3. Develop | Chưa bắt đầu |
 
 ## Thành viên & phân công
 
@@ -28,37 +28,37 @@
 
 | Task | Người | Branch | Ghi chú |
 |---|---|---|---|
-| — | | | |
+| Đặc tả 26 UC giai đoạn 1 (bản nháp) | Mai Văn Khai | `uc-spec` | `analysis/uc/_draft-uc-must.md`: đủ 26 UC (thêm UC-21, UC-41, UC-42), đã cập nhật theo Q-60 → Q-75, chờ review; giả định chờ duyệt G-01 → G-03, G-06, G-07, G-09, G-11 → G-17, G-25, G-26, G-28 |
+| Quyết các mục rà soát | Mai Văn Khai | `uc-spec` | `analysis/review/`: điểm mù 26/134 đã quyết, 51 chuyển giai đoạn 2 hoặc không còn áp dụng, **57 chờ quyết**; rà soát đặc tả còn S-02 → S-19 (S-03 đề xuất G-18 → G-24) |
 
 ## Tiếp theo
 
-- [ ] **Khai**: merge nhánh `khai/setup-analysis-phase` vào `main` qua PR (hiện `main` chỉ có commit "setup project"), báo nhóm `git pull`
-- [ ] Team đọc lại `analysis/scenario.md` lần cuối (chú ý Q-52 → Q-56 mới chốt)
-- [ ] Họp nhóm: chốt **Q-57** (quyền quầy phát suất), chốt **ADR-004** (đang Đề xuất, có 4 câu hỏi cuối file), rà **40 UC / 5 nhóm**, **phân công 5 nhóm** (điền cột "Phụ trách" trong `use-cases.md`)
-- [ ] Vẽ sơ đồ Use Case tổng quát trong VP `common.vpp` theo `analysis/use-case-diagram.md`, export PNG cùng tên
-- [ ] Đặc tả UC (`/elicit UC-xx` → `analysis/uc/`) — làm trên **nhánh mới** sau khi merge, mỗi người theo nhóm được phân công, ưu tiên UC Must
+- [ ] Mọi người `git pull` nhánh `main`; nhánh `uc-spec` chưa commit các thay đổi ngày 13/11
+- [ ] Team đọc lại `analysis/scenario.md` (bản chuẩn giai đoạn 1), `analysis/scenario-phase2.md` và bản Word `analysis/report/KichBanNghiepVu - Nhom 14.docx` (xuất lại 13/11, 58 trang)
+- [ ] Họp nhóm: chốt **ADR-004** (đang Đề xuất, có 4 câu hỏi cuối file), rà **26 UC giai đoạn 1**, **phân công** (điền cột "Phụ trách" trong `use-cases.md`)
+- [ ] Team review sơ đồ Use Case tổng quát `analysis/use-case-diagrams/UC-00-tong-quat.png` (26 UC) và bảng lý do quan hệ (`analysis/use-case-diagram.md` mục 2.2–2.3)
+- [ ] Review bản nháp đặc tả và duyệt các giả định; sau đó tách thành `analysis/uc/UC-xx-*.md` và chép vào báo cáo mục 3.3.2
+- [ ] Quyết 57 mục còn chờ của bản rà soát điểm mù
+- [ ] Vẽ Activity (PlantUML, `design/activity/`) cho từng UC **sau khi** UC đó được duyệt đặc tả
 
 ## Đã xong
 
-- [x] Kịch bản nghiệp vụ gốc (`analysis/research/System specification scenario.md`)
-- [x] Kịch bản hoàn chỉnh `analysis/scenario.md` (15 giai đoạn, dữ liệu mẫu, trạng thái); đã chốt Q-01 → Q-54
-- [x] Cấu trúc thư mục 3 giai đoạn + workflow `/start` · `/handoff`
-- [x] Khung analysis: use-cases (40 UC, 7 module), glossary, actors, nfr, template UC
-- [x] Khung design: architecture, erd, class diagram, api, activity/, sequence/ (có template)
-- [x] Skill `/elicit` (5W+1H) + `analysis/question-bank.md`
-- [x] ADR-002: mọi sơ đồ vẽ bằng Visual Paradigm (`design/vp/`)
-- [x] Kịch bản dạng văn xuôi `analysis/scenario-narrative.md` (cho báo cáo 3.1)
-- [x] Gom 40 UC thành 5 nhóm, đánh số lại UC-01 → UC-40 (bảng đối chiếu mã cũ trong `use-cases.md`)
-- [x] Đánh giá kịch bản (vai trò chuyên gia) và áp dụng: Q-52 bỏ ngày ở cấp ca, Q-53 cơ cấu suất khai trong gói (slot có loại món), Q-54 bảng kê chu kỳ Ngày; gộp bảng trạng thái hợp đồng về GĐ5; điền NFR-03/04/05
-- [x] ADR-003: phân mức MoSCoW chỉ cho development (23 Must · 7 Should · 10 Could); UC chưa code ghi vào Chương 5 (`analysis/conclusion.md`)
-- [x] Đồng bộ mẫu báo cáo .docx → `analysis/report-outline.md`, ADR-001 Multi-tenant SaaS
-- [x] Q-55 (ô món trống lúc mở đặt món) và Q-56 (bảng chuyển trạng thái đơn hàng, hủy đột xuất chỉ cho đơn `CLOSED`)
-- [x] Mô tả sơ đồ Use Case tổng quát `analysis/use-case-diagram.md` (chờ vẽ VP)
-- [x] Nháp ADR-004 tech stack (trạng thái Đề xuất)
+- [x] Kịch bản nghiệp vụ gốc, kịch bản hoàn chỉnh `analysis/scenario.md` (15 giai đoạn, dữ liệu mẫu, trạng thái) và bản văn xuôi `analysis/scenario-narrative.md`
+- [x] Cấu trúc thư mục 3 giai đoạn, workflow `/start` · `/handoff` · `/elicit`, khung analysis và design
+- [x] ADR-001 (Multi-tenant SaaS), ADR-002 (Visual Paradigm), ADR-003 (MoSCoW cho development), ADR-005 (PlantUML cho Use Case và Activity); nháp ADR-004 tech stack
+- [x] Gom UC thành 5 nhóm, đánh số lại (bảng đối chiếu mã cũ trong `use-cases.md`)
+- [x] ADR-006 (13/11): giai đoạn 1 gồm 25 UC, cập nhật thành **26 UC** khi thêm UC-42 (Q-61); 16 UC sang giai đoạn 2 (`analysis/scenario-phase2.md`); NCC dùng một tài khoản Admin NCC
+- [x] Q-58, Q-59 (cơ cấu suất theo mô hình CaterSoft); Q-74 (số lượng chọn dùng chung cho mọi nhóm món); Q-42 cập nhật (danh mục nguyên liệu và định lượng sang giai đoạn 2)
+- [x] Q-60 → Q-73 (quyết định của bản rà soát điểm mù), Q-75 (mã số thuế của doanh nghiệp bị khóa); bỏ hẳn email ở nhiều tổ chức (Q-45) và đổi email (Q-72)
+- [x] Đồng bộ tài liệu chung cho 26 UC: `CLAUDE.md`, ADR-003/004/006, `use-cases.md`, `actors.md`, `glossary.md`, `nfr.md` (NFR-13), `conclusion.md`, `report-outline.md`
+- [x] Sơ đồ Use Case tổng quát: 7 actor, 4 generalization, 26 UC, 31 association, 21 «include» Đăng nhập, 1 «extend»
+- [x] Bản nháp đặc tả đủ 26 UC giai đoạn 1 (B3, 13/11)
+- [x] Xuất lại `KichBanNghiepVu - Nhom 14.docx` từ `scenario.md` theo định dạng file chuẩn (13/11)
+- [x] Merge `khai/setup-analysis-phase` vào `main` (PR #1, #2)
 
 ## Câu hỏi nghiệp vụ còn mở
 
-Theo dõi tại `analysis/scenario.md` mục 5. **Đã chốt** (56/57): Q-01 → Q-56. **Còn mở**: Q-57 (ai vận hành quầy phát suất). Kịch bản đã đủ để đặc tả UC. Lịch sử rà soát: `analysis/scenario-review.md`.
+Theo dõi tại `analysis/scenario.md` mục 5. **Đã chốt** (74/75): Q-01 → Q-56, Q-58 → Q-75. **Q-57** (ai vận hành quầy phát suất) chuyển giai đoạn 2 cùng UC-40. Lịch sử rà soát: `analysis/scenario-review.md`, `analysis/review/`.
 
 Nhật ký từng lần thay đổi: `docs/progress.md`.
 

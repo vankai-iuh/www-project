@@ -1,150 +1,185 @@
-# Sơ đồ Use Case tổng quát — mô tả để vẽ trong Visual Paradigm
+# Sơ đồ Use Case — mô tả bằng chữ
 
-> Báo cáo mục **3.3.1**. Vẽ trong `design/vp/common.vpp` (báo nhóm trước khi sửa file này, ADR-002), export PNG cùng tên: `analysis/use-case-diagram.png`.
-> Nguồn: `analysis/use-cases.md` (40 UC), `analysis/actors.md`. Đã rà theo `analysis/references/Common-mistakes-draw-UseCase-diagrams.md`.
-> Soạn: 2026-11-10. Khi danh sách UC hoặc actor thay đổi thì sửa file này trước, rồi mới sửa sơ đồ.
+> Báo cáo mục **3.3.1** (sơ đồ tổng quát). Nguồn và ảnh nằm trong `analysis/use-case-diagrams/` (ADR-005).
+> Nguồn nội dung: `analysis/use-cases.md` (26 UC giai đoạn 1 theo ADR-006 và Q-61), `analysis/actors.md`. Đã rà theo `analysis/references/Common-mistakes-draw-UseCase-diagrams.md`.
+> Style theo mẫu của nhóm: `analysis/references/mau-usecase.svg` (+ `mau-sodo-usecase.png`), vẽ bằng Visual Paradigm.
+> Soạn: 2026-11-10. Khi danh sách UC, actor hoặc quan hệ thay đổi thì **sửa mục 2.3 và mục 3 của file này**, rồi chạy lại script.
 
-## 1. Thiết lập trong VP
+## 1. Sơ đồ
 
-| Thuộc tính | Giá trị |
-|---|---|
-| Loại sơ đồ | Use Case Diagram |
-| Tên sơ đồ | `UC00 - So do Use Case tong quat` |
-| System (boundary) | **Hệ thống quản lý suất ăn doanh nghiệp** |
-| Package bên trong boundary | 5 package theo 5 nhóm UC (mục 3) |
-| Phần tử dùng | Actor, Use Case, System, Package, Association, Generalization |
-| Không dùng | «include», «extend» (lý do ở mục 5) |
-
-Mỗi Use Case ghi tên ngắn ở mục 3 (cột **Tên trên sơ đồ**), và điền mã `UC-xx` vào trường *ID* của Use Case trong VP để grep và truy vết.
-
-## 2. Actor
-
-### 2.1 Danh sách
-
-| Actor (tên trên sơ đồ) | Vai trò code | Loại | Vị trí đề xuất |
+| Sơ đồ | Nguồn | Ảnh | Báo cáo |
 |---|---|---|---|
-| Người dùng | — | **Abstract** (tên in nghiêng) | Trái, trên cùng |
+| **Tổng quát giai đoạn 1**: 7 actor, 4 generalization, 26 UC, 31 association, 21 «include», 1 «extend»; khổ A4 ngang | `gen_uc_overview.py` (đọc mục 2.3 và mục 3 của file này) | `UC-00-tong-quat.svg` / `.png` | 3.3.1 |
+
+**Style** (lấy từ `mau-usecase.svg`):
+- Chữ Helvetica 12px, màu đen.
+- Use case là hình ovan nền trắng, viền đen 1px.
+- Actor là hình người que, đầu tô `#7acff5`, nhãn đặt dưới chân; actor trừu tượng có nhãn in nghiêng.
+- Boundary là hình chữ nhật trắng, tiêu đề in đậm ở giữa phía trên.
+
+**Ký hiệu quan hệ** (chuẩn Visual Paradigm, giống mẫu):
+
+| Quan hệ | Nối | Ký hiệu | Chiều mũi tên |
+|---|---|---|---|
+| Association | Actor – Use Case | Đường liền, không mũi tên | — |
+| Generalization | Actor – Actor | Đường liền, **tam giác rỗng** | Từ con → cha (tam giác ở cha) |
+| «include» | Use Case – Use Case | Nét đứt, **mũi tên mở**, nhãn `«include»` | Từ **base** → **included** (base bắt buộc thực hiện included) |
+| «extend» | Use Case – Use Case | Nét đứt, **mũi tên mở**, nhãn `«extend»` | Từ **extending** → **base** (chèn có điều kiện vào base) |
+
+Quy ước:
+- System (boundary): **Hệ thống quản lý suất ăn doanh nghiệp**.
+- Nhãn mỗi Use Case = mã + tên ngắn ở mục 3 (cột **Tên trên sơ đồ**), vd *UC-38 Xác nhận nhận hàng*, để truy vết.
+
+Sinh lại sau khi sửa (cần `rsvg-convert`, cài bằng `brew install librsvg`):
+
+```bash
+python3 analysis/use-case-diagrams/gen_uc_overview.py
+```
+
+Script kiểm tra số lượng UC, association, include, extend và việc mỗi UC đều có vị trí trong `ROWS`. Thêm UC mới thì phải thêm một dòng vào `ROWS`, nếu không script sẽ báo lỗi.
+
+## 2. Actor và quan hệ
+
+### 2.1 Danh sách actor
+
+| Actor (tên trên sơ đồ) | Vai trò code | Loại | Vị trí |
+|---|---|---|---|
 | Khách | `GUEST` | Người | Trái, trên |
-| Nhân viên doanh nghiệp | `EMPLOYEE` | Người | Trái |
-| Trưởng bộ phận | `COMPANY_DEPT_LEAD` | Người | Trái |
-| Admin doanh nghiệp | `COMPANY_ADMIN` | Người | Trái, giữa |
-| NCC – Bếp | `SUPPLIER_KITCHEN` | Người | Phải |
-| NCC – Giao hàng | `SUPPLIER_DELIVERY` | Người | Phải |
-| NCC – Quản lý | `SUPPLIER_MANAGER` | Người | Phải, giữa |
-| Quản trị nền tảng | `PLATFORM_ADMIN` | Người | Phải, trên |
-| Bộ hẹn giờ | — | Hệ thống ngoài, stereotype «system» | Dưới, giữa |
+| Admin doanh nghiệp | `COMPANY_ADMIN` | Người | Trái |
+| Nhân viên doanh nghiệp | `EMPLOYEE` | Người | Trái, dưới |
+| NCC | `SUPPLIER_ADMIN` | Người (một tài khoản Admin NCC, ADR-006) | Phải, trên |
+| Bộ hẹn giờ | — | Hệ thống ngoài, stereotype «system» | Phải |
+| Quản trị nền tảng | `PLATFORM_ADMIN` | Người | Phải, dưới |
+| *Người dùng* | — | **Abstract** (tên in nghiêng) | Dưới, giữa |
 
 Ghi chú:
-
 - **Bộ hẹn giờ** thay cho "Hệ thống (tự động)" trong `actors.md`. Actor phải nằm ngoài boundary; chính hệ thống không thể là actor của nó. Đây là cách UML thường dùng cho tác vụ chạy theo giờ (chốt đơn 09:00, tạo bảng kê 00:00, chuyển trạng thái hợp đồng).
-- Không vẽ "Nhân viên nhà ăn (quầy phát)" làm actor riêng cho tới khi chốt **Q-57** (`scenario.md` mục 5). Tạm thời quầy phát thuộc UC-40, actor Nhân viên doanh nghiệp / Admin doanh nghiệp.
+- Giai đoạn 1 không có Trưởng bộ phận, nhân viên NCC phân quyền (Bếp, Giao hàng) hay nhân viên quầy phát suất (ADR-006); các vai trò này sẽ thêm vào sơ đồ ở giai đoạn 2.
 - Không vẽ dịch vụ email làm actor: thông báo (Q-43) là chi tiết xử lý, không phải mục tiêu của người dùng.
 
-### 2.2 Generalization (mũi tên tam giác rỗng, từ con → cha)
+### 2.2 Generalization giữa các actor (4 quan hệ)
 
-| Con | Cha | Ý nghĩa |
+| Con | Cha | Vì sao |
 |---|---|---|
-| Nhân viên doanh nghiệp | Người dùng | |
-| NCC – Bếp | Người dùng | |
-| NCC – Giao hàng | Người dùng | |
-| Quản trị nền tảng | Người dùng | |
-| Trưởng bộ phận | Nhân viên doanh nghiệp | Trưởng bộ phận vẫn tự đặt món (Q-50) |
-| Admin doanh nghiệp | Trưởng bộ phận | Admin làm được mọi việc của Trưởng bộ phận, cho mọi phòng ban, và cũng là nhân viên (Q-33) |
-| NCC – Quản lý | NCC – Bếp | Quản lý có toàn quyền phía NCC (Q-33) |
-| NCC – Quản lý | NCC – Giao hàng | (đa kế thừa, VP cho phép) |
+| Nhân viên doanh nghiệp | *Người dùng* | Có tài khoản và đăng nhập được, nên làm được mọi việc của *Người dùng* (UC-03 Đăng nhập, UC-41 Tài khoản cá nhân) |
+| NCC | *Người dùng* | Như trên |
+| Quản trị nền tảng | *Người dùng* | Như trên |
+| Admin doanh nghiệp | Nhân viên doanh nghiệp | Admin cũng là nhân viên, đặt món được (Q-33), nên không cần nối lại UC-32 |
 
-Nhờ generalization, mỗi Use Case chỉ cần nối với actor **thấp nhất** trong cây được làm việc đó. Ví dụ UC-37 chỉ nối với NCC – Giao hàng; NCC – Quản lý tự có quyền này.
+**Đã xét nhưng không thêm**:
 
-## 3. Use Case theo package
+| Quan hệ | Vì sao không |
+|---|---|
+| Khách → *Người dùng*, hoặc *Người dùng* → Khách | Khách chưa đăng nhập, nên không làm được UC của *Người dùng*. Ngược lại, người đã đăng nhập không cần đăng ký lại (UC-01, UC-02); riêng UC-12 thì Admin doanh nghiệp đã được nối trực tiếp |
+| Bộ hẹn giờ → bất kỳ actor nào | Bộ hẹn giờ là hệ thống ngoài, không có quyền của người dùng |
+| Admin doanh nghiệp → NCC (hoặc ngược lại) | Hai bên thuộc hai tenant khác nhau (ADR-001), không kế thừa quyền của nhau |
 
-Cột **Actor (association)** chỉ liệt kê actor được nối trực tiếp. Association là đường thẳng, không mũi tên.
+Nhờ generalization, mỗi Use Case chỉ nối với actor **thấp nhất** trong cây được làm việc đó. Ví dụ UC-32 chỉ nối với Nhân viên doanh nghiệp; Admin doanh nghiệp tự có quyền này.
 
-### Package 1 — Tài khoản & quản trị nền tảng
+### 2.3 Quan hệ giữa các use case
+
+**«include» Đăng nhập** (UC-03): mọi UC do người dùng đã đăng nhập thực hiện đều **bắt buộc** chạy UC-03 trước. Đây đúng là nghĩa của «include»: base UC luôn chứa và thực hiện included UC (`Common-mistakes-draw-UseCase-diagrams.md` mục 4). Mũi tên đi từ base sang UC-03.
+
+Không «include» Đăng nhập: UC-01, UC-02, UC-03, UC-12, UC-34
+
+| UC không include | Vì sao |
+|---|---|
+| UC-01, UC-02 | Khách đăng ký tài khoản khi chưa có tài khoản để đăng nhập |
+| UC-03 | Chính là Đăng nhập |
+| UC-12 | Khách tìm kiếm và xem hồ sơ NCC được mà không cần đăng nhập (Q-01). Nếu include thì lượt chạy của Khách sẽ sai |
+| UC-34 | Chỉ Bộ hẹn giờ kích hoạt (09:00 chốt đơn), không có người đăng nhập |
+
+UC-21 và UC-22 **có** include: phần người dùng thao tác (chấm dứt hợp đồng, ghi nhận thanh toán) bắt buộc đăng nhập. Đặc tả hai UC này ghi rõ nhánh do Bộ hẹn giờ kích hoạt (hết hạn hợp đồng, tạo bảng kê) không đi qua đăng nhập.
+
+**«extend»**:
+
+| Extending | Quan hệ | Base | Điểm mở rộng / điều kiện | Vì sao |
+|---|---|---|---|---|
+| UC-13 | extend | UC-12 | Trang hồ sơ NCC: Admin doanh nghiệp bấm "Gửi lời mời hợp tác" | Lời mời chỉ gửi được khi đang xem hồ sơ một NCC (GĐ3). Đây là bước tùy chọn: xem hồ sơ xong có thể không mời |
+
+Giai đoạn 2 sẽ thêm hai «extend» đã thiết kế: UC-30 Điều chỉnh lịch phục vụ → UC-29 (trên lưới thực đơn tuần), và UC-07 Yêu cầu hỗ trợ → UC-39 Khiếu nại đơn (khi hai bên không thống nhất). Hai quan hệ này không vẽ ở sơ đồ giai đoạn 1.
+
+**Đã xét nhưng không thêm**:
+
+| Quan hệ ứng viên | Vì sao không |
+|---|---|
+| UC-16 include UC-28 | UC-16 chỉ **dùng dữ liệu** gói mẫu do UC-28 tạo, không thực hiện UC-28 mỗi lần lập bảng giá |
+| UC-17 / UC-19 / UC-38 include hoặc extend UC-16 / UC-18 / UC-37 | Đây là **trình tự thời gian** giữa các actor khác nhau (NCC gửi → DN xác nhận), thể hiện ở Activity, không phải include/extend (lỗi "nhầm include là bước tiếp theo") |
+| Include "Gửi thông báo", "Xuất PDF", "Gửi email" | Là xử lý bên trong hệ thống (Q-43), không phải mục tiêu của actor nên không thành UC (lỗi "mô tả cách xử lý nội bộ") |
+
+## 3. Use Case theo nhóm (giai đoạn 1)
+
+Cột **Actor (association)** chỉ liệt kê actor được nối trực tiếp. Association là đường thẳng, không mũi tên. Chỉ các UC giai đoạn 1 (ADR-006) nằm trong bảng; script đọc các bảng này để vẽ.
+
+### Nhóm 1 — Tài khoản & quản trị nền tảng
 
 | ID | Tên trên sơ đồ | Actor (association) |
 |---|---|---|
 | UC-01 | Đăng ký tài khoản doanh nghiệp | Khách |
 | UC-02 | Đăng ký tài khoản nhà cung cấp | Khách |
-| UC-03 | Đăng nhập & quản lý tài khoản cá nhân | Người dùng |
+| UC-03 | Đăng nhập | Người dùng |
 | UC-04 | Quản lý nhân viên doanh nghiệp | Admin doanh nghiệp |
-| UC-05 | Quản lý tài khoản nhân viên NCC | NCC – Quản lý |
 | UC-06 | Xác minh tài khoản NCC | Quản trị nền tảng |
-| UC-07 | Gửi & xử lý yêu cầu hỗ trợ | Admin doanh nghiệp, NCC – Quản lý, Quản trị nền tảng |
-| UC-08 | Xử lý vi phạm NCC | Quản trị nền tảng |
-| UC-09 | Quản lý danh mục hệ thống | Quản trị nền tảng |
-| UC-10 | Xem dashboard nền tảng | Quản trị nền tảng |
+| UC-41 | Quản lý tài khoản cá nhân & thông báo | Người dùng |
+| UC-42 | Khóa / mở khóa doanh nghiệp | Quản trị nền tảng |
 
-### Package 2 — Kết nối & bảng giá
+### Nhóm 2 — Kết nối & bảng giá
 
 | ID | Tên trên sơ đồ | Actor (association) |
 |---|---|---|
-| UC-11 | Quản lý hồ sơ công khai NCC | NCC – Quản lý |
+| UC-11 | Quản lý hồ sơ công khai NCC | NCC |
 | UC-12 | Tìm kiếm & xem hồ sơ NCC | Khách, Admin doanh nghiệp |
 | UC-13 | Gửi lời mời hợp tác | Admin doanh nghiệp |
-| UC-14 | Phản hồi lời mời hợp tác | NCC – Quản lý |
-| UC-15 | Mời doanh nghiệp kết nối | NCC – Quản lý, Admin doanh nghiệp |
-| UC-16 | Lập & gửi bảng giá | NCC – Quản lý |
+| UC-14 | Phản hồi lời mời hợp tác | NCC |
+| UC-16 | Lập & gửi bảng giá | NCC |
 | UC-17 | Xác nhận bảng giá | Admin doanh nghiệp |
 
-### Package 3 — Hợp đồng, thanh toán & báo cáo
+### Nhóm 3 — Hợp đồng & thanh toán
 
 | ID | Tên trên sơ đồ | Actor (association) |
 |---|---|---|
-| UC-18 | Tạo & gửi hợp đồng | NCC – Quản lý |
+| UC-18 | Tạo & gửi hợp đồng | NCC |
 | UC-19 | Xác nhận hợp đồng | Admin doanh nghiệp |
-| UC-20 | Lập & xác nhận phụ lục hợp đồng | NCC – Quản lý, Admin doanh nghiệp |
-| UC-21 | Kết thúc hợp đồng (hết hạn / chấm dứt) | NCC – Quản lý, Admin doanh nghiệp, Bộ hẹn giờ |
-| UC-22 | Đối soát bảng kê & ghi nhận thanh toán | NCC – Quản lý, Admin doanh nghiệp, Bộ hẹn giờ |
-| UC-23 | Xem báo cáo NCC | NCC – Quản lý |
-| UC-24 | Xem báo cáo doanh nghiệp | Admin doanh nghiệp |
+| UC-21 | Kết thúc hợp đồng (hết hạn / chấm dứt) | NCC, Admin doanh nghiệp, Bộ hẹn giờ |
+| UC-22 | Đối soát bảng kê & ghi nhận thanh toán | NCC, Admin doanh nghiệp, Bộ hẹn giờ |
 
-### Package 4 — Thiết lập thực đơn
+### Nhóm 4 — Thiết lập thực đơn
 
 | ID | Tên trên sơ đồ | Actor (association) |
 |---|---|---|
-| UC-25 | Quản lý ngân hàng món & định lượng | NCC – Bếp |
-| UC-26 | Thiết lập ca ăn | NCC – Bếp |
-| UC-27 | Thiết lập thực đơn phục vụ | NCC – Bếp |
-| UC-28 | Thiết lập gói suất mẫu & cơ cấu suất | NCC – Bếp (Quản lý kế thừa; Quản lý là người chịu trách nhiệm, Bếp soạn giúp) |
-| UC-29 | Lập & công bố thực đơn tuần | NCC – Bếp |
-| UC-30 | Điều chỉnh lịch phục vụ | NCC – Bếp, Admin doanh nghiệp |
-| UC-31 | Hủy phục vụ đột xuất | NCC – Quản lý, Admin doanh nghiệp |
+| UC-25 | Quản lý ngân hàng món & nhóm món | NCC |
+| UC-26 | Thiết lập ca ăn | NCC |
+| UC-27 | Thiết lập thực đơn phục vụ | NCC |
+| UC-28 | Thiết lập gói suất mẫu & cơ cấu suất | NCC |
+| UC-29 | Lập & công bố thực đơn tuần | NCC |
 
-### Package 5 — Đặt món & giao nhận
+### Nhóm 5 — Đặt món & giao nhận
 
 | ID | Tên trên sơ đồ | Actor (association) |
 |---|---|---|
 | UC-32 | Đặt món | Nhân viên doanh nghiệp |
-| UC-33 | Đặt hộ nhân viên | Trưởng bộ phận |
 | UC-34 | Chốt đơn | Bộ hẹn giờ |
-| UC-35 | Xem phiếu tổng hợp sản xuất | NCC – Bếp |
-| UC-36 | Lập đơn bổ sung suất ăn | Admin doanh nghiệp, NCC – Bếp |
-| UC-37 | Giao hàng | NCC – Giao hàng |
+| UC-37 | Giao hàng | NCC |
 | UC-38 | Xác nhận nhận hàng | Admin doanh nghiệp |
-| UC-39 | Khiếu nại đơn | Admin doanh nghiệp, NCC – Quản lý |
-| UC-40 | Phát & nhận suất ăn | Nhân viên doanh nghiệp, NCC – Bếp |
 
-Ghi chú về UC-40: Nhân viên xuất trình mã QR; Trưởng bộ phận và Admin (kế thừa) xem danh sách phát suất theo phạm vi của mình; NCC – Bếp xem danh sách để dán nhãn. Phân quyền chi tiết ghi trong đặc tả UC-40, không thể hiện trên sơ đồ tổng quát.
+**UC giai đoạn 2** (không vẽ): UC-05 Quản lý tài khoản nhân viên NCC; UC-07 Gửi & xử lý yêu cầu hỗ trợ; UC-08 Xử lý vi phạm NCC; UC-09 Quản lý danh mục hệ thống; UC-10 Xem dashboard nền tảng; UC-15 Mời doanh nghiệp kết nối; UC-20 Lập & xác nhận phụ lục hợp đồng; UC-23 Xem báo cáo NCC; UC-24 Xem báo cáo doanh nghiệp; UC-30 Điều chỉnh lịch phục vụ; UC-31 Hủy phục vụ đột xuất; UC-33 Đặt hộ nhân viên; UC-35 Xem phiếu tổng hợp sản xuất; UC-36 Lập đơn bổ sung suất ăn; UC-39 Khiếu nại đơn; UC-40 Phát & nhận suất ăn.
 
-**Kiểm tra số lượng**: 40 Use Case · 10 Actor · 8 Generalization · 54 Association.
+**Kiểm tra số lượng**: 26 Use Case · 7 Actor · 4 Generalization · 31 Association · 21 «include» · 1 «extend».
 
 ## 4. Bố cục
 
-```
-                 Khách                        Quản trị nền tảng
-  Người dùng   ┌──────── Hệ thống quản lý suất ăn doanh nghiệp ────────┐
-               │  [P1 Tài khoản & quản trị]   (giữa trên)              │
-  Nhân viên DN │  [P2 Kết nối & bảng giá]     [P3 Hợp đồng, TT, BC]    │  NCC – Quản lý
-  Trưởng BP    │  [P5 Đặt món & giao nhận]    [P4 Thiết lập thực đơn]  │  NCC – Bếp
-  Admin DN     │                                                       │  NCC – Giao hàng
-               └───────────────────────────────────────────────────────┘
-                                   Bộ hẹn giờ
-```
+Sơ đồ tổng quát `UC-00`, khổ 2140 × 1514 (tỉ lệ A4 ngang 1,414), lưới 90 px mỗi hàng (giảm từ 96 px khi thêm UC-42 để giữ khổ A4):
 
-- Actor phía **doanh nghiệp** bên trái, phía **NCC** bên phải, Khách và Quản trị ở trên, Bộ hẹn giờ ở dưới (gần UC-21, UC-22, UC-34).
-- Đặt UC có nhiều đường nối (UC-07, UC-22, UC-31, UC-39) ở **mép giữa** package, gần cả hai cột actor, để tránh dây chéo.
-- Cây generalization của mỗi bên vẽ dọc, cha ở trên: *Người dùng* → Nhân viên DN → Trưởng BP → Admin DN; NCC – Bếp và NCC – Giao hàng → NCC – Quản lý.
-- Nếu một trang A4 ngang quá chật: giữ sơ đồ tổng quát chỉ với package (không bung UC), và vẽ thêm 5 sơ đồ con `UC0x - Nhom x` theo mục 3. Báo cáo mục 3.3.2 trình bày UC theo actor nên có thể dùng các sơ đồ con này.
+- **Trái**: Khách, Admin doanh nghiệp, Nhân viên doanh nghiệp (trên xuống). Kế thừa Admin doanh nghiệp → Nhân viên doanh nghiệp vẽ dọc.
+- **Phải**: NCC, Bộ hẹn giờ, Quản trị nền tảng (trên xuống).
+- **Dưới, giữa**: actor trừu tượng *Người dùng*, nối association lên UC-03 và UC-41, và nhận 3 generalization: bên trái từ Nhân viên doanh nghiệp; bên phải từ NCC và Quản trị nền tảng, gộp chung một trục và một mũi tên (*shared target style* của UML).
+- **3 cột UC**:
+  - Cột A chứa UC chỉ nối phía trái, cột C chứa UC chỉ nối phía phải; cả hai đặt ở hàng nguyên.
+  - Cột B chứa UC nối cả hai phía (UC-21, UC-22), đặt ở **nửa hàng**, nên dây nằm ngang đi qua khe giữa các ovan của cột A và cột C.
+  - Trong từng cột, UC xếp theo thứ tự actor từ trên xuống để dây ít chéo nhau. UC-13 đặt ngay dưới UC-12 vì UC-13 «extend» UC-12.
+- **«include» Đăng nhập**: hai trục nét đứt dọc trong khe cột A–B và B–C; mỗi UC có một nhánh ngắn vào trục gần nhất, kèm nhãn `«include»`; hai trục gộp ở đường ngang ngay trên UC-03 rồi vào UC-03 bằng **một mũi tên mở chung**.
+- **Dây association**: từ tay actor đi chéo tới điểm gãy ngay ngoài boundary, rồi đi ngang vào mép ovan, giống mẫu. Nếu hai actor cùng phía nối vào một UC (UC-21, UC-22) thì hai dây lệch nhau 6px.
+- Nhãn actor có nền trắng, nên dây đi phía sau chữ.
 
 ## 5. Các lỗi đã tránh (đối chiếu tài liệu tham khảo)
 
@@ -153,8 +188,13 @@ Ghi chú về UC-40: Nhân viên xuất trình mã QR; Trưởng bộ phận và
 | Tên UC là danh từ | Mọi tên ở mục 3 bắt đầu bằng động từ (Đăng ký, Quản lý, Xác nhận…) |
 | Hệ thống là actor | Thay bằng actor ngoài **Bộ hẹn giờ** |
 | Chức danh thay cho vai trò | Actor là vai trò hệ thống (`COMPANY_ADMIN`…), không phải chức danh (HR, kế toán) |
-| Người không thao tác phần mềm làm actor | Nhân viên không có tài khoản (công nhân được đặt hộ) không phải actor; họ chỉ là dữ liệu trong UC-33, UC-40 |
+| Người không thao tác phần mềm làm actor | Giai đoạn 1 mọi nhân viên đều có tài khoản; bếp và tài xế của NCC dùng tài khoản NCC, không vẽ thành actor riêng |
 | UC là nút bấm / CRUD nhỏ | Các thao tác như Xuất giao, Đã giao, Đánh dấu hoàn thành gộp trong UC-37; thêm/sửa/xóa món gộp trong UC-25 |
-| Dùng «include»/«extend» như "bước tiếp theo" | Không dùng ở sơ đồ tổng quát. Quan hệ trước–sau giữa các UC (đăng ký → kết nối → bảng giá → hợp đồng…) là **trình tự**, thể hiện ở Activity Diagram, không phải include/extend. Sơ đồ chi tiết từng UC có thể thêm nếu đặc tả thật sự có phần dùng chung |
-| Association giữa hai UC | Không có; association chỉ nối actor–UC |
+| Vẽ ngược chiều «include» | Mọi mũi tên «include» đi từ base sang **UC-03 Đăng nhập** (base bắt buộc thực hiện Đăng nhập) |
+| Vẽ ngược chiều «extend» | Mũi tên «extend» đi từ UC mở rộng sang base: UC-13 → UC-12 |
+| Nhầm «include» là "bước tiếp theo" | Các quan hệ trước–sau (gửi bảng giá → xác nhận, giao hàng → nhận hàng…) **không** vẽ include/extend; xem mục 2.3 "Đã xét nhưng không thêm" |
+| Include/extend để chẻ nhỏ chức năng | UC-03 tách khỏi UC-41 vì chỉ phần Đăng nhập mới bắt buộc với mọi UC; UC-41 và UC-13 (extend) đều có giá trị độc lập với actor |
+| Association giữa hai UC | Không có; association chỉ nối actor–UC, quan hệ UC–UC luôn có nhãn «include» / «extend» |
 | Thiếu boundary | Có boundary đặt tên rõ ràng |
+| Dồn mọi thứ vào một bản vẽ | Sơ đồ tổng quát chỉ thể hiện **mục tiêu** (26 UC giai đoạn 1); các bước con (hủy, đổi, chấp nhận / từ chối…) nằm trong đặc tả từng UC chứ không tách thành UC trên sơ đồ |
+| Bố cục rối, chéo dây | 3 cột UC (trái / dùng chung / phải), cột giữa lệch nửa hàng; «include» gom về 2 trục và một mũi tên chung; UC xếp theo thứ tự actor; nhãn actor có nền trắng |
