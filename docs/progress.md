@@ -3,6 +3,25 @@
 > Mỗi lần thay đổi tài liệu hoặc code thì thêm **một mục ở đầu file**. File này là "ảnh chụp" tiến độ theo thời gian; trạng thái hiện tại xem `docs/STATUS.md`.
 > Mẫu: `## YYYY-MM-DD HH:MM — <người> — <tóm tắt>` · Nội dung · Mã liên quan · File · Tiến độ.
 
+## 2026-11-14 — Mai Văn Khai + Claude — Duyệt bản nháp đặc tả 26 UC
+
+- **Nội dung**:
+  - Duyệt mọi giả định còn chờ: G-01 → G-03, G-06, G-07, G-09, G-11 → G-17, G-25, G-26, G-28; thêm và chốt G-18, G-21 → G-24 (đề xuất của S-03); G-19, G-20 ghi không còn áp dụng. Mục 2 của bản nháp có cột Trạng thái; bỏ chữ "giả định" trước mã G trong quy tắc.
+  - Áp dụng S-02 → S-19 của bản rà soát đặc tả (đã quyết 20/20):
+    - S-02: gói suất mẫu (UC-28) chỉ còn mã, tên, cơ cấu; giá mẫu nằm ở **bảng giá mẫu** của UC-16 (luồng 1a, BR-16.10, ngoại lệ 4.1 khi bảng giá mẫu trống). Hồ sơ công khai và trang tìm kiếm lấy giá tham khảo từ bảng giá mẫu (BR-11.3, BR-12.3, BR-12.6). Thêm thuật ngữ `TemplatePriceList` vào `glossary.md`.
+    - S-04: bỏ Bộ hẹn giờ khỏi dòng Actor của UC-17, UC-19, UC-29; việc tự động chuyển thành quy tắc và hậu điều kiện.
+    - S-05: tên UC theo sơ đồ tổng quát, kể cả UC-21 "Kết thúc hợp đồng (hết hạn / chấm dứt)"; đồng bộ cột tên trong `use-cases.md`.
+    - S-06, S-13: đánh số luồng theo chỗ rẽ nhánh (UC-03, 04, 12, 13, 16, 29, 32, 37); 168 dòng luồng thay thế, ngoại lệ đều có câu kết.
+    - S-07: "Gửi xác minh lại" chuyển từ UC-02 sang UC-11 (luồng 1a, BR-11.10); dòng Q-65 trong `scenario.md` ghi thêm UC-11.
+    - S-08: UC-22 luồng chính gồm tạo bảng kê và NCC ghi nhận đã thu; báo đã thanh toán (4a), sổ đối soát (4b), quét quá hạn (1d) thành luồng thay thế.
+    - S-12: bỏ điều kiện trùng giữa tiền điều kiện và ngoại lệ (UC-06, 16, 18, 26, 27, 29, 32, 38); thống nhất câu "Người dùng đã đăng nhập (UC-03) với vai trò …"; UC-37, UC-38 thêm tiền điều kiện ngày phục vụ trong thời hạn hợp đồng theo `CLAUDE.md`.
+    - S-14: danh sách phiếu giao nhận gồm `CLOSED`, `DELIVERING`, `DELIVERED` chưa hoàn thành (BR-37.8). S-15: UC-03 thêm Đăng xuất (5a) và hết phiên (5b), BR-03.10.
+    - S-16: câu thông báo dùng chỗ giữ chỗ `<…>`. S-17, S-18: rút gọn bước, danh sách trường chuyển vào BR-01.10, BR-02.10, BR-11.9, BR-18.11, BR-29.12. S-19: cột Actor dùng "Admin doanh nghiệp".
+  - S-09 (bảng thông báo) và S-10 (FR, Dữ liệu) làm khi tách file UC.
+- **Mã**: UC-01 → UC-42 (26 UC giai đoạn 1) · G-01 → G-28 · S-02 → S-19 · Q-24, Q-64, Q-65
+- **File**: `analysis/uc/_draft-uc-must.md`, `analysis/review/2026-11-12-uc-spec-review.md`, `analysis/use-cases.md`, `analysis/glossary.md`, `analysis/scenario.md` (dòng Q-65), `docs/STATUS.md`
+- **Tiến độ**: Q đã chốt **74/75** · Đặc tả: **26/26 đã duyệt**, chờ tách file UC · Bản rà soát đặc tả: 20/20 đã quyết · Bản rà soát điểm mù: 57/134 chờ quyết
+
 ## 2026-11-13 — Mai Văn Khai + Claude — Handoff phiên 11/11 → 13/11
 
 - **Nội dung**: tạo handoff tổng hợp ADR-006, Q-58 → Q-75, bản nháp đặc tả 26 UC, sơ đồ Use Case 26 UC và bản Word kịch bản xuất lại; `STATUS.md` trỏ tới handoff mới. Chưa commit.
