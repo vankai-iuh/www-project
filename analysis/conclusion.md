@@ -14,7 +14,7 @@ _(Điền cuối dự án: các UC đã hoàn thành, luồng nghiệp vụ ch�
 | UC | Tên | Ưu tiên | Trạng thái code | Cách thay thế tạm trong bản demo | Ảnh hưởng |
 |---|---|---|---|---|---|
 | UC-21 | Hết hạn & chấm dứt hợp đồng | Should | Chưa làm | | |
-| UC-41 | Tài khoản cá nhân & thông báo | Should | Chưa làm | Admin đặt lại mật khẩu; thông báo chỉ gửi email | Người dùng không tự đổi hồ sơ, không có hộp thông báo trong hệ thống |
+| UC-41 | Tài khoản cá nhân và thông báo | Should | Chưa làm | Admin đặt lại mật khẩu; thông báo chỉ gửi email | Người dùng không tự đổi hồ sơ, không có hộp thông báo trong hệ thống |
 | UC-42 | Khóa / mở khóa doanh nghiệp | Should | Chưa làm | Quản trị khóa doanh nghiệp trực tiếp trong dữ liệu | Không khóa được tổ chức giả mạo trên giao diện quản trị |
 
 **Hạn chế do phạm vi giai đoạn 1** (ADR-006):
@@ -37,7 +37,7 @@ Hạn chế khác (kỹ thuật, hiệu năng, kiểm thử): _(điền cuối d
 | UC | Tên | Mục tiêu |
 |---|---|---|
 | UC-05 | Quản lý tài khoản nhân viên NCC | Admin NCC tạo tài khoản và gắn quyền Quản lý, Bếp, Giao hàng cho nhân viên |
-| UC-07 | Gửi & xử lý yêu cầu hỗ trợ | Doanh nghiệp và NCC gửi yêu cầu lên nền tảng, trao đổi với quản trị |
+| UC-07 | Gửi và xử lý yêu cầu hỗ trợ | Doanh nghiệp và NCC gửi yêu cầu lên nền tảng, trao đổi với quản trị |
 | UC-08 | Xử lý vi phạm NCC | Quản trị cảnh báo, tạm khóa, vô hiệu hóa NCC vi phạm |
 | UC-09 | Quản lý danh mục hệ thống | Quản trị sửa Phường/Xã, loại bữa, mẫu hợp đồng mặc định qua giao diện |
 | UC-10 | Dashboard tổng quan nền tảng | Quản trị theo dõi số tổ chức, hợp đồng, suất ăn, yêu cầu hỗ trợ |

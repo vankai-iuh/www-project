@@ -4,7 +4,7 @@
 - **Người quyết định**: Mai Văn Khai (đại diện Nhóm 14)
 - **Trạng thái**: Đã chốt. **Sửa một phần ADR-003**: UC giai đoạn 2 không đặc tả chi tiết trong báo cáo đợt này.
 - **Cập nhật 13/11/2026**: bỏ hẳn tính năng một email có tài khoản ở nhiều tổ chức (Q-45) và đổi email (Q-72), không còn ở giai đoạn 2. Ở mọi giai đoạn, một email chỉ có một tài khoản trên toàn nền tảng.
-- **Cập nhật 13/11/2026 (Q-42)**: danh mục nguyên liệu và định lượng của món chuyển giai đoạn 2; giai đoạn 1 chỉ quản lý món. UC-25 đổi tên thành "Quản lý ngân hàng món & danh mục nhóm món".
+- **Cập nhật 13/11/2026 (Q-42)**: danh mục nguyên liệu và định lượng của món chuyển giai đoạn 2; giai đoạn 1 chỉ quản lý món. UC-25 đổi tên thành "Quản lý ngân hàng món và danh mục nhóm món".
 - **Cập nhật 13/11/2026 (Q-61)**: thêm **UC-42 Khóa / mở khóa doanh nghiệp** (mức Should) do quản trị nền tảng thực hiện, chỉ khi doanh nghiệp không có hợp đồng chưa kết thúc. Giai đoạn 1 gồm **26 UC**.
 
 ## Bối cảnh
@@ -19,11 +19,11 @@ Phạm vi hiện có 41 UC, 9 vai trò người dùng và nhiều tính năng ph
 
 | Bước | UC |
 |---|---|
-| Tham gia nền tảng | UC-01 Đăng ký tài khoản doanh nghiệp, UC-02 Đăng ký tài khoản nhà cung cấp, UC-03 Đăng nhập, UC-06 Xác minh tài khoản NCC, UC-41 Tài khoản cá nhân & thông báo, UC-42 Khóa / mở khóa doanh nghiệp |
+| Tham gia nền tảng | UC-01 Đăng ký tài khoản doanh nghiệp, UC-02 Đăng ký tài khoản nhà cung cấp, UC-03 Đăng nhập, UC-06 Xác minh tài khoản NCC, UC-41 Tài khoản cá nhân và thông báo, UC-42 Khóa / mở khóa doanh nghiệp |
 | NCC chuẩn bị dữ liệu | UC-11 Hồ sơ công khai, UC-25 Ngân hàng món & danh mục nhóm món, UC-28 Gói suất mẫu & cơ cấu suất |
-| Kết nối | UC-12 Tìm kiếm & xem hồ sơ NCC, UC-13 Gửi lời mời hợp tác, UC-14 Phản hồi lời mời |
-| Bảng giá & hợp đồng | UC-16 Lập & gửi bảng giá, UC-17 Xác nhận bảng giá, UC-18 Tạo & gửi hợp đồng, UC-19 Xác nhận hợp đồng, UC-21 Hết hạn & chấm dứt hợp đồng |
-| Chuẩn bị vận hành | UC-04 Quản lý nhân viên doanh nghiệp, UC-26 Thiết lập ca ăn, UC-27 Thiết lập thực đơn phục vụ, UC-29 Lập & công bố thực đơn tuần |
+| Kết nối | UC-12 Tìm kiếm và xem hồ sơ NCC, UC-13 Gửi lời mời hợp tác, UC-14 Phản hồi lời mời |
+| Bảng giá & hợp đồng | UC-16 Lập và gửi bảng giá, UC-17 Xác nhận bảng giá, UC-18 Tạo và gửi hợp đồng, UC-19 Xác nhận hợp đồng, UC-21 Hết hạn & chấm dứt hợp đồng |
+| Chuẩn bị vận hành | UC-04 Quản lý nhân viên doanh nghiệp, UC-26 Thiết lập ca ăn, UC-27 Thiết lập thực đơn phục vụ, UC-29 Lập và công bố thực đơn tuần |
 | Đặt món → giao nhận | UC-32 Đặt món, UC-34 Chốt đơn, UC-37 Giao hàng, UC-38 Xác nhận nhận hàng |
 | Thanh toán | UC-22 Bảng kê & ghi nhận thanh toán |
 

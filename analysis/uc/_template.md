@@ -2,7 +2,7 @@
 
 > Khung một UC. Thêm UC mới thì chép phần dưới dòng này vào đúng nhóm trong `analysis/uc/uc-specs.md` (đặc tả gộp, không tạo file riêng), rồi cập nhật trạng thái trong `analysis/use-cases.md`.
 > Khung theo mẫu `analysis/references/Mẫu Phân Tích Đặc Tả UseCase.docx` và mục **Khung đặc tả Use Case** trong `CLAUDE.md`; quy tắc viết: `analysis/uc/writing-rules.md`.
-> Thứ tự mục đúng như báo cáo: Quy trình → Quy tắc nghiệp vụ → Đặc tả use case → Các trạng thái. Phần **Bổ sung** cuối file chỉ dùng trong file làm việc, không chép vào bảng đặc tả của báo cáo.
+> Thứ tự mục đúng như báo cáo: Quy trình, Quy tắc nghiệp vụ, Đặc tả use case, Các trạng thái. Phần Bổ sung cuối khung chỉ dùng trong file làm việc, không chép vào bảng đặc tả của báo cáo.
 
 | | |
 |---|---|
@@ -20,8 +20,8 @@
 
 ## Quy tắc nghiệp vụ
 
-- **BR-XX.1**: … Giúp … (Q-..)
-- **BR-XX.2**: …
+- BR-XX.1: … Giúp … (Q-..)
+- BR-XX.2: …
 
 ## Đặc tả use case
 
@@ -29,7 +29,7 @@
 |---|---|
 | **Mô tả:** | Chức năng "…" cho phép … |
 | **Actor:** | |
-| **Tiền điều kiện:** | Người dùng đã đăng nhập (UC-03) với vai trò …<br>(UC thiết lập khung, thực đơn tuần) Hợp đồng DN–NCC đã được xác nhận (Chờ hiệu lực, Hiệu lực hoặc Sắp chấm dứt).<br>(UC đặt món, chốt đơn, giao nhận) Ngày phục vụ nằm trong thời hạn hợp đồng DN–NCC. |
+| **Tiền điều kiện:** | Người dùng đã đăng nhập (UC-03) với vai trò …<br>(UC thiết lập khung, thực đơn tuần) Hợp đồng giữa doanh nghiệp và NCC đã được xác nhận (Chờ hiệu lực, Hiệu lực hoặc Sắp chấm dứt).<br>(UC đặt món, chốt đơn, giao nhận) Ngày phục vụ nằm trong thời hạn hợp đồng giữa doanh nghiệp và NCC. |
 | **Hậu điều kiện:** | … |
 | **Luồng sự kiện chính (Basic flows)** | |
 | **<Actor>** | **Hệ thống** |
@@ -49,8 +49,6 @@
 | Trạng thái | Ý nghĩa |
 |---|---|
 | DRAFT | … |
-
----
 
 ## Bổ sung (chỉ trong file làm việc)
 

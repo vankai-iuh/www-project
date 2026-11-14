@@ -139,7 +139,7 @@ Khi import, hệ thống kiểm tra từng dòng và báo lỗi theo dòng, ví 
 - Mã NV là duy nhất trong một doanh nghiệp. Phòng ban dùng cho danh sách phát suất và báo cáo.
 - Hồ sơ có thể được **tạo nhanh** khi đặt hộ (GĐ9), với mã NV tạm cho nhân viên thử việc. Khi có mã chính thức, Admin sửa lại mã; lịch sử đặt món vẫn giữ nguyên.
 
-## GĐ8. Lập & công bố thực đơn tuần
+## GĐ8. Lập và công bố thực đơn tuần
 
    **Ngày đặc biệt** (UC-30, Q-22). Với lễ hay sự kiện của A, F **đề xuất** đổi thực đơn phục vụ của riêng ngày đó sang một gói khác **đã có trong bảng giá đã xác nhận**, kể cả gói chưa gắn thực đơn phục vụ nào (vd Suất lễ Tết). Ngày đó dùng cơ cấu suất của gói mới, và F điền món vào các dòng của cơ cấu này. Ví dụ: Thứ Tư 18/11 là ngày kỷ niệm thành lập An Phát, nên dùng G03 Suất cải thiện 43k thay cho G01 Suất thường 33k.
    - A phải bấm **Đồng ý** trên hệ thống thì việc đổi gói mới có hiệu lực, vì giá thay đổi. Nếu A từ chối hoặc chưa trả lời, ngày đó giữ gói theo khung.

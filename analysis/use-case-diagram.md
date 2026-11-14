@@ -120,7 +120,7 @@ Cột **Actor (association)** chỉ liệt kê actor được nối trực tiế
 | UC-03 | Đăng nhập | Người dùng |
 | UC-04 | Quản lý nhân viên doanh nghiệp | Admin doanh nghiệp |
 | UC-06 | Xác minh tài khoản NCC | Quản trị nền tảng |
-| UC-41 | Quản lý tài khoản cá nhân & thông báo | Người dùng |
+| UC-41 | Quản lý tài khoản cá nhân và thông báo | Người dùng |
 | UC-42 | Khóa / mở khóa doanh nghiệp | Quản trị nền tảng |
 
 ### Nhóm 2 — Kết nối & bảng giá
@@ -128,30 +128,30 @@ Cột **Actor (association)** chỉ liệt kê actor được nối trực tiế
 | ID | Tên trên sơ đồ | Actor (association) |
 |---|---|---|
 | UC-11 | Quản lý hồ sơ công khai NCC | NCC |
-| UC-12 | Tìm kiếm & xem hồ sơ NCC | Khách, Admin doanh nghiệp |
+| UC-12 | Tìm kiếm và xem hồ sơ NCC | Khách, Admin doanh nghiệp |
 | UC-13 | Gửi lời mời hợp tác | Admin doanh nghiệp |
 | UC-14 | Phản hồi lời mời hợp tác | NCC |
-| UC-16 | Lập & gửi bảng giá | NCC |
+| UC-16 | Lập và gửi bảng giá | NCC |
 | UC-17 | Xác nhận bảng giá | Admin doanh nghiệp |
 
 ### Nhóm 3 — Hợp đồng & thanh toán
 
 | ID | Tên trên sơ đồ | Actor (association) |
 |---|---|---|
-| UC-18 | Tạo & gửi hợp đồng | NCC |
+| UC-18 | Tạo và gửi hợp đồng | NCC |
 | UC-19 | Xác nhận hợp đồng | Admin doanh nghiệp |
 | UC-21 | Kết thúc hợp đồng (hết hạn / chấm dứt) | NCC, Admin doanh nghiệp, Bộ hẹn giờ |
-| UC-22 | Đối soát bảng kê & ghi nhận thanh toán | NCC, Admin doanh nghiệp, Bộ hẹn giờ |
+| UC-22 | Đối soát bảng kê và ghi nhận thanh toán | NCC, Admin doanh nghiệp, Bộ hẹn giờ |
 
 ### Nhóm 4 — Thiết lập thực đơn
 
 | ID | Tên trên sơ đồ | Actor (association) |
 |---|---|---|
-| UC-25 | Quản lý ngân hàng món & nhóm món | NCC |
+| UC-25 | Quản lý ngân hàng món và nhóm món | NCC |
 | UC-26 | Thiết lập ca ăn | NCC |
 | UC-27 | Thiết lập thực đơn phục vụ | NCC |
-| UC-28 | Thiết lập gói suất mẫu & cơ cấu suất | NCC |
-| UC-29 | Lập & công bố thực đơn tuần | NCC |
+| UC-28 | Thiết lập gói suất mẫu và cơ cấu suất | NCC |
+| UC-29 | Lập và công bố thực đơn tuần | NCC |
 
 ### Nhóm 5 — Đặt món & giao nhận
 
@@ -162,7 +162,7 @@ Cột **Actor (association)** chỉ liệt kê actor được nối trực tiế
 | UC-37 | Giao hàng | NCC |
 | UC-38 | Xác nhận nhận hàng | Admin doanh nghiệp |
 
-**UC giai đoạn 2** (không vẽ): UC-05 Quản lý tài khoản nhân viên NCC; UC-07 Gửi & xử lý yêu cầu hỗ trợ; UC-08 Xử lý vi phạm NCC; UC-09 Quản lý danh mục hệ thống; UC-10 Xem dashboard nền tảng; UC-15 Mời doanh nghiệp kết nối; UC-20 Lập & xác nhận phụ lục hợp đồng; UC-23 Xem báo cáo NCC; UC-24 Xem báo cáo doanh nghiệp; UC-30 Điều chỉnh lịch phục vụ; UC-31 Hủy phục vụ đột xuất; UC-33 Đặt hộ nhân viên; UC-35 Xem phiếu tổng hợp sản xuất; UC-36 Lập đơn bổ sung suất ăn; UC-39 Khiếu nại đơn; UC-40 Phát & nhận suất ăn.
+**UC giai đoạn 2** (không vẽ): UC-05 Quản lý tài khoản nhân viên NCC; UC-07 Gửi và xử lý yêu cầu hỗ trợ; UC-08 Xử lý vi phạm NCC; UC-09 Quản lý danh mục hệ thống; UC-10 Xem dashboard nền tảng; UC-15 Mời doanh nghiệp kết nối; UC-20 Lập và xác nhận phụ lục hợp đồng; UC-23 Xem báo cáo NCC; UC-24 Xem báo cáo doanh nghiệp; UC-30 Điều chỉnh lịch phục vụ; UC-31 Hủy phục vụ đột xuất; UC-33 Đặt hộ nhân viên; UC-35 Xem phiếu tổng hợp sản xuất; UC-36 Lập đơn bổ sung suất ăn; UC-39 Khiếu nại đơn; UC-40 Phát & nhận suất ăn.
 
 **Kiểm tra số lượng**: 26 Use Case · 7 Actor · 4 Generalization · 31 Association · 21 «include» · 1 «extend».
 
