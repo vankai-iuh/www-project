@@ -10,6 +10,7 @@
 
 | Mục báo cáo | Nguồn (Markdown) | Phụ trách | Trạng thái |
 |---|---|---|---|
+| Danh mục chữ viết tắt (trước chương 1) | Sinh bằng `analysis/report/tools/build_uc_section.py` (chỉ liệt kê từ có trong file, WR-53) | Mai Văn Khai | Chờ review |
 | **Chương 1: Giới thiệu đề tài** | | | |
 | 1.1 Tổng quan · 1.2 Mục tiêu · 1.3 Phạm vi · 1.6 Ý nghĩa thực tiễn | `analysis/overview.md` _(chưa tạo)_ | | Chưa làm |
 | 1.4 Đối tượng sử dụng | `analysis/actors.md` | | Đang viết |
@@ -21,7 +22,7 @@
 | 3.2.1 Yêu cầu chức năng (theo actor) | `analysis/actors.md` + FR trong `analysis/uc/uc-specs.md` (phần Bổ sung) | | Chưa làm |
 | 3.2.2 Yêu cầu phi chức năng | `analysis/nfr.md` | | Chưa làm |
 | 3.3.1 Sơ đồ Use Case tổng quát | `analysis/use-case-diagrams/UC-00-tong-quat.png` (hoặc `.svg`), style mẫu VP, A4 ngang (ADR-005), chỉ 26 UC giai đoạn 1 (ADR-006, Q-61); mô tả `analysis/use-case-diagram.md` | | Chờ review |
-| 3.3.2 Danh sách & đặc tả UC theo actor | `analysis/use-cases.md` + `analysis/uc/uc-specs.md` (đặc tả gộp, viết theo `analysis/uc/writing-rules.md`); chỉ đặc tả 26 UC giai đoạn 1 (ADR-006, Q-61) | | Chưa làm |
+| 3.3.2 Danh sách UC theo actor (lời dẫn, danh sách); 3.3.3 Đặc tả chi tiết UC theo actor | `analysis/use-cases.md` + `analysis/uc/uc-specs.md` (đặc tả gộp, viết theo `analysis/uc/writing-rules.md`); chỉ đặc tả 26 UC giai đoạn 1 (ADR-006, Q-61). Xuất bằng `python3 analysis/report/tools/build_uc_section.py "analysis/report/DacTaHeThong - Nhom 14.docx"` | Mai Văn Khai | Chờ review |
 | 3.4 Activity Diagram | `design/activity/UC-xx-*.puml` + `.png` + `.md` (PlantUML, ADR-005; chỉ UC giai đoạn 1, vẽ sau khi có đặc tả UC) | | Chưa làm |
 | 3.x Sequence Diagram _(bổ sung, chưa có trong .docx)_ | `design/sequence/UC-xx-*.md` + `.png` (VP) | | Chưa làm |
 | 3.5 Class Diagram | `design/class-diagram.md` + `.png` (VP) | | Chưa làm |

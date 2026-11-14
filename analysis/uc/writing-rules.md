@@ -1,9 +1,10 @@
 # Quy tắc viết tài liệu và đặc tả Use Case
 
 > Mục 1 áp dụng riêng cho đặc tả UC: `analysis/uc/uc-specs.md` (đặc tả gộp 26 UC giai đoạn 1) và phần đặc tả UC trong báo cáo mục 3.3.2.
+> Mục 4 áp dụng riêng cho báo cáo nộp trong `analysis/report/`.
 > Mục 2 và mục 3 áp dụng cho **mọi tài liệu** của dự án: Markdown trong `analysis/`, `design/`, `docs/` và bản `.docx`/`.pdf` nộp trong `analysis/report/`, gồm tiêu đề, nội dung chính, bảng biểu, chú thích, ghi chú và phụ lục. Tài liệu viết trước ngày 14/11/2026 được sửa dần khi có người chỉnh tới.
 > Thứ tự và tên mục của một đặc tả UC: mục **Khung đặc tả Use Case** trong `CLAUDE.md`; bản chép sẵn: `analysis/uc/_template.md`. Định dạng trang, phông chữ, bảng của bản `.docx`: mục **Văn phong và định dạng tài liệu** trong `CLAUDE.md`.
-> Lập ngày 14/11/2026, Mai Văn Khai và Claude. Mục 2 và mục 3 do Mai Văn Khai đưa ra ngày 14/11/2026.
+> Lập ngày 14/11/2026, Mai Văn Khai và Claude. Mục 2, mục 3 và mục 4 do Mai Văn Khai đưa ra ngày 14/11/2026.
 
 ## 1. Quy tắc riêng cho đặc tả UC
 
@@ -111,3 +112,13 @@ Trước khi xuất bất kỳ báo cáo hoặc tài liệu nào, người viế
 | KT-07 | Tổng thể | Tài liệu có tính chuyên nghiệp, dễ đọc, dễ hiểu và có thể sử dụng ngay. |
 
 Các quy tắc ở mục 2 và mục 3 áp dụng cho toàn bộ tài liệu, bao gồm tiêu đề, nội dung chính, bảng biểu, chú thích, ghi chú và phụ lục.
+
+## 4. Quy tắc riêng cho báo cáo nộp
+
+Áp dụng cho báo cáo chính thức trong `analysis/report/`, trước hết là `DacTaHeThong - Nhom 14.docx`. Mục do Mai Văn Khai đưa ra ngày 14/11/2026.
+
+| Mã | Quy tắc | Ghi chú |
+|---|---|---|
+| WR-51 | Không đưa các mã dẫn chiếu nội bộ như `BR-xx.n`, `Q-xx` hay `UC-xx` vào báo cáo. Các mã này chỉ dùng trong tài liệu làm việc, không chính thức (Markdown trong `analysis/`, `design/`, `docs/`). | Cùng loại: `G-xx`, `S-xx`, `ADR-xxx`, `NFR-xx`, `FR-xx.n`, `WR-xx`, đường dẫn file, ghi chú lịch sử ("cập nhật ngày …"), quy tắc "Không còn áp dụng". Use case gọi bằng tên, không kèm mã `UC-xx` (bổ sung 14/11/2026); dẫn chiếu tới use case khác trong câu viết thành use case “<tên>”, dẫn chiếu trong ngoặc thì bỏ. Quy tắc nghiệp vụ trình bày thành gạch đầu dòng không mã; câu dẫn chiếu bằng mã (vd "theo BR-29.9") viết lại bằng nội dung. Script `analysis/report/tools/build_uc_section.py` tự bỏ mã khi xuất mục 3.3.2 và 3.3.3. |
+| WR-52 | Khi mô tả, đi thẳng vào nội dung và dùng ngôn ngữ đặc tả chuyên nghiệp. | Không viết câu giới thiệu về chính tài liệu, vd "Mục này đặc tả …", "Phần dưới đây trình bày …". Viết "Hệ thống gồm 26 use case, phân nhóm theo tác nhân chính: …". |
+| WR-53 | Hạn chế viết tắt trong báo cáo nộp; chỉ viết tắt từ dùng nhiều lần. Từ viết tắt được chú thích ở lần dùng đầu tiên trong nội dung, dạng "nhà cung cấp suất ăn công nghiệp (NCC)", và có trong bảng Danh mục chữ viết tắt ở đầu báo cáo. Đề mục, nhãn tác nhân, nhãn mục và tên use case không viết tắt. | Hiện NCC được chú thích ở lời dẫn mục 3.3.2; khi viết chương 1 thì chuyển chú thích lên lần dùng đầu ở đó. Từ ít dùng viết đủ: "mã nhân viên" (không viết "mã NV"), "an toàn thực phẩm" (không viết "ATTP"). Giữ mã dữ liệu (vd MM, COM, HĐ-2026-0015) và tên đề tài trên bìa. Tên use case viết đủ ở mọi tài liệu, kể cả sơ đồ, vd "Quản lý hồ sơ công khai nhà cung cấp" (14/11/2026). Script `analysis/report/tools/build_uc_section.py` tự viết đủ nhãn, từ ít dùng và lập bảng chữ viết tắt. |

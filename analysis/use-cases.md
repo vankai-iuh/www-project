@@ -46,7 +46,7 @@ Trong các UC giai đoạn 1, một số phần phụ cũng chuyển giai đoạ
 | UC-03 | Đăng nhập | Tất cả (trừ Guest) | account | S | Must | 1 | Đã chốt | Chưa làm | Chưa làm |
 | UC-04 | Quản lý nhân viên doanh nghiệp | Doanh nghiệp | account | L | Must | 1 | Đã chốt | Chưa làm | Chưa làm |
 | UC-05 | Quản lý tài khoản nhân viên NCC (Quản lý / Bếp / Giao hàng) | NCC | account | S | — | 2 | — | — | — |
-| UC-06 | Xác minh tài khoản NCC | Quản trị nền tảng | account | S | Must | 1 | Đã chốt | Chưa làm | Chưa làm |
+| UC-06 | Xác minh tài khoản nhà cung cấp | Quản trị nền tảng | account | S | Must | 1 | Đã chốt | Chưa làm | Chưa làm |
 | UC-07 | Gửi và xử lý yêu cầu hỗ trợ | Doanh nghiệp, NCC, Quản trị | account | M | — | 2 | — | — | — |
 | UC-08 | Xử lý vi phạm NCC (cảnh báo / tạm khóa / vô hiệu hóa) | Quản trị nền tảng | account | S | — | 2 | — | — | — |
 | UC-09 | Quản lý danh mục hệ thống (Phường/Xã, loại bữa, mẫu hợp đồng mặc định) | Quản trị nền tảng | account | S | — | 2 | — | — | — |
@@ -58,8 +58,8 @@ Trong các UC giai đoạn 1, một số phần phụ cũng chuyển giai đoạ
 
 | Mã | Tên use case | Actor chính | Module | Độ lớn | Ưu tiên (dev) | Giai đoạn | Đặc tả | Thiết kế | Code |
 |---|---|---|---|---|---|---|---|---|---|
-| UC-11 | Quản lý hồ sơ công khai NCC | NCC | supplier | M | Must | 1 | Đã chốt | Chưa làm | Chưa làm |
-| UC-12 | Tìm kiếm và xem hồ sơ NCC | Guest, Doanh nghiệp | supplier | M | Must | 1 | Đã chốt | Chưa làm | Chưa làm |
+| UC-11 | Quản lý hồ sơ công khai nhà cung cấp | NCC | supplier | M | Must | 1 | Đã chốt | Chưa làm | Chưa làm |
+| UC-12 | Tìm kiếm và xem hồ sơ nhà cung cấp | Guest, Doanh nghiệp | supplier | M | Must | 1 | Đã chốt | Chưa làm | Chưa làm |
 | UC-13 | Gửi lời mời hợp tác | Doanh nghiệp | supplier | S | Must | 1 | Đã chốt | Chưa làm | Chưa làm |
 | UC-14 | Phản hồi lời mời hợp tác | NCC | supplier | S | Must | 1 | Đã chốt | Chưa làm | Chưa làm |
 | UC-15 | NCC mời doanh nghiệp kết nối (kèm bảng giá, link đăng ký) | NCC, Doanh nghiệp | supplier | M | — | 2 | — | — | — |

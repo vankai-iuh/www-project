@@ -119,7 +119,7 @@ Cột **Actor (association)** chỉ liệt kê actor được nối trực tiế
 | UC-02 | Đăng ký tài khoản nhà cung cấp | Khách |
 | UC-03 | Đăng nhập | Người dùng |
 | UC-04 | Quản lý nhân viên doanh nghiệp | Admin doanh nghiệp |
-| UC-06 | Xác minh tài khoản NCC | Quản trị nền tảng |
+| UC-06 | Xác minh tài khoản nhà cung cấp | Quản trị nền tảng |
 | UC-41 | Quản lý tài khoản cá nhân và thông báo | Người dùng |
 | UC-42 | Khóa / mở khóa doanh nghiệp | Quản trị nền tảng |
 
@@ -127,8 +127,8 @@ Cột **Actor (association)** chỉ liệt kê actor được nối trực tiế
 
 | ID | Tên trên sơ đồ | Actor (association) |
 |---|---|---|
-| UC-11 | Quản lý hồ sơ công khai NCC | NCC |
-| UC-12 | Tìm kiếm và xem hồ sơ NCC | Khách, Admin doanh nghiệp |
+| UC-11 | Quản lý hồ sơ công khai nhà cung cấp | NCC |
+| UC-12 | Tìm kiếm và xem hồ sơ nhà cung cấp | Khách, Admin doanh nghiệp |
 | UC-13 | Gửi lời mời hợp tác | Admin doanh nghiệp |
 | UC-14 | Phản hồi lời mời hợp tác | NCC |
 | UC-16 | Lập và gửi bảng giá | NCC |

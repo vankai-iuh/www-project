@@ -1,7 +1,7 @@
 # STATUS — Trạng thái dự án
 
 > File này là "trí nhớ chung" của team. Giữ **ngắn** (≤ 80 dòng): chỉ trạng thái hiện tại.
-> Lịch sử chi tiết nằm trong `docs/handoff/` (mới nhất: `2026-11-14-mai-van-khai-duyet-dac-ta-gop-uc.md`), quyết định nằm trong `docs/decisions/`.
+> Lịch sử chi tiết nằm trong `docs/handoff/` (mới nhất: `2026-11-14-mai-van-khai-quy-tac-viet-bao-cao-3-3.md`), quyết định nằm trong `docs/decisions/`.
 > Cập nhật lần cuối: 2026-11-14 — bởi: Mai Văn Khai
 
 ## Giai đoạn hiện tại
@@ -28,7 +28,7 @@
 
 | Task | Người | Branch | Ghi chú |
 |---|---|---|---|
-| Đặc tả 26 UC giai đoạn 1 (file gộp) | Mai Văn Khai | `khai/uc-spec-merge` | Đặc tả gộp một file `analysis/uc/uc-specs.md` (đã duyệt 14/11). Quy tắc viết WR-01 đến WR-50, KT-01 đến KT-07 đã ghi vào `analysis/uc/writing-rules.md` (áp dụng mọi tài liệu); file gộp đã rà theo quy tắc, tên UC đổi `&` thành "và". Bước tiếp: chép vào báo cáo mục 3.3.2. Phần rà quy tắc chưa commit |
+| Báo cáo 3.3.2, 3.3.3 và Danh mục chữ viết tắt | Mai Văn Khai | `khai/uc-spec-merge` | Sinh từ `analysis/uc/uc-specs.md` bằng `analysis/report/tools/build_uc_section.py` theo WR-51 đến WR-53 (không mã nội bộ, hạn chế viết tắt). **Chờ nhóm review** bản Word. Phần báo cáo chưa commit, chưa PR |
 | Quyết các mục rà soát điểm mù | Mai Văn Khai | — | `analysis/review/2026-11-12-blind-spot-review.md`: 26/134 đã quyết, 51 chuyển giai đoạn 2 hoặc không còn áp dụng, **57 chờ quyết**. Bản rà soát đặc tả đã quyết đủ 20/20 |
 
 ## Tiếp theo
@@ -36,7 +36,8 @@
 - [ ] Team đọc lại `analysis/scenario.md` (bản chuẩn giai đoạn 1), `analysis/scenario-phase2.md` và bản Word `analysis/report/KichBanNghiepVu - Nhom 14.docx` (xuất lại 13/11, 58 trang)
 - [ ] Họp nhóm: chốt **ADR-004** (đang Đề xuất, có 4 câu hỏi cuối file), rà **26 UC giai đoạn 1**, **phân công** (điền cột "Phụ trách" trong `use-cases.md`)
 - [ ] Team review sơ đồ Use Case tổng quát `analysis/use-case-diagrams/UC-00-tong-quat.png` (26 UC) và bảng lý do quan hệ (`analysis/use-case-diagram.md` mục 2.2–2.3)
-- [ ] Chép đặc tả từ `uc-specs.md` (đã rà theo WR-xx) vào `analysis/report/DacTaHeThong - Nhom 14.docx` mục 3.3.2. FR, Dữ liệu, bảng thông báo (S-09, S-10) thêm vào phần Bổ sung của từng UC
+- [ ] Sinh bản sơ đồ Use Case không mã UC cho báo cáo mục 3.3.1 (WR-51); xuất lại `KichBanNghiepVu - Nhom 14.docx` theo tên UC mới
+- [ ] Review trang Danh mục chữ viết tắt, mục 3.3.2 (danh sách use case theo tác nhân) và 3.3.3 (đặc tả chi tiết, không mã UC, BR, Q) của `analysis/report/DacTaHeThong - Nhom 14.docx` (chép từ `uc-specs.md`; sửa đặc tả thì chạy lại `analysis/report/tools/build_uc_section.py`). FR, Dữ liệu, bảng thông báo (S-09, S-10) thêm vào phần Bổ sung của từng UC
 - [ ] Quyết 57 mục còn chờ của bản rà soát điểm mù
 - [ ] Vẽ Activity (PlantUML, `design/activity/`) cho từng UC **sau khi** UC đó được duyệt đặc tả
 
@@ -52,6 +53,7 @@
 - [x] Đồng bộ tài liệu chung cho 26 UC: `CLAUDE.md`, ADR-003/004/006, `use-cases.md`, `actors.md`, `glossary.md`, `nfr.md` (NFR-13), `conclusion.md`, `report-outline.md`
 - [x] Sơ đồ Use Case tổng quát: 7 actor, 4 generalization, 26 UC, 31 association, 21 «include» Đăng nhập, 1 «extend»
 - [x] Bản nháp đặc tả đủ 26 UC giai đoạn 1 (B3, 13/11); **đã duyệt 14/11**: chốt G-01 → G-28, áp dụng S-02 → S-19 (giá mẫu sang UC-16, tên UC theo sơ đồ, UC-22 tách luồng, UC-03 thêm đăng xuất)
+- [x] Quy tắc viết WR-01 đến WR-53, KT-01 đến KT-07 (`analysis/uc/writing-rules.md`, áp dụng mọi tài liệu); rà `uc-specs.md` theo quy tắc; tên UC bỏ `&` và viết đủ "nhà cung cấp" (14/11)
 - [x] Merge nhánh `uc-spec` vào `main` (PR #3), `khai/uc-spec-review` vào `main` (PR #4)
 - [x] Xuất lại `KichBanNghiepVu - Nhom 14.docx` từ `scenario.md` theo định dạng file chuẩn (13/11)
 - [x] Merge `khai/setup-analysis-phase` vào `main` (PR #1, #2)
