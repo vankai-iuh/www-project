@@ -18,10 +18,10 @@
 | 2.1 Kiến trúc · 2.2 Front-end · 2.3 Back-end · 2.4 CSDL | `analysis/theory.md` _(chưa tạo, viết sau khi chốt tech stack)_ | | Chưa làm |
 | **Chương 3: Phân tích & thiết kế** | | | |
 | 3.1 Khảo sát nghiệp vụ (kịch bản) | `analysis/scenario-narrative.md` (văn xuôi giai đoạn 1, dán vào báo cáo) · chi tiết quy tắc: `analysis/scenario.md` | | Chờ review |
-| 3.2.1 Yêu cầu chức năng (theo actor) | `analysis/actors.md` + FR trong `analysis/uc/` | | Chưa làm |
+| 3.2.1 Yêu cầu chức năng (theo actor) | `analysis/actors.md` + FR trong `analysis/uc/uc-specs.md` (phần Bổ sung) | | Chưa làm |
 | 3.2.2 Yêu cầu phi chức năng | `analysis/nfr.md` | | Chưa làm |
 | 3.3.1 Sơ đồ Use Case tổng quát | `analysis/use-case-diagrams/UC-00-tong-quat.png` (hoặc `.svg`), style mẫu VP, A4 ngang (ADR-005), chỉ 26 UC giai đoạn 1 (ADR-006, Q-61); mô tả `analysis/use-case-diagram.md` | | Chờ review |
-| 3.3.2 Danh sách & đặc tả UC theo actor | `analysis/use-cases.md` + `analysis/uc/UC-xx-*.md`; chỉ đặc tả 26 UC giai đoạn 1 (ADR-006, Q-61) | | Chưa làm |
+| 3.3.2 Danh sách & đặc tả UC theo actor | `analysis/use-cases.md` + `analysis/uc/uc-specs.md` (đặc tả gộp, viết theo `analysis/uc/writing-rules.md`); chỉ đặc tả 26 UC giai đoạn 1 (ADR-006, Q-61) | | Chưa làm |
 | 3.4 Activity Diagram | `design/activity/UC-xx-*.puml` + `.png` + `.md` (PlantUML, ADR-005; chỉ UC giai đoạn 1, vẽ sau khi có đặc tả UC) | | Chưa làm |
 | 3.x Sequence Diagram _(bổ sung, chưa có trong .docx)_ | `design/sequence/UC-xx-*.md` + `.png` (VP) | | Chưa làm |
 | 3.5 Class Diagram | `design/class-diagram.md` + `.png` (VP) | | Chưa làm |

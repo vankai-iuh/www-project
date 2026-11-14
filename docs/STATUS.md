@@ -28,16 +28,15 @@
 
 | Task | Người | Branch | Ghi chú |
 |---|---|---|---|
-| Đặc tả 26 UC giai đoạn 1 | Mai Văn Khai | `khai/uc-spec-review` | `analysis/uc/_draft-uc-must.md` **đã duyệt 14/11** (mọi giả định G-xx chốt, S-02 → S-19 đã sửa vào). Bước kế: tách thành `analysis/uc/UC-xx-*.md`, kèm FR, Dữ liệu (S-10) và bảng thông báo (S-09). Chưa commit |
+| Đặc tả 26 UC giai đoạn 1 (file gộp) | Mai Văn Khai | `khai/uc-spec-merge` | Đặc tả **gộp một file** `analysis/uc/uc-specs.md` (đổi tên từ `_draft-uc-must.md`, đã duyệt 14/11). **Chờ nhóm đưa quy tắc viết** vào `analysis/uc/writing-rules.md` mục 2; sau đó rà file gộp theo quy tắc và chép vào báo cáo mục 3.3.2. Chưa commit |
 | Quyết các mục rà soát điểm mù | Mai Văn Khai | — | `analysis/review/2026-11-12-blind-spot-review.md`: 26/134 đã quyết, 51 chuyển giai đoạn 2 hoặc không còn áp dụng, **57 chờ quyết**. Bản rà soát đặc tả đã quyết đủ 20/20 |
 
 ## Tiếp theo
 
-- [ ] Commit nhánh `khai/uc-spec-review` (duyệt đặc tả 14/11) và mở pull request vào `main`
 - [ ] Team đọc lại `analysis/scenario.md` (bản chuẩn giai đoạn 1), `analysis/scenario-phase2.md` và bản Word `analysis/report/KichBanNghiepVu - Nhom 14.docx` (xuất lại 13/11, 58 trang)
 - [ ] Họp nhóm: chốt **ADR-004** (đang Đề xuất, có 4 câu hỏi cuối file), rà **26 UC giai đoạn 1**, **phân công** (điền cột "Phụ trách" trong `use-cases.md`)
 - [ ] Team review sơ đồ Use Case tổng quát `analysis/use-case-diagrams/UC-00-tong-quat.png` (26 UC) và bảng lý do quan hệ (`analysis/use-case-diagram.md` mục 2.2–2.3)
-- [ ] Tách bản nháp đã duyệt thành `analysis/uc/UC-xx-*.md` (thêm FR, Dữ liệu, bảng thông báo) và chép vào báo cáo mục 3.3.2
+- [ ] Bổ sung quy tắc viết (`writing-rules.md` mục 2, mã `WR-xx`) → rà `uc-specs.md` theo quy tắc → chép đặc tả vào `analysis/report/DacTaHeThong - Nhom 14.docx` mục 3.3.2. FR, Dữ liệu, bảng thông báo (S-09, S-10) thêm vào phần Bổ sung của từng UC
 - [ ] Quyết 57 mục còn chờ của bản rà soát điểm mù
 - [ ] Vẽ Activity (PlantUML, `design/activity/`) cho từng UC **sau khi** UC đó được duyệt đặc tả
 
@@ -53,7 +52,7 @@
 - [x] Đồng bộ tài liệu chung cho 26 UC: `CLAUDE.md`, ADR-003/004/006, `use-cases.md`, `actors.md`, `glossary.md`, `nfr.md` (NFR-13), `conclusion.md`, `report-outline.md`
 - [x] Sơ đồ Use Case tổng quát: 7 actor, 4 generalization, 26 UC, 31 association, 21 «include» Đăng nhập, 1 «extend»
 - [x] Bản nháp đặc tả đủ 26 UC giai đoạn 1 (B3, 13/11); **đã duyệt 14/11**: chốt G-01 → G-28, áp dụng S-02 → S-19 (giá mẫu sang UC-16, tên UC theo sơ đồ, UC-22 tách luồng, UC-03 thêm đăng xuất)
-- [x] Merge nhánh `uc-spec` vào `main` (PR #3)
+- [x] Merge nhánh `uc-spec` vào `main` (PR #3), `khai/uc-spec-review` vào `main` (PR #4)
 - [x] Xuất lại `KichBanNghiepVu - Nhom 14.docx` từ `scenario.md` theo định dạng file chuẩn (13/11)
 - [x] Merge `khai/setup-analysis-phase` vào `main` (PR #1, #2)
 
