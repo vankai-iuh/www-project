@@ -18,7 +18,8 @@
 | Định lượng | `DishIngredient` | Nguyên liệu và khối lượng cho 1 phần của một món **Giai đoạn 2** (Q-42, cập nhật 13/11/2026). |
 | Nguyên liệu | `Ingredient` | Danh mục nguyên liệu của NCC (tên, đơn vị tính), dùng cho định lượng **Giai đoạn 2** (Q-42). |
 | Bảng giá | `PriceList` | Bảng giá theo **gói suất**, có **phiên bản**, chỉ có hiệu lực khi doanh nghiệp xác nhận; áp theo ngày phục vụ |
-| Gói suất | `MealPackage` | Một dòng của bảng giá (vd G01 Suất thường): **cơ cấu suất** + đơn giá (đã gồm vận chuyển). Có gói mẫu của NCC và gói trong từng phiên bản bảng giá |
+| Gói suất | `MealPackage` | Một dòng của bảng giá (vd G01 Suất thường): **cơ cấu suất** + đơn giá (đã gồm vận chuyển). Có gói mẫu của NCC và gói trong từng phiên bản bảng giá. Gói mẫu (UC-28) chỉ gồm mã, tên và cơ cấu suất; giá mẫu nằm ở bảng giá mẫu |
+| Bảng giá mẫu | `TemplatePriceList` | Mỗi NCC một bảng: các gói mẫu kèm **giá mẫu**; không phiên bản, không cần xác nhận. Nguồn của giá tham khảo trên hồ sơ công khai và của phiên bản 1 bảng giá riêng (UC-16, S-02) |
 | Cơ cấu suất (cơ cấu cam kết) | `Portion` → `PortionDishGroup` → `PortionItem` (tham chiếu `DishStructureItem`) thuộc `MealPackage` | Cấu trúc chi tiết NCC cam kết cho một gói, khai **một lần trong gói** (Q-53); thực đơn phục vụ và thực đơn tuần dùng lại, không khai lại |
 | Hợp đồng | `Contract` | Chỉ ở trạng thái *Hiệu lực* sau khi doanh nghiệp xác nhận trên hệ thống A xác nhận khi chưa tới ngày bắt đầu thì ở `CONFIRMED` (chờ hiệu lực), hủy theo thỏa thuận thì `CANCELLED` (Q-68). Hợp đồng kế tiếp của cùng cặp lập được khi hợp đồng cũ còn hiệu lực, thời hạn không giao nhau (Q-67). |
 | Ca ăn | `MealShift` | Sáng / trưa / chiều / tối, có giờ mở và đóng đặt món |
