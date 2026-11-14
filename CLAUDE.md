@@ -14,7 +14,7 @@ Nền tảng kết nối **Doanh nghiệp** với **Nhà cung cấp suất ăn c
 
 | Tác nhân | Vai trò chính |
 |---|---|
-| Khách (Guest) | Tìm kiếm và xem hồ sơ NCC công khai, đăng ký tài khoản |
+| Khách (Guest) | Tìm kiếm và xem hồ sơ nhà cung cấp công khai, đăng ký tài khoản |
 | Doanh nghiệp (Admin DN) | Đăng ký tài khoản công ty, tìm NCC, gửi lời mời hợp tác, xác nhận bảng giá & hợp đồng, tạo tài khoản nhân viên (từng người), nhận món & thanh toán, chấm dứt hợp đồng |
 | Nhân viên doanh nghiệp | Xem thực đơn, tự đặt suất ăn trong thời gian mở ca (phải có email) |
 | Nhà cung cấp (NCC) | **Một tài khoản Admin NCC** làm mọi chức năng: hồ sơ, ngân hàng món, gói suất, bảng giá, hợp đồng (PDF + email), ca, thực đơn tuần, giao món, ghi nhận thanh toán |
@@ -107,7 +107,7 @@ docs/           Context dùng chung cho team & Claude
 
 - **Văn phong**: trang trọng, chuyên nghiệp. Viết câu đầy đủ, không dùng văn nói, tiếng lóng hay từ cảm thán. Dùng thuật ngữ thống nhất theo mục *Thuật ngữ cốt lõi* và `analysis/glossary.md`.
 - **Không dùng icon hay emoji**, kể cả ký hiệu trạng thái như dấu tích, ngôi sao hay chấm tròn màu. Thay bằng chữ, ví dụ "Đã chốt", "Đang làm", "Chưa bắt đầu".
-- **Quy tắc viết chung** (bắt buộc): `analysis/uc/writing-rules.md` mục 2 (WR-01 đến WR-50: không mũi tên, không gạch ngang nối ý, không `&`, hạn chế in đậm, không bịa thông tin…) và mục 3 (KT-01 đến KT-07: tự kiểm tra trước khi xuất). Tài liệu viết trước 14/11/2026 sửa dần khi chỉnh tới.
+- **Quy tắc viết chung** (bắt buộc): `analysis/uc/writing-rules.md` mục 2 (WR-01 đến WR-50: không mũi tên, không gạch ngang nối ý, không `&`, hạn chế in đậm, không bịa thông tin…), mục 3 (KT-01 đến KT-07: tự kiểm tra trước khi xuất) và mục 4 (WR-51 đến WR-53: báo cáo nộp không chứa mã nội bộ như `BR-xx.n`, `Q-xx`, `UC-xx`; đi thẳng vào nội dung; hạn chế viết tắt, từ viết tắt như NCC phải chú thích ở lần dùng đầu và có trong Danh mục chữ viết tắt). Tài liệu viết trước 14/11/2026 sửa dần khi chỉnh tới.
 - **Định dạng trình bày** khi xuất `.docx`/`.pdf` (Markdown không định dạng được phông chữ). **File chuẩn: `analysis/report/DacTaHeThong - Nhom 14.docx`** (báo cáo chính). Mọi report khác dùng đúng định dạng của file này; khi có chỗ chưa rõ thì mở file chuẩn ra đối chiếu. Các thông số của file chuẩn:
   - Trang: A4. Lề trên 2.5 cm, dưới 2.5 cm, trái 3 cm, phải 2 cm. Header/footer cách mép 1.5 cm.
   - Phông chữ: chỉ dùng **Times New Roman** cho toàn bộ văn bản.
@@ -122,9 +122,9 @@ docs/           Context dùng chung cho team & Claude
 
 Theo mẫu `analysis/references/Mẫu Phân Tích Đặc Tả UseCase.docx` (ví dụ trong mẫu: "Quản lý doanh thu và báo cáo đặt phòng"). Mọi đặc tả UC, cả file `analysis/uc/uc-specs.md` lẫn báo cáo mục 3.3.2, viết **đúng thứ tự và tên mục** sau. Bản chép sẵn: `analysis/uc/_template.md`. Sửa khung thì sửa cả hai nơi.
 
-1. **Tiêu đề** (Heading 2 trong báo cáo): `UC-xx <Tên use case>`, tên là cụm động từ.
+1. **Tiêu đề**: `UC-xx <Tên use case>`, tên là cụm động từ. Trong báo cáo: mục đánh số dưới tác nhân ở 3.3.3, chỉ ghi tên, không mã (WR-51).
 2. **Quy trình \<tên nghiệp vụ\>**: các bước `B1: …`, `B2: …` ở mức nghiệp vụ, gồm cả việc người dùng làm lẫn việc hệ thống làm.
-3. **Quy tắc nghiệp vụ**: gạch đầu dòng, mỗi ý một quy tắc, dạng `BR-xx.n: <quy tắc>. Giúp <lý do>` (lý do nếu cần; ghi nguồn `Q-xx` nếu có).
+3. **Quy tắc nghiệp vụ**: gạch đầu dòng, mỗi ý một quy tắc, dạng `BR-xx.n: <quy tắc>. Giúp <lý do>` (lý do nếu cần; ghi nguồn `Q-xx` nếu có). Báo cáo nộp bỏ mã `BR-xx.n`, `Q-xx`, `UC-xx` (WR-51).
 4. **Đặc tả use case:** một bảng 2 cột:
 
 | Use case: UC-xx \<Tên use case\> | |

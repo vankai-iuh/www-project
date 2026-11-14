@@ -19,9 +19,9 @@ Phạm vi hiện có 41 UC, 9 vai trò người dùng và nhiều tính năng ph
 
 | Bước | UC |
 |---|---|
-| Tham gia nền tảng | UC-01 Đăng ký tài khoản doanh nghiệp, UC-02 Đăng ký tài khoản nhà cung cấp, UC-03 Đăng nhập, UC-06 Xác minh tài khoản NCC, UC-41 Tài khoản cá nhân và thông báo, UC-42 Khóa / mở khóa doanh nghiệp |
+| Tham gia nền tảng | UC-01 Đăng ký tài khoản doanh nghiệp, UC-02 Đăng ký tài khoản nhà cung cấp, UC-03 Đăng nhập, UC-06 Xác minh tài khoản nhà cung cấp, UC-41 Tài khoản cá nhân và thông báo, UC-42 Khóa / mở khóa doanh nghiệp |
 | NCC chuẩn bị dữ liệu | UC-11 Hồ sơ công khai, UC-25 Ngân hàng món & danh mục nhóm món, UC-28 Gói suất mẫu & cơ cấu suất |
-| Kết nối | UC-12 Tìm kiếm và xem hồ sơ NCC, UC-13 Gửi lời mời hợp tác, UC-14 Phản hồi lời mời |
+| Kết nối | UC-12 Tìm kiếm và xem hồ sơ nhà cung cấp, UC-13 Gửi lời mời hợp tác, UC-14 Phản hồi lời mời |
 | Bảng giá & hợp đồng | UC-16 Lập và gửi bảng giá, UC-17 Xác nhận bảng giá, UC-18 Tạo và gửi hợp đồng, UC-19 Xác nhận hợp đồng, UC-21 Hết hạn & chấm dứt hợp đồng |
 | Chuẩn bị vận hành | UC-04 Quản lý nhân viên doanh nghiệp, UC-26 Thiết lập ca ăn, UC-27 Thiết lập thực đơn phục vụ, UC-29 Lập và công bố thực đơn tuần |
 | Đặt món → giao nhận | UC-32 Đặt món, UC-34 Chốt đơn, UC-37 Giao hàng, UC-38 Xác nhận nhận hàng |

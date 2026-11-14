@@ -20,15 +20,15 @@ Giai đoạn 1 gồm 26 UC (ADR-006, Q-61). 23 UC mức Must (ADR-003) tạo th�
 | 1 | UC-01 | Đăng ký tài khoản doanh nghiệp | Khách | account | Tạo bên mua: người mời NCC, xác nhận giá, nhận hàng và trả tiền |
 | 2 | UC-02 | Đăng ký tài khoản nhà cung cấp | Khách | account | Tạo bên bán: người lập bảng giá, hợp đồng, thực đơn và giao hàng |
 | 3 | UC-03 | Đăng nhập | Mọi người dùng đã có tài khoản | account | Cổng vào của mọi UC còn lại; xác định vai trò và tổ chức (tenant) |
-| 4 | UC-06 | Xác minh tài khoản NCC | Quản trị nền tảng | account | NCC chỉ hiện trên trang tìm kiếm khi đã được xác minh |
+| 4 | UC-06 | Xác minh tài khoản nhà cung cấp | Quản trị nền tảng | account | NCC chỉ hiện trên trang tìm kiếm khi đã được xác minh |
 | 5 | UC-41 | Quản lý tài khoản cá nhân và thông báo | Mọi người dùng đã đăng nhập | account | Người dùng tự sửa thông tin, đổi hoặc đặt lại mật khẩu, theo dõi thông báo của mọi bước |
 | 6 | UC-42 | Khóa / mở khóa doanh nghiệp | Quản trị nền tảng | account | Chặn tổ chức giả mạo hoặc đăng ký sai mã số thuế |
 | | | **Bước 2. NCC chuẩn bị dữ liệu** | | | |
-| 7 | UC-11 | Quản lý hồ sơ công khai NCC | NCC | supplier | Thông tin để doanh nghiệp tìm thấy và so sánh NCC |
+| 7 | UC-11 | Quản lý hồ sơ công khai nhà cung cấp | NCC | supplier | Thông tin để doanh nghiệp tìm thấy và so sánh NCC |
 | 8 | UC-25 | Quản lý ngân hàng món và nhóm món | NCC | menu | Nguồn món để điền thực đơn tuần |
 | 9 | UC-28 | Thiết lập gói suất mẫu và cơ cấu suất | NCC | menu | Cơ cấu suất của các gói, là đầu vào của bảng giá mẫu |
 | | | **Bước 3. Kết nối hợp tác** | | | |
-| 10 | UC-12 | Tìm kiếm và xem hồ sơ NCC | Khách, Admin doanh nghiệp | supplier | Doanh nghiệp chọn được NCC phù hợp |
+| 10 | UC-12 | Tìm kiếm và xem hồ sơ nhà cung cấp | Khách, Admin doanh nghiệp | supplier | Doanh nghiệp chọn được NCC phù hợp |
 | 11 | UC-13 | Gửi lời mời hợp tác | Admin doanh nghiệp | supplier | Mở quan hệ giữa hai bên trên hệ thống |
 | 12 | UC-14 | Phản hồi lời mời hợp tác | NCC | supplier | Tạo quan hệ hợp tác, điều kiện để gửi bảng giá và hợp đồng |
 | | | **Bước 4. Bảng giá và hợp đồng** | | | |
@@ -266,7 +266,7 @@ Thông báo: người nhận của từng sự kiện theo bảng sự kiện th
 | | 4.4 Nếu đã sai mật khẩu 5 lần liên tiếp. Hệ thống thông báo: "Bạn đã nhập sai quá số lần cho phép. Vui lòng thử lại sau 15 phút." và kết thúc use case. |
 | | 4.5 Nếu doanh nghiệp của tài khoản đang bị khóa. Hệ thống thông báo: "Tài khoản của tổ chức đã bị khóa. Vui lòng liên hệ quản trị nền tảng." và kết thúc use case. |
 
-#### UC-06 Xác minh tài khoản NCC
+#### UC-06 Xác minh tài khoản nhà cung cấp
 
 > Module `account`. Liên quan: UC-02, UC-11, UC-12; Q-07, Q-26, Q-65, Q-71; NFR-09.
 
@@ -288,9 +288,9 @@ Thông báo: người nhận của từng sự kiện theo bảng sự kiện th
 
 **Đặc tả use case**
 
-| Use case: UC-06 Xác minh tài khoản NCC | |
+| Use case: UC-06 Xác minh tài khoản nhà cung cấp | |
 |---|---|
-| **Mô tả:** | Chức năng "Xác minh tài khoản NCC" cho phép quản trị nền tảng kiểm tra thông tin pháp lý của NCC mới đăng ký, để chỉ những NCC hợp lệ mới được công khai trên trang tìm kiếm. |
+| **Mô tả:** | Chức năng "Xác minh tài khoản nhà cung cấp" cho phép quản trị nền tảng kiểm tra thông tin pháp lý của NCC mới đăng ký, để chỉ những NCC hợp lệ mới được công khai trên trang tìm kiếm. |
 | **Actor:** | Quản trị nền tảng |
 | **Tiền điều kiện:** | Người dùng đã đăng nhập (UC-03) với vai trò Quản trị nền tảng. |
 | **Hậu điều kiện:** | NCC chuyển sang `VERIFIED` và hiện trên trang tìm kiếm, hoặc nhận được lý do từ chối để bổ sung hồ sơ. |
@@ -417,7 +417,7 @@ Thông báo: người nhận của từng sự kiện theo bảng sự kiện th
 
 ### 3.2. NCC chuẩn bị dữ liệu
 
-#### UC-11 Quản lý hồ sơ công khai NCC
+#### UC-11 Quản lý hồ sơ công khai nhà cung cấp
 
 > Module `supplier`. Liên quan: UC-02, UC-06, UC-12, UC-16, UC-28; Q-01, Q-07, Q-26, Q-49, Q-63, Q-65.
 
@@ -444,9 +444,9 @@ Thông báo: người nhận của từng sự kiện theo bảng sự kiện th
 
 **Đặc tả use case**
 
-| Use case: UC-11 Quản lý hồ sơ công khai NCC | |
+| Use case: UC-11 Quản lý hồ sơ công khai nhà cung cấp | |
 |---|---|
-| **Mô tả:** | Chức năng "Quản lý hồ sơ công khai NCC" cho phép NCC khai báo các thông tin hiển thị trên trang tìm kiếm, để doanh nghiệp tìm thấy và so sánh được năng lực, khu vực giao và giá tham khảo. |
+| **Mô tả:** | Chức năng "Quản lý hồ sơ công khai nhà cung cấp" cho phép NCC khai báo các thông tin hiển thị trên trang tìm kiếm, để doanh nghiệp tìm thấy và so sánh được năng lực, khu vực giao và giá tham khảo. |
 | **Actor:** | NCC |
 | **Tiền điều kiện:** | Người dùng đã đăng nhập (UC-03) với vai trò NCC. |
 | **Hậu điều kiện:** | Hồ sơ công khai được lưu. Nếu NCC đã được xác minh, trang tìm kiếm hiển thị thông tin mới. Với luồng gửi xác minh lại: lần gửi xác minh mới ở `RESUBMITTED`, quản trị nền tảng nhận được yêu cầu. |
@@ -582,7 +582,7 @@ Thông báo: người nhận của từng sự kiện theo bảng sự kiện th
 
 ### 3.3. Kết nối hợp tác
 
-#### UC-12 Tìm kiếm và xem hồ sơ NCC
+#### UC-12 Tìm kiếm và xem hồ sơ nhà cung cấp
 
 > Module `supplier`. Liên quan: UC-01, UC-11, UC-13 («extend» vào UC này); Q-01, Q-07.
 
@@ -605,9 +605,9 @@ Thông báo: người nhận của từng sự kiện theo bảng sự kiện th
 
 **Đặc tả use case**
 
-| Use case: UC-12 Tìm kiếm và xem hồ sơ NCC | |
+| Use case: UC-12 Tìm kiếm và xem hồ sơ nhà cung cấp | |
 |---|---|
-| **Mô tả:** | Chức năng "Tìm kiếm và xem hồ sơ NCC" cho phép khách và doanh nghiệp tìm nhà cung cấp suất ăn theo khu vực, năng lực, loại hình, ca phục vụ và giá, rồi xem hồ sơ chi tiết để so sánh. |
+| **Mô tả:** | Chức năng "Tìm kiếm và xem hồ sơ nhà cung cấp" cho phép khách và doanh nghiệp tìm nhà cung cấp suất ăn theo khu vực, năng lực, loại hình, ca phục vụ và giá, rồi xem hồ sơ chi tiết để so sánh. |
 | **Actor:** | Khách (Guest), Admin doanh nghiệp |
 | **Tiền điều kiện:** | Không có (Khách không cần đăng nhập; Admin doanh nghiệp đã đăng nhập thì có thêm giá trị lọc mặc định). |
 | **Hậu điều kiện:** | Người dùng xem được danh sách NCC phù hợp và hồ sơ chi tiết của NCC đã chọn. |
