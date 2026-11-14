@@ -1,13 +1,14 @@
-# Đặc tả Use Case giai đoạn 1 (bản nháp đã duyệt)
+# Đặc tả Use Case giai đoạn 1
 
-> **Bản tạm.** File này gom đặc tả của các UC thiết yếu để nhóm review một lần. Sau khi duyệt, mỗi UC được tách thành `analysis/uc/UC-xx-<ten>.md` (theo `_template.md`) và chép vào báo cáo mục 3.3.2. Xóa file này sau khi tách xong.
-> Khung: mục "Khung đặc tả Use Case" trong `CLAUDE.md`. Nguồn nghiệp vụ: `analysis/scenario.md` (đã chốt Q-01 → Q-56, Q-58 → Q-75). Mức ưu tiên: ADR-003.
+> **File chính** chứa đặc tả gộp của 26 UC giai đoạn 1 (không tách mỗi UC một file, quyết định 14/11/2026). Đây là nguồn của báo cáo mục 3.3.2 (`analysis/report/DacTaHeThong - Nhom 14.docx`). Thêm UC mới thì chép khung `_template.md` vào đúng mục.
+> Khung: mục "Khung đặc tả Use Case" trong `CLAUDE.md`; quy tắc viết: `analysis/uc/writing-rules.md`. Nguồn nghiệp vụ: `analysis/scenario.md` (đã chốt Q-01 → Q-56, Q-58 → Q-75). Mức ưu tiên: ADR-003.
 > Dòng trích dẫn đầu mỗi UC (module, liên quan) chỉ dùng để tra cứu, không chép vào báo cáo.
 > Lập ngày 11/11/2026 · Mai Văn Khai + Claude · Trạng thái: Chờ review.
 > **Cập nhật 13/11/2026 theo ADR-006**: giai đoạn 1 gồm 23 UC Must cộng UC-21 và UC-41 (đã đặc tả ở đợt B3, cùng UC-42). NCC dùng một tài khoản Admin NCC; các phần phụ đã chuyển giai đoạn 2 được ghi "giai đoạn 2" tại chỗ.
 > **Cập nhật 13/11/2026 (Q-42, Q-74)**: UC-25 bỏ danh mục nguyên liệu và định lượng (chuyển giai đoạn 2). Số lượng chọn dùng chung cho mọi nhóm món: sửa UC-28, UC-16, UC-17, UC-29, UC-32, UC-34.
 > **Cập nhật 13/11/2026 (B3, Q-60 → Q-73)**: đưa các quyết định của bản rà soát điểm mù vào đặc tả (UC-01, 02, 03, 04, 06, 11, 13, 14, 16, 17, 18, 19, 22, 26, 27, 29, 32, 34) và viết mới UC-41, UC-42 (mục 3.1), UC-21 (mục 3.8). File gồm đủ **26 UC giai đoạn 1**.
-> **Duyệt 14/11/2026** (Mai Văn Khai): duyệt mọi giả định còn chờ (mục 2) và áp dụng các mục S-02 → S-19 của `analysis/review/2026-11-12-uc-spec-review.md`: giá mẫu chuyển sang UC-16 (S-02); bỏ Bộ hẹn giờ khỏi dòng Actor của UC-17, UC-19, UC-29 (S-04); tên UC theo sơ đồ tổng quát (S-05); đánh số luồng theo chỗ rẽ nhánh (S-06); "Gửi xác minh lại" chuyển sang UC-11 (S-07); tách luồng UC-22 (S-08); bỏ trùng tiền điều kiện và ngoại lệ (S-12); mọi luồng có câu kết (S-13); thông báo dùng chỗ giữ chỗ `<…>` (S-16); bước ngắn gọn (S-17). S-09 (bảng thông báo) và S-10 (FR, Dữ liệu) làm khi tách file UC. Trạng thái: **Đã duyệt, chờ tách file UC**.
+> **Duyệt 14/11/2026** (Mai Văn Khai): duyệt mọi giả định còn chờ (mục 2) và áp dụng các mục S-02 → S-19 của `analysis/review/2026-11-12-uc-spec-review.md`: giá mẫu chuyển sang UC-16 (S-02); bỏ Bộ hẹn giờ khỏi dòng Actor của UC-17, UC-19, UC-29 (S-04); tên UC theo sơ đồ tổng quát (S-05); đánh số luồng theo chỗ rẽ nhánh (S-06); "Gửi xác minh lại" chuyển sang UC-11 (S-07); tách luồng UC-22 (S-08); bỏ trùng tiền điều kiện và ngoại lệ (S-12); mọi luồng có câu kết (S-13); thông báo dùng chỗ giữ chỗ `<…>` (S-16); bước ngắn gọn (S-17). S-09 (bảng thông báo) và S-10 (FR, Dữ liệu) bổ sung sau vào phần Bổ sung của từng UC trong file này.
+> **14/11/2026**: đổi tên từ `_draft-uc-must.md` thành `uc-specs.md`. Trạng thái: **Đã duyệt; chờ rà theo `writing-rules.md` trước khi chép vào báo cáo**.
 
 ## 1. Danh sách UC xương sống
 

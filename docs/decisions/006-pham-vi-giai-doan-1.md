@@ -71,6 +71,6 @@ Các tham chiếu tới UC giai đoạn 2 trong UC giai đoạn 1 (khiếu nại
 
 - Sơ đồ Use Case tổng quát chỉ vẽ 26 UC (25 UC cộng UC-42), 7 actor (gồm *Người dùng* trừu tượng), 4 generalization.
 - `analysis/scenario.md` là kịch bản chuẩn của giai đoạn 1; các đoạn chi tiết của giai đoạn 2 chuyển sang `analysis/scenario-phase2.md`.
-- Bản nháp đặc tả `analysis/uc/_draft-uc-must.md` giữ 23 UC Must; UC-21, UC-41 và UC-42 cần đặc tả thêm.
+- Bản nháp đặc tả `analysis/uc/_draft-uc-must.md` (nay là `analysis/uc/uc-specs.md`) giữ 23 UC Must; UC-21, UC-41 và UC-42 cần đặc tả thêm.
 - Hạn chế của bản demo ghi ở Chương 5: không gia hạn bằng phụ lục, doanh nghiệp không khiếu nại trên hệ thống sau khi đơn hoàn thành, mọi nhân viên phải có email.
 - Thiết kế dữ liệu (ERD, Class) vẫn nên chừa chỗ cho giai đoạn 2 (vd vai trò người dùng, loại đơn `SUPPLEMENTARY`), để không phải sửa cấu trúc lớn khi mở rộng.

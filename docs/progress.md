@@ -3,6 +3,16 @@
 > Mỗi lần thay đổi tài liệu hoặc code thì thêm **một mục ở đầu file**. File này là "ảnh chụp" tiến độ theo thời gian; trạng thái hiện tại xem `docs/STATUS.md`.
 > Mẫu: `## YYYY-MM-DD HH:MM — <người> — <tóm tắt>` · Nội dung · Mã liên quan · File · Tiến độ.
 
+## 2026-11-14 — Mai Văn Khai + Claude — Đặc tả gộp một file; tách quy tắc viết ra file riêng
+
+- **Nội dung**:
+  - Đổi hướng: không tách 26 file `UC-xx-*.md`; giữ **một file đặc tả gộp** `analysis/uc/uc-specs.md` (đổi tên từ `_draft-uc-must.md` bằng `git mv`), làm nguồn của báo cáo mục 3.3.2.
+  - Tạo `analysis/uc/writing-rules.md`: mục 1 chuyển nguyên văn "Quy tắc viết" từ `CLAUDE.md`; mục 2 "Quy tắc bổ sung" (`WR-xx`) để trống, chờ nhóm đưa ra. `CLAUDE.md` chỉ còn một dòng trỏ tới file này.
+  - Sửa quy ước "mỗi UC một file" ở `CLAUDE.md` (cây thư mục, khung đặc tả, lệnh `/elicit`), `_template.md` (hướng dẫn chép vào file gộp; câu tiền điều kiện hợp đồng theo Q-09, Q-67 thay cho "đang Hiệu lực"), skill `elicit`, `report-outline.md` (3.2.1, 3.3.2). ADR-006 và hai bản rà soát ghi "nay là `uc-specs.md`".
+- **Mã**: ADR-006 · Q-09, Q-67 · S-09, S-10
+- **File**: `analysis/uc/uc-specs.md` (đổi tên), `analysis/uc/writing-rules.md` (mới), `CLAUDE.md`, `analysis/uc/_template.md`, `.claude/skills/elicit/SKILL.md`, `analysis/report-outline.md`, `docs/decisions/006-pham-vi-giai-doan-1.md`, `analysis/review/2026-11-12-uc-spec-review.md`, `analysis/review/2026-11-12-blind-spot-review.md`, `docs/STATUS.md`
+- **Tiến độ**: Q đã chốt **74/75** · Đặc tả: 26/26 đã duyệt, gộp một file, chờ quy tắc viết `WR-xx` · Báo cáo 3.3.2: chưa làm
+
 ## 2026-11-14 — Mai Văn Khai + Claude — Duyệt bản nháp đặc tả 26 UC
 
 - **Nội dung**:

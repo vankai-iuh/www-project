@@ -15,7 +15,7 @@ Chỉ đọc đúng phần liên quan, không đọc toàn repo:
 
 - Dòng của UC trong `analysis/use-cases.md` và vai trò actor trong `analysis/actors.md`.
 - Đoạn liên quan trong `analysis/research/System specification scenario.md` (grep theo thuật ngữ).
-- `analysis/glossary.md`, file `analysis/uc/UC-xx-*.md` (nếu đã có), các câu hỏi `Q-xx` liên quan trong `docs/STATUS.md`, và mục của module trong `analysis/question-bank.md`.
+- `analysis/glossary.md`, mục của UC trong `analysis/uc/uc-specs.md` (nếu đã có), `analysis/uc/writing-rules.md`, các câu hỏi `Q-xx` liên quan trong `docs/STATUS.md`, và mục của module trong `analysis/question-bank.md`.
 - Các ADR trong `docs/decisions/`. Không bàn lại những gì đã chốt.
 
 ## Bước 2 — Lập bảng 5W+1H: đã biết / còn thiếu
@@ -33,7 +33,7 @@ Với từng nhóm, ghi những gì đã biết từ tài liệu và những gì
 
 Câu hỏi riêng của dự án, luôn phải kiểm tra:
 
-- Có phải giao dịch không? Nếu có, có đòi hỏi hợp đồng đang **Hiệu lực** không?
+- Có phải giao dịch không? Nếu có, cần điều kiện hợp đồng nào (đã xác nhận, hay ngày phục vụ trong thời hạn; Q-09, Q-67)?
 - Dữ liệu thuộc tenant nào (`company` hay `supplier`)? (ADR-001)
 - Có phụ thuộc giờ mở/đóng ca không? Có phụ thuộc phiên bản bảng giá không?
 - Có thuộc phạm vi giai đoạn 1 không? (xem "Ngoài phạm vi" trong CLAUDE.md)
@@ -50,7 +50,7 @@ Câu hỏi riêng của dự án, luôn phải kiểm tra:
 
 ## Bước 4 — Ghi lại ngay
 
-- Tạo hoặc cập nhật `analysis/uc/UC-xx-<ten>.md` từ `analysis/uc/_template.md`, theo mục **Khung đặc tả Use Case** trong `CLAUDE.md` (thứ tự báo cáo: Quy trình → Quy tắc nghiệp vụ → Đặc tả use case → Các trạng thái; đánh số luồng chính, thay thế `3a.1`, ngoại lệ `4.1`).
+- Thêm hoặc cập nhật mục của UC trong `analysis/uc/uc-specs.md` (UC mới thì chép khung `analysis/uc/_template.md` vào đúng nhóm), theo mục **Khung đặc tả Use Case** trong `CLAUDE.md` và `analysis/uc/writing-rules.md` (thứ tự báo cáo: Quy trình → Quy tắc nghiệp vụ → Đặc tả use case → Các trạng thái; đánh số luồng chính, thay thế `3a.1`, ngoại lệ `4.1`).
 - Phân loại yêu cầu thu được (mục 4 của tài liệu):
   - Business → `analysis/overview.md` (Chương 1: mục tiêu, vấn đề cần giải quyết).
   - Stakeholder → `analysis/actors.md`.
