@@ -1,18 +1,18 @@
 # Đặc tả Use Case giai đoạn 1
 
-> **File chính** chứa đặc tả gộp của 26 UC giai đoạn 1 (không tách mỗi UC một file, quyết định 14/11/2026). Đây là nguồn của báo cáo mục 3.3.2 (`analysis/report/DacTaHeThong - Nhom 14.docx`). Thêm UC mới thì chép khung `_template.md` vào đúng mục.
-> Khung: mục "Khung đặc tả Use Case" trong `CLAUDE.md`; quy tắc viết: `analysis/uc/writing-rules.md`. Nguồn nghiệp vụ: `analysis/scenario.md` (đã chốt Q-01 → Q-56, Q-58 → Q-75). Mức ưu tiên: ADR-003.
+> File chính chứa đặc tả gộp của 26 UC giai đoạn 1 (không tách mỗi UC một file, quyết định 14/11/2026). Đây là nguồn của báo cáo mục 3.3.2 (`analysis/report/DacTaHeThong - Nhom 14.docx`). Thêm UC mới thì chép khung `_template.md` vào đúng mục.
+> Khung: mục "Khung đặc tả Use Case" trong `CLAUDE.md`; quy tắc viết: `analysis/uc/writing-rules.md`. Nguồn nghiệp vụ: `analysis/scenario.md` (đã chốt Q-01 đến Q-56, Q-58 đến Q-75). Mức ưu tiên: ADR-003.
 > Dòng trích dẫn đầu mỗi UC (module, liên quan) chỉ dùng để tra cứu, không chép vào báo cáo.
-> Lập ngày 11/11/2026 · Mai Văn Khai + Claude · Trạng thái: Chờ review.
-> **Cập nhật 13/11/2026 theo ADR-006**: giai đoạn 1 gồm 23 UC Must cộng UC-21 và UC-41 (đã đặc tả ở đợt B3, cùng UC-42). NCC dùng một tài khoản Admin NCC; các phần phụ đã chuyển giai đoạn 2 được ghi "giai đoạn 2" tại chỗ.
-> **Cập nhật 13/11/2026 (Q-42, Q-74)**: UC-25 bỏ danh mục nguyên liệu và định lượng (chuyển giai đoạn 2). Số lượng chọn dùng chung cho mọi nhóm món: sửa UC-28, UC-16, UC-17, UC-29, UC-32, UC-34.
-> **Cập nhật 13/11/2026 (B3, Q-60 → Q-73)**: đưa các quyết định của bản rà soát điểm mù vào đặc tả (UC-01, 02, 03, 04, 06, 11, 13, 14, 16, 17, 18, 19, 22, 26, 27, 29, 32, 34) và viết mới UC-41, UC-42 (mục 3.1), UC-21 (mục 3.8). File gồm đủ **26 UC giai đoạn 1**.
-> **Duyệt 14/11/2026** (Mai Văn Khai): duyệt mọi giả định còn chờ (mục 2) và áp dụng các mục S-02 → S-19 của `analysis/review/2026-11-12-uc-spec-review.md`: giá mẫu chuyển sang UC-16 (S-02); bỏ Bộ hẹn giờ khỏi dòng Actor của UC-17, UC-19, UC-29 (S-04); tên UC theo sơ đồ tổng quát (S-05); đánh số luồng theo chỗ rẽ nhánh (S-06); "Gửi xác minh lại" chuyển sang UC-11 (S-07); tách luồng UC-22 (S-08); bỏ trùng tiền điều kiện và ngoại lệ (S-12); mọi luồng có câu kết (S-13); thông báo dùng chỗ giữ chỗ `<…>` (S-16); bước ngắn gọn (S-17). S-09 (bảng thông báo) và S-10 (FR, Dữ liệu) bổ sung sau vào phần Bổ sung của từng UC trong file này.
-> **14/11/2026**: đổi tên từ `_draft-uc-must.md` thành `uc-specs.md`. Trạng thái: **Đã duyệt; chờ rà theo `writing-rules.md` trước khi chép vào báo cáo**.
+> Lập ngày 11/11/2026, Mai Văn Khai và Claude.
+> Cập nhật 13/11/2026 theo ADR-006: giai đoạn 1 gồm 23 UC Must cộng UC-21 và UC-41 (đã đặc tả ở đợt B3, cùng UC-42). NCC dùng một tài khoản Admin NCC; các phần phụ đã chuyển giai đoạn 2 được ghi "giai đoạn 2" tại chỗ.
+> Cập nhật 13/11/2026 (Q-42, Q-74): UC-25 bỏ danh mục nguyên liệu và định lượng (chuyển giai đoạn 2). Số lượng chọn dùng chung cho mọi nhóm món: sửa UC-28, UC-16, UC-17, UC-29, UC-32, UC-34.
+> Cập nhật 13/11/2026 (B3, Q-60 đến Q-73): đưa các quyết định của bản rà soát điểm mù vào đặc tả (UC-01, 02, 03, 04, 06, 11, 13, 14, 16, 17, 18, 19, 22, 26, 27, 29, 32, 34) và viết mới UC-41, UC-42 (mục 3.1), UC-21 (mục 3.8). File gồm đủ 26 UC giai đoạn 1.
+> Duyệt 14/11/2026 (Mai Văn Khai): duyệt mọi giả định còn chờ (mục 2) và áp dụng các mục S-02 đến S-19 của `analysis/review/2026-11-12-uc-spec-review.md`: giá mẫu chuyển sang UC-16 (S-02); bỏ Bộ hẹn giờ khỏi dòng Actor của UC-17, UC-19, UC-29 (S-04); tên UC theo sơ đồ tổng quát (S-05); đánh số luồng theo chỗ rẽ nhánh (S-06); "Gửi xác minh lại" chuyển sang UC-11 (S-07); tách luồng UC-22 (S-08); bỏ trùng tiền điều kiện và ngoại lệ (S-12); mọi luồng có câu kết (S-13); thông báo dùng chỗ giữ chỗ `<…>` (S-16); bước ngắn gọn (S-17). S-09 (bảng thông báo) và S-10 (FR, Dữ liệu) bổ sung sau vào phần Bổ sung của từng UC trong file này.
+> 14/11/2026: đổi tên từ `_draft-uc-must.md` thành `uc-specs.md`. Rà theo `writing-rules.md` (WR-01 đến WR-50) cùng ngày: thay mũi tên, gạch ngang và ký tự `&` bằng chữ, bỏ in đậm mã quy tắc. Trạng thái: Đã duyệt, chờ chép vào báo cáo.
 
 ## 1. Danh sách UC xương sống
 
-Giai đoạn 1 gồm 26 UC (ADR-006, Q-61). 23 UC mức **Must** (ADR-003) tạo thành chuỗi nghiệp vụ liền mạch từ đăng ký → kết nối → bảng giá → hợp đồng → thực đơn → đặt món → chốt đơn → giao nhận → bảng kê; thiếu một UC thì chuỗi bị đứt và không chạy được bản demo từ đầu tới cuối. 3 UC mức **Should** (UC-21, UC-41, UC-42) khép vòng đời hợp đồng, cho người dùng tự quản lý tài khoản và cho quản trị nền tảng khóa doanh nghiệp. Thứ tự dưới đây là thứ tự triển khai đề xuất, theo phụ thuộc dữ liệu.
+Giai đoạn 1 gồm 26 UC (ADR-006, Q-61). 23 UC mức Must (ADR-003) tạo thành chuỗi nghiệp vụ liền mạch gồm đăng ký, kết nối, bảng giá, hợp đồng, thực đơn, đặt món, chốt đơn, giao nhận và bảng kê; thiếu một UC thì chuỗi bị đứt và không chạy được bản demo từ đầu tới cuối. 3 UC mức Should (UC-21, UC-41, UC-42) khép vòng đời hợp đồng, cho người dùng tự quản lý tài khoản và cho quản trị nền tảng khóa doanh nghiệp. Thứ tự dưới đây là thứ tự triển khai đề xuất, theo phụ thuộc dữ liệu.
 
 | STT | Mã | Tên use case | Actor chính | Module | Vai trò trong chuỗi |
 |---|---|---|---|---|---|
@@ -21,43 +21,43 @@ Giai đoạn 1 gồm 26 UC (ADR-006, Q-61). 23 UC mức **Must** (ADR-003) tạo
 | 2 | UC-02 | Đăng ký tài khoản nhà cung cấp | Khách | account | Tạo bên bán: người lập bảng giá, hợp đồng, thực đơn và giao hàng |
 | 3 | UC-03 | Đăng nhập | Mọi người dùng đã có tài khoản | account | Cổng vào của mọi UC còn lại; xác định vai trò và tổ chức (tenant) |
 | 4 | UC-06 | Xác minh tài khoản NCC | Quản trị nền tảng | account | NCC chỉ hiện trên trang tìm kiếm khi đã được xác minh |
-| 5 | UC-41 | Quản lý tài khoản cá nhân & thông báo | Mọi người dùng đã đăng nhập | account | Người dùng tự sửa thông tin, đổi hoặc đặt lại mật khẩu, theo dõi thông báo của mọi bước |
+| 5 | UC-41 | Quản lý tài khoản cá nhân và thông báo | Mọi người dùng đã đăng nhập | account | Người dùng tự sửa thông tin, đổi hoặc đặt lại mật khẩu, theo dõi thông báo của mọi bước |
 | 6 | UC-42 | Khóa / mở khóa doanh nghiệp | Quản trị nền tảng | account | Chặn tổ chức giả mạo hoặc đăng ký sai mã số thuế |
 | | | **Bước 2. NCC chuẩn bị dữ liệu** | | | |
 | 7 | UC-11 | Quản lý hồ sơ công khai NCC | NCC | supplier | Thông tin để doanh nghiệp tìm thấy và so sánh NCC |
-| 8 | UC-25 | Quản lý ngân hàng món & nhóm món | NCC | menu | Nguồn món để điền thực đơn tuần |
-| 9 | UC-28 | Thiết lập gói suất mẫu & cơ cấu suất | NCC | menu | Cơ cấu suất của các gói, là đầu vào của bảng giá mẫu |
+| 8 | UC-25 | Quản lý ngân hàng món và nhóm món | NCC | menu | Nguồn món để điền thực đơn tuần |
+| 9 | UC-28 | Thiết lập gói suất mẫu và cơ cấu suất | NCC | menu | Cơ cấu suất của các gói, là đầu vào của bảng giá mẫu |
 | | | **Bước 3. Kết nối hợp tác** | | | |
-| 10 | UC-12 | Tìm kiếm & xem hồ sơ NCC | Khách, Admin doanh nghiệp | supplier | Doanh nghiệp chọn được NCC phù hợp |
+| 10 | UC-12 | Tìm kiếm và xem hồ sơ NCC | Khách, Admin doanh nghiệp | supplier | Doanh nghiệp chọn được NCC phù hợp |
 | 11 | UC-13 | Gửi lời mời hợp tác | Admin doanh nghiệp | supplier | Mở quan hệ giữa hai bên trên hệ thống |
 | 12 | UC-14 | Phản hồi lời mời hợp tác | NCC | supplier | Tạo quan hệ hợp tác, điều kiện để gửi bảng giá và hợp đồng |
-| | | **Bước 4. Bảng giá & hợp đồng** | | | |
-| 13 | UC-16 | Lập & gửi bảng giá | NCC | contract | Bảng giá mẫu; giá và cơ cấu suất riêng cho từng doanh nghiệp |
+| | | **Bước 4. Bảng giá và hợp đồng** | | | |
+| 13 | UC-16 | Lập và gửi bảng giá | NCC | contract | Bảng giá mẫu; giá và cơ cấu suất riêng cho từng doanh nghiệp |
 | 14 | UC-17 | Xác nhận bảng giá | Admin doanh nghiệp | contract | Bảng giá chỉ có giá trị khi doanh nghiệp xác nhận |
-| 15 | UC-18 | Tạo & gửi hợp đồng | NCC | contract | Phạm vi, địa chỉ giao, thời hạn và chu kỳ thanh toán |
+| 15 | UC-18 | Tạo và gửi hợp đồng | NCC | contract | Phạm vi, địa chỉ giao, thời hạn và chu kỳ thanh toán |
 | 16 | UC-19 | Xác nhận hợp đồng | Admin doanh nghiệp | contract | Hợp đồng đã xác nhận là điều kiện để thiết lập thực đơn và đặt món (Q-09, Q-67) |
 | | | **Bước 5. Chuẩn bị vận hành** | | | |
 | 17 | UC-04 | Quản lý nhân viên doanh nghiệp | Admin doanh nghiệp | account | Tạo người đặt món |
 | 18 | UC-26 | Thiết lập ca ăn | NCC | menu | Giờ mở, đóng đặt món và giờ giao |
 | 19 | UC-27 | Thiết lập thực đơn phục vụ | NCC | menu | Gắn gói vào ca theo ngày trong tuần |
-| 20 | UC-29 | Lập & công bố thực đơn tuần | NCC | menu | Thực đơn nhân viên nhìn thấy để đặt món |
+| 20 | UC-29 | Lập và công bố thực đơn tuần | NCC | menu | Thực đơn nhân viên nhìn thấy để đặt món |
 | | | **Bước 6. Đặt món, chốt đơn, giao nhận** | | | |
 | 21 | UC-32 | Đặt món | Nhân viên doanh nghiệp | order | Phát sinh nhu cầu suất ăn |
 | 22 | UC-34 | Chốt đơn | Bộ hẹn giờ | order | Gom lượt đặt thành đơn hàng, cố định đơn giá |
 | 23 | UC-37 | Giao hàng | NCC | order | Ghi nhận giao hàng và giờ giao thực tế |
 | 24 | UC-38 | Xác nhận nhận hàng | Admin doanh nghiệp | order | Chốt số suất tính tiền |
 | | | **Bước 7. Thanh toán** | | | |
-| 25 | UC-22 | Đối soát bảng kê & ghi nhận thanh toán | Bộ hẹn giờ, NCC, Admin doanh nghiệp | payment | Khép vòng: tính tiền, đối soát, ghi nhận đã thu |
+| 25 | UC-22 | Đối soát bảng kê và ghi nhận thanh toán | Bộ hẹn giờ, NCC, Admin doanh nghiệp | payment | Khép vòng: tính tiền, đối soát, ghi nhận đã thu |
 | | | **Bước 8. Kết thúc hợp đồng** | | | |
 | 26 | UC-21 | Kết thúc hợp đồng (hết hạn / chấm dứt) | Admin doanh nghiệp, NCC, Bộ hẹn giờ | contract | Khép vòng đời hợp đồng: hết hạn, chấm dứt, hủy trước hiệu lực, kết thúc quan hệ hợp tác |
 
-16 UC giai đoạn 2 (UC-05, 07–10, 15, 20, 23, 24, 30, 31, 33, 35, 36, 39, 40) chỉ liệt kê ở Hướng phát triển. Trong các đặc tả dưới đây, chỗ nào chạm tới chúng thì ghi "giai đoạn 2".
+16 UC giai đoạn 2 (UC-05, 07, 08, 09, 10, 15, 20, 23, 24, 30, 31, 33, 35, 36, 39, 40) chỉ liệt kê ở Hướng phát triển. Trong các đặc tả dưới đây, chỗ nào chạm tới chúng thì ghi "giai đoạn 2".
 
 ## 2. Giả định đã duyệt
 
-Kịch bản chưa nêu các điểm sau. Bản nháp đề xuất giá trị và nhóm đã duyệt toàn bộ ngày 14/11/2026; quy tắc tương ứng ghi mã `G-xx` để truy vết. G-18 → G-24 là các quy tắc bản nháp tự thêm mà mục S-03 của `analysis/review/2026-11-12-uc-spec-review.md` đề nghị đưa vào đây để duyệt.
+Kịch bản chưa nêu các điểm sau. Bản nháp đề xuất giá trị và nhóm đã duyệt toàn bộ ngày 14/11/2026; quy tắc tương ứng ghi mã `G-xx` để truy vết. G-18 đến G-24 là các quy tắc bản nháp tự thêm mà mục S-03 của `analysis/review/2026-11-12-uc-spec-review.md` đề nghị đưa vào đây để duyệt.
 
-| # | Giả định | UC | Trạng thái |
+| Mã | Giả định | UC | Trạng thái |
 |---|---|---|---|
 | G-01 | Trạng thái tài khoản người dùng dùng các mã `PENDING_ACTIVATION`, `ACTIVE`, `DISABLED` | UC-01, UC-02, UC-03, UC-04 | Đã chốt |
 | G-02 | Link kích hoạt và link đặt mật khẩu có hiệu lực 24 giờ, gửi lại được | UC-01, UC-02, UC-04 | Đã chốt |
@@ -69,7 +69,7 @@ Kịch bản chưa nêu các điểm sau. Bản nháp đề xuất giá trị v�
 | G-08 | Không gửi được lời mời khi quan hệ hợp tác đang `ACTIVE`; quan hệ đã `ENDED` thì gửi lời mời mới để hợp tác lại | UC-13 | Đã chốt bằng Q-66 |
 | G-09 | Món dùng trạng thái `ACTIVE` (đang dùng) / `INACTIVE` (ngừng sử dụng). Vế "tên nguyên liệu là duy nhất trong một NCC" chuyển giai đoạn 2 cùng danh mục nguyên liệu (Q-42) | UC-25 | Đã chốt |
 | G-10 | Phân quyền giữa soạn cơ cấu và nhập giá: NCC chỉ có một tài khoản Admin NCC (ADR-006); giá mẫu chuyển sang UC-16 (S-02) | UC-28 | Không còn áp dụng |
-| G-11 | Mỗi cặp doanh nghiệp – NCC chỉ có 1 phiên bản bảng giá `PENDING` tại một thời điểm; ngày áp dụng đề xuất không ở quá khứ | UC-16 | Đã chốt |
+| G-11 | Mỗi cặp doanh nghiệp và NCC chỉ có 1 phiên bản bảng giá `PENDING` tại một thời điểm; ngày áp dụng đề xuất không ở quá khứ | UC-16 | Đã chốt |
 | G-12 | Chỉ tạo được hợp đồng khi đã có bảng giá `CONFIRMED` hoặc `ACTIVE`; mỗi cặp chỉ có 1 hợp đồng đang soạn hoặc chờ xác nhận (hợp đồng kế tiếp theo Q-67 vẫn tuân theo giới hạn này) | UC-18 | Đã chốt |
 | G-13 | Mỗi hợp đồng có tối đa 1 ca cho mỗi loại bữa (khớp Q-23: mỗi nhân viên tối đa 1 suất cho mỗi loại bữa mỗi ngày) | UC-26 | Đã chốt |
 | G-14 | Tuần tính từ Thứ Hai đến Chủ Nhật; mỗi hợp đồng có 1 thực đơn tuần cho mỗi tuần | UC-29 | Đã chốt |
@@ -90,7 +90,7 @@ Kịch bản chưa nêu các điểm sau. Bản nháp đề xuất giá trị v�
 
 ## 3. Đặc tả chi tiết
 
-Quy ước đánh số (CLAUDE.md): luồng thay thế `<bước>a.<n>`, luồng ngoại lệ `<bước>.<n>`, với bước là chỗ rẽ nhánh trong luồng chính. Thao tác bắt đầu từ màn hình danh sách (hủy lời mời, thu hồi bảng giá, đổi hoặc hủy lượt đặt…) rẽ ở bước actor chọn đối tượng. Câu thông báo dùng chỗ giữ chỗ `<…>`; dữ liệu mẫu chỉ ghi trong ngoặc "vd".
+Quy ước đánh số (`writing-rules.md` mục 1): luồng thay thế `<bước>a.<n>`, luồng ngoại lệ `<bước>.<n>`, với bước là chỗ rẽ nhánh trong luồng chính. Thao tác bắt đầu từ màn hình danh sách (hủy lời mời, thu hồi bảng giá, đổi hoặc hủy lượt đặt…) rẽ ở bước actor chọn đối tượng. Câu thông báo dùng chỗ giữ chỗ `<…>`; dữ liệu mẫu chỉ ghi trong ngoặc "vd".
 
 Thông báo: người nhận của từng sự kiện theo bảng sự kiện thông báo ở cuối mục 4 của `analysis/scenario.md` (Q-71). Sự kiện của doanh nghiệp gửi mọi Admin đang hoạt động, sự kiện của NCC gửi tài khoản Admin NCC; email tài khoản (kích hoạt, đặt mật khẩu, khóa doanh nghiệp) chỉ gửi qua email. Thông báo ghi vào hàng đợi trong cùng giao dịch; lỗi gửi email không làm hỏng nghiệp vụ (NFR-13).
 
@@ -98,7 +98,7 @@ Thông báo: người nhận của từng sự kiện theo bảng sự kiện th
 
 #### UC-01 Đăng ký tài khoản doanh nghiệp
 
-> Module `account` · Liên quan: UC-04, UC-18, UC-42 · Q-33, Q-44, Q-45, Q-60, Q-62, Q-71 · ADR-006
+> Module `account`. Liên quan: UC-04, UC-18, UC-42; Q-33, Q-44, Q-45, Q-60, Q-62, Q-71; ADR-006.
 
 **Quy trình đăng ký tài khoản doanh nghiệp**
 
@@ -110,16 +110,16 @@ Thông báo: người nhận của từng sự kiện theo bảng sự kiện th
 
 **Quy tắc nghiệp vụ**
 
-- **BR-01.1**: Mã số thuế gồm 10 chữ số, hoặc 10 chữ số kèm hậu tố 3 chữ số (chi nhánh), lưu dạng chuẩn hóa không dấu cách; mỗi mã số thuế, kể cả chi nhánh, là một tổ chức độc lập. Mã số thuế là duy nhất **theo loại tổ chức** (một mã số thuế có tối đa một doanh nghiệp và một NCC) và chỉ tính các tổ chức đã kích hoạt, không tính doanh nghiệp đang bị khóa (Q-75). Nếu trùng, hệ thống chặn đăng ký và hướng dẫn liên hệ quản trị nền tảng để xác minh quyền sở hữu (Q-44, sửa bởi Q-60).
-- **BR-01.2**: Địa chỉ dùng đơn vị hành chính 2 cấp (Tỉnh/Thành phố → Phường/Xã). Phường/Xã chọn từ danh mục của hệ thống (dữ liệu khởi tạo sẵn; quản lý danh mục qua giao diện, UC-09, thuộc giai đoạn 2), không gõ tự do. Giúp so khớp với khu vực giao của NCC.
-- **BR-01.3**: Địa chỉ công ty là giá trị mặc định cho địa chỉ giao hàng khi lập hợp đồng (UC-18).
-- **BR-01.4**: Doanh nghiệp không cần quản trị nền tảng duyệt, vì doanh nghiệp là bên mua.
-- **BR-01.5**: Người đăng ký trở thành Admin doanh nghiệp đầu tiên, đồng thời có quyền Nhân viên (Q-33).
-- **BR-01.6**: Một email chỉ có một tài khoản trên toàn nền tảng, không phân biệt tổ chức (Q-45); email đã có tài khoản, kể cả tài khoản bị vô hiệu hóa, thì không đăng ký được. Email không đổi được sau khi tạo tài khoản (Q-72).
-- **BR-01.7**: Link kích hoạt có hiệu lực 24 giờ và gửi lại được (G-02); email kích hoạt chỉ gửi qua email (Q-71).
-- **BR-01.8**: Bản ghi doanh nghiệp chỉ được tạo khi người đăng ký bấm link kích hoạt, và lúc đó hệ thống kiểm tra lại mã số thuế trong cùng giao dịch. Mã số thuế đang có bản đăng ký chờ kích hoạt thì hệ thống báo và cho gửi lại link tới email đã khai (hiển thị che một phần). Bản đăng ký chưa kích hoạt quá 7 ngày thì tự hủy (Q-60).
-- **BR-01.9**: Khi kích hoạt, hệ thống tạo hồ sơ nhân viên cho người đăng ký với mã NV tạm `ADMIN-01` và phòng ban "Chưa phân loại"; lần đăng nhập đầu, hệ thống nhắc cập nhật. Mã tạm không chặn việc đặt món (Q-62).
-- **BR-01.10**: Thông tin đăng ký gồm: tên pháp lý, mã số thuế, địa chỉ công ty (số nhà và đường; Phường/Xã; Tỉnh/Thành phố), quy mô nhân sự; họ tên người liên hệ, email, số điện thoại, mật khẩu.
+- BR-01.1: Mã số thuế gồm 10 chữ số, hoặc 10 chữ số kèm hậu tố 3 chữ số (chi nhánh), lưu dạng chuẩn hóa không dấu cách; mỗi mã số thuế, kể cả chi nhánh, là một tổ chức độc lập. Mã số thuế là duy nhất theo loại tổ chức (một mã số thuế có tối đa một doanh nghiệp và một NCC) và chỉ tính các tổ chức đã kích hoạt, không tính doanh nghiệp đang bị khóa (Q-75). Nếu trùng, hệ thống chặn đăng ký và hướng dẫn liên hệ quản trị nền tảng để xác minh quyền sở hữu (Q-44, sửa bởi Q-60).
+- BR-01.2: Địa chỉ dùng đơn vị hành chính 2 cấp (cấp Tỉnh/Thành phố và cấp Phường/Xã). Phường/Xã chọn từ danh mục của hệ thống (dữ liệu khởi tạo sẵn; quản lý danh mục qua giao diện, UC-09, thuộc giai đoạn 2), không gõ tự do. Giúp so khớp với khu vực giao của NCC.
+- BR-01.3: Địa chỉ công ty là giá trị mặc định cho địa chỉ giao hàng khi lập hợp đồng (UC-18).
+- BR-01.4: Doanh nghiệp không cần quản trị nền tảng duyệt, vì doanh nghiệp là bên mua.
+- BR-01.5: Người đăng ký trở thành Admin doanh nghiệp đầu tiên, đồng thời có quyền Nhân viên (Q-33).
+- BR-01.6: Một email chỉ có một tài khoản trên toàn nền tảng, không phân biệt tổ chức (Q-45); email đã có tài khoản, kể cả tài khoản bị vô hiệu hóa, thì không đăng ký được. Email không đổi được sau khi tạo tài khoản (Q-72).
+- BR-01.7: Link kích hoạt có hiệu lực 24 giờ và gửi lại được (G-02); email kích hoạt chỉ gửi qua email (Q-71).
+- BR-01.8: Bản ghi doanh nghiệp chỉ được tạo khi người đăng ký bấm link kích hoạt, và lúc đó hệ thống kiểm tra lại mã số thuế trong cùng giao dịch. Mã số thuế đang có bản đăng ký chờ kích hoạt thì hệ thống báo và cho gửi lại link tới email đã khai (hiển thị che một phần). Bản đăng ký chưa kích hoạt quá 7 ngày thì tự hủy (Q-60).
+- BR-01.9: Khi kích hoạt, hệ thống tạo hồ sơ nhân viên cho người đăng ký với mã NV tạm `ADMIN-01` và phòng ban "Chưa phân loại"; lần đăng nhập đầu, hệ thống nhắc cập nhật. Mã tạm không chặn việc đặt món (Q-62).
+- BR-01.10: Thông tin đăng ký gồm: tên pháp lý, mã số thuế, địa chỉ công ty (số nhà và đường; Phường/Xã; Tỉnh/Thành phố), quy mô nhân sự; họ tên người liên hệ, email, số điện thoại, mật khẩu.
 
 **Đặc tả use case**
 
@@ -156,7 +156,7 @@ Thông báo: người nhận của từng sự kiện theo bảng sự kiện th
 
 #### UC-02 Đăng ký tài khoản nhà cung cấp
 
-> Module `account` · Liên quan: UC-06, UC-11 · Q-07, Q-26, Q-33, Q-44, Q-60, Q-63, Q-65, Q-71
+> Module `account`. Liên quan: UC-06, UC-11; Q-07, Q-26, Q-33, Q-44, Q-60, Q-63, Q-65, Q-71.
 
 **Quy trình đăng ký tài khoản nhà cung cấp**
 
@@ -168,17 +168,17 @@ Thông báo: người nhận của từng sự kiện theo bảng sự kiện th
 
 **Quy tắc nghiệp vụ**
 
-- **BR-02.1**: Quy tắc mã số thuế và kích hoạt giống doanh nghiệp (BR-01.1, BR-01.8): định dạng 10 chữ số hoặc 10 chữ số kèm hậu tố 3 chữ số; duy nhất theo loại tổ chức, chỉ tính NCC đã kích hoạt; bản ghi NCC chỉ tạo khi kích hoạt; bản đăng ký chưa kích hoạt quá 7 ngày tự hủy. Một pháp nhân vừa bán vừa mua suất ăn thì đăng ký hai tài khoản, mỗi loại một tài khoản (Q-44, sửa bởi Q-60).
-- **BR-02.2**: Giấy chứng nhận đăng ký kinh doanh là bắt buộc, vì quản trị nền tảng dùng nó để xác minh (Q-07).
-- **BR-02.3**: Giấy chứng nhận ATTP là file đính kèm tùy chọn, kèm ngày cấp và ngày hết hạn. Giấy này không bắt buộc khi đăng ký hay xác minh và không ảnh hưởng tới vận hành; chỉ làm tăng uy tín (Q-26).
-- **BR-02.4**: Sau khi kích hoạt, NCC ở trạng thái `PENDING_VERIFICATION`. NCC đăng nhập và chuẩn bị dữ liệu được (hồ sơ, ngân hàng món, gói suất mẫu, bảng giá mẫu), nhưng chưa hiện trên trang tìm kiếm. Khi lần gửi xác minh bị từ chối, NCC bổ sung và gửi lại ở UC-11 (Q-65).
-- **BR-02.5**: Người đăng ký là tài khoản **Admin NCC** duy nhất của NCC ở giai đoạn 1 và làm mọi chức năng phía NCC. Tạo thêm tài khoản và phân quyền nhân viên NCC (UC-05) thuộc giai đoạn 2 (ADR-006).
-- **BR-02.6**: Địa chỉ bếp dùng đơn vị hành chính 2 cấp, Phường/Xã chọn từ danh mục của hệ thống (dữ liệu khởi tạo sẵn).
-- **BR-02.7**: File đính kèm tối đa 5 MB, loại PDF, JPG hoặc PNG (G-06, NFR-12).
-- **BR-02.8**: Địa chỉ bếp khai khi đăng ký tạo thành bếp đầu tiên của NCC (mã B01). Giai đoạn 1 mỗi NCC có đúng một bếp, dữ liệu vẫn lưu dạng danh sách; NCC sửa thông tin bếp trong hồ sơ (UC-11). Nhiều bếp thuộc giai đoạn 2 (Q-63).
-- **BR-02.9**: Mỗi lần NCC gửi hồ sơ là một lần gửi xác minh có trạng thái riêng: `SUBMITTED` (gửi lần đầu), `NEEDS_INFO` (quản trị từ chối, kèm lý do), `RESUBMITTED` (NCC đã bổ sung và gửi lại). NCC vẫn ở `PENDING_VERIFICATION` cho tới khi được xác minh (Q-65).
-- **BR-02.10**: Thông tin đăng ký gồm: tên pháp lý, mã số thuế, địa chỉ bếp, họ tên người liên hệ, email, số điện thoại, mật khẩu; file giấy chứng nhận đăng ký kinh doanh (bắt buộc); file giấy chứng nhận ATTP kèm ngày cấp, ngày hết hạn (tùy chọn).
-- **BR-02.11**: Khi NCC kích hoạt tài khoản, hệ thống thông báo cho quản trị nền tảng có yêu cầu xác minh mới (G-21).
+- BR-02.1: Quy tắc mã số thuế và kích hoạt giống doanh nghiệp (BR-01.1, BR-01.8): định dạng 10 chữ số hoặc 10 chữ số kèm hậu tố 3 chữ số; duy nhất theo loại tổ chức, chỉ tính NCC đã kích hoạt; bản ghi NCC chỉ tạo khi kích hoạt; bản đăng ký chưa kích hoạt quá 7 ngày tự hủy. Một pháp nhân vừa bán vừa mua suất ăn thì đăng ký hai tài khoản, mỗi loại một tài khoản (Q-44, sửa bởi Q-60).
+- BR-02.2: Giấy chứng nhận đăng ký kinh doanh là bắt buộc, vì quản trị nền tảng dùng nó để xác minh (Q-07).
+- BR-02.3: Giấy chứng nhận an toàn thực phẩm (ATTP) là file đính kèm tùy chọn, kèm ngày cấp và ngày hết hạn. Giấy này không bắt buộc khi đăng ký hay xác minh và không ảnh hưởng tới vận hành; chỉ làm tăng uy tín (Q-26).
+- BR-02.4: Sau khi kích hoạt, NCC ở trạng thái `PENDING_VERIFICATION`. NCC đăng nhập và chuẩn bị dữ liệu được (hồ sơ, ngân hàng món, gói suất mẫu, bảng giá mẫu), nhưng chưa hiện trên trang tìm kiếm. Khi lần gửi xác minh bị từ chối, NCC bổ sung và gửi lại ở UC-11 (Q-65).
+- BR-02.5: Người đăng ký là tài khoản Admin NCC duy nhất của NCC ở giai đoạn 1 và làm mọi chức năng phía NCC. Tạo thêm tài khoản và phân quyền nhân viên NCC (UC-05) thuộc giai đoạn 2 (ADR-006).
+- BR-02.6: Địa chỉ bếp dùng đơn vị hành chính 2 cấp, Phường/Xã chọn từ danh mục của hệ thống (dữ liệu khởi tạo sẵn).
+- BR-02.7: File đính kèm tối đa 5 MB, loại PDF, JPG hoặc PNG (G-06, NFR-12).
+- BR-02.8: Địa chỉ bếp khai khi đăng ký tạo thành bếp đầu tiên của NCC (mã B01). Giai đoạn 1 mỗi NCC có đúng một bếp, dữ liệu vẫn lưu dạng danh sách; NCC sửa thông tin bếp trong hồ sơ (UC-11). Nhiều bếp thuộc giai đoạn 2 (Q-63).
+- BR-02.9: Mỗi lần NCC gửi hồ sơ là một lần gửi xác minh có trạng thái riêng: `SUBMITTED` (gửi lần đầu), `NEEDS_INFO` (quản trị từ chối, kèm lý do), `RESUBMITTED` (NCC đã bổ sung và gửi lại). NCC vẫn ở `PENDING_VERIFICATION` cho tới khi được xác minh (Q-65).
+- BR-02.10: Thông tin đăng ký gồm: tên pháp lý, mã số thuế, địa chỉ bếp, họ tên người liên hệ, email, số điện thoại, mật khẩu; file giấy chứng nhận đăng ký kinh doanh (bắt buộc); file giấy chứng nhận ATTP kèm ngày cấp, ngày hết hạn (tùy chọn).
+- BR-02.11: Khi NCC kích hoạt tài khoản, hệ thống thông báo cho quản trị nền tảng có yêu cầu xác minh mới (G-21).
 
 **Đặc tả use case**
 
@@ -219,7 +219,7 @@ Thông báo: người nhận của từng sự kiện theo bảng sự kiện th
 
 #### UC-03 Đăng nhập
 
-> Module `account` · Liên quan: UC-01, UC-02, UC-04, UC-41, UC-42 · Q-34, Q-45, Q-61, Q-64 · ADR-001 · NFR-01, NFR-10
+> Module `account`. Liên quan: UC-01, UC-02, UC-04, UC-41, UC-42; Q-34, Q-45, Q-61, Q-64; ADR-001; NFR-01, NFR-10.
 
 **Quy trình đăng nhập**
 
@@ -230,16 +230,16 @@ Thông báo: người nhận của từng sự kiện theo bảng sự kiện th
 
 **Quy tắc nghiệp vụ**
 
-- **BR-03.1**: Một email chỉ có một tài khoản trên toàn nền tảng (Q-45), nên đăng nhập không có bước chọn tổ chức.
-- **BR-03.2**: Sau khi đăng nhập, mọi thao tác bị giới hạn trong dữ liệu của tổ chức mà tài khoản thuộc về và theo quyền của vai trò (ADR-001, NFR-01, NFR-10).
-- **BR-03.3**: Không đăng nhập được khi tài khoản chưa kích hoạt hoặc bị vô hiệu hóa (vd nhân viên nghỉ việc). Tạm khóa, vô hiệu hóa NCC thuộc giai đoạn 2 (UC-08).
-- **BR-03.4**: Ở giai đoạn 1 mọi nhân viên đều có email và tài khoản đăng nhập. Nhân viên không có email, chỉ có hồ sơ (Q-34), thuộc giai đoạn 2.
-- **BR-03.5**: Sai mật khẩu 5 lần liên tiếp thì tài khoản bị tạm khóa đăng nhập 15 phút (G-03).
-- **BR-03.6**: Thông báo lỗi không cho biết email hay mật khẩu sai, để tránh dò tài khoản (G-18).
-- **BR-03.7**: Không đăng nhập được khi doanh nghiệp của tài khoản đang bị khóa (`DISABLED`, UC-42) (Q-61).
-- **BR-03.8**: Phiên đăng nhập hết hạn sau 30 phút không thao tác. Nâng hoặc hạ quyền Admin, vô hiệu hóa tài khoản và khóa doanh nghiệp có hiệu lực ngay: mỗi yêu cầu kiểm tra lại trạng thái tài khoản, trạng thái tổ chức và vai trò, hoặc hệ thống thu hồi mọi phiên của người đó (Q-64, NFR-01).
-- **BR-03.9**: Tài khoản quản trị nền tảng được tạo bằng dữ liệu khởi tạo; giai đoạn 1 không có màn hình quản lý tài khoản quản trị. Quản trị thuộc một tổ chức nền tảng riêng; chỉ các màn hình quản trị mới đọc dữ liệu của nhiều tổ chức (Q-64, ADR-001).
-- **BR-03.10**: Người dùng đăng xuất được ở mọi trang; đăng xuất hủy phiên ngay. Quên mật khẩu là liên kết sang UC-41 (mức Should), không phải một phần của UC-03.
+- BR-03.1: Một email chỉ có một tài khoản trên toàn nền tảng (Q-45), nên đăng nhập không có bước chọn tổ chức.
+- BR-03.2: Sau khi đăng nhập, mọi thao tác bị giới hạn trong dữ liệu của tổ chức mà tài khoản thuộc về và theo quyền của vai trò (ADR-001, NFR-01, NFR-10).
+- BR-03.3: Không đăng nhập được khi tài khoản chưa kích hoạt hoặc bị vô hiệu hóa (vd nhân viên nghỉ việc). Tạm khóa, vô hiệu hóa NCC thuộc giai đoạn 2 (UC-08).
+- BR-03.4: Ở giai đoạn 1 mọi nhân viên đều có email và tài khoản đăng nhập. Nhân viên không có email, chỉ có hồ sơ (Q-34), thuộc giai đoạn 2.
+- BR-03.5: Sai mật khẩu 5 lần liên tiếp thì tài khoản bị tạm khóa đăng nhập 15 phút (G-03).
+- BR-03.6: Thông báo lỗi không cho biết email hay mật khẩu sai, để tránh dò tài khoản (G-18).
+- BR-03.7: Không đăng nhập được khi doanh nghiệp của tài khoản đang bị khóa (`DISABLED`, UC-42) (Q-61).
+- BR-03.8: Phiên đăng nhập hết hạn sau 30 phút không thao tác. Nâng hoặc hạ quyền Admin, vô hiệu hóa tài khoản và khóa doanh nghiệp có hiệu lực ngay: mỗi yêu cầu kiểm tra lại trạng thái tài khoản, trạng thái tổ chức và vai trò, hoặc hệ thống thu hồi mọi phiên của người đó (Q-64, NFR-01).
+- BR-03.9: Tài khoản quản trị nền tảng được tạo bằng dữ liệu khởi tạo; giai đoạn 1 không có màn hình quản lý tài khoản quản trị. Quản trị thuộc một tổ chức nền tảng riêng; chỉ các màn hình quản trị mới đọc dữ liệu của nhiều tổ chức (Q-64, ADR-001).
+- BR-03.10: Người dùng đăng xuất được ở mọi trang; đăng xuất hủy phiên ngay. Quên mật khẩu là liên kết sang UC-41 (mức Should), không phải một phần của UC-03.
 
 **Đặc tả use case**
 
@@ -268,7 +268,7 @@ Thông báo: người nhận của từng sự kiện theo bảng sự kiện th
 
 #### UC-06 Xác minh tài khoản NCC
 
-> Module `account` · Liên quan: UC-02, UC-11, UC-12 · Q-07, Q-26, Q-65, Q-71 · NFR-09
+> Module `account`. Liên quan: UC-02, UC-11, UC-12; Q-07, Q-26, Q-65, Q-71; NFR-09.
 
 **Quy trình xác minh tài khoản NCC**
 
@@ -280,11 +280,11 @@ Thông báo: người nhận của từng sự kiện theo bảng sự kiện th
 
 **Quy tắc nghiệp vụ**
 
-- **BR-06.1**: Chỉ NCC `VERIFIED` mới hiện trên trang tìm kiếm và gửi được yêu cầu kết nối (Q-07, Q-27).
-- **BR-06.2**: Việc xác minh dựa trên thông tin pháp lý (mã số thuế, đăng ký kinh doanh). Giấy chứng nhận ATTP không phải điều kiện xác minh (Q-26).
-- **BR-06.3**: Từ chối phải ghi lý do. Lần gửi xác minh chuyển `NEEDS_INFO`, NCC vẫn ở `PENDING_VERIFICATION`, bổ sung hồ sơ rồi gửi lại thành lần gửi `RESUBMITTED` (Q-65).
-- **BR-06.4**: Hệ thống lưu lịch sử xác minh: người xử lý, thời điểm, kết quả, lý do (NFR-09).
-- **BR-06.5**: Danh sách chờ xét chỉ hiện các NCC có lần gửi `SUBMITTED` hoặc `RESUBMITTED`, sắp theo ngày của lần gửi gần nhất (Q-65).
+- BR-06.1: Chỉ NCC `VERIFIED` mới hiện trên trang tìm kiếm và gửi được yêu cầu kết nối (Q-07, Q-27).
+- BR-06.2: Việc xác minh dựa trên thông tin pháp lý (mã số thuế, đăng ký kinh doanh). Giấy chứng nhận ATTP không phải điều kiện xác minh (Q-26).
+- BR-06.3: Từ chối phải ghi lý do. Lần gửi xác minh chuyển `NEEDS_INFO`, NCC vẫn ở `PENDING_VERIFICATION`, bổ sung hồ sơ rồi gửi lại thành lần gửi `RESUBMITTED` (Q-65).
+- BR-06.4: Hệ thống lưu lịch sử xác minh: người xử lý, thời điểm, kết quả, lý do (NFR-09).
+- BR-06.5: Danh sách chờ xét chỉ hiện các NCC có lần gửi `SUBMITTED` hoặc `RESUBMITTED`, sắp theo ngày của lần gửi gần nhất (Q-65).
 
 **Đặc tả use case**
 
@@ -314,9 +314,9 @@ Thông báo: người nhận của từng sự kiện theo bảng sự kiện th
 | `VERIFIED` | Đã xác minh, hiện trên trang tìm kiếm |
 | `NEEDS_INFO` (lần gửi xác minh) | Quản trị từ chối, kèm lý do; NCC cần bổ sung và gửi lại |
 
-#### UC-41 Quản lý tài khoản cá nhân & thông báo
+#### UC-41 Quản lý tài khoản cá nhân và thông báo
 
-> Module `account` · Liên quan: UC-03, UC-04 · Q-43, Q-46, Q-71, Q-72, Q-73 · NFR-01, NFR-13 · Mức Should (ADR-006)
+> Module `account`. Liên quan: UC-03, UC-04; Q-43, Q-46, Q-71, Q-72, Q-73; NFR-01, NFR-13; Mức Should (ADR-006).
 
 **Quy trình quản lý tài khoản cá nhân**
 
@@ -327,18 +327,18 @@ Thông báo: người nhận của từng sự kiện theo bảng sự kiện th
 
 **Quy tắc nghiệp vụ**
 
-- **BR-41.1**: Mọi người dùng đã đăng nhập (Admin doanh nghiệp, Nhân viên, NCC, Quản trị nền tảng) có trang tài khoản cá nhân và chỉ sửa được tài khoản của chính mình.
-- **BR-41.2**: Người dùng sửa được họ tên và số điện thoại. Email không đổi được ở mọi giai đoạn; nhân viên muốn dùng email khác thì Admin doanh nghiệp vô hiệu hóa tài khoản cũ và tạo tài khoản mới (UC-04). Tài khoản Admin NCC không đổi được email (Q-72).
-- **BR-41.3**: Đổi mật khẩu phải nhập đúng mật khẩu hiện tại; mật khẩu mới theo cùng quy tắc độ mạnh như khi đăng ký và phải nhập lại hai lần giống nhau (Q-73).
-- **BR-41.4**: Quên mật khẩu: hệ thống luôn báo "Nếu email có tài khoản, chúng tôi đã gửi hướng dẫn đặt lại mật khẩu.", để không lộ email nào đã đăng ký. Link đặt lại có hiệu lực 24 giờ và chỉ dùng một lần; email này chỉ gửi qua email (Q-71, Q-73, G-02). Link chỉ gửi cho tài khoản `ACTIVE` thuộc tổ chức không bị khóa (G-25).
-- **BR-41.5**: Danh sách thông báo xếp mới nhất ở trên; người dùng đánh dấu đã đọc từng thông báo hoặc tất cả; biểu tượng chuông hiện số thông báo chưa đọc. Bấm vào thông báo thì mở đúng đối tượng liên quan (bảng giá, hợp đồng, đơn hàng, bảng kê) (Q-73).
-- **BR-41.6**: Sự kiện và người nhận theo bảng sự kiện thông báo của kịch bản; thông báo cho nhân viên không chứa giá (Q-46, Q-71). Giai đoạn 1 không có tùy chọn tắt email. Thông báo trong hệ thống luôn có, kể cả khi gửi email lỗi (NFR-13).
+- BR-41.1: Mọi người dùng đã đăng nhập (Admin doanh nghiệp, Nhân viên, NCC, Quản trị nền tảng) có trang tài khoản cá nhân và chỉ sửa được tài khoản của chính mình.
+- BR-41.2: Người dùng sửa được họ tên và số điện thoại. Email không đổi được ở mọi giai đoạn; nhân viên muốn dùng email khác thì Admin doanh nghiệp vô hiệu hóa tài khoản cũ và tạo tài khoản mới (UC-04). Tài khoản Admin NCC không đổi được email (Q-72).
+- BR-41.3: Đổi mật khẩu phải nhập đúng mật khẩu hiện tại; mật khẩu mới theo cùng quy tắc độ mạnh như khi đăng ký và phải nhập lại hai lần giống nhau (Q-73).
+- BR-41.4: Quên mật khẩu: hệ thống luôn báo "Nếu email có tài khoản, chúng tôi đã gửi hướng dẫn đặt lại mật khẩu.", để không lộ email nào đã đăng ký. Link đặt lại có hiệu lực 24 giờ và chỉ dùng một lần; email này chỉ gửi qua email (Q-71, Q-73, G-02). Link chỉ gửi cho tài khoản `ACTIVE` thuộc tổ chức không bị khóa (G-25).
+- BR-41.5: Danh sách thông báo xếp mới nhất ở trên; người dùng đánh dấu đã đọc từng thông báo hoặc tất cả; biểu tượng chuông hiện số thông báo chưa đọc. Bấm vào thông báo thì mở đúng đối tượng liên quan (bảng giá, hợp đồng, đơn hàng, bảng kê) (Q-73).
+- BR-41.6: Sự kiện và người nhận theo bảng sự kiện thông báo của kịch bản; thông báo cho nhân viên không chứa giá (Q-46, Q-71). Giai đoạn 1 không có tùy chọn tắt email. Thông báo trong hệ thống luôn có, kể cả khi gửi email lỗi (NFR-13).
 
 **Đặc tả use case**
 
-| Use case: UC-41 Quản lý tài khoản cá nhân & thông báo | |
+| Use case: UC-41 Quản lý tài khoản cá nhân và thông báo | |
 |---|---|
-| **Mô tả:** | Chức năng "Quản lý tài khoản cá nhân & thông báo" cho phép người dùng cập nhật thông tin cá nhân, đổi hoặc đặt lại mật khẩu, và theo dõi các thông báo của hệ thống. |
+| **Mô tả:** | Chức năng "Quản lý tài khoản cá nhân và thông báo" cho phép người dùng cập nhật thông tin cá nhân, đổi hoặc đặt lại mật khẩu, và theo dõi các thông báo của hệ thống. |
 | **Actor:** | Người dùng: Admin doanh nghiệp, Nhân viên, NCC, Quản trị nền tảng |
 | **Tiền điều kiện:** | Người dùng đã đăng nhập (UC-03). Riêng luồng quên mật khẩu bắt đầu từ trang đăng nhập, khi người dùng chưa đăng nhập. |
 | **Hậu điều kiện:** | Thông tin cá nhân hoặc mật khẩu được cập nhật; hoặc thông báo được đánh dấu đã đọc. |
@@ -363,7 +363,7 @@ Thông báo: người nhận của từng sự kiện theo bảng sự kiện th
 
 #### UC-42 Khóa / mở khóa doanh nghiệp
 
-> Module `account` · Liên quan: UC-01, UC-03, UC-13, UC-21 · Q-45, Q-60, Q-61, Q-64, Q-71, Q-73, Q-75 · NFR-01 · Mức Should (Q-61)
+> Module `account`. Liên quan: UC-01, UC-03, UC-13, UC-21; Q-45, Q-60, Q-61, Q-64, Q-71, Q-73, Q-75; NFR-01; Mức Should (Q-61).
 
 **Quy trình khóa doanh nghiệp**
 
@@ -375,14 +375,14 @@ Thông báo: người nhận của từng sự kiện theo bảng sự kiện th
 
 **Quy tắc nghiệp vụ**
 
-- **BR-42.1**: Doanh nghiệp có trạng thái `ACTIVE` hoặc `DISABLED`. Chỉ quản trị nền tảng khóa và mở khóa doanh nghiệp (Q-61).
-- **BR-42.2**: Chỉ khóa được doanh nghiệp không có hợp đồng chưa kết thúc (từ `DRAFT` tới `TERMINATING`). Khóa doanh nghiệp đang có hợp đồng thuộc giai đoạn 2, cùng với xử lý vi phạm (UC-08) (Q-61).
-- **BR-42.3**: Khóa và mở khóa đều bắt buộc ghi lý do. Hệ thống gửi email kèm lý do cho mọi Admin của doanh nghiệp; email này chỉ gửi qua email vì người nhận không đăng nhập được (Q-61, Q-71).
-- **BR-42.4**: Doanh nghiệp `DISABLED` thì mọi tài khoản của doanh nghiệp không đăng nhập được, và các phiên đang mở bị thu hồi ngay (Q-64, UC-03).
-- **BR-42.5**: Khi khóa, các lời mời hợp tác đang chờ (`SENT`, `VIEWED`) của doanh nghiệp chuyển `CANCELLED` (Q-73). Mở khóa không khôi phục các lời mời này; doanh nghiệp gửi lời mời mới nếu cần.
-- **BR-42.6**: Khi mở khóa, doanh nghiệp trở lại `ACTIVE` và các tài khoản đăng nhập lại được với trạng thái như trước khi khóa; tài khoản đã bị vô hiệu hóa trước đó vẫn ở `DISABLED` (Q-73).
-- **BR-42.7**: Dùng cho tài khoản giả mạo, hoặc tranh chấp mã số thuế đã được xác minh: quản trị khóa tổ chức đăng ký sai, rồi bên đúng đăng ký lại (Q-61). Doanh nghiệp `DISABLED` không tính vào ràng buộc duy nhất của mã số thuế; mở khóa bị chặn nếu mã số thuế đã thuộc một doanh nghiệp khác đang hoạt động (Q-75).
-- **BR-42.8**: Hệ thống lưu lịch sử khóa và mở khóa: người thực hiện, thời điểm, lý do (G-26).
+- BR-42.1: Doanh nghiệp có trạng thái `ACTIVE` hoặc `DISABLED`. Chỉ quản trị nền tảng khóa và mở khóa doanh nghiệp (Q-61).
+- BR-42.2: Chỉ khóa được doanh nghiệp không có hợp đồng chưa kết thúc (từ `DRAFT` tới `TERMINATING`). Khóa doanh nghiệp đang có hợp đồng thuộc giai đoạn 2, cùng với xử lý vi phạm (UC-08) (Q-61).
+- BR-42.3: Khóa và mở khóa đều bắt buộc ghi lý do. Hệ thống gửi email kèm lý do cho mọi Admin của doanh nghiệp; email này chỉ gửi qua email vì người nhận không đăng nhập được (Q-61, Q-71).
+- BR-42.4: Doanh nghiệp `DISABLED` thì mọi tài khoản của doanh nghiệp không đăng nhập được, và các phiên đang mở bị thu hồi ngay (Q-64, UC-03).
+- BR-42.5: Khi khóa, các lời mời hợp tác đang chờ (`SENT`, `VIEWED`) của doanh nghiệp chuyển `CANCELLED` (Q-73). Mở khóa không khôi phục các lời mời này; doanh nghiệp gửi lời mời mới nếu cần.
+- BR-42.6: Khi mở khóa, doanh nghiệp trở lại `ACTIVE` và các tài khoản đăng nhập lại được với trạng thái như trước khi khóa; tài khoản đã bị vô hiệu hóa trước đó vẫn ở `DISABLED` (Q-73).
+- BR-42.7: Dùng cho tài khoản giả mạo, hoặc tranh chấp mã số thuế đã được xác minh: quản trị khóa tổ chức đăng ký sai, rồi bên đúng đăng ký lại (Q-61). Doanh nghiệp `DISABLED` không tính vào ràng buộc duy nhất của mã số thuế; mở khóa bị chặn nếu mã số thuế đã thuộc một doanh nghiệp khác đang hoạt động (Q-75).
+- BR-42.8: Hệ thống lưu lịch sử khóa và mở khóa: người thực hiện, thời điểm, lý do (G-26).
 
 **Đặc tả use case**
 
@@ -419,7 +419,7 @@ Thông báo: người nhận của từng sự kiện theo bảng sự kiện th
 
 #### UC-11 Quản lý hồ sơ công khai NCC
 
-> Module `supplier` · Liên quan: UC-02, UC-06, UC-12, UC-16, UC-28 · Q-01, Q-07, Q-26, Q-49, Q-63, Q-65
+> Module `supplier`. Liên quan: UC-02, UC-06, UC-12, UC-16, UC-28; Q-01, Q-07, Q-26, Q-49, Q-63, Q-65.
 
 **Quy trình cập nhật hồ sơ công khai**
 
@@ -431,16 +431,16 @@ Thông báo: người nhận của từng sự kiện theo bảng sự kiện th
 
 **Quy tắc nghiệp vụ**
 
-- **BR-11.1**: Hồ sơ có hai mức hiển thị: thẻ kết quả tìm kiếm và hồ sơ chi tiết (Q-01). Hồ sơ không có chỉ số vận hành (Q-49).
-- **BR-11.2**: Khu vực giao chọn từ danh mục Phường/Xã của hệ thống (dữ liệu khởi tạo sẵn). Ca phục vụ được chọn từ danh mục loại bữa.
-- **BR-11.3**: Khoảng giá tham khảo và các gói mẫu kèm giá mẫu do hệ thống lấy từ bảng giá mẫu (UC-16) và cơ cấu suất của gói (UC-28), NCC không nhập tay. Hồ sơ luôn kèm ghi chú: "Giá tham khảo. Giá chính thức theo bảng giá hai bên xác nhận."
-- **BR-11.4**: Năng lực (số suất/ngày tối thiểu – tối đa) do NCC tự khai và chỉ là thông tin tham khảo.
-- **BR-11.5**: Giấy chứng nhận ATTP là tùy chọn, kèm ngày cấp và ngày hết hạn. Khi còn hạn, hồ sơ hiện nhãn "Có chứng nhận ATTP"; khi hết hạn, nhãn tự ẩn (Q-26).
-- **BR-11.6**: Hồ sơ chỉ hiện trên trang tìm kiếm khi NCC ở trạng thái `VERIFIED`. Nhãn "Đã xác minh" và ngày xác minh do hệ thống hiển thị.
-- **BR-11.7**: Tên pháp lý và mã số thuế đã xác minh không sửa ở hồ sơ công khai; muốn đổi thì liên hệ quản trị nền tảng (G-07).
-- **BR-11.8**: Giai đoạn 1 mỗi NCC có đúng một bếp (B01), tạo từ địa chỉ bếp khi đăng ký; NCC sửa tên và địa chỉ bếp trong hồ sơ. Thêm bếp và chọn bếp cho từng hợp đồng thuộc giai đoạn 2 (Q-63).
-- **BR-11.9**: Thông tin NCC tự khai gồm: tên hiển thị, ảnh đại diện, khu vực giao (Phường/Xã), năng lực, loại hình (có mặn, có chay), ca phục vụ được, liên hệ công việc, thông tin bếp (tên, địa chỉ bếp B01), sản lượng, thời gian cần để chuẩn bị đơn, ảnh thực đơn mẫu. Bắt buộc: tên hiển thị, khu vực giao, năng lực và ít nhất một ca phục vụ.
-- **BR-11.10**: Khi NCC còn `PENDING_VERIFICATION` và lần gửi xác minh gần nhất ở `NEEDS_INFO`, NCC xem lý do, sửa thông tin pháp lý (tên pháp lý, mã số thuế) hoặc tải lại giấy tờ, rồi gửi xác minh lại; hệ thống kiểm tra như khi đăng ký (BR-02.1, BR-02.7) và tạo lần gửi mới ở `RESUBMITTED` (Q-65).
+- BR-11.1: Hồ sơ có hai mức hiển thị: thẻ kết quả tìm kiếm và hồ sơ chi tiết (Q-01). Hồ sơ không có chỉ số vận hành (Q-49).
+- BR-11.2: Khu vực giao chọn từ danh mục Phường/Xã của hệ thống (dữ liệu khởi tạo sẵn). Ca phục vụ được chọn từ danh mục loại bữa.
+- BR-11.3: Khoảng giá tham khảo và các gói mẫu kèm giá mẫu do hệ thống lấy từ bảng giá mẫu (UC-16) và cơ cấu suất của gói (UC-28), NCC không nhập tay. Hồ sơ luôn kèm ghi chú: "Giá tham khảo. Giá chính thức theo bảng giá hai bên xác nhận."
+- BR-11.4: Năng lực (số suất tối thiểu và tối đa mỗi ngày) do NCC tự khai và chỉ là thông tin tham khảo.
+- BR-11.5: Giấy chứng nhận ATTP là tùy chọn, kèm ngày cấp và ngày hết hạn. Khi còn hạn, hồ sơ hiện nhãn "Có chứng nhận ATTP"; khi hết hạn, nhãn tự ẩn (Q-26).
+- BR-11.6: Hồ sơ chỉ hiện trên trang tìm kiếm khi NCC ở trạng thái `VERIFIED`. Nhãn "Đã xác minh" và ngày xác minh do hệ thống hiển thị.
+- BR-11.7: Tên pháp lý và mã số thuế đã xác minh không sửa ở hồ sơ công khai; muốn đổi thì liên hệ quản trị nền tảng (G-07).
+- BR-11.8: Giai đoạn 1 mỗi NCC có đúng một bếp (B01), tạo từ địa chỉ bếp khi đăng ký; NCC sửa tên và địa chỉ bếp trong hồ sơ. Thêm bếp và chọn bếp cho từng hợp đồng thuộc giai đoạn 2 (Q-63).
+- BR-11.9: Thông tin NCC tự khai gồm: tên hiển thị, ảnh đại diện, khu vực giao (Phường/Xã), năng lực, loại hình (có mặn, có chay), ca phục vụ được, liên hệ công việc, thông tin bếp (tên, địa chỉ bếp B01), sản lượng, thời gian cần để chuẩn bị đơn, ảnh thực đơn mẫu. Bắt buộc: tên hiển thị, khu vực giao, năng lực và ít nhất một ca phục vụ.
+- BR-11.10: Khi NCC còn `PENDING_VERIFICATION` và lần gửi xác minh gần nhất ở `NEEDS_INFO`, NCC xem lý do, sửa thông tin pháp lý (tên pháp lý, mã số thuế) hoặc tải lại giấy tờ, rồi gửi xác minh lại; hệ thống kiểm tra như khi đăng ký (BR-02.1, BR-02.7) và tạo lần gửi mới ở `RESUBMITTED` (Q-65).
 
 **Đặc tả use case**
 
@@ -472,9 +472,9 @@ Thông báo: người nhận của từng sự kiện theo bảng sự kiện th
 |---|---|
 | `RESUBMITTED` | NCC đã bổ sung và gửi lại sau khi bị từ chối, chờ quản trị xét |
 
-#### UC-25 Quản lý ngân hàng món & nhóm món
+#### UC-25 Quản lý ngân hàng món và nhóm món
 
-> Module `menu` · Liên quan: UC-27, UC-28, UC-29 · Q-42, Q-53, Q-58, Q-59 · Cập nhật 13/11/2026: danh mục nguyên liệu và định lượng chuyển giai đoạn 2 (Q-42)
+> Module `menu`. Liên quan: UC-27, UC-28, UC-29; Q-42, Q-53, Q-58, Q-59; Cập nhật 13/11/2026: danh mục nguyên liệu và định lượng chuyển giai đoạn 2 (Q-42).
 
 **Quy trình quản lý ngân hàng món**
 
@@ -485,19 +485,19 @@ Thông báo: người nhận của từng sự kiện theo bảng sự kiện th
 
 **Quy tắc nghiệp vụ**
 
-- **BR-25.1**: Mã món là duy nhất trong phạm vi một NCC. Ngân hàng món dùng chung cho mọi hợp đồng của NCC.
-- **BR-25.2**: Mỗi món thuộc một hoặc nhiều nhóm món, chọn từ danh mục nhóm món của NCC. Một dòng thực đơn tuần chỉ nhận món thuộc nhóm món của dòng đó; món chưa được gắn nhóm nào thì không chọn được khi điền thực đơn (Q-58).
-- **BR-25.3**: Giai đoạn 1 chỉ quản lý món: mỗi món gồm mã, tên, các nhóm món, mô tả, ảnh và trạng thái; món không có định lượng (Q-42, cập nhật 13/11/2026).
-- **BR-25.4**: Danh mục nguyên liệu và định lượng của món (lượng nguyên liệu cho 1 phần, dùng cho phiếu tổng hợp UC-35) thuộc giai đoạn 2 (Q-42; xem `analysis/scenario-phase2.md` GĐ2).
-- **BR-25.5**: Món đã được dùng trong thực đơn tuần thì không xóa được, chỉ ngừng sử dụng được. Món ngừng sử dụng không chọn được cho thực đơn mới, nhưng lịch sử vẫn giữ.
-- **BR-25.6**: NCC tự quản lý danh mục nhóm món, gồm mã và tên. Khi NCC được tạo, hệ thống khởi tạo sẵn bộ mặc định: MM Món mặn, MCHAY Món chay, COM Cơm, MCANH Canh, CANHCHAY Canh chay, MX Xào, XAOCHAY Xào chay, TM Tráng miệng. NCC thêm, sửa tên hoặc ngừng dùng được; mã nhóm là duy nhất trong một NCC. Ngừng dùng một nhóm chỉ chặn dùng mới (không chọn được cho cơ cấu suất mới, không gắn được cho món mới); gói, bảng giá và thực đơn đang dùng nhóm giữ nguyên (Q-59). Nhóm món chay riêng dùng cho phần chay để không lọt món mặn (Q-58).
-- **BR-25.7**: Thêm nhóm cho món luôn được. Bỏ một nhóm khỏi món bị chặn nếu món đang nằm ở ô thực đơn tuần có ngày phục vụ từ hôm nay trở đi thuộc nhóm đó, hoặc đang là món mặc định của cơ cấu món thuộc nhóm đó; hệ thống liệt kê các chỗ đang dùng để NCC đổi món trước. Ô của các ngày đã qua là lịch sử, không bị ảnh hưởng. Giúp giữ quy tắc mỗi dòng chỉ chứa món thuộc nhóm món của dòng (Q-58, Q-59).
+- BR-25.1: Mã món là duy nhất trong phạm vi một NCC. Ngân hàng món dùng chung cho mọi hợp đồng của NCC.
+- BR-25.2: Mỗi món thuộc một hoặc nhiều nhóm món, chọn từ danh mục nhóm món của NCC. Một dòng thực đơn tuần chỉ nhận món thuộc nhóm món của dòng đó; món chưa được gắn nhóm nào thì không chọn được khi điền thực đơn (Q-58).
+- BR-25.3: Giai đoạn 1 chỉ quản lý món: mỗi món gồm mã, tên, các nhóm món, mô tả, ảnh và trạng thái; món không có định lượng (Q-42, cập nhật 13/11/2026).
+- BR-25.4: Danh mục nguyên liệu và định lượng của món (lượng nguyên liệu cho 1 phần, dùng cho phiếu tổng hợp UC-35) thuộc giai đoạn 2 (Q-42; xem `analysis/scenario-phase2.md` GĐ2).
+- BR-25.5: Món đã được dùng trong thực đơn tuần thì không xóa được, chỉ ngừng sử dụng được. Món ngừng sử dụng không chọn được cho thực đơn mới, nhưng lịch sử vẫn giữ.
+- BR-25.6: NCC tự quản lý danh mục nhóm món, gồm mã và tên. Khi NCC được tạo, hệ thống khởi tạo sẵn bộ mặc định: MM Món mặn, MCHAY Món chay, COM Cơm, MCANH Canh, CANHCHAY Canh chay, MX Xào, XAOCHAY Xào chay, TM Tráng miệng. NCC thêm, sửa tên hoặc ngừng dùng được; mã nhóm là duy nhất trong một NCC. Ngừng dùng một nhóm chỉ chặn dùng mới (không chọn được cho cơ cấu suất mới, không gắn được cho món mới); gói, bảng giá và thực đơn đang dùng nhóm giữ nguyên (Q-59). Nhóm món chay riêng dùng cho phần chay để không lọt món mặn (Q-58).
+- BR-25.7: Thêm nhóm cho món luôn được. Bỏ một nhóm khỏi món bị chặn nếu món đang nằm ở ô thực đơn tuần có ngày phục vụ từ hôm nay trở đi thuộc nhóm đó, hoặc đang là món mặc định của cơ cấu món thuộc nhóm đó; hệ thống liệt kê các chỗ đang dùng để NCC đổi món trước. Ô của các ngày đã qua là lịch sử, không bị ảnh hưởng. Giúp giữ quy tắc mỗi dòng chỉ chứa món thuộc nhóm món của dòng (Q-58, Q-59).
 
 **Đặc tả use case**
 
-| Use case: UC-25 Quản lý ngân hàng món & nhóm món | |
+| Use case: UC-25 Quản lý ngân hàng món và nhóm món | |
 |---|---|
-| **Mô tả:** | Chức năng "Quản lý ngân hàng món & nhóm món" cho phép NCC khai báo danh mục nhóm món, danh mục món ăn và nhóm món của từng món, để điền thực đơn tuần. |
+| **Mô tả:** | Chức năng "Quản lý ngân hàng món và nhóm món" cho phép NCC khai báo danh mục nhóm món, danh mục món ăn và nhóm món của từng món, để điền thực đơn tuần. |
 | **Actor:** | NCC |
 | **Tiền điều kiện:** | Người dùng đã đăng nhập (UC-03) với vai trò NCC. |
 | **Hậu điều kiện:** | Món được lưu trong ngân hàng món ở trạng thái `ACTIVE`, kèm các nhóm món. |
@@ -505,7 +505,7 @@ Thông báo: người nhận của từng sự kiện theo bảng sự kiện th
 | **NCC** | **Hệ thống** |
 | 1. NCC chọn "Ngân hàng món". | 2. Hệ thống hiển thị danh sách món (mã, tên, các nhóm món, trạng thái), lọc được theo nhóm món. |
 | 3. NCC bấm "Thêm món", nhập mã món, tên món, chọn một hoặc nhiều nhóm món, nhập mô tả và ảnh (tùy chọn), rồi bấm "Lưu". | 4. Hệ thống kiểm tra mã món chưa trùng. |
-| | 5. Hệ thống lưu món ở trạng thái `ACTIVE` và thông báo: "Đã thêm món <mã món> – <tên món>." |
+| | 5. Hệ thống lưu món ở trạng thái `ACTIVE` và thông báo: "Đã thêm món <tên món> (<mã món>)." |
 | **Luồng sự kiện thay thế (Alternative Flows)** | |
 | **NCC** | **Hệ thống** |
 | 3a.1 NCC chọn một món có sẵn, sửa thông tin hoặc nhóm món, rồi bấm "Lưu". | 3a.2 Hệ thống kiểm tra như bước 4 và lưu thay đổi, rồi quay lại bước 2. |
@@ -527,9 +527,9 @@ Thông báo: người nhận của từng sự kiện theo bảng sự kiện th
 | `ACTIVE` | Đang dùng, chọn được khi điền thực đơn |
 | `INACTIVE` | Ngừng sử dụng, không chọn được cho thực đơn mới, lịch sử vẫn giữ |
 
-#### UC-28 Thiết lập gói suất mẫu & cơ cấu suất
+#### UC-28 Thiết lập gói suất mẫu và cơ cấu suất
 
-> Module `menu` · Liên quan: UC-11, UC-16, UC-25, UC-27, UC-29, UC-32 · Q-06, Q-11, Q-21, Q-38, Q-53, Q-58, Q-74
+> Module `menu`. Liên quan: UC-11, UC-16, UC-25, UC-27, UC-29, UC-32; Q-06, Q-11, Q-21, Q-38, Q-53, Q-58, Q-74.
 
 **Quy trình thiết lập gói suất mẫu**
 
@@ -541,22 +541,22 @@ Thông báo: người nhận của từng sự kiện theo bảng sự kiện th
 
 **Quy tắc nghiệp vụ**
 
-- **BR-28.1**: Giá tính theo gói suất (cơ cấu suất + đơn giá), không tính theo từng món (Q-06, Q-21).
-- **BR-28.2**: Mỗi gói có ít nhất một cơ cấu phần. Mỗi phần gồm các yêu cầu nhóm món; trong một phần, mỗi nhóm món chỉ xuất hiện một lần. Mỗi phần có đúng một nhóm món loại Món chính; số nhóm món loại Món phụ không giới hạn (Q-58).
-- **BR-28.3**: Mỗi yêu cầu nhóm món có ít nhất một cơ cấu món, và mọi cơ cấu món phải thuộc nhóm món của yêu cầu đó. Mỗi cơ cấu món trong phần là một dòng trên thực đơn tuần; khi điền thực đơn tuần, dòng chỉ nhận món thuộc nhóm món của nó (Q-58).
-- **BR-28.4**: Mọi yêu cầu nhóm món, cả Món chính lẫn Món phụ, có số lượng chọn n, mặc định 1, với 1 ≤ n ≤ k (k là số cơ cấu món của nhóm). n nhỏ hơn k thì nhân viên chọn từ 1 tới n món, bắt buộc ít nhất 1; n bằng k thì mọi món của nhóm đi kèm (Q-11, Q-74).
-- **BR-28.5**: Cơ cấu suất chỉ khai một lần, trong gói. Thực đơn phục vụ và thực đơn tuần dùng lại cơ cấu này, không khai lại (Q-53).
-- **BR-28.6**: Gói mẫu là nguồn của bảng giá mẫu, và qua bảng giá mẫu là nguồn để chép vào bảng giá riêng của từng doanh nghiệp (UC-16). Sửa gói mẫu không làm thay đổi các bảng giá đã tạo.
-- **BR-28.7**: Mã gói là duy nhất trong một NCC, cố định sau khi gói đã được chép vào bảng giá, và không được tái sử dụng. Mỗi dòng của cơ cấu được nhận diện bằng cặp (mã gói, cơ cấu món); một cơ cấu món chỉ xuất hiện một lần trong một gói. Cặp này dùng để khớp dòng khi tự cập nhật cơ cấu (Q-53), chép thực đơn tuần sang khách hàng khác (Q-38, giai đoạn 2) và so sánh phiên bản bảng giá (UC-17) (Q-58).
-- **BR-28.8**: Gói suất mẫu chỉ gồm mã gói, tên gói và cơ cấu suất. Giá mẫu nhập ở bảng giá mẫu (UC-16), tách việc kỹ thuật (cơ cấu) khỏi việc thương mại (giá) như kịch bản GĐ2.
-- **BR-28.9**: Danh mục cơ cấu món do NCC quản lý. Mỗi mục có tên hiển thị (vd "Món mặn 1", "Canh 1") và thuộc đúng một nhóm món. Mục đã được dùng trong một gói thì không xóa, chỉ ngừng dùng; mục đã ngừng không được dùng lại cho nghĩa khác. Đổi tên hiển thị không ảnh hưởng việc khớp dòng. Giai đoạn 1 không có tên riêng theo từng thực đơn phục vụ (Q-58).
-- **BR-28.10**: Hệ thống hiển thị nghĩa của số lượng chọn ở từng nhóm (vd "Chọn 1 trong 2", "Đi kèm cả 2"). Khi thêm cơ cấu món vào một nhóm đã có, hệ thống hỏi NCC giữ hay đổi số lượng chọn. Giúp tránh đổi nghĩa gói vì giá trị mặc định: cùng n = 1, nhóm một cơ cấu món là đi kèm, nhóm hai cơ cấu món là chọn 1 trong 2 (Q-74).
+- BR-28.1: Giá tính theo gói suất (gồm cơ cấu suất và đơn giá), không tính theo từng món (Q-06, Q-21).
+- BR-28.2: Mỗi gói có ít nhất một cơ cấu phần. Mỗi phần gồm các yêu cầu nhóm món; trong một phần, mỗi nhóm món chỉ xuất hiện một lần. Mỗi phần có đúng một nhóm món loại Món chính; số nhóm món loại Món phụ không giới hạn (Q-58).
+- BR-28.3: Mỗi yêu cầu nhóm món có ít nhất một cơ cấu món, và mọi cơ cấu món phải thuộc nhóm món của yêu cầu đó. Mỗi cơ cấu món trong phần là một dòng trên thực đơn tuần; khi điền thực đơn tuần, dòng chỉ nhận món thuộc nhóm món của nó (Q-58).
+- BR-28.4: Mọi yêu cầu nhóm món, cả Món chính lẫn Món phụ, có số lượng chọn n, mặc định 1, với 1 ≤ n ≤ k (k là số cơ cấu món của nhóm). n nhỏ hơn k thì nhân viên chọn từ 1 tới n món, bắt buộc ít nhất 1; n bằng k thì mọi món của nhóm đi kèm (Q-11, Q-74).
+- BR-28.5: Cơ cấu suất chỉ khai một lần, trong gói. Thực đơn phục vụ và thực đơn tuần dùng lại cơ cấu này, không khai lại (Q-53).
+- BR-28.6: Gói mẫu là nguồn của bảng giá mẫu, và qua bảng giá mẫu là nguồn để chép vào bảng giá riêng của từng doanh nghiệp (UC-16). Sửa gói mẫu không làm thay đổi các bảng giá đã tạo.
+- BR-28.7: Mã gói là duy nhất trong một NCC, cố định sau khi gói đã được chép vào bảng giá, và không được tái sử dụng. Mỗi dòng của cơ cấu được nhận diện bằng cặp (mã gói, cơ cấu món); một cơ cấu món chỉ xuất hiện một lần trong một gói. Cặp này dùng để khớp dòng khi tự cập nhật cơ cấu (Q-53), chép thực đơn tuần sang khách hàng khác (Q-38, giai đoạn 2) và so sánh phiên bản bảng giá (UC-17) (Q-58).
+- BR-28.8: Gói suất mẫu chỉ gồm mã gói, tên gói và cơ cấu suất. Giá mẫu nhập ở bảng giá mẫu (UC-16), tách việc kỹ thuật (cơ cấu) khỏi việc thương mại (giá) như kịch bản GĐ2.
+- BR-28.9: Danh mục cơ cấu món do NCC quản lý. Mỗi mục có tên hiển thị (vd "Món mặn 1", "Canh 1") và thuộc đúng một nhóm món. Mục đã được dùng trong một gói thì không xóa, chỉ ngừng dùng; mục đã ngừng không được dùng lại cho nghĩa khác. Đổi tên hiển thị không ảnh hưởng việc khớp dòng. Giai đoạn 1 không có tên riêng theo từng thực đơn phục vụ (Q-58).
+- BR-28.10: Hệ thống hiển thị nghĩa của số lượng chọn ở từng nhóm (vd "Chọn 1 trong 2", "Đi kèm cả 2"). Khi thêm cơ cấu món vào một nhóm đã có, hệ thống hỏi NCC giữ hay đổi số lượng chọn. Giúp tránh đổi nghĩa gói vì giá trị mặc định: cùng n = 1, nhóm một cơ cấu món là đi kèm, nhóm hai cơ cấu món là chọn 1 trong 2 (Q-74).
 
 **Đặc tả use case**
 
-| Use case: UC-28 Thiết lập gói suất mẫu & cơ cấu suất | |
+| Use case: UC-28 Thiết lập gói suất mẫu và cơ cấu suất | |
 |---|---|
-| **Mô tả:** | Chức năng "Thiết lập gói suất mẫu & cơ cấu suất" cho phép NCC định nghĩa các gói suất ăn: các phần, các nhóm món của từng phần (Món chính hoặc Món phụ) và các cơ cấu món, làm đầu vào cho bảng giá mẫu và ràng buộc lựa chọn khi nhân viên đặt món. |
+| **Mô tả:** | Chức năng "Thiết lập gói suất mẫu và cơ cấu suất" cho phép NCC định nghĩa các gói suất ăn: các phần, các nhóm món của từng phần (Món chính hoặc Món phụ) và các cơ cấu món, làm đầu vào cho bảng giá mẫu và ràng buộc lựa chọn khi nhân viên đặt món. |
 | **Actor:** | NCC |
 | **Tiền điều kiện:** | Người dùng đã đăng nhập (UC-03) với vai trò NCC.<br>NCC đã có danh mục nhóm món (UC-25; hệ thống khởi tạo sẵn bộ mặc định). |
 | **Hậu điều kiện:** | Gói suất mẫu được lưu kèm cơ cấu suất và chọn được khi lập bảng giá mẫu (UC-16). |
@@ -566,8 +566,8 @@ Thông báo: người nhận của từng sự kiện theo bảng sự kiện th
 | 3. NCC bấm "Thêm gói", nhập mã gói và tên gói. | 4. Hệ thống hiển thị trình soạn cơ cấu suất. |
 | 5. NCC bấm "Thêm phần" và nhập tên phần (vd Phần mặn). | 6. Hệ thống tạo phần trống. |
 | 7. NCC bấm "Thêm nhóm món", chọn nhóm món (vd Món mặn) và loại món (vd Món chính). | 8. Hệ thống hiển thị các cơ cấu món đang dùng thuộc nhóm món đã chọn trong danh mục. |
-| 9. NCC chọn các cơ cấu món (vd Món mặn 1, Món mặn 2) và nhập số lượng chọn (mặc định 1); lặp lại bước 7–9 cho các nhóm món khác của phần (Cơm, Canh, Tráng miệng). | 10. Hệ thống hiển thị cơ cấu dạng cây phần → nhóm món → cơ cấu món, kèm nghĩa của số lượng chọn ở từng nhóm (vd "Chọn 1 trong 2", "Đi kèm"). |
-| 11. NCC lặp lại bước 5–9 cho các phần khác, rồi bấm "Lưu". | 12. Hệ thống kiểm tra các ràng buộc của cơ cấu và mã gói, lưu gói và thông báo: "Đã lưu gói <mã gói> – <tên gói>." |
+| 9. NCC chọn các cơ cấu món (vd Món mặn 1, Món mặn 2) và nhập số lượng chọn (mặc định 1); lặp lại từ bước 7 đến bước 9 cho các nhóm món khác của phần (Cơm, Canh, Tráng miệng). | 10. Hệ thống hiển thị cơ cấu dạng cây gồm phần, nhóm món và cơ cấu món, kèm nghĩa của số lượng chọn ở từng nhóm (vd "Chọn 1 trong 2", "Đi kèm"). |
+| 11. NCC lặp lại từ bước 5 đến bước 9 cho các phần khác, rồi bấm "Lưu". | 12. Hệ thống kiểm tra các ràng buộc của cơ cấu và mã gói, lưu gói và thông báo: "Đã lưu gói <tên gói> (<mã gói>)." |
 | **Luồng sự kiện thay thế (Alternative Flows)** | |
 | **NCC** | **Hệ thống** |
 | 3a.1 NCC chọn một gói có sẵn, sửa mã gói, tên gói hoặc cơ cấu, rồi bấm "Lưu". | 3a.2 Hệ thống kiểm tra như bước 12 và lưu. Các bảng giá đã tạo từ gói này không thay đổi. Hệ thống quay lại bước 2. |
@@ -582,9 +582,9 @@ Thông báo: người nhận của từng sự kiện theo bảng sự kiện th
 
 ### 3.3. Kết nối hợp tác
 
-#### UC-12 Tìm kiếm & xem hồ sơ NCC
+#### UC-12 Tìm kiếm và xem hồ sơ NCC
 
-> Module `supplier` · Liên quan: UC-01, UC-11, UC-13 («extend» vào UC này) · Q-01, Q-07
+> Module `supplier`. Liên quan: UC-01, UC-11, UC-13 («extend» vào UC này); Q-01, Q-07.
 
 **Quy trình tìm kiếm nhà cung cấp**
 
@@ -596,18 +596,18 @@ Thông báo: người nhận của từng sự kiện theo bảng sự kiện th
 
 **Quy tắc nghiệp vụ**
 
-- **BR-12.1**: Trang tìm kiếm chỉ hiện NCC đã xác minh (`VERIFIED`); NCC chờ xác minh bị ẩn (Q-07). Các trạng thái cảnh báo, tạm khóa, vô hiệu hóa thuộc giai đoạn 2 (UC-08).
-- **BR-12.2**: Với Admin doanh nghiệp, bộ lọc khu vực giao mặc định là Phường/Xã trong địa chỉ công ty và đổi được.
-- **BR-12.3**: Ý nghĩa bộ lọc: NCC giao tới Phường/Xã đã chọn; năng lực tối đa lớn hơn hoặc bằng số suất nhập; có suất chay (nếu chọn); phục vụ được ca đã chọn; giá mẫu thấp nhất trong bảng giá mẫu nhỏ hơn hoặc bằng mức giá nhập.
-- **BR-12.4**: Kết quả sắp xếp được theo giá tham khảo, tăng hoặc giảm dần.
-- **BR-12.5**: Khách xem được thẻ kết quả và hồ sơ chi tiết, nhưng phải đăng ký tài khoản doanh nghiệp mới gửi được lời mời.
-- **BR-12.6**: Giá hiển thị là giá tham khảo lấy từ bảng giá mẫu của NCC (UC-16), kèm ghi chú "Giá tham khảo. Giá chính thức theo bảng giá hai bên xác nhận."
+- BR-12.1: Trang tìm kiếm chỉ hiện NCC đã xác minh (`VERIFIED`); NCC chờ xác minh bị ẩn (Q-07). Các trạng thái cảnh báo, tạm khóa, vô hiệu hóa thuộc giai đoạn 2 (UC-08).
+- BR-12.2: Với Admin doanh nghiệp, bộ lọc khu vực giao mặc định là Phường/Xã trong địa chỉ công ty và đổi được.
+- BR-12.3: Ý nghĩa bộ lọc: NCC giao tới Phường/Xã đã chọn; năng lực tối đa lớn hơn hoặc bằng số suất nhập; có suất chay (nếu chọn); phục vụ được ca đã chọn; giá mẫu thấp nhất trong bảng giá mẫu nhỏ hơn hoặc bằng mức giá nhập.
+- BR-12.4: Kết quả sắp xếp được theo giá tham khảo, tăng hoặc giảm dần.
+- BR-12.5: Khách xem được thẻ kết quả và hồ sơ chi tiết, nhưng phải đăng ký tài khoản doanh nghiệp mới gửi được lời mời.
+- BR-12.6: Giá hiển thị là giá tham khảo lấy từ bảng giá mẫu của NCC (UC-16), kèm ghi chú "Giá tham khảo. Giá chính thức theo bảng giá hai bên xác nhận."
 
 **Đặc tả use case**
 
-| Use case: UC-12 Tìm kiếm & xem hồ sơ NCC | |
+| Use case: UC-12 Tìm kiếm và xem hồ sơ NCC | |
 |---|---|
-| **Mô tả:** | Chức năng "Tìm kiếm & xem hồ sơ NCC" cho phép khách và doanh nghiệp tìm nhà cung cấp suất ăn theo khu vực, năng lực, loại hình, ca phục vụ và giá, rồi xem hồ sơ chi tiết để so sánh. |
+| **Mô tả:** | Chức năng "Tìm kiếm và xem hồ sơ NCC" cho phép khách và doanh nghiệp tìm nhà cung cấp suất ăn theo khu vực, năng lực, loại hình, ca phục vụ và giá, rồi xem hồ sơ chi tiết để so sánh. |
 | **Actor:** | Khách (Guest), Admin doanh nghiệp |
 | **Tiền điều kiện:** | Không có (Khách không cần đăng nhập; Admin doanh nghiệp đã đăng nhập thì có thêm giá trị lọc mặc định). |
 | **Hậu điều kiện:** | Người dùng xem được danh sách NCC phù hợp và hồ sơ chi tiết của NCC đã chọn. |
@@ -626,7 +626,7 @@ Thông báo: người nhận của từng sự kiện theo bảng sự kiện th
 
 #### UC-13 Gửi lời mời hợp tác
 
-> Module `supplier` · Liên quan: UC-12 (UC này «extend» UC-12), UC-14, UC-21, UC-42 · Q-05, Q-27, Q-43, Q-49, Q-61, Q-66, Q-73
+> Module `supplier`. Liên quan: UC-12 (UC này «extend» UC-12), UC-14, UC-21, UC-42; Q-05, Q-27, Q-43, Q-49, Q-61, Q-66, Q-73.
 
 **Quy trình gửi lời mời hợp tác**
 
@@ -638,13 +638,13 @@ Thông báo: người nhận của từng sự kiện theo bảng sự kiện th
 
 **Quy tắc nghiệp vụ**
 
-- **BR-13.1**: Lời mời hợp tác là một form liên hệ ngắn. Mọi trao đổi chi tiết (số suất, ca, ngân sách, ngày bắt đầu) diễn ra ngoài hệ thống (Q-05).
-- **BR-13.2**: Mỗi cặp doanh nghiệp – NCC chỉ có 1 lời mời đang chờ tại một thời điểm (Q-27). Yêu cầu kết nối theo chiều NCC → doanh nghiệp (UC-15) thuộc giai đoạn 2.
-- **BR-13.3**: Không gửi được lời mời khi hai bên đang có quan hệ hợp tác `ACTIVE`. Quan hệ đã kết thúc (`ENDED`, UC-21) thì doanh nghiệp gửi lời mời mới để hợp tác lại (Q-66).
-- **BR-13.4**: Chỉ gửi được tới NCC đã xác minh (`VERIFIED`).
-- **BR-13.5**: Lời mời không có thời hạn. Bên gửi được hủy lời mời khi bên nhận chưa phản hồi (Q-49).
-- **BR-13.6**: Thông báo gửi qua email và thông báo trong hệ thống (Q-43, Q-71).
-- **BR-13.7**: Khi doanh nghiệp bị khóa (UC-42), các lời mời đang chờ của doanh nghiệp chuyển `CANCELLED` (Q-61, Q-73).
+- BR-13.1: Lời mời hợp tác là một form liên hệ ngắn. Mọi trao đổi chi tiết (số suất, ca, ngân sách, ngày bắt đầu) diễn ra ngoài hệ thống (Q-05).
+- BR-13.2: Mỗi cặp doanh nghiệp và NCC chỉ có 1 lời mời đang chờ tại một thời điểm (Q-27). Yêu cầu kết nối theo chiều từ NCC tới doanh nghiệp (UC-15) thuộc giai đoạn 2.
+- BR-13.3: Không gửi được lời mời khi hai bên đang có quan hệ hợp tác `ACTIVE`. Quan hệ đã kết thúc (`ENDED`, UC-21) thì doanh nghiệp gửi lời mời mới để hợp tác lại (Q-66).
+- BR-13.4: Chỉ gửi được tới NCC đã xác minh (`VERIFIED`).
+- BR-13.5: Lời mời không có thời hạn. Bên gửi được hủy lời mời khi bên nhận chưa phản hồi (Q-49).
+- BR-13.6: Thông báo gửi qua email và thông báo trong hệ thống (Q-43, Q-71).
+- BR-13.7: Khi doanh nghiệp bị khóa (UC-42), các lời mời đang chờ của doanh nghiệp chuyển `CANCELLED` (Q-61, Q-73).
 
 **Đặc tả use case**
 
@@ -675,7 +675,7 @@ Thông báo: người nhận của từng sự kiện theo bảng sự kiện th
 
 #### UC-14 Phản hồi lời mời hợp tác
 
-> Module `supplier` · Liên quan: UC-13, UC-16, UC-18, UC-21 · Q-08, Q-27, Q-66
+> Module `supplier`. Liên quan: UC-13, UC-16, UC-18, UC-21; Q-08, Q-27, Q-66.
 
 **Quy trình phản hồi lời mời hợp tác**
 
@@ -687,10 +687,10 @@ Thông báo: người nhận của từng sự kiện theo bảng sự kiện th
 
 **Quy tắc nghiệp vụ**
 
-- **BR-14.1**: Lần đầu NCC mở lời mời, lời mời chuyển từ `SENT` sang `VIEWED`.
-- **BR-14.2**: Chấp nhận thì tạo quan hệ hợp tác giữa doanh nghiệp và NCC ở trạng thái `ACTIVE`. Chỉ khi quan hệ đang `ACTIVE`, NCC mới gửi được bảng giá và hợp đồng. Kết thúc quan hệ (`ENDED`) thuộc UC-21 (Q-08, Q-27, Q-66).
-- **BR-14.3**: Từ chối bắt buộc nhập lý do; doanh nghiệp nhận được lý do.
-- **BR-14.4**: Chỉ phản hồi được lời mời ở trạng thái `SENT` hoặc `VIEWED`.
+- BR-14.1: Lần đầu NCC mở lời mời, lời mời chuyển từ `SENT` sang `VIEWED`.
+- BR-14.2: Chấp nhận thì tạo quan hệ hợp tác giữa doanh nghiệp và NCC ở trạng thái `ACTIVE`. Chỉ khi quan hệ đang `ACTIVE`, NCC mới gửi được bảng giá và hợp đồng. Kết thúc quan hệ (`ENDED`) thuộc UC-21 (Q-08, Q-27, Q-66).
+- BR-14.3: Từ chối bắt buộc nhập lý do; doanh nghiệp nhận được lý do.
+- BR-14.4: Chỉ phản hồi được lời mời ở trạng thái `SENT` hoặc `VIEWED`.
 
 **Đặc tả use case**
 
@@ -723,11 +723,11 @@ Thông báo: người nhận của từng sự kiện theo bảng sự kiện th
 | `CANCELLED` | Doanh nghiệp hủy khi NCC chưa phản hồi, hoặc doanh nghiệp bị khóa (UC-42) |
 | `ACTIVE` (quan hệ hợp tác) | Hai bên đang hợp tác; NCC gửi được bảng giá và hợp đồng |
 
-### 3.4. Bảng giá & hợp đồng
+### 3.4. Bảng giá và hợp đồng
 
-#### UC-16 Lập & gửi bảng giá
+#### UC-16 Lập và gửi bảng giá
 
-> Module `contract` · Liên quan: UC-11, UC-12, UC-14, UC-17, UC-21, UC-28 · Q-06, Q-18, Q-19, Q-21, Q-27, Q-53, Q-66, Q-74
+> Module `contract`. Liên quan: UC-11, UC-12, UC-14, UC-17, UC-21, UC-28; Q-06, Q-18, Q-19, Q-21, Q-27, Q-53, Q-66, Q-74.
 
 **Quy trình lập và gửi bảng giá**
 
@@ -740,23 +740,23 @@ Thông báo: người nhận của từng sự kiện theo bảng sự kiện th
 
 **Quy tắc nghiệp vụ**
 
-- **BR-16.1**: Chỉ gửi được bảng giá khi quan hệ hợp tác giữa hai bên đang `ACTIVE` (Q-27, Q-66). Bảng giá đính kèm yêu cầu kết nối của NCC (UC-15) thuộc giai đoạn 2.
-- **BR-16.2**: Bảng giá là riêng cho từng cặp doanh nghiệp – NCC và có phiên bản đánh số tăng dần.
-- **BR-16.3**: Giá tính theo gói suất và đã gồm vận chuyển. VAT và phụ phí chỉ ghi chú bằng văn bản, không cộng vào tiền phải trả (Q-06, Q-19).
-- **BR-16.4**: Cơ cấu suất là một phần của bảng giá. Mọi thay đổi về giá, cơ cấu (thêm hoặc bớt nhóm món hay cơ cấu món, đổi số lượng chọn, đổi loại Món chính hoặc Món phụ) hay thêm gói mới đều phải tạo phiên bản mới để doanh nghiệp xác nhận (Q-21, Q-53).
-- **BR-16.5**: Từ phiên bản 2 trở đi, bắt buộc ghi lý do điều chỉnh.
-- **BR-16.6**: Mỗi cặp doanh nghiệp – NCC chỉ có 1 phiên bản `PENDING` tại một thời điểm. Ngày áp dụng đề xuất không được ở quá khứ (G-11).
-- **BR-16.7**: NCC được thu hồi phiên bản `PENDING` về `DRAFT` khi doanh nghiệp chưa phản hồi.
-- **BR-16.8**: Ràng buộc cơ cấu giống gói suất mẫu (BR-28.2 → BR-28.4, BR-28.7, BR-28.10); thêm hoặc bớt cơ cấu món mà làm số lượng chọn lớn hơn số cơ cấu món của nhóm thì phải sửa số lượng chọn mới lưu được (Q-74). Phiên bản mới giữ nguyên mã gói và các cơ cấu món của phiên bản trước, để các dòng vẫn được nhận diện bằng cặp (mã gói, cơ cấu món) (Q-58).
-- **BR-16.9**: Khi quan hệ hợp tác kết thúc (UC-21), phiên bản `PENDING` chuyển `CANCELLED`; lịch sử bảng giá giữ nguyên (Q-66).
-- **BR-16.10**: Mỗi NCC có một **bảng giá mẫu**, gồm các gói suất mẫu (UC-28) kèm giá mẫu lớn hơn 0. Bảng giá mẫu không có phiên bản, không gửi cho ai và không cần xác nhận; NCC lập được từ khi kích hoạt tài khoản, kể cả khi đang chờ xác minh. Bảng giá mẫu là nguồn của khoảng giá tham khảo và các gói mẫu trên hồ sơ công khai (UC-11, UC-12) và của phiên bản 1 bảng giá riêng. Gói mẫu chưa có trong bảng giá mẫu thì không hiện trên hồ sơ công khai và không được chép vào phiên bản 1. Sửa bảng giá mẫu không làm thay đổi các bảng giá riêng đã tạo.
-- **BR-16.11**: Phiên bản bảng giá gồm: các gói (cơ cấu suất, đơn giá), ngày áp dụng đề xuất, ghi chú (vd "Giá đã gồm vận chuyển trong khu vực, chưa gồm VAT") và lý do điều chỉnh.
+- BR-16.1: Chỉ gửi được bảng giá khi quan hệ hợp tác giữa hai bên đang `ACTIVE` (Q-27, Q-66). Bảng giá đính kèm yêu cầu kết nối của NCC (UC-15) thuộc giai đoạn 2.
+- BR-16.2: Bảng giá là riêng cho từng cặp doanh nghiệp và NCC và có phiên bản đánh số tăng dần.
+- BR-16.3: Giá tính theo gói suất và đã gồm vận chuyển. VAT và phụ phí chỉ ghi chú bằng văn bản, không cộng vào tiền phải trả (Q-06, Q-19).
+- BR-16.4: Cơ cấu suất là một phần của bảng giá. Mọi thay đổi về giá, cơ cấu (thêm hoặc bớt nhóm món hay cơ cấu món, đổi số lượng chọn, đổi loại Món chính hoặc Món phụ) hay thêm gói mới đều phải tạo phiên bản mới để doanh nghiệp xác nhận (Q-21, Q-53).
+- BR-16.5: Từ phiên bản 2 trở đi, bắt buộc ghi lý do điều chỉnh.
+- BR-16.6: Mỗi cặp doanh nghiệp và NCC chỉ có 1 phiên bản `PENDING` tại một thời điểm. Ngày áp dụng đề xuất không được ở quá khứ (G-11).
+- BR-16.7: NCC được thu hồi phiên bản `PENDING` về `DRAFT` khi doanh nghiệp chưa phản hồi.
+- BR-16.8: Ràng buộc cơ cấu giống gói suất mẫu (BR-28.2 đến BR-28.4, BR-28.7, BR-28.10); thêm hoặc bớt cơ cấu món mà làm số lượng chọn lớn hơn số cơ cấu món của nhóm thì phải sửa số lượng chọn mới lưu được (Q-74). Phiên bản mới giữ nguyên mã gói và các cơ cấu món của phiên bản trước, để các dòng vẫn được nhận diện bằng cặp (mã gói, cơ cấu món) (Q-58).
+- BR-16.9: Khi quan hệ hợp tác kết thúc (UC-21), phiên bản `PENDING` chuyển `CANCELLED`; lịch sử bảng giá giữ nguyên (Q-66).
+- BR-16.10: Mỗi NCC có một bảng giá mẫu, gồm các gói suất mẫu (UC-28) kèm giá mẫu lớn hơn 0. Bảng giá mẫu không có phiên bản, không gửi cho ai và không cần xác nhận; NCC lập được từ khi kích hoạt tài khoản, kể cả khi đang chờ xác minh. Bảng giá mẫu là nguồn của khoảng giá tham khảo và các gói mẫu trên hồ sơ công khai (UC-11, UC-12) và của phiên bản 1 bảng giá riêng. Gói mẫu chưa có trong bảng giá mẫu thì không hiện trên hồ sơ công khai và không được chép vào phiên bản 1. Sửa bảng giá mẫu không làm thay đổi các bảng giá riêng đã tạo.
+- BR-16.11: Phiên bản bảng giá gồm: các gói (cơ cấu suất, đơn giá), ngày áp dụng đề xuất, ghi chú (vd "Giá đã gồm vận chuyển trong khu vực, chưa gồm VAT") và lý do điều chỉnh.
 
 **Đặc tả use case**
 
-| Use case: UC-16 Lập & gửi bảng giá | |
+| Use case: UC-16 Lập và gửi bảng giá | |
 |---|---|
-| **Mô tả:** | Chức năng "Lập & gửi bảng giá" cho phép NCC lập bảng giá mẫu, và lập bảng giá riêng cho một doanh nghiệp, gồm các gói suất, cơ cấu suất và đơn giá, rồi gửi để doanh nghiệp xác nhận. |
+| **Mô tả:** | Chức năng "Lập và gửi bảng giá" cho phép NCC lập bảng giá mẫu, và lập bảng giá riêng cho một doanh nghiệp, gồm các gói suất, cơ cấu suất và đơn giá, rồi gửi để doanh nghiệp xác nhận. |
 | **Actor:** | NCC |
 | **Tiền điều kiện:** | Người dùng đã đăng nhập (UC-03) với vai trò NCC.<br>NCC đã có ít nhất một gói suất mẫu (UC-28). |
 | **Hậu điều kiện:** | Phiên bản bảng giá mới ở trạng thái `PENDING`; Admin doanh nghiệp nhận được thông báo. Với luồng bảng giá mẫu: bảng giá mẫu được lưu và hồ sơ công khai cập nhật giá tham khảo. |
@@ -790,7 +790,7 @@ Thông báo: người nhận của từng sự kiện theo bảng sự kiện th
 
 #### UC-17 Xác nhận bảng giá
 
-> Module `contract` · Liên quan: UC-16, UC-27, UC-29, UC-34 · Q-18, Q-46, Q-53, Q-55 · NFR-06
+> Module `contract`. Liên quan: UC-16, UC-27, UC-29, UC-34; Q-18, Q-46, Q-53, Q-55; NFR-06.
 
 **Quy trình xác nhận bảng giá**
 
@@ -802,13 +802,13 @@ Thông báo: người nhận của từng sự kiện theo bảng sự kiện th
 
 **Quy tắc nghiệp vụ**
 
-- **BR-17.1**: Bảng giá chỉ có giá trị khi doanh nghiệp đã xác nhận. Xác nhận bảng giá là xác nhận luôn cơ cấu suất của từng gói (Q-53).
-- **BR-17.2**: Ngày hiệu lực thực tế là ngày áp dụng đề xuất, hoặc ngày hôm sau ngày xác nhận nếu doanh nghiệp xác nhận trễ. Không áp dụng giá hồi tố (Q-18).
-- **BR-17.3**: Phiên bản có đổi cơ cấu chỉ áp dụng cho những ngày chưa mở đặt món. Nếu ngày hiệu lực thực tế rơi vào ngày đã mở đặt món, ngày hiệu lực lùi sang ngày đầu tiên chưa mở. Phiên bản chỉ đổi giá không bị ràng buộc này (Q-53).
-- **BR-17.4**: Tại một ngày, mỗi cặp doanh nghiệp – NCC có đúng một phiên bản `ACTIVE`. Lúc 00:00 ngày hiệu lực thực tế, hệ thống tự chuyển phiên bản `CONFIRMED` sang `ACTIVE` và phiên bản đang áp dụng trước đó sang `SUPERSEDED`; tác vụ chạy lại không tạo trùng (NFR-06).
-- **BR-17.5**: Khi phiên bản đổi cơ cấu có hiệu lực, hệ thống tự cập nhật cơ cấu của các thực đơn tuần đã khởi tạo cho các ngày chưa mở đặt món, rồi gửi cho NCC danh sách ô món cần điền (UC-29, Q-53, Q-55).
-- **BR-17.6**: Từ chối bắt buộc nhập lý do. NCC tạo phiên bản mới để gửi lại (UC-16).
-- **BR-17.7**: Giá chỉ hiển thị cho Admin doanh nghiệp và NCC; nhân viên không thấy giá (Q-46).
+- BR-17.1: Bảng giá chỉ có giá trị khi doanh nghiệp đã xác nhận. Xác nhận bảng giá là xác nhận luôn cơ cấu suất của từng gói (Q-53).
+- BR-17.2: Ngày hiệu lực thực tế là ngày áp dụng đề xuất, hoặc ngày hôm sau ngày xác nhận nếu doanh nghiệp xác nhận trễ. Không áp dụng giá hồi tố (Q-18).
+- BR-17.3: Phiên bản có đổi cơ cấu chỉ áp dụng cho những ngày chưa mở đặt món. Nếu ngày hiệu lực thực tế rơi vào ngày đã mở đặt món, ngày hiệu lực lùi sang ngày đầu tiên chưa mở. Phiên bản chỉ đổi giá không bị ràng buộc này (Q-53).
+- BR-17.4: Tại một ngày, mỗi cặp doanh nghiệp và NCC có đúng một phiên bản `ACTIVE`. Lúc 00:00 ngày hiệu lực thực tế, hệ thống tự chuyển phiên bản `CONFIRMED` sang `ACTIVE` và phiên bản đang áp dụng trước đó sang `SUPERSEDED`; tác vụ chạy lại không tạo trùng (NFR-06).
+- BR-17.5: Khi phiên bản đổi cơ cấu có hiệu lực, hệ thống tự cập nhật cơ cấu của các thực đơn tuần đã khởi tạo cho các ngày chưa mở đặt món, rồi gửi cho NCC danh sách ô món cần điền (UC-29, Q-53, Q-55).
+- BR-17.6: Từ chối bắt buộc nhập lý do. NCC tạo phiên bản mới để gửi lại (UC-16).
+- BR-17.7: Giá chỉ hiển thị cho Admin doanh nghiệp và NCC; nhân viên không thấy giá (Q-46).
 
 **Đặc tả use case**
 
@@ -820,7 +820,7 @@ Thông báo: người nhận của từng sự kiện theo bảng sự kiện th
 | **Hậu điều kiện:** | Phiên bản chuyển sang `CONFIRMED`; hệ thống tự chuyển phiên bản sang `ACTIVE` vào ngày hiệu lực thực tế và phiên bản cũ sang `SUPERSEDED` (BR-17.4); nếu phiên bản đổi cơ cấu, thực đơn tuần của các ngày chưa mở đặt món được cập nhật (BR-17.5). Hoặc phiên bản chuyển `REJECTED` kèm lý do. NCC nhận được thông báo. |
 | **Luồng sự kiện chính (Basic flows)** | |
 | **Admin doanh nghiệp** | **Hệ thống** |
-| 1. Admin doanh nghiệp mở thông báo, hoặc mở "Nhà cung cấp" → "Bảng giá". | 2. Hệ thống hiển thị phiên bản `PENDING`: các gói, cơ cấu suất từng gói, đơn giá, ngày áp dụng đề xuất, ghi chú, lý do điều chỉnh, và các điểm khác so với phiên bản đang áp dụng (so khớp theo cặp mã gói, cơ cấu món; Q-58), kể cả nghĩa của số lượng chọn ở từng nhóm (vd "Tráng miệng: Đi kèm → Chọn 1 trong 2"; Q-74). |
+| 1. Admin doanh nghiệp mở thông báo, hoặc mở mục "Bảng giá" trong "Nhà cung cấp". | 2. Hệ thống hiển thị phiên bản `PENDING`: các gói, cơ cấu suất từng gói, đơn giá, ngày áp dụng đề xuất, ghi chú, lý do điều chỉnh, và các điểm khác so với phiên bản đang áp dụng (so khớp theo cặp mã gói, cơ cấu món; Q-58), kể cả nghĩa của số lượng chọn ở từng nhóm (vd nhóm Tráng miệng đổi từ "Đi kèm" thành "Chọn 1 trong 2"; Q-74). |
 | 3. Admin kiểm tra và bấm "Xác nhận". | 4. Hệ thống tính ngày hiệu lực thực tế, chuyển phiên bản sang `CONFIRMED`, lưu người và thời điểm xác nhận, thông báo cho NCC và hiển thị: "Bảng giá phiên bản <số phiên bản> có hiệu lực từ <ngày hiệu lực thực tế>." |
 | **Luồng sự kiện thay thế (Alternative Flows)** | |
 | **Admin doanh nghiệp** | **Hệ thống** |
@@ -839,9 +839,9 @@ Thông báo: người nhận của từng sự kiện theo bảng sự kiện th
 | `ACTIVE` | Đang áp dụng |
 | `SUPERSEDED` | Đã bị thay thế bởi phiên bản mới hơn |
 
-#### UC-18 Tạo & gửi hợp đồng
+#### UC-18 Tạo và gửi hợp đồng
 
-> Module `contract` · Liên quan: UC-14, UC-17, UC-19, UC-21 · Q-02, Q-10, Q-16, Q-24, Q-31, Q-35, Q-63, Q-66, Q-67
+> Module `contract`. Liên quan: UC-14, UC-17, UC-19, UC-21; Q-02, Q-10, Q-16, Q-24, Q-31, Q-35, Q-63, Q-66, Q-67.
 
 **Quy trình lập hợp đồng**
 
@@ -854,23 +854,23 @@ Thông báo: người nhận của từng sự kiện theo bảng sự kiện th
 
 **Quy tắc nghiệp vụ**
 
-- **BR-18.1**: Chỉ tạo được hợp đồng khi quan hệ hợp tác đang `ACTIVE` và đã có bảng giá `CONFIRMED` hoặc `ACTIVE` (Q-66, G-12).
-- **BR-18.2**: Mỗi cặp doanh nghiệp – NCC có tối đa 1 hợp đồng hiệu lực tại một thời điểm, và thời hạn các hợp đồng chưa kết thúc của cùng cặp không được giao nhau. NCC lập và gửi được **hợp đồng kế tiếp** khi hợp đồng cũ còn hiệu lực (`ACTIVE` hoặc `TERMINATING`), miễn ngày bắt đầu của hợp đồng mới sau ngày kết thúc (hoặc ngày chấm dứt) của hợp đồng cũ. Mỗi cặp chỉ có 1 hợp đồng đang soạn hoặc chờ xác nhận (Q-10, Q-67, G-12).
-- **BR-18.3**: Hợp đồng gồm Phần A (dữ liệu có cấu trúc, dùng để vận hành) và Phần B (điều khoản văn bản lấy từ mẫu, sửa được trong hợp đồng này) (Q-02). Giai đoạn 1 chỉ dùng mẫu mặc định của nền tảng; lưu mẫu riêng của NCC thuộc giai đoạn 2 (ADR-006).
-- **BR-18.4**: Hợp đồng không ghi đơn giá. Phần A chỉ ghi câu tham chiếu cố định: "Đơn giá áp dụng theo bảng giá đã được hai bên xác nhận trên hệ thống tại ngày phục vụ" (Q-02).
-- **BR-18.5**: Địa chỉ giao hàng mặc định là địa chỉ công ty, sửa được, gồm tên điểm nhận, số nhà và đường, Phường/Xã, Tỉnh/Thành phố, người nhận hàng và số điện thoại (bắt buộc), ghi chú giao hàng (tùy chọn). Nếu Phường/Xã nằm ngoài khu vực giao của NCC, hệ thống cảnh báo nhưng không chặn. Hợp đồng lưu bản sao địa chỉ tại thời điểm tạo (Q-16).
-- **BR-18.6**: Thanh toán gồm chu kỳ (Ngày, Tuần, Tháng, Quý), hạn thanh toán (số ngày sau khi kỳ kết thúc; chu kỳ Ngày thì trả khi nhận hàng), phương thức (tiền mặt, chuyển khoản) và tài khoản nhận của NCC (Q-24).
-- **BR-18.7**: Phạm vi gồm loại bữa (chọn từ danh mục), ngày phục vụ trong tuần, số suất dự kiến mỗi ngày (tối thiểu – tối đa) và đối tượng phục vụ. Số suất dự kiến chỉ là thông tin tham khảo; hệ thống không chặn, không cảnh báo và không tính tiền theo con số này (Q-35). Ca ăn chỉ được tạo cho loại bữa có trong phạm vi (Q-31).
-- **BR-18.8**: Ngày kết thúc phải sau ngày bắt đầu. Nên đặt ngày bắt đầu sớm hơn ngày phục vụ đầu tiên khoảng 1 tuần để kịp thiết lập thực đơn.
-- **BR-18.9**: Số hợp đồng do hệ thống sinh theo dạng HĐ-năm-số thứ tự (vd HĐ-2026-0015). File PDF gồm Phần A và Phần B, không in bảng giá.
-- **BR-18.10**: Bên B ghi bếp phục vụ; giai đoạn 1 là bếp duy nhất của NCC (B01) (Q-63). Hợp đồng kế tiếp có khung thực đơn riêng; chép khung từ hợp đồng cũ thuộc giai đoạn 2 (Q-67).
-- **BR-18.11**: Nội dung NCC nhập khi lập hợp đồng: phạm vi (BR-18.7), địa chỉ giao hàng (BR-18.5), thời hạn (ngày bắt đầu, ngày kết thúc), thanh toán (BR-18.6), số ngày báo trước khi chấm dứt; sửa điều khoản Phần B nếu cần.
+- BR-18.1: Chỉ tạo được hợp đồng khi quan hệ hợp tác đang `ACTIVE` và đã có bảng giá `CONFIRMED` hoặc `ACTIVE` (Q-66, G-12).
+- BR-18.2: Mỗi cặp doanh nghiệp và NCC có tối đa 1 hợp đồng hiệu lực tại một thời điểm, và thời hạn các hợp đồng chưa kết thúc của cùng cặp không được giao nhau. NCC lập và gửi được hợp đồng kế tiếp khi hợp đồng cũ còn hiệu lực (`ACTIVE` hoặc `TERMINATING`), miễn ngày bắt đầu của hợp đồng mới sau ngày kết thúc (hoặc ngày chấm dứt) của hợp đồng cũ. Mỗi cặp chỉ có 1 hợp đồng đang soạn hoặc chờ xác nhận (Q-10, Q-67, G-12).
+- BR-18.3: Hợp đồng gồm Phần A (dữ liệu có cấu trúc, dùng để vận hành) và Phần B (điều khoản văn bản lấy từ mẫu, sửa được trong hợp đồng này) (Q-02). Giai đoạn 1 chỉ dùng mẫu mặc định của nền tảng; lưu mẫu riêng của NCC thuộc giai đoạn 2 (ADR-006).
+- BR-18.4: Hợp đồng không ghi đơn giá. Phần A chỉ ghi câu tham chiếu cố định: "Đơn giá áp dụng theo bảng giá đã được hai bên xác nhận trên hệ thống tại ngày phục vụ" (Q-02).
+- BR-18.5: Địa chỉ giao hàng mặc định là địa chỉ công ty, sửa được, gồm tên điểm nhận, số nhà và đường, Phường/Xã, Tỉnh/Thành phố, người nhận hàng và số điện thoại (bắt buộc), ghi chú giao hàng (tùy chọn). Nếu Phường/Xã nằm ngoài khu vực giao của NCC, hệ thống cảnh báo nhưng không chặn. Hợp đồng lưu bản sao địa chỉ tại thời điểm tạo (Q-16).
+- BR-18.6: Thanh toán gồm chu kỳ (Ngày, Tuần, Tháng, Quý), hạn thanh toán (số ngày sau khi kỳ kết thúc; chu kỳ Ngày thì trả khi nhận hàng), phương thức (tiền mặt, chuyển khoản) và tài khoản nhận của NCC (Q-24).
+- BR-18.7: Phạm vi gồm loại bữa (chọn từ danh mục), ngày phục vụ trong tuần, số suất dự kiến mỗi ngày (tối thiểu và tối đa) và đối tượng phục vụ. Số suất dự kiến chỉ là thông tin tham khảo; hệ thống không chặn, không cảnh báo và không tính tiền theo con số này (Q-35). Ca ăn chỉ được tạo cho loại bữa có trong phạm vi (Q-31).
+- BR-18.8: Ngày kết thúc phải sau ngày bắt đầu. Nên đặt ngày bắt đầu sớm hơn ngày phục vụ đầu tiên khoảng 1 tuần để kịp thiết lập thực đơn.
+- BR-18.9: Số hợp đồng do hệ thống sinh theo dạng HĐ-năm-số thứ tự (vd HĐ-2026-0015). File PDF gồm Phần A và Phần B, không in bảng giá.
+- BR-18.10: Bên B ghi bếp phục vụ; giai đoạn 1 là bếp duy nhất của NCC (B01) (Q-63). Hợp đồng kế tiếp có khung thực đơn riêng; chép khung từ hợp đồng cũ thuộc giai đoạn 2 (Q-67).
+- BR-18.11: Nội dung NCC nhập khi lập hợp đồng: phạm vi (BR-18.7), địa chỉ giao hàng (BR-18.5), thời hạn (ngày bắt đầu, ngày kết thúc), thanh toán (BR-18.6), số ngày báo trước khi chấm dứt; sửa điều khoản Phần B nếu cần.
 
 **Đặc tả use case**
 
-| Use case: UC-18 Tạo & gửi hợp đồng | |
+| Use case: UC-18 Tạo và gửi hợp đồng | |
 |---|---|
-| **Mô tả:** | Chức năng "Tạo & gửi hợp đồng" cho phép NCC lập hợp đồng cung cấp suất ăn với doanh nghiệp từ mẫu có sẵn, xuất file PDF và gửi email cho doanh nghiệp để ký và xác nhận. |
+| **Mô tả:** | Chức năng "Tạo và gửi hợp đồng" cho phép NCC lập hợp đồng cung cấp suất ăn với doanh nghiệp từ mẫu có sẵn, xuất file PDF và gửi email cho doanh nghiệp để ký và xác nhận. |
 | **Actor:** | NCC |
 | **Tiền điều kiện:** | Người dùng đã đăng nhập (UC-03) với vai trò NCC. |
 | **Hậu điều kiện:** | Hợp đồng ở trạng thái `SENT`; Admin doanh nghiệp nhận được email kèm file PDF và thông báo trong hệ thống. |
@@ -888,7 +888,7 @@ Thông báo: người nhận của từng sự kiện theo bảng sự kiện th
 | | 2.1 Nếu quan hệ hợp tác không `ACTIVE`, hoặc chưa có bảng giá đã được xác nhận. Hệ thống thông báo: "Cần có quan hệ hợp tác đang hoạt động và bảng giá đã được doanh nghiệp xác nhận trước khi tạo hợp đồng." và kết thúc use case. |
 | | 2.2 Nếu đã có hợp đồng đang soạn hoặc đang chờ xác nhận với doanh nghiệp này. Hệ thống thông báo: "Đã có hợp đồng đang soạn hoặc chờ xác nhận với doanh nghiệp này." và kết thúc use case. |
 | | 6.1 Nếu thiếu trường bắt buộc của Phần A, hoặc ngày kết thúc không sau ngày bắt đầu. Hệ thống đánh dấu trường lỗi, thông báo: "Vui lòng kiểm tra lại các trường được đánh dấu." và quay lại bước 5. |
-| | 6.2 Nếu thời hạn giao với thời hạn của một hợp đồng chưa kết thúc khác giữa hai bên. Hệ thống thông báo: "Thời hạn giao với <số hợp đồng> (<ngày bắt đầu> – <ngày phục vụ cuối>). Ngày bắt đầu phải sau <ngày phục vụ cuối>." và quay lại bước 5. |
+| | 6.2 Nếu thời hạn giao với thời hạn của một hợp đồng chưa kết thúc khác giữa hai bên. Hệ thống thông báo: "Thời hạn giao với <số hợp đồng> (từ <ngày bắt đầu> đến <ngày phục vụ cuối>). Ngày bắt đầu phải sau <ngày phục vụ cuối>." và quay lại bước 5. |
 
 **Các trạng thái** (hợp đồng)
 
@@ -900,7 +900,7 @@ Thông báo: người nhận của từng sự kiện theo bảng sự kiện th
 
 #### UC-19 Xác nhận hợp đồng
 
-> Module `contract` · Liên quan: UC-18, UC-21, UC-26 → UC-34 · Q-09, Q-10, Q-16, Q-67, Q-68 · NFR-06
+> Module `contract`. Liên quan: UC-18, UC-21, UC-26 đến UC-34; Q-09, Q-10, Q-16, Q-67, Q-68; NFR-06.
 
 **Quy trình xác nhận hợp đồng**
 
@@ -913,14 +913,14 @@ Thông báo: người nhận của từng sự kiện theo bảng sự kiện th
 
 **Quy tắc nghiệp vụ**
 
-- **BR-19.1**: Hợp đồng chỉ chuyển sang hiệu lực khi doanh nghiệp xác nhận trên hệ thống.
-- **BR-19.2**: Bản scan đã ký là tùy chọn. Bản scan là bằng chứng, không thay cho chữ ký số (chữ ký số nằm ngoài phạm vi giai đoạn 1). File tối đa 5 MB, loại PDF, JPG, PNG (G-06).
-- **BR-19.3**: Xác nhận khi ngày bắt đầu còn ở tương lai thì hợp đồng chuyển `CONFIRMED`, rồi tự chuyển `ACTIVE` lúc 00:00 ngày bắt đầu. Xác nhận khi đã tới ngày bắt đầu thì chuyển `ACTIVE` ngay. Khi chuyển `ACTIVE`, hệ thống thông báo cho hai bên. Việc chuyển trạng thái theo lịch chạy lại không tạo trùng (NFR-06).
-- **BR-19.4**: Từ khi hợp đồng được xác nhận (`CONFIRMED`, `ACTIVE` hoặc `TERMINATING`), NCC thiết lập được khung thực đơn và thực đơn tuần cho những ngày trong thời hạn. Đặt món và đơn hàng chỉ phát sinh cho ngày phục vụ nằm trong thời hạn hợp đồng; ca của ngày phục vụ đầu tiên mở đặt món theo giờ của ca dù hợp đồng còn `CONFIRMED` (Q-09, sửa bởi Q-67).
-- **BR-19.5**: Từ chối bắt buộc nhập lý do; NCC sửa và gửi lại (UC-18).
-- **BR-19.6**: Doanh nghiệp xác nhận được hợp đồng kế tiếp khi hợp đồng cũ còn hiệu lực, vì thời hạn hai hợp đồng không giao nhau (Q-67).
-- **BR-19.7**: Hợp đồng `CONFIRMED` hủy được theo thỏa thuận trước ngày bắt đầu và chuyển `CANCELLED` (UC-21, Q-68).
-- **BR-19.8**: Không xác nhận được hợp đồng đã quá ngày kết thúc; NCC phải lập lại (G-22).
+- BR-19.1: Hợp đồng chỉ chuyển sang hiệu lực khi doanh nghiệp xác nhận trên hệ thống.
+- BR-19.2: Bản scan đã ký là tùy chọn. Bản scan là bằng chứng, không thay cho chữ ký số (chữ ký số nằm ngoài phạm vi giai đoạn 1). File tối đa 5 MB, loại PDF, JPG, PNG (G-06).
+- BR-19.3: Xác nhận khi ngày bắt đầu còn ở tương lai thì hợp đồng chuyển `CONFIRMED`, rồi tự chuyển `ACTIVE` lúc 00:00 ngày bắt đầu. Xác nhận khi đã tới ngày bắt đầu thì chuyển `ACTIVE` ngay. Khi chuyển `ACTIVE`, hệ thống thông báo cho hai bên. Việc chuyển trạng thái theo lịch chạy lại không tạo trùng (NFR-06).
+- BR-19.4: Từ khi hợp đồng được xác nhận (`CONFIRMED`, `ACTIVE` hoặc `TERMINATING`), NCC thiết lập được khung thực đơn và thực đơn tuần cho những ngày trong thời hạn. Đặt món và đơn hàng chỉ phát sinh cho ngày phục vụ nằm trong thời hạn hợp đồng; ca của ngày phục vụ đầu tiên mở đặt món theo giờ của ca dù hợp đồng còn `CONFIRMED` (Q-09, sửa bởi Q-67).
+- BR-19.5: Từ chối bắt buộc nhập lý do; NCC sửa và gửi lại (UC-18).
+- BR-19.6: Doanh nghiệp xác nhận được hợp đồng kế tiếp khi hợp đồng cũ còn hiệu lực, vì thời hạn hai hợp đồng không giao nhau (Q-67).
+- BR-19.7: Hợp đồng `CONFIRMED` hủy được theo thỏa thuận trước ngày bắt đầu và chuyển `CANCELLED` (UC-21, Q-68).
+- BR-19.8: Không xác nhận được hợp đồng đã quá ngày kết thúc; NCC phải lập lại (G-22).
 
 **Đặc tả use case**
 
@@ -957,7 +957,7 @@ Thông báo: người nhận của từng sự kiện theo bảng sự kiện th
 
 #### UC-04 Quản lý nhân viên doanh nghiệp
 
-> Module `account` · Liên quan: UC-01, UC-03, UC-32 · Q-33, Q-34, Q-45, Q-62, Q-64, Q-72 · ADR-006
+> Module `account`. Liên quan: UC-01, UC-03, UC-32; Q-33, Q-34, Q-45, Q-62, Q-64, Q-72; ADR-006.
 
 **Quy trình quản lý nhân viên**
 
@@ -969,18 +969,18 @@ Thông báo: người nhận của từng sự kiện theo bảng sự kiện th
 
 **Quy tắc nghiệp vụ**
 
-- **BR-04.1**: Mã nhân viên là duy nhất trong một doanh nghiệp. Email là duy nhất trên toàn nền tảng, tính cả tài khoản bị vô hiệu hóa, và không đổi được (Q-45, Q-72).
-- **BR-04.2**: Ở giai đoạn 1 email là bắt buộc: nhân viên nhận email đặt mật khẩu, rồi tự đăng nhập và đặt món. Nhân viên không có email và đặt hộ thuộc giai đoạn 2 (Q-34, ADR-006).
-- **BR-04.3**: Import file Excel nhân viên thuộc giai đoạn 2 (ADR-006).
-- **BR-04.4**: Doanh nghiệp luôn phải còn ít nhất 1 Admin đang hoạt động. Hệ thống không cho hạ quyền hay vô hiệu hóa Admin cuối cùng (Q-33). Admin đồng thời là nhân viên.
-- **BR-04.5**: Giai đoạn 1 không có vai trò Trưởng bộ phận (Q-50, giai đoạn 2).
-- **BR-04.6**: Không còn áp dụng ở giai đoạn 1, vì mọi nhân viên đều có email và tài khoản (ADR-006).
-- **BR-04.7**: Nhân viên nghỉ việc thì bị vô hiệu hóa, không xóa, để giữ lịch sử đặt món. Các lượt đặt `PLACED` của những ca chưa đóng bị hủy (G-15).
-- **BR-04.8**: Mã nhân viên tạm (vd của nhân viên thử việc) sửa thành mã chính thức được; lịch sử đặt món giữ nguyên.
-- **BR-04.9**: Link đặt mật khẩu có hiệu lực 24 giờ và gửi lại được (G-02).
-- **BR-04.10**: Hồ sơ nhân viên của Admin đăng ký được tạo khi kích hoạt doanh nghiệp với mã NV tạm `ADMIN-01` và phòng ban "Chưa phân loại" (UC-01); Admin sửa như mọi nhân viên (BR-04.8) (Q-62).
-- **BR-04.11**: Nâng hoặc hạ quyền Admin và vô hiệu hóa tài khoản có hiệu lực ngay, kể cả với phiên đang mở (Q-64).
-- **BR-04.12**: Nhân viên muốn dùng email khác thì Admin vô hiệu hóa tài khoản cũ và tạo tài khoản mới với email mới (Q-72).
+- BR-04.1: Mã nhân viên là duy nhất trong một doanh nghiệp. Email là duy nhất trên toàn nền tảng, tính cả tài khoản bị vô hiệu hóa, và không đổi được (Q-45, Q-72).
+- BR-04.2: Ở giai đoạn 1 email là bắt buộc: nhân viên nhận email đặt mật khẩu, rồi tự đăng nhập và đặt món. Nhân viên không có email và đặt hộ thuộc giai đoạn 2 (Q-34, ADR-006).
+- BR-04.3: Import file Excel nhân viên thuộc giai đoạn 2 (ADR-006).
+- BR-04.4: Doanh nghiệp luôn phải còn ít nhất 1 Admin đang hoạt động. Hệ thống không cho hạ quyền hay vô hiệu hóa Admin cuối cùng (Q-33). Admin đồng thời là nhân viên.
+- BR-04.5: Giai đoạn 1 không có vai trò Trưởng bộ phận (Q-50, giai đoạn 2).
+- BR-04.6: Không còn áp dụng ở giai đoạn 1, vì mọi nhân viên đều có email và tài khoản (ADR-006).
+- BR-04.7: Nhân viên nghỉ việc thì bị vô hiệu hóa, không xóa, để giữ lịch sử đặt món. Các lượt đặt `PLACED` của những ca chưa đóng bị hủy (G-15).
+- BR-04.8: Mã nhân viên tạm (vd của nhân viên thử việc) sửa thành mã chính thức được; lịch sử đặt món giữ nguyên.
+- BR-04.9: Link đặt mật khẩu có hiệu lực 24 giờ và gửi lại được (G-02).
+- BR-04.10: Hồ sơ nhân viên của Admin đăng ký được tạo khi kích hoạt doanh nghiệp với mã NV tạm `ADMIN-01` và phòng ban "Chưa phân loại" (UC-01); Admin sửa như mọi nhân viên (BR-04.8) (Q-62).
+- BR-04.11: Nâng hoặc hạ quyền Admin và vô hiệu hóa tài khoản có hiệu lực ngay, kể cả với phiên đang mở (Q-64).
+- BR-04.12: Nhân viên muốn dùng email khác thì Admin vô hiệu hóa tài khoản cũ và tạo tài khoản mới với email mới (Q-72).
 
 **Đặc tả use case**
 
@@ -994,7 +994,7 @@ Thông báo: người nhận của từng sự kiện theo bảng sự kiện th
 | **Admin doanh nghiệp** | **Hệ thống** |
 | 1. Admin chọn "Nhân viên". | 2. Hệ thống hiển thị danh sách nhân viên (mã NV, họ tên, phòng ban, email, vai trò, trạng thái), lọc được theo phòng ban. |
 | 3. Admin bấm "Thêm nhân viên", nhập mã NV, họ tên, phòng ban, email, số điện thoại, rồi bấm "Lưu". | 4. Hệ thống kiểm tra các trường bắt buộc, mã NV chưa trùng trong doanh nghiệp và email chưa được dùng trên nền tảng. |
-| | 5. Hệ thống tạo hồ sơ nhân viên với vai trò Nhân viên. Hệ thống tạo tài khoản `PENDING_ACTIVATION` và gửi email đặt mật khẩu. Hệ thống thông báo: "Đã thêm nhân viên <mã NV> – <họ tên>." |
+| | 5. Hệ thống tạo hồ sơ nhân viên với vai trò Nhân viên. Hệ thống tạo tài khoản `PENDING_ACTIVATION` và gửi email đặt mật khẩu. Hệ thống thông báo: "Đã thêm nhân viên <họ tên> (<mã NV>)." |
 | **Luồng sự kiện thay thế (Alternative Flows)** | |
 | **Admin doanh nghiệp** | **Hệ thống** |
 | 3a.1 Admin chọn một nhân viên, sửa thông tin (kể cả đổi mã NV tạm sang mã chính thức), rồi bấm "Lưu". | 3a.2 Hệ thống kiểm tra như bước 4 và lưu thay đổi; lịch sử đặt món giữ nguyên. Kết thúc use case. |
@@ -1015,7 +1015,7 @@ Thông báo: người nhận của từng sự kiện theo bảng sự kiện th
 
 #### UC-26 Thiết lập ca ăn
 
-> Module `menu` · Liên quan: UC-18, UC-19, UC-27, UC-29, UC-34 · Q-09, Q-31, Q-49, Q-52, Q-67 · NFR-07, NFR-08
+> Module `menu`. Liên quan: UC-18, UC-19, UC-27, UC-29, UC-34; Q-09, Q-31, Q-49, Q-52, Q-67; NFR-07, NFR-08.
 
 **Quy trình thiết lập ca ăn**
 
@@ -1026,14 +1026,14 @@ Thông báo: người nhận của từng sự kiện theo bảng sự kiện th
 
 **Quy tắc nghiệp vụ**
 
-- **BR-26.1**: Chỉ thiết lập ca khi hợp đồng đã được doanh nghiệp xác nhận: `CONFIRMED`, `ACTIVE` hoặc `TERMINATING` (Q-09, sửa bởi Q-67). Khung thực đơn là riêng cho từng hợp đồng; chép khung từ hợp đồng cũ sang hợp đồng kế tiếp thuộc giai đoạn 2.
-- **BR-26.2**: Loại bữa chọn từ danh mục hệ thống (Sáng, Trưa, Chiều, Tối) và phải nằm trong phạm vi hợp đồng (Q-31). Mỗi hợp đồng có tối đa 1 ca cho mỗi loại bữa (G-13).
-- **BR-26.3**: Giờ mở đặt món tính theo ngày tương đối với ngày phục vụ D (vd 14:00 ngày D-1). Giờ mở phải trước giờ đóng, và giờ đóng phải trước giờ giao dự kiến.
-- **BR-26.4**: Ca không khai ngày phục vụ. Ngày phục vụ của ca là hợp các ngày áp dụng của các thực đơn phục vụ trong ca; ngày không có thực đơn phục vụ nào thì ca không mở đặt món (Q-52).
-- **BR-26.5**: Giờ mở và đóng đặt món không nằm trong hợp đồng, để NCC tùy biến theo từng ca.
-- **BR-26.6**: Mọi mốc giờ tính theo múi giờ Asia/Ho_Chi_Minh và được kiểm tra phía server (NFR-07, NFR-08).
-- **BR-26.7**: Hạn chót lập đơn bổ sung (60 phút trước giờ giao, Q-49) dùng ở giai đoạn 2 (UC-36).
-- **BR-26.8**: Sửa ca không làm thay đổi các tuần đã khởi tạo. Muốn áp dụng cho các tuần đó thì dùng "Cập nhật cấu hình mới nhất" trên thực đơn tuần, chỉ cho các ngày chưa mở đặt món (UC-29).
+- BR-26.1: Chỉ thiết lập ca khi hợp đồng đã được doanh nghiệp xác nhận: `CONFIRMED`, `ACTIVE` hoặc `TERMINATING` (Q-09, sửa bởi Q-67). Khung thực đơn là riêng cho từng hợp đồng; chép khung từ hợp đồng cũ sang hợp đồng kế tiếp thuộc giai đoạn 2.
+- BR-26.2: Loại bữa chọn từ danh mục hệ thống (Sáng, Trưa, Chiều, Tối) và phải nằm trong phạm vi hợp đồng (Q-31). Mỗi hợp đồng có tối đa 1 ca cho mỗi loại bữa (G-13).
+- BR-26.3: Giờ mở đặt món tính theo ngày tương đối với ngày phục vụ D (vd 14:00 ngày D-1). Giờ mở phải trước giờ đóng, và giờ đóng phải trước giờ giao dự kiến.
+- BR-26.4: Ca không khai ngày phục vụ. Ngày phục vụ của ca là hợp các ngày áp dụng của các thực đơn phục vụ trong ca; ngày không có thực đơn phục vụ nào thì ca không mở đặt món (Q-52).
+- BR-26.5: Giờ mở và đóng đặt món không nằm trong hợp đồng, để NCC tùy biến theo từng ca.
+- BR-26.6: Mọi mốc giờ tính theo múi giờ Asia/Ho_Chi_Minh và được kiểm tra phía server (NFR-07, NFR-08).
+- BR-26.7: Hạn chót lập đơn bổ sung (60 phút trước giờ giao, Q-49) dùng ở giai đoạn 2 (UC-36).
+- BR-26.8: Sửa ca không làm thay đổi các tuần đã khởi tạo. Muốn áp dụng cho các tuần đó thì dùng "Cập nhật cấu hình mới nhất" trên thực đơn tuần, chỉ cho các ngày chưa mở đặt món (UC-29).
 
 **Đặc tả use case**
 
@@ -1041,7 +1041,7 @@ Thông báo: người nhận của từng sự kiện theo bảng sự kiện th
 |---|---|
 | **Mô tả:** | Chức năng "Thiết lập ca ăn" cho phép NCC cấu hình các ca phục vụ của một hợp đồng (loại bữa, giờ mở và đóng đặt món, giờ giao dự kiến), làm khung thời gian cho việc đặt món và chốt đơn. |
 | **Actor:** | NCC |
-| **Tiền điều kiện:** | Người dùng đã đăng nhập (UC-03) với vai trò NCC.<br>Hợp đồng DN–NCC đã được xác nhận (Chờ hiệu lực, Hiệu lực hoặc Sắp chấm dứt) (UC-19). |
+| **Tiền điều kiện:** | Người dùng đã đăng nhập (UC-03) với vai trò NCC.<br>Hợp đồng giữa doanh nghiệp và NCC đã được xác nhận (Chờ hiệu lực, Hiệu lực hoặc Sắp chấm dứt) (UC-19). |
 | **Hậu điều kiện:** | Ca được lưu trong khung thực đơn của hợp đồng. |
 | **Luồng sự kiện chính (Basic flows)** | |
 | **NCC** | **Hệ thống** |
@@ -1057,7 +1057,7 @@ Thông báo: người nhận của từng sự kiện theo bảng sự kiện th
 
 #### UC-27 Thiết lập thực đơn phục vụ
 
-> Module `menu` · Liên quan: UC-17, UC-25, UC-26, UC-28, UC-29 · Q-21, Q-41, Q-52, Q-53, Q-55, Q-67
+> Module `menu`. Liên quan: UC-17, UC-25, UC-26, UC-28, UC-29; Q-21, Q-41, Q-52, Q-53, Q-55, Q-67.
 
 **Quy trình thiết lập thực đơn phục vụ**
 
@@ -1069,12 +1069,12 @@ Thông báo: người nhận của từng sự kiện theo bảng sự kiện th
 
 **Quy tắc nghiệp vụ**
 
-- **BR-27.1**: Mỗi thực đơn phục vụ gắn với đúng một gói trong bảng giá `CONFIRMED` hoặc `ACTIVE` của hợp đồng. Giá không nhập tay mà hiển thị theo phiên bản bảng giá áp dụng vào ngày phục vụ.
-- **BR-27.2**: Thực đơn phục vụ dùng cơ cấu suất của gói (phần, nhóm món, loại món, số lượng chọn, cơ cấu món); không khai lại cơ cấu (Q-53, Q-58).
-- **BR-27.3**: Ngày áp dụng phải nằm trong các ngày phục vụ của phạm vi hợp đồng; hệ thống không cho chọn ngày ngoài phạm vi (Q-41, Q-52).
-- **BR-27.4**: Trong một ca, mỗi gói chỉ gắn với một thực đơn phục vụ. Nhiều thực đơn phục vụ được trùng ngày áp dụng; khi đó nhân viên chọn giữa các gói.
-- **BR-27.5**: Món mặc định là tùy chọn, phải là món `ACTIVE` thuộc nhóm món của dòng (cơ cấu món) đó. Món mặc định được điền sẵn khi khởi tạo thực đơn tuần, và được dùng để lấp ô còn trống lúc mở đặt món (Q-55).
-- **BR-27.6**: Chỉ thiết lập khi hợp đồng đã được doanh nghiệp xác nhận: `CONFIRMED`, `ACTIVE` hoặc `TERMINATING` (Q-09, sửa bởi Q-67).
+- BR-27.1: Mỗi thực đơn phục vụ gắn với đúng một gói trong bảng giá `CONFIRMED` hoặc `ACTIVE` của hợp đồng. Giá không nhập tay mà hiển thị theo phiên bản bảng giá áp dụng vào ngày phục vụ.
+- BR-27.2: Thực đơn phục vụ dùng cơ cấu suất của gói (phần, nhóm món, loại món, số lượng chọn, cơ cấu món); không khai lại cơ cấu (Q-53, Q-58).
+- BR-27.3: Ngày áp dụng phải nằm trong các ngày phục vụ của phạm vi hợp đồng; hệ thống không cho chọn ngày ngoài phạm vi (Q-41, Q-52).
+- BR-27.4: Trong một ca, mỗi gói chỉ gắn với một thực đơn phục vụ. Nhiều thực đơn phục vụ được trùng ngày áp dụng; khi đó nhân viên chọn giữa các gói.
+- BR-27.5: Món mặc định là tùy chọn, phải là món `ACTIVE` thuộc nhóm món của dòng (cơ cấu món) đó. Món mặc định được điền sẵn khi khởi tạo thực đơn tuần, và được dùng để lấp ô còn trống lúc mở đặt món (Q-55).
+- BR-27.6: Chỉ thiết lập khi hợp đồng đã được doanh nghiệp xác nhận: `CONFIRMED`, `ACTIVE` hoặc `TERMINATING` (Q-09, sửa bởi Q-67).
 
 **Đặc tả use case**
 
@@ -1082,13 +1082,13 @@ Thông báo: người nhận của từng sự kiện theo bảng sự kiện th
 |---|---|
 | **Mô tả:** | Chức năng "Thiết lập thực đơn phục vụ" cho phép NCC gắn các gói suất trong bảng giá đã xác nhận vào một ca, chọn ngày áp dụng trong tuần và món mặc định cho từng cơ cấu món, làm khung để khởi tạo thực đơn tuần. |
 | **Actor:** | NCC |
-| **Tiền điều kiện:** | Người dùng đã đăng nhập (UC-03) với vai trò NCC.<br>Hợp đồng DN–NCC đã được xác nhận (Chờ hiệu lực, Hiệu lực hoặc Sắp chấm dứt); bảng giá đã xác nhận luôn có vì là điều kiện lập hợp đồng (BR-18.1).<br>Hợp đồng đã có ca (UC-26). |
+| **Tiền điều kiện:** | Người dùng đã đăng nhập (UC-03) với vai trò NCC.<br>Hợp đồng giữa doanh nghiệp và NCC đã được xác nhận (Chờ hiệu lực, Hiệu lực hoặc Sắp chấm dứt); bảng giá đã xác nhận luôn có vì là điều kiện lập hợp đồng (BR-18.1).<br>Hợp đồng đã có ca (UC-26). |
 | **Hậu điều kiện:** | Thực đơn phục vụ được lưu trong ca; ngày phục vụ của ca được cập nhật. |
 | **Luồng sự kiện chính (Basic flows)** | |
 | **NCC** | **Hệ thống** |
 | 1. NCC mở một ca (vd ca Trưa) và bấm "Thêm thực đơn phục vụ". | 2. Hệ thống hiển thị các gói trong bảng giá đang áp dụng của hợp đồng (mã gói, tên gói, giá hiện hành), ẩn các gói đã gắn trong ca. |
-| 3. NCC chọn một gói, nhập tên thực đơn phục vụ (vd Suất thường) và chọn các ngày áp dụng trong tuần. | 4. Hệ thống chỉ cho chọn những ngày thuộc phạm vi hợp đồng, rồi hiển thị cơ cấu suất của gói theo dạng phần → nhóm món → cơ cấu món. |
-| 5. Với từng cơ cấu món, NCC chọn món mặc định (tùy chọn), rồi bấm "Lưu". | 6. Hệ thống chỉ liệt kê món `ACTIVE` thuộc nhóm món của dòng; kiểm tra dữ liệu, lưu thực đơn phục vụ và cập nhật ngày phục vụ của ca (vd Thứ Hai – Thứ Bảy). |
+| 3. NCC chọn một gói, nhập tên thực đơn phục vụ (vd Suất thường) và chọn các ngày áp dụng trong tuần. | 4. Hệ thống chỉ cho chọn những ngày thuộc phạm vi hợp đồng, rồi hiển thị cơ cấu suất của gói theo dạng cây gồm phần, nhóm món và cơ cấu món. |
+| 5. Với từng cơ cấu món, NCC chọn món mặc định (tùy chọn), rồi bấm "Lưu". | 6. Hệ thống chỉ liệt kê món `ACTIVE` thuộc nhóm món của dòng; kiểm tra dữ liệu, lưu thực đơn phục vụ và cập nhật ngày phục vụ của ca (vd từ Thứ Hai đến Thứ Bảy). |
 | **Luồng sự kiện thay thế (Alternative Flows)** | |
 | **NCC** | **Hệ thống** |
 | 3a.1 NCC chọn một thực đơn phục vụ có sẵn để sửa ngày áp dụng hoặc món mặc định, hoặc bấm "Xóa". | 3a.2 Hệ thống lưu thay đổi. Thay đổi áp dụng cho các tuần khởi tạo sau, hoặc cho các tuần đã khởi tạo khi NCC dùng "Cập nhật cấu hình mới nhất" (UC-29). Kết thúc use case. |
@@ -1096,9 +1096,9 @@ Thông báo: người nhận của từng sự kiện theo bảng sự kiện th
 | | 2.1 Nếu mọi gói đều đã được gắn trong ca. Hệ thống thông báo: "Tất cả các gói đã có thực đơn phục vụ trong ca này." và kết thúc use case. |
 | | 6.1 Nếu chưa chọn ngày áp dụng nào. Hệ thống thông báo: "Vui lòng chọn ít nhất một ngày áp dụng." và quay lại bước 3. |
 
-#### UC-29 Lập & công bố thực đơn tuần
+#### UC-29 Lập và công bố thực đơn tuần
 
-> Module `menu` · Liên quan: UC-17, UC-25, UC-26, UC-27, UC-32 · Q-12, Q-21, Q-38, Q-53, Q-55, Q-67, Q-73, Q-74
+> Module `menu`. Liên quan: UC-17, UC-25, UC-26, UC-27, UC-32; Q-12, Q-21, Q-38, Q-53, Q-55, Q-67, Q-73, Q-74.
 
 **Quy trình lập thực đơn tuần**
 
@@ -1109,30 +1109,30 @@ Thông báo: người nhận của từng sự kiện theo bảng sự kiện th
 
 **Quy tắc nghiệp vụ**
 
-- **BR-29.1**: Chỉ khởi tạo cho hợp đồng đã được doanh nghiệp xác nhận (`CONFIRMED`, `ACTIVE` hoặc `TERMINATING`) và cho các ngày trong thời hạn hợp đồng; với hợp đồng `TERMINATING`, thời hạn tính tới ngày chấm dứt (Q-09, Q-67, Q-69). Tuần tính từ Thứ Hai đến Chủ Nhật; mỗi hợp đồng có 1 thực đơn tuần cho mỗi tuần (G-14).
-- **BR-29.2**: Cơ cấu suất của từng ngày lấy theo phiên bản bảng giá áp dụng vào ngày phục vụ. NCC chỉ điền hoặc đổi món, không thêm hay bớt dòng (Q-21, Q-53).
-- **BR-29.3**: Chỉ chọn được món `ACTIVE` thuộc nhóm món của dòng (Q-58).
-- **BR-29.4**: Chỉ công bố được khi mọi ô đều có món. Hạn công bố là 17:00 Thứ Sáu tuần trước; lúc đó, nếu thực đơn tuần chưa công bố, hệ thống tự gửi email nhắc NCC và báo cho Admin doanh nghiệp (Q-12).
-- **BR-29.5**: Nhân viên chỉ thấy thực đơn đã công bố.
-- **BR-29.6**: Sau khi công bố, món sửa tự do được cho các ngày chưa tới giờ mở đặt món. Từ giờ mở đặt món, món của ngày đó không đổi được; đổi món đột xuất (UC-30) thuộc giai đoạn 2.
-- **BR-29.7**: Chép món sang thực đơn tuần của hợp đồng khác (Q-38) thuộc giai đoạn 2 (ADR-006). Giai đoạn 1 điền thực đơn riêng cho từng hợp đồng.
-- **BR-29.8**: Khi phiên bản bảng giá đổi cơ cấu có hiệu lực, hệ thống tự cập nhật cơ cấu cho các ngày chưa mở đặt món: các dòng được khớp theo cặp (mã gói, cơ cấu món): món ở dòng còn tồn tại được giữ, dòng mới để trống, dòng bị bỏ thì biến mất (Q-53, Q-58).
-- **BR-29.9**: Tới giờ mở đặt món mà còn ô trống thì ca vẫn mở. Ô trống lấy món mặc định của thực đơn phục vụ; nếu không có thì dòng bị ẩn; ở mọi nhóm món, số lượng chọn trong ngày là số nhỏ hơn giữa n và số món còn lại, bằng số món còn lại thì đi kèm; giá không đổi. Hệ thống tự làm việc này tại giờ mở đặt món, ghi lịch sử và thông báo cho NCC và Admin doanh nghiệp (vd "Suất thường 02/11 thiếu 1 món: Tráng miệng 3") (Q-55, Q-74).
-- **BR-29.10**: "Cập nhật cấu hình mới nhất" đồng bộ ca và thực đơn phục vụ từ khung cho các ngày chưa mở đặt món, giữ nguyên các món đã xếp.
-- **BR-29.11**: Điền cùng một món vào hai dòng của một nhóm có lựa chọn trong cùng ngày thì hệ thống cảnh báo nhưng không chặn, vì nhân viên sẽ phải chọn giữa hai món giống nhau (Q-73).
-- **BR-29.12**: Khởi tạo thực đơn tuần: hệ thống chép ca và thực đơn phục vụ từ khung; với từng ngày lấy cơ cấu suất của gói theo phiên bản bảng giá áp dụng ngày đó; điền món mặc định của thực đơn phục vụ (UC-27).
+- BR-29.1: Chỉ khởi tạo cho hợp đồng đã được doanh nghiệp xác nhận (`CONFIRMED`, `ACTIVE` hoặc `TERMINATING`) và cho các ngày trong thời hạn hợp đồng; với hợp đồng `TERMINATING`, thời hạn tính tới ngày chấm dứt (Q-09, Q-67, Q-69). Tuần tính từ Thứ Hai đến Chủ Nhật; mỗi hợp đồng có 1 thực đơn tuần cho mỗi tuần (G-14).
+- BR-29.2: Cơ cấu suất của từng ngày lấy theo phiên bản bảng giá áp dụng vào ngày phục vụ. NCC chỉ điền hoặc đổi món, không thêm hay bớt dòng (Q-21, Q-53).
+- BR-29.3: Chỉ chọn được món `ACTIVE` thuộc nhóm món của dòng (Q-58).
+- BR-29.4: Chỉ công bố được khi mọi ô đều có món. Hạn công bố là 17:00 Thứ Sáu tuần trước; lúc đó, nếu thực đơn tuần chưa công bố, hệ thống tự gửi email nhắc NCC và báo cho Admin doanh nghiệp (Q-12).
+- BR-29.5: Nhân viên chỉ thấy thực đơn đã công bố.
+- BR-29.6: Sau khi công bố, món sửa tự do được cho các ngày chưa tới giờ mở đặt món. Từ giờ mở đặt món, món của ngày đó không đổi được; đổi món đột xuất (UC-30) thuộc giai đoạn 2.
+- BR-29.7: Chép món sang thực đơn tuần của hợp đồng khác (Q-38) thuộc giai đoạn 2 (ADR-006). Giai đoạn 1 điền thực đơn riêng cho từng hợp đồng.
+- BR-29.8: Khi phiên bản bảng giá đổi cơ cấu có hiệu lực, hệ thống tự cập nhật cơ cấu cho các ngày chưa mở đặt món: các dòng được khớp theo cặp (mã gói, cơ cấu món): món ở dòng còn tồn tại được giữ, dòng mới để trống, dòng bị bỏ thì biến mất (Q-53, Q-58).
+- BR-29.9: Tới giờ mở đặt món mà còn ô trống thì ca vẫn mở. Ô trống lấy món mặc định của thực đơn phục vụ; nếu không có thì dòng bị ẩn; ở mọi nhóm món, số lượng chọn trong ngày là số nhỏ hơn giữa n và số món còn lại, bằng số món còn lại thì đi kèm; giá không đổi. Hệ thống tự làm việc này tại giờ mở đặt món, ghi lịch sử và thông báo cho NCC và Admin doanh nghiệp (vd "Suất thường 02/11 thiếu 1 món: Tráng miệng 3") (Q-55, Q-74).
+- BR-29.10: "Cập nhật cấu hình mới nhất" đồng bộ ca và thực đơn phục vụ từ khung cho các ngày chưa mở đặt món, giữ nguyên các món đã xếp.
+- BR-29.11: Điền cùng một món vào hai dòng của một nhóm có lựa chọn trong cùng ngày thì hệ thống cảnh báo nhưng không chặn, vì nhân viên sẽ phải chọn giữa hai món giống nhau (Q-73).
+- BR-29.12: Khởi tạo thực đơn tuần: hệ thống chép ca và thực đơn phục vụ từ khung; với từng ngày lấy cơ cấu suất của gói theo phiên bản bảng giá áp dụng ngày đó; điền món mặc định của thực đơn phục vụ (UC-27).
 
 **Đặc tả use case**
 
-| Use case: UC-29 Lập & công bố thực đơn tuần | |
+| Use case: UC-29 Lập và công bố thực đơn tuần | |
 |---|---|
-| **Mô tả:** | Chức năng "Lập & công bố thực đơn tuần" cho phép NCC khởi tạo thực đơn của một tuần cho một hợp đồng theo đúng cơ cấu suất đã xác nhận, điền món từ ngân hàng món và công bố để nhân viên đặt món. |
+| **Mô tả:** | Chức năng "Lập và công bố thực đơn tuần" cho phép NCC khởi tạo thực đơn của một tuần cho một hợp đồng theo đúng cơ cấu suất đã xác nhận, điền món từ ngân hàng món và công bố để nhân viên đặt món. |
 | **Actor:** | NCC |
-| **Tiền điều kiện:** | Người dùng đã đăng nhập (UC-03) với vai trò NCC.<br>Hợp đồng DN–NCC đã được xác nhận (Chờ hiệu lực, Hiệu lực hoặc Sắp chấm dứt). |
+| **Tiền điều kiện:** | Người dùng đã đăng nhập (UC-03) với vai trò NCC.<br>Hợp đồng giữa doanh nghiệp và NCC đã được xác nhận (Chờ hiệu lực, Hiệu lực hoặc Sắp chấm dứt). |
 | **Hậu điều kiện:** | Thực đơn tuần ở trạng thái `PUBLISHED`; nhân viên của doanh nghiệp xem được và đặt món khi ca mở. Tới giờ mở đặt món, ô còn trống được hệ thống tự lấp theo BR-29.9. |
 | **Luồng sự kiện chính (Basic flows)** | |
 | **NCC** | **Hệ thống** |
-| 1. NCC chọn hợp đồng và tuần (vd Tuần 44, 26/10 – 01/11/2026), bấm "Khởi tạo thực đơn tuần". | 2. Hệ thống kiểm tra tuần và khung thực đơn, khởi tạo thực đơn tuần ở trạng thái `DRAFT` (BR-29.12). |
+| 1. NCC chọn hợp đồng và tuần (vd Tuần 44, từ 26/10 đến 01/11/2026), bấm "Khởi tạo thực đơn tuần". | 2. Hệ thống kiểm tra tuần và khung thực đơn, khởi tạo thực đơn tuần ở trạng thái `DRAFT` (BR-29.12). |
 | | 3. Hệ thống hiển thị lưới tuần: mỗi ngày chỉ có các thực đơn phục vụ áp dụng cho ngày đó, chia theo phần, nhóm món và cơ cấu món; các ô còn trống được đánh dấu. |
 | 4. NCC chọn một ô và chọn món. | 5. Hệ thống chỉ liệt kê món `ACTIVE` thuộc nhóm món của dòng, rồi lưu món vào ô. |
 | 6. NCC điền hết các ô còn trống và bấm "Công bố". | 7. Hệ thống kiểm tra mọi ô đều có món, chuyển thực đơn tuần sang `PUBLISHED`, thông báo cho Admin doanh nghiệp và nhân viên: "Thực đơn tuần <số tuần> của <tên NCC> đã được công bố." |
@@ -1159,7 +1159,7 @@ Thông báo: người nhận của từng sự kiện theo bảng sự kiện th
 
 #### UC-32 Đặt món
 
-> Module `order` · Liên quan: UC-04, UC-21, UC-29, UC-34 · Q-11, Q-23, Q-46, Q-58, Q-62, Q-67, Q-74 · NFR-04, NFR-07
+> Module `order`. Liên quan: UC-04, UC-21, UC-29, UC-34; Q-11, Q-23, Q-46, Q-58, Q-62, Q-67, Q-74; NFR-04, NFR-07.
 
 **Quy trình đặt món**
 
@@ -1171,18 +1171,18 @@ Thông báo: người nhận của từng sự kiện theo bảng sự kiện th
 
 **Quy tắc nghiệp vụ**
 
-- **BR-32.1**: Nhân viên thấy thực đơn đã công bố của mọi NCC có hợp đồng đã được xác nhận (`CONFIRMED`, `ACTIVE`, `TERMINATING`) với doanh nghiệp, và chỉ đặt được cho ngày phục vụ nằm trong thời hạn hợp đồng (Q-23, Q-67). Mỗi thực đơn ghi rõ "Giao tại: …" để nhân viên tự chọn nơi ăn.
-- **BR-32.2**: Nhân viên không thấy giá, chỉ thấy tên gói (Q-46).
-- **BR-32.3**: Chỉ đặt, đổi, hủy được trong thời gian ca mở: từ giờ mở tới giờ đóng đặt món. Thời điểm được kiểm tra phía server theo giờ server; yêu cầu tới sau giờ đóng bị từ chối dù giao diện chưa kịp khóa (NFR-07).
-- **BR-32.4**: Mỗi nhân viên được đặt tối đa 1 suất cho mỗi loại bữa mỗi ngày, tính chung cho mọi NCC (Q-23).
-- **BR-32.5**: Lựa chọn phải đúng cơ cấu (Q-11, Q-58, Q-74): với mỗi nhóm món có số lượng chọn n nhỏ hơn số cơ cấu món, kể cả nhóm Món phụ, nhân viên chọn từ 1 tới n món; các nhóm còn lại tự động đi kèm. Còn nhóm có lựa chọn chưa chọn món nào, hoặc chọn quá n món, thì không đặt được. Lượt đặt lưu gói, phần và mọi món đã chọn.
-- **BR-32.6**: Mỗi lần đặt cho một ngày; đặt nhiều ngày một lần (Q-49) thuộc giai đoạn 2 (ADR-006).
-- **BR-32.7**: Ngày không có thực đơn phục vụ nào áp dụng thì ca không mở đặt món. Khai báo ngày không phục vụ và ngày đặc biệt (UC-30) thuộc giai đoạn 2.
-- **BR-32.8**: Không đặt thì không có suất; hệ thống không tự đặt thay.
-- **BR-32.9**: Đặt hộ (UC-33) thuộc giai đoạn 2; ở giai đoạn 1 nhân viên tự đặt.
-- **BR-32.10**: Mã QR nhận suất (UC-40, Q-51) thuộc giai đoạn 2.
-- **BR-32.11**: Màn hình thực đơn và đặt món phản hồi trong 2 giây khi có ít nhất 100 người dùng đồng thời (NFR-04).
-- **BR-32.12**: Khi hợp đồng bị hủy (`CANCELLED`) hoặc chuyển `TERMINATED`, lượt đặt `PLACED` của các ngày ngoài thời hạn bị hủy và nhân viên nhận thông báo (UC-21, Q-68, Q-69). Nhân viên còn mã NV tạm (vd `ADMIN-01`) vẫn đặt món được (Q-62).
+- BR-32.1: Nhân viên thấy thực đơn đã công bố của mọi NCC có hợp đồng đã được xác nhận (`CONFIRMED`, `ACTIVE`, `TERMINATING`) với doanh nghiệp, và chỉ đặt được cho ngày phục vụ nằm trong thời hạn hợp đồng (Q-23, Q-67). Mỗi thực đơn ghi rõ "Giao tại: …" để nhân viên tự chọn nơi ăn.
+- BR-32.2: Nhân viên không thấy giá, chỉ thấy tên gói (Q-46).
+- BR-32.3: Chỉ đặt, đổi, hủy được trong thời gian ca mở: từ giờ mở tới giờ đóng đặt món. Thời điểm được kiểm tra phía server theo giờ server; yêu cầu tới sau giờ đóng bị từ chối dù giao diện chưa kịp khóa (NFR-07).
+- BR-32.4: Mỗi nhân viên được đặt tối đa 1 suất cho mỗi loại bữa mỗi ngày, tính chung cho mọi NCC (Q-23).
+- BR-32.5: Lựa chọn phải đúng cơ cấu (Q-11, Q-58, Q-74): với mỗi nhóm món có số lượng chọn n nhỏ hơn số cơ cấu món, kể cả nhóm Món phụ, nhân viên chọn từ 1 tới n món; các nhóm còn lại tự động đi kèm. Còn nhóm có lựa chọn chưa chọn món nào, hoặc chọn quá n món, thì không đặt được. Lượt đặt lưu gói, phần và mọi món đã chọn.
+- BR-32.6: Mỗi lần đặt cho một ngày; đặt nhiều ngày một lần (Q-49) thuộc giai đoạn 2 (ADR-006).
+- BR-32.7: Ngày không có thực đơn phục vụ nào áp dụng thì ca không mở đặt món. Khai báo ngày không phục vụ và ngày đặc biệt (UC-30) thuộc giai đoạn 2.
+- BR-32.8: Không đặt thì không có suất; hệ thống không tự đặt thay.
+- BR-32.9: Đặt hộ (UC-33) thuộc giai đoạn 2; ở giai đoạn 1 nhân viên tự đặt.
+- BR-32.10: Mã QR nhận suất (UC-40, Q-51) thuộc giai đoạn 2.
+- BR-32.11: Màn hình thực đơn và đặt món phản hồi trong 2 giây khi có ít nhất 100 người dùng đồng thời (NFR-04).
+- BR-32.12: Khi hợp đồng bị hủy (`CANCELLED`) hoặc chuyển `TERMINATED`, lượt đặt `PLACED` của các ngày ngoài thời hạn bị hủy và nhân viên nhận thông báo (UC-21, Q-68, Q-69). Nhân viên còn mã NV tạm (vd `ADMIN-01`) vẫn đặt món được (Q-62).
 
 **Đặc tả use case**
 
@@ -1190,14 +1190,14 @@ Thông báo: người nhận của từng sự kiện theo bảng sự kiện th
 |---|---|
 | **Mô tả:** | Chức năng "Đặt món" cho phép nhân viên xem thực đơn đã công bố và tự đặt suất ăn của mình cho từng ca trong thời gian ca mở, đúng theo cơ cấu suất của gói; đổi hoặc hủy lượt đặt trước giờ đóng ca. |
 | **Actor:** | Nhân viên doanh nghiệp (Admin doanh nghiệp kế thừa, vì Admin đồng thời là nhân viên) |
-| **Tiền điều kiện:** | Người dùng đã đăng nhập (UC-03) với vai trò Nhân viên doanh nghiệp.<br>Ngày phục vụ nằm trong thời hạn hợp đồng DN–NCC (Q-09, Q-67). |
+| **Tiền điều kiện:** | Người dùng đã đăng nhập (UC-03) với vai trò Nhân viên doanh nghiệp.<br>Ngày phục vụ nằm trong thời hạn hợp đồng giữa doanh nghiệp và NCC (Q-09, Q-67). |
 | **Hậu điều kiện:** | Lượt đặt được lưu ở trạng thái `PLACED` (hoặc được cập nhật, hoặc chuyển `CANCELLED` nếu nhân viên hủy). |
 | **Luồng sự kiện chính (Basic flows)** | |
 | **Nhân viên** | **Hệ thống** |
 | 1. Nhân viên chọn "Thực đơn". | 2. Hệ thống hiển thị thực đơn đã công bố của tuần hiện tại theo ngày. Mỗi ca ghi tên NCC, "Giao tại: …", tình trạng ca (chưa mở, đang mở đến giờ đóng, đã đóng) và lượt đặt hiện có của nhân viên. |
 | 3. Nhân viên chọn một ngày và ca đang mở (vd Trưa Thứ Hai 26/10). | 4. Hệ thống hiển thị các gói (không kèm giá). Mỗi gói gồm các phần; mỗi nhóm có lựa chọn (món chính hay món phụ) hiển thị ô chọn (vd "Chọn 1 trong 2"), các nhóm đi kèm hiển thị danh sách món. |
-| 5. Nhân viên chọn gói, phần và từ 1 tới n món ở mỗi nhóm có lựa chọn (vd Suất thường – Phần mặn – Cá basa sốt cà), rồi bấm "Đặt món". | 6. Hệ thống kiểm tra ca còn mở, nhân viên chưa có suất cùng loại bữa trong ngày đó, và lựa chọn đúng cơ cấu (mỗi nhóm có lựa chọn từ 1 tới n món). |
-| | 7. Hệ thống lưu lượt đặt ở trạng thái `PLACED`, ghi người đặt là chính nhân viên, và thông báo: "Đã đặt <tên gói> – <tên phần> – <các món đã chọn> cho bữa <loại bữa> <thứ, ngày phục vụ>." |
+| 5. Nhân viên chọn gói, phần và từ 1 tới n món ở mỗi nhóm có lựa chọn (vd Suất thường, Phần mặn, Cá basa sốt cà), rồi bấm "Đặt món". | 6. Hệ thống kiểm tra ca còn mở, nhân viên chưa có suất cùng loại bữa trong ngày đó, và lựa chọn đúng cơ cấu (mỗi nhóm có lựa chọn từ 1 tới n món). |
+| | 7. Hệ thống lưu lượt đặt ở trạng thái `PLACED`, ghi người đặt là chính nhân viên, và thông báo: "Đã đặt <tên gói>, <tên phần>, <các món đã chọn> cho bữa <loại bữa> <thứ, ngày phục vụ>." |
 | **Luồng sự kiện thay thế (Alternative Flows)** | |
 | **Nhân viên** | **Hệ thống** |
 | 3a.1 Nhân viên chọn một lượt đặt `PLACED` của ca đang mở, đổi gói, phần hoặc món, rồi bấm "Lưu". | 3a.2 Hệ thống kiểm tra như bước 6 và cập nhật lượt đặt. Kết thúc use case. |
@@ -1218,7 +1218,7 @@ Thông báo: người nhận của từng sự kiện theo bảng sự kiện th
 
 #### UC-34 Chốt đơn
 
-> Module `order` · Liên quan: UC-26, UC-32, UC-37 · Q-18, Q-47, Q-58, Q-74 · NFR-06, NFR-07, NFR-08
+> Module `order`. Liên quan: UC-26, UC-32, UC-37; Q-18, Q-47, Q-58, Q-74; NFR-06, NFR-07, NFR-08.
 
 **Quy trình chốt đơn**
 
@@ -1229,13 +1229,13 @@ Thông báo: người nhận của từng sự kiện theo bảng sự kiện th
 
 **Quy tắc nghiệp vụ**
 
-- **BR-34.1**: Tác vụ chạy đúng giờ đóng theo giờ server, múi giờ Asia/Ho_Chi_Minh. Tác vụ chạy lại không tạo trùng đơn, và tự chạy bù khi server khởi động lại (NFR-06, NFR-07, NFR-08).
-- **BR-34.2**: Mỗi hợp đồng, mỗi ca, mỗi ngày phục vụ có tối đa 1 đơn thường (`REGULAR`). Doanh nghiệp có nhiều NCC thì mỗi NCC có đơn riêng.
-- **BR-34.3**: Đơn giá của từng gói lấy theo phiên bản bảng giá áp dụng vào ngày phục vụ và được lưu cố định vào đơn. Bảng giá đổi sau đó không ảnh hưởng tới đơn đã chốt (Q-18).
-- **BR-34.4**: Ca không có ai đặt thì không tạo đơn, chỉ gửi thông báo "Ca <loại bữa> <ngày phục vụ>: 0 suất" (vd "Ca Trưa 26/10: 0 suất") cho NCC và doanh nghiệp (Q-47).
-- **BR-34.5**: Sau khi chốt, nút đặt món bị khóa. Đơn bổ sung sau khi chốt (UC-36) thuộc giai đoạn 2.
-- **BR-34.6**: Đơn ghi số suất theo gói và phần, kèm số phần theo từng món thuộc nhóm có lựa chọn, kể cả món phụ (một suất chọn nhiều món được tính một phần cho mỗi món; món thuộc nhóm đi kèm có số phần bằng số suất của phần; Q-58, Q-74), bản sao địa chỉ giao hàng và giờ giao dự kiến. Đơn là đầu vào của phiếu giao nhận (UC-37); phiếu tổng hợp (UC-35) và danh sách phát suất (UC-40) thuộc giai đoạn 2.
-- **BR-34.7**: Lỗi khi tạo đơn của một ca thì hệ thống hủy toàn bộ thao tác của ca đó (không để đơn dở dang), giữ khóa đặt món, ghi nhật ký lỗi và chạy lại ở lần quét kế tiếp (G-23).
+- BR-34.1: Tác vụ chạy đúng giờ đóng theo giờ server, múi giờ Asia/Ho_Chi_Minh. Tác vụ chạy lại không tạo trùng đơn, và tự chạy bù khi server khởi động lại (NFR-06, NFR-07, NFR-08).
+- BR-34.2: Mỗi hợp đồng, mỗi ca, mỗi ngày phục vụ có tối đa 1 đơn thường (`REGULAR`). Doanh nghiệp có nhiều NCC thì mỗi NCC có đơn riêng.
+- BR-34.3: Đơn giá của từng gói lấy theo phiên bản bảng giá áp dụng vào ngày phục vụ và được lưu cố định vào đơn. Bảng giá đổi sau đó không ảnh hưởng tới đơn đã chốt (Q-18).
+- BR-34.4: Ca không có ai đặt thì không tạo đơn, chỉ gửi thông báo "Ca <loại bữa> <ngày phục vụ>: 0 suất" (vd "Ca Trưa 26/10: 0 suất") cho NCC và doanh nghiệp (Q-47).
+- BR-34.5: Sau khi chốt, nút đặt món bị khóa. Đơn bổ sung sau khi chốt (UC-36) thuộc giai đoạn 2.
+- BR-34.6: Đơn ghi số suất theo gói và phần, kèm số phần theo từng món thuộc nhóm có lựa chọn, kể cả món phụ (một suất chọn nhiều món được tính một phần cho mỗi món; món thuộc nhóm đi kèm có số phần bằng số suất của phần; Q-58, Q-74), bản sao địa chỉ giao hàng và giờ giao dự kiến. Đơn là đầu vào của phiếu giao nhận (UC-37); phiếu tổng hợp (UC-35) và danh sách phát suất (UC-40) thuộc giai đoạn 2.
+- BR-34.7: Lỗi khi tạo đơn của một ca thì hệ thống hủy toàn bộ thao tác của ca đó (không để đơn dở dang), giữ khóa đặt món, ghi nhật ký lỗi và chạy lại ở lần quét kế tiếp (G-23).
 
 **Đặc tả use case**
 
@@ -1243,7 +1243,7 @@ Thông báo: người nhận của từng sự kiện theo bảng sự kiện th
 |---|---|
 | **Mô tả:** | Chức năng "Chốt đơn" tự động khóa đặt món vào giờ đóng ca, gom các lượt đặt của từng hợp đồng thành đơn hàng và cố định đơn giá, để NCC chuẩn bị và giao hàng. |
 | **Actor:** | Bộ hẹn giờ («system») |
-| **Tiền điều kiện:** | Đã tới giờ đóng đặt món của một ca thuộc hợp đồng đang **Hiệu lực** hoặc **Sắp chấm dứt**, cho ngày phục vụ trong thời hạn hợp đồng.<br>Ca của ngày đó chưa được chốt. |
+| **Tiền điều kiện:** | Đã tới giờ đóng đặt món của một ca thuộc hợp đồng đang Hiệu lực hoặc Sắp chấm dứt, cho ngày phục vụ trong thời hạn hợp đồng.<br>Ca của ngày đó chưa được chốt. |
 | **Hậu điều kiện:** | Các lượt đặt chuyển sang `LOCKED`; mỗi hợp đồng có lượt đặt có 1 đơn `REGULAR` ở trạng thái `CLOSED`; NCC và doanh nghiệp nhận được thông báo. |
 | **Luồng sự kiện chính (Basic flows)** | |
 | **Bộ hẹn giờ** | **Hệ thống** |
@@ -1267,7 +1267,7 @@ Thông báo: người nhận của từng sự kiện theo bảng sự kiện th
 
 #### UC-37 Giao hàng
 
-> Module `order` · Liên quan: UC-22, UC-34, UC-38 · Q-14, Q-24, Q-40
+> Module `order`. Liên quan: UC-22, UC-34, UC-38; Q-14, Q-24, Q-40.
 
 **Quy trình giao hàng**
 
@@ -1279,14 +1279,14 @@ Thông báo: người nhận của từng sự kiện theo bảng sự kiện th
 
 **Quy tắc nghiệp vụ**
 
-- **BR-37.1**: Mỗi đơn có một phiếu giao nhận, ghi số suất theo gói và phần, bản sao địa chỉ giao hàng, người nhận và ghi chú giao hàng.
-- **BR-37.2**: Chỉ Xuất giao được đơn `CLOSED`; chỉ bấm Đã giao được đơn `DELIVERING`. Khi bấm Đã giao, hệ thống ghi giờ giao thực tế, làm căn cứ đối chiếu giờ giao với giờ giao dự kiến (Q-40).
-- **BR-37.3**: Hủy phục vụ đột xuất (UC-31, Q-37) thuộc giai đoạn 2.
-- **BR-37.4**: Chu kỳ Ngày: doanh nghiệp thanh toán sau khi đơn `COMPLETED` và trước khi người giao hàng bàn giao. Chu kỳ Tuần, Tháng, Quý: bàn giao ngay sau khi doanh nghiệp xác nhận số thực nhận (Q-24).
-- **BR-37.5**: NCC chỉ đánh dấu Hoàn thành được đơn `DELIVERED` khi đã qua 2 giờ kể từ giờ giao thực tế. Số suất chấp nhận khi đó bằng số suất đã giao. Doanh nghiệp nhận thông báo (Q-14). Khiếu nại trong 24 giờ (UC-39) thuộc giai đoạn 2.
-- **BR-37.6**: Màn hình phiếu giao nhận dùng tốt trên điện thoại.
-- **BR-37.7**: Với hợp đồng chu kỳ Ngày, sau khi doanh nghiệp xác nhận nhận hàng, phiếu giao nhận hiển thị "Chờ doanh nghiệp thanh toán trước khi bàn giao" cho tới khi NCC ghi nhận đã thu (UC-22) (Q-24, G-24).
-- **BR-37.8**: Danh sách phiếu giao nhận hôm nay gồm các đơn `CLOSED`, `DELIVERING` và `DELIVERED` chưa hoàn thành, để người giao hàng mở lại phiếu sau khi Xuất giao.
+- BR-37.1: Mỗi đơn có một phiếu giao nhận, ghi số suất theo gói và phần, bản sao địa chỉ giao hàng, người nhận và ghi chú giao hàng.
+- BR-37.2: Chỉ Xuất giao được đơn `CLOSED`; chỉ bấm Đã giao được đơn `DELIVERING`. Khi bấm Đã giao, hệ thống ghi giờ giao thực tế, làm căn cứ đối chiếu giờ giao với giờ giao dự kiến (Q-40).
+- BR-37.3: Hủy phục vụ đột xuất (UC-31, Q-37) thuộc giai đoạn 2.
+- BR-37.4: Chu kỳ Ngày: doanh nghiệp thanh toán sau khi đơn `COMPLETED` và trước khi người giao hàng bàn giao. Chu kỳ Tuần, Tháng, Quý: bàn giao ngay sau khi doanh nghiệp xác nhận số thực nhận (Q-24).
+- BR-37.5: NCC chỉ đánh dấu Hoàn thành được đơn `DELIVERED` khi đã qua 2 giờ kể từ giờ giao thực tế. Số suất chấp nhận khi đó bằng số suất đã giao. Doanh nghiệp nhận thông báo (Q-14). Khiếu nại trong 24 giờ (UC-39) thuộc giai đoạn 2.
+- BR-37.6: Màn hình phiếu giao nhận dùng tốt trên điện thoại.
+- BR-37.7: Với hợp đồng chu kỳ Ngày, sau khi doanh nghiệp xác nhận nhận hàng, phiếu giao nhận hiển thị "Chờ doanh nghiệp thanh toán trước khi bàn giao" cho tới khi NCC ghi nhận đã thu (UC-22) (Q-24, G-24).
+- BR-37.8: Danh sách phiếu giao nhận hôm nay gồm các đơn `CLOSED`, `DELIVERING` và `DELIVERED` chưa hoàn thành, để người giao hàng mở lại phiếu sau khi Xuất giao.
 
 **Đặc tả use case**
 
@@ -1294,7 +1294,7 @@ Thông báo: người nhận của từng sự kiện theo bảng sự kiện th
 |---|---|
 | **Mô tả:** | Chức năng "Giao hàng" cho phép NCC (người giao hàng) cập nhật trạng thái giao của đơn (Xuất giao, Đã giao) trên phiếu giao nhận, và cho phép NCC đánh dấu hoàn thành khi doanh nghiệp quên xác nhận nhận hàng. |
 | **Actor:** | NCC |
-| **Tiền điều kiện:** | Người dùng đã đăng nhập (UC-03) với vai trò NCC.<br>Ngày phục vụ nằm trong thời hạn hợp đồng DN–NCC (Q-09, Q-67).<br>Có đơn đã chốt của ngày phục vụ hôm nay (UC-34). |
+| **Tiền điều kiện:** | Người dùng đã đăng nhập (UC-03) với vai trò NCC.<br>Ngày phục vụ nằm trong thời hạn hợp đồng giữa doanh nghiệp và NCC (Q-09, Q-67).<br>Có đơn đã chốt của ngày phục vụ hôm nay (UC-34). |
 | **Hậu điều kiện:** | Đơn chuyển sang `DELIVERED` kèm giờ giao thực tế; hoặc chuyển `COMPLETED` khi NCC đánh dấu Hoàn thành. Admin doanh nghiệp nhận được thông báo. |
 | **Luồng sự kiện chính (Basic flows)** | |
 | **NCC** | **Hệ thống** |
@@ -1319,7 +1319,7 @@ Thông báo: người nhận của từng sự kiện theo bảng sự kiện th
 
 #### UC-38 Xác nhận nhận hàng
 
-> Module `order` · Liên quan: UC-22, UC-37 · Q-14, Q-17, Q-54
+> Module `order`. Liên quan: UC-22, UC-37; Q-14, Q-17, Q-54.
 
 **Quy trình nhận hàng**
 
@@ -1331,12 +1331,12 @@ Thông báo: người nhận của từng sự kiện theo bảng sự kiện th
 
 **Quy tắc nghiệp vụ**
 
-- **BR-38.1**: Admin doanh nghiệp là người xác nhận nhận hàng; không có vai trò người nhận hàng riêng (Q-17).
-- **BR-38.2**: Chỉ xác nhận được đơn ở trạng thái `DELIVERED`.
-- **BR-38.3**: Số suất thực nhận của từng gói và phần không vượt số suất đã giao. Nếu nhỏ hơn thì bắt buộc ghi lý do (G-16).
-- **BR-38.4**: Khi đơn `COMPLETED`, giá trị đơn bằng số suất chấp nhận nhân đơn giá đã lưu khi chốt.
-- **BR-38.5**: Khiếu nại trong 24 giờ sau khi đơn hoàn thành (UC-39, Q-30) thuộc giai đoạn 2; ở giai đoạn 1 số suất chốt một lần khi nhận hàng.
-- **BR-38.6**: Với chu kỳ Ngày, bảng kê của đơn được tạo ngay khi đơn `COMPLETED`, và doanh nghiệp thanh toán trước khi người giao hàng bàn giao (Q-54, UC-22).
+- BR-38.1: Admin doanh nghiệp là người xác nhận nhận hàng; không có vai trò người nhận hàng riêng (Q-17).
+- BR-38.2: Chỉ xác nhận được đơn ở trạng thái `DELIVERED`.
+- BR-38.3: Số suất thực nhận của từng gói và phần không vượt số suất đã giao. Nếu nhỏ hơn thì bắt buộc ghi lý do (G-16).
+- BR-38.4: Khi đơn `COMPLETED`, giá trị đơn bằng số suất chấp nhận nhân đơn giá đã lưu khi chốt.
+- BR-38.5: Khiếu nại trong 24 giờ sau khi đơn hoàn thành (UC-39, Q-30) thuộc giai đoạn 2; ở giai đoạn 1 số suất chốt một lần khi nhận hàng.
+- BR-38.6: Với chu kỳ Ngày, bảng kê của đơn được tạo ngay khi đơn `COMPLETED`, và doanh nghiệp thanh toán trước khi người giao hàng bàn giao (Q-54, UC-22).
 
 **Đặc tả use case**
 
@@ -1344,7 +1344,7 @@ Thông báo: người nhận của từng sự kiện theo bảng sự kiện th
 |---|---|
 | **Mô tả:** | Chức năng "Xác nhận nhận hàng" cho phép doanh nghiệp xác nhận số suất thực tế nhận được của một đơn đã giao, làm căn cứ tính tiền. |
 | **Actor:** | Admin doanh nghiệp |
-| **Tiền điều kiện:** | Người dùng đã đăng nhập (UC-03) với vai trò Admin doanh nghiệp.<br>Ngày phục vụ nằm trong thời hạn hợp đồng DN–NCC (Q-09, Q-67). |
+| **Tiền điều kiện:** | Người dùng đã đăng nhập (UC-03) với vai trò Admin doanh nghiệp.<br>Ngày phục vụ nằm trong thời hạn hợp đồng giữa doanh nghiệp và NCC (Q-09, Q-67). |
 | **Hậu điều kiện:** | Đơn chuyển sang `COMPLETED` với số suất chấp nhận; giá trị đơn được tính; NCC nhận được thông báo. |
 | **Luồng sự kiện chính (Basic flows)** | |
 | **Admin doanh nghiệp** | **Hệ thống** |
@@ -1368,9 +1368,9 @@ Thông báo: người nhận của từng sự kiện theo bảng sự kiện th
 
 ### 3.7. Thanh toán
 
-#### UC-22 Đối soát bảng kê & ghi nhận thanh toán
+#### UC-22 Đối soát bảng kê và ghi nhận thanh toán
 
-> Module `payment` · Liên quan: UC-18, UC-21, UC-37, UC-38 · Q-03, Q-24, Q-54, Q-70 · NFR-06
+> Module `payment`. Liên quan: UC-18, UC-21, UC-37, UC-38; Q-03, Q-24, Q-54, Q-70; NFR-06.
 
 **Quy trình đối soát và thanh toán**
 
@@ -1382,28 +1382,28 @@ Thông báo: người nhận của từng sự kiện theo bảng sự kiện th
 
 **Quy tắc nghiệp vụ**
 
-- **BR-22.1**: Kỳ thanh toán theo chu kỳ trong hợp đồng. Thời điểm tạo bảng kê: chu kỳ Ngày tạo khi đơn chuyển `COMPLETED` (bất kể ai làm); chu kỳ Tuần tạo lúc 00:00 Thứ Ba tuần sau; chu kỳ Tháng tạo lúc 00:00 ngày 2 tháng sau; chu kỳ Quý tạo lúc 00:00 ngày 2 của quý sau (Q-36, Q-54).
-- **BR-22.2**: Với chu kỳ Tuần, Tháng, Quý, bảng kê gom các đơn `COMPLETED` của kỳ; đơn chưa hoàn thành được đưa vào bảng kê kỳ sau với ghi chú "đơn chuyển kỳ" (kỳ cuối của hợp đồng xem BR-22.10). Với chu kỳ Ngày, bảng kê tạo ngay cho từng đơn (BR-22.1). Đơn `CANCELLED` có số tính tiền và đơn `DISPUTED` thuộc giai đoạn 2.
-- **BR-22.3**: Kỳ đầu và kỳ cuối được cắt theo ngày bắt đầu và ngày phục vụ cuối của hợp đồng (ngày kết thúc, hoặc ngày chấm dứt nếu chấm dứt trước hạn).
-- **BR-22.4**: Bảng kê chỉ là bản tổng hợp, không cần doanh nghiệp xác nhận lại (Q-03), và đã tạo thì không bị sửa. Khoản điều chỉnh (Q-36) thuộc giai đoạn 2 (ADR-006).
-- **BR-22.5**: Hạn thanh toán bằng ngày cuối kỳ cộng số ngày theo hợp đồng. Chu kỳ Ngày thì trả khi nhận hàng (Q-24).
-- **BR-22.6**: Việc trả tiền diễn ra ngoài hệ thống; hệ thống chỉ tính tiền, đối soát và ghi nhận. Hóa đơn điện tử VAT nằm ngoài phạm vi giai đoạn 1.
-- **BR-22.7**: Một bảng kê thu được nhiều lần. Số tiền mỗi lần phải lớn hơn 0 và không vượt số còn phải thu (G-17). Thu đủ thì `PAID`, còn thiếu thì `PARTIALLY_PAID`.
-- **BR-22.8**: Quá hạn mà chưa thu đủ thì bảng kê bị đánh dấu `OVERDUE` và hệ thống gửi email nhắc doanh nghiệp.
-- **BR-22.9**: Kỳ không có đơn thì không tạo bảng kê (G-17). Tác vụ tạo bảng kê chạy lại không tạo trùng (NFR-06).
-- **BR-22.10**: Khi hợp đồng hết hạn hoặc chấm dứt, chu kỳ Tuần, Tháng, Quý tạo **bảng kê cuối** đúng lịch (00:00 ngày thứ hai sau ngày phục vụ cuối), gồm các đơn đã hoàn thành. Đơn hoàn thành sau thời điểm đó được gom vào một **bảng kê bổ sung** mang nhãn "Trễ", tạo khi đơn cuối cùng của hợp đồng hoàn thành; hạn thanh toán tính từ ngày tạo cộng số ngày theo hợp đồng. Nhãn "Trễ" không phải trạng thái thanh toán. Chu kỳ Ngày vẫn tạo bảng kê cho từng đơn (Q-70).
+- BR-22.1: Kỳ thanh toán theo chu kỳ trong hợp đồng. Thời điểm tạo bảng kê: chu kỳ Ngày tạo khi đơn chuyển `COMPLETED` (bất kể ai làm); chu kỳ Tuần tạo lúc 00:00 Thứ Ba tuần sau; chu kỳ Tháng tạo lúc 00:00 ngày 2 tháng sau; chu kỳ Quý tạo lúc 00:00 ngày 2 của quý sau (Q-36, Q-54).
+- BR-22.2: Với chu kỳ Tuần, Tháng, Quý, bảng kê gom các đơn `COMPLETED` của kỳ; đơn chưa hoàn thành được đưa vào bảng kê kỳ sau với ghi chú "đơn chuyển kỳ" (kỳ cuối của hợp đồng xem BR-22.10). Với chu kỳ Ngày, bảng kê tạo ngay cho từng đơn (BR-22.1). Đơn `CANCELLED` có số tính tiền và đơn `DISPUTED` thuộc giai đoạn 2.
+- BR-22.3: Kỳ đầu và kỳ cuối được cắt theo ngày bắt đầu và ngày phục vụ cuối của hợp đồng (ngày kết thúc, hoặc ngày chấm dứt nếu chấm dứt trước hạn).
+- BR-22.4: Bảng kê chỉ là bản tổng hợp, không cần doanh nghiệp xác nhận lại (Q-03), và đã tạo thì không bị sửa. Khoản điều chỉnh (Q-36) thuộc giai đoạn 2 (ADR-006).
+- BR-22.5: Hạn thanh toán bằng ngày cuối kỳ cộng số ngày theo hợp đồng. Chu kỳ Ngày thì trả khi nhận hàng (Q-24).
+- BR-22.6: Việc trả tiền diễn ra ngoài hệ thống; hệ thống chỉ tính tiền, đối soát và ghi nhận. Hóa đơn điện tử VAT nằm ngoài phạm vi giai đoạn 1.
+- BR-22.7: Một bảng kê thu được nhiều lần. Số tiền mỗi lần phải lớn hơn 0 và không vượt số còn phải thu (G-17). Thu đủ thì `PAID`, còn thiếu thì `PARTIALLY_PAID`.
+- BR-22.8: Quá hạn mà chưa thu đủ thì bảng kê bị đánh dấu `OVERDUE` và hệ thống gửi email nhắc doanh nghiệp.
+- BR-22.9: Kỳ không có đơn thì không tạo bảng kê (G-17). Tác vụ tạo bảng kê chạy lại không tạo trùng (NFR-06).
+- BR-22.10: Khi hợp đồng hết hạn hoặc chấm dứt, chu kỳ Tuần, Tháng, Quý tạo bảng kê cuối đúng lịch (00:00 ngày thứ hai sau ngày phục vụ cuối), gồm các đơn đã hoàn thành. Đơn hoàn thành sau thời điểm đó được gom vào một bảng kê bổ sung mang nhãn "Trễ", tạo khi đơn cuối cùng của hợp đồng hoàn thành; hạn thanh toán tính từ ngày tạo cộng số ngày theo hợp đồng. Nhãn "Trễ" không phải trạng thái thanh toán. Chu kỳ Ngày vẫn tạo bảng kê cho từng đơn (Q-70).
 
 **Đặc tả use case**
 
-| Use case: UC-22 Đối soát bảng kê & ghi nhận thanh toán | |
+| Use case: UC-22 Đối soát bảng kê và ghi nhận thanh toán | |
 |---|---|
-| **Mô tả:** | Chức năng "Đối soát bảng kê & ghi nhận thanh toán" tự động tổng hợp giá trị các đơn đã hoàn thành theo kỳ thanh toán của hợp đồng thành bảng kê, cho phép NCC ghi nhận các lần thu, và cho phép hai bên theo dõi, đối soát việc thanh toán. |
+| **Mô tả:** | Chức năng "Đối soát bảng kê và ghi nhận thanh toán" tự động tổng hợp giá trị các đơn đã hoàn thành theo kỳ thanh toán của hợp đồng thành bảng kê, cho phép NCC ghi nhận các lần thu, và cho phép hai bên theo dõi, đối soát việc thanh toán. |
 | **Actor:** | Bộ hẹn giờ («system»), NCC, Admin doanh nghiệp |
 | **Tiền điều kiện:** | Người dùng thao tác (NCC, Admin doanh nghiệp) đã đăng nhập (UC-03); các bước do Bộ hẹn giờ kích hoạt không cần đăng nhập. |
 | **Hậu điều kiện:** | Luồng chính: bảng kê được tạo ở `UNPAID` và gửi cho hai bên; lần thu được ghi nhận và bảng kê chuyển `PAID` hoặc `PARTIALLY_PAID`. Luồng 4a: chứng từ của doanh nghiệp được lưu và NCC nhận thông báo. Luồng 1d: bảng kê quá hạn được đánh dấu `OVERDUE` và doanh nghiệp nhận email nhắc. |
 | **Luồng sự kiện chính (Basic flows)** | |
 | **Tác nhân** | **Hệ thống** |
-| 1. Bộ hẹn giờ kích hoạt tác vụ lập bảng kê (vd 00:00 ngày 02/11/2026). | 2. Hệ thống xác định các hợp đồng có kỳ thanh toán vừa kết thúc theo chu kỳ (BR-22.1) (vd hợp đồng A–F chu kỳ Tháng, kỳ 12/10 – 31/10). |
+| 1. Bộ hẹn giờ kích hoạt tác vụ lập bảng kê (vd 00:00 ngày 02/11/2026). | 2. Hệ thống xác định các hợp đồng có kỳ thanh toán vừa kết thúc theo chu kỳ (BR-22.1) (vd hợp đồng giữa A và F chu kỳ Tháng, kỳ từ 12/10 đến 31/10). |
 | | 3. Hệ thống gom các đơn `COMPLETED` của kỳ, tính tổng tiền (vd 49.891.000đ), tính hạn thanh toán (vd 10/11/2026), tạo bảng kê `UNPAID`, rồi gửi email và thông báo cho hai bên. |
 | 4. Sau khi nhận tiền ngoài hệ thống, NCC mở bảng kê, bấm "Ghi nhận đã thu", nhập số tiền, ngày, phương thức và mã giao dịch. | 5. Hệ thống kiểm tra số tiền, lưu lần thu, tính lại số còn phải thu, chuyển bảng kê sang `PAID` nếu đã thu đủ (hoặc `PARTIALLY_PAID` nếu còn thiếu) và thông báo cho Admin doanh nghiệp. |
 | **Luồng sự kiện thay thế (Alternative Flows)** | |
@@ -1435,7 +1435,7 @@ Nhãn "Trễ" của bảng kê bổ sung (Q-70) không phải trạng thái; b�
 
 #### UC-21 Kết thúc hợp đồng (hết hạn / chấm dứt)
 
-> Module `contract` · Liên quan: UC-13, UC-16, UC-18, UC-19, UC-22, UC-29, UC-32 · Q-04, Q-32, Q-66, Q-67, Q-68, Q-69, Q-70, Q-71, Q-73 · NFR-06, NFR-09 · Mức Should (ADR-006)
+> Module `contract`. Liên quan: UC-13, UC-16, UC-18, UC-19, UC-22, UC-29, UC-32; Q-04, Q-32, Q-66, Q-67, Q-68, Q-69, Q-70, Q-71, Q-73; NFR-06, NFR-09; Mức Should (ADR-006).
 
 **Quy trình kết thúc hợp đồng**
 
@@ -1447,18 +1447,18 @@ Nhãn "Trễ" của bảng kê bổ sung (Q-70) không phải trạng thái; b�
 
 **Quy tắc nghiệp vụ**
 
-- **BR-21.1**: 30 ngày trước ngày kết thúc, hệ thống gửi email nhắc hai bên; đây là nhắc nhở, không phải thời hạn bắt buộc. Hệ thống không tự gia hạn. Gia hạn bằng phụ lục (UC-20, Q-04) thuộc giai đoạn 2; giai đoạn 1 hai bên lập hợp đồng mới (UC-18).
-- **BR-21.2**: Từ 00:00 ngày sau ngày kết thúc, hợp đồng `ACTIVE` chuyển `EXPIRED`. Các tác vụ theo lịch chạy đúng giờ, chạy lại không tạo trùng và tự chạy bù khi server khởi động lại (NFR-06).
-- **BR-21.3**: Chấm dứt trước hạn có hai cách, cách nào cũng bắt buộc ghi lý do và ngày chấm dứt. **Thỏa thuận**: một bên đề xuất, bên kia xác nhận; bên kia từ chối thì hợp đồng tiếp tục, và bên đề xuất có thể chuyển sang chấm dứt đơn phương. **Đơn phương**: một bên gửi thông báo, không cần bên kia đồng ý; ngày chấm dứt không sớm hơn ngày thông báo cộng số ngày báo trước ghi trong hợp đồng.
-- **BR-21.4**: Ngày chấm dứt là ngày phục vụ cuối cùng; phải từ ngày mai trở đi và trước ngày kết thúc hợp đồng (Q-69). Đề xuất thỏa thuận chỉ xác nhận được khi ngày chấm dứt đề xuất vẫn thỏa điều kiện này (G-28).
-- **BR-21.5**: Mỗi hợp đồng có tối đa một yêu cầu chấm dứt đang mở: một thông báo đơn phương hoặc một đề xuất thỏa thuận. Bên kia chỉ gửi được yêu cầu khác khi yêu cầu đó đã được rút hoặc bị từ chối. Bên đề xuất thỏa thuận được rút đề xuất khi bên kia chưa phản hồi (Q-69).
-- **BR-21.6**: Từ lúc có ngày chấm dứt tới hết ngày đó, hợp đồng ở `TERMINATING`: vẫn hiệu lực và vận hành bình thường; các trang của hợp đồng hiện cảnh báo "Hợp đồng sẽ chấm dứt sau ngày …". Bên thông báo đơn phương được rút lại thông báo trước ngày chấm dứt; khi đó hợp đồng trở lại `ACTIVE` (Q-32).
-- **BR-21.7**: Từ 00:00 ngày sau ngày chấm dứt, hợp đồng chuyển `TERMINATED`. Khi hợp đồng `EXPIRED` hoặc `TERMINATED`: không khởi tạo được thực đơn tuần, không mở ca, không đặt món cho các ngày sau ngày phục vụ cuối; lượt đặt chưa chốt của những ngày đó bị hủy và nhân viên nhận thông báo; các đơn đã chốt vẫn giao nhận và thanh toán bình thường (Q-69).
-- **BR-21.8**: Bảng kê cuối tạo đúng lịch (00:00 ngày thứ hai sau ngày phục vụ cuối) gồm các đơn đã hoàn thành; đơn hoàn thành sau đó vào bảng kê bổ sung mang nhãn "Trễ" (UC-22, Q-70).
-- **BR-21.9**: Hợp đồng `CONFIRMED` (chờ hiệu lực) hủy được theo thỏa thuận: một bên đề xuất kèm lý do, bên kia xác nhận thì hợp đồng chuyển `CANCELLED`; bên kia từ chối thì hợp đồng giữ nguyên. Khung và thực đơn tuần đã lập cho hợp đồng không còn dùng; lượt đặt chưa chốt (nếu ca của ngày đầu đã mở) bị hủy và nhân viên nhận thông báo (Q-68, Q-73).
-- **BR-21.10**: Quan hệ hợp tác vẫn còn khi hợp đồng hết hạn hoặc chấm dứt; hai bên lập hợp đồng mới mà không cần kết nối lại. Hợp đồng mới lập và xác nhận được khi hợp đồng cũ còn hiệu lực, miễn thời hạn không giao nhau (Q-67).
-- **BR-21.11**: Mỗi bên kết thúc được quan hệ hợp tác khi giữa hai bên không còn hợp đồng chưa kết thúc (từ `DRAFT` tới `TERMINATING`). Quan hệ chuyển `ENDED`; bảng giá `PENDING` chuyển `CANCELLED`; lịch sử bảng giá, hợp đồng, đơn hàng và bảng kê giữ nguyên; bên kia nhận thông báo. Hợp tác lại bằng lời mời mới (UC-13) (Q-66).
-- **BR-21.12**: Mọi đề xuất, thông báo, xác nhận, từ chối, rút lại và chuyển trạng thái đều gửi thông báo theo bảng sự kiện (Q-71) và được ghi nhật ký (NFR-09). Chấm dứt do nền tảng vô hiệu hóa NCC (UC-08) thuộc giai đoạn 2.
+- BR-21.1: 30 ngày trước ngày kết thúc, hệ thống gửi email nhắc hai bên; đây là nhắc nhở, không phải thời hạn bắt buộc. Hệ thống không tự gia hạn. Gia hạn bằng phụ lục (UC-20, Q-04) thuộc giai đoạn 2; giai đoạn 1 hai bên lập hợp đồng mới (UC-18).
+- BR-21.2: Từ 00:00 ngày sau ngày kết thúc, hợp đồng `ACTIVE` chuyển `EXPIRED`. Các tác vụ theo lịch chạy đúng giờ, chạy lại không tạo trùng và tự chạy bù khi server khởi động lại (NFR-06).
+- BR-21.3: Chấm dứt trước hạn có hai cách, cách nào cũng bắt buộc ghi lý do và ngày chấm dứt. Thỏa thuận: một bên đề xuất, bên kia xác nhận; bên kia từ chối thì hợp đồng tiếp tục, và bên đề xuất có thể chuyển sang chấm dứt đơn phương. Đơn phương: một bên gửi thông báo, không cần bên kia đồng ý; ngày chấm dứt không sớm hơn ngày thông báo cộng số ngày báo trước ghi trong hợp đồng.
+- BR-21.4: Ngày chấm dứt là ngày phục vụ cuối cùng; phải từ ngày mai trở đi và trước ngày kết thúc hợp đồng (Q-69). Đề xuất thỏa thuận chỉ xác nhận được khi ngày chấm dứt đề xuất vẫn thỏa điều kiện này (G-28).
+- BR-21.5: Mỗi hợp đồng có tối đa một yêu cầu chấm dứt đang mở: một thông báo đơn phương hoặc một đề xuất thỏa thuận. Bên kia chỉ gửi được yêu cầu khác khi yêu cầu đó đã được rút hoặc bị từ chối. Bên đề xuất thỏa thuận được rút đề xuất khi bên kia chưa phản hồi (Q-69).
+- BR-21.6: Từ lúc có ngày chấm dứt tới hết ngày đó, hợp đồng ở `TERMINATING`: vẫn hiệu lực và vận hành bình thường; các trang của hợp đồng hiện cảnh báo "Hợp đồng sẽ chấm dứt sau ngày …". Bên thông báo đơn phương được rút lại thông báo trước ngày chấm dứt; khi đó hợp đồng trở lại `ACTIVE` (Q-32).
+- BR-21.7: Từ 00:00 ngày sau ngày chấm dứt, hợp đồng chuyển `TERMINATED`. Khi hợp đồng `EXPIRED` hoặc `TERMINATED`: không khởi tạo được thực đơn tuần, không mở ca, không đặt món cho các ngày sau ngày phục vụ cuối; lượt đặt chưa chốt của những ngày đó bị hủy và nhân viên nhận thông báo; các đơn đã chốt vẫn giao nhận và thanh toán bình thường (Q-69).
+- BR-21.8: Bảng kê cuối tạo đúng lịch (00:00 ngày thứ hai sau ngày phục vụ cuối) gồm các đơn đã hoàn thành; đơn hoàn thành sau đó vào bảng kê bổ sung mang nhãn "Trễ" (UC-22, Q-70).
+- BR-21.9: Hợp đồng `CONFIRMED` (chờ hiệu lực) hủy được theo thỏa thuận: một bên đề xuất kèm lý do, bên kia xác nhận thì hợp đồng chuyển `CANCELLED`; bên kia từ chối thì hợp đồng giữ nguyên. Khung và thực đơn tuần đã lập cho hợp đồng không còn dùng; lượt đặt chưa chốt (nếu ca của ngày đầu đã mở) bị hủy và nhân viên nhận thông báo (Q-68, Q-73).
+- BR-21.10: Quan hệ hợp tác vẫn còn khi hợp đồng hết hạn hoặc chấm dứt; hai bên lập hợp đồng mới mà không cần kết nối lại. Hợp đồng mới lập và xác nhận được khi hợp đồng cũ còn hiệu lực, miễn thời hạn không giao nhau (Q-67).
+- BR-21.11: Mỗi bên kết thúc được quan hệ hợp tác khi giữa hai bên không còn hợp đồng chưa kết thúc (từ `DRAFT` tới `TERMINATING`). Quan hệ chuyển `ENDED`; bảng giá `PENDING` chuyển `CANCELLED`; lịch sử bảng giá, hợp đồng, đơn hàng và bảng kê giữ nguyên; bên kia nhận thông báo. Hợp tác lại bằng lời mời mới (UC-13) (Q-66).
+- BR-21.12: Mọi đề xuất, thông báo, xác nhận, từ chối, rút lại và chuyển trạng thái đều gửi thông báo theo bảng sự kiện (Q-71) và được ghi nhật ký (NFR-09). Chấm dứt do nền tảng vô hiệu hóa NCC (UC-08) thuộc giai đoạn 2.
 
 **Đặc tả use case**
 
@@ -1466,7 +1466,7 @@ Nhãn "Trễ" của bảng kê bổ sung (Q-70) không phải trạng thái; b�
 |---|---|
 | **Mô tả:** | Chức năng "Kết thúc hợp đồng (hết hạn / chấm dứt)" cho phép doanh nghiệp và NCC chấm dứt hợp đồng trước hạn theo thỏa thuận hoặc đơn phương, hủy hợp đồng chưa có hiệu lực và kết thúc quan hệ hợp tác; đồng thời hệ thống tự nhắc và chuyển hợp đồng sang hết hạn hoặc đã chấm dứt đúng ngày. |
 | **Actor:** | Admin doanh nghiệp, NCC (bên gửi yêu cầu và bên còn lại); Bộ hẹn giờ («system») |
-| **Tiền điều kiện:** | Người dùng đã đăng nhập (UC-03) với vai trò Admin doanh nghiệp hoặc NCC; các luồng do Bộ hẹn giờ kích hoạt không cần đăng nhập.<br>Hợp đồng DN–NCC đang Hiệu lực hoặc Sắp chấm dứt; với luồng hủy: hợp đồng Chờ hiệu lực; với luồng kết thúc quan hệ: quan hệ hợp tác đang `ACTIVE`. |
+| **Tiền điều kiện:** | Người dùng đã đăng nhập (UC-03) với vai trò Admin doanh nghiệp hoặc NCC; các luồng do Bộ hẹn giờ kích hoạt không cần đăng nhập.<br>Hợp đồng giữa doanh nghiệp và NCC đang Hiệu lực hoặc Sắp chấm dứt; với luồng hủy: hợp đồng Chờ hiệu lực; với luồng kết thúc quan hệ: quan hệ hợp tác đang `ACTIVE`. |
 | **Hậu điều kiện:** | Hợp đồng chuyển `TERMINATING` rồi `TERMINATED`, hoặc `EXPIRED` khi hết hạn, hoặc `CANCELLED` khi hủy trước hiệu lực; hoặc quan hệ hợp tác chuyển `ENDED`. Lượt đặt chưa chốt của các ngày ngoài thời hạn bị hủy; các bên liên quan nhận thông báo. Yêu cầu bị từ chối hoặc được rút thì hợp đồng giữ trạng thái cũ. |
 | **Luồng sự kiện chính (Basic flows)** | |
 | **Tác nhân** | **Hệ thống** |

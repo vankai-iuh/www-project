@@ -14,7 +14,7 @@ Nền tảng kết nối **Doanh nghiệp** với **Nhà cung cấp suất ăn c
 
 | Tác nhân | Vai trò chính |
 |---|---|
-| Khách (Guest) | Tìm kiếm & xem hồ sơ NCC công khai, đăng ký tài khoản |
+| Khách (Guest) | Tìm kiếm và xem hồ sơ NCC công khai, đăng ký tài khoản |
 | Doanh nghiệp (Admin DN) | Đăng ký tài khoản công ty, tìm NCC, gửi lời mời hợp tác, xác nhận bảng giá & hợp đồng, tạo tài khoản nhân viên (từng người), nhận món & thanh toán, chấm dứt hợp đồng |
 | Nhân viên doanh nghiệp | Xem thực đơn, tự đặt suất ăn trong thời gian mở ca (phải có email) |
 | Nhà cung cấp (NCC) | **Một tài khoản Admin NCC** làm mọi chức năng: hồ sơ, ngân hàng món, gói suất, bảng giá, hợp đồng (PDF + email), ca, thực đơn tuần, giao món, ghi nhận thanh toán |
@@ -55,7 +55,7 @@ analysis/            Giai đoạn 1: thu thập & đặc tả yêu cầu
   scenario-narrative.md  Cùng kịch bản viết dạng văn xuôi liền mạch (cho báo cáo 3.1, người mới)
   use-cases.md       [chính] Danh sách UC + module + phụ trách + trạng thái (ma trận truy vết)
   uc/uc-specs.md     [chính] Đặc tả gộp 26 UC giai đoạn 1 (nguồn báo cáo 3.3.2); khung từng UC: uc/_template.md
-  uc/writing-rules.md  Quy tắc viết đặc tả UC (bắt buộc đọc trước khi viết)
+  uc/writing-rules.md  Quy tắc viết cho mọi tài liệu (WR-xx, KT-xx) và riêng đặc tả UC (bắt buộc đọc trước khi viết)
   use-case-diagram.md  Mô tả sơ đồ Use Case; ảnh + script sinh sơ đồ trong use-case-diagrams/
   glossary.md        Thuật ngữ ↔ tên trong code (entity/bảng)
   actors.md, nfr.md  Tác nhân & vai trò; yêu cầu phi chức năng
@@ -107,6 +107,7 @@ docs/           Context dùng chung cho team & Claude
 
 - **Văn phong**: trang trọng, chuyên nghiệp. Viết câu đầy đủ, không dùng văn nói, tiếng lóng hay từ cảm thán. Dùng thuật ngữ thống nhất theo mục *Thuật ngữ cốt lõi* và `analysis/glossary.md`.
 - **Không dùng icon hay emoji**, kể cả ký hiệu trạng thái như dấu tích, ngôi sao hay chấm tròn màu. Thay bằng chữ, ví dụ "Đã chốt", "Đang làm", "Chưa bắt đầu".
+- **Quy tắc viết chung** (bắt buộc): `analysis/uc/writing-rules.md` mục 2 (WR-01 đến WR-50: không mũi tên, không gạch ngang nối ý, không `&`, hạn chế in đậm, không bịa thông tin…) và mục 3 (KT-01 đến KT-07: tự kiểm tra trước khi xuất). Tài liệu viết trước 14/11/2026 sửa dần khi chỉnh tới.
 - **Định dạng trình bày** khi xuất `.docx`/`.pdf` (Markdown không định dạng được phông chữ). **File chuẩn: `analysis/report/DacTaHeThong - Nhom 14.docx`** (báo cáo chính). Mọi report khác dùng đúng định dạng của file này; khi có chỗ chưa rõ thì mở file chuẩn ra đối chiếu. Các thông số của file chuẩn:
   - Trang: A4. Lề trên 2.5 cm, dưới 2.5 cm, trái 3 cm, phải 2 cm. Header/footer cách mép 1.5 cm.
   - Phông chữ: chỉ dùng **Times New Roman** cho toàn bộ văn bản.

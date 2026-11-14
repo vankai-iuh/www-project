@@ -3,6 +3,17 @@
 > Mỗi lần thay đổi tài liệu hoặc code thì thêm **một mục ở đầu file**. File này là "ảnh chụp" tiến độ theo thời gian; trạng thái hiện tại xem `docs/STATUS.md`.
 > Mẫu: `## YYYY-MM-DD HH:MM — <người> — <tóm tắt>` · Nội dung · Mã liên quan · File · Tiến độ.
 
+## 2026-11-14, Mai Văn Khai và Claude: quy tắc viết WR-01 đến WR-50, rà đặc tả UC theo quy tắc
+
+- Nội dung:
+  - Ghi bộ quy tắc viết do Mai Văn Khai đưa ra vào `analysis/uc/writing-rules.md`: mục 2 gồm WR-01 đến WR-50 theo 5 nhóm (định dạng, chất lượng nội dung, văn phong, cấu trúc, dữ liệu và bảng biểu), mục 3 gồm KT-01 đến KT-07 (tự kiểm tra trước khi xuất). Mục 2 và mục 3 áp dụng cho mọi tài liệu, tài liệu cũ sửa dần khi chỉnh tới; khi mâu thuẫn với Khung đặc tả Use Case thì theo khung. `CLAUDE.md` mục Văn phong thêm một dòng trỏ tới bộ quy tắc.
+  - Quyết định áp dụng: mũi tên và gạch ngang nối ý hay chỉ khoảng viết bằng chữ ("Q-01 đến Q-56", "từ bước 7 đến bước 9", "hợp đồng giữa doanh nghiệp và NCC"); giữ gạch nối trong mã truy vết; bỏ in đậm mã BR và chữ nhấn mạnh trong câu; ký tự `&` viết "và", kể cả trong tên UC.
+  - Rà `analysis/uc/uc-specs.md`: thay 12 mũi tên, 26 gạch ngang, 34 ký tự `&`; bỏ in đậm 224 mã BR và 18 cụm nhấn mạnh; dòng Module đầu mỗi UC dùng dấu chấm phẩy thay dấu chấm giữa; giải thích viết tắt ATTP; ba thông báo màn hình đổi dạng "<tên> (<mã>)" thay cho "<mã> – <tên>" (UC-04, UC-25, UC-28). Không đổi nghiệp vụ. `_template.md` sửa tương tự và bỏ dòng kẻ ngang.
+  - Đổi `&` thành "và" trong tên UC (kể cả UC giai đoạn 2: UC-07, UC-20, UC-35, UC-40) ở `use-cases.md`, `use-case-diagram.md`, `scenario.md`, `scenario-phase2.md`, `actors.md`, `conclusion.md`, ADR-006, `CLAUDE.md`; sinh lại sơ đồ `UC-00-tong-quat` và xem lại ảnh. Hai bản rà soát trong `analysis/review/` giữ tên cũ vì là bản ghi tại thời điểm rà. Bản Word `KichBanNghiepVu - Nhom 14.docx` còn tên cũ, cập nhật khi xuất lại.
+- Mã: WR-01 đến WR-50, KT-01 đến KT-07, ADR-006
+- File: `analysis/uc/writing-rules.md`, `analysis/uc/uc-specs.md`, `analysis/uc/_template.md`, `CLAUDE.md`, `analysis/use-cases.md`, `analysis/use-case-diagram.md`, `analysis/use-case-diagrams/UC-00-tong-quat.svg`, `analysis/use-case-diagrams/UC-00-tong-quat.png`, `analysis/scenario.md`, `analysis/scenario-phase2.md`, `analysis/actors.md`, `analysis/conclusion.md`, `docs/decisions/006-pham-vi-giai-doan-1.md`, `docs/STATUS.md`
+- Tiến độ: Q đã chốt 74/75; đặc tả 26/26 đã duyệt và đã rà theo quy tắc viết; báo cáo 3.3.2 chưa làm
+
 ## 2026-11-14 — Mai Văn Khai + Claude — Đặc tả gộp một file; tách quy tắc viết ra file riêng
 
 - **Nội dung**:

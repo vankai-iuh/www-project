@@ -41,7 +41,7 @@ Dữ liệu mẫu bên dưới được dùng xuyên suốt kịch bản (tên �
 | 5 | Lập & xác nhận hợp đồng | NCC, Doanh nghiệp | UC-18, UC-19 · giai đoạn 2: UC-20 |
 | 6 | Tạo tài khoản nhân viên, phân quyền Admin | Doanh nghiệp | UC-04 |
 | 7 | Thiết lập khung thực đơn: ca, thực đơn phục vụ (gắn gói), món mặc định | NCC | UC-26, UC-27 |
-| 8 | Lập & công bố thực đơn tuần | NCC | UC-29 · giai đoạn 2: UC-30 |
+| 8 | Lập và công bố thực đơn tuần | NCC | UC-29 · giai đoạn 2: UC-30 |
 | 9 | Nhân viên đặt món | Nhân viên | UC-32 · giai đoạn 2: UC-33 |
 | 10 | Chốt đơn | Hệ thống | UC-34 · giai đoạn 2: UC-35, UC-36, UC-31 |
 | 11 | Giao nhận | NCC, Doanh nghiệp | UC-37, UC-38 · giai đoạn 2: UC-39, UC-40 |
@@ -512,7 +512,7 @@ Thuật ngữ "điểm dự trù" trong CaterSoft tương ứng với thực đ�
 
 *Suất cải thiện (G03, 43.000đ, Thứ Sáu):* phần mặn M01 · M02, cơm P01, canh P02, xào P03, tráng miệng P04; phần chay C01, cơm P01, canh P06, xào P03, tráng miệng P04.
 
-### GĐ8. Lập & công bố thực đơn tuần
+### GĐ8. Lập và công bố thực đơn tuần
 
 1. Thứ Ba 20/10, F chọn **hợp đồng với A** và **Tuần 44 (26/10 – 01/11/2026)**, rồi bấm **Khởi tạo thực đơn tuần** (UC-29). Hệ thống chép ca và thực đơn phục vụ từ khung sang tuần mới. Với từng ngày, hệ thống lấy **cơ cấu suất của gói theo phiên bản bảng giá áp dụng vào ngày phục vụ** (phần, nhóm món, các cơ cấu món), rồi điền sẵn món mặc định vào các ô.
 2. Trên lưới tuần, mỗi ngày chỉ hiện các thực đơn phục vụ áp dụng cho ngày đó: T2–T5 và T7 có Suất thường và Suất tăng cường; T6 có Suất cải thiện. F **chỉ điền hoặc đổi món** vào các dòng, chọn món từ ngân hàng (chỉ hiện món **thuộc nhóm món** của dòng), và **không thêm hay bớt dòng** được (Q-21, Q-53). Ví dụ ngày **Thứ Hai 26/10**:
