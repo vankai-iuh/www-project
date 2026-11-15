@@ -3,6 +3,34 @@
 > Mỗi lần thay đổi tài liệu hoặc code thì thêm **một mục ở đầu file**. File này là "ảnh chụp" tiến độ theo thời gian; trạng thái hiện tại xem `docs/STATUS.md`.
 > Mẫu: `## YYYY-MM-DD HH:MM — <người> — <tóm tắt>` · Nội dung · Mã liên quan · File · Tiến độ.
 
+## 2026-11-15, Mai Văn Khai và Claude: cập nhật ảnh sơ đồ Use Case VP sau khi sửa chính tả
+
+- Nội dung: Mai Văn Khai xuất lại sơ đồ Visual Paradigm với hai tên sửa chính tả: "Quản lý món & định lượng" thành "Quản lý món và định lượng", "Thiết thực đơn phục vụ" thành "Thiết lập thực đơn phục vụ" (bố cục và các phần khác không đổi). Ảnh mới chép từ `analysis/references/Use Case Diagram - Nền tảng đặt suất ăn DN.png` vào `analysis/use-case-diagrams/UC-00-tong-quat-vp.png`, chèn lại vào báo cáo mục 3.3.1 bằng `insert_uc_diagram.py` (chạy hai lần cho cùng kết quả). `use-case-diagram.md` mục 6 bỏ hai tên đã sửa khỏi danh sách chênh lệch.
+- Mã: ADR-005, WR-04
+- File: `analysis/use-case-diagrams/UC-00-tong-quat-vp.png`, `analysis/report/DacTaHeThong - Nhom 14.docx`, `analysis/use-case-diagram.md`, `docs/progress.md`
+- Tiến độ: báo cáo mục 3.3.1 chờ review
+
+## 2026-11-15, Mai Văn Khai và Claude: báo cáo mục 3.3.1 dùng sơ đồ Use Case vẽ bằng Visual Paradigm
+
+- Nội dung:
+  - Báo cáo mục 3.3.1 dùng sơ đồ Use Case do Mai Văn Khai vẽ bằng Visual Paradigm, thay bản "bao-cao" sinh bằng script ở mục ngay dưới (bản đó chưa commit, đã bỏ: trả `gen_uc_overview.py` về bản đã commit, xóa `UC-00-tong-quat-bao-cao.svg/.png`). Ảnh chuyển từ `analysis/references/` sang `analysis/use-case-diagrams/UC-00-tong-quat-vp.png`, giữ nguyên ảnh gốc (kể cả dấu Visual Paradigm) theo quyết định của người dùng.
+  - Sơ đồ có thêm một số chức năng giai đoạn sau, vẽ có chủ ý để trình bày với giảng viên (giảng viên đã đồng ý chuyển sang giai đoạn sau). Báo cáo thêm câu dẫn trước hình: sơ đồ gồm cả chức năng dự kiến cho giai đoạn sau, phạm vi đặc tả chi tiết là 26 use case ở mục 3.3.2 và 3.3.3. Chênh lệch giữa sơ đồ và đặc tả ghi ở `analysis/use-case-diagram.md` mục 6 để nhóm theo dõi.
+  - `insert_uc_diagram.py`: đọc ảnh VP, lấy kích thước từ file PNG, hình cao 11 cm, thêm đoạn dẫn; chạy hai lần cho cùng kết quả. Báo cáo 99 trang, trang 5 là trang ngang chứa đề mục, đoạn dẫn, hình và chú thích; `validate.py` đạt; không có mã UC, BR, Q.
+  - ADR-005 cập nhật: sơ đồ Use Case chuyển sang Visual Paradigm (thành viên vẽ); `gen_uc_overview.py` và `UC-00-tong-quat.*` giữ làm bản tham khảo, ngừng cập nhật; Activity vẫn PlantUML. `CLAUDE.md` mục Diagram sửa theo.
+- Mã: ADR-005, ADR-002, ADR-006, WR-51, WR-52
+- File: `analysis/use-case-diagrams/UC-00-tong-quat-vp.png` (mới), `analysis/report/tools/insert_uc_diagram.py`, `analysis/report/DacTaHeThong - Nhom 14.docx`, `analysis/use-case-diagram.md`, `analysis/report-outline.md`, `docs/decisions/005-plantuml-use-case-activity.md`, `CLAUDE.md`, `docs/STATUS.md`
+- Tiến độ: báo cáo mục 3.3.1, 3.3.2, 3.3.3 chờ review
+
+## 2026-11-15, Mai Văn Khai và Claude: sơ đồ Use Case tổng quát không mã cho báo cáo mục 3.3.1
+
+- Nội dung:
+  - `gen_uc_overview.py` mỗi lần chạy sinh hai bản: bản làm việc `UC-00-tong-quat` (giữ nguyên, md5 không đổi) và bản báo cáo `UC-00-tong-quat-bao-cao` (ovan chỉ ghi tên use case theo WR-51, actor NCC ghi "Nhà cung cấp" theo WR-53, PNG tỉ lệ 3 lần để in). Bố cục, quan hệ và kiểm tra số lượng như cũ; đã xem lại ảnh và rà theo `Common-mistakes-draw-UseCase-diagrams.md`.
+  - Script mới `analysis/report/tools/insert_uc_diagram.py`: thay dòng giữ chỗ ở mục 3.3.1 bằng hình (cao 12 cm, căn giữa) và chú thích "Hình 3.1. Sơ đồ Use Case tổng quát"; đặt đề mục 3.3, 3.3.1 và hình trên một trang A4 ngang riêng bằng hai ngắt section, các trang khác vẫn dọc, số trang liên tục. Chạy lại cho cùng kết quả; chạy chung với `build_uc_section.py` không ảnh hưởng nhau.
+  - Báo cáo PDF 99 trang; trang 5 là trang ngang chứa hình. Chữ trong hình khi in chỉ khoảng 3 pt (26 use case trên một trang), đọc được khi phóng to bản điện tử. `validate.py` chỉ còn các lỗi sẵn có ở `styles.xml`, `settings.xml`.
+- Mã: WR-51, WR-53, ADR-005
+- File: `analysis/use-case-diagrams/gen_uc_overview.py`, `analysis/use-case-diagrams/UC-00-tong-quat-bao-cao.svg`, `analysis/use-case-diagrams/UC-00-tong-quat-bao-cao.png`, `analysis/report/tools/insert_uc_diagram.py`, `analysis/report/DacTaHeThong - Nhom 14.docx`, `analysis/use-case-diagram.md`, `analysis/report-outline.md`, `docs/STATUS.md`, `docs/progress.md`
+- Tiến độ: báo cáo mục 3.3.1, 3.3.2, 3.3.3 chờ review
+
 ## 2026-11-15, Mai Văn Khai và Claude: quyết 57 mục còn chờ của bản rà soát điểm mù (Q-76 đến Q-82, NFR-14)
 
 - Nội dung:
