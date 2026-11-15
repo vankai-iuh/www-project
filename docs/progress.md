@@ -3,6 +3,17 @@
 > Mỗi lần thay đổi tài liệu hoặc code thì thêm **một mục ở đầu file**. File này là "ảnh chụp" tiến độ theo thời gian; trạng thái hiện tại xem `docs/STATUS.md`.
 > Mẫu: `## YYYY-MM-DD HH:MM — <người> — <tóm tắt>` · Nội dung · Mã liên quan · File · Tiến độ.
 
+## 2026-11-15, Mai Văn Khai và Claude: quy tắc vẽ Activity theo Visual Paradigm, bảng truy vết thí điểm UC-13
+
+- Nội dung:
+  - Activity diagram chuyển sang vẽ trong Visual Paradigm, Claude vẫn là người vẽ (sinh file XML nhập vào VP rồi xuất ảnh). ADR-005 thêm mục cập nhật; `CLAUDE.md` mục Diagram và cây thư mục: bắt buộc đọc `design/activity/drawing-rules.md` và ảnh mẫu `analysis/references/Activity Diagram - Them Sach.png` trước khi vẽ.
+  - `design/activity/drawing-rules.md` (nội dung gốc của Mai Văn Khai): trình bày lại thành bảng, đánh mã AD-01 đến AD-31 và AK-01 đến AK-06; thêm mục ký hiệu theo trang "What is Activity Diagram?" của Visual Paradigm (12 phần tử, cách dùng trong dự án là đề xuất chờ duyệt); chốt luồng thay thế không vẽ, ghi "Không vẽ" trong bảng truy vết; bảng truy vết bắt buộc; quy tắc bố cục; mục mẫu chuẩn.
+  - `design/activity/_template.md` viết lại theo khung mới (làn, phần tử, control flow, luồng thay thế không vẽ, câu hỏi còn mở, kết quả rà ảnh), bỏ khung PlantUML.
+  - `design/activity/UC-13-gui-loi-moi-hop-tac.md`: bảng truy vết 15 phần tử và 15 control flow, mỗi dòng có nguồn trong đặc tả; luồng 1a ghi "Không vẽ"; câu thông báo khớp nguyên văn `uc-specs.md`; 3 câu hỏi mở (tách bước 2, final node ở làn HỆ THỐNG, số final node). Chưa vẽ: chờ cài VP và một file XML mẫu do VP xuất.
+- Mã: ADR-005, ADR-002, AD-01 đến AD-31, AK-01 đến AK-06, UC-13
+- File: `CLAUDE.md`, `docs/decisions/005-plantuml-use-case-activity.md`, `design/activity/drawing-rules.md`, `design/activity/_template.md`, `design/activity/UC-13-gui-loi-moi-hop-tac.md`, `analysis/references/Activity Diagram - Them Sach.png`, `analysis/report-outline.md`, `docs/STATUS.md`, `docs/progress.md`
+- Tiến độ: thí điểm Activity UC-13 ở bước soạn bảng truy vết
+
 ## 2026-11-15, Mai Văn Khai và Claude: cập nhật ảnh sơ đồ Use Case VP sau khi sửa chính tả
 
 - Nội dung: Mai Văn Khai xuất lại sơ đồ Visual Paradigm với hai tên sửa chính tả: "Quản lý món & định lượng" thành "Quản lý món và định lượng", "Thiết thực đơn phục vụ" thành "Thiết lập thực đơn phục vụ" (bố cục và các phần khác không đổi). Ảnh mới chép từ `analysis/references/Use Case Diagram - Nền tảng đặt suất ăn DN.png` vào `analysis/use-case-diagrams/UC-00-tong-quat-vp.png`, chèn lại vào báo cáo mục 3.3.1 bằng `insert_uc_diagram.py` (chạy hai lần cho cùng kết quả). `use-case-diagram.md` mục 6 bỏ hai tên đã sửa khỏi danh sách chênh lệch.

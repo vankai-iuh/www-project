@@ -30,6 +30,7 @@
 |---|---|---|---|
 | Báo cáo: Danh mục chữ viết tắt, 3.3.1 (sơ đồ), 3.3.2, 3.3.3 | Mai Văn Khai | 3.3.2, 3.3.3 ở `main` (PR #5, #6); 3.3.1 ở `khai/uc-diagram-report` | 3.3.2, 3.3.3 sinh bằng `build_uc_section.py`; 3.3.1 dùng sơ đồ Visual Paradigm, chèn bằng `insert_uc_diagram.py` (15/11, chưa commit; ADR-005 cập nhật). **Chờ nhóm review** bản Word |
 | Review quyết định điểm mù Q-76 đến Q-82, NFR-14 | Cả nhóm | `main` (PR #6) | Đã đưa vào `scenario.md`, `nfr.md`, `uc-specs.md` và báo cáo (15/11). **Chờ nhóm review** |
+| Thí điểm Activity UC-13 | Mai Văn Khai và Claude | `khai/activity-rules-uc13` | Quy tắc `design/activity/drawing-rules.md` (AD-01 đến AD-31, AK-01 đến AK-06) và bảng truy vết `design/activity/UC-13-gui-loi-moi-hop-tac.md` đã soạn. **Chờ người dùng**: cài Visual Paradigm, xuất một file XML mẫu từ VP vào `design/vp/samples/` để Claude học định dạng; trả lời 3 câu hỏi mở trong file UC-13 |
 
 ## Tiếp theo
 
@@ -39,7 +40,7 @@
 - [ ] Xuất lại `KichBanNghiepVu - Nhom 14.docx` theo tên UC mới và Q-76 đến Q-82
 - [ ] Review trang sơ đồ Use Case ở báo cáo mục 3.3.1 (trang ngang, sơ đồ Visual Paradigm; sửa sơ đồ thì xuất lại PNG rồi chạy `insert_uc_diagram.py`)
 - [ ] Review trang Danh mục chữ viết tắt, mục 3.3.2 (danh sách use case theo tác nhân) và 3.3.3 (đặc tả chi tiết, không mã UC, BR, Q) của `analysis/report/DacTaHeThong - Nhom 14.docx` (chép từ `uc-specs.md`; sửa đặc tả thì chạy lại `analysis/report/tools/build_uc_section.py`). FR, Dữ liệu, bảng thông báo (S-09, S-10) thêm vào phần Bổ sung của từng UC
-- [ ] Vẽ Activity (PlantUML, `design/activity/`) cho từng UC **sau khi** UC đó được duyệt đặc tả
+- [ ] Vẽ Activity cho các UC còn lại (Visual Paradigm, `design/activity/`) **sau khi** sơ đồ thí điểm UC-13 được duyệt làm mẫu chuẩn
 
 ## Đã xong
 

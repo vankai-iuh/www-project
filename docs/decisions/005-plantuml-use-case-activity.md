@@ -2,7 +2,7 @@
 
 - **Ngày**: 2026-11-10
 - **Người quyết định**: Mai Văn Khai (đề xuất cho nhóm)
-- **Trạng thái**: Đã chốt. **Sửa một phần ADR-002**, chỉ áp dụng cho sơ đồ Use Case và Activity. Từ 15/11/2026, phần sơ đồ Use Case không còn áp dụng (xem mục Cập nhật 2026-11-15); ADR này chỉ còn áp dụng cho Activity.
+- **Trạng thái**: Đã chốt. **Sửa một phần ADR-002**, chỉ áp dụng cho sơ đồ Use Case và Activity. Từ 15/11/2026, phần sơ đồ Use Case không còn áp dụng (xem mục Cập nhật 2026-11-15); ADR này chỉ còn áp dụng cho Activity. Từ 15/11/2026 (chiều), Activity cũng chuyển sang Visual Paradigm (mục Cập nhật 2026-11-15, Activity); phần PlantUML không còn áp dụng.
 
 ## Bối cảnh
 
@@ -53,3 +53,11 @@ Theo ADR-002, Claude chỉ viết mô tả `.md`, còn thành viên vẽ trong V
 - Activity Diagram giữ nguyên quyết định ở trên: Claude vẽ bằng PlantUML.
 - Khi được yêu cầu, Claude rà ảnh sơ đồ Use Case theo `analysis/references/Common-mistakes-draw-UseCase-diagrams.md` và ghi chênh lệch với đặc tả vào `analysis/use-case-diagram.md` mục 6.
 - Lý do: nhóm đã vẽ sơ đồ trong Visual Paradigm để trình bày với giảng viên, sơ đồ có thêm một số chức năng giai đoạn sau; dùng một sơ đồ thống nhất cho buổi trình bày và báo cáo.
+
+## Cập nhật 2026-11-15 (Activity): vẽ trong Visual Paradigm
+
+- Người quyết định: Mai Văn Khai.
+- Activity Diagram vẽ trong Visual Paradigm, theo ký hiệu UML của VP và ảnh mẫu `analysis/references/Activity Diagram - Them Sach.png`. PlantUML không còn dùng cho Activity.
+- Claude vẫn là người vẽ: Claude sinh file XML theo định dạng nhập và xuất XML của VP (đặt sẵn vị trí, làn, đường nối), nạp vào VP và xuất ảnh, bằng dòng lệnh của VP nếu có; nếu không, người dùng chỉ bấm nhập XML và xuất ảnh. Định dạng XML học từ một file do VP xuất ra.
+- Quy tắc vẽ: `design/activity/drawing-rules.md`. Mỗi sơ đồ có file `.md` với bảng truy vết nguồn trong đặc tả.
+- Lý do: thống nhất ký hiệu với mẫu Visual Paradigm của nhóm và với sơ đồ Use Case; bảng truy vết giúp người review phát hiện phần tử không có trong đặc tả.
