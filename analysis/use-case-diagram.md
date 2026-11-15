@@ -1,6 +1,7 @@
 # Sơ đồ Use Case — mô tả bằng chữ
 
-> Báo cáo mục **3.3.1** (sơ đồ tổng quát). Nguồn và ảnh nằm trong `analysis/use-case-diagrams/` (ADR-005).
+> Báo cáo mục **3.3.1** (sơ đồ tổng quát). Từ 15/11/2026, sơ đồ dùng trong báo cáo do thành viên vẽ bằng Visual Paradigm: ảnh `analysis/use-case-diagrams/UC-00-tong-quat-vp.png`, file `.vpp` đặt trong `design/vp/` (ADR-005, cập nhật 15/11/2026). Chênh lệch giữa sơ đồ này và 26 UC giai đoạn 1: mục 6.
+> Bản sinh bằng script (`gen_uc_overview.py`, `UC-00-tong-quat.svg/.png`) và các mục 2 đến 5 dưới đây giữ làm bản tham khảo có mã UC, ngừng cập nhật.
 > Nguồn nội dung: `analysis/use-cases.md` (26 UC giai đoạn 1 theo ADR-006 và Q-61), `analysis/actors.md`. Đã rà theo `analysis/references/Common-mistakes-draw-UseCase-diagrams.md`.
 > Style theo mẫu của nhóm: `analysis/references/mau-usecase.svg` (+ `mau-sodo-usecase.png`), vẽ bằng Visual Paradigm.
 > Soạn: 2026-11-10. Khi danh sách UC, actor hoặc quan hệ thay đổi thì **sửa mục 2.3 và mục 3 của file này**, rồi chạy lại script.
@@ -9,7 +10,8 @@
 
 | Sơ đồ | Nguồn | Ảnh | Báo cáo |
 |---|---|---|---|
-| **Tổng quát giai đoạn 1**: 7 actor, 4 generalization, 26 UC, 31 association, 21 «include», 1 «extend»; khổ A4 ngang | `gen_uc_overview.py` (đọc mục 2.3 và mục 3 của file này) | `UC-00-tong-quat.svg` / `.png` | 3.3.1 |
+| **Tổng quát (báo cáo)**: vẽ bằng Visual Paradigm, gồm 26 UC giai đoạn 1 và một số chức năng giai đoạn sau để trình bày với giảng viên | Visual Paradigm, file `.vpp` trong `design/vp/` (chờ thêm) | `UC-00-tong-quat-vp.png` | 3.3.1, chèn bằng `python3 analysis/report/tools/insert_uc_diagram.py "analysis/report/DacTaHeThong - Nhom 14.docx"` |
+| **Tổng quát giai đoạn 1 (tham khảo, ngừng cập nhật)**: 7 actor, 4 generalization, 26 UC, 31 association, 21 «include», 1 «extend»; khổ A4 ngang | `gen_uc_overview.py` (đọc mục 2.3 và mục 3 của file này) | `UC-00-tong-quat.svg` / `.png` | Không dùng |
 
 **Style** (lấy từ `mau-usecase.svg`):
 - Chữ Helvetica 12px, màu đen.
@@ -198,3 +200,17 @@ Sơ đồ tổng quát `UC-00`, khổ 2140 × 1514 (tỉ lệ A4 ngang 1,414), l
 | Thiếu boundary | Có boundary đặt tên rõ ràng |
 | Dồn mọi thứ vào một bản vẽ | Sơ đồ tổng quát chỉ thể hiện **mục tiêu** (26 UC giai đoạn 1); các bước con (hủy, đổi, chấp nhận / từ chối…) nằm trong đặc tả từng UC chứ không tách thành UC trên sơ đồ |
 | Bố cục rối, chéo dây | 3 cột UC (trái / dùng chung / phải), cột giữa lệch nửa hàng; «include» gom về 2 trục và một mũi tên chung; UC xếp theo thứ tự actor; nhãn actor có nền trắng |
+
+## 6. Chênh lệch giữa sơ đồ Visual Paradigm và 26 UC giai đoạn 1
+
+Ghi ngày 15/11/2026 khi đưa `UC-00-tong-quat-vp.png` vào báo cáo (cập nhật cùng ngày theo bản người dùng sửa chính tả: "Quản lý món và định lượng", "Thiết lập thực đơn phục vụ"), để nhóm theo dõi và quyết định có sửa sơ đồ hay không. Các chức năng giai đoạn sau được vẽ có chủ ý để trình bày sơ bộ với giảng viên; giảng viên đã đồng ý chuyển chúng sang giai đoạn sau. Báo cáo mục 3.3.1 có một câu dẫn nêu điều này.
+
+| Loại | Trên sơ đồ VP | Đối chiếu với đặc tả |
+|---|---|---|
+| Chức năng giai đoạn sau | Mời doanh nghiệp kết nối; Xem báo cáo NCC; Xem Dashboard nền tảng; Vô hiệu hóa TK; phần "định lượng" của Quản lý món và định lượng | UC-15, UC-24, UC-10, UC-08 và danh mục nguyên liệu, định lượng (Q-42) thuộc giai đoạn 2 (ADR-006) |
+| UC giai đoạn 1 chưa có trên sơ đồ | Không có | UC-37 Giao hàng, UC-38 Xác nhận nhận hàng, UC-42 Khóa / mở khóa doanh nghiệp |
+| Thao tác con vẽ thành use case | Chấp nhận, Từ chối («extend» Phản hồi lời mời hợp tác); Hủy đơn đặt món («extend» Đặt món); Thanh toán công nợ («extend» Đối soát bảng kê); Xem thực đơn | Trong đặc tả là các luồng của UC-14, UC-32, UC-22; xem thực đơn là bước của UC-32. `Common-mistakes-draw-UseCase-diagrams.md` khuyên không lấy nút bấm làm use case |
+| Tên use case khác đặc tả | Đăng ký TK DN, Đăng ký TK NCC, Tìm kiếm & Xem hồ sơ NCC, Quản lý hồ sơ công khai, Quản lý món và định lượng, Tạo & gửi hợp đồng, Đối soát bảng kê, Chốt đơn tự động, Xác minh TK NCC, Quản lý tài khoản cá nhân | Tên trong `use-cases.md`; WR-04 (không dùng `&`), WR-53 (tên use case không viết tắt) |
+| Tác nhân và boundary | Admin DN, Nhân Viên, Admin Nền Tảng, «system» Bộ hẹn giờ - Cronjob; boundary "Nền tảng đặt suất ăn Doanh Nghiệp" | Admin doanh nghiệp, Nhân viên doanh nghiệp, Quản trị nền tảng, Bộ hẹn giờ; boundary "Hệ thống quản lý suất ăn doanh nghiệp" |
+| Quan hệ khác | Bộ hẹn giờ không nối Đối soát bảng kê; nhãn `<<Include>>`, `<<Extend>>` | UC-22 có Bộ hẹn giờ (lập bảng kê); ký hiệu chuẩn «include», «extend» |
+| Ảnh | Dấu "Made with Visual Paradigm For non-commercial use" che một phần góc phải trên; 1656 x 895 điểm ảnh | Người dùng chọn giữ nguyên ảnh (15/11/2026) |

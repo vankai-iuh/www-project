@@ -2,7 +2,7 @@
 
 - **Ngày**: 2026-11-10
 - **Người quyết định**: Mai Văn Khai (đề xuất cho nhóm)
-- **Trạng thái**: Đã chốt. **Sửa một phần ADR-002**, chỉ áp dụng cho sơ đồ Use Case và Activity.
+- **Trạng thái**: Đã chốt. **Sửa một phần ADR-002**, chỉ áp dụng cho sơ đồ Use Case và Activity. Từ 15/11/2026, phần sơ đồ Use Case không còn áp dụng (xem mục Cập nhật 2026-11-15); ADR này chỉ còn áp dụng cho Activity.
 
 ## Bối cảnh
 
@@ -44,3 +44,12 @@ Theo ADR-002, Claude chỉ viết mô tả `.md`, còn thành viên vẽ trong V
 - Báo cáo `.docx` chèn ảnh `.png` (hoặc `.svg`) render từ PlantUML.
 - Máy nào cần render lại phải cài PlantUML.
 - Sơ đồ Activity chỉ vẽ sau khi UC tương ứng đã có đặc tả trong `analysis/uc/`.
+
+## Cập nhật 2026-11-15: sơ đồ Use Case chuyển sang Visual Paradigm
+
+- Người quyết định: Mai Văn Khai.
+- Sơ đồ Use Case tổng quát do thành viên vẽ bằng Visual Paradigm, theo ADR-002. Ảnh xuất lưu ở `analysis/use-case-diagrams/UC-00-tong-quat-vp.png`, file `.vpp` đặt trong `design/vp/`. Ảnh này là sơ đồ dùng trong báo cáo mục 3.3.1, chèn bằng `analysis/report/tools/insert_uc_diagram.py`.
+- `gen_uc_overview.py` và `UC-00-tong-quat.svg/.png` giữ làm bản tham khảo có mã UC, ngừng cập nhật.
+- Activity Diagram giữ nguyên quyết định ở trên: Claude vẽ bằng PlantUML.
+- Khi được yêu cầu, Claude rà ảnh sơ đồ Use Case theo `analysis/references/Common-mistakes-draw-UseCase-diagrams.md` và ghi chênh lệch với đặc tả vào `analysis/use-case-diagram.md` mục 6.
+- Lý do: nhóm đã vẽ sơ đồ trong Visual Paradigm để trình bày với giảng viên, sơ đồ có thêm một số chức năng giai đoạn sau; dùng một sơ đồ thống nhất cho buổi trình bày và báo cáo.

@@ -56,7 +56,7 @@ analysis/            Giai đoạn 1: thu thập & đặc tả yêu cầu
   use-cases.md       [chính] Danh sách UC + module + phụ trách + trạng thái (ma trận truy vết)
   uc/uc-specs.md     [chính] Đặc tả gộp 26 UC giai đoạn 1 (nguồn báo cáo 3.3.2); khung từng UC: uc/_template.md
   uc/writing-rules.md  Quy tắc viết cho mọi tài liệu (WR-xx, KT-xx) và riêng đặc tả UC (bắt buộc đọc trước khi viết)
-  use-case-diagram.md  Mô tả sơ đồ Use Case; ảnh + script sinh sơ đồ trong use-case-diagrams/
+  use-case-diagram.md  Mô tả sơ đồ Use Case, chênh lệch sơ đồ VP với đặc tả; ảnh trong use-case-diagrams/
   glossary.md        Thuật ngữ ↔ tên trong code (entity/bảng)
   actors.md, nfr.md  Tác nhân & vai trò; yêu cầu phi chức năng
   question-bank.md   Ngân hàng câu hỏi 5W+1H theo module (dùng với /elicit)
@@ -90,9 +90,8 @@ docs/           Context dùng chung cho team & Claude
 - **Ngôn ngữ**: tài liệu viết bằng tiếng Việt; code, tên biến, tên bảng, commit message bằng tiếng Anh.
 - **Module nghiệp vụ** (dùng cho UC, thiết kế và package code): `account`, `supplier`, `contract`, `menu`, `order`, `payment`, `report`.
 - **Diagram**: mỗi sơ đồ = ảnh + file `.md` cùng tên mô tả bằng chữ.
-  - **Use Case và Activity** (ADR-005): **Claude vẽ**, nguồn là văn bản trong Git; sau khi render, Claude xem lại ảnh và chỉnh bố cục cho tới khi đọc được.
-    - **Use Case tổng quát**: theo **style mẫu Visual Paradigm** `analysis/references/mau-usecase.svg` (Helvetica 12px, ovan trắng viền đen, actor đầu `#7acff5`, generalization tam giác rỗng, «include»/«extend» nét đứt mũi tên mở); khổ A4 ngang; actor doanh nghiệp bên trái, NCC và quản trị bên phải. Sinh bằng `python3 analysis/use-case-diagrams/gen_uc_overview.py` (đọc mục 2.3 và mục 3 của `analysis/use-case-diagram.md`; toạ độ trong `ROWS`/`ACTORS`). Mọi UC của người dùng đã đăng nhập «include» **UC-03 Đăng nhập** (trừ UC-01, 02, 12, 34); mỗi quan hệ actor/UC phải có lý do ghi ở mục 2.2–2.3.
-    - **Activity**: PlantUML (`brew install plantuml`; `PLANTUML_LIMIT_SIZE=16384 plantuml -tpng *.puml`), nằm trong `design/activity/`, chỉ vẽ khi UC đã có đặc tả.
+  - **Activity** (ADR-005): **Claude vẽ** bằng PlantUML (`brew install plantuml`; `PLANTUML_LIMIT_SIZE=16384 plantuml -tpng *.puml`), nằm trong `design/activity/`, chỉ vẽ khi UC đã có đặc tả; sau khi render, Claude xem lại ảnh và chỉnh bố cục cho tới khi đọc được.
+  - **Use Case tổng quát** (ADR-005, cập nhật 15/11/2026): **thành viên vẽ bằng Visual Paradigm**. Ảnh dùng cho báo cáo: `analysis/use-case-diagrams/UC-00-tong-quat-vp.png` (chèn vào mục 3.3.1 bằng `python3 analysis/report/tools/insert_uc_diagram.py "analysis/report/DacTaHeThong - Nhom 14.docx"`), file `.vpp` trong `design/vp/`. Chênh lệch giữa sơ đồ và đặc tả ghi ở `analysis/use-case-diagram.md` mục 6. Quy ước mô hình giữ nguyên: mọi UC của người dùng đã đăng nhập «include» **UC-03 Đăng nhập** (trừ UC-01, 02, 12, 34). Bản sinh bằng `gen_uc_overview.py` (`UC-00-tong-quat.*`) chỉ còn để tham khảo, ngừng cập nhật.
   - **Sơ đồ Use Case**: trước khi viết hay sửa, **bắt buộc đọc** `analysis/references/Common-mistakes-draw-UseCase-diagrams.md` và rà ảnh theo đó (tên UC là cụm động từ; actor là vai trò, nằm ngoài boundary; không lấy nút bấm/CRUD nhỏ làm UC; chiều mũi tên «include» base → included, «extend» extending → base; không association giữa hai UC; có boundary đặt tên; không dồn mọi thứ vào một bản vẽ).
   - **Sequence, Class, ERD, kiến trúc** (ADR-002): vẽ bằng **Visual Paradigm**. File `.vpp` trong `design/vp/` tách theo module (không merge được, báo nhóm trước khi sửa `common.vpp`). **Claude soạn mô tả** (dùng tên phần tử VP, đủ chi tiết để vẽ không cần đoán), **thành viên vẽ** trong VP theo mô tả đó.
 - **Định dạng tài liệu làm việc**: Markdown. Chỉ xuất `.docx`/`.pdf` khi nộp báo cáo (đặt trong `analysis/report/`).

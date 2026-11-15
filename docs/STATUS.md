@@ -2,7 +2,7 @@
 
 > File này là "trí nhớ chung" của team. Giữ **ngắn** (≤ 80 dòng): chỉ trạng thái hiện tại.
 > Lịch sử chi tiết nằm trong `docs/handoff/` (mới nhất: `2026-11-14-mai-van-khai-quy-tac-viet-bao-cao-3-3.md`), quyết định nằm trong `docs/decisions/`.
-> Cập nhật lần cuối: 2026-11-15, bởi: Mai Văn Khai
+> Cập nhật lần cuối: 2026-11-15, bởi: Mai Văn Khai (sơ đồ Use Case cho báo cáo)
 
 ## Giai đoạn hiện tại
 
@@ -28,15 +28,16 @@
 
 | Task | Người | Branch | Ghi chú |
 |---|---|---|---|
-| Báo cáo 3.3.2, 3.3.3 và Danh mục chữ viết tắt | Mai Văn Khai | `main` (PR #5) | Sinh từ `analysis/uc/uc-specs.md` bằng `analysis/report/tools/build_uc_section.py` theo WR-51 đến WR-53. **Chờ nhóm review** bản Word; bản mới nhất (98 trang, đã có quyết định 15/11) nằm trên nhánh `khai/blind-spot-review` |
-| Đưa quyết định điểm mù vào đặc tả và báo cáo | Mai Văn Khai | `khai/blind-spot-review` | Q-76 đến Q-82, NFR-14 đã ghi vào `scenario.md`, `nfr.md`, `uc-specs.md` và báo cáo (15/11). **Chờ nhóm review**, chưa commit, chưa PR |
+| Báo cáo: Danh mục chữ viết tắt, 3.3.1 (sơ đồ), 3.3.2, 3.3.3 | Mai Văn Khai | 3.3.2, 3.3.3 ở `main` (PR #5, #6); 3.3.1 ở `khai/uc-diagram-report` | 3.3.2, 3.3.3 sinh bằng `build_uc_section.py`; 3.3.1 dùng sơ đồ Visual Paradigm, chèn bằng `insert_uc_diagram.py` (15/11, chưa commit; ADR-005 cập nhật). **Chờ nhóm review** bản Word |
+| Review quyết định điểm mù Q-76 đến Q-82, NFR-14 | Cả nhóm | `main` (PR #6) | Đã đưa vào `scenario.md`, `nfr.md`, `uc-specs.md` và báo cáo (15/11). **Chờ nhóm review** |
 
 ## Tiếp theo
 
 - [ ] Team đọc lại `analysis/scenario.md` (bản chuẩn giai đoạn 1), `analysis/scenario-phase2.md` và bản Word `analysis/report/KichBanNghiepVu - Nhom 14.docx` (xuất lại 13/11, 58 trang)
 - [ ] Họp nhóm: chốt **ADR-004** (đang Đề xuất, có 4 câu hỏi cuối file), rà **26 UC giai đoạn 1**, **phân công** (điền cột "Phụ trách" trong `use-cases.md`)
-- [ ] Team review sơ đồ Use Case tổng quát `analysis/use-case-diagrams/UC-00-tong-quat.png` (26 UC) và bảng lý do quan hệ (`analysis/use-case-diagram.md` mục 2.2–2.3)
-- [ ] Sinh bản sơ đồ Use Case không mã UC cho báo cáo mục 3.3.1 (WR-51); xuất lại `KichBanNghiepVu - Nhom 14.docx` theo tên UC mới
+- [ ] Team xem chênh lệch giữa sơ đồ Use Case Visual Paradigm `analysis/use-case-diagrams/UC-00-tong-quat-vp.png` và 26 UC giai đoạn 1 (`analysis/use-case-diagram.md` mục 6), quyết có sửa sơ đồ không; thêm file `.vpp` vào `design/vp/`
+- [ ] Xuất lại `KichBanNghiepVu - Nhom 14.docx` theo tên UC mới và Q-76 đến Q-82
+- [ ] Review trang sơ đồ Use Case ở báo cáo mục 3.3.1 (trang ngang, sơ đồ Visual Paradigm; sửa sơ đồ thì xuất lại PNG rồi chạy `insert_uc_diagram.py`)
 - [ ] Review trang Danh mục chữ viết tắt, mục 3.3.2 (danh sách use case theo tác nhân) và 3.3.3 (đặc tả chi tiết, không mã UC, BR, Q) của `analysis/report/DacTaHeThong - Nhom 14.docx` (chép từ `uc-specs.md`; sửa đặc tả thì chạy lại `analysis/report/tools/build_uc_section.py`). FR, Dữ liệu, bảng thông báo (S-09, S-10) thêm vào phần Bổ sung của từng UC
 - [ ] Vẽ Activity (PlantUML, `design/activity/`) cho từng UC **sau khi** UC đó được duyệt đặc tả
 
