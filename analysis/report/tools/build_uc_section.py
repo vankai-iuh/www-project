@@ -51,6 +51,7 @@ ABBR_TITLE = "DANH MỤC CHỮ VIẾT TẮT"
 ABBR_GRID = [2268, 6796]
 ABBREVIATIONS = [
     ("ERD", r"\bERD\b", "Entity Relationship Diagram, sơ đồ thực thể liên kết"),
+    ("ISO", r"\bISO\b", "International Organization for Standardization, Tổ chức Tiêu chuẩn hóa Quốc tế"),
     ("JPG", r"\bJPG\b", "Định dạng ảnh JPEG (Joint Photographic Experts Group)"),
     ("MB", r"\bMB\b", "Megabyte, đơn vị dung lượng tệp"),
     ("NCC", r"\bNCC\b", "Nhà cung cấp suất ăn công nghiệp"),
@@ -208,8 +209,10 @@ def spec_table(md_rows):
         a, b = split_cells(line)
         if a.startswith("Use case:"):
             name = clean(re.sub(r"^\s*UC-\d{2}\s+", "", a[len("Use case:"):]))
+            # Ô trống rồi thay đoạn rỗng bằng tiêu đề; dùng para() để mã style khớp
+            # với mã đã tra theo tên (file lưu bằng WPS đổi mã style "NoSpacing").
             rows.append(cell([], full, 3).replace(
-                "<w:p><w:pPr><w:pStyle w:val=\"NoSpacing\"/></w:pPr></w:p>",
+                para([], "NoSpacing"),
                 para([run("Use case: ", True), run(name)], "NoSpacing")))
         elif a.startswith("**Luồng sự kiện"):
             rows.append(cell([clean(a)], full, 3, fill=GRAY))

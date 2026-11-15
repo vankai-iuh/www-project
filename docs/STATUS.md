@@ -2,7 +2,7 @@
 
 > File này là "trí nhớ chung" của team. Giữ **ngắn** (≤ 80 dòng): chỉ trạng thái hiện tại.
 > Lịch sử chi tiết nằm trong `docs/handoff/` (mới nhất: `2026-11-14-mai-van-khai-quy-tac-viet-bao-cao-3-3.md`), quyết định nằm trong `docs/decisions/`.
-> Cập nhật lần cuối: 2026-11-14 — bởi: Mai Văn Khai
+> Cập nhật lần cuối: 2026-11-15, bởi: Mai Văn Khai
 
 ## Giai đoạn hiện tại
 
@@ -28,8 +28,8 @@
 
 | Task | Người | Branch | Ghi chú |
 |---|---|---|---|
-| Báo cáo 3.3.2, 3.3.3 và Danh mục chữ viết tắt | Mai Văn Khai | `khai/uc-spec-merge` | Sinh từ `analysis/uc/uc-specs.md` bằng `analysis/report/tools/build_uc_section.py` theo WR-51 đến WR-53 (không mã nội bộ, hạn chế viết tắt). **Chờ nhóm review** bản Word. Phần báo cáo chưa commit, chưa PR |
-| Quyết các mục rà soát điểm mù | Mai Văn Khai | — | `analysis/review/2026-11-12-blind-spot-review.md`: 26/134 đã quyết, 51 chuyển giai đoạn 2 hoặc không còn áp dụng, **57 chờ quyết**. Bản rà soát đặc tả đã quyết đủ 20/20 |
+| Báo cáo 3.3.2, 3.3.3 và Danh mục chữ viết tắt | Mai Văn Khai | `main` (PR #5) | Sinh từ `analysis/uc/uc-specs.md` bằng `analysis/report/tools/build_uc_section.py` theo WR-51 đến WR-53. **Chờ nhóm review** bản Word; bản mới nhất (98 trang, đã có quyết định 15/11) nằm trên nhánh `khai/blind-spot-review` |
+| Đưa quyết định điểm mù vào đặc tả và báo cáo | Mai Văn Khai | `khai/blind-spot-review` | Q-76 đến Q-82, NFR-14 đã ghi vào `scenario.md`, `nfr.md`, `uc-specs.md` và báo cáo (15/11). **Chờ nhóm review**, chưa commit, chưa PR |
 
 ## Tiếp theo
 
@@ -38,7 +38,6 @@
 - [ ] Team review sơ đồ Use Case tổng quát `analysis/use-case-diagrams/UC-00-tong-quat.png` (26 UC) và bảng lý do quan hệ (`analysis/use-case-diagram.md` mục 2.2–2.3)
 - [ ] Sinh bản sơ đồ Use Case không mã UC cho báo cáo mục 3.3.1 (WR-51); xuất lại `KichBanNghiepVu - Nhom 14.docx` theo tên UC mới
 - [ ] Review trang Danh mục chữ viết tắt, mục 3.3.2 (danh sách use case theo tác nhân) và 3.3.3 (đặc tả chi tiết, không mã UC, BR, Q) của `analysis/report/DacTaHeThong - Nhom 14.docx` (chép từ `uc-specs.md`; sửa đặc tả thì chạy lại `analysis/report/tools/build_uc_section.py`). FR, Dữ liệu, bảng thông báo (S-09, S-10) thêm vào phần Bổ sung của từng UC
-- [ ] Quyết 57 mục còn chờ của bản rà soát điểm mù
 - [ ] Vẽ Activity (PlantUML, `design/activity/`) cho từng UC **sau khi** UC đó được duyệt đặc tả
 
 ## Đã xong
@@ -53,14 +52,15 @@
 - [x] Đồng bộ tài liệu chung cho 26 UC: `CLAUDE.md`, ADR-003/004/006, `use-cases.md`, `actors.md`, `glossary.md`, `nfr.md` (NFR-13), `conclusion.md`, `report-outline.md`
 - [x] Sơ đồ Use Case tổng quát: 7 actor, 4 generalization, 26 UC, 31 association, 21 «include» Đăng nhập, 1 «extend»
 - [x] Bản nháp đặc tả đủ 26 UC giai đoạn 1 (B3, 13/11); **đã duyệt 14/11**: chốt G-01 → G-28, áp dụng S-02 → S-19 (giá mẫu sang UC-16, tên UC theo sơ đồ, UC-22 tách luồng, UC-03 thêm đăng xuất)
+- [x] Bản rà soát điểm mù quyết đủ 134/134 (15/11): Q-76 đến Q-82, NFR-14; 14 mục chuyển giai đoạn 2 (`scenario-phase2.md` mục cuối)
 - [x] Quy tắc viết WR-01 đến WR-53, KT-01 đến KT-07 (`analysis/uc/writing-rules.md`, áp dụng mọi tài liệu); rà `uc-specs.md` theo quy tắc; tên UC bỏ `&` và viết đủ "nhà cung cấp" (14/11)
-- [x] Merge nhánh `uc-spec` vào `main` (PR #3), `khai/uc-spec-review` vào `main` (PR #4)
+- [x] Merge nhánh `uc-spec` vào `main` (PR #3), `khai/uc-spec-review` (PR #4), `khai/uc-spec-merge` (PR #5)
 - [x] Xuất lại `KichBanNghiepVu - Nhom 14.docx` từ `scenario.md` theo định dạng file chuẩn (13/11)
 - [x] Merge `khai/setup-analysis-phase` vào `main` (PR #1, #2)
 
 ## Câu hỏi nghiệp vụ còn mở
 
-Theo dõi tại `analysis/scenario.md` mục 5. **Đã chốt** (74/75): Q-01 → Q-56, Q-58 → Q-75. **Q-57** (ai vận hành quầy phát suất) chuyển giai đoạn 2 cùng UC-40. Lịch sử rà soát: `analysis/scenario-review.md`, `analysis/review/`.
+Theo dõi tại `analysis/scenario.md` mục 5. **Đã chốt** (81/82): từ Q-01 đến Q-56 và từ Q-58 đến Q-82. **Q-57** (ai vận hành quầy phát suất) chuyển giai đoạn 2 cùng UC-40. Lịch sử rà soát: `analysis/scenario-review.md`, `analysis/review/`.
 
 Nhật ký từng lần thay đổi: `docs/progress.md`.
 

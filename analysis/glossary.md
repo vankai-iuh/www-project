@@ -21,8 +21,8 @@
 | Gói suất | `MealPackage` | Một dòng của bảng giá (vd G01 Suất thường): **cơ cấu suất** + đơn giá (đã gồm vận chuyển). Có gói mẫu của NCC và gói trong từng phiên bản bảng giá. Gói mẫu (UC-28) chỉ gồm mã, tên và cơ cấu suất; giá mẫu nằm ở bảng giá mẫu |
 | Bảng giá mẫu | `TemplatePriceList` | Mỗi NCC một bảng: các gói mẫu kèm **giá mẫu**; không phiên bản, không cần xác nhận. Nguồn của giá tham khảo trên hồ sơ công khai và của phiên bản 1 bảng giá riêng (UC-16, S-02) |
 | Cơ cấu suất (cơ cấu cam kết) | `Portion` → `PortionDishGroup` → `PortionItem` (tham chiếu `DishStructureItem`) thuộc `MealPackage` | Cấu trúc chi tiết NCC cam kết cho một gói, khai **một lần trong gói** (Q-53); thực đơn phục vụ và thực đơn tuần dùng lại, không khai lại |
-| Hợp đồng | `Contract` | Chỉ ở trạng thái *Hiệu lực* sau khi doanh nghiệp xác nhận trên hệ thống A xác nhận khi chưa tới ngày bắt đầu thì ở `CONFIRMED` (chờ hiệu lực), hủy theo thỏa thuận thì `CANCELLED` (Q-68). Hợp đồng kế tiếp của cùng cặp lập được khi hợp đồng cũ còn hiệu lực, thời hạn không giao nhau (Q-67). |
-| Ca ăn | `MealShift` | Sáng / trưa / chiều / tối, có giờ mở và đóng đặt món |
+| Hợp đồng | `Contract` | Chỉ ở trạng thái *Hiệu lực* sau khi doanh nghiệp xác nhận trên hệ thống A xác nhận khi chưa tới ngày bắt đầu thì ở `CONFIRMED` (chờ hiệu lực), hủy theo thỏa thuận thì `CANCELLED` (Q-68); NCC cũng hủy được bản nháp hoặc hợp đồng bị từ chối, và thu hồi được hợp đồng đã gửi về nháp (Q-78). Hợp đồng kế tiếp của cùng cặp lập được khi hợp đồng cũ còn hiệu lực, thời hạn không giao nhau (Q-67). |
+| Ca ăn | `MealShift` | Sáng / trưa / chiều / tối, có giờ mở và đóng đặt món. Mỗi ngày và ca có cờ `OPENED` do tác vụ mở ca đặt (NFR-06) |
 | Khung thực đơn | `MenuSetup` | Cấu hình phục vụ NCC làm cho một hợp đồng: ca → thực đơn phục vụ (gắn gói) → món mặc định; thực đơn tuần chép từ đây |
 | Thực đơn phục vụ | `ServingMenu` | Gói suất ăn trong ca, gắn 1 gói của bảng giá, có ngày áp dụng trong tuần (vd Suất cải thiện chỉ T6) và món mặc định cho từng cơ cấu món. CaterSoft gọi là "điểm dự trù" |
 | Ca ăn – ngày phục vụ | (tính toán) | Ca không lưu ngày phục vụ; ngày phục vụ của ca = hợp ngày áp dụng của các thực đơn phục vụ (Q-52) |
@@ -39,7 +39,7 @@
 | Admin NCC | `UserAccount` (vai trò `SUPPLIER_ADMIN`) | Tài khoản duy nhất của NCC ở giai đoạn 1, do người đăng ký NCC tạo; làm mọi chức năng phía NCC (ADR-006) |
 | Nhân viên NCC | `SupplierStaff` | Tài khoản của NCC với vai trò Quản lý / Bếp / Giao hàng **Giai đoạn 2** (ADR-006). |
 | Giờ giao thực tế | `Order.deliveredAt` | Lúc tài xế bấm Đã giao; dùng tính tỷ lệ đúng giờ và mốc 2 giờ để F đánh dấu hoàn thành |
-| Đơn hàng | `Order` | Gom các lượt đặt món của một doanh nghiệp trong một ca/ngày **theo từng hợp đồng (NCC)** khi chốt; lưu cố định đơn giá. Loại: `REGULAR` / `SUPPLEMENTARY` |
+| Đơn hàng | `Order` | Gom các lượt đặt món của một doanh nghiệp trong một ca/ngày **theo từng hợp đồng (NCC)** khi chốt; lưu cố định đơn giá. Loại: `REGULAR` / `SUPPLEMENTARY`. Mã đơn dạng <số hợp đồng>-<yyyyMMdd>-<loại bữa>-<số thứ tự>; dòng đơn lưu bản sao tên gói, phần, món (Q-81) |
 | Đơn bổ sung | `Order` (type `SUPPLEMENTARY`) | Admin DN lập sau khi ca chốt để thêm suất; NCC phải chấp nhận **Giai đoạn 2** (ADR-006). |
 | Chốt đơn | `OrderClosing` | Khóa đặt món khi đóng ca và chốt số lượng |
 | Phiếu tổng hợp sản xuất | `ProductionSummary` | Số phần từng món và nguyên liệu cần (số phần × định lượng) **Giai đoạn 2** (ADR-006). |
@@ -55,5 +55,5 @@
 | Xử lý vi phạm | `SupplierSanction` | Cảnh báo / tạm khóa / vô hiệu hóa NCC, có lý do và lịch sử |
 | Khoản điều chỉnh | `StatementAdjustment` | Chênh lệch (âm/dương) phát sinh sau khi bảng kê đã tạo, cộng vào bảng kê kỳ sau |
 | Hủy phục vụ đột xuất | `ServiceCancellation` | Hủy ca sau giờ mở đặt món, hai bên xác nhận; có thể kèm số suất vẫn tính tiền |
-| Thanh toán | `Payment` | Một lần thu ghi nhận cho bảng kê (trả ngoài hệ thống); một bảng kê có thể có nhiều lần thu |
+| Thanh toán | `Payment` | Một lần thu ghi nhận cho bảng kê (trả ngoài hệ thống); một bảng kê có thể có nhiều lần thu. Trạng thái `RECORDED`; ghi nhầm thì NCC hủy, lần thu chuyển `VOIDED` và không tính vào số đã thu (Q-82) |
 | Hàng đợi thông báo | `NotificationOutbox` | Thông báo ghi trong cùng giao dịch nghiệp vụ, khóa chống trùng (sự kiện, đối tượng, người nhận); tác vụ riêng gửi email, thử lại tối đa 5 lần (Q-71, NFR-13) |
