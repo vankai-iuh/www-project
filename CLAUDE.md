@@ -65,7 +65,8 @@ analysis/            Giai đoạn 1: thu thập & đặc tả yêu cầu
   report/            Tài liệu đặc tả hoàn chỉnh để nộp
 design/              Giai đoạn 2: thiết kế
   architecture.md    DS-01 kiến trúc · database/erd.md DS-02 · api.md DS-03 · class-diagram.md DS-04
-  activity/UC-xx-*.puml/.md  Activity diagram theo UC, PlantUML (báo cáo mục 3.4)
+  activity/drawing-rules.md  Quy tắc vẽ Activity (AD-xx, AK-xx), ký hiệu theo Visual Paradigm
+  activity/UC-xx-*.md/.png  Activity diagram theo UC, vẽ bằng Visual Paradigm, kèm bảng truy vết (báo cáo mục 3.4)
   sequence/UC-xx-*.md  Sequence diagram theo UC, tạo từ sequence/_template.md · ui/ wireframe
   vp/                Project Visual Paradigm (.vpp) cho Sequence/Class/ERD, mỗi module một file + common.vpp
 development/         Giai đoạn 3: mã nguồn (package theo module nghiệp vụ)
@@ -90,7 +91,7 @@ docs/           Context dùng chung cho team & Claude
 - **Ngôn ngữ**: tài liệu viết bằng tiếng Việt; code, tên biến, tên bảng, commit message bằng tiếng Anh.
 - **Module nghiệp vụ** (dùng cho UC, thiết kế và package code): `account`, `supplier`, `contract`, `menu`, `order`, `payment`, `report`.
 - **Diagram**: mỗi sơ đồ = ảnh + file `.md` cùng tên mô tả bằng chữ.
-  - **Activity** (ADR-005): **Claude vẽ** bằng PlantUML (`brew install plantuml`; `PLANTUML_LIMIT_SIZE=16384 plantuml -tpng *.puml`), nằm trong `design/activity/`, chỉ vẽ khi UC đã có đặc tả; sau khi render, Claude xem lại ảnh và chỉnh bố cục cho tới khi đọc được.
+  - **Activity** (ADR-005, cập nhật 15/11/2026): **Claude vẽ** trong **Visual Paradigm** (sinh file XML để nhập vào VP, rồi xuất ảnh), theo ký hiệu UML của VP. **Bắt buộc đọc `design/activity/drawing-rules.md` và ảnh mẫu `analysis/references/Activity Diagram - Them Sach.png` trước khi vẽ.** Mỗi sơ đồ có file `design/activity/UC-xx-*.md` với bảng truy vết: mọi phần tử ghi nguồn trong đặc tả (bước, ngoại lệ); ảnh `.png` đặt cạnh, file `.vpp` trong `design/vp/`. Chỉ vẽ khi UC đã có đặc tả; vẽ hàng loạt sau khi sơ đồ thí điểm UC-13 được duyệt làm mẫu chuẩn.
   - **Use Case tổng quát** (ADR-005, cập nhật 15/11/2026): **thành viên vẽ bằng Visual Paradigm**. Ảnh dùng cho báo cáo: `analysis/use-case-diagrams/UC-00-tong-quat-vp.png` (chèn vào mục 3.3.1 bằng `python3 analysis/report/tools/insert_uc_diagram.py "analysis/report/DacTaHeThong - Nhom 14.docx"`), file `.vpp` trong `design/vp/`. Chênh lệch giữa sơ đồ và đặc tả ghi ở `analysis/use-case-diagram.md` mục 6. Quy ước mô hình giữ nguyên: mọi UC của người dùng đã đăng nhập «include» **UC-03 Đăng nhập** (trừ UC-01, 02, 12, 34). Bản sinh bằng `gen_uc_overview.py` (`UC-00-tong-quat.*`) chỉ còn để tham khảo, ngừng cập nhật.
   - **Sơ đồ Use Case**: trước khi viết hay sửa, **bắt buộc đọc** `analysis/references/Common-mistakes-draw-UseCase-diagrams.md` và rà ảnh theo đó (tên UC là cụm động từ; actor là vai trò, nằm ngoài boundary; không lấy nút bấm/CRUD nhỏ làm UC; chiều mũi tên «include» base → included, «extend» extending → base; không association giữa hai UC; có boundary đặt tên; không dồn mọi thứ vào một bản vẽ).
   - **Sequence, Class, ERD, kiến trúc** (ADR-002): vẽ bằng **Visual Paradigm**. File `.vpp` trong `design/vp/` tách theo module (không merge được, báo nhóm trước khi sửa `common.vpp`). **Claude soạn mô tả** (dùng tên phần tử VP, đủ chi tiết để vẽ không cần đoán), **thành viên vẽ** trong VP theo mô tả đó.

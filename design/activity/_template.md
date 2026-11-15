@@ -1,59 +1,53 @@
-# Activity: UC-XX <Tên use case>
+# Activity: UC-xx <Tên use case>
 
-> Chép file này thành `UC-XX-ten-khong-dau.md` và tạo `UC-XX-ten-khong-dau.puml` cùng tên (ADR-005).
-> Render: `PLANTUML_LIMIT_SIZE=16384 plantuml -tpng -tsvg UC-XX-ten-khong-dau.puml`, ra `.png` và `.svg` đặt cạnh file này.
-> Chỉ vẽ khi UC đã có đặc tả trong `analysis/uc/`. Phần mô tả bằng chữ bên dưới là bắt buộc và phải khớp với sơ đồ.
+> Chép file này thành `UC-xx-ten-khong-dau.md`. Trước khi soạn, đọc `design/activity/drawing-rules.md` và ảnh mẫu `analysis/references/Activity Diagram - Them Sach.png`.
+> Chỉ vẽ khi UC đã có đặc tả trong `analysis/uc/uc-specs.md`. Mọi phần tử trên sơ đồ phải có dòng trong bảng truy vết, kèm nguồn trong đặc tả (AD-23). Phần tử không ghi được nguồn là lỗi.
 
 | | |
 |---|---|
-| **UC** | UC-XX — `analysis/uc/UC-XX-*.md` |
-| **Nguồn sơ đồ** | `design/activity/UC-XX-ten-khong-dau.puml` |
-| **Phụ trách** | |
+| UC | UC-xx <Tên use case>, `analysis/uc/uc-specs.md` |
+| Ảnh | `design/activity/UC-xx-ten-khong-dau.png` (xuất từ Visual Paradigm) |
+| Project VP | `design/vp/<tên file>.vpp`, sơ đồ "<tên sơ đồ>" |
+| Trạng thái | Chưa vẽ / Đã vẽ, chờ duyệt / Đã duyệt |
 
-![UC-XX activity](UC-XX-ten-khong-dau.png)
+![UC-xx activity](UC-xx-ten-khong-dau.png)
 
-## Swimlane
+## 1. Làn
 
-Actor · Hệ thống (thêm lane khác nếu có, vd NCC / Doanh nghiệp)
+| Làn (tiêu đề in hoa) | Nguồn |
+|---|---|
+| <TÁC NHÂN> | Dòng Actor của đặc tả |
+| HỆ THỐNG | AD-04 |
 
-## Các hoạt động
+## 2. Phần tử
 
-| # | Lane | Hoạt động / Quyết định | Nhánh |
+Thứ tự từ trên xuống. Mã: I (initial node), A (action của luồng chính), E (action thông báo của ngoại lệ), D (decision node), M (merge node), F (final node).
+
+| Mã | Loại (VP) | Làn | Nội dung trên sơ đồ | Nguồn trong đặc tả |
+|---|---|---|---|---|
+| I1 | Initial Node | <TÁC NHÂN> | | Bắt đầu luồng chính (AD-01) |
+| A1 | Action | <TÁC NHÂN> | <câu của bước 1>. | bước 1 |
+| D1 | Decision Node | HỆ THỐNG | (không ghi chữ) | ngoại lệ x.1 |
+| F1 | Activity Final Node | | | kết thúc của ngoại lệ x.1 / bước cuối |
+
+## 3. Control flow
+
+| Từ | Tới | Guard | Nguồn trong đặc tả |
 |---|---|---|---|
-| 1 | Actor | | |
-| 2 | Hệ thống | ◇ Điều kiện …? | Có → 3 · Không → 2e |
+| I1 | A1 | | luồng chính |
+| D1 | … | <điều kiện của ngoại lệ> | ngoại lệ x.1 |
+| D1 | … | <mệnh đề phủ định> | luồng chính |
 
-## Khung PlantUML mẫu
+## 4. Luồng thay thế không vẽ (AD-22)
 
-```plantuml
-@startuml UC-XX-ten-khong-dau
-skinparam defaultFontName Arial
-skinparam monochrome true
-skinparam shadowing false
-title UC-XX – <Tên use case>
+| Luồng | Nội dung | Ghi chú |
+|---|---|---|
+| xa | <tóm tắt> | Không vẽ |
 
-|Actor|
-start
-:Hoạt động 1;
-|Hệ thống|
-:Kiểm tra điều kiện;
-if (Điều kiện hợp lệ?) then (có)
-  :Hoạt động 3;
-else (không)
-  :Báo lỗi;
-  |Actor|
-  stop
-endif
-|Hệ thống|
-fork
-  :Gửi thông báo email;
-fork again
-  :Ghi nhật ký (NFR-09);
-end fork
-|Actor|
-:Xem kết quả;
-stop
-@enduml
-```
+## 5. Câu hỏi còn mở
 
-Quy tắc: tên lane trùng tên actor trong `analysis/use-case-diagram.md`; mỗi nhánh `if` phải có nhãn; mỗi luồng kết thúc bằng `stop` (hoặc `end` nếu bị hủy).
+Ghi những chỗ đặc tả chưa đủ để vẽ hoặc phải chọn cách trình bày (AD-28). Không tự quyết.
+
+## 6. Kết quả rà ảnh
+
+Ghi sau khi xuất ảnh: kết quả từng mục AK-01 đến AK-06 và các chênh lệch với ảnh mẫu.
