@@ -2,7 +2,7 @@
 
 > Bản hoàn chỉnh, dùng cho báo cáo mục **3.1 Khảo sát nghiệp vụ** và làm đầu vào cho đặc tả UC.
 > Nguồn: `analysis/research/System specification scenario.md` (bản research gốc của nhóm) và quy trình thực đơn tham khảo của CaterSoft.
-> Đã chốt Q-01 → Q-56, Q-58 → Q-75 (xem mục 5); Q-57 để giai đoạn 2. Kịch bản sẵn sàng làm đầu vào cho đặc tả UC.
+> Đã chốt từ Q-01 đến Q-56 và từ Q-58 đến Q-82 (xem mục 5); Q-57 để giai đoạn 2. Q-76 đến Q-82 (15/11/2026) giải các mục còn chờ của bản rà soát điểm mù `analysis/review/2026-11-12-blind-spot-review.md`. Kịch bản sẵn sàng làm đầu vào cho đặc tả UC.
 > **Phạm vi giai đoạn 1**: 26 UC (25 UC theo ADR-006, cộng UC-42 Khóa / mở khóa doanh nghiệp theo Q-61). Nội dung chi tiết của các tính năng giai đoạn 2 đã chuyển sang `analysis/scenario-phase2.md`; ở đây chỉ còn một câu dẫn tại chỗ cũ.
 
 ## 1. Bối cảnh
@@ -24,7 +24,7 @@ Dữ liệu mẫu bên dưới được dùng xuyên suốt kịch bản (tên �
 |---|---|
 | Doanh nghiệp A | Công ty TNHH May mặc An Phát, KCN Tân Thuận, Phường Tân Thuận, TP.HCM, khoảng 300 nhân viên. Admin/HR: chị Lan (Trưởng phòng HCNS). |
 | Nhân viên của A | Anh Minh (mã NV `AP0123`, ăn mặn), chị Hoa (`AP0456`, ăn chay). |
-| NCC F | Công ty Suất ăn Phúc Lộc, có bếp trung tâm **B01** tại Phường Tân Mỹ, TP.HCM, năng lực 500–1.500 suất/ngày. Quản lý: anh Tâm. Tài xế giao hàng là nhân viên của F. |
+| NCC F | Công ty Suất ăn Phúc Lộc, có bếp trung tâm **B01** tại Phường Tân Mỹ, TP.HCM, năng lực từ 100 đến 1.500 suất/ngày. Quản lý: anh Tâm. Tài xế giao hàng là nhân viên của F. |
 | Quản trị nền tảng | Đội vận hành và hỗ trợ của nền tảng. |
 | Khách (Guest) | Người chưa đăng nhập: xem trang giới thiệu, tìm kiếm NCC, đăng ký tài khoản. |
 
@@ -118,7 +118,7 @@ Vì Admin đồng thời là nhân viên, khi kích hoạt hệ thống tạo lu
 - **Giấy chứng nhận ATTP** (Q-26) là **file đính kèm tùy chọn**, kèm ngày hết hạn:
   - không bắt buộc khi đăng ký hay xác minh, và **không ảnh hưởng tới vận hành**;
   - chỉ làm tăng **uy tín**: hồ sơ có nhãn "Có chứng nhận ATTP";
-  - khi giấy hết hạn thì nhãn tự ẩn, NCC vẫn hoạt động bình thường.
+  - khi giấy hết hạn thì nhãn tự ẩn, NCC vẫn hoạt động bình thường. Nhãn được tính lúc hiển thị: giấy còn hiệu lực hết ngày hết hạn (Q-76).
 
 **Tài khoản NCC** (ADR-006). Ở giai đoạn 1, người đăng ký (anh Tâm) là tài khoản **Admin NCC** duy nhất của F và làm mọi chức năng phía NCC: hồ sơ, món, gói suất, bảng giá, hợp đồng, thực đơn, giao hàng và ghi nhận thanh toán. Tài khoản nhân viên NCC có phân quyền Quản lý / Bếp / Giao hàng (UC-05) thuộc giai đoạn 2 (xem `scenario-phase2.md`).
 
@@ -189,7 +189,7 @@ Quy tắc:
 - Mỗi món thuộc **một hoặc nhiều** nhóm món. Nhóm món dùng để lọc món khi điền thực đơn tuần: một dòng chỉ nhận món thuộc nhóm món của dòng đó. Món chưa được gắn nhóm nào thì không chọn được khi điền thực đơn.
 - **Sửa nhóm món của một món** (Q-59). Thêm nhóm cho món luôn được. Bỏ một nhóm khỏi món thì bị **chặn** nếu món đang nằm ở ô thực đơn tuần có ngày phục vụ từ hôm nay trở đi thuộc nhóm đó, hoặc đang là món mặc định của cơ cấu món thuộc nhóm đó; hệ thống liệt kê các chỗ đang dùng để Bếp đổi món trước. Ô của các ngày đã qua là lịch sử, không bị ảnh hưởng. Ví dụ: P05 Sữa chua đang ở dòng Tráng miệng 3 các ngày 02/11 → 07/11 và là món mặc định của Tráng miệng 3, Tráng miệng 4, nên chị Mai không bỏ được nhóm Tráng miệng khỏi P05 cho tới khi đổi món ở các chỗ đó.
 - Nhóm món chay riêng (Món chay, Canh chay, Xào chay) dùng cho phần chay, để không lọt món mặn vào suất chay. Món dùng được cho cả hai thì gắn cả hai nhóm, vd P03 thuộc Xào và Xào chay.
-- Món đã được dùng trong thực đơn tuần thì **không xóa được**, chỉ *ngừng sử dụng* được. Ngừng sử dụng thì món không chọn được cho thực đơn mới, nhưng lịch sử vẫn giữ.
+- Món đã được dùng trong thực đơn tuần thì **không xóa được**, chỉ *ngừng sử dụng* được. Ngừng sử dụng thì món không chọn được cho thực đơn mới, nhưng lịch sử vẫn giữ. Món ngừng sử dụng không bị gỡ khỏi các ô đã điền; hệ thống liệt kê các ô từ hôm nay trở đi và các thực đơn phục vụ đang dùng món làm món mặc định để NCC tự đổi (Q-80).
 
 **Gói suất mẫu & cơ cấu suất** (UC-28) **và bảng giá mẫu** (UC-16). Trong suất ăn công nghiệp, giá được tính **theo suất (gói)**, không tính theo từng món (Q-06). Mỗi gói gồm hai thành phần:
 
@@ -218,6 +218,7 @@ Cấu thành của cơ cấu suất (Q-58, theo mô hình tham khảo CaterSoft)
 
 - Một cơ cấu món chỉ xuất hiện **một lần** trong một gói.
 - Mã gói cố định sau khi gói đã được chép vào bảng giá, và không được tái sử dụng.
+- Gói mẫu đã có trong bảng giá mẫu hoặc đã được chép vào bảng giá riêng thì không xóa được, chỉ ngừng dùng (`INACTIVE`); gói ngừng dùng không hiện trên hồ sơ và không được chép vào bảng giá mới. Gói chưa từng được dùng thì xóa được (Q-76).
 - Tự cập nhật cơ cấu khi có phiên bản bảng giá mới (Q-53, GĐ8), chép thực đơn tuần sang khách hàng khác (Q-38, giai đoạn 2) và so sánh hai phiên bản bảng giá (UC-17) đều khớp dòng theo cặp này.
 - Đổi tên hiển thị của cơ cấu món không ảnh hưởng việc khớp. Muốn đổi nhóm món của một dòng thì bỏ cơ cấu món cũ và thêm một cơ cấu món khác.
 
@@ -274,7 +275,9 @@ Danh mục cơ cấu món của F dùng cho ba gói mẫu: Món mặn 1, Món m�
 | Ca phục vụ | Trưa |
 | Giá gói thấp nhất ≤ | 40.000đ |
 
-Kết quả sắp xếp được theo giá tham khảo. Chị mở hồ sơ chi tiết của F để xem các gói mẫu kèm giá tham khảo, thực đơn mẫu và nhãn ATTP (nếu có).
+Trang tìm kiếm có thêm ô tìm theo tên NCC (tên hiển thị hoặc tên pháp lý, không phân biệt chữ hoa, chữ thường và dấu); khi có từ khóa, hệ thống bỏ bộ lọc khu vực mặc định. Nhờ vậy, doanh nghiệp đã gọi điện trước với NCC tìm thẳng được hồ sơ của NCC đó (Q-76).
+
+Kết quả sắp xếp được theo giá tham khảo, tính bằng giá mẫu thấp nhất của NCC; bằng nhau thì xếp theo tên hiển thị. Chỉ NCC đã khai đủ thông tin bắt buộc của hồ sơ mới được hiển thị; NCC chưa có gói nào trong bảng giá mẫu ghi "Chưa có giá tham khảo", không khớp bộ lọc giá và xếp cuối khi sắp theo giá (Q-76). Chị mở hồ sơ chi tiết của F để xem các gói mẫu kèm giá tham khảo, thực đơn mẫu và nhãn ATTP (nếu có).
 
 **Liên hệ hợp tác.** Doanh nghiệp liên hệ NCC theo **một trong hai cách**. Mọi trao đổi chi tiết (số suất, ca, ngân sách, ngày bắt đầu) đều diễn ra **ngoài hệ thống**. Hệ thống chỉ ghi nhận từ khi phát sinh **bảng giá** và **hợp đồng**.
 
@@ -288,7 +291,7 @@ Kết quả sắp xếp được theo giá tham khảo. Chị mở hồ sơ chi 
    | Yêu cầu kèm theo | Ô chọn: Gửi thực đơn mẫu; Gửi bảng giá |
    | Lời nhắn | Lời chào, giới thiệu nhu cầu |
 
-   Hệ thống lưu lời mời và gửi email thông báo cho F.
+   Hệ thống lưu lời mời và gửi email thông báo cho F. Các ô "Gửi thực đơn mẫu", "Gửi bảng giá" chỉ được lưu và hiển thị cho F; hệ thống không tạo việc cần làm và không nhắc (Q-76).
 
 **NCC phản hồi lời mời** (UC-14, Q-08). Anh Tâm xem lời mời và liên hệ chị Lan ngoài hệ thống. Sau đó anh bấm **Chấp nhận** trên hệ thống, hoặc **Từ chối** kèm lý do nếu không phù hợp.
 
@@ -330,14 +333,16 @@ Quy tắc (phần giai đoạn 1 của Q-27):
 Quy tắc (Q-06, Q-18, Q-19):
 
 - Bảng giá tính **theo gói suất**. Đơn giá **đã gồm vận chuyển**. Các khoản khác (VAT, phụ phí) chỉ ghi chú bằng văn bản, không cộng vào tiền phải trả.
-- **Ngày hiệu lực thực tế** = ngày áp dụng đề xuất, hoặc **ngày hôm sau ngày A xác nhận** nếu A xác nhận trễ. Không áp dụng giá hồi tố.
+- **Ngày hiệu lực thực tế** là ngày áp dụng đề xuất nếu A xác nhận trước ngày đó; nếu A xác nhận vào chính ngày đề xuất hoặc muộn hơn thì là **ngày hôm sau ngày A xác nhận**, kể cả với phiên bản chỉ đổi giá. Ngày này được tính ngay lúc A xác nhận (Q-77). Không áp dụng giá hồi tố.
+- Mỗi cặp A và F có tối đa **một phiên bản đang chờ**: phiên bản `PENDING`, hoặc phiên bản `CONFIRMED` chưa tới ngày hiệu lực. Khi đang có phiên bản `PENDING`, F muốn sửa thì thu hồi về nháp; khi đang có phiên bản `CONFIRMED` chờ hiệu lực, F soạn được bản nháp nhưng chỉ gửi được sau khi phiên bản đó có hiệu lực. Mỗi cặp có tối đa một bản nháp; bản mới chép từ phiên bản `CONFIRMED` nếu có, nếu không thì từ phiên bản `ACTIVE` (Q-77).
 - Tại một ngày, mỗi cặp A–F có **đúng một** phiên bản đang áp dụng. Khi phiên bản mới có hiệu lực, phiên bản cũ chuyển sang `SUPERSEDED`.
 - **Đơn giá của đơn hàng lấy theo phiên bản đang áp dụng vào ngày phục vụ**. **Nhân viên không thấy giá** (Q-46): khi đặt món, nhân viên chỉ thấy tên gói. Giá chỉ hiện cho Admin doanh nghiệp và NCC. Khi chốt đơn, đơn giá được lưu cố định vào đơn.
 - **Điều chỉnh giá giữa kỳ hợp đồng** (vd giá nguyên liệu tăng): F tạo phiên bản mới, ghi lý do và ngày áp dụng (thường là đầu tháng sau). Nếu A chưa xác nhận, phiên bản cũ vẫn được dùng.
-- Giá/phần của thực đơn phục vụ (GĐ7) **không nhập tay**: mỗi thực đơn phục vụ gắn với một **gói** trong bảng giá, và giá hiển thị theo ngày phục vụ.
+- Giá/phần của thực đơn phục vụ (GĐ7) **không nhập tay**: mỗi thực đơn phục vụ gắn với một **mã gói** trong bảng giá, và giá, cơ cấu được tra theo mã gói và ngày phục vụ (Q-77).
 - **Cơ cấu suất là một phần của bảng giá** (Q-53). A xác nhận bảng giá là xác nhận luôn cơ cấu của từng gói. Mọi thay đổi cơ cấu (thêm hoặc bớt cơ cấu món, thêm hoặc bớt nhóm món, đổi số lượng chọn, đổi loại Món chính hoặc Món phụ) đều phải qua **phiên bản bảng giá mới** và A phải xác nhận. NCC không thể bớt món mà vẫn giữ giá.
 - Phiên bản có **đổi cơ cấu** chỉ áp dụng cho những ngày **chưa mở đặt món**, vì nhân viên đã đặt theo cơ cấu cũ. Nếu ngày hiệu lực thực tế rơi vào ngày mà ca đã mở đặt món, ngày hiệu lực lùi sang ngày đầu tiên chưa mở. Phiên bản chỉ đổi giá không bị ràng buộc này, vì đơn giá được lưu khi chốt đơn.
-- Thêm gói mới (vd Suất lễ Tết) cũng đi qua một phiên bản bảng giá mới.
+- Thêm gói mới (vd Suất lễ Tết) cũng đi qua một phiên bản bảng giá mới. Bỏ một gói được tính là đổi cơ cấu: khi gửi, nếu gói đang gắn với thực đơn phục vụ thì hệ thống cảnh báo F; từ ngày hiệu lực, thực đơn phục vụ của gói đó không còn xuất hiện trong thực đơn tuần (Q-77).
+- Khi A xác nhận phiên bản đổi cơ cấu, hệ thống cập nhật ngay cơ cấu của các thực đơn tuần đã khởi tạo cho các ngày từ ngày hiệu lực thực tế trở đi. Tác vụ lúc 00:00 ngày hiệu lực chỉ chuyển trạng thái (Q-77).
 
 | Trạng thái bảng giá | Ý nghĩa |
 |---|---|
@@ -360,16 +365,16 @@ Quy tắc (Q-06, Q-18, Q-19):
    | Nhóm | Trường | Ví dụ |
    |---|---|---|
    | Định danh | Số hợp đồng, ngày lập | HĐ-2026-0015, 06/10/2026 |
-   | Bên A (doanh nghiệp) | Tên pháp lý, MST, địa chỉ trụ sở, người đại diện, chức vụ, liên hệ. Tự điền từ hồ sơ | Công ty TNHH May mặc An Phát · Ông Trần Văn Phát, Giám đốc |
+   | Bên A (doanh nghiệp) | Tên pháp lý, MST, địa chỉ trụ sở, liên hệ: tự điền từ hồ sơ. Người đại diện, chức vụ: F nhập, điền sẵn từ hợp đồng gần nhất giữa hai bên (Q-78) | Công ty TNHH May mặc An Phát · Ông Trần Văn Phát, Giám đốc |
    | Bên B (NCC) | Như bên A, kèm bếp phục vụ. Tự điền từ hồ sơ | Công ty Suất ăn Phúc Lộc · bếp B01 |
-   | Phạm vi | **Loại bữa** phục vụ, ngày phục vụ trong tuần, số suất dự kiến/ngày (min–max), đối tượng phục vụ | Trưa · T2–T7 · 250–300 · nhân viên của A |
+   | Phạm vi | Mỗi **loại bữa** một dòng: ngày phục vụ trong tuần, số suất dự kiến/ngày (tối thiểu, tối đa); đối tượng phục vụ (Q-78) | Trưa, từ Thứ Hai đến Thứ Bảy, từ 250 đến 300 suất; nhân viên của A |
    | Địa chỉ giao hàng | Xem bảng bên dưới | |
    | Thời hạn | Ngày bắt đầu, ngày kết thúc | 12/10/2026 – 11/10/2027 |
    | Thanh toán | Chu kỳ, hạn thanh toán, phương thức, tài khoản nhận (xem bảng bên dưới) | Tháng · 10 ngày · chuyển khoản |
    | Chấm dứt | **Số ngày báo trước** khi đơn phương chấm dứt | 30 ngày |
    | Giá | Không nhập số. Hợp đồng ghi câu tham chiếu cố định: *"Đơn giá áp dụng theo bảng giá đã được hai bên xác nhận trên hệ thống tại ngày phục vụ"* | |
 
-   *Phần B – Điều khoản*, là văn bản lấy từ mẫu, F **sửa được**:
+   *Phần B – Điều khoản*, là văn bản lấy từ mẫu, F **sửa được**. Phần B là văn bản tĩnh, được chép vào hợp đồng khi tạo và không có trường trộn; số liệu vận hành chỉ nằm ở Phần A, Phần B dẫn chiếu "theo Phần A". Sửa mẫu không làm thay đổi hợp đồng đã tạo (Q-78):
 
    | Điều | Nội dung chính |
    |---|---|
@@ -408,8 +413,10 @@ Quy tắc (Q-06, Q-18, Q-19):
    | Chu kỳ thanh toán | **Ngày / Tuần / Tháng / Quý** | **Tháng** |
    | Hạn thanh toán | Số ngày sau khi kỳ kết thúc. Với chu kỳ Ngày: trả khi nhận hàng | 10 ngày |
    | Phương thức | Tiền mặt / Chuyển khoản | Chuyển khoản |
-   | Tài khoản nhận của F | Ngân hàng, số tài khoản, chủ tài khoản | |
-2. F bấm **Xuất PDF** để xem bản hợp đồng (gồm Phần A và Phần B; **không in bảng giá**), rồi **Gửi email**: hệ thống gửi file PDF cho chị Lan.
+   | Tài khoản nhận của F | Ngân hàng, số tài khoản, chủ tài khoản. F nhập, điền sẵn từ hợp đồng gần nhất của F (Q-78) | |
+2. F bấm **Xuất PDF** để xem bản hợp đồng (gồm Phần A và Phần B; **không in bảng giá**), rồi **Gửi email**: hệ thống gửi file PDF cho chị Lan. Khi gửi, ngày bắt đầu không được ở quá khứ; nếu bảng giá chưa có hiệu lực tại ngày bắt đầu, hệ thống cảnh báo nhưng không chặn (Q-78). Số hợp đồng đánh theo dãy riêng của F và năm lập, cấp khi tạo bản nháp và không tái sử dụng.
+
+   Gửi xong mới phát hiện sai sót mà A chưa phản hồi thì F **thu hồi** hợp đồng về `DRAFT`, sửa rồi gửi lại; hệ thống báo cho A, file PDF đã gửi không còn giá trị. Bản nháp lập nhầm, hoặc hợp đồng bị từ chối mà F không gửi lại, thì F **hủy** kèm lý do (Q-78).
 3. Hai bên in và ký bản giấy **ngoài hệ thống**.
 4. Ngày 08/10, chị Lan vào hệ thống bấm **Xác nhận hợp đồng** (UC-19), đính kèm bản scan đã ký (không bắt buộc). Bản scan là bằng chứng, không thay cho chữ ký số. Nếu nội dung sai, chị bấm *Từ chối* kèm lý do; F sửa rồi gửi lại.
 5. Vì ngày bắt đầu (12/10) còn ở tương lai, hợp đồng ở trạng thái *Chờ hiệu lực*. Đến 00:00 ngày 12/10, hệ thống tự chuyển sang **Hiệu lực**.
@@ -424,15 +431,15 @@ Quy tắc (Q-06, Q-18, Q-19):
 
 | Trạng thái hợp đồng | Ý nghĩa | Chuyển sang |
 |---|---|---|
-| `DRAFT` | F đang soạn | `SENT` (F gửi) |
-| `SENT` | Đã gửi, chờ A xác nhận | `CONFIRMED` (A xác nhận, ngày bắt đầu ở tương lai) · `ACTIVE` (A xác nhận, đã tới ngày bắt đầu) · `REJECTED` (A từ chối) |
-| `REJECTED` | A từ chối, kèm lý do | `SENT` (F sửa và gửi lại) |
+| `DRAFT` | F đang soạn, hoặc đã thu hồi về nháp | `SENT` (F gửi) · `CANCELLED` (F hủy kèm lý do, Q-78) |
+| `SENT` | Đã gửi, chờ A xác nhận | `CONFIRMED` (A xác nhận, ngày bắt đầu ở tương lai) · `ACTIVE` (A xác nhận, đã tới ngày bắt đầu) · `REJECTED` (A từ chối) · `DRAFT` (F thu hồi khi A chưa phản hồi, Q-78) |
+| `REJECTED` | A từ chối, kèm lý do | `SENT` (F sửa và gửi lại) · `CANCELLED` (F hủy kèm lý do, Q-78) |
 | `CONFIRMED` | A đã xác nhận, chưa tới ngày bắt đầu (chờ hiệu lực); F đã thiết lập được khung và thực đơn tuần (Q-67) | `ACTIVE` (00:00 ngày bắt đầu) · `CANCELLED` (hai bên thỏa thuận hủy, Q-68) |
 | `ACTIVE` | Hiệu lực | `EXPIRED` (00:00 ngày sau ngày kết thúc, không gia hạn) · `TERMINATING` (có ngày chấm dứt, GĐ14) · `TERMINATED` (nền tảng vô hiệu hóa NCC) |
 | `TERMINATING` | Đã có ngày chấm dứt (thỏa thuận hoặc đơn phương), vẫn hiệu lực và vận hành bình thường | `TERMINATED` (00:00 ngày sau ngày chấm dứt, Q-69; hoặc nền tảng vô hiệu hóa NCC) · `ACTIVE` (rút lại thông báo chấm dứt đơn phương, Q-32) |
 | `EXPIRED` | Đã qua ngày kết thúc | — (hợp tác lại bằng hợp đồng mới) |
 | `TERMINATED` | Đã chấm dứt trước hạn | — |
-| `CANCELLED` | Hai bên thỏa thuận hủy trước ngày bắt đầu, kèm lý do (Q-68) | — |
+| `CANCELLED` | Hai bên thỏa thuận hủy trước ngày bắt đầu (Q-68), hoặc F hủy bản nháp hay hợp đồng bị từ chối (Q-78); kèm lý do | — |
 
 Ở giai đoạn 1 không có bước chuyển sang `TERMINATED` do nền tảng vô hiệu hóa NCC (UC-08, giai đoạn 2).
 
@@ -456,11 +463,11 @@ Quy tắc giao dịch (Q-09, Q-10, sửa bởi Q-67):
 Chị Lan tạo tài khoản cho **từng nhân viên** (UC-04): mã NV, họ tên, phòng ban, email, số điện thoại. Import file Excel thuộc giai đoạn 2 (xem `scenario-phase2.md`).
 
 - Ở giai đoạn 1, **mọi nhân viên phải có email** (ADR-006): nhân viên nhận email để tự đặt mật khẩu, rồi tự đăng nhập và đặt món. Hồ sơ nhân viên không có email, tạo nhanh hồ sơ và đặt hộ thuộc giai đoạn 2 (Q-34).
-- Mã NV là duy nhất trong một doanh nghiệp. Phòng ban dùng để lọc danh sách nhân viên (và cho danh sách phát suất, báo cáo ở giai đoạn 2).
+- Mã NV là duy nhất trong một doanh nghiệp, tính cả nhân viên đã bị vô hiệu hóa (Q-79). Phòng ban là trường chữ, bỏ khoảng trắng thừa, dùng để hiển thị và lọc danh sách nhân viên; danh mục phòng ban (cho danh sách phát suất, báo cáo, Trưởng bộ phận) thuộc giai đoạn 2.
 - Hồ sơ nhân viên của Admin đăng ký doanh nghiệp được tạo tự động với mã tạm `ADMIN-01` và phòng ban "Chưa phân loại" (Q-62, GĐ1); chị Lan sửa lại như mọi nhân viên khác.
 - Email của nhân viên không đổi được (Q-72). Nhân viên muốn dùng email khác thì chị Lan vô hiệu hóa tài khoản cũ và tạo tài khoản mới với email mới.
 
-Khi nhân viên nghỉ việc, chị Lan **vô hiệu hóa** tài khoản (không xóa) để giữ lịch sử đặt món.
+Khi nhân viên nghỉ việc, chị Lan **vô hiệu hóa** tài khoản (không xóa) để giữ lịch sử đặt món. Nhân viên quay lại làm việc thì chị Lan **kích hoạt lại** tài khoản cũ: tài khoản chuyển `ACTIVE`, hệ thống gửi email đặt mật khẩu mới, lịch sử giữ nguyên (Q-79).
 
 ### GĐ7. Thiết lập khung thực đơn
 
@@ -474,6 +481,8 @@ Sau khi A xác nhận hợp đồng ngày 08/10 (hợp đồng *Chờ hiệu l�
 | Giờ mở đặt món | 14:00 ngày hôm trước (D-1) |
 | Giờ đóng đặt món (khóa, chốt số lượng) | 09:00 ngày phục vụ (D) |
 | Giờ giao dự kiến | 11:15 |
+
+Giờ giao dự kiến nằm trong ngày phục vụ D; giờ mở và giờ đóng đặt món nằm trong khoảng từ 00:00 ngày D-1 tới trước giờ giao. Bữa giao sau nửa đêm được khai là bữa của ngày hôm sau. Giờ mẫu của từng loại bữa nằm trong dữ liệu khởi tạo của danh mục loại bữa. Ca chưa có trong thực đơn tuần nào đã khởi tạo thì xóa được; ca đã có thì không xóa được (Q-80).
 
 Ca **không khai ngày phục vụ** (Q-52). Ngày phục vụ của ca được hệ thống tính bằng **hợp các ngày áp dụng** của các thực đơn phục vụ trong ca; ở ví dụ này là Thứ Hai – Thứ Bảy. Ngày không có thực đơn phục vụ nào thì ca không mở đặt món.
 
@@ -492,7 +501,8 @@ Như vậy, Thứ Sáu nhân viên chỉ thấy Suất cải thiện; các ngày
 Quy tắc (Q-21, Q-53):
 
 - Thực đơn phục vụ **dùng cơ cấu suất của gói** (phần, nhóm món, loại món, số lượng chọn, cơ cấu món). F không khai lại cơ cấu nên không cần kiểm tra khớp.
-- **Ngày áp dụng** của thực đơn phục vụ ⊆ ngày phục vụ trong phạm vi hợp đồng (Q-41, Q-52). Hệ thống không cho chọn ngày nằm ngoài phạm vi hợp đồng.
+- **Ngày áp dụng** của thực đơn phục vụ phải nằm trong các ngày phục vụ của dòng phạm vi hợp đồng ứng với loại bữa của ca (Q-41, Q-52, Q-78). Hệ thống không cho chọn ngày nằm ngoài phạm vi hợp đồng.
+- Thực đơn phục vụ chỉ xuất hiện ở những ngày mà phiên bản bảng giá áp dụng vào ngày đó có gói của nó; khi chọn gói chưa có hiệu lực, màn hình ghi "Gói có hiệu lực từ <ngày>" (Q-80).
 - Một gói chỉ gắn với một thực đơn phục vụ trong ca.
 
 Thuật ngữ "điểm dự trù" trong CaterSoft tương ứng với thực đơn phục vụ ở đây. Trong cùng một ca, mỗi thực đơn phục vụ chỉ xuất hiện một lần.
@@ -514,7 +524,7 @@ Thuật ngữ "điểm dự trù" trong CaterSoft tương ứng với thực đ�
 
 ### GĐ8. Lập và công bố thực đơn tuần
 
-1. Thứ Ba 20/10, F chọn **hợp đồng với A** và **Tuần 44 (26/10 – 01/11/2026)**, rồi bấm **Khởi tạo thực đơn tuần** (UC-29). Hệ thống chép ca và thực đơn phục vụ từ khung sang tuần mới. Với từng ngày, hệ thống lấy **cơ cấu suất của gói theo phiên bản bảng giá áp dụng vào ngày phục vụ** (phần, nhóm món, các cơ cấu món), rồi điền sẵn món mặc định vào các ô.
+1. Thứ Ba 20/10, F chọn **hợp đồng với A** và **Tuần 44 (26/10 – 01/11/2026)** (tuần đánh số theo ISO 8601, mỗi thực đơn tuần xác định bằng hợp đồng và ngày Thứ Hai của tuần, Q-80), rồi bấm **Khởi tạo thực đơn tuần** (UC-29). Hệ thống chép ca và thực đơn phục vụ từ khung sang tuần mới. Với từng ngày, hệ thống lấy **cơ cấu suất của gói theo phiên bản bảng giá áp dụng vào ngày phục vụ** (phần, nhóm món, các cơ cấu món), rồi điền sẵn món mặc định vào các ô.
 2. Trên lưới tuần, mỗi ngày chỉ hiện các thực đơn phục vụ áp dụng cho ngày đó: T2–T5 và T7 có Suất thường và Suất tăng cường; T6 có Suất cải thiện. F **chỉ điền hoặc đổi món** vào các dòng, chọn món từ ngân hàng (chỉ hiện món **thuộc nhóm món** của dòng), và **không thêm hay bớt dòng** được (Q-21, Q-53). Ví dụ ngày **Thứ Hai 26/10**:
 
    | Gói | Phần | Món chính | Món phụ |
@@ -533,17 +543,18 @@ Thuật ngữ "điểm dự trù" trong CaterSoft tương ứng với thực đ�
    **Ngày đặc biệt** và **ngày không phục vụ** (UC-30, Q-22, Q-25) thuộc giai đoạn 2 (xem `scenario-phase2.md`). Ở giai đoạn 1, mỗi ngày dùng đúng thực đơn phục vụ theo khung.
 3. F bấm **Công bố** chậm nhất **17:00 Thứ Sáu tuần trước** (23/10) (Q-12). Nhân viên chỉ thấy thực đơn đã công bố.
    - Nếu đến hạn mà chưa công bố, hệ thống gửi email nhắc F và báo cho A.
+   - Ca chỉ mở đặt món cho ngày thuộc thực đơn tuần đã công bố. Tới giờ mở mà tuần chưa công bố thì ca chưa mở, và hệ thống báo ngay cho F và A. F công bố muộn thì các ca chưa tới giờ đóng được mở ngay, giờ đóng giữ nguyên (Q-80).
    - Thực đơn đã công bố vẫn sửa món tự do được cho các ngày **chưa tới giờ mở đặt món**.
 4. **Đổi món đột xuất** sau giờ mở đặt món (UC-30, Q-12) và **chép thực đơn tuần sang khách hàng khác** (Q-38) thuộc giai đoạn 2 (xem `scenario-phase2.md`). Ở giai đoạn 1, từ giờ mở đặt món của một ngày, món của ngày đó không đổi được nữa; F điền thực đơn riêng cho từng khách hàng.
 5. Cập nhật cấu trúc của các tuần đã khởi tạo:
-   - **Đổi cơ cấu suất** (phiên bản bảng giá mới, GĐ4): khi phiên bản có hiệu lực, hệ thống **tự cập nhật** cơ cấu cho các ngày chưa mở đặt món (Q-53). Các dòng được khớp theo cặp (mã gói, cơ cấu món) (Q-58): món ở dòng còn tồn tại được giữ, dòng mới để trống, dòng bị bỏ thì biến mất. F nhận thông báo danh sách ô cần điền, và được nhắc lại trước giờ mở đặt món. Nếu tới giờ mở đặt món mà vẫn còn ô trống, **ca vẫn mở bình thường** (Q-55):
+   - **Đổi cơ cấu suất** (phiên bản bảng giá mới, GĐ4): ngay khi A xác nhận phiên bản, hệ thống **tự cập nhật** cơ cấu cho các ngày từ ngày hiệu lực thực tế trở đi, là những ngày chưa mở đặt món (Q-53, Q-77). Các dòng được khớp theo cặp (mã gói, cơ cấu món) (Q-58): món ở dòng còn tồn tại được giữ, dòng mới để trống, dòng bị bỏ thì biến mất. F nhận thông báo danh sách ô cần điền, và được nhắc lại trước giờ mở đặt món. Nếu tới giờ mở đặt món mà vẫn còn ô trống, **ca vẫn mở bình thường** (Q-55):
      - Ô trống tự lấy **món mặc định** của thực đơn phục vụ cho cơ cấu món đó (UC-27), nếu có.
      - Nếu không có món mặc định, dòng bị **ẩn** trong ngày đó. Với mọi nhóm món, số lượng chọn trong ngày đó là số nhỏ hơn giữa n và số món còn lại; nếu bằng số món còn lại thì các món còn lại đi kèm (Q-74). Nhóm món không còn món nào thì ẩn luôn. Phần không còn món chính nào thì nhân viên không chọn được phần đó.
      - Giá suất **không đổi**, vì cơ cấu và gói vẫn là của phiên bản bảng giá đã xác nhận; dòng bị ẩn chỉ là thiếu món trong ngày.
      - Hệ thống ghi lịch sử (ô nào được điền tự động, dòng nào bị ẩn) và thông báo cho F và A.
 
      Ví dụ: phiên bản bảng giá mới thêm cơ cấu món *Tráng miệng 3* vào nhóm Tráng miệng (Món phụ) của phần mặn Suất thường với số lượng chọn 2 (đi kèm cả 2), áp dụng từ Thứ Hai 02/11. Tới 14:00 Chủ nhật 01/11 (giờ mở đặt món của ngày 02/11), F chưa điền ô này và thực đơn phục vụ cũng chưa có món mặc định cho dòng mới. Ca vẫn mở; ngày 02/11 Suất thường hiện như cũ (không có Tráng miệng 3; nhóm Tráng miệng còn một món nên số lượng chọn trong ngày là 1, đi kèm), giá vẫn theo phiên bản mới. A nhận thông báo "Suất thường 02/11 thiếu 1 món: Tráng miệng 3".
-   - **Sửa khung** (ca, thực đơn phục vụ, ngày áp dụng, món mặc định): F dùng **Cập nhật cấu hình mới nhất**. Hệ thống đồng bộ ca và thực đơn phục vụ; các món đã xếp trong ô được giữ nguyên. Thao tác này chỉ áp dụng cho các ngày chưa mở đặt món.
+   - **Sửa khung** (ca, thực đơn phục vụ, ngày áp dụng, món mặc định): F dùng **Cập nhật cấu hình mới nhất**. Hệ thống đồng bộ ca và thực đơn phục vụ theo cả hai chiều: phần mới được thêm và điền món mặc định; thực đơn phục vụ bị xóa hoặc bị bớt ngày thì bị gỡ khỏi các ngày đó; món ở các dòng còn lại giữ nguyên. Hệ thống hiện bản xem trước và chỉ áp dụng khi F xác nhận (Q-80). Thao tác này chỉ áp dụng cho các ngày chưa mở đặt món.
 
 | Trạng thái thực đơn tuần | Ý nghĩa |
 |---|---|
@@ -552,7 +563,7 @@ Thuật ngữ "điểm dự trù" trong CaterSoft tương ứng với thực đ�
 
 ### GĐ9. Nhân viên đặt món
 
-Từ 14:00 Chủ Nhật 25/10, ca Trưa của Thứ Hai 26/10 mở đặt món (UC-32).
+Từ 14:00 Chủ Nhật 25/10, ca Trưa của Thứ Hai 26/10 mở đặt món (UC-32). Màn hình thực đơn mặc định hiện các ngày có ca đang mở hoặc sắp mở trong 7 ngày tới, nên Chủ Nhật anh Minh vẫn thấy ca của Thứ Hai tuần sau (Q-80).
 
 - **Anh Minh** chọn *Suất thường* → *Phần mặn* → món chính *Cá basa sốt cà*. Mỗi nhóm Món phụ của Suất thường chỉ có một món nên tự động đi kèm. Anh bấm **Đặt món**.
 - **Chị Hoa** chọn *Suất thường* → *Phần chay*. Phần chay chỉ có 1 món chính nên không phải chọn. Chị bấm **Đặt món**.
@@ -583,7 +594,8 @@ Quy tắc:
 Đúng 09:00 Thứ Hai 26/10, **hệ thống tự động** khóa ca và **chốt đơn** (UC-34):
 
 - Gom tất cả lượt đặt món của A trong ca **thuộc hợp đồng A–F** thành **1 đơn hàng**. Nếu A có nhiều NCC, mỗi NCC có đơn riêng.
-- Lưu cố định đơn giá của từng gói tại thời điểm chốt.
+- Lưu cố định đơn giá của từng gói tại thời điểm chốt, kèm bản sao mã gói, tên gói, tên phần, mã món và tên món (Q-81).
+- Cấp mã đơn dạng `<số hợp đồng>-<ngày phục vụ yyyyMMdd>-<loại bữa>-<số thứ tự>`, vd HĐ-2026-0015-20261026-TRUA-01 (Q-81).
 - Gửi thông báo cho F và chị Lan.
 - Ca **không có ai đặt** thì không tạo đơn, chỉ gửi thông báo "Ca Trưa 26/10: 0 suất" cho F và A (Q-47).
 
@@ -607,14 +619,16 @@ Kết quả chốt ngày 26/10 (250 suất):
 ### GĐ11. Giao nhận
 
 1. 10:45, tài xế của F (giai đoạn 1 dùng tài khoản Admin NCC của F) mở **phiếu giao nhận** trên điện thoại và bấm **Xuất giao**. Đơn chuyển sang `DELIVERING`. Phiếu ghi số suất theo từng gói và phần (UC-37).
-   11:12, xe tới nhà ăn xưởng 2, tài xế bấm **Đã giao**. Đơn chuyển sang `DELIVERED`, và hệ thống ghi **giờ giao thực tế** là 11:12 (Q-40). Giờ này được lưu trên phiếu giao nhận, làm căn cứ khi có khiếu nại giao trễ, và là mốc tính 2 giờ ở bước 4.
+   11:12, xe tới nhà ăn xưởng 2, tài xế ghi **số giao** theo từng gói và phần (mặc định bằng số suất của đơn, chỉ được giảm, giảm thì ghi lý do) rồi bấm **Đã giao** (Q-81). Đơn chuyển sang `DELIVERED`, và hệ thống ghi **giờ giao thực tế** là 11:12 (Q-40). Giờ này được lưu trên phiếu giao nhận, làm căn cứ khi có khiếu nại giao trễ, và là mốc tính 2 giờ ở bước 4.
 2. Chị Lan kiểm đếm và thấy có 1 suất thường mặn bị đổ vỡ. Chị nhập **số suất thực nhận** là Suất thường 199, Suất tăng cường 50, kèm ghi chú lý do, rồi bấm **Xác nhận nhận hàng** (UC-38). Đơn chuyển sang `COMPLETED`.
 3. Bàn giao theo chu kỳ thanh toán của hợp đồng:
    - **Chu kỳ Ngày**: chị Lan **thanh toán** ngay (GĐ12), sau đó tài xế mới bàn giao suất ăn.
    - **Chu kỳ Tuần / Tháng / Quý**: tài xế bàn giao ngay sau khi A xác nhận số thực nhận; tiền được gom vào bảng kê của kỳ.
 
    Hợp đồng mẫu A–F dùng chu kỳ **Tháng**, nên ngày 26/10 bàn giao ngay.
-4. Nếu F đã bàn giao mà A quên xác nhận trên hệ thống, F được **đánh dấu Hoàn thành** đơn (Q-14). F chỉ làm được việc này sau 2 giờ kể từ **giờ giao thực tế** (lúc bấm Đã giao). Khi đó A nhận thông báo, và số lượng giao được coi là số lượng đã chấp nhận. Quyền khiếu nại trong 24 giờ thuộc giai đoạn 2 (UC-39).
+
+   Nếu tài xế quên bấm Đã giao, chị Lan vẫn xác nhận nhận hàng được khi đơn còn `DELIVERING`: hệ thống ghi giờ giao thực tế bằng thời điểm xác nhận, đánh dấu "Giờ giao do doanh nghiệp ghi", lấy số giao bằng số suất của đơn, rồi chuyển đơn sang `COMPLETED` (Q-81).
+4. Nếu F đã bàn giao mà A quên xác nhận trên hệ thống, F được **đánh dấu Hoàn thành** đơn (Q-14). F chỉ làm được việc này sau 2 giờ kể từ **giờ giao thực tế** (lúc bấm Đã giao). Khi đó A nhận thông báo, và số giao được coi là số lượng đã chấp nhận. Hằng ngày, hệ thống nhắc F và A các đơn còn `CLOSED`, `DELIVERING` hoặc `DELIVERED` sau ngày phục vụ; hệ thống không tự hoàn thành đơn (Q-81). Quyền khiếu nại trong 24 giờ thuộc giai đoạn 2 (UC-39).
 
 Đơn hàng có **loại đơn**: `REGULAR` (đơn thường, sinh ra khi chốt ca) hoặc `SUPPLEMENTARY` (đơn bổ sung do Admin DN lập). Ở giai đoạn 1 chỉ có đơn `REGULAR`; đơn bổ sung thuộc giai đoạn 2.
 
@@ -628,7 +642,7 @@ Kết quả chốt ngày 26/10 (250 suất):
 | `PENDING_ACCEPTANCE` | Chỉ có ở đơn bổ sung: chờ F chấp nhận | `CLOSED` (F bấm Chấp nhận trước hạn chót) · `REJECTED` (F từ chối kèm lý do; hệ thống tự chuyển khi quá hạn chót; hoặc ca bị hủy phục vụ đột xuất) |
 | `REJECTED` | Chỉ có ở đơn bổ sung: F từ chối, quá hạn chót, hoặc ca bị hủy | — (trạng thái cuối; A lập đơn bổ sung khác nếu còn trong hạn) |
 | `CLOSED` | Đã chốt số lượng (hoặc F đã chấp nhận đơn bổ sung), F đang chuẩn bị | `DELIVERING` (tài xế bấm Xuất giao) · `CANCELLED` (hủy phục vụ đột xuất được bên kia xác nhận, Q-37) |
-| `DELIVERING` | Tài xế đã bấm Xuất giao | `DELIVERED` (tài xế bấm Đã giao; hệ thống ghi giờ giao thực tế, Q-40) |
+| `DELIVERING` | Tài xế đã bấm Xuất giao | `DELIVERED` (tài xế ghi số giao và bấm Đã giao; hệ thống ghi giờ giao thực tế, Q-40, Q-81) · `COMPLETED` (A xác nhận nhận hàng khi tài xế quên bấm Đã giao, Q-81) |
 | `DELIVERED` | Tài xế đã bấm Đã giao; có giờ giao thực tế | `COMPLETED` (A xác nhận số thực nhận; hoặc F đánh dấu Hoàn thành sau 2 giờ kể từ giờ giao thực tế, Q-14) |
 | `COMPLETED` | Hoàn thành: A xác nhận số thực nhận, hoặc F đánh dấu sau 2 giờ. Sau 24 giờ thì đơn được **khóa khiếu nại** và đủ điều kiện vào bảng kê | `DISPUTED` (A khiếu nại trong 24 giờ, Q-30) · — (quá 24 giờ: trạng thái cuối) |
 | `DISPUTED` | A khiếu nại số lượng hoặc chất lượng; đơn tạm tách khỏi bảng kê | `COMPLETED` (hai bên thống nhất số suất chấp nhận, Q-28; không mở lại 24 giờ khiếu nại) |
@@ -694,11 +708,11 @@ Với chu kỳ Tuần/Tháng/Quý, bảng kê được tạo **trễ 1 ngày** s
 - Bảng kê **chỉ là bản tổng hợp** và **không cần A xác nhận lại**, vì số suất của từng đơn đã được xác nhận khi nhận hàng (hoặc F đã đánh dấu hoàn thành). Bảng kê sẵn sàng thanh toán ngay khi được tạo.
 - Khiếu nại từng đơn để tách đơn khỏi bảng kê thuộc giai đoạn 2 (UC-39).
 
-**Bước 4 – Ghi nhận thanh toán.** A chuyển khoản, rồi đính kèm ảnh chứng từ (không bắt buộc). F xác nhận **Đã thu**, ghi số tiền, ngày, phương thức và mã giao dịch. Một bảng kê có thể thu **nhiều lần**; còn thiếu thì là *Thanh toán một phần*.
+**Bước 4 – Ghi nhận thanh toán.** A chuyển khoản, rồi đính kèm ảnh chứng từ (không bắt buộc). F xác nhận **Đã thu**, ghi số tiền, ngày, phương thức và mã giao dịch. Một bảng kê có thể thu **nhiều lần**; còn thiếu thì là *Thanh toán một phần*. Lần thu ghi nhầm không sửa trực tiếp: F **hủy lần thu** kèm lý do, lần thu được giữ lại với trạng thái `VOIDED` và không tính vào số đã thu; hệ thống tính lại trạng thái bảng kê và báo cho A (Q-82).
 
 **Bước 5 – Theo dõi.**
 
-- Quá hạn mà chưa thu đủ: bảng kê bị đánh dấu **Quá hạn** và hệ thống gửi email nhắc A.
+- Quá hạn mà chưa thu đủ: bảng kê bị đánh dấu **Quá hạn** và hệ thống gửi email nhắc A. Ngày hạn vẫn còn trong hạn, nên bảng kê tháng 10 có hạn 10/11/2026 bị đánh dấu từ 00:00 ngày 11/11. Hệ thống nhắc vào ngày đầu quá hạn, sau đó cứ 7 ngày nhắc một lần cho tới khi thu đủ (Q-82).
 - Cả hai bên xem được **sổ đối soát** theo khoảng ngày, gồm: số đặt, số giao, số chấp nhận, đơn giá, giá trị, đã thu, còn nợ.
 
 Hóa đơn điện tử VAT **nằm ngoài phạm vi**. Hệ thống chỉ lưu đơn hàng và bảng kê, để sau này tích hợp với nhà cung cấp hóa đơn điện tử.
@@ -711,6 +725,11 @@ Hóa đơn điện tử VAT **nằm ngoài phạm vi**. Hệ thống chỉ lưu 
 | `OVERDUE` | Quá hạn thanh toán, chưa thu đủ (gắn kèm `UNPAID` / `PARTIALLY_PAID`) |
 
 Nhãn **Trễ** của bảng kê bổ sung (Q-70) không phải trạng thái thanh toán; bảng kê bổ sung đi qua các trạng thái như mọi bảng kê.
+
+| Trạng thái lần thu | Ý nghĩa |
+|---|---|
+| `RECORDED` | Đã ghi nhận, tính vào số đã thu |
+| `VOIDED` | F đã hủy vì ghi nhầm, kèm lý do; không tính vào số đã thu (Q-82) |
 
 ### GĐ13. Hỗ trợ & xử lý vi phạm (giai đoạn 2)
 
@@ -878,6 +897,13 @@ Cột **Trạng thái**: *Đã chốt* (đợt đầu chốt 24–25/10/2026) ho
 | Q-73 | Đã chốt | **Chi tiết bổ sung khi ghi Q-60 → Q-72** (đề xuất và người dùng xác nhận 13/11/2026):<br>(1) Trang tài khoản cá nhân (UC-41): sửa họ tên, số điện thoại; đổi mật khẩu phải nhập mật khẩu hiện tại; quên mật khẩu luôn báo "Nếu email có tài khoản, chúng tôi đã gửi hướng dẫn đặt lại mật khẩu.", link 24 giờ dùng một lần; danh sách thông báo có đánh dấu đã đọc, bấm vào mở đúng đối tượng.<br>(2) Khóa doanh nghiệp thì lời mời hợp tác đang chờ của doanh nghiệp chuyển `CANCELLED`; mở khóa thì tài khoản trở lại trạng thái trước khi khóa.<br>(3) Hủy hợp đồng `CONFIRMED` thì khung và thực đơn tuần đã lập không còn dùng.<br>(4) Ví dụ "năm 2028 A kết thúc quan hệ với F" và ví dụ bảng kê bổ sung ngày 03/04/2027.<br>(5) Cảnh báo (không chặn) khi điền cùng một món vào hai dòng của một nhóm có lựa chọn trong cùng ngày, vì nhân viên sẽ phải chọn giữa hai món giống nhau (Q-74) | UC-21, UC-29, UC-41, UC-42 |
 | Q-74 | Đã chốt | **Số lượng chọn dùng chung cho mọi nhóm món** (chốt 13/11/2026; sửa Q-11, Q-55, Q-58(4); giải lại R-25 theo phương án (2) của bản rà soát điểm mù):<br>(1) Mọi yêu cầu nhóm món, cả Món chính lẫn Món phụ, có Số lượng chọn n, mặc định 1, với 1 ≤ n ≤ k (k là số cơ cấu món của nhóm). n < k: nhân viên chọn từ 1 tới n món; n = k: cả nhóm đi kèm (thay cho giá trị để trống).<br>(2) Nhóm có lựa chọn, kể cả nhóm Món phụ, bắt buộc chọn ít nhất 1 món.<br>(3) Tránh đổi nghĩa gói vì giá trị mặc định: form gói hiện nghĩa của n; thêm cơ cấu món vào nhóm thì hệ thống hỏi lại n; bảng giá và so sánh phiên bản ghi nghĩa này để doanh nghiệp xác nhận. Thêm hoặc bớt cơ cấu món làm n > k thì phải sửa n.<br>(4) Loại món giữ vai trò: đúng một nhóm Món chính mỗi phần, hiển thị, dòng đơn theo món chính, ẩn phần khi không còn món chính (Q-55).<br>(5) Lượt đặt lưu mọi món đã chọn. Đơn ghi số phần của từng món thuộc nhóm có lựa chọn; món thuộc nhóm đi kèm có số phần bằng số suất của phần.<br>(6) Ô trống lúc mở đặt món (Q-55): số lượng chọn trong ngày là số nhỏ hơn giữa n và số món còn lại; bằng số món còn lại thì đi kèm.<br>(7) Giai đoạn 2: file đặt hộ có một cột cho mỗi nhóm có lựa chọn; phiếu tổng hợp, đơn bổ sung và danh sách phát suất ghi cả món phụ đã chọn. | UC-16, UC-17, UC-28, UC-29, UC-32, UC-34; giai đoạn 2: UC-23, UC-33, UC-35, UC-36, UC-40 |
 | Q-75 | Đã chốt | **Mã số thuế của doanh nghiệp bị khóa** (đề xuất G-27 khi đặc tả UC-42, người dùng chấp nhận 13/11/2026; bổ sung Q-60, Q-61): doanh nghiệp `DISABLED` không tính vào ràng buộc duy nhất của mã số thuế, để bên đúng đăng ký lại sau khi quản trị khóa tổ chức đăng ký sai; mở khóa bị chặn nếu mã số thuế đã thuộc một doanh nghiệp khác đang hoạt động. Email của các tài khoản thuộc doanh nghiệp bị khóa vẫn bị giữ (Q-45) | UC-01, UC-02, UC-42 |
+| Q-76 | Đã chốt | **Hồ sơ, tìm kiếm và lời mời** (chốt 15/11/2026; giải R-13, R-17, R-18, R-27, R-29, R-30, R-33):<br>(1) Trang tìm kiếm chỉ hiện NCC `VERIFIED` đã khai đủ thông tin bắt buộc của hồ sơ (tên hiển thị, khu vực giao, năng lực, ít nhất một ca phục vụ). Khi hồ sơ chưa đủ, màn hình hồ sơ của NCC liệt kê các mục còn thiếu để được hiển thị.<br>(2) NCC chưa có gói nào trong bảng giá mẫu vẫn được hiển thị, thẻ kết quả ghi "Chưa có giá tham khảo"; NCC này không khớp bộ lọc giá và xếp cuối khi sắp theo giá.<br>(3) Sắp xếp theo giá tham khảo dùng giá mẫu thấp nhất, cùng tiêu chí với bộ lọc giá; bằng nhau thì xếp theo tên hiển thị.<br>(4) Có ô tìm theo tên NCC (tên hiển thị hoặc tên pháp lý), không phân biệt chữ hoa, chữ thường và dấu. Khi có từ khóa, hệ thống bỏ bộ lọc khu vực mặc định.<br>(5) Hồ sơ chi tiết mở bằng đường dẫn trực tiếp chỉ khi NCC đang được hiển thị trên trang tìm kiếm; trường hợp khác hệ thống báo "Nhà cung cấp hiện không công khai." Doanh nghiệp đang có quan hệ hợp tác `ACTIVE` với NCC vẫn xem được hồ sơ, không có nút gửi lời mời.<br>(6) Nhãn "Có chứng nhận ATTP" được tính lúc hiển thị: nhãn hiện khi ngày hết hạn từ hôm nay trở đi, tức giấy còn hiệu lực hết ngày hết hạn. Nhắc giấy sắp hết hạn thuộc giai đoạn 2.<br>(7) Gói mẫu đã có trong bảng giá mẫu hoặc đã được chép vào bảng giá riêng thì không xóa được, chỉ ngừng dùng (gói chuyển từ `ACTIVE` sang `INACTIVE`, như món ở G-09): gói ngừng dùng không hiện trên hồ sơ và không được chép vào bảng giá mới; các bảng giá đã có giữ nguyên. Gói chưa từng được dùng thì xóa được. Mã gói không tái sử dụng (Q-58).<br>(8) Các ô "Gửi thực đơn mẫu", "Gửi bảng giá" trong lời mời chỉ được lưu và hiển thị cho NCC; hệ thống không tạo việc cần làm và không nhắc | UC-11, UC-12, UC-13, UC-28 |
+| Q-77 | Đã chốt | **Phiên bản bảng giá** (chốt 15/11/2026; giải R-36 đến R-41; sửa G-11, làm rõ Q-18, Q-53):<br>(1) Mỗi cặp doanh nghiệp và NCC có tối đa một phiên bản đang chờ: phiên bản `PENDING`, hoặc phiên bản `CONFIRMED` chưa tới ngày hiệu lực. Khi đang có phiên bản `PENDING`, NCC muốn sửa thì thu hồi phiên bản đó về nháp. Khi đang có phiên bản `CONFIRMED` chờ hiệu lực, NCC soạn được bản nháp nhưng chỉ gửi được sau khi phiên bản đó có hiệu lực.<br>(2) Mỗi cặp có tối đa một bản `DRAFT`; bấm "Tạo phiên bản mới" khi đã có bản nháp thì hệ thống mở lại bản nháp đó. Bản mới chép từ phiên bản `CONFIRMED` nếu có, nếu không thì từ phiên bản `ACTIVE`; nếu chưa có phiên bản nào được xác nhận thì chép từ phiên bản bị từ chối gần nhất. Số phiên bản được cấp khi gửi lần đầu.<br>(3) Ngày hiệu lực thực tế được tính ngay lúc doanh nghiệp xác nhận: là ngày áp dụng đề xuất nếu doanh nghiệp xác nhận trước ngày đó; nếu xác nhận vào chính ngày đề xuất hoặc muộn hơn thì là ngày hôm sau ngày xác nhận. Quy tắc này áp dụng cả cho phiên bản chỉ đổi giá. Với phiên bản đổi cơ cấu, nếu ngày đó đã có ca của hợp đồng mở đặt món thì ngày hiệu lực lùi sang ngày đầu tiên mà mọi ca của hợp đồng đều chưa mở.<br>(4) Cơ cấu của các thực đơn tuần đã khởi tạo được cập nhật ngay lúc doanh nghiệp xác nhận, cho các ngày từ ngày hiệu lực thực tế trở đi. Tác vụ lúc 00:00 ngày hiệu lực chỉ chuyển trạng thái `CONFIRMED` sang `ACTIVE` và phiên bản trước sang `SUPERSEDED`. Giá và cơ cấu của một ngày luôn tra theo ngày phục vụ, không theo trạng thái hiện tại.<br>(5) Thực đơn phục vụ lưu mã gói, không lưu gói của một phiên bản cụ thể; giá và cơ cấu được tra theo mã gói và ngày phục vụ. Tên gói sửa được qua phiên bản mới, mã gói cố định (Q-58).<br>(6) Phiên bản mới bỏ một gói được tính là đổi cơ cấu. Khi gửi, nếu gói bị bỏ đang gắn với thực đơn phục vụ, hệ thống cảnh báo NCC. Từ ngày hiệu lực, thực đơn phục vụ của gói đó không còn xuất hiện trong thực đơn tuần (Q-80), NCC và Admin doanh nghiệp nhận thông báo | UC-16, UC-17, UC-27, UC-29, UC-34 |
+| Q-78 | Đã chốt | **Hợp đồng** (chốt 15/11/2026; giải R-43, R-45, R-46, R-47, R-48, R-95; sửa Q-52 về phạm vi):<br>(1) NCC thu hồi được hợp đồng `SENT` về `DRAFT` khi doanh nghiệp chưa phản hồi; hệ thống báo cho doanh nghiệp, file PDF đã gửi không còn giá trị. NCC hủy được hợp đồng `DRAFT` hoặc `REJECTED`, kèm lý do; hợp đồng chuyển `CANCELLED`. Giới hạn một hợp đồng đang soạn hoặc chờ xác nhận (G-12) chỉ tính các hợp đồng `DRAFT`, `SENT`, `REJECTED`.<br>(2) Phạm vi ghi theo từng loại bữa: mỗi dòng gồm loại bữa, các ngày phục vụ trong tuần và số suất dự kiến mỗi ngày (tối thiểu, tối đa). Ngày áp dụng của thực đơn phục vụ được kiểm tra theo dòng phạm vi của loại bữa của ca. Ví dụ bữa Trưa từ Thứ Hai đến Thứ Bảy, bữa Tối từ Thứ Hai đến Thứ Sáu.<br>(3) Phần A: hệ thống điền tên pháp lý, mã số thuế và địa chỉ từ hồ sơ hai bên. Người đại diện, chức vụ của hai bên và tài khoản nhận tiền của NCC do NCC nhập; hệ thống điền sẵn từ hợp đồng gần nhất (của cặp hai bên với người đại diện, của NCC với tài khoản nhận tiền). NCC sửa được trước khi gửi, và hợp đồng lưu các giá trị này.<br>(4) Khi gửi, ngày bắt đầu không được ở quá khứ. Nếu bảng giá chưa có hiệu lực tại ngày bắt đầu, hệ thống cảnh báo nhưng không chặn; những ngày chưa có giá thì thực đơn phục vụ không xuất hiện (Q-80), nên không phát sinh đặt món.<br>(5) Số hợp đồng đánh theo dãy riêng của từng NCC và năm lập (vd HĐ-2026-0015 là duy nhất trong các hợp đồng của Phúc Lộc), được cấp khi tạo bản nháp và không tái sử dụng, kể cả khi hợp đồng bị hủy.<br>(6) Phần B là văn bản tĩnh, được chép từ mẫu vào hợp đồng khi tạo, không có trường trộn. Số liệu vận hành chỉ nằm ở Phần A; Phần B dẫn chiếu "theo Phần A". Sửa mẫu không làm thay đổi hợp đồng đã tạo | UC-18, UC-19, UC-26, UC-27 |
+| Q-79 | Đã chốt | **Kích hoạt lại tài khoản nhân viên** (chốt 15/11/2026; giải R-55): mã nhân viên là duy nhất trong một doanh nghiệp, tính cả nhân viên đã bị vô hiệu hóa. Admin doanh nghiệp bấm "Kích hoạt lại" một tài khoản `DISABLED` thì tài khoản chuyển `ACTIVE` và hệ thống gửi email đặt mật khẩu mới (link có hiệu lực 24 giờ, G-02); lịch sử đặt món giữ nguyên. Ví dụ anh Minh nghỉ việc tháng 12/2026 rồi quay lại tháng 06/2027 thì chị Lan kích hoạt lại tài khoản cũ của anh | UC-04 |
+| Q-80 | Đã chốt | **Khung và thực đơn tuần** (chốt 15/11/2026; giải R-22, R-57, R-58, R-61, R-62, R-63, R-66, R-69, R-94):<br>(1) Món ngừng sử dụng không bị gỡ khỏi các ô đã điền. Hệ thống liệt kê các ô từ hôm nay trở đi và các thực đơn phục vụ đang dùng món đó làm món mặc định, để NCC tự đổi. Món mặc định đã ngừng sử dụng bị bỏ qua khi khởi tạo thực đơn tuần và khi lấp ô trống lúc mở đặt món (Q-55).<br>(2) Ca chưa có trong thực đơn tuần nào đã khởi tạo thì xóa được; ca đã có thì không xóa được. Ngừng một ca từ một ngày nhất định đi cùng phụ lục thu hẹp phạm vi (giai đoạn 2).<br>(3) Giờ giao dự kiến nằm trong ngày phục vụ D. Giờ mở và giờ đóng đặt món nằm trong khoảng từ 00:00 ngày D-1 tới trước giờ giao. Bữa giao sau nửa đêm được khai là bữa của ngày hôm sau.<br>(4) Giờ mở, giờ đóng và giờ giao mẫu của từng loại bữa nằm trong dữ liệu khởi tạo của danh mục loại bữa (vd Trưa: mở 14:00 ngày D-1, đóng 09:00 ngày D, giao 11:15). Quản trị sửa các giá trị này qua UC-09 ở giai đoạn 2.<br>(5) Thực đơn phục vụ chỉ xuất hiện ở những ngày mà phiên bản bảng giá áp dụng vào ngày đó có gói của nó. Những ngày khác bị bỏ qua khi khởi tạo hay cập nhật thực đơn tuần, và hệ thống báo cho NCC. Khi NCC chọn một gói chưa có hiệu lực, màn hình thực đơn phục vụ ghi "Gói có hiệu lực từ <ngày>".<br>(6) "Cập nhật cấu hình mới nhất" đồng bộ cho các ngày chưa mở đặt món theo cả hai chiều: thực đơn phục vụ mới hoặc ngày áp dụng mới thì được thêm và điền món mặc định; thực đơn phục vụ bị xóa hoặc bị bớt ngày thì bị gỡ khỏi các ngày đó; món ở các dòng còn lại giữ nguyên. Hệ thống hiện bản xem trước (phần được thêm, phần bị gỡ, số ô mất món) và chỉ áp dụng khi NCC xác nhận.<br>(7) Ca chỉ mở đặt món cho ngày thuộc thực đơn tuần đã công bố. Tới giờ mở mà tuần chưa công bố thì ca chưa mở, và hệ thống báo ngay cho NCC và Admin doanh nghiệp. NCC công bố muộn thì các ca chưa tới giờ đóng được mở ngay, giờ đóng giữ nguyên. Đơn vị công bố vẫn là cả tuần.<br>(8) Tuần được đánh số theo ISO 8601 và luôn hiển thị kèm khoảng ngày (vd Tuần 53/2026, từ 28/12/2026 đến 03/01/2027). Mỗi thực đơn tuần được xác định bằng hợp đồng và ngày Thứ Hai của tuần.<br>(9) Màn hình thực đơn của nhân viên mặc định hiện các ngày có ca đang mở hoặc sắp mở trong 7 ngày tới, không giới hạn trong một tuần, và có nút chuyển tuần. Không có ca nào thì hệ thống báo "Không có ca nào đang mở hoặc sắp mở." | UC-25, UC-26, UC-27, UC-29, UC-32 |
+| Q-81 | Đã chốt | **Đơn hàng và giao nhận** (chốt 15/11/2026; giải R-71, R-72, R-75, R-76, R-79; làm rõ G-16, Q-14):<br>(1) Dòng đơn lưu bản sao tại thời điểm chốt: mã gói, tên gói, tên phần, mã món, tên món và đơn giá. Phiếu giao nhận và bảng kê đọc từ bản sao, nên đổi tên gói hay tên món sau đó không làm đổi chứng từ cũ.<br>(2) Mỗi đơn có mã dạng `<số hợp đồng>-<ngày phục vụ yyyyMMdd>-<loại bữa>-<số thứ tự>` (vd HĐ-2026-0015-20261026-TRUA-01). Giai đoạn 1 số thứ tự luôn là 01; ở giai đoạn 2, đơn bổ sung tăng số thứ tự. Mã đơn hiện trên phiếu giao nhận và bảng kê.<br>(3) Khi bấm Đã giao, người giao hàng ghi số giao theo từng gói và phần, mặc định bằng số suất của đơn, chỉ được giảm và phải ghi lý do khi giảm. Số thực nhận mặc định khi doanh nghiệp xác nhận nhận hàng, và số chấp nhận khi NCC đánh dấu Hoàn thành, đều lấy theo số giao.<br>(4) Admin doanh nghiệp xác nhận nhận hàng được cả khi đơn còn `DELIVERING` (người giao hàng quên bấm Đã giao): hệ thống ghi giờ giao thực tế bằng thời điểm xác nhận, đánh dấu "Giờ giao do doanh nghiệp ghi", lấy số giao bằng số suất của đơn, rồi chuyển đơn sang `COMPLETED`.<br>(5) Hằng ngày, hệ thống nhắc NCC và Admin doanh nghiệp các đơn còn `CLOSED`, `DELIVERING` hoặc `DELIVERED` sau ngày phục vụ. Hệ thống không tự hoàn thành đơn; NCC đánh dấu Hoàn thành theo Q-14. Thao tác "Giao thất bại" thuộc giai đoạn 2, cùng hủy phục vụ đột xuất | UC-22, UC-34, UC-37, UC-38 |
+| Q-82 | Đã chốt | **Ghi nhận thanh toán và quá hạn** (chốt 15/11/2026; giải R-81, R-82):<br>(1) Lần thu ghi nhầm không sửa trực tiếp. Lần thu mới ghi ở trạng thái `RECORDED`. NCC bấm "Hủy lần thu" kèm lý do; lần thu được giữ lại với trạng thái `VOIDED` và không tính vào số đã thu. Hệ thống tính lại trạng thái bảng kê, thông báo cho Admin doanh nghiệp và ghi nhật ký (NFR-09).<br>(2) Ngày hạn thanh toán vẫn còn trong hạn; bảng kê chưa thu đủ được đánh dấu `OVERDUE` từ 00:00 ngày kế tiếp. `OVERDUE` là cờ riêng, đi kèm `UNPAID` hoặc `PARTIALLY_PAID`. Hệ thống nhắc vào ngày đầu quá hạn, sau đó cứ 7 ngày nhắc một lần cho tới khi thu đủ | UC-22 |
 
 ## 6. Ngoài phạm vi giai đoạn 1
 

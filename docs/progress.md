@@ -3,6 +3,20 @@
 > Mỗi lần thay đổi tài liệu hoặc code thì thêm **một mục ở đầu file**. File này là "ảnh chụp" tiến độ theo thời gian; trạng thái hiện tại xem `docs/STATUS.md`.
 > Mẫu: `## YYYY-MM-DD HH:MM — <người> — <tóm tắt>` · Nội dung · Mã liên quan · File · Tiến độ.
 
+## 2026-11-15, Mai Văn Khai và Claude: quyết 57 mục còn chờ của bản rà soát điểm mù (Q-76 đến Q-82, NFR-14)
+
+- Nội dung:
+  - Rà 57 mục còn trống cột Quyết định của `analysis/review/2026-11-12-blind-spot-review.md` theo yêu cầu "mục cần cho giai đoạn 1 thì quyết, không thì chuyển giai đoạn 2". Kết quả: 5 mục đã được giải quyết bởi đặc tả đã duyệt 14/11 (R-15, R-16, R-73, R-78, R-83); 14 mục hoặc phần mục chuyển giai đoạn 2; còn lại quyết ở giai đoạn 1. Bản rà soát không còn mục chờ (134/134).
+  - Người dùng chọn: R-36 mỗi cặp tối đa một phiên bản bảng giá đang chờ (`PENDING` hoặc `CONFIRMED` chưa hiệu lực); R-45 phạm vi hợp đồng theo từng loại bữa; R-79 Admin doanh nghiệp xác nhận nhận hàng được khi đơn còn `DELIVERING`; R-30 thêm ô tìm theo tên NCC. Các mục khác theo đề xuất của bản rà soát, chỉnh theo đặc tả hiện tại.
+  - `scenario.md`: thêm Q-76 (hồ sơ, tìm kiếm, lời mời), Q-77 (phiên bản bảng giá), Q-78 (hợp đồng: thu hồi, hủy, phạm vi theo loại bữa, Phần A, số hợp đồng, Phần B), Q-79 (kích hoạt lại tài khoản nhân viên), Q-80 (khung và thực đơn tuần), Q-81 (đơn hàng và giao nhận: bản sao tên, mã đơn, số giao, xác nhận khi `DELIVERING`, nhắc đơn treo), Q-82 (hủy lần thu `VOIDED`, quá hạn và nhắc); sửa các đoạn GĐ1 đến GĐ12 liên quan, bảng trạng thái hợp đồng, đơn hàng, thêm bảng trạng thái lần thu.
+  - `nfr.md`: NFR-06 thêm thứ tự tác vụ 00:00 và tác vụ mở ca (cờ `OPENED`); NFR-07 thêm khoảng nửa mở của ca, khóa ngày và ca giữa đặt món và chốt đơn, ràng buộc duy nhất; thêm NFR-14 (chuyển trạng thái đồng thời, khóa bản ghi doanh nghiệp khi đổi quyền Admin).
+  - `uc-specs.md`: cập nhật BR, luồng và bảng trạng thái của UC-04, 11, 12, 13, 16, 17, 18, 19, 22, 25, 26, 27, 28, 29, 32, 34, 37, 38; G-11, G-12 ghi sửa bởi Q-77, Q-78. Luồng mới: kích hoạt lại tài khoản (UC-04), tìm theo tên (UC-12), xóa và ngừng dùng gói mẫu (UC-28, trạng thái gói mẫu), thu hồi và hủy hợp đồng (UC-18), xóa ca (UC-26), xem trước khi cập nhật cấu hình (UC-29), xác nhận khi `DELIVERING` (UC-38), hủy lần thu (UC-22, trạng thái lần thu).
+  - `scenario-phase2.md`: mục cuối "Các mục rà soát điểm mù chuyển giai đoạn 2" (R-14, 17, 32, 51, 52, 53, 56, 57, 59, 60, 75, 77, 94, 95). `conclusion.md`: Hướng phát triển và một hạn chế (G-13). `glossary.md`: hợp đồng, ca ăn, đơn hàng, thanh toán.
+  - Báo cáo: chạy lại `build_uc_section.py` (thêm ISO vào danh mục chữ viết tắt; sửa lỗi dòng tiêu đề "Use case: <tên>" của bảng đặc tả bị trống từ khi file lưu bằng WPS). PDF 98 trang, đủ 26 dòng tiêu đề, không còn mã nội bộ; chạy lại cho cùng kết quả. `validate.py` báo lỗi ở `styles.xml`, `settings.xml` có sẵn từ bản trước (không do script), `document.xml` và `numbering.xml` không lỗi.
+- Mã: Q-76, Q-77, Q-78, Q-79, Q-80, Q-81, Q-82, NFR-06, NFR-07, NFR-14, G-11, G-12; R-13 đến R-95 (57 mục)
+- File: `analysis/review/2026-11-12-blind-spot-review.md`, `analysis/scenario.md`, `analysis/scenario-phase2.md`, `analysis/nfr.md`, `analysis/uc/uc-specs.md`, `analysis/conclusion.md`, `analysis/glossary.md`, `analysis/report/tools/build_uc_section.py`, `analysis/report/DacTaHeThong - Nhom 14.docx`, `docs/STATUS.md`, `docs/progress.md`
+- Tiến độ: đã chốt 81/82 câu Q (Q-57 chuyển giai đoạn 2); bản rà soát điểm mù quyết đủ 134/134
+
 ## 2026-11-14, Mai Văn Khai và Claude: quy tắc viết tắt WR-53, Danh mục chữ viết tắt, mục 3.3.2 dạng danh sách
 
 - Nội dung:
