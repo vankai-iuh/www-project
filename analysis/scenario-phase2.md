@@ -6,6 +6,7 @@
 > **Bổ sung 13/11/2026** (Q-61, Q-63, Q-67): các phần của bản rà soát điểm mù đã được duyệt nhưng thu hẹp ở giai đoạn 1 (nhiều bếp, khóa doanh nghiệp đang có hợp đồng, chép khung từ hợp đồng cũ). Các đoạn này không phải chép nguyên văn từ `scenario.md`.
 > **Đã bỏ hẳn 13/11/2026**: một email có tài khoản ở nhiều tổ chức (Q-45) và đổi email (Q-72) không thuộc giai đoạn 2. Ở mọi giai đoạn, một email chỉ có một tài khoản trên toàn nền tảng và không đổi được (xem `scenario.md` GĐ1).
 > **Bổ sung 13/11/2026 (Q-42, Q-74)**: danh mục nguyên liệu và định lượng của món chuyển khỏi giai đoạn 1 (mục GĐ2 dưới đây, chép từ `scenario.md`). Số lượng chọn dùng chung cho mọi nhóm món (Q-74), nên đặt hộ, phiếu tổng hợp, đơn bổ sung, danh sách phát suất và thống kê món phải ghi cả món phụ đã chọn; xem các ghi chú "Theo Q-74" ở GĐ9, GĐ10, GĐ11, GĐ15.
+> **Bổ sung 15/11/2026**: các mục của bản rà soát điểm mù không cần cho giai đoạn 1 được ghi ở mục cuối "Các mục rà soát điểm mù chuyển giai đoạn 2". Phần giai đoạn 1 của các mục này nằm ở Q-76 đến Q-82 trong `scenario.md`.
 
 ## GĐ1. Tham gia nền tảng
 
@@ -394,3 +395,24 @@ Quy tắc tính số liệu:
 
   Báo cáo vì vậy có thêm các dòng riêng **"Suất bổ sung"**, **"Chênh lệch giao nhận / điều chỉnh"** và **"Hủy đột xuất"**, để tổng của báo cáo khớp với số tiền thực trả.
 - Công nợ lấy theo trạng thái bảng kê và các lần thu đã ghi nhận (GĐ12).
+
+## Các mục rà soát điểm mù chuyển giai đoạn 2
+
+Bổ sung 15/11/2026 từ `analysis/review/2026-11-12-blind-spot-review.md`. Mỗi mục ghi đề xuất của bản rà soát để dùng khi mở giai đoạn 2; khi đó cần rà lại cho khớp kịch bản lúc đó.
+
+| Mã | Giai đoạn kịch bản | Nội dung chuyển sang giai đoạn 2 | Giai đoạn 1 xử lý thế nào |
+|---|---|---|---|
+| R-14 | GĐ1 | NCC sửa thông tin pháp lý (tên pháp lý, mã số thuế) sau khi đã xác minh bằng "Gửi xác minh lại" kèm giấy tờ mới; trong lúc chờ, NCC giữ `VERIFIED` và dữ liệu cũ; quản trị duyệt thì cập nhật và ghi lịch sử. Hợp đồng không tự đổi, NCC lập phụ lục (UC-20) | Giữ G-07: tên pháp lý và mã số thuế đã xác minh không sửa được trên hệ thống; khi cần, hai bên lập hợp đồng mới |
+| R-17 | GĐ13 | Tác vụ hằng ngày nhắc NCC trước 30 ngày khi giấy chứng nhận an toàn thực phẩm sắp hết hạn, nhắc một lần cho mỗi giấy, chạy bù được; tải giấy mới thì đặt lại mốc nhắc | Chỉ có nhãn tính lúc hiển thị (Q-76) |
+| R-32 | GĐ3 | Giới hạn mời lại: cho mời lại sau 7 ngày (đề xuất) kể từ lần bị từ chối; gửi rồi hủy thì tối đa 3 lần mỗi ngày cho mỗi cặp (đề xuất) | Không giới hạn số lần mời lại |
+| R-51 | GĐ5 | Cả hai bên tải thêm bản scan (nhiều file) vào hợp đồng ở mọi trạng thái từ `CONFIRMED`; file đã tải không sửa, không xóa, ghi người và thời điểm tải | Bản scan chỉ đính kèm được khi doanh nghiệp xác nhận (BR-19.2) |
+| R-52 | GĐ6 | Danh mục phòng ban của doanh nghiệp (mã, tên, trạng thái); import chỉ nhận tên phòng ban đã có; Trưởng bộ phận gắn với phòng ban; phòng ban còn nhân viên thì chỉ ngừng dùng | Phòng ban là trường chữ, bỏ khoảng trắng thừa, chỉ để hiển thị và lọc |
+| R-53 | GĐ1 | Thao tác khẩn cấp của quản trị nền tảng: gán lại Admin cho một tài khoản của doanh nghiệp sau khi xác minh danh tính ngoài hệ thống | Khóa bản ghi doanh nghiệp khi đổi quyền Admin để không mất hết Admin (NFR-14) |
+| R-56 | GĐ7, GĐ8 | NCC lùi giờ đóng của một ngày và ca đang mở (không muộn hơn giờ giao trừ 60 phút, đề xuất), không cho đóng sớm hơn giờ đã công bố; đổi giờ thì thông báo cho doanh nghiệp và nhân viên. Làm cùng điều chỉnh lịch phục vụ (UC-30) | Giờ của các tuần đã khởi tạo chỉ đổi qua "Cập nhật cấu hình mới nhất" cho các ngày chưa mở (BR-26.8) |
+| R-57 | GĐ7 | "Ngừng ca từ ngày X": các ngày từ X chưa mở đặt món bị gỡ ca khỏi thực đơn tuần, có thông báo; đơn và thực đơn cũ giữ nguyên. Làm cùng phụ lục thu hẹp phạm vi (UC-20) | Ca chưa có trong thực đơn tuần nào thì xóa được, ca đã dùng thì không xóa (Q-80) |
+| R-59 | GĐ7, GĐ11 | Nhiều đợt giao trong một ca (vd Xưởng 2 ăn trưa hai đợt 11:00 và 12:00) | Giữ G-13: mỗi hợp đồng tối đa một ca cho mỗi loại bữa; giờ giao dự kiến là đợt sớm nhất, các đợt giao do hai bên thỏa thuận ngoài hệ thống (ghi trong ghi chú giao hàng) |
+| R-60 | GĐ7, GĐ9 | Giới hạn gói theo đối tượng: thực đơn phục vụ có tùy chọn "Áp dụng cho phòng ban", Admin doanh nghiệp chỉnh cho hợp đồng của mình | Nhân viên chọn gói tự do; Admin theo dõi qua báo cáo (UC-24, giai đoạn 2) |
+| R-75 | GĐ11 | Thao tác "Giao thất bại" từ `DELIVERING`: đơn sang `DELIVERED` với số giao bằng 0 kèm lý do, rồi đi tiếp như thường. Làm cùng hủy phục vụ đột xuất (UC-31) | Hằng ngày nhắc các đơn còn treo sau ngày phục vụ (Q-81) |
+| R-77 | GĐ11 | "Hoàn tác Đã giao" trong 15 phút (đề xuất) nếu doanh nghiệp chưa xác nhận; mọi hoàn tác ghi nhật ký. Liên quan khiếu nại giao trễ (UC-39) | Không hoàn tác; giờ giao thực tế là lúc bấm Đã giao |
+| R-94 | GĐ7 | Quản trị sửa giờ mẫu của từng loại bữa trong danh mục loại bữa (UC-09) | Giờ mẫu nằm trong dữ liệu khởi tạo (Q-80) |
+| R-95 | GĐ5 | Mẫu hợp đồng có số phiên bản; sửa mẫu tạo phiên bản mới, không ảnh hưởng mẫu riêng của NCC và hợp đồng đã tạo. Làm cùng mẫu hợp đồng riêng của NCC | Chỉ có mẫu mặc định; Phần B là văn bản tĩnh chép vào hợp đồng (Q-78) |

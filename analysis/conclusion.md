@@ -27,6 +27,7 @@ _(Điền cuối dự án: các UC đã hoàn thành, luồng nghiệp vụ ch�
 - Quản trị chỉ khóa được doanh nghiệp không có hợp đồng chưa kết thúc (Q-61).
 - Doanh nghiệp không khiếu nại đơn trên hệ thống sau khi đơn hoàn thành; số suất chốt một lần khi nhận hàng.
 - Danh mục hệ thống (Phường/Xã, loại bữa, mẫu hợp đồng mặc định, bộ nhóm món mặc định) là dữ liệu khởi tạo sẵn, chưa sửa qua giao diện.
+- Mỗi hợp đồng chỉ có một ca cho mỗi loại bữa và một giờ giao dự kiến; nhiều đợt giao trong một bữa do hai bên thỏa thuận ngoài hệ thống (G-13).
 
 Hạn chế khác (kỹ thuật, hiệu năng, kiểm thử): _(điền cuối dự án)_
 
@@ -54,5 +55,7 @@ Hạn chế khác (kỹ thuật, hiệu năng, kiểm thử): _(điền cuối d
 | UC-40 | Phát & nhận suất ăn | Danh sách phát suất, mã QR, quầy phát |
 
 Tính năng phụ của UC giai đoạn 1 chuyển giai đoạn 2: chép thực đơn tuần sang khách hàng khác, nhân bản gói suất mẫu, mẫu hợp đồng riêng của NCC, import Excel nhân viên, đặt nhiều ngày một lần, khoản điều chỉnh bảng kê, tên riêng của cơ cấu món theo thực đơn phục vụ, danh mục nguyên liệu và định lượng của món (Q-42), nhiều bếp của một NCC (Q-63), chép khung từ hợp đồng cũ (Q-67), khóa doanh nghiệp đang có hợp đồng (Q-61).
+
+Các mục của bản rà soát điểm mù chuyển giai đoạn 2 (15/11/2026, `analysis/scenario-phase2.md` mục cuối): sửa thông tin pháp lý của NCC sau khi đã xác minh, nhắc giấy chứng nhận an toàn thực phẩm sắp hết hạn, giới hạn số lần mời lại, tải thêm bản scan hợp đồng sau khi xác nhận, danh mục phòng ban, quản trị gán lại Admin doanh nghiệp, lùi giờ đóng của một ca đang mở, ngừng ca từ một ngày, nhiều đợt giao trong một ca, giới hạn gói theo phòng ban, thao tác giao thất bại, hoàn tác Đã giao, phiên bản mẫu hợp đồng.
 
 **Ngoài phạm vi** (CLAUDE.md): hóa đơn điện tử VAT, thanh toán trực tuyến qua cổng thanh toán, chữ ký số, giao hàng qua bên thứ ba, một email có tài khoản ở nhiều tổ chức (Q-45), đổi email (Q-72).
