@@ -3,6 +3,69 @@
 > Mỗi lần thay đổi tài liệu hoặc code thì thêm **một mục ở đầu file**. File này là "ảnh chụp" tiến độ theo thời gian; trạng thái hiện tại xem `docs/STATUS.md`.
 > Mẫu: `## YYYY-MM-DD HH:MM — <người> — <tóm tắt>` · Nội dung · Mã liên quan · File · Tiến độ.
 
+## 2026-11-14, Mai Văn Khai và Claude: quy tắc viết tắt WR-53, Danh mục chữ viết tắt, mục 3.3.2 dạng danh sách
+
+- Nội dung:
+  - `writing-rules.md` thêm WR-53: hạn chế viết tắt trong báo cáo nộp, chỉ viết tắt từ dùng nhiều; chú thích ở lần dùng đầu ("nhà cung cấp suất ăn công nghiệp (NCC)") và có trong bảng Danh mục chữ viết tắt; đề mục, nhãn tác nhân, nhãn mục, tên use case không viết tắt. `CLAUDE.md` cập nhật dòng quy tắc viết chung.
+  - Đổi tên ba UC ở mọi tài liệu làm việc và sơ đồ: UC-06 "Xác minh tài khoản nhà cung cấp", UC-11 "Quản lý hồ sơ công khai nhà cung cấp", UC-12 "Tìm kiếm và xem hồ sơ nhà cung cấp" (`uc-specs.md`, `use-cases.md`, `use-case-diagram.md`, ADR-006, `CLAUDE.md`); sinh lại `UC-00-tong-quat` và xem lại ảnh.
+  - Báo cáo: mục 3.3.2 là lời dẫn (chú thích NCC) và danh sách "Tác nhân:" kèm use case gạch đầu dòng, bỏ bảng; nhãn tác nhân "Nhà cung cấp", nhãn mục và tiêu đề cột viết đủ; "mã NV" viết "mã nhân viên", "ATTP" viết "an toàn thực phẩm". Thêm trang "DANH MỤC CHỮ VIẾT TẮT" trước chương 1 (12 từ có trong file: ERD, JPG, MB, NCC, PDF, PNG, QR, SaaS, TNHH, TP.HCM, VAT, WWW); đề mục chương 1 thêm ngắt trang trước.
+  - Script `build_uc_section.py` làm các việc trên khi xuất, chạy lại cho cùng kết quả. File đạt `validate.py`; PDF 89 trang, đã xem lại trang 2, 4, 5.
+- Mã: WR-53, UC-06, UC-11, UC-12
+- File: `analysis/uc/writing-rules.md`, `CLAUDE.md`, `analysis/uc/uc-specs.md`, `analysis/use-cases.md`, `analysis/use-case-diagram.md`, `analysis/use-case-diagrams/UC-00-tong-quat.svg`, `analysis/use-case-diagrams/UC-00-tong-quat.png`, `docs/decisions/006-pham-vi-giai-doan-1.md`, `analysis/report/tools/build_uc_section.py`, `analysis/report/DacTaHeThong - Nhom 14.docx`, `analysis/report-outline.md`, `docs/STATUS.md`
+- Tiến độ: báo cáo 3.3.2, 3.3.3 và Danh mục chữ viết tắt chờ review. Bản Word `KichBanNghiepVu - Nhom 14.docx` còn tên UC cũ
+
+## 2026-11-14, Mai Văn Khai và Claude: bỏ mã UC-xx khỏi báo cáo; tách mục 3.3.2 và 3.3.3
+
+- Nội dung:
+  - WR-51 mở rộng: báo cáo nộp không chứa mã `UC-xx`; use case gọi bằng tên, dẫn chiếu trong câu viết thành use case “<tên>”, dẫn chiếu trong ngoặc thì bỏ. `CLAUDE.md` cập nhật dòng quy tắc viết chung và mục Tiêu đề của khung đặc tả.
+  - Báo cáo `DacTaHeThong - Nhom 14.docx`: mục 3.3.2 gồm lời dẫn và bảng 26 use case (STT, Use case, Tác nhân tham gia) nhóm theo 7 tác nhân chính; thêm đề mục 3.3.3 "Đặc tả chi tiết Use Case theo Actor" chứa đặc tả từng use case, cùng thứ tự và số thứ tự với bảng. Không còn mã UC-xx, BR, Q, G, NFR, ADR trong báo cáo.
+  - File Word đã được lưu lại bằng WPS Office nên mã style và mã danh sách đánh số đổi; script `build_uc_section.py` nay tra style theo tên và tự thêm ba kiểu danh sách riêng (`ucspec-actor`, `ucspec-item`, `ucspec-bullet`), chạy lại cho cùng kết quả. File đạt `validate.py`; PDF 89 trang, đã xem lại trang 3 và 5.
+- Mã: WR-51
+- File: `analysis/uc/writing-rules.md`, `CLAUDE.md`, `analysis/report-outline.md`, `analysis/report/tools/build_uc_section.py`, `analysis/report/DacTaHeThong - Nhom 14.docx`
+- Tiến độ: báo cáo 3.3.2 và 3.3.3 chờ review
+
+## 2026-11-14, Mai Văn Khai và Claude: quy tắc báo cáo nộp WR-51, WR-52; bỏ mã nội bộ khỏi mục 3.3.2
+
+- Nội dung:
+  - `writing-rules.md` thêm mục 4 "Quy tắc riêng cho báo cáo nộp": WR-51 (không đưa mã nội bộ như BR-xx.n, Q-xx vào báo cáo; giữ UC-xx) và WR-52 (đi thẳng vào nội dung, ngôn ngữ đặc tả chuyên nghiệp). `CLAUDE.md` trỏ tới mục 4 và ghi chú ở khung Quy tắc nghiệp vụ.
+  - Script `build_uc_section.py` bỏ mã BR, Q, G, S, ADR, NFR, FR khỏi nội dung, bỏ tiền tố mã của quy tắc nghiệp vụ, đường dẫn file, ghi chú lịch sử và quy tắc "Không còn áp dụng" (BR-04.6); viết lại hai câu dẫn chiếu bằng mã (BR-22.10, BR-29.9) và bỏ cụm "như kịch bản GĐ2". Câu mở đầu mục 3.3.2 thay bằng "Hệ thống gồm 26 use case, phân nhóm theo tác nhân chính." `uc-specs.md` giữ nguyên mã.
+  - Xuất lại mục 3.3.2: đạt `validate.py`, PDF 87 trang, đã xem lại trang 4.
+- Mã: WR-51, WR-52
+- File: `analysis/uc/writing-rules.md`, `CLAUDE.md`, `analysis/report/tools/build_uc_section.py`, `analysis/report/DacTaHeThong - Nhom 14.docx`
+- Tiến độ: báo cáo 3.3.2 chờ review
+
+## 2026-11-14, Mai Văn Khai và Claude: chép đặc tả 26 UC vào báo cáo mục 3.3.2
+
+- Nội dung:
+  - Thay phần mẫu (ví dụ đặt phòng) ở mục 3.3.2 của `DacTaHeThong - Nhom 14.docx` bằng đặc tả 26 UC từ `uc-specs.md`, nhóm theo 7 tác nhân (a, b, c…) và đánh số UC từ 1 đến 26 theo đúng cấu trúc danh sách của file chuẩn. Mỗi UC gồm Quy trình, Quy tắc nghiệp vụ, bảng đặc tả (dòng tiêu đề nhóm luồng tô xám B7B7B7) và Các trạng thái.
+  - Use case nhiều tác nhân xếp một lần dưới tác nhân chính: UC-12 dưới Khách, UC-21 dưới Admin doanh nghiệp, UC-22 dưới NCC; UC-03, UC-41 dưới Người dùng.
+  - Không chép dòng Module/Liên quan và mã giả định G-xx; giữ mã BR, Q-xx, UC-xx, NFR-xx.
+  - Script xuất lại: `analysis/report/tools/build_uc_section.py` (chạy lại nhiều lần cho cùng kết quả). File đạt kiểm tra `validate.py` của skill docx; bản PDF qua LibreOffice dài 89 trang, đã xem lại các trang 4, 13, 14, 80.
+- Mã: UC-01 đến UC-42 (26 UC giai đoạn 1), ADR-006
+- File: `analysis/report/DacTaHeThong - Nhom 14.docx`, `analysis/report/tools/build_uc_section.py` (mới), `analysis/report-outline.md`, `docs/STATUS.md`
+- Tiến độ: báo cáo 3.3.2 chờ review
+
+## 2026-11-14, Mai Văn Khai và Claude: quy tắc viết WR-01 đến WR-50, rà đặc tả UC theo quy tắc
+
+- Nội dung:
+  - Ghi bộ quy tắc viết do Mai Văn Khai đưa ra vào `analysis/uc/writing-rules.md`: mục 2 gồm WR-01 đến WR-50 theo 5 nhóm (định dạng, chất lượng nội dung, văn phong, cấu trúc, dữ liệu và bảng biểu), mục 3 gồm KT-01 đến KT-07 (tự kiểm tra trước khi xuất). Mục 2 và mục 3 áp dụng cho mọi tài liệu, tài liệu cũ sửa dần khi chỉnh tới; khi mâu thuẫn với Khung đặc tả Use Case thì theo khung. `CLAUDE.md` mục Văn phong thêm một dòng trỏ tới bộ quy tắc.
+  - Quyết định áp dụng: mũi tên và gạch ngang nối ý hay chỉ khoảng viết bằng chữ ("Q-01 đến Q-56", "từ bước 7 đến bước 9", "hợp đồng giữa doanh nghiệp và NCC"); giữ gạch nối trong mã truy vết; bỏ in đậm mã BR và chữ nhấn mạnh trong câu; ký tự `&` viết "và", kể cả trong tên UC.
+  - Rà `analysis/uc/uc-specs.md`: thay 12 mũi tên, 26 gạch ngang, 34 ký tự `&`; bỏ in đậm 224 mã BR và 18 cụm nhấn mạnh; dòng Module đầu mỗi UC dùng dấu chấm phẩy thay dấu chấm giữa; giải thích viết tắt ATTP; ba thông báo màn hình đổi dạng "<tên> (<mã>)" thay cho "<mã> – <tên>" (UC-04, UC-25, UC-28). Không đổi nghiệp vụ. `_template.md` sửa tương tự và bỏ dòng kẻ ngang.
+  - Đổi `&` thành "và" trong tên UC (kể cả UC giai đoạn 2: UC-07, UC-20, UC-35, UC-40) ở `use-cases.md`, `use-case-diagram.md`, `scenario.md`, `scenario-phase2.md`, `actors.md`, `conclusion.md`, ADR-006, `CLAUDE.md`; sinh lại sơ đồ `UC-00-tong-quat` và xem lại ảnh. Hai bản rà soát trong `analysis/review/` giữ tên cũ vì là bản ghi tại thời điểm rà. Bản Word `KichBanNghiepVu - Nhom 14.docx` còn tên cũ, cập nhật khi xuất lại.
+- Mã: WR-01 đến WR-50, KT-01 đến KT-07, ADR-006
+- File: `analysis/uc/writing-rules.md`, `analysis/uc/uc-specs.md`, `analysis/uc/_template.md`, `CLAUDE.md`, `analysis/use-cases.md`, `analysis/use-case-diagram.md`, `analysis/use-case-diagrams/UC-00-tong-quat.svg`, `analysis/use-case-diagrams/UC-00-tong-quat.png`, `analysis/scenario.md`, `analysis/scenario-phase2.md`, `analysis/actors.md`, `analysis/conclusion.md`, `docs/decisions/006-pham-vi-giai-doan-1.md`, `docs/STATUS.md`
+- Tiến độ: Q đã chốt 74/75; đặc tả 26/26 đã duyệt và đã rà theo quy tắc viết; báo cáo 3.3.2 chưa làm
+
+## 2026-11-14 — Mai Văn Khai + Claude — Đặc tả gộp một file; tách quy tắc viết ra file riêng
+
+- **Nội dung**:
+  - Đổi hướng: không tách 26 file `UC-xx-*.md`; giữ **một file đặc tả gộp** `analysis/uc/uc-specs.md` (đổi tên từ `_draft-uc-must.md` bằng `git mv`), làm nguồn của báo cáo mục 3.3.2.
+  - Tạo `analysis/uc/writing-rules.md`: mục 1 chuyển nguyên văn "Quy tắc viết" từ `CLAUDE.md`; mục 2 "Quy tắc bổ sung" (`WR-xx`) để trống, chờ nhóm đưa ra. `CLAUDE.md` chỉ còn một dòng trỏ tới file này.
+  - Sửa quy ước "mỗi UC một file" ở `CLAUDE.md` (cây thư mục, khung đặc tả, lệnh `/elicit`), `_template.md` (hướng dẫn chép vào file gộp; câu tiền điều kiện hợp đồng theo Q-09, Q-67 thay cho "đang Hiệu lực"), skill `elicit`, `report-outline.md` (3.2.1, 3.3.2). ADR-006 và hai bản rà soát ghi "nay là `uc-specs.md`".
+- **Mã**: ADR-006 · Q-09, Q-67 · S-09, S-10
+- **File**: `analysis/uc/uc-specs.md` (đổi tên), `analysis/uc/writing-rules.md` (mới), `CLAUDE.md`, `analysis/uc/_template.md`, `.claude/skills/elicit/SKILL.md`, `analysis/report-outline.md`, `docs/decisions/006-pham-vi-giai-doan-1.md`, `analysis/review/2026-11-12-uc-spec-review.md`, `analysis/review/2026-11-12-blind-spot-review.md`, `docs/STATUS.md`
+- **Tiến độ**: Q đã chốt **74/75** · Đặc tả: 26/26 đã duyệt, gộp một file, chờ quy tắc viết `WR-xx` · Báo cáo 3.3.2: chưa làm
+
 ## 2026-11-14 — Mai Văn Khai + Claude — Duyệt bản nháp đặc tả 26 UC
 
 - **Nội dung**:

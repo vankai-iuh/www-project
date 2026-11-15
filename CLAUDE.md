@@ -14,7 +14,7 @@ Nền tảng kết nối **Doanh nghiệp** với **Nhà cung cấp suất ăn c
 
 | Tác nhân | Vai trò chính |
 |---|---|
-| Khách (Guest) | Tìm kiếm & xem hồ sơ NCC công khai, đăng ký tài khoản |
+| Khách (Guest) | Tìm kiếm và xem hồ sơ nhà cung cấp công khai, đăng ký tài khoản |
 | Doanh nghiệp (Admin DN) | Đăng ký tài khoản công ty, tìm NCC, gửi lời mời hợp tác, xác nhận bảng giá & hợp đồng, tạo tài khoản nhân viên (từng người), nhận món & thanh toán, chấm dứt hợp đồng |
 | Nhân viên doanh nghiệp | Xem thực đơn, tự đặt suất ăn trong thời gian mở ca (phải có email) |
 | Nhà cung cấp (NCC) | **Một tài khoản Admin NCC** làm mọi chức năng: hồ sơ, ngân hàng món, gói suất, bảng giá, hợp đồng (PDF + email), ca, thực đơn tuần, giao món, ghi nhận thanh toán |
@@ -54,7 +54,8 @@ analysis/            Giai đoạn 1: thu thập & đặc tả yêu cầu
   scenario-phase2.md Nội dung nghiệp vụ của các tính năng giai đoạn 2 (ADR-006), chưa triển khai
   scenario-narrative.md  Cùng kịch bản viết dạng văn xuôi liền mạch (cho báo cáo 3.1, người mới)
   use-cases.md       [chính] Danh sách UC + module + phụ trách + trạng thái (ma trận truy vết)
-  uc/UC-xx-*.md      Mỗi UC một file, tạo từ uc/_template.md
+  uc/uc-specs.md     [chính] Đặc tả gộp 26 UC giai đoạn 1 (nguồn báo cáo 3.3.2); khung từng UC: uc/_template.md
+  uc/writing-rules.md  Quy tắc viết cho mọi tài liệu (WR-xx, KT-xx) và riêng đặc tả UC (bắt buộc đọc trước khi viết)
   use-case-diagram.md  Mô tả sơ đồ Use Case; ảnh + script sinh sơ đồ trong use-case-diagrams/
   glossary.md        Thuật ngữ ↔ tên trong code (entity/bảng)
   actors.md, nfr.md  Tác nhân & vai trò; yêu cầu phi chức năng
@@ -82,7 +83,7 @@ docs/           Context dùng chung cho team & Claude
 3. **Cuối phiên** (hoặc khi người dùng gõ "handoff"): cập nhật `docs/STATUS.md` và tạo một file trong `docs/handoff/` ghi: đã làm gì, file nào thay đổi, vấn đề còn mở, bước tiếp theo.
 4. Nếu `docs/STATUS.md` hoặc các thư mục trong `docs/` chưa tồn tại, hãy đề xuất tạo trước khi tiếp tục.
 5. **Sau mỗi lần thay đổi tài liệu/code**: thêm 1 mục vào đầu `docs/progress.md` (thời điểm, nội dung, Q-xx/UC-xx liên quan, file đã sửa, tiến độ Q-xx đã chốt). Đây là "ảnh chụp" tiến độ theo yêu cầu của nhóm.
-6. Lệnh tắt: `/start` (bước 1), `/handoff` (bước 3), `/elicit` (thu thập & làm rõ yêu cầu cho một UC bằng 5W+1H, ghi vào `analysis/uc/`). Định nghĩa trong `.claude/skills/`.
+6. Lệnh tắt: `/start` (bước 1), `/handoff` (bước 3), `/elicit` (thu thập & làm rõ yêu cầu cho một UC bằng 5W+1H, ghi vào `analysis/uc/uc-specs.md`). Định nghĩa trong `.claude/skills/`.
 
 ## Quy ước
 
@@ -106,6 +107,7 @@ docs/           Context dùng chung cho team & Claude
 
 - **Văn phong**: trang trọng, chuyên nghiệp. Viết câu đầy đủ, không dùng văn nói, tiếng lóng hay từ cảm thán. Dùng thuật ngữ thống nhất theo mục *Thuật ngữ cốt lõi* và `analysis/glossary.md`.
 - **Không dùng icon hay emoji**, kể cả ký hiệu trạng thái như dấu tích, ngôi sao hay chấm tròn màu. Thay bằng chữ, ví dụ "Đã chốt", "Đang làm", "Chưa bắt đầu".
+- **Quy tắc viết chung** (bắt buộc): `analysis/uc/writing-rules.md` mục 2 (WR-01 đến WR-50: không mũi tên, không gạch ngang nối ý, không `&`, hạn chế in đậm, không bịa thông tin…), mục 3 (KT-01 đến KT-07: tự kiểm tra trước khi xuất) và mục 4 (WR-51 đến WR-53: báo cáo nộp không chứa mã nội bộ như `BR-xx.n`, `Q-xx`, `UC-xx`; đi thẳng vào nội dung; hạn chế viết tắt, từ viết tắt như NCC phải chú thích ở lần dùng đầu và có trong Danh mục chữ viết tắt). Tài liệu viết trước 14/11/2026 sửa dần khi chỉnh tới.
 - **Định dạng trình bày** khi xuất `.docx`/`.pdf` (Markdown không định dạng được phông chữ). **File chuẩn: `analysis/report/DacTaHeThong - Nhom 14.docx`** (báo cáo chính). Mọi report khác dùng đúng định dạng của file này; khi có chỗ chưa rõ thì mở file chuẩn ra đối chiếu. Các thông số của file chuẩn:
   - Trang: A4. Lề trên 2.5 cm, dưới 2.5 cm, trái 3 cm, phải 2 cm. Header/footer cách mép 1.5 cm.
   - Phông chữ: chỉ dùng **Times New Roman** cho toàn bộ văn bản.
@@ -118,11 +120,11 @@ docs/           Context dùng chung cho team & Claude
 
 ## Khung đặc tả Use Case
 
-Theo mẫu `analysis/references/Mẫu Phân Tích Đặc Tả UseCase.docx` (ví dụ trong mẫu: "Quản lý doanh thu và báo cáo đặt phòng"). Mọi đặc tả UC, cả file `analysis/uc/UC-xx-*.md` lẫn báo cáo mục 3.3.2, viết **đúng thứ tự và tên mục** sau. Bản chép sẵn: `analysis/uc/_template.md`. Sửa khung thì sửa cả hai nơi.
+Theo mẫu `analysis/references/Mẫu Phân Tích Đặc Tả UseCase.docx` (ví dụ trong mẫu: "Quản lý doanh thu và báo cáo đặt phòng"). Mọi đặc tả UC, cả file `analysis/uc/uc-specs.md` lẫn báo cáo mục 3.3.2, viết **đúng thứ tự và tên mục** sau. Bản chép sẵn: `analysis/uc/_template.md`. Sửa khung thì sửa cả hai nơi.
 
-1. **Tiêu đề** (Heading 2 trong báo cáo): `UC-xx <Tên use case>`, tên là cụm động từ.
+1. **Tiêu đề**: `UC-xx <Tên use case>`, tên là cụm động từ. Trong báo cáo: mục đánh số dưới tác nhân ở 3.3.3, chỉ ghi tên, không mã (WR-51).
 2. **Quy trình \<tên nghiệp vụ\>**: các bước `B1: …`, `B2: …` ở mức nghiệp vụ, gồm cả việc người dùng làm lẫn việc hệ thống làm.
-3. **Quy tắc nghiệp vụ**: gạch đầu dòng, mỗi ý một quy tắc, dạng `BR-xx.n: <quy tắc>. Giúp <lý do>` (lý do nếu cần; ghi nguồn `Q-xx` nếu có).
+3. **Quy tắc nghiệp vụ**: gạch đầu dòng, mỗi ý một quy tắc, dạng `BR-xx.n: <quy tắc>. Giúp <lý do>` (lý do nếu cần; ghi nguồn `Q-xx` nếu có). Báo cáo nộp bỏ mã `BR-xx.n`, `Q-xx`, `UC-xx` (WR-51).
 4. **Đặc tả use case:** một bảng 2 cột:
 
 | Use case: UC-xx \<Tên use case\> | |
@@ -144,10 +146,4 @@ Theo mẫu `analysis/references/Mẫu Phân Tích Đặc Tả UseCase.docx` (ví
 
 5. **Các trạng thái:** bảng `Trạng thái | Ý nghĩa`. Mã tiếng Anh viết hoa, dùng đúng mã trong `analysis/scenario.md`. Bỏ mục này nếu UC không đổi trạng thái đối tượng nào.
 
-Quy tắc viết:
-
-- Đánh số liên tục 1, 2, 3… qua cả hai cột. Hành động của actor ở cột trái, phản hồi của hệ thống ở cột phải, cùng một hàng. Hệ thống làm nhiều bước liền nhau thì để trống ô actor.
-- **Thay thế** (đi đường khác nhưng vẫn đạt hậu điều kiện): đánh số `<bước>a.<n>` (vd `3a.1`). **Ngoại lệ** (lỗi, không đạt hậu điều kiện): đánh số `<bước>.<n>` (vd `4.1`), mở đầu bằng "Nếu …". Cả hai kết thúc bằng "quay lại bước X" hoặc "kết thúc use case".
-- Thông báo của hệ thống đặt trong ngoặc kép, đúng câu chữ sẽ hiện trên màn hình.
-- Tiền điều kiện: UC cần đăng nhập ghi "Người dùng đã đăng nhập với vai trò …" (do «include» UC-03). UC giao dịch thêm điều kiện hợp đồng: UC thiết lập khung và thực đơn tuần ghi "Hợp đồng DN–NCC đã được xác nhận (Chờ hiệu lực, Hiệu lực hoặc Sắp chấm dứt)"; UC đặt món, chốt đơn, giao nhận ghi "Ngày phục vụ nằm trong thời hạn hợp đồng DN–NCC" (Q-09, Q-67).
-- File `.md` làm việc có thêm phần **Bổ sung**, không chép vào bảng đặc tả của báo cáo: bảng thông tin đầu file (mã, module, phụ trách, trạng thái, liên quan), **Yêu cầu chức năng** `FR-xx.n` (cho báo cáo mục 3.2.1), **Dữ liệu** (đầu vào ERD), **Câu hỏi còn mở** `Q-xx`.
+Quy tắc viết (đánh số luồng, thay thế/ngoại lệ, câu thông báo, câu tiền điều kiện, phần Bổ sung và các quy tắc bổ sung `WR-xx`): **bắt buộc đọc** `analysis/uc/writing-rules.md` trước khi viết hay sửa đặc tả.
