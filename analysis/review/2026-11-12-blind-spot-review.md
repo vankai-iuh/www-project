@@ -1,7 +1,7 @@
 # Rà soát điểm mù nghiệp vụ trước khi code
 
 > **Mục đích**: liệt kê các điểm mơ hồ, mâu thuẫn, thiếu sót và rủi ro khuất trong kịch bản nghiệp vụ, nhìn từ góc người sẽ lập trình, để không còn chỗ nào lập trình viên phải tự đoán.
-> **Nguồn đã đọc**: `analysis/scenario.md` (GĐ1–GĐ15, Q-01 → Q-57), `analysis/uc/_draft-uc-must.md` (23 UC Must, giả định G-01 → G-17), `analysis/use-cases.md`, `analysis/actors.md`, `analysis/nfr.md`, `analysis/glossary.md`, `analysis/use-case-diagram.md` mục 2.3, `docs/decisions/` (ADR-001 → ADR-005), `analysis/scenario-review.md` (chỉ để tránh trùng).
+> **Nguồn đã đọc**: `analysis/scenario.md` (GĐ1–GĐ15, Q-01 → Q-57), `analysis/uc/_draft-uc-must.md` (nay là `analysis/uc/uc-specs.md`) (23 UC Must, giả định G-01 → G-17), `analysis/use-cases.md`, `analysis/actors.md`, `analysis/nfr.md`, `analysis/glossary.md`, `analysis/use-case-diagram.md` mục 2.3, `docs/decisions/` (ADR-001 → ADR-005), `analysis/scenario-review.md` (chỉ để tránh trùng).
 > **Ngày lập**: 12/11/2026 (soạn ngày 11/11/2026).
 > **Cách dùng**: người dùng đọc từng dòng và điền cột **Quyết định** (Đồng ý / Sửa / Bỏ). Chỉ mục được duyệt mới đưa vào `analysis/scenario.md` (kèm mã Q mới) hoặc vào đặc tả UC. Mục nào nêu lại điểm đã chốt đều ghi mã cũ ở cột Ghi chú.
 > **Cập nhật 13/11/2026 theo ADR-006** (phạm vi giai đoạn 1 còn 25 UC): cột Quyết định ghi "Chuyển giai đoạn 2 (ADR-006)" cho 47 mục thuộc UC giai đoạn 2 hoặc phần phụ đã chuyển, và "Không còn áp dụng ở giai đoạn 1" cho 3 mục mất cơ sở. Mục liên quan một phần có ghi chú "ADR-006: …" ở cột Ghi chú và vẫn chờ quyết như cũ.

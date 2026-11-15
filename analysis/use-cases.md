@@ -46,35 +46,35 @@ Trong các UC giai đoạn 1, một số phần phụ cũng chuyển giai đoạ
 | UC-03 | Đăng nhập | Tất cả (trừ Guest) | account | S | Must | 1 | Đã chốt | Chưa làm | Chưa làm |
 | UC-04 | Quản lý nhân viên doanh nghiệp | Doanh nghiệp | account | L | Must | 1 | Đã chốt | Chưa làm | Chưa làm |
 | UC-05 | Quản lý tài khoản nhân viên NCC (Quản lý / Bếp / Giao hàng) | NCC | account | S | — | 2 | — | — | — |
-| UC-06 | Xác minh tài khoản NCC | Quản trị nền tảng | account | S | Must | 1 | Đã chốt | Chưa làm | Chưa làm |
-| UC-07 | Gửi & xử lý yêu cầu hỗ trợ | Doanh nghiệp, NCC, Quản trị | account | M | — | 2 | — | — | — |
+| UC-06 | Xác minh tài khoản nhà cung cấp | Quản trị nền tảng | account | S | Must | 1 | Đã chốt | Chưa làm | Chưa làm |
+| UC-07 | Gửi và xử lý yêu cầu hỗ trợ | Doanh nghiệp, NCC, Quản trị | account | M | — | 2 | — | — | — |
 | UC-08 | Xử lý vi phạm NCC (cảnh báo / tạm khóa / vô hiệu hóa) | Quản trị nền tảng | account | S | — | 2 | — | — | — |
 | UC-09 | Quản lý danh mục hệ thống (Phường/Xã, loại bữa, mẫu hợp đồng mặc định) | Quản trị nền tảng | account | S | — | 2 | — | — | — |
 | UC-10 | Dashboard tổng quan nền tảng | Quản trị nền tảng | report | S | — | 2 | — | — | — |
-| UC-41 | Quản lý tài khoản cá nhân & thông báo | Tất cả (trừ Guest) | account | S | Should | 1 | Đã chốt | Chưa làm | Chưa làm |
+| UC-41 | Quản lý tài khoản cá nhân và thông báo | Tất cả (trừ Guest) | account | S | Should | 1 | Đã chốt | Chưa làm | Chưa làm |
 | UC-42 | Khóa / mở khóa doanh nghiệp | Quản trị nền tảng | account | S | Should | 1 | Đã chốt | Chưa làm | Chưa làm |
 
 ## Nhóm 2 – Kết nối & bảng giá
 
 | Mã | Tên use case | Actor chính | Module | Độ lớn | Ưu tiên (dev) | Giai đoạn | Đặc tả | Thiết kế | Code |
 |---|---|---|---|---|---|---|---|---|---|
-| UC-11 | Quản lý hồ sơ công khai NCC | NCC | supplier | M | Must | 1 | Đã chốt | Chưa làm | Chưa làm |
-| UC-12 | Tìm kiếm & xem hồ sơ NCC | Guest, Doanh nghiệp | supplier | M | Must | 1 | Đã chốt | Chưa làm | Chưa làm |
+| UC-11 | Quản lý hồ sơ công khai nhà cung cấp | NCC | supplier | M | Must | 1 | Đã chốt | Chưa làm | Chưa làm |
+| UC-12 | Tìm kiếm và xem hồ sơ nhà cung cấp | Guest, Doanh nghiệp | supplier | M | Must | 1 | Đã chốt | Chưa làm | Chưa làm |
 | UC-13 | Gửi lời mời hợp tác | Doanh nghiệp | supplier | S | Must | 1 | Đã chốt | Chưa làm | Chưa làm |
 | UC-14 | Phản hồi lời mời hợp tác | NCC | supplier | S | Must | 1 | Đã chốt | Chưa làm | Chưa làm |
 | UC-15 | NCC mời doanh nghiệp kết nối (kèm bảng giá, link đăng ký) | NCC, Doanh nghiệp | supplier | M | — | 2 | — | — | — |
-| UC-16 | Lập & gửi bảng giá | NCC | contract | L | Must | 1 | Đã chốt | Chưa làm | Chưa làm |
+| UC-16 | Lập và gửi bảng giá | NCC | contract | L | Must | 1 | Đã chốt | Chưa làm | Chưa làm |
 | UC-17 | Xác nhận bảng giá | Doanh nghiệp | contract | M | Must | 1 | Đã chốt | Chưa làm | Chưa làm |
 
 ## Nhóm 3 – Hợp đồng, thanh toán & báo cáo
 
 | Mã | Tên use case | Actor chính | Module | Độ lớn | Ưu tiên (dev) | Giai đoạn | Đặc tả | Thiết kế | Code |
 |---|---|---|---|---|---|---|---|---|---|
-| UC-18 | Tạo & gửi hợp đồng | NCC | contract | L | Must | 1 | Đã chốt | Chưa làm | Chưa làm |
+| UC-18 | Tạo và gửi hợp đồng | NCC | contract | L | Must | 1 | Đã chốt | Chưa làm | Chưa làm |
 | UC-19 | Xác nhận hợp đồng | Doanh nghiệp | contract | S | Must | 1 | Đã chốt | Chưa làm | Chưa làm |
-| UC-20 | Lập & xác nhận phụ lục hợp đồng (địa chỉ giao, chu kỳ thanh toán, gia hạn, thông tin pháp lý) | NCC, Doanh nghiệp | contract | M | — | 2 | — | — | — |
+| UC-20 | Lập và xác nhận phụ lục hợp đồng (địa chỉ giao, chu kỳ thanh toán, gia hạn, thông tin pháp lý) | NCC, Doanh nghiệp | contract | M | — | 2 | — | — | — |
 | UC-21 | Kết thúc hợp đồng (hết hạn / chấm dứt) | Hệ thống, NCC, Doanh nghiệp | contract | M | Should | 1 | Đã chốt | Chưa làm | Chưa làm |
-| UC-22 | Đối soát bảng kê & ghi nhận thanh toán | Hệ thống, NCC, Doanh nghiệp | payment | L | Must | 1 | Đã chốt | Chưa làm | Chưa làm |
+| UC-22 | Đối soát bảng kê và ghi nhận thanh toán | Hệ thống, NCC, Doanh nghiệp | payment | L | Must | 1 | Đã chốt | Chưa làm | Chưa làm |
 | UC-23 | Báo cáo NCC: doanh thu, công nợ, thống kê món (xuất Excel) | NCC | report | M | — | 2 | — | — | — |
 | UC-24 | Báo cáo doanh nghiệp: chi phí, theo phòng ban / nhân viên, công nợ (xuất Excel) | Doanh nghiệp | report | M | — | 2 | — | — | — |
 
@@ -82,11 +82,11 @@ Trong các UC giai đoạn 1, một số phần phụ cũng chuyển giai đoạ
 
 | Mã | Tên use case | Actor chính | Module | Độ lớn | Ưu tiên (dev) | Giai đoạn | Đặc tả | Thiết kế | Code |
 |---|---|---|---|---|---|---|---|---|---|
-| UC-25 | Quản lý ngân hàng món & nhóm món | NCC | menu | M | Must | 1 | Đã chốt | Chưa làm | Chưa làm |
+| UC-25 | Quản lý ngân hàng món và nhóm món | NCC | menu | M | Must | 1 | Đã chốt | Chưa làm | Chưa làm |
 | UC-26 | Thiết lập ca ăn | NCC | menu | S | Must | 1 | Đã chốt | Chưa làm | Chưa làm |
 | UC-27 | Thiết lập thực đơn phục vụ | NCC | menu | M | Must | 1 | Đã chốt | Chưa làm | Chưa làm |
-| UC-28 | Thiết lập gói suất mẫu & cơ cấu suất | NCC | menu | M | Must | 1 | Đã chốt | Chưa làm | Chưa làm |
-| UC-29 | Lập & công bố thực đơn tuần | NCC | menu | L | Must | 1 | Đã chốt | Chưa làm | Chưa làm |
+| UC-28 | Thiết lập gói suất mẫu và cơ cấu suất | NCC | menu | M | Must | 1 | Đã chốt | Chưa làm | Chưa làm |
+| UC-29 | Lập và công bố thực đơn tuần | NCC | menu | L | Must | 1 | Đã chốt | Chưa làm | Chưa làm |
 | UC-30 | Điều chỉnh lịch phục vụ: ngày không phục vụ, ngày đặc biệt (DN đồng ý), đổi món đột xuất | NCC, Doanh nghiệp | menu | M | — | 2 | — | — | — |
 | UC-31 | Hủy phục vụ đột xuất (đề xuất / xác nhận, số suất tính tiền) | Doanh nghiệp, NCC | menu | M | — | 2 | — | — | — |
 
@@ -97,12 +97,12 @@ Trong các UC giai đoạn 1, một số phần phụ cũng chuyển giai đoạ
 | UC-32 | Đặt món | Nhân viên | order | M | Must | 1 | Đã chốt | Chưa làm | Chưa làm |
 | UC-33 | Đặt hộ nhân viên (màn hình / import Excel, tạo nhanh hồ sơ) | Doanh nghiệp (Admin) | order | M | — | 2 | — | — | — |
 | UC-34 | Chốt đơn | Hệ thống | order | M | Must | 1 | Đã chốt | Chưa làm | Chưa làm |
-| UC-35 | Xem phiếu tổng hợp sản xuất & dự trù nguyên liệu | NCC | order | S | — | 2 | — | — | — |
+| UC-35 | Xem phiếu tổng hợp sản xuất và dự trù nguyên liệu | NCC | order | S | — | 2 | — | — | — |
 | UC-36 | Lập đơn bổ sung suất ăn (NCC chấp nhận / từ chối) | Doanh nghiệp, NCC | order | M | — | 2 | — | — | — |
 | UC-37 | Giao hàng | NCC | order | M | Must | 1 | Đã chốt | Chưa làm | Chưa làm |
 | UC-38 | Xác nhận nhận hàng | Doanh nghiệp | order | S | Must | 1 | Đã chốt | Chưa làm | Chưa làm |
 | UC-39 | Khiếu nại đơn (doanh nghiệp đề nghị, NCC đồng ý / đề xuất lại) | Doanh nghiệp, NCC | order | M | — | 2 | — | — | — |
-| UC-40 | Danh sách phát suất & nhận suất (quầy quét QR / tra cứu & tick; NCC xem để dán nhãn) | Doanh nghiệp, Nhân viên, NCC | order | M | — | 2 | — | — | — |
+| UC-40 | Danh sách phát suất và nhận suất (quầy quét QR / tra cứu và tick; NCC xem để dán nhãn) | Doanh nghiệp, Nhân viên, NCC | order | M | — | 2 | — | — | — |
 
 ## Module (dùng cho package code)
 
@@ -148,4 +148,4 @@ flowchart LR
 | UC-11 | UC-17 | | UC-23 | UC-22 | | UC-35 | UC-24 |
 | UC-12 | UC-18 | | UC-24 | UC-35 | | UC-36 | UC-10 |
 
-UC mới hoàn toàn: **UC-09** (danh mục hệ thống), **UC-20** (phụ lục hợp đồng). Ngày 10/11/2026 tách UC-03 thành **UC-03 Đăng nhập** và **UC-41 Tài khoản cá nhân & thông báo**, vì mọi UC «include» Đăng nhập (`analysis/use-case-diagram.md` mục 2.3). Ngày 13/11/2026 thêm **UC-42** *Khóa / mở khóa doanh nghiệp* (Q-61).
+UC mới hoàn toàn: **UC-09** (danh mục hệ thống), **UC-20** (phụ lục hợp đồng). Ngày 10/11/2026 tách UC-03 thành **UC-03 Đăng nhập** và **UC-41 Tài khoản cá nhân và thông báo**, vì mọi UC «include» Đăng nhập (`analysis/use-case-diagram.md` mục 2.3). Ngày 13/11/2026 thêm **UC-42** *Khóa / mở khóa doanh nghiệp* (Q-61).

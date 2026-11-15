@@ -1,6 +1,6 @@
 # Rà soát bản nháp đặc tả 23 UC xương sống
 
-> **Đối tượng rà soát**: `analysis/uc/_draft-uc-must.md` (23 UC Must, giả định G-01 → G-17).
+> **Đối tượng rà soát**: `analysis/uc/_draft-uc-must.md` (nay là `analysis/uc/uc-specs.md`) (23 UC Must, giả định G-01 → G-17).
 > **Góc nhìn**: chất lượng của bản đặc tả: khớp khung trong `CLAUDE.md` và mẫu của giảng viên, khớp kịch bản, khớp sơ đồ Use Case tổng quát (`analysis/use-case-diagram.md`), nhất quán bên trong từng UC và giữa các UC. Các điểm mơ hồ về nghiệp vụ đã nằm trong bản rà soát điểm mù `2026-11-12-blind-spot-review.md` (R-01 → R-134), không nêu lại ở đây.
 > **Ngày lập**: 11/11/2026 · Mai Văn Khai + Claude. Bản nháp, kịch bản và các file khác chưa bị sửa.
 > **Cách dùng**: đọc từng dòng và điền cột **Quyết định** (Đồng ý / Sửa / Bỏ). Chỉ mục được duyệt mới được sửa vào bản nháp, cùng lúc với các mục R đã duyệt.
