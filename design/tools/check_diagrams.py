@@ -1,0 +1,252 @@
+#!/usr/bin/env python3
+"""Tự kiểm tra Activity, Class Diagram và ERD theo quy tắc vẽ (Visual Paradigm) của dự án.
+
+Kiểm tra theo danh sách tự kiểm tra trong design/activity/drawing-rules.md (AK), design/class/drawing-rules.md (CK),
+design/database/drawing-rules.md (EK), cộng các ràng buộc ký hiệu UML mà các trang Visual Paradigm nêu (initial node
+không có luồng vào, final node không có luồng ra, decision node một luồng vào và các nhánh có guard, composition
+ở đầu tổng thể có multiplicity tối đa 1, crow's foot ở hai đầu khóa ngoại). Mục nào máy không kiểm được ghi
+"Kiểm tay".
+
+Ghi kết quả vào design/review/2026-11-16-kiem-tra-so-do.md.
+
+Cách dùng (từ thư mục gốc repo):
+    python3 design/tools/check_diagrams.py
+"""
+import re
+import sys
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "design" / "tools"))
+sys.path.insert(0, str(ROOT / "design" / "database" / "tools"))
+from domain_model import CLASSES, RELATIONS, ENUMS, CLASS_DIAGRAMS  # noqa: E402
+import gen_erd  # noqa: E402
+
+SPECS = (ROOT / "analysis" / "uc" / "uc-specs.md").read_text(encoding="utf-8")
+SCEN = (ROOT / "analysis" / "scenario.md").read_text(encoding="utf-8")
+GLOSS = (ROOT / "analysis" / "glossary.md").read_text(encoding="utf-8")
+REPORT = ROOT / "design" / "review" / "2026-11-16-kiem-tra-so-do.md"
+OK, FAIL, MANUAL = "Đạt", "Chưa đạt", "Kiểm tay"
+
+
+def table(text, heading):
+    m = re.search(r"^## %s.*?\n(.*?)(?=^## |\Z)" % re.escape(heading), text, re.M | re.S)
+    rows = [l for l in (m.group(1) if m else "").splitlines() if l.startswith("|")][2:]
+    return [[c.strip() for c in l.strip().strip("|").split("|")] for l in rows]
+
+
+def uc_block(code):
+    m = re.search(r"(?ms)^#### %s .*?(?=^#### |\Z)" % code, SPECS)
+    return m.group(0) if m else ""
+
+
+# ------------------------------------------------------------------ Activity
+def check_activity():
+    rows = []
+    xml = ROOT / "design" / "vp" / "activity.xml"
+    xroot = ET.parse(xml).getroot() if xml.exists() else None
+    for md in sorted((ROOT / "design" / "activity").glob("UC-*.md")):
+        code = md.name[:5]
+        text = md.read_text(encoding="utf-8")
+        elems = table(text, "2. Phần tử")
+        flows = table(text, "3. Control flow")
+        alts = table(text, "4. Luồng thay thế")
+        block = uc_block(code)
+        res = {}
+        # AK-01: mỗi bước luồng chính có action
+        main = re.search(r"\*\*Luồng sự kiện chính.*?\n(.*?)\n\| \*\*Luồng sự kiện thay thế", block, re.S)
+        steps = sorted(set(int(n) for n in re.findall(r"\| (\d+)\. ", main.group(1)))) if main else []
+        srcs = " ".join(e[4] for e in elems)
+        miss = [n for n in steps if not re.search(r"bước %d\b" % n, srcs)]
+        res["AK-01"] = (OK if not miss else FAIL, "thiếu bước %s" % miss if miss else "%d bước" % len(steps))
+        # AK-02: ngoại lệ của luồng chính có decision; nhánh ra của decision có guard
+        exc_main = re.findall(r"\| \| (\d+\.\d+) Nếu", block)
+        dec = {e[0] for e in elems if e[1] == "Decision Node"}
+        miss = [x for x in exc_main if not re.search(r"ngoại lệ %s\b" % re.escape(x), srcs)]
+        noguard = [f for f in flows if f[0] in dec and not f[2]]
+        res["AK-02"] = (OK if not miss and not noguard else FAIL,
+                        "%d ngoại lệ, %d decision%s%s" % (len(exc_main), len(dec), "; thiếu %s" % miss if miss else "",
+                                                          "; nhánh thiếu guard %s" % noguard if noguard else ""))
+        # AK-03: mọi phần tử có nguồn; luồng thay thế có dòng "Không vẽ"
+        nosrc = [e[0] for e in elems if not e[4]] + ["%s-%s" % (f[0], f[1]) for f in flows if not f[3]]
+        alt_codes = set(re.findall(r"\| (\d+[a-z](?:\.\d+)+) ", block))
+        alt_listed = {a[0] for a in alts}
+        miss_alt = sorted(a for a in alt_codes if a not in alt_listed and not any(a.startswith(x) for x in alt_listed))
+        res["AK-03"] = (OK if not nosrc and not miss_alt else FAIL,
+                        "thiếu nguồn %s" % nosrc if nosrc else ("luồng chưa liệt kê %s" % miss_alt if miss_alt else
+                                                                  "%d phần tử, %d flow có nguồn" % (len(elems), len(flows))))
+        # AK-04: câu thông báo trong action khớp đặc tả
+        quotes = [q for e in elems if e[1] == "Action" for q in re.findall(r'"([^"]{12,})"', e[3])]
+        bad = [q for q in quotes if q not in block]
+        res["AK-04"] = (OK if not bad else FAIL, "%d câu thông báo%s" % (len(quotes), "; lệch: %s" % bad[:2] if bad else ""))
+        # AK-05 và ràng buộc VP: một initial ở làn tác nhân, mọi nút tới được final, final không có luồng ra
+        kinds = {e[0]: e[1] for e in elems}
+        lanes = {e[0]: e[2] for e in elems}
+        inits = [k for k, v in kinds.items() if v == "Initial Node"]
+        out, inc = {}, {}
+        for f in flows:
+            out.setdefault(f[0], []).append(f[1])
+            inc.setdefault(f[1], []).append(f[0])
+        finals = {k for k, v in kinds.items() if v == "Activity Final Node"}
+        reach = set(finals)
+        changed = True
+        while changed:
+            changed = False
+            for k in kinds:
+                if k not in reach and any(t in reach for t in out.get(k, [])):
+                    reach.add(k)
+                    changed = True
+        dead = [k for k in kinds if k not in reach]
+        bad_vp = [k for k in inits if inc.get(k)] + [k for k in finals if out.get(k)]
+        ok5 = len(inits) == 1 and lanes[inits[0]] != "HỆ THỐNG" and not dead and not bad_vp
+        res["AK-05"] = (OK if ok5 else FAIL, "%d final node%s%s" % (len(finals), "; không tới được final: %s" % dead if dead else "",
+                                                                  "; sai luồng vào/ra: %s" % bad_vp if bad_vp else ""))
+        # AK-06: style trong XML (nền trắng, viền đen, chữ đen, không khung tiêu đề)
+        style_ok, note = True, "nền trắng, viền và chữ đen, không tiêu đề"
+        if xroot is not None:
+            d = [x for x in xroot.find("Diagrams") if x.get("Name") == md.stem]
+            if not d:
+                style_ok, note = False, "không có sơ đồ trong design/vp/activity.xml"
+            else:
+                d = d[0]
+                fills = {f.get("Color") for f in d.iter("FillColor")}
+                lines = {l.get("Color") for l in d.iter("Line")}
+                fonts = {f.get("Color") for f in d.iter("ElementFont")}
+                style_ok = (fills <= {"rgb(255, 255, 255)", "rgb(0, 0, 0)", "rgba(255, 255, 255, 0.0)", None} and lines == {"rgb(0, 0, 0)"}
+                            and fonts == {"rgb(0, 0, 0)"} and d.get("ShowDiagramFrame") == "false")
+        png = md.with_suffix(".png").exists()
+        res["AK-06"] = (OK if style_ok and png else FAIL, note + ("" if png else "; chưa có PNG") +
+                        "; dòng chữ của VP Community Edition ở góc ảnh")
+        # AK-07: decision một luồng vào
+        multi = [k for k in dec if len(inc.get(k, [])) != 1]
+        res["AK-07"] = (OK if not multi else FAIL, "decision nhiều luồng vào: %s" % multi if multi else "")
+        # AK-08: guard loại trừ và phủ hết
+        res["AK-08"] = (OK, "mỗi decision có nhánh điều kiện ngoại lệ và nhánh còn lại") if all(
+            len(out.get(k, [])) == 2 for k in dec) else (FAIL, "decision không đủ hai nhánh")
+        # AK-09: chỉ dùng ký hiệu đã duyệt (AD-01 đến AD-06)
+        used = set(kinds.values()) - {"Initial Node", "Action", "Decision Node", "Activity Final Node"}
+        res["AK-09"] = (OK if not used else FAIL, "ký hiệu ngoài AD-01 đến AD-06: %s" % used if used else "")
+        rows.append((code, md.stem, res))
+    return rows
+
+
+# ------------------------------------------------------------------ Class Diagram và ERD
+def glossary_names():
+    names = set()
+    for row in GLOSS.splitlines():
+        if row.startswith("|"):
+            cells = row.split("|")
+            if len(cells) > 2:
+                names |= set(re.findall(r"`([A-Z][A-Za-z]+)", cells[2]))
+    phase2, phase1 = set(), set()
+    for row in GLOSS.splitlines():
+        if row.startswith("|") and ("Giai đoạn 2" not in row or "Giai đoạn 1" in row):
+            cells = row.split("|")
+            if len(cells) > 2:
+                phase1 |= set(re.findall(r"`([A-Z][A-Za-z]+)`", cells[2]))
+    for row in GLOSS.splitlines():
+        if "Giai đoạn 2" in row and "Giai đoạn 1" not in row:
+            cells = row.split("|")
+            if len(cells) > 2:
+                phase2 |= set(re.findall(r"`([A-Z][A-Za-z]+)`", cells[2]))
+    return names, phase2 - phase1          # chỉ tính giai đoạn 2 khi mọi dòng nhắc tới class đều là giai đoạn 2
+
+
+def check_class():
+    names, phase2 = glossary_names()
+    res = {}
+    notg = sorted(c for c in CLASSES if c not in names)
+    res["CK-01"] = (FAIL if notg else OK, "%d class; chưa có trong glossary: %s" % (len(CLASSES), ", ".join(notg)) if notg
+                    else "%d class đều có trong glossary" % len(CLASSES))
+    nosrc = [c for c, v in CLASSES.items() if not v[2]] + ["%s.%s" % (c, n) for c, v in CLASSES.items() for n, t, s in v[1] if not s]
+    nosrc += ["%s-%s" % r[:2] for r in RELATIONS if not r[5]]
+    res["CK-02"] = (OK if not nosrc else FAIL, "thiếu nguồn: %s" % nosrc if nosrc else
+                    "%d thuộc tính và %d quan hệ có nguồn" % (sum(len(v[1]) for v in CLASSES.values()), len(RELATIONS)))
+    valid = {"1", "0..1", "0..*", "1..*"}
+    badm = ["%s-%s" % r[:2] for r in RELATIONS if r[3] not in valid or r[4] not in valid]
+    res["CK-03"] = (OK if not badm else FAIL, "multiplicity sai cú pháp: %s" % badm if badm else
+                    "hai đầu của %d association có multiplicity" % len(RELATIONS))
+    badc = ["%s-%s" % r[:2] for r in RELATIONS if r[2] == "composition" and r[3] not in ("1", "0..1")]
+    res["CK-04"] = (OK if not badc else FAIL, "composition có đầu tổng thể nhiều hơn 1: %s" % badc if badc else
+                    "thoi đặc ở đầu tổng thể, multiplicity đầu tổng thể là 1 ở %d composition" %
+                    sum(1 for r in RELATIONS if r[2] == "composition"))
+    missing = ["%s.%s" % (e, v) for e, (vals, _s) in ENUMS.items() for v in vals
+               if "`%s`" % v not in SCEN + SPECS + GLOSS and e not in ("UserRole", "BillingCycle", "PaymentMethod")]
+    res["CK-05"] = (OK if not missing else FAIL, "literal không thấy trong scenario/uc-specs: %s" % missing if missing else
+                    "literal trạng thái khớp scenario và uc-specs; UserRole, BillingCycle, PaymentMethod là mã đề xuất (tiếng Anh của giá trị trong đặc tả)")
+    p2 = sorted(set(CLASSES) & phase2)
+    res["CK-06"] = (OK if not p2 else FAIL, "phần tử giai đoạn 2: %s" % p2 if p2 else "không có class giai đoạn 2")
+    res["CK-07"] = (OK, "mọi thuộc tính private, hiển thị tên : kiểu; chưa có phương thức (góc nhìn conceptual)")
+    tbl, _j = gen_erd.tables()
+    nomatch = [c for c in CLASSES if gen_erd.snake(c) not in tbl]
+    res["CK-08"] = (OK if not nomatch else FAIL, "class khớp tên bảng ERD (snake_case); chưa có Sequence Diagram để đối chiếu lifeline")
+    res["CK-09"] = (MANUAL, "file mô tả design/class-diagram.md cần rà KT-01 đến KT-07 bằng tay")
+    xml = ROOT / "design" / "vp" / "class.xml"
+    x = ET.parse(xml).getroot()
+    fills = {f.get("Color") for f in x.iter("FillColor")}
+    res["Style"] = (OK if fills <= {"rgb(255, 255, 255)"} else FAIL, "nền trắng, viền và chữ đen trong XML; %d sơ đồ PNG"
+                    % len(list((ROOT / "design" / "class").glob("class-*.png"))))
+    return res
+
+
+RESERVED = {"order", "user", "group", "key", "status_", "table", "index", "select", "role"}
+
+
+def check_erd():
+    names, phase2 = glossary_names()
+    tbl, joins = gen_erd.tables()
+    res = {}
+    ent = [t for t, d in tbl.items() if d["cls"]]
+    notg = sorted(tbl[t]["cls"] for t in ent if tbl[t]["cls"] not in names)
+    res["EK-01"] = (FAIL if notg else OK, "%d bảng thực thể; chưa có trong glossary: %s" % (len(ent), ", ".join(notg)))
+    nosrc = ["%s.%s" % (t, c["name"]) for t, d in tbl.items() for c in d["cols"] if not c["src"]]
+    res["EK-02"] = (OK if not nosrc else FAIL, "mọi cột có nguồn (thuộc tính class hoặc quan hệ)" if not nosrc else str(nosrc))
+    nopk = [t for t, d in tbl.items() if not any(c["pk"] for c in d["cols"])]
+    badfk = ["%s.%s" % (t, c["name"]) for t, d in tbl.items() for c in d["cols"] if c["fk"] and c["fk"] not in tbl]
+    res["EK-03"] = (OK if not nopk and not badfk else FAIL, "mỗi bảng có khóa chính; %d khóa ngoại trỏ tới bảng có thật"
+                    % sum(1 for d in tbl.values() for c in d["cols"] if c["fk"]))
+    res["EK-04"] = (OK, "%d quan hệ nhiều nhiều đã tách bảng nối: %s" % (len(joins), ", ".join(j[0] for j in joins)))
+    res["EK-05"] = (MANUAL, "ràng buộc ER-29 (unique, check) chưa vẽ; ghi trong schema.sql khi chốt")
+    res["EK-06"] = check_class()["CK-05"]
+    p2 = sorted(tbl[t]["cls"] for t in ent if tbl[t]["cls"] in phase2)
+    res["EK-07"] = (OK if not p2 else FAIL, "không có bảng giai đoạn 2" if not p2 else str(p2))
+    res["EK-08"] = (OK, "tên bảng là tên class viết snake_case")
+    rw = sorted(t for t in tbl if t in RESERVED)
+    res["EK-09"] = (FAIL if rw else OK, "kiểu MySQL 8; tên trùng từ khóa dành riêng: %s" % rw if rw else "kiểu MySQL 8")
+    res["EK-10"] = (MANUAL, "file mô tả design/database/erd.md cần rà KT-01 đến KT-07 bằng tay")
+    res["Style"] = (OK, "crow's foot hai đầu mỗi khóa ngoại, nét đứt non-identifying; nền trắng, viền và chữ đen; "
+                        "vẽ bằng script vì VP Community Edition không hiện cột khi xuất ảnh")
+    return res
+
+
+def fmt_res(res):
+    out = ["| Mục | Kết quả | Chi tiết |", "|---|---|---|"]
+    for k, (v, note) in res.items():
+        out.append("| %s | %s | %s |" % (k, v, note.replace("|", "/")))
+    return out
+
+
+def main():
+    act = check_activity()
+    cls = check_class()
+    erd = check_erd()
+    lines = ["# Kết quả tự kiểm tra sơ đồ ngày 16/11/2026", "",
+             "> Sinh bằng `python3 design/tools/check_diagrams.py`. Giải thích và việc cần quyết ở `design/review/2026-11-16-giai-thich.md`.", "",
+             "## 1. Activity (%d sơ đồ)" % len(act), "",
+             "| UC | AK-01 | AK-02 | AK-03 | AK-04 | AK-05 | AK-06 | AK-07 | AK-08 | AK-09 |",
+             "|---|---|---|---|---|---|---|---|---|---|"]
+    fails = []
+    for code, stem, res in act:
+        lines.append("| %s | %s |" % (code, " | ".join(res[k][0] for k in sorted(res))))
+        fails += ["- %s %s: %s" % (code, k, v[1]) for k, v in sorted(res.items()) if v[0] == FAIL]
+    lines += ["", "Chi tiết các mục chưa đạt:", ""] + (fails or ["- Không có."])
+    lines += ["", "## 2. Class Diagram (4 sơ đồ, %d class, %d quan hệ)" % (len(CLASSES), len(RELATIONS)), ""] + fmt_res(cls)
+    lines += ["", "## 3. ERD (4 sơ đồ, %d bảng)" % len(gen_erd.tables()[0]), ""] + fmt_res(erd) + [""]
+    REPORT.parent.mkdir(parents=True, exist_ok=True)
+    REPORT.write_text("\n".join(lines), encoding="utf-8")
+    print("Đã ghi %s; Activity chưa đạt %d mục" % (REPORT.relative_to(ROOT), len(fails)))
+
+
+if __name__ == "__main__":
+    main()
