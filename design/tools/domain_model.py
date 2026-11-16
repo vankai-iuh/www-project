@@ -1,0 +1,239 @@
+"""Mô hình miền giai đoạn 1: nguồn chung của Class Diagram (DS-04) và ERD (DS-02).
+
+Mỗi class, thuộc tính và quan hệ ghi nguồn trong tài liệu dự án (mã BR, Q, G, NFR trong
+analysis/uc/uc-specs.md, analysis/scenario.md, analysis/nfr.md, analysis/glossary.md), theo yêu cầu
+truy vết của design/class/drawing-rules.md và design/database/drawing-rules.md. Phần tử không có nguồn là lỗi.
+
+Lựa chọn của dự án (đề xuất, chờ duyệt; xem design/review/2026-11-16-kiem-tra-so-do.md):
+- Class Diagram ở góc nhìn conceptual: class, thuộc tính có kiểu khái niệm, quan hệ, multiplicity; chưa có phương thức.
+- Tên class theo cột "Tên trong code" của glossary; thuộc tính camelCase tiếng Anh.
+- ERD vật lý: bảng snake_case, khóa chính thay thế `id` BIGINT, khóa ngoại `<bảng>_id`.
+- Chỉ các khái niệm giai đoạn 1 (ADR-006); khái niệm giai đoạn 2 trong glossary không vẽ.
+"""
+
+# Kiểu khái niệm (Class Diagram) và kiểu MySQL (ERD)
+SQL_TYPE = {"String": "varchar(255)", "Text": "text", "Integer": "int", "Money": "decimal(12,0)", "Date": "date",
+            "DateTime": "datetime", "Time": "time", "Boolean": "boolean"}
+
+# Enumeration: tên kiểu -> (giá trị, nguồn)
+ENUMS = {
+    "AccountStatus": (["PENDING_ACTIVATION", "ACTIVE", "DISABLED"], "G-01"),
+    "UserRole": (["COMPANY_ADMIN", "EMPLOYEE", "SUPPLIER_ADMIN", "PLATFORM_ADMIN"], "ADR-006, glossary Admin NCC"),
+    "CompanyStatus": (["ACTIVE", "DISABLED"], "Q-61, glossary Doanh nghiệp"),
+    "SupplierStatus": (["PENDING_VERIFICATION", "VERIFIED"], "BR-06.1, Q-65"),
+    "SubmissionStatus": (["SUBMITTED", "NEEDS_INFO", "RESUBMITTED"], "Q-65"),
+    "InvitationStatus": (["SENT", "VIEWED", "ACCEPTED", "DECLINED", "CANCELLED"], "scenario GĐ3"),
+    "PartnershipStatus": (["ACTIVE", "ENDED"], "Q-66"),
+    "RecordStatus": (["ACTIVE", "INACTIVE"], "G-09, Q-76"),
+    "DishGroupRole": (["MAIN", "SIDE"], "Q-58, glossary Loại món"),
+    "PriceListStatus": (["DRAFT", "PENDING", "REJECTED", "CONFIRMED", "ACTIVE", "SUPERSEDED", "CANCELLED"], "scenario GĐ4"),
+    "ContractStatus": (["DRAFT", "SENT", "REJECTED", "CONFIRMED", "ACTIVE", "TERMINATING", "EXPIRED", "TERMINATED",
+                        "CANCELLED"], "scenario GĐ5, Q-78"),
+    "BillingCycle": (["DAY", "WEEK", "MONTH", "QUARTER"], "Q-24"),
+    "PaymentMethod": (["CASH", "BANK_TRANSFER"], "BR-18.6"),
+    "WeeklyMenuStatus": (["DRAFT", "PUBLISHED"], "scenario GĐ8"),
+    "RegistrationStatus": (["PLACED", "CANCELLED", "LOCKED"], "scenario GĐ9 (giai đoạn 1)"),
+    "OrderStatus": (["CLOSED", "DELIVERING", "DELIVERED", "COMPLETED"], "scenario GĐ11 (giai đoạn 1)"),
+    "OrderType": (["REGULAR"], "scenario GĐ11 (giai đoạn 1 chỉ có đơn thường)"),
+    "StatementStatus": (["UNPAID", "PARTIALLY_PAID", "PAID"], "scenario GĐ12"),
+    "PaymentStatus": (["RECORDED", "VOIDED"], "Q-82"),
+}
+
+# Class: tên -> (module, [ (thuộc tính, kiểu, nguồn) ], nguồn của class)
+CLASSES = {
+    # account
+    "UserAccount": ("account", [
+        ("email", "String", "BR-04.1, Q-45"), ("passwordHash", "String", "UC-01, UC-41"), ("fullName", "String", "Q-73"),
+        ("phone", "String", "Q-73"), ("role", "UserRole", "ADR-006"), ("status", "AccountStatus", "G-01")],
+        "glossary Hồ sơ nhân viên và tài khoản"),
+    "Company": ("account", [
+        ("legalName", "String", "scenario GĐ1"), ("taxCode", "String", "Q-60"), ("address", "String", "scenario GĐ1"),
+        ("workforceSize", "Integer", "scenario GĐ1"), ("status", "CompanyStatus", "Q-61")], "glossary Doanh nghiệp"),
+    "Employee": ("account", [
+        ("employeeCode", "String", "BR-04.1, Q-79"), ("fullName", "String", "UC-04 bước 3"),
+        ("department", "String", "scenario GĐ6"), ("phone", "String", "UC-04 bước 3")], "glossary Nhân viên"),
+    "Ward": ("account", [("name", "String", "BR-11.2"), ("province", "String", "BR-18.5")],
+             "BR-11.2 danh mục Phường/Xã"),
+    # supplier
+    "Supplier": ("supplier", [
+        ("legalName", "String", "BR-02.10"), ("taxCode", "String", "BR-02.10, Q-60"), ("displayName", "String", "BR-11.9"),
+        ("minCapacity", "Integer", "BR-11.4"), ("maxCapacity", "Integer", "BR-11.4"),
+        ("servesVegetarian", "Boolean", "BR-11.9"), ("foodSafetyCertExpiry", "Date", "BR-11.5, Q-76"),
+        ("status", "SupplierStatus", "BR-06.1")], "glossary Nhà cung cấp"),
+    "VerificationSubmission": ("supplier", [
+        ("submittedAt", "DateTime", "Q-65"), ("status", "SubmissionStatus", "Q-65"), ("reason", "Text", "BR-06.3")],
+        "glossary Lần gửi xác minh"),
+    "Kitchen": ("supplier", [("code", "String", "BR-11.8"), ("name", "String", "BR-11.8"),
+                             ("address", "String", "BR-11.8")], "glossary Bếp, Q-63"),
+    "Invitation": ("supplier", [
+        ("contactName", "String", "UC-13 bước 3"), ("contactPhone", "String", "UC-13 ngoại lệ 4.1"),
+        ("contactEmail", "String", "UC-13 ngoại lệ 4.1"), ("requestSampleMenu", "Boolean", "BR-13.8"),
+        ("requestPriceList", "Boolean", "BR-13.8"), ("message", "Text", "BR-13.1"),
+        ("status", "InvitationStatus", "scenario GĐ3")], "glossary Lời mời hợp tác"),
+    "Partnership": ("supplier", [("startedAt", "DateTime", "Q-66"), ("status", "PartnershipStatus", "Q-66")],
+                    "glossary Quan hệ hợp tác"),
+    # menu
+    "Dish": ("menu", [("code", "String", "BR-25.1"), ("name", "String", "BR-25.3"), ("description", "Text", "BR-25.3"),
+                      ("imageUrl", "String", "BR-25.3"), ("status", "RecordStatus", "G-09")], "glossary Ngân hàng món ăn"),
+    "DishCategory": ("menu", [("code", "String", "BR-25.6"), ("name", "String", "BR-25.6"),
+                              ("status", "RecordStatus", "BR-25.6")], "glossary Nhóm món"),
+    "DishStructureItem": ("menu", [("displayName", "String", "BR-28.9"), ("status", "RecordStatus", "BR-28.9")],
+                          "glossary Cơ cấu món (danh mục)"),
+    "MealPackage": ("menu", [("code", "String", "BR-28.7"), ("name", "String", "BR-28.8"),
+                             ("status", "RecordStatus", "BR-28.11")], "glossary Gói suất"),
+    "Portion": ("menu", [("name", "String", "BR-28.2")], "glossary Cơ cấu phần"),
+    "PortionDishGroup": ("menu", [("role", "DishGroupRole", "BR-28.2"), ("selectionQuantity", "Integer", "BR-28.4, Q-74")],
+                         "glossary Yêu cầu nhóm món"),
+    "PortionItem": ("menu", [], "glossary Cơ cấu món trong phần (dòng)"),
+    # contract
+    "TemplatePriceItem": ("contract", [("samplePrice", "Money", "BR-16.10")], "glossary Bảng giá mẫu"),
+    "PriceListVersion": ("contract", [
+        ("versionNo", "Integer", "BR-16.2, Q-77"), ("proposedEffectiveDate", "Date", "BR-16.11"),
+        ("effectiveDate", "Date", "BR-17.2, Q-77"), ("note", "Text", "BR-16.11"), ("adjustmentReason", "Text", "BR-16.5"),
+        ("rejectReason", "Text", "BR-17.6"), ("status", "PriceListStatus", "scenario GĐ4")], "glossary Bảng giá"),
+    "PriceListPackage": ("contract", [("unitPrice", "Money", "BR-16.3")], "glossary Gói suất (gói trong phiên bản)"),
+    "ContractTemplate": ("contract", [("name", "String", "BR-18.3"), ("partBText", "Text", "BR-18.3")],
+                         "glossary Mẫu hợp đồng"),
+    "Contract": ("contract", [
+        ("contractNo", "String", "BR-18.9, Q-78"), ("startDate", "Date", "BR-18.11"), ("endDate", "Date", "BR-18.8"),
+        ("billingCycle", "BillingCycle", "BR-18.6"), ("paymentDueDays", "Integer", "BR-18.6"),
+        ("paymentMethod", "PaymentMethod", "BR-18.6"), ("bankAccount", "String", "BR-18.6, Q-78"),
+        ("representativeA", "String", "BR-18.13"), ("representativeB", "String", "BR-18.13"),
+        ("noticeDays", "Integer", "BR-18.11"), ("partBText", "Text", "BR-18.3, Q-78"),
+        ("status", "ContractStatus", "scenario GĐ5")], "glossary Hợp đồng"),
+    "ContractScope": ("contract", [("servingWeekdays", "String", "BR-18.7, Q-78"), ("expectedMin", "Integer", "BR-18.7"),
+                                   ("expectedMax", "Integer", "BR-18.7")], "BR-18.7 phạm vi theo loại bữa"),
+    "DeliveryAddress": ("contract", [
+        ("pointName", "String", "BR-18.5"), ("street", "String", "BR-18.5"), ("receiverName", "String", "BR-18.5"),
+        ("receiverPhone", "String", "BR-18.5"), ("note", "Text", "BR-18.5")], "glossary Địa chỉ giao hàng"),
+    # menu setup
+    "MealType": ("menu", [("name", "String", "BR-26.2"), ("defaultOpenTime", "Time", "BR-26.10"),
+                          ("defaultCloseTime", "Time", "BR-26.10"), ("defaultDeliveryTime", "Time", "BR-26.10")],
+                 "BR-26.2 danh mục loại bữa"),
+    "MealShift": ("menu", [("openDayOffset", "Integer", "BR-26.3"), ("openTime", "Time", "BR-26.3"),
+                           ("closeTime", "Time", "BR-26.3"), ("deliveryTime", "Time", "BR-26.3")], "glossary Ca ăn"),
+    "ServingMenu": ("menu", [("name", "String", "UC-27 bước 3"), ("packageCode", "String", "BR-27.1, Q-77"),
+                             ("applicableWeekdays", "String", "BR-27.3")], "glossary Thực đơn phục vụ"),
+    "DefaultDish": ("menu", [], "BR-27.5 món mặc định"),
+    "WeeklyMenu": ("menu", [("weekStartDate", "Date", "BR-29.1, Q-80"), ("status", "WeeklyMenuStatus", "scenario GĐ8")],
+                   "glossary Thực đơn tuần"),
+    "ShiftDay": ("menu", [("serviceDate", "Date", "NFR-06"), ("opened", "Boolean", "NFR-06"),
+                          ("closed", "Boolean", "NFR-07")], "NFR-06, NFR-07 ngày và ca"),
+    "MenuCell": ("menu", [("packageCode", "String", "BR-29.2"), ("hidden", "Boolean", "BR-29.9")],
+                 "BR-29.12 ô của thực đơn tuần"),
+    # order
+    "MealRegistration": ("order", [("placedAt", "DateTime", "BR-32.3"), ("status", "RegistrationStatus", "scenario GĐ9")],
+                         "glossary Đặt món"),
+    "Order": ("order", [
+        ("orderCode", "String", "Q-81"), ("serviceDate", "Date", "BR-34.2"), ("type", "OrderType", "scenario GĐ11"),
+        ("status", "OrderStatus", "scenario GĐ11"), ("deliveryAddressSnapshot", "Text", "BR-34.6"),
+        ("deliveredAt", "DateTime", "BR-37.2"), ("deliveredTimeByCompany", "Boolean", "Q-81")], "glossary Đơn hàng"),
+    "OrderLine": ("order", [
+        ("packageCode", "String", "BR-34.8"), ("packageName", "String", "BR-34.8"), ("portionName", "String", "BR-34.8"),
+        ("dishCode", "String", "BR-34.8"), ("dishName", "String", "BR-34.8"), ("unitPrice", "Money", "BR-34.3"),
+        ("orderedQty", "Integer", "BR-34.6"), ("deliveredQty", "Integer", "BR-37.2, Q-81"),
+        ("acceptedQty", "Integer", "BR-38.3"), ("shortageReason", "Text", "G-16")], "BR-34.6 dòng đơn"),
+    # payment
+    "Statement": ("payment", [
+        ("periodStart", "Date", "BR-22.3"), ("periodEnd", "Date", "BR-22.3"), ("totalAmount", "Money", "BR-22.1"),
+        ("dueDate", "Date", "BR-22.5"), ("status", "StatementStatus", "BR-22.7"), ("overdue", "Boolean", "Q-82"),
+        ("lateSupplement", "Boolean", "Q-70")], "glossary Bảng kê thanh toán"),
+    "Payment": ("payment", [
+        ("amount", "Money", "BR-22.7"), ("paidDate", "Date", "scenario GĐ12"), ("method", "PaymentMethod", "scenario GĐ12"),
+        ("transactionRef", "String", "scenario GĐ12"), ("status", "PaymentStatus", "Q-82"),
+        ("voidReason", "Text", "BR-22.11")], "glossary Thanh toán"),
+    "NotificationOutbox": ("payment", [
+        ("eventType", "String", "NFR-13"), ("recipientEmail", "String", "NFR-13"), ("attempts", "Integer", "NFR-13"),
+        ("sentAt", "DateTime", "NFR-13")], "glossary Hàng đợi thông báo"),
+}
+
+# Quan hệ: (từ, tới, loại, multiplicity đầu "từ", multiplicity đầu "tới", nguồn)
+# loại: "composition" (phía "từ" là toàn thể), "association". Phía "tới" giữ khóa ngoại khi multiplicity phía "từ" là 1 hoặc 0..1.
+RELATIONS = [
+    ("Company", "Employee", "composition", "1", "1..*", "BR-04.4, glossary Nhân viên"),
+    ("UserAccount", "Employee", "association", "1", "0..1", "glossary Hồ sơ nhân viên và tài khoản"),
+    ("UserAccount", "Supplier", "association", "1", "0..1", "ADR-006 Admin NCC"),
+    ("Ward", "Company", "association", "1", "0..*", "scenario GĐ1 địa chỉ công ty"),
+    ("Supplier", "VerificationSubmission", "composition", "1", "1..*", "Q-65"),
+    ("Supplier", "Kitchen", "composition", "1", "1", "BR-11.8, Q-63"),
+    ("Supplier", "Ward", "association", "0..*", "1..*", "BR-11.2 khu vực giao"),
+    ("Company", "Invitation", "association", "1", "0..*", "BR-13.2"),
+    ("Supplier", "Invitation", "association", "1", "0..*", "BR-13.2"),
+    ("Company", "Partnership", "association", "1", "0..*", "Q-66"),
+    ("Supplier", "Partnership", "association", "1", "0..*", "Q-66"),
+    ("Supplier", "Dish", "composition", "1", "0..*", "BR-25.1"),
+    ("Supplier", "DishCategory", "composition", "1", "0..*", "BR-25.6"),
+    ("Dish", "DishCategory", "association", "0..*", "1..*", "BR-25.2"),
+    ("DishCategory", "DishStructureItem", "association", "1", "0..*", "BR-28.9"),
+    ("Supplier", "MealPackage", "composition", "1", "0..*", "BR-28.7 gói mẫu"),
+    ("MealPackage", "Portion", "composition", "1", "1..*", "BR-28.2"),
+    ("Portion", "PortionDishGroup", "composition", "1", "1..*", "BR-28.2"),
+    ("DishCategory", "PortionDishGroup", "association", "1", "0..*", "BR-28.2"),
+    ("PortionDishGroup", "PortionItem", "composition", "1", "1..*", "BR-28.3"),
+    ("DishStructureItem", "PortionItem", "association", "1", "0..*", "BR-28.7"),
+    ("Supplier", "TemplatePriceItem", "composition", "1", "0..*", "BR-16.10"),
+    ("MealPackage", "TemplatePriceItem", "association", "1", "0..1", "BR-16.10"),
+    ("Partnership", "PriceListVersion", "composition", "1", "0..*", "BR-16.1, BR-16.2"),
+    ("PriceListVersion", "PriceListPackage", "composition", "1", "1..*", "BR-16.11"),
+    ("PriceListPackage", "MealPackage", "association", "0..*", "1", "BR-16.8 gói và cơ cấu chép theo phiên bản"),
+    ("Partnership", "Contract", "association", "1", "0..*", "BR-18.1"),
+    ("ContractTemplate", "Contract", "association", "1", "0..*", "BR-18.3"),
+    ("Contract", "ContractScope", "composition", "1", "1..*", "BR-18.7, Q-78"),
+    ("MealType", "ContractScope", "association", "1", "0..*", "BR-18.7"),
+    ("Contract", "DeliveryAddress", "composition", "1", "1", "BR-18.5"),
+    ("Ward", "DeliveryAddress", "association", "1", "0..*", "BR-18.5"),
+    ("Kitchen", "Contract", "association", "1", "0..*", "BR-18.10"),
+    ("Contract", "MealShift", "composition", "1", "0..*", "BR-26.1"),
+    ("MealType", "MealShift", "association", "1", "0..*", "BR-26.2"),
+    ("MealShift", "ServingMenu", "composition", "1", "0..*", "BR-27.4"),
+    ("ServingMenu", "DefaultDish", "composition", "1", "0..*", "BR-27.5"),
+    ("Dish", "DefaultDish", "association", "1", "0..*", "BR-27.5"),
+    ("DishStructureItem", "DefaultDish", "association", "1", "0..*", "BR-27.5"),
+    ("Contract", "WeeklyMenu", "composition", "1", "0..*", "BR-29.1, G-14"),
+    ("WeeklyMenu", "ShiftDay", "composition", "1", "0..*", "NFR-06"),
+    ("MealShift", "ShiftDay", "association", "1", "0..*", "NFR-06"),
+    ("ShiftDay", "MenuCell", "composition", "1", "0..*", "BR-29.12"),
+    ("DishStructureItem", "MenuCell", "association", "1", "0..*", "BR-29.2"),
+    ("Dish", "MenuCell", "association", "0..1", "0..*", "BR-29.3"),
+    ("Employee", "MealRegistration", "association", "1", "0..*", "BR-32.4"),
+    ("ShiftDay", "MealRegistration", "association", "1", "0..*", "BR-32.3"),
+    ("MealRegistration", "Dish", "association", "0..*", "1..*", "BR-32.5 các món đã chọn"),
+    ("Contract", "Order", "association", "1", "0..*", "BR-34.2"),
+    ("ShiftDay", "Order", "association", "1", "0..1", "BR-34.2"),
+    ("Order", "OrderLine", "composition", "1", "1..*", "BR-34.6"),
+    ("Order", "MealRegistration", "association", "0..1", "0..*", "BR-34.2 gom lượt đặt"),
+    ("Contract", "Statement", "association", "1", "0..*", "BR-22.1"),
+    ("Statement", "Order", "association", "0..1", "1..*", "BR-22.2"),
+    ("Statement", "Payment", "composition", "1", "0..*", "BR-22.7"),
+    ("UserAccount", "NotificationOutbox", "association", "1", "0..*", "NFR-13"),
+]
+
+# Class Diagram tách thành 4 sơ đồ theo nhóm nghiệp vụ (CD: không dồn mọi thứ vào một bản vẽ; câu hỏi 7 của
+# design/class/drawing-rules.md). Mỗi sơ đồ: (tên file, các hàng class từ trái sang phải). Class của nhóm khác được
+# vẽ lại để thể hiện quan hệ; quan hệ được vẽ khi cả hai đầu cùng có trên sơ đồ.
+CLASS_DIAGRAMS = [
+    # Sơ đồ tổng hợp: mọi class và mọi quan hệ của 4 sơ đồ nhóm bên dưới, xếp theo luồng nghiệp vụ từ trên xuống.
+    ("class-0-tong-hop", [
+        ["Ward", "Company", "Employee", "UserAccount", "NotificationOutbox", "Supplier", "VerificationSubmission", "Kitchen"],
+        ["Invitation", "Partnership", "PriceListVersion", "PriceListPackage", "TemplatePriceItem", "Dish", "DishCategory"],
+        ["ContractTemplate", "Contract", "ContractScope", "DeliveryAddress", "MealPackage", "Portion", "PortionDishGroup",
+         "PortionItem", "DishStructureItem"],
+        ["MealType", "MealShift", "ServingMenu", "DefaultDish", "WeeklyMenu", "ShiftDay", "MenuCell"],
+        ["MealRegistration", "Order", "OrderLine", "Statement", "Payment"]]),
+    ("class-1-tai-khoan-nha-cung-cap", [
+        ["Ward", "Company", "Employee", "UserAccount"],
+        ["Invitation", "Partnership", "NotificationOutbox"],
+        ["Kitchen", "Supplier", "VerificationSubmission"]]),
+    ("class-2-mon-goi-suat", [
+        ["Supplier", "Dish", "DishCategory"],
+        ["TemplatePriceItem", "MealPackage", "Portion", "PortionDishGroup"],
+        ["PortionItem", "DishStructureItem"]]),
+    ("class-3-bang-gia-hop-dong", [
+        ["Partnership", "PriceListVersion", "PriceListPackage", "MealPackage"],
+        ["ContractTemplate", "Contract", "Kitchen"],
+        ["MealType", "ContractScope", "DeliveryAddress", "Ward"]]),
+    ("class-4-thuc-don-dat-mon-thanh-toan", [
+        ["MealType", "MealShift", "Contract", "Statement", "Payment"],
+        ["DefaultDish", "ServingMenu", "WeeklyMenu", "Order", "OrderLine"],
+        ["Dish", "DishStructureItem", "MenuCell", "ShiftDay", "MealRegistration", "Employee"]]),
+]

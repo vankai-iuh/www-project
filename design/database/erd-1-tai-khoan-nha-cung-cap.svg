@@ -1,0 +1,323 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1265" height="1086" viewBox="0 0 1265 1086" font-family="Helvetica, Arial, sans-serif" font-size="12"><rect width="100%" height="100%" fill="#ffffff"/>
+<g stroke="#000000" fill="none" stroke-width="1">
+<line x1="650.2" y1="111.0" x2="560.2" y2="111.0" stroke-dasharray="6,4"/>
+<line x1="566.2" y1="118.0" x2="566.2" y2="104.0"/>
+<line x1="572.2" y1="118.0" x2="572.2" y2="104.0"/>
+<line x1="638.2" y1="111.0" x2="650.2" y2="119.0"/>
+<line x1="638.2" y1="111.0" x2="650.2" y2="111.0"/>
+<line x1="638.2" y1="111.0" x2="650.2" y2="103.0"/>
+<line x1="632.2" y1="104.0" x2="632.2" y2="118.0"/>
+<line x1="897.9" y1="111.0" x2="987.9" y2="111.0" stroke-dasharray="6,4"/>
+<line x1="981.9" y1="104.0" x2="981.9" y2="118.0"/>
+<line x1="975.9" y1="104.0" x2="975.9" y2="118.0"/>
+<line x1="903.9" y1="118.0" x2="903.9" y2="104.0"/>
+<circle cx="912.9" cy="111.0" r="5" fill="#ffffff"/>
+<line x1="710.1" y1="648.0" x2="1051.2" y2="192.0" stroke-dasharray="6,4"/>
+<line x1="1042.0" y1="192.6" x2="1053.2" y2="201.0"/>
+<line x1="1038.4" y1="197.4" x2="1049.6" y2="205.8"/>
+<line x1="719.3" y1="647.4" x2="708.1" y2="639.0"/>
+<circle cx="719.1" cy="636.0" r="5" fill="#ffffff"/>
+<line x1="333.2" y1="97.8" x2="243.2" y2="87.4" stroke-dasharray="6,4"/>
+<line x1="248.4" y1="95.0" x2="250.0" y2="81.1"/>
+<line x1="254.3" y1="95.7" x2="255.9" y2="81.8"/>
+<line x1="321.3" y1="96.4" x2="332.3" y2="105.8"/>
+<line x1="321.3" y1="96.4" x2="333.2" y2="97.8"/>
+<line x1="321.3" y1="96.4" x2="334.1" y2="89.9"/>
+<circle cx="313.3" cy="95.5" r="5" fill="#ffffff"/>
+<line x1="1022.4" y1="720.6" x2="760.1" y2="744.2" stroke-dasharray="6,4"/>
+<line x1="766.7" y1="750.7" x2="765.4" y2="736.7"/>
+<line x1="772.7" y1="750.1" x2="771.4" y2="736.2"/>
+<line x1="1010.4" y1="721.7" x2="1023.1" y2="728.6"/>
+<line x1="1010.4" y1="721.7" x2="1022.4" y2="720.6"/>
+<line x1="1010.4" y1="721.7" x2="1021.7" y2="712.6"/>
+<line x1="1003.8" y1="715.2" x2="1005.1" y2="729.2"/>
+<line x1="236.3" y1="720.4" x2="498.6" y2="744.1" stroke-dasharray="6,4"/>
+<line x1="493.3" y1="736.6" x2="492.0" y2="750.6"/>
+<line x1="487.3" y1="736.1" x2="486.0" y2="750.0"/>
+<line x1="241.6" y1="727.9" x2="242.9" y2="713.9"/>
+<line x1="247.6" y1="728.4" x2="248.9" y2="714.5"/>
+<line x1="632.3" y1="984.0" x2="630.8" y2="864.0" stroke-dasharray="6,4"/>
+<line x1="623.8" y1="870.1" x2="637.8" y2="869.9"/>
+<line x1="623.9" y1="876.1" x2="637.9" y2="875.9"/>
+<line x1="632.2" y1="972.0" x2="624.3" y2="984.1"/>
+<line x1="632.2" y1="972.0" x2="632.3" y2="984.0"/>
+<line x1="632.2" y1="972.0" x2="640.3" y2="983.9"/>
+<circle cx="632.1" cy="964.0" r="5" fill="#ffffff"/>
+<line x1="613.9" y1="984.0" x2="160.2" y2="120.0" stroke-dasharray="6,4"/>
+<line x1="156.8" y1="128.6" x2="169.2" y2="122.1"/>
+<line x1="159.6" y1="133.9" x2="172.0" y2="127.4"/>
+<line x1="608.3" y1="973.4" x2="606.8" y2="987.7"/>
+<line x1="608.3" y1="973.4" x2="613.9" y2="984.0"/>
+<line x1="608.3" y1="973.4" x2="621.0" y2="980.3"/>
+<circle cx="604.6" cy="966.3" r="5" fill="#ffffff"/>
+<line x1="258.4" y1="312.0" x2="370.8" y2="192.0" stroke-dasharray="6,4"/>
+<line x1="361.6" y1="191.6" x2="371.8" y2="201.2"/>
+<line x1="357.5" y1="196.0" x2="367.7" y2="205.5"/>
+<line x1="266.7" y1="303.2" x2="252.6" y2="306.5"/>
+<line x1="266.7" y1="303.2" x2="258.4" y2="312.0"/>
+<line x1="266.7" y1="303.2" x2="264.3" y2="317.5"/>
+<circle cx="272.1" cy="297.4" r="5" fill="#ffffff"/>
+<line x1="284.6" y1="510.6" x2="498.6" y2="662.9" stroke-dasharray="6,4"/>
+<line x1="497.8" y1="653.8" x2="489.7" y2="665.2"/>
+<line x1="492.9" y1="650.3" x2="484.8" y2="661.7"/>
+<line x1="294.4" y1="517.6" x2="289.2" y2="504.1"/>
+<line x1="294.4" y1="517.6" x2="284.6" y2="510.6"/>
+<line x1="294.4" y1="517.6" x2="280.0" y2="517.1"/>
+<circle cx="300.9" cy="522.2" r="5" fill="#ffffff"/>
+<line x1="585.8" y1="312.0" x2="502.7" y2="192.0" stroke-dasharray="6,4"/>
+<line x1="500.4" y1="200.9" x2="511.9" y2="193.0"/>
+<line x1="503.8" y1="205.9" x2="515.3" y2="197.9"/>
+<line x1="578.9" y1="302.1" x2="579.2" y2="316.6"/>
+<line x1="578.9" y1="302.1" x2="585.8" y2="312.0"/>
+<line x1="578.9" y1="302.1" x2="592.3" y2="307.4"/>
+<circle cx="574.4" cy="295.6" r="5" fill="#ffffff"/>
+<line x1="629.4" y1="438.0" x2="629.4" y2="648.0" stroke-dasharray="6,4"/>
+<line x1="636.4" y1="642.0" x2="622.4" y2="642.0"/>
+<line x1="636.4" y1="636.0" x2="622.4" y2="636.0"/>
+<line x1="629.4" y1="450.0" x2="637.4" y2="438.0"/>
+<line x1="629.4" y1="450.0" x2="629.4" y2="438.0"/>
+<line x1="629.4" y1="450.0" x2="621.4" y2="438.0"/>
+<circle cx="629.4" cy="458.0" r="5" fill="#ffffff"/>
+<line x1="1106.7" y1="312.0" x2="1109.7" y2="192.0" stroke-dasharray="6,4"/>
+<line x1="1102.6" y1="197.8" x2="1116.5" y2="198.2"/>
+<line x1="1102.4" y1="203.8" x2="1116.4" y2="204.2"/>
+<line x1="1107.0" y1="300.0" x2="1098.7" y2="311.8"/>
+<line x1="1107.0" y1="300.0" x2="1106.7" y2="312.0"/>
+<line x1="1107.0" y1="300.0" x2="1114.7" y2="312.2"/>
+<circle cx="1107.2" cy="292.0" r="5" fill="#ffffff"/>
+</g>
+<rect x="30.0" y="30.0" width="213.2" height="90.0" rx="6" fill="#ffffff" stroke="#000000"/>
+<line x1="30.0" y1="56.0" x2="243.2" y2="56.0" stroke="#000000"/>
+<text x="136.6" y="47.0" text-anchor="middle" font-weight="bold" fill="#000000">ward</text>
+<text x="38.0" y="71.0" fill="#000000" font-weight="bold">PK</text>
+<text x="64.0" y="71.0" fill="#000000" text-decoration="underline">id</text>
+<text x="235.2" y="71.0" text-anchor="end" fill="#000000">bigint (N)</text>
+<text x="38.0" y="89.0" fill="#000000" font-weight="normal"></text>
+<text x="64.0" y="89.0" fill="#000000">name</text>
+<text x="235.2" y="89.0" text-anchor="end" fill="#000000">varchar(255)</text>
+<text x="38.0" y="107.0" fill="#000000" font-weight="normal"></text>
+<text x="64.0" y="107.0" fill="#000000">province</text>
+<text x="235.2" y="107.0" text-anchor="end" fill="#000000">varchar(255)</text>
+<rect x="333.2" y="30.0" width="227.0" height="162.0" rx="6" fill="#ffffff" stroke="#000000"/>
+<line x1="333.2" y1="56.0" x2="560.2" y2="56.0" stroke="#000000"/>
+<text x="446.7" y="47.0" text-anchor="middle" font-weight="bold" fill="#000000">company</text>
+<text x="341.2" y="71.0" fill="#000000" font-weight="bold">PK</text>
+<text x="367.2" y="71.0" fill="#000000" text-decoration="underline">id</text>
+<text x="552.2" y="71.0" text-anchor="end" fill="#000000">bigint (N)</text>
+<text x="341.2" y="89.0" fill="#000000" font-weight="normal"></text>
+<text x="367.2" y="89.0" fill="#000000">legal_name</text>
+<text x="552.2" y="89.0" text-anchor="end" fill="#000000">varchar(255)</text>
+<text x="341.2" y="107.0" fill="#000000" font-weight="normal"></text>
+<text x="367.2" y="107.0" fill="#000000">tax_code</text>
+<text x="552.2" y="107.0" text-anchor="end" fill="#000000">varchar(255)</text>
+<text x="341.2" y="125.0" fill="#000000" font-weight="normal"></text>
+<text x="367.2" y="125.0" fill="#000000">address</text>
+<text x="552.2" y="125.0" text-anchor="end" fill="#000000">varchar(255)</text>
+<text x="341.2" y="143.0" fill="#000000" font-weight="normal"></text>
+<text x="367.2" y="143.0" fill="#000000">workforce_size</text>
+<text x="552.2" y="143.0" text-anchor="end" fill="#000000">int</text>
+<text x="341.2" y="161.0" fill="#000000" font-weight="normal"></text>
+<text x="367.2" y="161.0" fill="#000000">status</text>
+<text x="552.2" y="161.0" text-anchor="end" fill="#000000">varchar(30)</text>
+<text x="341.2" y="179.0" fill="#000000" font-weight="normal">FK</text>
+<text x="367.2" y="179.0" fill="#000000">ward_id</text>
+<text x="552.2" y="179.0" text-anchor="end" fill="#000000">bigint (N)</text>
+<rect x="650.2" y="30.0" width="247.7" height="162.0" rx="6" fill="#ffffff" stroke="#000000"/>
+<line x1="650.2" y1="56.0" x2="897.9" y2="56.0" stroke="#000000"/>
+<text x="774.1" y="47.0" text-anchor="middle" font-weight="bold" fill="#000000">employee</text>
+<text x="658.2" y="71.0" fill="#000000" font-weight="bold">PK</text>
+<text x="684.2" y="71.0" fill="#000000" text-decoration="underline">id</text>
+<text x="889.9" y="71.0" text-anchor="end" fill="#000000">bigint (N)</text>
+<text x="658.2" y="89.0" fill="#000000" font-weight="normal"></text>
+<text x="684.2" y="89.0" fill="#000000">employee_code</text>
+<text x="889.9" y="89.0" text-anchor="end" fill="#000000">varchar(255)</text>
+<text x="658.2" y="107.0" fill="#000000" font-weight="normal"></text>
+<text x="684.2" y="107.0" fill="#000000">full_name</text>
+<text x="889.9" y="107.0" text-anchor="end" fill="#000000">varchar(255)</text>
+<text x="658.2" y="125.0" fill="#000000" font-weight="normal"></text>
+<text x="684.2" y="125.0" fill="#000000">department</text>
+<text x="889.9" y="125.0" text-anchor="end" fill="#000000">varchar(255)</text>
+<text x="658.2" y="143.0" fill="#000000" font-weight="normal"></text>
+<text x="684.2" y="143.0" fill="#000000">phone</text>
+<text x="889.9" y="143.0" text-anchor="end" fill="#000000">varchar(255)</text>
+<text x="658.2" y="161.0" fill="#000000" font-weight="normal">FK</text>
+<text x="684.2" y="161.0" fill="#000000">company_id</text>
+<text x="889.9" y="161.0" text-anchor="end" fill="#000000">bigint (N)</text>
+<text x="658.2" y="179.0" fill="#000000" font-weight="normal">FK</text>
+<text x="684.2" y="179.0" fill="#000000">user_account_id</text>
+<text x="889.9" y="179.0" text-anchor="end" fill="#000000">bigint (N)</text>
+<rect x="987.9" y="30.0" width="247.7" height="162.0" rx="6" fill="#ffffff" stroke="#000000"/>
+<line x1="987.9" y1="56.0" x2="1235.6" y2="56.0" stroke="#000000"/>
+<text x="1111.8" y="47.0" text-anchor="middle" font-weight="bold" fill="#000000">user_account</text>
+<text x="995.9" y="71.0" fill="#000000" font-weight="bold">PK</text>
+<text x="1021.9" y="71.0" fill="#000000" text-decoration="underline">id</text>
+<text x="1227.6" y="71.0" text-anchor="end" fill="#000000">bigint (N)</text>
+<text x="995.9" y="89.0" fill="#000000" font-weight="normal"></text>
+<text x="1021.9" y="89.0" fill="#000000">email</text>
+<text x="1227.6" y="89.0" text-anchor="end" fill="#000000">varchar(255)</text>
+<text x="995.9" y="107.0" fill="#000000" font-weight="normal"></text>
+<text x="1021.9" y="107.0" fill="#000000">password_hash</text>
+<text x="1227.6" y="107.0" text-anchor="end" fill="#000000">varchar(255)</text>
+<text x="995.9" y="125.0" fill="#000000" font-weight="normal"></text>
+<text x="1021.9" y="125.0" fill="#000000">full_name</text>
+<text x="1227.6" y="125.0" text-anchor="end" fill="#000000">varchar(255)</text>
+<text x="995.9" y="143.0" fill="#000000" font-weight="normal"></text>
+<text x="1021.9" y="143.0" fill="#000000">phone</text>
+<text x="1227.6" y="143.0" text-anchor="end" fill="#000000">varchar(255)</text>
+<text x="995.9" y="161.0" fill="#000000" font-weight="normal"></text>
+<text x="1021.9" y="161.0" fill="#000000">role</text>
+<text x="1227.6" y="161.0" text-anchor="end" fill="#000000">varchar(30)</text>
+<text x="995.9" y="179.0" fill="#000000" font-weight="normal"></text>
+<text x="1021.9" y="179.0" fill="#000000">status</text>
+<text x="1227.6" y="179.0" text-anchor="end" fill="#000000">varchar(30)</text>
+<rect x="30.0" y="312.0" width="254.6" height="216.0" rx="6" fill="#ffffff" stroke="#000000"/>
+<line x1="30.0" y1="338.0" x2="284.6" y2="338.0" stroke="#000000"/>
+<text x="157.3" y="329.0" text-anchor="middle" font-weight="bold" fill="#000000">invitation</text>
+<text x="38.0" y="353.0" fill="#000000" font-weight="bold">PK</text>
+<text x="64.0" y="353.0" fill="#000000" text-decoration="underline">id</text>
+<text x="276.6" y="353.0" text-anchor="end" fill="#000000">bigint (N)</text>
+<text x="38.0" y="371.0" fill="#000000" font-weight="normal"></text>
+<text x="64.0" y="371.0" fill="#000000">contact_name</text>
+<text x="276.6" y="371.0" text-anchor="end" fill="#000000">varchar(255)</text>
+<text x="38.0" y="389.0" fill="#000000" font-weight="normal"></text>
+<text x="64.0" y="389.0" fill="#000000">contact_phone</text>
+<text x="276.6" y="389.0" text-anchor="end" fill="#000000">varchar(255)</text>
+<text x="38.0" y="407.0" fill="#000000" font-weight="normal"></text>
+<text x="64.0" y="407.0" fill="#000000">contact_email</text>
+<text x="276.6" y="407.0" text-anchor="end" fill="#000000">varchar(255)</text>
+<text x="38.0" y="425.0" fill="#000000" font-weight="normal"></text>
+<text x="64.0" y="425.0" fill="#000000">request_sample_menu</text>
+<text x="276.6" y="425.0" text-anchor="end" fill="#000000">boolean</text>
+<text x="38.0" y="443.0" fill="#000000" font-weight="normal"></text>
+<text x="64.0" y="443.0" fill="#000000">request_price_list</text>
+<text x="276.6" y="443.0" text-anchor="end" fill="#000000">boolean</text>
+<text x="38.0" y="461.0" fill="#000000" font-weight="normal"></text>
+<text x="64.0" y="461.0" fill="#000000">message</text>
+<text x="276.6" y="461.0" text-anchor="end" fill="#000000">text</text>
+<text x="38.0" y="479.0" fill="#000000" font-weight="normal"></text>
+<text x="64.0" y="479.0" fill="#000000">status</text>
+<text x="276.6" y="479.0" text-anchor="end" fill="#000000">varchar(30)</text>
+<text x="38.0" y="497.0" fill="#000000" font-weight="normal">FK</text>
+<text x="64.0" y="497.0" fill="#000000">company_id</text>
+<text x="276.6" y="497.0" text-anchor="end" fill="#000000">bigint (N)</text>
+<text x="38.0" y="515.0" fill="#000000" font-weight="normal">FK</text>
+<text x="64.0" y="515.0" fill="#000000">supplier_id</text>
+<text x="276.6" y="515.0" text-anchor="end" fill="#000000">bigint (N)</text>
+<rect x="529.7" y="312.0" width="199.4" height="126.0" rx="6" fill="#ffffff" stroke="#000000"/>
+<line x1="529.7" y1="338.0" x2="729.1" y2="338.0" stroke="#000000"/>
+<text x="629.4" y="329.0" text-anchor="middle" font-weight="bold" fill="#000000">partnership</text>
+<text x="537.7" y="353.0" fill="#000000" font-weight="bold">PK</text>
+<text x="563.7" y="353.0" fill="#000000" text-decoration="underline">id</text>
+<text x="721.1" y="353.0" text-anchor="end" fill="#000000">bigint (N)</text>
+<text x="537.7" y="371.0" fill="#000000" font-weight="normal"></text>
+<text x="563.7" y="371.0" fill="#000000">started_at</text>
+<text x="721.1" y="371.0" text-anchor="end" fill="#000000">datetime</text>
+<text x="537.7" y="389.0" fill="#000000" font-weight="normal"></text>
+<text x="563.7" y="389.0" fill="#000000">status</text>
+<text x="721.1" y="389.0" text-anchor="end" fill="#000000">varchar(30)</text>
+<text x="537.7" y="407.0" fill="#000000" font-weight="normal">FK</text>
+<text x="563.7" y="407.0" fill="#000000">company_id</text>
+<text x="721.1" y="407.0" text-anchor="end" fill="#000000">bigint (N)</text>
+<text x="537.7" y="425.0" fill="#000000" font-weight="normal">FK</text>
+<text x="563.7" y="425.0" fill="#000000">supplier_id</text>
+<text x="721.1" y="425.0" text-anchor="end" fill="#000000">bigint (N)</text>
+<rect x="974.1" y="312.0" width="261.5" height="144.0" rx="6" fill="#ffffff" stroke="#000000"/>
+<line x1="974.1" y1="338.0" x2="1235.6" y2="338.0" stroke="#000000"/>
+<text x="1104.9" y="329.0" text-anchor="middle" font-weight="bold" fill="#000000">notification_outbox</text>
+<text x="982.1" y="353.0" fill="#000000" font-weight="bold">PK</text>
+<text x="1008.1" y="353.0" fill="#000000" text-decoration="underline">id</text>
+<text x="1227.6" y="353.0" text-anchor="end" fill="#000000">bigint (N)</text>
+<text x="982.1" y="371.0" fill="#000000" font-weight="normal"></text>
+<text x="1008.1" y="371.0" fill="#000000">event_type</text>
+<text x="1227.6" y="371.0" text-anchor="end" fill="#000000">varchar(255)</text>
+<text x="982.1" y="389.0" fill="#000000" font-weight="normal"></text>
+<text x="1008.1" y="389.0" fill="#000000">recipient_email</text>
+<text x="1227.6" y="389.0" text-anchor="end" fill="#000000">varchar(255)</text>
+<text x="982.1" y="407.0" fill="#000000" font-weight="normal"></text>
+<text x="1008.1" y="407.0" fill="#000000">attempts</text>
+<text x="1227.6" y="407.0" text-anchor="end" fill="#000000">int</text>
+<text x="982.1" y="425.0" fill="#000000" font-weight="normal"></text>
+<text x="1008.1" y="425.0" fill="#000000">sent_at</text>
+<text x="1227.6" y="425.0" text-anchor="end" fill="#000000">datetime</text>
+<text x="982.1" y="443.0" fill="#000000" font-weight="normal">FK</text>
+<text x="1008.1" y="443.0" fill="#000000">user_account_id</text>
+<text x="1227.6" y="443.0" text-anchor="end" fill="#000000">bigint (N)</text>
+<rect x="30.0" y="648.0" width="206.3" height="126.0" rx="6" fill="#ffffff" stroke="#000000"/>
+<line x1="30.0" y1="674.0" x2="236.3" y2="674.0" stroke="#000000"/>
+<text x="133.2" y="665.0" text-anchor="middle" font-weight="bold" fill="#000000">kitchen</text>
+<text x="38.0" y="689.0" fill="#000000" font-weight="bold">PK</text>
+<text x="64.0" y="689.0" fill="#000000" text-decoration="underline">id</text>
+<text x="228.3" y="689.0" text-anchor="end" fill="#000000">bigint (N)</text>
+<text x="38.0" y="707.0" fill="#000000" font-weight="normal"></text>
+<text x="64.0" y="707.0" fill="#000000">code</text>
+<text x="228.3" y="707.0" text-anchor="end" fill="#000000">varchar(255)</text>
+<text x="38.0" y="725.0" fill="#000000" font-weight="normal"></text>
+<text x="64.0" y="725.0" fill="#000000">name</text>
+<text x="228.3" y="725.0" text-anchor="end" fill="#000000">varchar(255)</text>
+<text x="38.0" y="743.0" fill="#000000" font-weight="normal"></text>
+<text x="64.0" y="743.0" fill="#000000">address</text>
+<text x="228.3" y="743.0" text-anchor="end" fill="#000000">varchar(255)</text>
+<text x="38.0" y="761.0" fill="#000000" font-weight="normal">FK</text>
+<text x="64.0" y="761.0" fill="#000000">supplier_id</text>
+<text x="228.3" y="761.0" text-anchor="end" fill="#000000">bigint (N)</text>
+<rect x="498.6" y="648.0" width="261.5" height="216.0" rx="6" fill="#ffffff" stroke="#000000"/>
+<line x1="498.6" y1="674.0" x2="760.1" y2="674.0" stroke="#000000"/>
+<text x="629.4" y="665.0" text-anchor="middle" font-weight="bold" fill="#000000">supplier</text>
+<text x="506.6" y="689.0" fill="#000000" font-weight="bold">PK</text>
+<text x="532.6" y="689.0" fill="#000000" text-decoration="underline">id</text>
+<text x="752.1" y="689.0" text-anchor="end" fill="#000000">bigint (N)</text>
+<text x="506.6" y="707.0" fill="#000000" font-weight="normal"></text>
+<text x="532.6" y="707.0" fill="#000000">legal_name</text>
+<text x="752.1" y="707.0" text-anchor="end" fill="#000000">varchar(255)</text>
+<text x="506.6" y="725.0" fill="#000000" font-weight="normal"></text>
+<text x="532.6" y="725.0" fill="#000000">tax_code</text>
+<text x="752.1" y="725.0" text-anchor="end" fill="#000000">varchar(255)</text>
+<text x="506.6" y="743.0" fill="#000000" font-weight="normal"></text>
+<text x="532.6" y="743.0" fill="#000000">display_name</text>
+<text x="752.1" y="743.0" text-anchor="end" fill="#000000">varchar(255)</text>
+<text x="506.6" y="761.0" fill="#000000" font-weight="normal"></text>
+<text x="532.6" y="761.0" fill="#000000">min_capacity</text>
+<text x="752.1" y="761.0" text-anchor="end" fill="#000000">int</text>
+<text x="506.6" y="779.0" fill="#000000" font-weight="normal"></text>
+<text x="532.6" y="779.0" fill="#000000">max_capacity</text>
+<text x="752.1" y="779.0" text-anchor="end" fill="#000000">int</text>
+<text x="506.6" y="797.0" fill="#000000" font-weight="normal"></text>
+<text x="532.6" y="797.0" fill="#000000">serves_vegetarian</text>
+<text x="752.1" y="797.0" text-anchor="end" fill="#000000">boolean</text>
+<text x="506.6" y="815.0" fill="#000000" font-weight="normal"></text>
+<text x="532.6" y="815.0" fill="#000000">food_safety_cert_expiry</text>
+<text x="752.1" y="815.0" text-anchor="end" fill="#000000">date</text>
+<text x="506.6" y="833.0" fill="#000000" font-weight="normal"></text>
+<text x="532.6" y="833.0" fill="#000000">status</text>
+<text x="752.1" y="833.0" text-anchor="end" fill="#000000">varchar(30)</text>
+<text x="506.6" y="851.0" fill="#000000" font-weight="normal">FK</text>
+<text x="532.6" y="851.0" fill="#000000">user_account_id</text>
+<text x="752.1" y="851.0" text-anchor="end" fill="#000000">bigint (N)</text>
+<rect x="1022.4" y="648.0" width="213.2" height="126.0" rx="6" fill="#ffffff" stroke="#000000"/>
+<line x1="1022.4" y1="674.0" x2="1235.6" y2="674.0" stroke="#000000"/>
+<text x="1129.0" y="665.0" text-anchor="middle" font-weight="bold" fill="#000000">verification_submission</text>
+<text x="1030.4" y="689.0" fill="#000000" font-weight="bold">PK</text>
+<text x="1056.4" y="689.0" fill="#000000" text-decoration="underline">id</text>
+<text x="1227.6" y="689.0" text-anchor="end" fill="#000000">bigint (N)</text>
+<text x="1030.4" y="707.0" fill="#000000" font-weight="normal"></text>
+<text x="1056.4" y="707.0" fill="#000000">submitted_at</text>
+<text x="1227.6" y="707.0" text-anchor="end" fill="#000000">datetime</text>
+<text x="1030.4" y="725.0" fill="#000000" font-weight="normal"></text>
+<text x="1056.4" y="725.0" fill="#000000">status</text>
+<text x="1227.6" y="725.0" text-anchor="end" fill="#000000">varchar(30)</text>
+<text x="1030.4" y="743.0" fill="#000000" font-weight="normal"></text>
+<text x="1056.4" y="743.0" fill="#000000">reason</text>
+<text x="1227.6" y="743.0" text-anchor="end" fill="#000000">text</text>
+<text x="1030.4" y="761.0" fill="#000000" font-weight="normal">FK</text>
+<text x="1056.4" y="761.0" fill="#000000">supplier_id</text>
+<text x="1227.6" y="761.0" text-anchor="end" fill="#000000">bigint (N)</text>
+<rect x="536.6" y="984.0" width="192.5" height="72.0" rx="6" fill="#ffffff" stroke="#000000"/>
+<line x1="536.6" y1="1010.0" x2="729.1" y2="1010.0" stroke="#000000"/>
+<text x="632.8" y="1001.0" text-anchor="middle" font-weight="bold" fill="#000000">supplier_ward</text>
+<text x="544.6" y="1025.0" fill="#000000" font-weight="bold">PF</text>
+<text x="570.6" y="1025.0" fill="#000000" text-decoration="underline">supplier_id</text>
+<text x="721.1" y="1025.0" text-anchor="end" fill="#000000">bigint (N)</text>
+<text x="544.6" y="1043.0" fill="#000000" font-weight="bold">PF</text>
+<text x="570.6" y="1043.0" fill="#000000" text-decoration="underline">ward_id</text>
+<text x="721.1" y="1043.0" text-anchor="end" fill="#000000">bigint (N)</text>
+</svg>
