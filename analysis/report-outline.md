@@ -1,7 +1,7 @@
 # Dàn ý báo cáo nộp ↔ nguồn nội dung
 
 > Báo cáo chính thức: `analysis/report/DacTaHeThong - Nhom 14.docx` (mẫu gốc: `analysis/references/DacTaHeThong - Nhom 14 - Template.docx`).
-> Mọi nội dung soạn bằng Markdown tại cột **Nguồn**, chỉ dán sang .docx khi hoàn thiện. Claude đọc file này thay vì mở .docx. Sơ đồ Use Case (style mẫu VP, sinh bằng script) và Activity (PlantUML) do Claude vẽ (ADR-005); các sơ đồ khác vẽ bằng Visual Paradigm (ADR-002).
+> Mọi nội dung soạn bằng Markdown tại cột **Nguồn**, chỉ dán sang .docx khi hoàn thiện. Claude đọc file này thay vì mở .docx. Mọi sơ đồ vẽ bằng Visual Paradigm: Use Case do thành viên vẽ, Activity do Claude vẽ qua file XML nhập vào VP (ADR-005 cập nhật 15/11/2026); Sequence, Class, ERD theo ADR-002.
 
 **Đề tài**: Website Quản Lý Suất Ăn Doanh Nghiệp & Menu NCC
 **Môn**: Lập trình WWW Java · **Lớp HP**: DHKTPM19A - 420300362101 · **GVHD**: ThS. Đặng Thị Thu Hà · **Nhóm 14**
@@ -23,7 +23,7 @@
 | 3.2.2 Yêu cầu phi chức năng | `analysis/nfr.md` | | Chưa làm |
 | 3.3.1 Sơ đồ Use Case tổng quát | `analysis/use-case-diagrams/UC-00-tong-quat-vp.png`, vẽ bằng Visual Paradigm (ADR-005, cập nhật 15/11/2026), gồm 26 UC giai đoạn 1 và một số chức năng giai đoạn sau; chênh lệch với đặc tả: `analysis/use-case-diagram.md` mục 6. Chèn vào trang A4 ngang riêng bằng `python3 analysis/report/tools/insert_uc_diagram.py "analysis/report/DacTaHeThong - Nhom 14.docx"` | Mai Văn Khai | Chờ review |
 | 3.3.2 Danh sách UC theo actor (lời dẫn, danh sách); 3.3.3 Đặc tả chi tiết UC theo actor | `analysis/use-cases.md` + `analysis/uc/uc-specs.md` (đặc tả gộp, viết theo `analysis/uc/writing-rules.md`); chỉ đặc tả 26 UC giai đoạn 1 (ADR-006, Q-61). Xuất bằng `python3 analysis/report/tools/build_uc_section.py "analysis/report/DacTaHeThong - Nhom 14.docx"` | Mai Văn Khai | Chờ review |
-| 3.4 Activity Diagram | `design/activity/UC-xx-*.puml` + `.png` + `.md` (PlantUML, ADR-005; chỉ UC giai đoạn 1, vẽ sau khi có đặc tả UC) | | Chưa làm |
+| 3.4 Activity Diagram | `design/activity/UC-xx-*.png` (vẽ trong Visual Paradigm, ADR-005 cập nhật 15/11/2026) + `.md` (bảng truy vết); quy tắc `design/activity/drawing-rules.md`; chỉ UC giai đoạn 1. Đang thí điểm UC-13 | Mai Văn Khai | Đang viết |
 | 3.x Sequence Diagram _(bổ sung, chưa có trong .docx)_ | `design/sequence/UC-xx-*.md` + `.png` (VP) | | Chưa làm |
 | 3.5 Class Diagram | `design/class-diagram.md` + `.png` (VP) | | Chưa làm |
 | 3.6 ERD | `design/database/erd.md` + `.png` (VP) | | Chưa làm |
