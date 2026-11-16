@@ -58,6 +58,6 @@ Theo ADR-002, Claude chỉ viết mô tả `.md`, còn thành viên vẽ trong V
 
 - Người quyết định: Mai Văn Khai.
 - Activity Diagram vẽ trong Visual Paradigm, theo ký hiệu UML của VP và ảnh mẫu `analysis/references/Activity Diagram - Them Sach.png`. PlantUML không còn dùng cho Activity.
-- Claude vẫn là người vẽ: Claude sinh file XML theo định dạng nhập và xuất XML của VP (đặt sẵn vị trí, làn, đường nối), nạp vào VP và xuất ảnh, bằng dòng lệnh của VP nếu có; nếu không, người dùng chỉ bấm nhập XML và xuất ảnh. Định dạng XML học từ một file do VP xuất ra.
+- Claude vẫn là người vẽ: `design/activity/tools/gen_vp_activity.py` sinh file XML theo định dạng nhập và xuất XML của VP (đặt sẵn vị trí, làn, đường nối), rồi dùng dòng lệnh của VP (`ImportXML`, `ExportDiagramImage`) để nạp vào `design/vp/activity.vpp` và xuất ảnh. Định dạng XML học từ một project VP có sẵn của nhóm; đã chạy được với VP 18.1 Community Edition (15/11/2026).
 - Quy tắc vẽ: `design/activity/drawing-rules.md`. Mỗi sơ đồ có file `.md` với bảng truy vết nguồn trong đặc tả.
 - Lý do: thống nhất ký hiệu với mẫu Visual Paradigm của nhóm và với sơ đồ Use Case; bảng truy vết giúp người review phát hiện phần tử không có trong đặc tả.
