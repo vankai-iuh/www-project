@@ -3,6 +3,59 @@
 > Mỗi lần thay đổi tài liệu hoặc code thì thêm **một mục ở đầu file**. File này là "ảnh chụp" tiến độ theo thời gian; trạng thái hiện tại xem `docs/STATUS.md`.
 > Mẫu: `## YYYY-MM-DD HH:MM — <người> — <tóm tắt>` · Nội dung · Mã liên quan · File · Tiến độ.
 
+## 2026-11-16, Mai Văn Khai và Claude: sơ đồ tổng hợp Class và ERD
+
+- Nội dung: thêm `class-0-tong-hop` vào `CLASS_DIAGRAMS` của `design/tools/domain_model.py`; chạy lại hai script, có `design/class/class-0-tong-hop.png` (Visual Paradigm, 36 class, 56 quan hệ) và `design/database/erd-0-tong-hop.png`, `.svg` (39 bảng). Hai sơ đồ này gồm toàn bộ phần tử của 4 sơ đồ nhóm; kiểm tra tự động chạy lại, kết quả không đổi. DS-02, DS-04 thêm dòng sơ đồ tổng hợp.
+- Mã: DS-02, DS-04
+- File: `design/tools/domain_model.py`, `design/class/class-0-tong-hop.png`, `design/database/erd-0-tong-hop.*`, `design/vp/class.*`, `design/class-diagram.md`, `design/database/erd.md`, `docs/progress.md`
+- Tiến độ: Class, ERD bản nháp chờ duyệt
+
+## 2026-11-16, Mai Văn Khai và Claude: vẽ 26 Activity, 4 Class Diagram, 4 ERD và tự kiểm tra theo quy tắc Visual Paradigm
+
+- Nội dung:
+  - Activity: `design/activity/tools/gen_trace_from_specs.py` sinh bảng truy vết cho 25 UC từ `uc-specs.md` (UC-13 giữ bản soạn tay); `gen_vp_activity.py` mở rộng cho nhiều làn tác nhân (UC-21, UC-22), mũi tên ngang khi hai hình cùng hàng, nhãn guard dài tự xuống dòng; vẽ đủ 26 sơ đồ trong Visual Paradigm.
+  - Class: mô hình miền `design/tools/domain_model.py` (36 class, 141 thuộc tính, 56 quan hệ, mỗi dòng có nguồn); `design/class/tools/gen_vp_class.py` vẽ 4 sơ đồ theo nhóm nghiệp vụ trong VP (định dạng XML học từ project mẫu đi kèm VP).
+  - ERD: `design/database/tools/gen_erd.py` sinh `schema.sql` (39 bảng) và 4 ERD crow's foot dạng SVG, PNG; không xuất từ VP vì Community Edition không hiện cột khi xuất ảnh và chặn Reverse DDL.
+  - Tự kiểm tra `design/tools/check_diagrams.py`: Activity đạt AK-01 đến AK-09 (AK-06 còn dòng chữ Community Edition); Class chưa đạt CK-01 (10 class chưa có trong glossary); ERD chưa đạt EK-01 (cùng lý do) và EK-09 (bảng `order` trùng từ khóa MySQL). Giải thích và việc cần quyết: `design/review/2026-11-16-giai-thich.md`.
+  - `design/class-diagram.md` (DS-04) và `design/database/erd.md` (DS-02) trỏ tới ảnh mới.
+- Mã: AK-01 đến AK-09, CK-01 đến CK-09, EK-01 đến EK-10, DS-02, DS-04, ADR-005
+- File: `design/activity/*.md`, `design/activity/*.png`, `design/activity/tools/`, `design/class/`, `design/database/`, `design/tools/`, `design/vp/activity.*`, `design/vp/class.*`, `design/review/`, `design/class-diagram.md`, `docs/progress.md`, `docs/STATUS.md`
+- Tiến độ: sơ đồ Activity, Class, ERD bản nháp chờ duyệt
+
+## 2026-11-15, Mai Văn Khai và Claude: quy tắc vẽ Class, ERD, Sequence và bổ sung Activity theo Visual Paradigm (agent)
+
+- Nội dung: agent `vp-rules-researcher` chạy xong (khoảng 15 phút), chỉ dùng nguồn trên www.visual-paradigm.com và circle.visual-paradigm.com, mỗi quy tắc dẫn về bảng nguồn có URL và ngày đọc 15/11/2026. Mọi lựa chọn của dự án ghi "Đề xuất, chờ duyệt".
+  - `design/class/drawing-rules.md` (mới): ký hiệu CD-01 đến CD-15, quy tắc CD-16 đến CD-45, tự kiểm tra CK-01 đến CK-09.
+  - `design/database/drawing-rules.md` (mới, ERD): ký hiệu ER-01 đến ER-15, quy tắc ER-16 đến ER-50, tự kiểm tra EK-01 đến EK-10.
+  - `design/sequence/drawing-rules.md` (mới): ký hiệu SD-01 đến SD-28, quy tắc SD-29 đến SD-62, tự kiểm tra SK-01 đến SK-09.
+  - `design/activity/drawing-rules.md` (bổ sung, không đổi AD-01 đến AD-31, AK-01 đến AK-06): mục 2.1 ký hiệu AD-32 đến AD-45, quy tắc AD-46 đến AD-58, tự kiểm tra AK-07 đến AK-09, mục 8 câu hỏi còn mở.
+  - Claude kiểm tra: không có mũi tên hay ký tự `&` trong bốn file; nguồn chỉ thuộc hai tên miền trên; mã AD, AK cũ còn đủ.
+  - Câu hỏi còn mở cần nhóm quyết nằm ở mục 8 của từng file (vd góc nhìn conceptual của Class, kiểu tên bảng và cột tenant của ERD, alt hay tách sơ đồ cho ngoại lệ của Sequence, ngoặc vuông của guard và Flow Final Node của Activity). Agent ghi nhận `design/sequence/_template.md` và `design/class-diagram.md` còn trái WR-01, WR-02, WR-04, chưa sửa.
+- Mã: ADR-002, ADR-005, CD, CK, ER, EK, SD, SK, AD-32 đến AD-58, AK-07 đến AK-09
+- File: `design/class/drawing-rules.md`, `design/database/drawing-rules.md`, `design/sequence/drawing-rules.md`, `design/activity/drawing-rules.md`, `docs/progress.md`, `docs/STATUS.md`
+- Tiến độ: quy tắc vẽ bốn loại sơ đồ chờ duyệt
+
+## 2026-11-15, Mai Văn Khai và Claude: agent tìm quy tắc vẽ của Visual Paradigm
+
+- Nội dung:
+  - Tạo subagent dùng chung cho nhóm `.claude/agents/vp-rules-researcher.md`: tìm tài liệu chính thức của Visual Paradigm cho một loại sơ đồ và viết file quy tắc vẽ theo khung `design/activity/drawing-rules.md` (nguồn ghi đường dẫn và ngày đọc, lựa chọn của dự án ghi "đề xuất, chờ duyệt", không sửa file khác). Gọi bằng câu "dùng agent vp-rules-researcher cho <loại sơ đồ>".
+  - Tạo `.claude/settings.json`: cho phép WebSearch và đọc trang visual-paradigm.com không cần hỏi, để agent chạy tự động.
+  - Khởi động agent chạy nền cho Class, ERD, Sequence (file mới `design/class/drawing-rules.md`, `design/database/drawing-rules.md`, `design/sequence/drawing-rules.md`) và bổ sung Activity; kết quả ghi ở mục kế tiếp khi agent xong.
+- Mã: ADR-002, ADR-005
+- File: `.claude/agents/vp-rules-researcher.md`, `.claude/settings.json`, `docs/progress.md`
+- Tiến độ: đang chờ agent hoàn thành
+
+## 2026-11-15, Mai Văn Khai và Claude: vẽ Activity UC-13 trong Visual Paradigm bằng script
+
+- Nội dung:
+  - Khảo sát Visual Paradigm 18.1 vừa cài: có dòng lệnh `ImportXML`, `ExportXML`, `ExportDiagramImage`; script `.sh` đi kèm dùng tuỳ chọn JVM cũ nên viết `design/activity/tools/vp.sh` gọi trực tiếp lớp Java. Học định dạng XML (kiểu simple) từ một project VP có sẵn của Mai Văn Khai (xuất ra thư mục tạm, không đưa vào repo).
+  - `design/activity/tools/gen_vp_activity.py`: đọc bảng truy vết của `design/activity/UC-xx-*.md`, đặt toạ độ theo AD-30 (hai làn, thông báo lỗi ở cột trái của làn HỆ THỐNG cùng hàng với nút quyết định, nhánh lỗi quay về action nhập), ghi `design/vp/activity.xml`, nhập vào `design/vp/activity.vpp` và xuất `design/activity/UC-13-gui-loi-moi-hop-tac.png`. Chạy lại cho cùng XML.
+  - Ảnh UC-13: 15 phần tử, 15 control flow, khớp bảng truy vết; rà AK-01 đến AK-06 (ghi ở mục 6 của file UC-13). AK-06 đạt một phần vì bản VP Community Edition tự thêm dòng "Powered By Visual Paradigm Community Edition"; thêm câu hỏi 4 cho người dùng.
+  - `drawing-rules.md` mục 6 (AD-29, cách chạy, ghi chú kỹ thuật), mục 7 (UC-13 đã vẽ, chờ duyệt); `CLAUDE.md` và ADR-005 ghi lệnh vẽ.
+- Mã: ADR-005, AD-29, AD-30, AK-01 đến AK-06, UC-13
+- File: `design/activity/tools/gen_vp_activity.py`, `design/activity/tools/vp.sh`, `design/vp/activity.xml`, `design/vp/activity.vpp`, `design/activity/UC-13-gui-loi-moi-hop-tac.png`, `design/activity/UC-13-gui-loi-moi-hop-tac.md`, `design/activity/drawing-rules.md`, `CLAUDE.md`, `docs/decisions/005-plantuml-use-case-activity.md`, `docs/STATUS.md`, `docs/progress.md`
+- Tiến độ: Activity thí điểm UC-13 chờ duyệt
+
 ## 2026-11-15, Mai Văn Khai và Claude: quy tắc vẽ Activity theo Visual Paradigm, bảng truy vết thí điểm UC-13
 
 - Nội dung:
