@@ -54,7 +54,7 @@ analysis/            Giai đoạn 1: thu thập & đặc tả yêu cầu
   scenario-phase2.md Nội dung nghiệp vụ của các tính năng giai đoạn 2 (ADR-006), chưa triển khai
   scenario-narrative.md  Cùng kịch bản viết dạng văn xuôi liền mạch (cho báo cáo 3.1, người mới)
   use-cases.md       [chính] Danh sách UC + module + phụ trách + trạng thái (ma trận truy vết)
-  uc/uc-specs.md     [chính] Đặc tả gộp 26 UC giai đoạn 1 (nguồn báo cáo 3.3.2); khung từng UC: uc/_template.md
+  uc/uc-specs.md     [chính] Đặc tả gộp 26 UC giai đoạn 1 (nguồn báo cáo 3.2.1 và 3.3.2); khung từng UC: uc/_template.md
   uc/writing-rules.md  Quy tắc viết cho mọi tài liệu (WR-xx, KT-xx) và riêng đặc tả UC (bắt buộc đọc trước khi viết)
   use-case-diagram.md  Mô tả sơ đồ Use Case, chênh lệch sơ đồ VP với đặc tả; ảnh trong use-case-diagrams/
   glossary.md        Thuật ngữ ↔ tên trong code (entity/bảng)
@@ -122,7 +122,7 @@ docs/           Context dùng chung cho team & Claude
 
 Theo mẫu `analysis/references/Mẫu Phân Tích Đặc Tả UseCase.docx` (ví dụ trong mẫu: "Quản lý doanh thu và báo cáo đặt phòng"). Mọi đặc tả UC, cả file `analysis/uc/uc-specs.md` lẫn báo cáo mục 3.3.2, viết **đúng thứ tự và tên mục** sau. Bản chép sẵn: `analysis/uc/_template.md`. Sửa khung thì sửa cả hai nơi.
 
-1. **Tiêu đề**: `UC-xx <Tên use case>`, tên là cụm động từ. Trong báo cáo: mục đánh số dưới tác nhân ở 3.3.3, chỉ ghi tên, không mã (WR-51).
+1. **Tiêu đề**: `UC-xx <Tên use case>`, tên là cụm động từ. Trong báo cáo: mục đánh số dưới tác nhân ở 3.3.2, chỉ ghi tên, không mã (WR-51).
 2. **Quy trình \<tên nghiệp vụ\>**: các bước `B1: …`, `B2: …` ở mức nghiệp vụ, gồm cả việc người dùng làm lẫn việc hệ thống làm.
 3. **Quy tắc nghiệp vụ**: gạch đầu dòng, mỗi ý một quy tắc, dạng `BR-xx.n: <quy tắc>. Giúp <lý do>` (lý do nếu cần; ghi nguồn `Q-xx` nếu có). Báo cáo nộp bỏ mã `BR-xx.n`, `Q-xx`, `UC-xx` (WR-51).
 4. **Đặc tả use case:** một bảng 2 cột:

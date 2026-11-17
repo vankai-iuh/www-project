@@ -1,8 +1,8 @@
 # STATUS — Trạng thái dự án
 
 > File này là "trí nhớ chung" của team. Giữ **ngắn** (≤ 80 dòng): chỉ trạng thái hiện tại.
-> Lịch sử chi tiết nằm trong `docs/handoff/` (mới nhất: `2026-11-16-mai-van-khai-so-do-activity-class-erd.md`), quyết định nằm trong `docs/decisions/`.
-> Cập nhật lần cuối: 2026-11-16, bởi: Mai Văn Khai (handoff: sơ đồ Activity, Class, ERD)
+> Lịch sử chi tiết nằm trong `docs/handoff/` (mới nhất: `2026-11-17-mai-van-khai-bao-cao-chuong-1-3-1.md`), quyết định nằm trong `docs/decisions/`.
+> Cập nhật lần cuối: 2026-11-17, bởi: Mai Văn Khai (handoff: báo cáo Chương 1, rút gọn 3.1, danh sách use case sang 3.2.1)
 
 ## Giai đoạn hiện tại
 
@@ -28,7 +28,7 @@
 
 | Task | Người | Branch | Ghi chú |
 |---|---|---|---|
-| Báo cáo: Danh mục chữ viết tắt, 3.3.1 (sơ đồ), 3.3.2, 3.3.3 | Mai Văn Khai | `main` (PR #5, #6, #7) | 3.3.2, 3.3.3 sinh bằng `build_uc_section.py`; 3.3.1 dùng sơ đồ Visual Paradigm, chèn bằng `insert_uc_diagram.py`. **Chờ nhóm review** bản Word |
+| Báo cáo: Danh mục chữ viết tắt, Chương 1, 3.1, 3.2.1, 3.3.1 (sơ đồ), 3.3.2 | Mai Văn Khai | `khai/report-3-1-khao-sat-nghiep-vu` (chưa tạo PR) | Chương 1 (`analysis/overview.md`), 3.1, 3.2.1, 3.3.2 sinh bằng `build_uc_section.py`; 3.3.1 dùng sơ đồ Visual Paradigm, chèn bằng `insert_uc_diagram.py`. **Chờ nhóm review** bản Word |
 | Review quyết định điểm mù Q-76 đến Q-82, NFR-14 | Cả nhóm | `main` (PR #6) | Đã đưa vào `scenario.md`, `nfr.md`, `uc-specs.md` và báo cáo (15/11). **Chờ nhóm review** |
 | Duyệt sơ đồ Activity (26, mẫu UC-13), Class và ERD (tổng hợp và 4 nhóm) | Mai Văn Khai | `main` (PR #8) | Bản nháp vẽ bằng script trong Visual Paradigm (ERD bằng script riêng). **Chờ duyệt** theo `design/review/2026-11-16-giai-thich.md` mục 4, 5: cách ghi guard, 10 class chưa có trong glossary, bảng `order`, 4 câu hỏi UC-13 |
 
@@ -39,7 +39,8 @@
 - [ ] Team xem chênh lệch giữa sơ đồ Use Case Visual Paradigm `analysis/use-case-diagrams/UC-00-tong-quat-vp.png` và 26 UC giai đoạn 1 (`analysis/use-case-diagram.md` mục 6), quyết có sửa sơ đồ không; thêm file `.vpp` vào `design/vp/`
 - [ ] Xuất lại `KichBanNghiepVu - Nhom 14.docx` theo tên UC mới và Q-76 đến Q-82
 - [ ] Review trang sơ đồ Use Case ở báo cáo mục 3.3.1 (trang ngang, sơ đồ Visual Paradigm; sửa sơ đồ thì xuất lại PNG rồi chạy `insert_uc_diagram.py`)
-- [ ] Review trang Danh mục chữ viết tắt, mục 3.3.2 (danh sách use case theo tác nhân) và 3.3.3 (đặc tả chi tiết, không mã UC, BR, Q) của `analysis/report/DacTaHeThong - Nhom 14.docx` (chép từ `uc-specs.md`; sửa đặc tả thì chạy lại `analysis/report/tools/build_uc_section.py`). FR, Dữ liệu, bảng thông báo (S-09, S-10) thêm vào phần Bổ sung của từng UC
+- [ ] Review Chương 1 (`analysis/overview.md`) và 3.1 rút gọn trong bản Word; bổ sung 1.5 b Phạm vi kỹ thuật khi chốt ADR-004; viết 3.2.2 Yêu cầu phi chức năng từ `analysis/nfr.md`; sửa đề mục 5.3 về Heading 2
+- [ ] Review trang Danh mục chữ viết tắt, mục 3.2.1 (danh sách use case theo tác nhân) và 3.3.2 (đặc tả chi tiết, không mã UC, BR, Q) của `analysis/report/DacTaHeThong - Nhom 14.docx` (chép từ `uc-specs.md`; sửa đặc tả thì chạy lại `analysis/report/tools/build_uc_section.py`). FR, Dữ liệu, bảng thông báo (S-09, S-10) thêm vào phần Bổ sung của từng UC
 - [ ] Duyệt quy tắc vẽ theo Visual Paradigm (agent viết 15/11): `design/class/drawing-rules.md`, `design/database/drawing-rules.md`, `design/sequence/drawing-rules.md`, bổ sung ở `design/activity/drawing-rules.md`; trả lời mục 8 "Câu hỏi còn mở" của từng file trước khi vẽ. Gọi lại agent cho loại sơ đồ khác: "dùng agent vp-rules-researcher cho <loại>"
 - [ ] Quyết ADR-002 cho Class, ERD, Sequence (thành viên vẽ hay Claude vẽ bằng script); vẽ Sequence theo `design/sequence/drawing-rules.md`; đưa sơ đồ đã duyệt vào báo cáo mục 3.4 đến 3.6
 
@@ -59,7 +60,8 @@
 - [x] 26 Activity, Class và ERD (tổng hợp và 4 nhóm) bản nháp trong Visual Paradigm, quy tắc vẽ Class, ERD, Sequence theo VP, agent `vp-rules-researcher`, kiểm tra tự động (16/11, PR #8)
 - [x] Bản rà soát điểm mù quyết đủ 134/134 (15/11): Q-76 đến Q-82, NFR-14; 14 mục chuyển giai đoạn 2 (`scenario-phase2.md` mục cuối)
 - [x] Quy tắc viết WR-01 đến WR-53, KT-01 đến KT-07 (`analysis/uc/writing-rules.md`, áp dụng mọi tài liệu); rà `uc-specs.md` theo quy tắc; tên UC bỏ `&` và viết đủ "nhà cung cấp" (14/11)
-- [x] Merge vào `main`: PR #1 đến #8
+- [x] Báo cáo (17/11): Chương 1 Tổng quan đề tài, 3.1 rút gọn, danh sách use case ở 3.2.1, đặc tả chi tiết ở 3.3.2; script tìm đề mục bỏ qua Mục lục
+- [x] Merge vào `main`: PR #1 đến #9
 - [x] Xuất lại `KichBanNghiepVu - Nhom 14.docx` từ `scenario.md` theo định dạng file chuẩn (13/11)
 
 ## Câu hỏi nghiệp vụ còn mở

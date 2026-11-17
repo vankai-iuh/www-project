@@ -1,19 +1,21 @@
 #!/usr/bin/env python3
-"""Chép đặc tả 26 UC giai đoạn 1 từ analysis/uc/uc-specs.md vào báo cáo mục 3.3.2 và 3.3.3.
+"""Chép danh sách và đặc tả 26 UC giai đoạn 1 từ analysis/uc/uc-specs.md vào báo cáo mục 3.2.1 và 3.3.2.
 
+Chương 1 (Tổng quan đề tài): toàn bộ nội dung giữa đề mục CHƯƠNG 1 và CHƯƠNG 2, kể cả đề
+mục 1.n, sinh từ analysis/overview.md.
 Mục 3.1 (Khảo sát nghiệp vụ): mục 1 đến 14 của analysis/scenario-narrative.md, mỗi mục một
 đề mục 3.1.n; mục giai đoạn 2 nằm ở chương 5 nên không chép.
-Mục 3.3.2 (Danh sách Use Case theo Actor): lời dẫn và danh sách use case theo tác nhân.
-Mục 3.3.3 (Đặc tả chi tiết Use Case theo Actor): đề mục do script tạo, chứa đặc tả từng UC.
+Mục 3.2.1 (Yêu cầu chức năng): lời dẫn và danh sách use case theo tác nhân.
+Mục 3.3.2 (Đặc tả chi tiết Use Case theo Actor): đặc tả từng UC.
 Trang "DANH MỤC CHỮ VIẾT TẮT" trước CHƯƠNG 1: bảng các từ viết tắt có trong file (WR-53).
 
 Cách dùng (từ thư mục gốc repo):
     python3 analysis/report/tools/build_uc_section.py \
         "analysis/report/DacTaHeThong - Nhom 14.docx" [file_ra.docx]
 
-Không có file_ra thì ghi đè file vào. Script thay toàn bộ nội dung nằm giữa đề mục
-"3.3.2. Danh sách Use Case theo Actor" và đề mục "3.4. Activity Diagram", nên chạy lại
-nhiều lần vẫn cho cùng kết quả (đề mục 3.3.3 nằm trong vùng được thay). Định dạng theo file chuẩn (CLAUDE.md, mục Văn phong và
+Không có file_ra thì ghi đè file vào. Script chỉ thay Chương 1 và nội dung nằm dưới các đề
+mục 3.1, 3.2.1 và 3.3.2 (tới đề mục kế tiếp), các đề mục này giữ nguyên, nên chạy lại nhiều lần vẫn cho
+cùng kết quả. Định dạng theo file chuẩn (CLAUDE.md, mục Văn phong và
 định dạng tài liệu) và quy tắc viết analysis/uc/writing-rules.md.
 
 Theo writing-rules.md mục 4 (WR-51, WR-52), báo cáo không chứa: dòng Module/Liên quan
@@ -30,6 +32,7 @@ from xml.sax.saxutils import escape
 ROOT = Path(__file__).resolve().parents[3]
 SPECS = ROOT / "analysis" / "uc" / "uc-specs.md"
 NARRATIVE = ROOT / "analysis" / "scenario-narrative.md"
+OVERVIEW = ROOT / "analysis" / "overview.md"
 SCENARIO_HEADING = "3.1. Khảo sát nghiệp vụ"
 SCENARIO_LAST = 14  # mục 15 (giai đoạn 2) thuộc chương 5, Hướng phát triển
 
@@ -46,10 +49,10 @@ GROUPS = [
 ]
 
 INTRO = ("Hệ thống gồm 26 use case, phân nhóm theo tác nhân chính: khách, người dùng đã đăng "
-         "nhập, admin doanh nghiệp, nhân viên doanh nghiệp, nhà cung cấp suất ăn công nghiệp "
-         "(NCC), quản trị nền tảng và bộ hẹn giờ. Use case có nhiều tác nhân được xếp vào nhóm "
-         "của tác nhân chính; đặc tả chi tiết của từng use case nằm ở mục 3.3.3.")
-DETAIL_HEADING = "3.3.3. Đặc tả chi tiết Use Case theo Actor"
+         "nhập, admin doanh nghiệp, nhân viên doanh nghiệp, nhà cung cấp, quản trị nền tảng và bộ hẹn giờ. Use case có nhiều tác nhân được xếp vào nhóm "
+         "của tác nhân chính; đặc tả chi tiết của từng use case nằm ở mục 3.3.2.")
+FUNC_HEADING = "3.2.1. Yêu cầu chức năng"
+DETAIL_HEADING = "3.3.2. Đặc tả chi tiết Use Case theo Actor"
 
 # Danh mục chữ viết tắt (WR-53): chỉ đưa vào bảng từ có trong file, xếp theo ABC.
 ABBR_TITLE = "DANH MỤC CHỮ VIẾT TẮT"
@@ -70,7 +73,7 @@ ABBREVIATIONS = [
     ("WWW", r"\bWWW\b", "World Wide Web"),
 ]
 # Chú thích ở lần dùng đầu trong thân báo cáo (WR-53): (chuỗi gốc, chuỗi thay), chỉ thay lần đầu.
-# NCC, SaaS, TNHH, PDF, VAT đã chú thích trong nguồn (lời dẫn 3.3.2, mục 1.5, scenario-narrative.md).
+# NCC, SaaS, TNHH, PDF, VAT đã chú thích trong nguồn (overview.md cho Chương 1, scenario-narrative.md).
 FIRST_USE = [
     ("tối đa 5 MB, loại PDF, JPG hoặc PNG",
      "tối đa 5 megabyte (MB), loại PDF, Joint Photographic Experts Group (JPG) hoặc "
@@ -331,14 +334,14 @@ def build_section():
     if missing or extra or len(listed) != len(set(listed)):
         sys.exit("Nhóm tác nhân không khớp uc-specs.md: thiếu %s, thừa %s" % (missing, extra))
     warn = []
-    # 3.3.2: lời dẫn và danh sách use case theo tác nhân chính.
-    xml = [para([run(INTRO)])]
+    # 3.2.1: lời dẫn và danh sách use case theo tác nhân chính.
+    funcs = [para([run(INTRO)])]
     for actor, codes in GROUPS:
-        xml.append(label(actor + ":"))
+        funcs.append(label(actor + ":"))
         for code in codes:
-            xml.append(para([run(full_name(ucs[code][0]))], "ListParagraph", NUM_BULLET))
-    # 3.3.3: đặc tả chi tiết, cùng thứ tự và số thứ tự với bảng trên.
-    xml.append(para([run(DETAIL_HEADING)], "Heading3"))
+            funcs.append(para([run(full_name(ucs[code][0]))], "ListParagraph", NUM_BULLET))
+    # 3.3.2: đặc tả chi tiết, cùng thứ tự với danh sách ở 3.2.1.
+    xml = []
     for actor, codes in GROUPS:
         xml.append(para([run(actor, True)], "ListParagraph", NUM_ACTOR))
         for code in codes:
@@ -346,7 +349,7 @@ def build_section():
             xml.extend(render_uc(code, name, lines, warn))
     for w in warn:
         print("Ghi chú:", w)
-    return "".join(xml), len(listed)
+    return "".join(funcs), "".join(xml), len(listed)
 
 
 def scenario_section():
@@ -369,9 +372,34 @@ def scenario_section():
     return "".join(xml), count
 
 
+def overview_section():
+    """Chương 1: ## thành đề mục 1.n (Heading 2), ### thành nhãn, - thành gạch đầu dòng."""
+    text = OVERVIEW.read_text(encoding="utf-8")
+    xml = []
+    for ln in text[text.index("\n## "):].splitlines():  # bỏ tiêu đề và ghi chú đầu file
+        if not ln.strip():
+            continue
+        if ln.startswith("## "):
+            xml.append(para([run(clean(ln[3:]))], "Heading2"))
+        elif ln.startswith("### "):
+            xml.append(label(clean(ln[4:])))
+        elif ln.startswith("- "):
+            xml.append(para([run(clean(ln[2:]))], "ListParagraph", NUM_BULLET))
+        else:
+            xml.append(para([run(clean(ln))]))
+    return "".join(xml)
+
+
+def replace_chapter1(doc, xml):
+    """Thay toàn bộ nội dung giữa đề mục CHƯƠNG 1 và CHƯƠNG 2, kể cả các đề mục 1.n."""
+    _, a = heading(doc, "CHƯƠNG 1", "Heading1")
+    b, _ = heading(doc, "CHƯƠNG 2", "Heading1")
+    return doc[:a] + xml + doc[b:]
+
+
 def annotate_first(doc):
     """Chú thích từ viết tắt ở lần dùng đầu trong thân báo cáo (FIRST_USE)."""
-    body = doc.index("CHƯƠNG 1")
+    body = heading(doc, "CHƯƠNG 1", "Heading1")[0]
     for old, new in FIRST_USE:
         pos = doc.find(escape(old), body)
         if pos < 0:
@@ -430,11 +458,33 @@ def _para_start(doc, pos):
     return max(doc.rfind("<w:p ", 0, pos), doc.rfind("<w:p>", 0, pos))
 
 
+def find_heading(doc, text, style):
+    """(đầu, cuối) của đoạn đề mục chứa text có style; bỏ qua chỗ khớp ở mục lục hay đoạn
+    thường, vì mục lục chép nguyên chữ đề mục và nằm trước thân báo cáo. None nếu không có."""
+    tag = '<w:pStyle w:val="%s"/>' % STY[style]
+    for m in re.finditer(re.escape(text), doc):
+        p = _para_start(doc, m.start())
+        if tag in doc[p:m.start()]:
+            return p, doc.index("</w:p>", m.start()) + len("</w:p>")
+    return None
+
+
+def heading(doc, text, style):
+    return find_heading(doc, text, style) or sys.exit("Không tìm thấy đề mục %s: %s" % (style, text))
+
+
+def replace_body(doc, title, style, stops, xml):
+    """Thay nội dung từ sau đề mục title tới đề mục kế tiếp có style trong stops."""
+    _, start = heading(doc, ">%s<" % title, style)
+    a = min(x for x in (doc.find('<w:pStyle w:val="%s"/>' % STY[s], start) for s in stops) if x >= 0)
+    return doc[:start] + xml + doc[_para_start(doc, a):]
+
+
 def abbreviation_page(doc):
     """Đặt (hoặc thay) trang Danh mục chữ viết tắt ngay trước đề mục CHƯƠNG 1."""
-    ch1 = _para_start(doc, doc.index("CHƯƠNG 1"))
-    old = doc.find(ABBR_TITLE)
-    start = _para_start(doc, old) if 0 <= old < ch1 else ch1
+    ch1 = heading(doc, "CHƯƠNG 1", "Heading1")[0]
+    old = find_heading(doc, ABBR_TITLE, "Heading1")
+    start = old[0] if old and old[0] < ch1 else ch1
     rest = doc[:start] + doc[ch1:]
     text = re.sub(r"<[^>]+>", " ", re.sub(r"</w:p>", "\n", rest))
     used = [(a, m) for a, pat, m in ABBREVIATIONS if re.search(pat, text)]
@@ -446,7 +496,7 @@ def abbreviation_page(doc):
     page = title + table(ABBR_GRID, rows) + SPACER
     doc = doc[:start] + page + doc[ch1:]
     # CHƯƠNG 1 bắt đầu trang mới, sau trang danh mục.
-    ch1 = _para_start(doc, doc.index("CHƯƠNG 1"))
+    ch1 = heading(doc, "CHƯƠNG 1", "Heading1")[0]
     head = doc[ch1:doc.index("</w:pPr>", ch1)]
     if "<w:pageBreakBefore/>" not in head:
         pos = doc.index("</w:pStyle>", ch1) if "</w:pStyle>" in head else doc.index("/>", doc.index("<w:pStyle", ch1)) + 2
@@ -467,21 +517,12 @@ def main():
     numbering, (NUM_ACTOR, NUM_UC, NUM_BULLET) = ensure_numbering(
         part["word/numbering.xml"].decode("utf-8"))
 
-    h = doc.index("Danh sách Use Case theo Actor")
-    start = doc.index("</w:p>", h) + len("</w:p>")
-    # Đề mục kế tiếp là Heading 2 đầu tiên sau 3.3.2 (3.4. Activity Diagram).
-    a = doc.index('<w:pStyle w:val="%s"/>' % STY["Heading2"], start)
-    end = max(doc.rfind("<w:p ", start, a), doc.rfind("<w:p>", start, a))
-    section, count = build_section()
-    doc = doc[:start] + section + doc[end:]
-    # 3.1: thay toàn bộ nội dung giữa đề mục 3.1 và đề mục Heading 2 kế tiếp (3.2).
-    h = doc.index(SCENARIO_HEADING.split(". ", 1)[1])
-    start = doc.index("</w:p>", h) + len("</w:p>")
-    a = doc.index('<w:pStyle w:val="%s"/>' % STY["Heading2"], start)
-    end = max(doc.rfind("<w:p ", start, a), doc.rfind("<w:p>", start, a))
+    funcs, detail, count = build_section()
     scenario, n_scen = scenario_section()
-    doc = doc[:start] + scenario + doc[end:]
-    doc = doc.replace("Software as a Service (SAAS)", "Software as a Service (SaaS)")
+    doc = replace_body(doc, DETAIL_HEADING, "Heading3", ["Heading2"], detail)  # tới 3.4
+    doc = replace_body(doc, FUNC_HEADING, "Heading3", ["Heading2", "Heading3"], funcs)  # tới 3.2.2
+    doc = replace_body(doc, SCENARIO_HEADING, "Heading2", ["Heading2"], scenario)  # tới 3.2
+    doc = replace_chapter1(doc, overview_section())
     doc = annotate_first(doc)
     doc = abbreviation_page(doc)
     print("Mục 3.1: %d đề mục" % n_scen)
