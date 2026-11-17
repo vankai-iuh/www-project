@@ -22,9 +22,9 @@ Dữ liệu mẫu bên dưới được dùng xuyên suốt kịch bản (tên �
 
 | Vai trò | Dữ liệu mẫu |
 |---|---|
-| Doanh nghiệp A | Công ty TNHH May mặc An Phát, KCN Tân Thuận, Phường Tân Thuận, TP.HCM, khoảng 300 nhân viên. Admin/HR: chị Lan (Trưởng phòng HCNS). |
+| Doanh nghiệp A | Công ty TNHH Công nghệ An Phát, văn phòng tầng 8 tòa nhà Tân Thuận Tower, Phường Tân Thuận, TP.HCM, khoảng 80 nhân viên làm việc tại văn phòng (phát triển phần mềm). Admin/HR: chị Lan (Trưởng phòng HCNS). |
 | Nhân viên của A | Anh Minh (mã NV `AP0123`, ăn mặn), chị Hoa (`AP0456`, ăn chay). |
-| NCC F | Công ty Suất ăn Phúc Lộc, có bếp trung tâm **B01** tại Phường Tân Mỹ, TP.HCM, năng lực từ 100 đến 1.500 suất/ngày. Quản lý: anh Tâm. Tài xế giao hàng là nhân viên của F. |
+| NCC F | Công ty Suất ăn Phúc Lộc, có bếp trung tâm **B01** tại Phường Tân Mỹ, TP.HCM, năng lực từ 50 đến 1.500 suất/ngày. Quản lý: anh Tâm. Tài xế giao hàng là nhân viên của F. |
 | Quản trị nền tảng | Đội vận hành và hỗ trợ của nền tảng. |
 | Khách (Guest) | Người chưa đăng nhập: xem trang giới thiệu, tìm kiếm NCC, đăng ký tài khoản. |
 
@@ -66,7 +66,7 @@ Danh sách đầy đủ 42 UC theo 5 nhóm, kèm cột giai đoạn: `analysis/u
 
 **Doanh nghiệp đăng ký** (UC-01). Ngày 01/10/2026, chị Lan chọn đăng ký tài khoản "Dành cho công ty" và khai:
 
-- tên pháp lý, mã số thuế, **địa chỉ công ty** (Lô C, đường số 3, KCN Tân Thuận, Phường Tân Thuận, TP.HCM);
+- tên pháp lý, mã số thuế, **địa chỉ công ty** (tầng 8, tòa nhà Tân Thuận Tower, số 12 đường Tân Thuận Đông, Phường Tân Thuận, TP.HCM);
 - quy mô nhân sự, người liên hệ, email, số điện thoại.
 
 Địa chỉ công ty là **giá trị mặc định** cho địa chỉ giao hàng khi lập hợp đồng. Địa chỉ giao hàng chính thức nằm trong **hợp đồng** (GĐ5).
@@ -150,7 +150,7 @@ Vì Admin đồng thời là nhân viên, khi kích hoạt hệ thống tạo lu
 | Tên, ảnh đại diện | Suất ăn Phúc Lộc |
 | Nhãn xác minh | Đã xác minh (Q-07) |
 | Khu vực giao | TP.HCM: Phường Tân Thuận, Tân Mỹ, Tân Hưng, Xã Nhà Bè (chọn từ danh mục Phường/Xã) |
-| Năng lực | 100 – 1.500 suất/ngày (năng lực NCC tự khai báo) |
+| Năng lực | 50 – 1.500 suất/ngày (năng lực NCC tự khai báo) |
 | Loại hình | Suất công nghiệp · có mặn và chay |
 | Ca phục vụ được | Trưa, Chiều |
 | Khoảng giá tham khảo | 35.000 – 45.000đ/suất, lấy từ giá mẫu của các gói |
@@ -270,7 +270,7 @@ Danh mục cơ cấu món của F dùng cho ba gói mẫu: Món mặn 1, Món m�
 | Bộ lọc | Giá trị chị Lan chọn |
 |---|---|
 | Khu vực giao (Phường/Xã) | Phường Tân Thuận (mặc định lấy từ địa chỉ công ty, đổi được) |
-| Năng lực tối đa ≥ | 300 suất/ngày |
+| Năng lực tối đa ≥ | 70 suất/ngày |
 | Loại hình | Có suất chay |
 | Ca phục vụ | Trưa |
 | Giá gói thấp nhất ≤ | 40.000đ |
@@ -365,9 +365,9 @@ Quy tắc (Q-06, Q-18, Q-19):
    | Nhóm | Trường | Ví dụ |
    |---|---|---|
    | Định danh | Số hợp đồng, ngày lập | HĐ-2026-0015, 06/10/2026 |
-   | Bên A (doanh nghiệp) | Tên pháp lý, MST, địa chỉ trụ sở, liên hệ: tự điền từ hồ sơ. Người đại diện, chức vụ: F nhập, điền sẵn từ hợp đồng gần nhất giữa hai bên (Q-78) | Công ty TNHH May mặc An Phát · Ông Trần Văn Phát, Giám đốc |
+   | Bên A (doanh nghiệp) | Tên pháp lý, MST, địa chỉ trụ sở, liên hệ: tự điền từ hồ sơ. Người đại diện, chức vụ: F nhập, điền sẵn từ hợp đồng gần nhất giữa hai bên (Q-78) | Công ty TNHH Công nghệ An Phát · Ông Trần Văn Phát, Giám đốc |
    | Bên B (NCC) | Như bên A, kèm bếp phục vụ. Tự điền từ hồ sơ | Công ty Suất ăn Phúc Lộc · bếp B01 |
-   | Phạm vi | Mỗi **loại bữa** một dòng: ngày phục vụ trong tuần, số suất dự kiến/ngày (tối thiểu, tối đa); đối tượng phục vụ (Q-78) | Trưa, từ Thứ Hai đến Thứ Bảy, từ 250 đến 300 suất; nhân viên của A |
+   | Phạm vi | Mỗi **loại bữa** một dòng: ngày phục vụ trong tuần, số suất dự kiến/ngày (tối thiểu, tối đa); đối tượng phục vụ (Q-78) | Trưa, từ Thứ Hai đến Thứ Sáu, từ 50 đến 70 suất; nhân viên của A |
    | Địa chỉ giao hàng | Xem bảng bên dưới | |
    | Thời hạn | Ngày bắt đầu, ngày kết thúc | 12/10/2026 – 11/10/2027 |
    | Thanh toán | Chu kỳ, hạn thanh toán, phương thức, tài khoản nhận (xem bảng bên dưới) | Tháng · 10 ngày · chuyển khoản |
@@ -399,12 +399,12 @@ Quy tắc (Q-06, Q-18, Q-19):
 
    | Trường | Bắt buộc | Ví dụ |
    |---|---|---|
-   | Tên điểm nhận | Có | Nhà ăn xưởng 2 |
-   | Số nhà, đường / KCN | Có | Lô C, đường số 3, KCN Tân Thuận |
+   | Tên điểm nhận | Có | Phòng ăn chung tầng 8 |
+   | Số nhà, đường, tòa nhà | Có | Tầng 8, tòa nhà Tân Thuận Tower, số 12 đường Tân Thuận Đông |
    | Phường/Xã | Có | Phường Tân Thuận |
    | Tỉnh/Thành phố | Có | TP. Hồ Chí Minh |
    | Người nhận hàng, SĐT | Có | Chị Lan – 0909 xxx xxx |
-   | Ghi chú giao hàng | | Vào cổng số 2, giao trước 11:20 |
+   | Ghi chú giao hàng | | Gửi xe ở hầm B1, đi thang máy hàng, giao trước 11:20 |
 
    **Thanh toán** (Q-24).
 
@@ -421,7 +421,7 @@ Quy tắc (Q-06, Q-18, Q-19):
 4. Ngày 08/10, chị Lan vào hệ thống bấm **Xác nhận hợp đồng** (UC-19), đính kèm bản scan đã ký (không bắt buộc). Bản scan là bằng chứng, không thay cho chữ ký số. Nếu nội dung sai, chị bấm *Từ chối* kèm lý do; F sửa rồi gửi lại.
 5. Vì ngày bắt đầu (12/10) còn ở tương lai, hợp đồng ở trạng thái *Chờ hiệu lực*. Đến 00:00 ngày 12/10, hệ thống tự chuyển sang **Hiệu lực**.
 
-**Hủy hợp đồng chưa có hiệu lực** (UC-21, Q-68). Hợp đồng đang *Chờ hiệu lực* (`CONFIRMED`) mà hai bên phát hiện sai sót (vd ghi nhầm địa chỉ giao là xưởng 1 thay vì xưởng 2), hoặc một bên không muốn hợp tác nữa:
+**Hủy hợp đồng chưa có hiệu lực** (UC-21, Q-68). Hợp đồng đang *Chờ hiệu lực* (`CONFIRMED`) mà hai bên phát hiện sai sót (vd ghi nhầm địa chỉ giao là tầng 6 thay vì tầng 8), hoặc một bên không muốn hợp tác nữa:
 
 - Một bên **đề xuất hủy** kèm lý do; bên kia **xác nhận** thì hợp đồng chuyển `CANCELLED`. Bên kia từ chối thì hợp đồng giữ nguyên.
 - Khung và thực đơn tuần đã lập cho hợp đồng này không còn dùng. Lượt đặt món chưa chốt (nếu ca của ngày đầu đã mở) bị hủy, và nhân viên nhận thông báo.
@@ -451,7 +451,7 @@ Quy tắc giao dịch (Q-09, Q-10, sửa bởi Q-67):
 - Một doanh nghiệp **được hợp tác với nhiều NCC cùng lúc** (mỗi NCC một hợp đồng). Mỗi cặp doanh nghiệp – NCC có **tối đa 1 hợp đồng hiệu lực** tại một thời điểm, và **thời hạn các hợp đồng chưa kết thúc của cùng cặp không được giao nhau**.
 - **Hợp đồng kế tiếp** (Q-67). F lập và gửi được hợp đồng mới khi hợp đồng cũ còn `ACTIVE`, miễn ngày bắt đầu của hợp đồng mới sau ngày kết thúc (hoặc ngày chấm dứt) của hợp đồng cũ. A xác nhận xong thì hợp đồng mới ở `CONFIRMED`, và F thiết lập khung, thực đơn tuần cho hợp đồng mới để bữa ăn của nhân viên không bị gián đoạn. Chép khung từ hợp đồng cũ sang hợp đồng mới thuộc giai đoạn 2 (xem `scenario-phase2.md`).
 - Thực đơn, đơn hàng, giao nhận và thanh toán đều tách riêng **theo từng hợp đồng**.
-- Địa chỉ giao hàng thuộc **từng hợp đồng**. A có thể hợp tác F giao tới xưởng 2 và G giao tới văn phòng.
+- Địa chỉ giao hàng thuộc **từng hợp đồng**. A có thể hợp tác F giao tới văn phòng chính và G giao tới văn phòng chi nhánh.
 - Nếu Phường/Xã giao hàng **nằm ngoài khu vực giao** của F, hệ thống cảnh báo F khi lập hợp đồng nhưng không chặn, vì F có thể đồng ý giao xa hơn.
 - Hợp đồng, phiếu giao nhận và bảng kê **lưu bản sao địa chỉ** tại thời điểm tạo.
 - Nhân viên thấy thực đơn của **mọi NCC có hợp đồng hiệu lực** với A. Mỗi thực đơn ghi rõ "Giao tại: …", nhân viên tự chọn nơi ăn. Mỗi nhân viên tối đa 1 suất cho mỗi loại bữa mỗi ngày (Q-23).
@@ -484,7 +484,7 @@ Sau khi A xác nhận hợp đồng ngày 08/10 (hợp đồng *Chờ hiệu l�
 
 Giờ giao dự kiến nằm trong ngày phục vụ D; giờ mở và giờ đóng đặt món nằm trong khoảng từ 00:00 ngày D-1 tới trước giờ giao. Bữa giao sau nửa đêm được khai là bữa của ngày hôm sau. Giờ mẫu của từng loại bữa nằm trong dữ liệu khởi tạo của danh mục loại bữa. Ca chưa có trong thực đơn tuần nào đã khởi tạo thì xóa được; ca đã có thì không xóa được (Q-80).
 
-Ca **không khai ngày phục vụ** (Q-52). Ngày phục vụ của ca được hệ thống tính bằng **hợp các ngày áp dụng** của các thực đơn phục vụ trong ca; ở ví dụ này là Thứ Hai – Thứ Bảy. Ngày không có thực đơn phục vụ nào thì ca không mở đặt món.
+Ca **không khai ngày phục vụ** (Q-52). Ngày phục vụ của ca được hệ thống tính bằng **hợp các ngày áp dụng** của các thực đơn phục vụ trong ca; ở ví dụ này là từ Thứ Hai đến Thứ Sáu. Ngày không có thực đơn phục vụ nào thì ca không mở đặt món.
 
 Giờ mở và đóng đặt món **không nằm trong hợp đồng**, để F có thể tùy biến từng ca và xử lý các trường hợp đột xuất. Hai bên có thể thống nhất thêm ca sáng, chiều hoặc tối; thông thường chỉ có ca Trưa.
 
@@ -492,11 +492,11 @@ Giờ mở và đóng đặt món **không nằm trong hợp đồng**, để F 
 
 | Thực đơn phục vụ | Gói | Giá (bảng giá v2) | Ngày áp dụng |
 |---|---|---|---|
-| Suất thường | G01 | 33.000đ | T2, T3, T4, T5, T7 |
-| Suất tăng cường | G02 | 38.000đ | T2, T3, T4, T5, T7 |
+| Suất thường | G01 | 33.000đ | T2, T3, T4, T5 |
+| Suất tăng cường | G02 | 38.000đ | T2, T3, T4, T5 |
 | Suất cải thiện | G03 | 43.000đ | T6 |
 
-Như vậy, Thứ Sáu nhân viên chỉ thấy Suất cải thiện; các ngày còn lại thấy Suất thường và Suất tăng cường.
+Như vậy, Thứ Sáu nhân viên chỉ thấy Suất cải thiện; từ Thứ Hai đến Thứ Năm thấy Suất thường và Suất tăng cường.
 
 Quy tắc (Q-21, Q-53):
 
@@ -525,7 +525,7 @@ Thuật ngữ "điểm dự trù" trong CaterSoft tương ứng với thực đ�
 ### GĐ8. Lập và công bố thực đơn tuần
 
 1. Thứ Ba 20/10, F chọn **hợp đồng với A** và **Tuần 44 (26/10 – 01/11/2026)** (tuần đánh số theo ISO 8601, mỗi thực đơn tuần xác định bằng hợp đồng và ngày Thứ Hai của tuần, Q-80), rồi bấm **Khởi tạo thực đơn tuần** (UC-29). Hệ thống chép ca và thực đơn phục vụ từ khung sang tuần mới. Với từng ngày, hệ thống lấy **cơ cấu suất của gói theo phiên bản bảng giá áp dụng vào ngày phục vụ** (phần, nhóm món, các cơ cấu món), rồi điền sẵn món mặc định vào các ô.
-2. Trên lưới tuần, mỗi ngày chỉ hiện các thực đơn phục vụ áp dụng cho ngày đó: T2–T5 và T7 có Suất thường và Suất tăng cường; T6 có Suất cải thiện. F **chỉ điền hoặc đổi món** vào các dòng, chọn món từ ngân hàng (chỉ hiện món **thuộc nhóm món** của dòng), và **không thêm hay bớt dòng** được (Q-21, Q-53). Ví dụ ngày **Thứ Hai 26/10**:
+2. Trên lưới tuần, mỗi ngày chỉ hiện các thực đơn phục vụ áp dụng cho ngày đó: từ T2 đến T5 có Suất thường và Suất tăng cường; T6 có Suất cải thiện. F **chỉ điền hoặc đổi món** vào các dòng, chọn món từ ngân hàng (chỉ hiện món **thuộc nhóm món** của dòng), và **không thêm hay bớt dòng** được (Q-21, Q-53). Ví dụ ngày **Thứ Hai 26/10**:
 
    | Gói | Phần | Món chính | Món phụ |
    |---|---|---|---|
@@ -599,18 +599,18 @@ Quy tắc:
 - Gửi thông báo cho F và chị Lan.
 - Ca **không có ai đặt** thì không tạo đơn, chỉ gửi thông báo "Ca Trưa 26/10: 0 suất" cho F và A (Q-47).
 
-Kết quả chốt ngày 26/10 (250 suất):
+Kết quả chốt ngày 26/10 (60 suất):
 
 | Gói | Phần / món chính | Số suất | Đơn giá | Thành tiền |
 |---|---|---|---|---|
-| Suất thường | Mặn – Thịt kho tàu | 100 | 33.000 | |
-| | Mặn – Cá basa sốt cà | 65 | 33.000 | |
-| | Chay – Đậu hũ sốt nấm | 35 | 33.000 | |
-| | **Cộng Suất thường** | **200** | | 6.600.000 |
-| Suất tăng cường | Mặn – Thịt kho tàu | 30 | 38.000 | |
-| | Mặn – Cá basa sốt cà | 20 | 38.000 | |
-| | **Cộng Suất tăng cường** | **50** | | 1.900.000 |
-| **Tổng** | | **250** | | **8.500.000đ** |
+| Suất thường | Mặn, Thịt kho tàu | 24 | 33.000 | |
+| | Mặn, Cá basa sốt cà | 15 | 33.000 | |
+| | Chay, Đậu hũ sốt nấm | 9 | 33.000 | |
+| | **Cộng Suất thường** | **48** | | 1.584.000 |
+| Suất tăng cường | Mặn, Thịt kho tàu | 7 | 38.000 | |
+| | Mặn, Cá basa sốt cà | 5 | 38.000 | |
+| | **Cộng Suất tăng cường** | **12** | | 456.000 |
+| **Tổng** | | **60** | | **2.040.000đ** |
 
 Đơn ghi **số suất** theo gói và phần; mỗi suất chỉ tính một lần. Số phần của **từng món thuộc nhóm có lựa chọn** (món chính hay món phụ) được ghi riêng để F chuẩn bị: một suất chọn 2 món được tính 1 phần cho mỗi món (Q-58, Q-74). Món thuộc nhóm đi kèm có số phần bằng số suất của phần. Ở ví dụ trên chỉ nhóm Món mặn có lựa chọn và mỗi suất chọn 1 món, nên số phần trùng với số suất.
 
@@ -619,8 +619,8 @@ Kết quả chốt ngày 26/10 (250 suất):
 ### GĐ11. Giao nhận
 
 1. 10:45, tài xế của F (giai đoạn 1 dùng tài khoản Admin NCC của F) mở **phiếu giao nhận** trên điện thoại và bấm **Xuất giao**. Đơn chuyển sang `DELIVERING`. Phiếu ghi số suất theo từng gói và phần (UC-37).
-   11:12, xe tới nhà ăn xưởng 2, tài xế ghi **số giao** theo từng gói và phần (mặc định bằng số suất của đơn, chỉ được giảm, giảm thì ghi lý do) rồi bấm **Đã giao** (Q-81). Đơn chuyển sang `DELIVERED`, và hệ thống ghi **giờ giao thực tế** là 11:12 (Q-40). Giờ này được lưu trên phiếu giao nhận, làm căn cứ khi có khiếu nại giao trễ, và là mốc tính 2 giờ ở bước 4.
-2. Chị Lan kiểm đếm và thấy có 1 suất thường mặn bị đổ vỡ. Chị nhập **số suất thực nhận** là Suất thường 199, Suất tăng cường 50, kèm ghi chú lý do, rồi bấm **Xác nhận nhận hàng** (UC-38). Đơn chuyển sang `COMPLETED`.
+   11:12, tài xế tới phòng ăn tầng 8, ghi **số giao** theo từng gói và phần (mặc định bằng số suất của đơn, chỉ được giảm, giảm thì ghi lý do) rồi bấm **Đã giao** (Q-81). Đơn chuyển sang `DELIVERED`, và hệ thống ghi **giờ giao thực tế** là 11:12 (Q-40). Giờ này được lưu trên phiếu giao nhận, làm căn cứ khi có khiếu nại giao trễ, và là mốc tính 2 giờ ở bước 4.
+2. Chị Lan kiểm đếm và thấy có 1 suất thường mặn bị đổ vỡ. Chị nhập **số suất thực nhận** là Suất thường 47, Suất tăng cường 12, kèm ghi chú lý do, rồi bấm **Xác nhận nhận hàng** (UC-38). Đơn chuyển sang `COMPLETED`.
 3. Bàn giao theo chu kỳ thanh toán của hợp đồng:
    - **Chu kỳ Ngày**: chị Lan **thanh toán** ngay (GĐ12), sau đó tài xế mới bàn giao suất ăn.
    - **Chu kỳ Tuần / Tháng / Quý**: tài xế bàn giao ngay sau khi A xác nhận số thực nhận; tiền được gom vào bảng kê của kỳ.
@@ -665,9 +665,9 @@ Doanh nghiệp là bên trả toàn bộ chi phí. Chu kỳ thanh toán lấy th
 
 | Khoản | Số tiền |
 |---|---|
-| Suất thường: 199 × 33.000 | 6.567.000 |
-| Suất tăng cường: 50 × 38.000 | 1.900.000 |
-| **Giá trị đơn** | **8.467.000đ** |
+| Suất thường: 47 × 33.000 | 1.551.000 |
+| Suất tăng cường: 12 × 38.000 | 456.000 |
+| **Giá trị đơn** | **2.007.000đ** |
 
 **Bước 2 – Kỳ thanh toán.**
 
@@ -696,13 +696,12 @@ Với chu kỳ Tuần/Tháng/Quý, bảng kê được tạo **trễ 1 ngày** s
 
 | Ngày phục vụ | Suất thường (33k) | Suất tăng cường (38k) | Suất cải thiện (43k) | Giá trị |
 |---|---|---|---|---|
-| T2 26/10 | 199 | 50 | | 8.467.000 |
-| T3 27/10 | 205 | 45 | | 8.475.000 |
-| T4 28/10 | 210 | 48 | | 8.754.000 |
-| T5 29/10 | 198 | 52 | | 8.510.000 |
-| T6 30/10 | | | 255 | 10.965.000 |
-| T7 31/10 | 120 | 20 | | 4.720.000 |
-| **Cộng** | **932** | **215** | **255** | **49.891.000đ** |
+| T2 26/10 | 47 | 12 | | 2.007.000 |
+| T3 27/10 | 50 | 10 | | 2.030.000 |
+| T4 28/10 | 52 | 11 | | 2.134.000 |
+| T5 29/10 | 49 | 13 | | 2.111.000 |
+| T6 30/10 | | | 64 | 2.752.000 |
+| **Cộng** | **198** | **46** | **64** | **11.034.000đ** |
 
 - Hạn thanh toán: 31/10 + 10 ngày = **10/11/2026**.
 - Bảng kê **chỉ là bản tổng hợp** và **không cần A xác nhận lại**, vì số suất của từng đơn đã được xác nhận khi nhận hàng (hoặc F đã đánh dấu hoàn thành). Bảng kê sẵn sàng thanh toán ngay khi được tạo.
@@ -760,7 +759,7 @@ Quy tắc về ngày và số yêu cầu (Q-69):
 - **Ngày chấm dứt là ngày phục vụ cuối cùng**, giống ngày kết thúc. Ngày chấm dứt phải từ **ngày mai** trở đi và **trước ngày kết thúc** hợp đồng.
 - Mỗi hợp đồng có **tối đa một yêu cầu chấm dứt đang mở**: một thông báo đơn phương hoặc một đề xuất thỏa thuận. Bên kia chỉ gửi được yêu cầu khác khi yêu cầu đó đã được rút hoặc bị từ chối.
 
-Ví dụ: ngày 01/03/2027, A thông báo đơn phương chấm dứt hợp đồng với F, lý do "chuyển sang mô hình bếp ăn nội bộ". Hợp đồng ghi báo trước 30 ngày, nên ngày chấm dứt sớm nhất là **31/03/2027**. Ngày 31/03 F vẫn phục vụ; từ 00:00 ngày 01/04 hợp đồng chuyển `TERMINATED`.
+Ví dụ: ngày 01/03/2027, A thông báo đơn phương chấm dứt hợp đồng với F, lý do "chuyển văn phòng tới phường ngoài khu vực giao của nhà cung cấp". Hợp đồng ghi báo trước 30 ngày, nên ngày chấm dứt sớm nhất là **31/03/2027**. Ngày 31/03 F vẫn phục vụ; từ 00:00 ngày 01/04 hợp đồng chuyển `TERMINATED`.
 
 - Từ lúc có ngày chấm dứt cho tới hết ngày đó, hợp đồng ở trạng thái `TERMINATING`: vẫn hiệu lực và vẫn vận hành bình thường. Các trang của hợp đồng hiện cảnh báo "Hợp đồng sẽ chấm dứt sau ngày …".
 - **[Q-32]** Với chấm dứt đơn phương, bên thông báo được **rút lại** thông báo trước ngày chấm dứt. Khi đó hợp đồng trở lại `ACTIVE`.

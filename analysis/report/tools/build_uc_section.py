@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Chép đặc tả 26 UC giai đoạn 1 từ analysis/uc/uc-specs.md vào báo cáo mục 3.3.2 và 3.3.3.
 
+Mục 3.1 (Khảo sát nghiệp vụ): mục 1 đến 14 của analysis/scenario-narrative.md, mỗi mục một
+đề mục 3.1.n; mục giai đoạn 2 nằm ở chương 5 nên không chép.
 Mục 3.3.2 (Danh sách Use Case theo Actor): lời dẫn và danh sách use case theo tác nhân.
 Mục 3.3.3 (Đặc tả chi tiết Use Case theo Actor): đề mục do script tạo, chứa đặc tả từng UC.
 Trang "DANH MỤC CHỮ VIẾT TẮT" trước CHƯƠNG 1: bảng các từ viết tắt có trong file (WR-53).
@@ -27,6 +29,9 @@ from xml.sax.saxutils import escape
 
 ROOT = Path(__file__).resolve().parents[3]
 SPECS = ROOT / "analysis" / "uc" / "uc-specs.md"
+NARRATIVE = ROOT / "analysis" / "scenario-narrative.md"
+SCENARIO_HEADING = "3.1. Khảo sát nghiệp vụ"
+SCENARIO_LAST = 14  # mục 15 (giai đoạn 2) thuộc chương 5, Hướng phát triển
 
 # Nhóm UC theo tác nhân chính (tên tác nhân theo sơ đồ Use Case tổng quát).
 GROUPS = [
@@ -63,6 +68,15 @@ ABBREVIATIONS = [
     ("TP.HCM", r"TP\.\s?HCM", "Thành phố Hồ Chí Minh"),
     ("VAT", r"\bVAT\b", "Value Added Tax, thuế giá trị gia tăng"),
     ("WWW", r"\bWWW\b", "World Wide Web"),
+]
+# Chú thích ở lần dùng đầu trong thân báo cáo (WR-53): (chuỗi gốc, chuỗi thay), chỉ thay lần đầu.
+# NCC, SaaS, TNHH, PDF, VAT đã chú thích trong nguồn (lời dẫn 3.3.2, mục 1.5, scenario-narrative.md).
+FIRST_USE = [
+    ("tối đa 5 MB, loại PDF, JPG hoặc PNG",
+     "tối đa 5 megabyte (MB), loại PDF, Joint Photographic Experts Group (JPG) hoặc "
+     "Portable Network Graphics (PNG)"),
+    ("Mã QR", "Mã Quick Response (QR)"),
+    ("theo ISO 8601", "theo tiêu chuẩn ISO 8601 của Tổ chức Tiêu chuẩn hóa Quốc tế (ISO)"),
 ]
 
 # Câu dẫn chiếu bằng mã cần viết lại thành nội dung khi đưa vào báo cáo (WR-51).
@@ -138,12 +152,13 @@ def report_text(s):
     """Áp WR-51: bỏ mã dẫn chiếu nội bộ, kể cả mã UC-xx."""
     for a, b in REPORT_SUBS:
         s = s.replace(a, b)
+    s = re.sub(r"\bvd\b", "ví dụ", s)  # WR-53: không viết tắt "ví dụ"
     s = re.sub(r"^BR-\d+\.\d+:\s*", "", s)
     s = re.sub(r"\s*\(([^()]*)\)", lambda m: _strip_paren(m) if re.search(CODE, m.group(1))
                or "analysis/" in m.group(1) else m.group(0), s)
     s = re.sub(r"\bUC-(\d{2})\b", lambda m: "use case “%s”" % UC_NAMES[m.group(0)]
                if m.group(0) in UC_NAMES else m.group(0), s)
-    if re.search(r"\b" + CODE + r"|\bNV\b|ATTP", s) or "analysis/" in s or "GĐ" in s:
+    if re.search(r"\b" + CODE + r"|\bNV\b|ATTP|\bKCN\b|\bHR\b|→", s) or "analysis/" in s or "GĐ" in s:
         raise SystemExit("Còn mã nội bộ chưa xử lý: " + s[:120])
     return re.sub(r" +([.,;:])", r"\1", s).strip()
 
@@ -334,6 +349,37 @@ def build_section():
     return "".join(xml), len(listed)
 
 
+def scenario_section():
+    """Mục 3.1: mục 1..SCENARIO_LAST của bản văn xuôi, mỗi mục một đề mục Heading 3."""
+    text = NARRATIVE.read_text(encoding="utf-8").split("\n---")[1]  # bỏ ghi chú đầu và cuối file
+    xml, count = [], 0
+    for block in re.split(r"(?m)^## ", text)[1:]:
+        head, *lines = block.split("\n")
+        num, title = re.match(r"(\d+)\. (.+)", head).groups()
+        if int(num) > SCENARIO_LAST:
+            break
+        count += 1
+        xml.append(para([run("3.1.%s. %s" % (num, clean(title)))], "Heading3"))
+        for ln in lines:
+            if not ln.strip():
+                continue
+            body = clean(re.sub(r"(?<!\*)\*([^*]+)\*(?!\*)", r"\1", ln.removeprefix("- ")))
+            xml.append(para([run(body)], "ListParagraph", NUM_BULLET) if ln.startswith("- ")
+                       else para([run(body)]))
+    return "".join(xml), count
+
+
+def annotate_first(doc):
+    """Chú thích từ viết tắt ở lần dùng đầu trong thân báo cáo (FIRST_USE)."""
+    body = doc.index("CHƯƠNG 1")
+    for old, new in FIRST_USE:
+        pos = doc.find(escape(old), body)
+        if pos < 0:
+            sys.exit("Không tìm thấy chỗ dùng đầu: " + old)
+        doc = doc[:pos] + escape(new) + doc[pos + len(escape(old)):]
+    return doc
+
+
 # ---------------------------------------------------------------- ghi docx
 
 
@@ -428,7 +474,17 @@ def main():
     end = max(doc.rfind("<w:p ", start, a), doc.rfind("<w:p>", start, a))
     section, count = build_section()
     doc = doc[:start] + section + doc[end:]
+    # 3.1: thay toàn bộ nội dung giữa đề mục 3.1 và đề mục Heading 2 kế tiếp (3.2).
+    h = doc.index(SCENARIO_HEADING.split(". ", 1)[1])
+    start = doc.index("</w:p>", h) + len("</w:p>")
+    a = doc.index('<w:pStyle w:val="%s"/>' % STY["Heading2"], start)
+    end = max(doc.rfind("<w:p ", start, a), doc.rfind("<w:p>", start, a))
+    scenario, n_scen = scenario_section()
+    doc = doc[:start] + scenario + doc[end:]
+    doc = doc.replace("Software as a Service (SAAS)", "Software as a Service (SaaS)")
+    doc = annotate_first(doc)
     doc = abbreviation_page(doc)
+    print("Mục 3.1: %d đề mục" % n_scen)
 
     tmp = dst.with_suffix(".tmp.docx")
     with zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED) as z:

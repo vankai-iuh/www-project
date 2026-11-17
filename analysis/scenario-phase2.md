@@ -136,7 +136,7 @@ Khi import, hệ thống kiểm tra từng dòng và báo lỗi theo dòng, ví 
 **Email không bắt buộc** (Q-34):
 
 - Nhân viên **có email**: nhận email để tự đặt mật khẩu, rồi tự đăng nhập và đặt món.
-- Nhân viên **không có email** (vd công nhân không dùng điện thoại trong xưởng): vẫn có **hồ sơ nhân viên** nhưng không đăng nhập được. Admin **đặt hộ** cho họ (GĐ9).
+- Nhân viên **không có email** (vd thực tập sinh, nhân viên thời vụ chưa được cấp email công ty): vẫn có **hồ sơ nhân viên** nhưng không đăng nhập được. Admin **đặt hộ** cho họ (GĐ9).
 - Mã NV là duy nhất trong một doanh nghiệp. Phòng ban dùng cho danh sách phát suất và báo cáo.
 - Hồ sơ có thể được **tạo nhanh** khi đặt hộ (GĐ9), với mã NV tạm cho nhân viên thử việc. Khi có mã chính thức, Admin sửa lại mã; lịch sử đặt món vẫn giữ nguyên.
 
@@ -163,7 +163,7 @@ Khi import, hệ thống kiểm tra từng dòng và báo lỗi theo dòng, ví 
 
 - Nhân viên được đặt nhiều ngày trong tuần một lần (Q-49), miễn là ca của ngày đó đang mở.
 
-**Đặt hộ** (UC-33, Q-34). Tổ may 3 có 40 công nhân không dùng tài khoản. Chiều Chủ Nhật, tổ trưởng gửi danh sách món cho chị Lan, và chị **đặt hộ** trước 09:00 Thứ Hai theo một trong hai cách:
+**Đặt hộ** (UC-33, Q-34). Dự án Delta có 8 thực tập sinh và nhân viên thời vụ chưa được cấp email công ty. Chiều Chủ Nhật, trưởng nhóm dự án gửi danh sách món cho chị Lan, và chị **đặt hộ** trước 09:00 Thứ Hai theo một trong hai cách:
 
 - **Trên màn hình**: lọc theo phòng ban, rồi chọn gói / phần / món cho từng người.
 - **Import Excel** theo mẫu, gồm các cột: Mã NV*, Ngày phục vụ*, Loại bữa*, NCC*, Gói*, Phần*, Món chính (khi nhóm Món chính có lựa chọn; chọn nhiều món thì cách nhau bằng dấu chấm phẩy). Hệ thống báo lỗi theo dòng, vd "Dòng 8: AP0789 đã có suất bữa Trưa 26/10", "Dòng 12: chưa chọn món chính". *(Theo Q-74: thay cột Món chính bằng một cột cho mỗi nhóm món có lựa chọn, kể cả nhóm Món phụ; mỗi cột bắt buộc khi nhóm đó có lựa chọn.)*
@@ -172,14 +172,14 @@ Các tình huống đặt hộ thường gặp:
 
 | Tình huống | Cách xử lý |
 |---|---|
-| Công nhân không dùng tài khoản | Đặt hộ theo danh sách tổ trưởng gửi, như ví dụ trên |
+| Thực tập sinh, nhân viên thời vụ chưa có email | Đặt hộ theo danh sách trưởng nhóm gửi, như ví dụ trên |
 | Nhân viên **mới vào, đang thử việc**, chưa có hồ sơ | Admin bấm **Tạo nhanh hồ sơ** ngay trên màn hình đặt hộ (họ tên, phòng ban, mã NV; chưa có mã chính thức thì dùng mã tạm), rồi đặt luôn. HR bổ sung thông tin sau |
 | Nhân viên **bận** (họp, công tác ngắn, quên đặt) | Admin hoặc **trưởng bộ phận** của người đó đặt hộ trước giờ đóng ca |
 
 Quy tắc đặt hộ:
 
 - Lượt đặt hộ **gắn với đúng nhân viên** đó và áp dụng mọi quy tắc như khi nhân viên tự đặt.
-- Vai trò **Trưởng bộ phận** phía doanh nghiệp (Q-50): Admin gán cho một nhân viên, vd tổ trưởng tổ may 3. Trưởng bộ phận chỉ **đặt hộ** và **xem danh sách phát suất** cho nhân viên thuộc **phòng ban mình phụ trách**, ngoài ra không có quyền Admin nào khác.
+- Vai trò **Trưởng bộ phận** phía doanh nghiệp (Q-50): Admin gán cho một nhân viên, vd trưởng nhóm dự án Delta. Trưởng bộ phận chỉ **đặt hộ** và **xem danh sách phát suất** cho nhân viên thuộc **phòng ban mình phụ trách**, ngoài ra không có quyền Admin nào khác.
 - Nhân viên có tài khoản nhận **thông báo** khi được đặt hộ.
 - Hệ thống ghi lại **người đặt** (vd "Đặt hộ bởi Nguyễn Thị Lan"), để phân biệt với lượt nhân viên tự đặt.
 - Nhân viên có tài khoản thì thấy lượt đặt hộ của mình và sửa được trước giờ đóng ca.
@@ -191,14 +191,14 @@ Quy tắc đặt hộ:
 
 | Món | Số phần | Nguyên liệu cần |
 |---|---|---|
-| Thịt kho tàu | 130 | Thịt heo 19,5 kg; trứng cút 390 quả |
-| Cá basa sốt cà | 85 | Cá basa 12,75 kg; cà chua 4,25 kg |
-| Đậu hũ sốt nấm | 35 | Đậu hũ non 4,2 kg; nấm đông cô 1,4 kg |
-| Cơm trắng | 250 | Gạo tẻ 45 kg |
-| Canh chua cá lóc | 215 | Cá lóc 10,75 kg; dọc mùng 6,45 kg; me 2,15 kg |
-| Rau muống xào tỏi | 35 | Rau muống 3,5 kg; tỏi 0,175 kg; dầu ăn 0,35 l |
-| Chuối chín | 250 | 250 quả |
-| Sữa chua | 50 | 50 hộp |
+| Thịt kho tàu | 31 | Thịt heo 4,65 kg; trứng cút 93 quả |
+| Cá basa sốt cà | 20 | Cá basa 3 kg; cà chua 1 kg |
+| Đậu hũ sốt nấm | 9 | Đậu hũ non 1,08 kg; nấm đông cô 0,36 kg |
+| Cơm trắng | 60 | Gạo tẻ 10,8 kg |
+| Canh chua cá lóc | 51 | Cá lóc 2,55 kg; dọc mùng 1,53 kg; me 0,51 kg |
+| Rau muống xào tỏi | 9 | Rau muống 0,9 kg; tỏi 0,045 kg; dầu ăn 0,09 l |
+| Chuối chín | 60 | 60 quả |
+| Sữa chua | 12 | 12 hộp |
 
 *Theo Q-74:* số phần của món thuộc nhóm có lựa chọn (kể cả món phụ, vd tráng miệng chọn 1 trong 2) lấy từ lựa chọn của nhân viên; chỉ món thuộc nhóm đi kèm mới có số phần bằng số suất của phần. Đơn bổ sung cũng ghi món đã chọn ở mọi nhóm có lựa chọn.
 
@@ -223,7 +223,7 @@ Quy tắc (Q-49):
   - A xác nhận số thực nhận; đơn được gom vào bảng kê cùng kỳ.
 - Một ca có thể có nhiều đơn bổ sung.
 
-**Hủy phục vụ đột xuất** (UC-31, Q-37). Dùng khi có sự cố sau giờ mở đặt món: bão, mất điện hoặc cúp nước ở nhà máy, nhà máy nghỉ đột xuất, bếp gặp sự cố. Trước giờ mở đặt món thì dùng "ngày không phục vụ" (GĐ8).
+**Hủy phục vụ đột xuất** (UC-31, Q-37). Dùng khi có sự cố sau giờ mở đặt món: bão, mất điện hoặc cúp nước ở tòa nhà, doanh nghiệp cho nhân viên nghỉ hoặc làm việc tại nhà đột xuất, bếp gặp sự cố. Trước giờ mở đặt món thì dùng "ngày không phục vụ" (GĐ8).
 
 1. Một bên (Admin DN, hoặc Quản lý NCC) **đề xuất hủy** ca của ngày D, kèm lý do.
 2. Bên kia **xác nhận** hoặc **từ chối**. Nếu bên kia chưa phản hồi thì ca vẫn chạy bình thường; trường hợp khẩn cấp thì dùng yêu cầu hỗ trợ (GĐ13).
@@ -235,7 +235,7 @@ Quy tắc (Q-49):
 | **Đã chốt, chưa Xuất giao** (đơn `CLOSED`) | Đơn (gồm cả đơn bổ sung đã được F chấp nhận) chuyển sang `CANCELLED`. Hai bên ghi **số suất vẫn tính tiền** đã thỏa thuận, vì F có thể đã mua nguyên liệu hoặc đã nấu. Số này đi vào bảng kê như một đơn bình thường. Đơn bổ sung còn chờ F chấp nhận (`PENDING_ACCEPTANCE`) thì chuyển `REJECTED`, lý do "ca bị hủy" (Q-56) |
 | **Đã Xuất giao** (`DELIVERING` trở đi) | Không hủy được nữa. Suất ăn đã trên đường giao, nên hai bên xử lý qua **số suất thực nhận** khi nhận hàng (GĐ11) hoặc **khiếu nại đơn** |
 
-Ví dụ: 09:30 Thứ Năm 05/11, khu công nghiệp mất điện cả ngày, nhà máy cho công nhân nghỉ. Ca Trưa đã chốt lúc 09:00 với 250 suất. Chị Lan đề xuất hủy; anh Tâm xác nhận và ghi "tính tiền 125 suất thường" (50%, vì bếp đã sơ chế xong). Đơn 05/11 chuyển `CANCELLED` với giá trị 125 × 33.000 = **4.125.000đ**.
+Ví dụ: 09:30 Thứ Năm 05/11, tòa nhà mất điện cả ngày, An Phát cho nhân viên làm việc tại nhà. Ca Trưa đã chốt lúc 09:00 với 60 suất. Chị Lan đề xuất hủy; anh Tâm xác nhận và ghi "tính tiền 30 suất thường" (50%, vì bếp đã sơ chế xong). Đơn 05/11 chuyển `CANCELLED` với giá trị 30 × 33.000 = **990.000đ**.
 
 ## GĐ11. Giao nhận
 
@@ -247,17 +247,17 @@ Ví dụ: 09:30 Thứ Năm 05/11, khu công nghiệp mất điện cả ngày, n
 
    | Phòng ban | Mã NV | Họ tên | NCC | Gói | Phần | Món chính đã chọn | Đặt bởi | Đã nhận |
    |---|---|---|---|---|---|---|---|---|
-   | Tổ may 3 | AP0789 | Trần Văn Bình | Phúc Lộc | Suất thường | Mặn | Thịt kho tàu | Nguyễn Thị Lan (đặt hộ) | Chưa |
-   | Văn phòng | AP0123 | Lê Minh | Phúc Lộc | Suất thường | Mặn | Cá basa sốt cà | Tự đặt | Chưa |
-   | Văn phòng | AP0456 | Phạm Hoa | Phúc Lộc | Suất thường | Chay | Đậu hũ sốt nấm | Tự đặt | Chưa |
+   | Dự án Delta | AP0789 | Trần Văn Bình | Phúc Lộc | Suất thường | Mặn | Thịt kho tàu | Nguyễn Thị Lan (đặt hộ) | Chưa |
+   | Phòng Kỹ thuật | AP0123 | Lê Minh | Phúc Lộc | Suất thường | Mặn | Cá basa sốt cà | Tự đặt | Chưa |
+   | Phòng Kế toán | AP0456 | Phạm Hoa | Phúc Lộc | Suất thường | Chay | Đậu hũ sốt nấm | Tự đặt | Chưa |
 
    Cuối danh sách có dòng **suất bổ sung** (vd "Suất thường – Mặn – Thịt kho tàu: 5 suất"). Các suất này không gắn với người cụ thể. *(Theo Q-74: cột "Món chính đã chọn" ghi mọi món đã chọn, kể cả món phụ thuộc nhóm có lựa chọn.)*
 2. **NCC dán nhãn**: F xem danh sách phát suất của đơn mình (họ tên, phòng ban, gói, phần, món), rồi in nhãn tên dán lên từng suất khi đóng gói (Q-34). NCC **không xem** được cột "Đã nhận".
 3. **Mã QR nhận suất** (Q-34). Mỗi lượt đặt món có **một mã QR riêng**, sinh từ thông tin đặt món của nhân viên đó (nhân viên, ngày, ca, gói, phần, món).
    - Chỉ nhân viên **có tài khoản** mới có mã QR. Họ mở mục *Suất của tôi hôm nay* trên điện thoại để hiện mã.
-   - Nhân viên **không có tài khoản** (công nhân được đặt hộ, nhân viên thử việc) xác nhận bằng cách tra cứu và tick tại quầy (bước 5).
+   - Nhân viên **không có tài khoản** (thực tập sinh, nhân viên thời vụ được đặt hộ, nhân viên thử việc) xác nhận bằng cách tra cứu và tick tại quầy (bước 5).
 4. **Quầy phát quét mã**. Nhân viên nhà ăn dùng máy tính bảng, điện thoại hoặc máy quét mã vạch, đăng nhập bằng tài khoản có quyền phát suất. Khi quét, hệ thống **tự động đánh dấu đã nhận** và màn hình quầy hiện một trong ba kết quả:
-   - **Xanh**: "Lê Minh – AP0123 · Văn phòng · Suất thường · Mặn · Cá basa sốt cà". Nhân viên nhà ăn đưa đúng suất có nhãn tên anh Minh. Lượt đặt chuyển sang `PICKED_UP` kèm thời điểm nhận.
+   - **Xanh**: "Lê Minh – AP0123 · Phòng Kỹ thuật · Suất thường · Mặn · Cá basa sốt cà". Nhân viên nhà ăn đưa đúng suất có nhãn tên anh Minh. Lượt đặt chuyển sang `PICKED_UP` kèm thời điểm nhận.
    - **Đỏ**: mã không hợp lệ. Có thể là mã của ngày hoặc ca khác, lượt đặt đã hủy, mã của doanh nghiệp khác, hoặc mã giả.
    - **Vàng**: "Suất này đã được nhận lúc 11:32". Dùng để phát hiện một mã bị dùng hai lần.
 5. **Tra cứu và tick tại quầy** (Q-34). Áp dụng cho nhân viên không có tài khoản, hoặc nhân viên có tài khoản nhưng quên điện thoại.
@@ -266,7 +266,7 @@ Ví dụ: 09:30 Thứ Năm 05/11, khu công nghiệp mất điện cả ngày, n
    - Người đó **không có tên** trong danh sách của ca thì không có suất để nhận.
    - Hệ thống ghi lại **cách xác nhận** (quét QR / tick) và **người tick**. Nhân viên **có tài khoản** mà được tick thì nhà ăn phải chọn lý do (vd "Quên điện thoại").
 
-   Ví dụ: 11:35 anh Tú (thử việc, mã tạm `TV-001`, Tổ may 3) tới quầy. Nhân viên nhà ăn gõ "TV-001", thấy "Nguyễn Văn Tú · Tổ may 3 · Suất thường · Mặn · Thịt kho tàu", rồi bấm Đã nhận.
+   Ví dụ: 11:35 anh Tú (thử việc, mã tạm `TV-001`, Dự án Delta) tới quầy. Nhân viên nhà ăn gõ "TV-001", thấy "Nguyễn Văn Tú · Dự án Delta · Suất thường · Mặn · Thịt kho tàu", rồi bấm Đã nhận.
 6. Cuối ngày phục vụ, các lượt chưa nhận chuyển sang `NOT_PICKED_UP`. Admin xem được thống kê: số đã nhận, số chưa nhận, ai đặt mà không ăn.
 
 Quy tắc chống nhận nhầm hoặc nhận hộ (Q-51):
@@ -277,9 +277,9 @@ Quy tắc chống nhận nhầm hoặc nhận hộ (Q-51):
 - Đổi hoặc hủy lượt đặt trước giờ đóng ca thì mã cũ hết hiệu lực và hệ thống sinh mã mới.
 - Việc quét hay tick **chỉ phục vụ quản lý nội bộ**, không ảnh hưởng tiền phải trả cho NCC; tiền vẫn tính theo số suất chấp nhận trên phiếu giao nhận.
 
-**Khiếu nại đơn** (UC-39, Q-28). Ví dụ: ngày 28/10 F đánh dấu Hoàn thành vì chị Lan quên xác nhận nhận hàng. Chiều hôm đó chị Lan phát hiện thiếu 3 suất tăng cường nên mở **khiếu nại** cho đơn:
+**Khiếu nại đơn** (UC-39, Q-28). Ví dụ: ngày 28/10 F đánh dấu Hoàn thành vì chị Lan quên xác nhận nhận hàng. Chiều hôm đó chị Lan phát hiện thiếu 2 suất tăng cường nên mở **khiếu nại** cho đơn:
 
-1. Chị Lan ghi nội dung, đính kèm ảnh (nếu có), và nhập **số suất đề nghị chấp nhận**: Suất tăng cường 45 thay vì 48. Đơn chuyển sang `DISPUTED`.
+1. Chị Lan ghi nội dung, đính kèm ảnh (nếu có), và nhập **số suất đề nghị chấp nhận**: Suất tăng cường 9 thay vì 11. Đơn chuyển sang `DISPUTED`.
 2. F xem khiếu nại rồi chọn một trong hai:
    - **Đồng ý**: đơn trở lại `COMPLETED` với số mới.
    - **Đề xuất số khác** kèm giải thích, rồi chờ A đồng ý.
@@ -306,16 +306,15 @@ Bảng kê tháng 10/2026 khi có đơn bổ sung và khiếu nại:
 
 | Ngày phục vụ | Suất thường (33k) | Suất tăng cường (38k) | Suất cải thiện (43k) | Giá trị |
 |---|---|---|---|---|
-| T2 26/10 | 204 ¹ | 50 | | 8.632.000 |
-| T3 27/10 | 205 | 45 | | 8.475.000 |
-| T4 28/10 | 210 | 45 ² | | 8.640.000 |
-| T5 29/10 | 198 | 52 | | 8.510.000 |
-| T6 30/10 | | | 255 | 10.965.000 |
-| T7 31/10 | 120 | 20 | | 4.720.000 |
-| **Cộng** | **937** | **212** | **255** | **49.942.000đ** |
+| T2 26/10 | 52 ¹ | 12 | | 2.172.000 |
+| T3 27/10 | 50 | 10 | | 2.030.000 |
+| T4 28/10 | 52 | 9 ² | | 2.058.000 |
+| T5 29/10 | 49 | 13 | | 2.111.000 |
+| T6 30/10 | | | 64 | 2.752.000 |
+| **Cộng** | **203** | **44** | **64** | **11.123.000đ** |
 
-¹ Gồm 199 suất của đơn thường và 5 suất của đơn bổ sung.
-² Sau khiếu nại ngày 28/10 (GĐ11): 48 → 45 suất, F đã đồng ý.
+¹ Gồm 47 suất của đơn thường và 5 suất của đơn bổ sung.
+² Sau khiếu nại ngày 28/10 (GĐ11): giảm từ 11 xuống 9 suất, F đã đồng ý.
 
 ## GĐ13. Hỗ trợ & xử lý vi phạm
 
