@@ -13,7 +13,7 @@ Mỗi dòng là một phần tử UML theo quy ước Visual Paradigm, kèm hìn
 |---|---|---|---|---|
 | AD-01 | Initial node | Initial Node | Chấm tròn đen | Một nút, ở làn tác nhân |
 | AD-02 | Action | Action | Chữ nhật bo góc, nền trắng, viền đen | Câu đầy đủ, có dấu chấm cuối |
-| AD-03 | Decision | Decision Node | Hình thoi trống, không ghi chữ | Điều kiện ghi trên mũi tên ra (guard), vd "Hợp lệ", "Không hợp lệ" |
+| AD-03 | Decision | Decision Node | Hình thoi, điều kiện ghi phía trên bên phải dạng câu hỏi, vd "Thiếu thông tin người liên hệ?" | Điều kiện là vế "Nếu …" của ngoại lệ. Hai mũi tên ra ghi guard `true` (đi vào ngoại lệ) và `false` (đi tiếp luồng chính) (chốt 17/11/2026) |
 | AD-04 | Swimlane | Vertical Swimlane | Cột có tiêu đề in hoa | Trái là tác nhân, phải là HỆ THỐNG |
 | AD-05 | Final node | Activity Final Node | Chấm đen có vòng ngoài | Mỗi luồng kết thúc ở một nút cuối |
 | AD-06 | Control flow | Control Flow | Mũi tên liền, đầu mở | Nhánh lỗi quay về bước nhập |
@@ -32,7 +32,7 @@ Nguồn: [What is Activity Diagram?](https://www.visual-paradigm.com/guide/uml-u
 | AD-12 | Activity Final Node | Dừng mọi control flow và object flow trong một hoạt động | Chấm đen có vòng ngoài | Theo AD-05 |
 | AD-13 | Object Node | Biểu diễn một đối tượng được nối với các Object Flow | Chữ nhật góc vuông | Không dùng |
 | AD-14 | Decision Node | Biểu diễn một điều kiện kiểm tra, bảo đảm control flow hoặc object flow chỉ đi theo một nhánh | Hình thoi | Theo AD-03 và AD-20 |
-| AD-15 | Merge Node | Gộp lại các nhánh đã được tách ra bởi một decision node | Hình thoi | Chỉ dùng khi nhiều nhánh cùng dẫn vào một action |
+| AD-15 | Merge Node | Gộp lại các nhánh đã được tách ra bởi một decision node | Hình thoi | Chỉ dùng khi nhiều nhánh cùng dẫn vào một action, hoặc cho vòng lặp của ngoại lệ "quay lại bước N với <X> kế tiếp; hết <X> thì kết thúc": merge node đặt trước nút quyết định của ngoại lệ, sau thông báo là nút "Còn <X> kế tiếp?" với `true` quay về merge node, `false` tới final node (UC-22) |
 | AD-16 | Fork Node | Tách hành vi thành các luồng hoạt động song song | Thanh đen đậm | Chỉ dùng khi đặc tả ghi rõ hai việc chạy song song; không tự tách một bước thành các luồng song song |
 | AD-17 | Join Node | Gộp lại các luồng hoạt động song song | Thanh đen đậm | Đi cặp với Fork Node |
 | AD-18 | Swimlane và Partition | Nhóm các hoạt động do cùng một tác nhân thực hiện, hoặc nhóm các hoạt động trong một luồng xử lý | Cột có tiêu đề | Theo AD-04; thêm làn chỉ khi đặc tả có tác nhân thứ hai |
@@ -81,7 +81,7 @@ Quy tắc trình bày theo VP chưa có ở các mục trên:
 | AD-46 | Decision Node vẽ hình thoi nhỏ có một control flow đi vào; mỗi control flow đi ra được ghi điều kiện dẫn tới luồng đó. Decision node nhận token ở một cạnh vào và đưa ra nhiều cạnh ra. | A1, A2 |
 | AD-47 | Merge Node vẽ hình thoi nhỏ có nhiều control flow đi vào và một control flow đi ra; merge gom các luồng thay phiên nhau, nhận một luồng, không đồng bộ các luồng. | A1, A2, A6 |
 | AD-48 | Fork Node vẽ thanh ngắn đặc có một luồng vào và nhiều luồng ra, tách thành các luồng đồng thời; Join Node vẽ thanh ngắn đặc có nhiều luồng vào và một luồng ra, đồng bộ các luồng. Fork và join làm sơ đồ khó đọc hơn nên dùng hạn chế (phù hợp AD-16, AD-17). | A1, A2, A6, A7 |
-| AD-49 | Guard là biểu thức Boolean đặt trong ngoặc vuông, ví dụ `[balance > 0]`; luồng chỉ đi qua cạnh khi guard đúng. Các guard của một decision node phải loại trừ nhau và phủ hết các trường hợp. Chênh lệch với dự án: guard hiện hiển thị bằng tên control flow, không có ngoặc vuông (ghi chú kỹ thuật ở mục 6); xem câu hỏi 1 ở mục 8. | A7 |
+| AD-49 | Guard là biểu thức Boolean đặt trong ngoặc vuông, ví dụ `[balance > 0]`; luồng chỉ đi qua cạnh khi guard đúng. Các guard của một decision node phải loại trừ nhau và phủ hết các trường hợp. Chênh lệch với dự án: guard hiện hiển thị bằng tên control flow, không có ngoặc vuông (ghi chú kỹ thuật ở mục 6); đã chốt giữ cách hiện tại (câu hỏi 1 ở mục 8). | A7 |
 | AD-50 | Activity Final Node: node đầu tiên được chạm tới sẽ dừng mọi luồng trong activity; một activity có thể có nhiều activity final node (phù hợp AD-05). | A1 |
 | AD-51 | Partition có thể lồng nhau thành phân cấp; action hoặc đối tượng đặt trên ranh giới giữa các partition thuộc nhiều nhóm. Đề xuất, chờ duyệt: không lồng partition và không đặt action trên ranh giới làn. | A2 |
 | AD-52 | Khi activity diagram quá lớn thì tách thành nhiều sơ đồ. | A7 |
@@ -104,7 +104,7 @@ Nguồn đặc tả: `analysis/uc/uc-specs.md`.
 |---|---|
 | AD-24 | Không thêm hoạt động, nhánh, thông báo hay tác nhân không có trong `uc-specs.md`. |
 | AD-25 | Không đổi lời văn của câu thông báo. |
-| AD-26 | Không gộp hoặc tách bước theo ý riêng. |
+| AD-26 | Không gộp hoặc tách bước theo ý riêng. Ngoại lệ duy nhất (chốt 17/11/2026): bước của hệ thống viết gộp "Kiểm tra X, lưu Y …" được tách thành action "Kiểm tra X." và action phần còn lại, các nút quyết định của bước đặt giữa hai action; cả hai ghi nguồn cùng bước (vd "bước 6 (vế \"kiểm tra\")", "bước 6 (vế còn lại)"). |
 | AD-27 | Không thêm tiêu đề, ghi chú hay màu khác với mẫu. |
 | AD-28 | Khi thiếu thông tin: dừng lại, ghi câu hỏi (`Q-xx`, hoặc ghi chú ở mục "Câu hỏi còn mở" trong file `.md` của sơ đồ) và hỏi người dùng. Không tự suy luận. |
 
@@ -126,8 +126,9 @@ Bổ sung ngày 15/11/2026 theo tài liệu VP ở mục 2.1 (đề xuất, ch�
 | Mã | Kiểm tra |
 |---|---|
 | AK-07 | Mỗi decision node có đúng một control flow đi vào; mỗi merge node có đúng một control flow đi ra (AD-46, AD-47). |
-| AK-08 | Các guard ra khỏi cùng một decision node loại trừ nhau và phủ hết các trường hợp (AD-49). |
+| AK-08 | Mỗi decision node ghi điều kiện dạng câu hỏi; hai guard ra là cặp `true` và `false`, nên loại trừ nhau và phủ hết các trường hợp (AD-03, AD-49). |
 | AK-09 | Không có ký hiệu AD-32 đến AD-45 trên sơ đồ khi ký hiệu đó chưa được duyệt dùng. |
+| AK-10 | Action "Kiểm tra …" đứng ngay trước nút quyết định chỉ chứa việc kiểm tra, không lưu, chuyển, tạo, gửi hay thông báo (AD-26). |
 
 ## 6. Cách vẽ trong Visual Paradigm
 
@@ -174,9 +175,9 @@ Tên công cụ và thao tác trong VP theo tài liệu VP, bổ sung ngày 15/1
 
 Bổ sung ngày 15/11/2026 khi đối chiếu với tài liệu VP ở mục 2.1. Những chỗ tài liệu VP không nói rõ hoặc dự án phải chọn; không tự quyết (AD-28).
 
-1. A7 ghi guard trong ngoặc vuông (AD-49), còn sơ đồ của dự án hiện hiển thị guard bằng tên control flow, không có ngoặc vuông, giống project VP mẫu (mục 6). Giữ cách hiện tại hay thêm ngoặc vuông?
+1. A7 ghi guard trong ngoặc vuông (AD-49), còn sơ đồ của dự án hiện hiển thị guard bằng tên control flow, không có ngoặc vuông, giống project VP mẫu (mục 6). Giữ cách hiện tại hay thêm ngoặc vuông? Đã chốt 17/11/2026: giữ cách hiện tại, guard ghi `true` và `false` (AD-03).
 2. Mục 2 ghi trang VP không có Flow Final Node; các trang A1, A6, A7 có định nghĩa ký hiệu này (AD-32). Dự án giữ quyết định không dùng chứ?
 3. Bước "gửi thông báo cho NCC" (ví dụ UC-13 bước 4) có nên vẽ bằng Send Signal Action (AD-33) thay cho Action thường không?
 4. UC do Bộ hẹn giờ thực hiện (ví dụ UC-34 Chốt đơn) có dùng Accept Time Event Action (AD-35) làm điểm bắt đầu thay cho Initial Node không? Làn của Bộ hẹn giờ đặt tên thế nào?
 5. «include» UC-03 Đăng nhập có vẽ bằng Call Behavior Action (AD-36) không, hay bỏ qua vì đã là tiền điều kiện của đặc tả?
-6. Tài liệu VP đã đọc không nêu tên công cụ tạo Merge Node, Fork Node, Join Node từ Resource Catalog (A4 chỉ nêu decision node và fork node trong chức năng split). Khi cần các node này, script phải học định dạng XML từ một project VP có sẵn như đã làm với các node hiện có.
+6. Tài liệu VP đã đọc không nêu tên công cụ tạo Merge Node, Fork Node, Join Node từ Resource Catalog (A4 chỉ nêu decision node và fork node trong chức năng split). Khi cần các node này, script phải học định dạng XML từ một project VP có sẵn như đã làm với các node hiện có. Cập nhật 17/11/2026: Merge Node đã dùng ở UC-22 với thẻ XML `MergeNode`; VP 18.1 nhập và xuất ảnh đúng.

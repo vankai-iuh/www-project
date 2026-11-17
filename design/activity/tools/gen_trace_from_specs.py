@@ -5,7 +5,11 @@
 - AD-19: mỗi bước của luồng chính là một action, ở làn của tác nhân thực hiện bước đó.
 - AD-20: mỗi ngoại lệ "N.k Nếu …" của luồng chính là một decision node đặt ngay trước action của bước N;
   nhánh thỏa điều kiện là action thông báo (câu thông báo chép nguyên văn, AD-21), rồi tới final node
-  ("kết thúc use case") hoặc quay về action của bước được nêu ("quay lại bước X").
+  ("kết thúc use case") hoặc quay về action của bước được nêu ("quay lại bước X"). Nút quyết định ghi
+  điều kiện dạng câu hỏi, nhánh ngoại lệ ghi guard true, nhánh đi tiếp ghi false (AD-03).
+  Bước "Kiểm tra X, lưu Y …" của hệ thống: nút quyết định đặt sau vế kiểm tra, vế còn lại là action
+  thứ hai A<n>_2 sau các nút quyết định. Ngoại lệ "quay lại bước N với <X> kế tiếp; hết <X> thì kết thúc"
+  vẽ thành vòng lặp: merge node trước nút quyết định và nút "Còn <X> kế tiếp?" sau thông báo (AD-15).
 - AD-22: luồng thay thế và ngoại lệ của luồng thay thế không vẽ, liệt kê với ghi chú "Không vẽ".
 Trên sơ đồ bỏ phần ví dụ "(vd …)" và các mã dẫn chiếu nội bộ trong ngoặc (WR-51); câu thông báo giữ nguyên.
 
@@ -30,6 +34,8 @@ LANE_NAME = {"Khách": "KHÁCH", "Người dùng": "NGƯỜI DÙNG", "Quản tr�
              "Nhân viên": "NHÂN VIÊN DOANH NGHIỆP", "Bộ hẹn giờ": "BỘ HẸN GIỜ"}
 SUBJECTS = [("Bộ hẹn giờ", "BỘ HẸN GIỜ"), ("Admin doanh nghiệp", "ADMIN DOANH NGHIỆP"), ("Admin", "ADMIN DOANH NGHIỆP"),
             ("NCC", "NHÀ CUNG CẤP")]
+# Bước "Kiểm tra X, lưu Y …": tách vế kiểm tra khỏi phần còn lại
+SPLIT = re.compile(r"^(Kiểm tra .+?)(?:,| và|\.)\s+(?=(?:lưu|tạo|chuyển|hiển thị|khởi tạo|gửi|kích hoạt|Nếu)\b)")
 CODE = r"(?:BR|Q|G|S|ADR|NFR|FR|UC)-\d+(?:\.\d+)?"
 
 
@@ -128,7 +134,17 @@ def build(uc):
             cond, rest = (mm.group(1), mm.group(2)) if mm else (body, "")
             d = "D" + num.replace(".", "_")
             e = "E" + num.replace(".", "_")
-            elems.append(dict(code=d, kind="Decision Node", lane=SYSTEM, text="", src="ngoại lệ %s" % num))
+            # "quay lại bước N với <X> kế tiếp; hết <X> thì kết thúc": vòng lặp qua merge node trước nút quyết định
+            loop = re.search(r"quay lại bước (\d+) với (.+?) kế tiếp; hết .+? thì kết thúc use case", rest)
+            if loop:
+                m_ = "M" + num.replace(".", "_")
+                elems.append(dict(code=m_, kind="Merge Node", lane=SYSTEM, text="",
+                                  src="ngoại lệ %s (quay lại với %s kế tiếp)" % (num, loop.group(2))))
+                flows.append((prev, m_, prev_guard, prev_src or "luồng chính"))
+                prev, prev_guard, prev_src = m_, "", "luồng chính"
+            question = clean(cond)
+            question = question[:1].upper() + question[1:] + "?"
+            elems.append(dict(code=d, kind="Decision Node", lane=SYSTEM, text=question, src="ngoại lệ %s" % num))
             flows.append((prev, d, prev_guard, prev_src or "luồng chính"))
             msg = re.search(r'thông báo: ("[^"]*")', rest)
             if msg:
@@ -140,33 +156,54 @@ def build(uc):
                 text = clean(re.sub(r"\s*(và\s+)?(kết thúc use case|quay lại bước.*|tiếp tục bước.*)$", "", rest)).rstrip(".;, ") + "."
                 text = strip_subject(text)
             elems.append(dict(code=e, kind="Action", lane=SYSTEM, text=text, src="ngoại lệ %s" % num))
-            guard = clean(cond)
-            guard = guard[:1].upper() + guard[1:]
-            flows.append((d, e, guard, "ngoại lệ %s (\"Nếu %s\")" % (num, cond)))
+            flows.append((d, e, "true", "ngoại lệ %s (\"Nếu %s\")" % (num, cond)))
             back = re.search(r"(quay lại|tiếp tục) bước (\d+)", rest)
-            if back and int(back.group(2)) in step_code:
+            if loop:
+                dl, nf = d + "_L", nf + 1
+                f = "F%d" % nf
+                elems.append(dict(code=dl, kind="Decision Node", lane=SYSTEM,
+                                  text="Còn %s kế tiếp?" % loop.group(2), src="ngoại lệ %s" % num))
+                elems.append(dict(code=f, kind="Activity Final Node", lane=SYSTEM, text="",
+                                  src="ngoại lệ %s (\"hết %s thì kết thúc use case\")" % (num, loop.group(2))))
+                flows.append((e, dl, "", "ngoại lệ %s" % num))
+                flows.append((dl, m_, "true", "ngoại lệ %s (\"quay lại bước %s với %s kế tiếp\")" % (num, loop.group(1), loop.group(2))))
+                flows.append((dl, f, "false", "ngoại lệ %s (\"hết %s thì kết thúc use case\")" % (num, loop.group(2))))
+            elif back and int(back.group(2)) in step_code:
                 pending.append((e, step_code[int(back.group(2))], "ngoại lệ %s (\"%s bước %s\")" % (num, back.group(1), back.group(2))))
             else:
                 nf += 1
                 f = "F%d" % nf
                 elems.append(dict(code=f, kind="Activity Final Node", lane=SYSTEM, text="", src="ngoại lệ %s (kết thúc use case)" % num))
                 flows.append((e, f, "", "ngoại lệ %s" % num))
-            prev, prev_guard, prev_src = d, "Ngược lại", "phủ định ngoại lệ %s, đi tiếp luồng chính" % num
+            prev, prev_guard, prev_src = d, "false", "phủ định ngoại lệ %s, đi tiếp luồng chính" % num
 
     for s in uc["steps"]:
         text = strip_subject(clean(s["raw"]))
         if not text.endswith((".", '"')):
             text += "."
-        # Bước chỉ kiểm tra: nút quyết định đặt sau action kiểm tra; bước khác: đặt trước action.
+        # Bước kiểm tra: nút quyết định đặt sau vế "Kiểm tra …"; vế lưu, chuyển, thông báo (nếu có) tách thành
+        # action sau các nút quyết định, để không lưu trước khi kiểm tra. Bước khác: nút quyết định đặt trước action.
         check_step = s["lane"] == SYSTEM and text.startswith("Kiểm tra")
+        rest = None
+        if check_step and exc_by_step.get(s["n"]):
+            sp = SPLIT.match(text)
+            if sp:
+                text, rest = sp.group(1).rstrip(".") + ".", text[sp.end():]
+                rest = rest[:1].upper() + rest[1:]
         if not check_step:
             add_decisions(s["n"])
         a = step_code[s["n"]]
-        elems.append(dict(code=a, kind="Action", lane=s["lane"], text=text, src="bước %d" % s["n"]))
+        src = 'bước %d (vế "kiểm tra")' % s["n"] if rest else "bước %d" % s["n"]
+        elems.append(dict(code=a, kind="Action", lane=s["lane"], text=text, src=src))
         flows.append((prev, a, prev_guard, prev_src or "luồng chính"))
         prev, prev_guard, prev_src = a, "", "luồng chính"
         if check_step:
             add_decisions(s["n"])
+        if rest:
+            a2 = a + "_2"
+            elems.append(dict(code=a2, kind="Action", lane=s["lane"], text=rest, src="bước %d (vế còn lại)" % s["n"]))
+            flows.append((prev, a2, prev_guard, prev_src or "luồng chính"))
+            prev, prev_guard, prev_src = a2, "", "luồng chính"
     nf += 1
     fend = "F%d" % nf
     elems.append(dict(code=fend, kind="Activity Final Node", lane=elems[-1]["lane"], text="",
@@ -185,13 +222,13 @@ def write_md(uc, lanes, elems, flows):
     lane_src = {SYSTEM: "AD-04"}
     out = ["# Activity: %s %s" % (uc["code"], uc["name"]), "",
            "> Sinh tự động bằng `design/activity/tools/gen_trace_from_specs.py` từ %s trong `analysis/uc/uc-specs.md` "
-           "(ngày 16/11/2026). Chờ người dùng rà theo mẫu chuẩn UC-13. Sửa đặc tả thì chạy lại script; sửa tay file này "
+           "(ngày 17/11/2026). Chờ người dùng rà theo mẫu chuẩn UC-13. Sửa đặc tả thì chạy lại script; sửa tay file này "
            "thì xóa dòng \"Sinh tự động\" để script không ghi đè." % uc["code"], "",
            "| | |", "|---|---|",
            "| UC | %s %s, `analysis/uc/uc-specs.md` |" % (uc["code"], uc["name"]),
            "| Ảnh | `design/activity/%s.png` (xuất từ Visual Paradigm) |" % stem,
            "| Project VP | `design/vp/activity.vpp`, sơ đồ \"%s\"; XML nguồn `design/vp/activity.xml` |" % stem,
-           "| Trạng thái | Đã vẽ tự động (16/11/2026), chờ duyệt |", "",
+           "| Trạng thái | Đã vẽ tự động (17/11/2026), chờ duyệt |", "",
            "![%s activity](%s.png)" % (uc["code"], stem), "",
            "Vẽ lại: `python3 design/activity/tools/gen_vp_activity.py %s`." % uc["code"], "",
            "## 1. Làn", "", "| Làn | Nguồn |", "|---|---|"]
@@ -200,7 +237,7 @@ def write_md(uc, lanes, elems, flows):
     out += ["", "## 2. Phần tử", "", "| Mã | Loại (VP) | Làn | Nội dung trên sơ đồ | Nguồn trong đặc tả |", "|---|---|---|---|---|"]
     for e in elems:
         out.append("| %s | %s | %s | %s | %s |" % (e["code"], e["kind"], e["lane"],
-                                                   e["text"] if e["kind"] == "Action" else "(không ghi chữ)" if e["kind"] == "Decision Node" else "",
+                                                   e["text"],
                                                    e["src"]))
     out += ["", "## 3. Control flow", "", "| Từ | Tới | Guard | Nguồn trong đặc tả |", "|---|---|---|---|"]
     for a, b, g, src in flows:
@@ -211,7 +248,7 @@ def write_md(uc, lanes, elems, flows):
     if not uc["alts"] and not uc["exc_alt"]:
         out.append("| | Không có | |")
     out += ["", "## 5. Câu hỏi còn mở", "",
-            "- Guard của nhánh đi tiếp ghi \"Ngược lại\" (sinh tự động), khác UC-13 dùng mệnh đề phủ định viết tay. Chờ người dùng chọn một cách cho mọi sơ đồ.",
+            "- Nút quyết định ghi điều kiện của ngoại lệ dạng câu hỏi; nhánh ngoại lệ ghi true, nhánh đi tiếp ghi false (AD-03, chốt 17/11/2026).",
             "- Action bỏ phần ví dụ \"(vd …)\" và mã dẫn chiếu trong ngoặc của đặc tả để sơ đồ gọn và đúng WR-51.", "",
             "## 6. Kết quả rà ảnh", "", "Xem `design/review/2026-11-16-kiem-tra-so-do.md`.", ""]
     path.write_text("\n".join(out), encoding="utf-8")
