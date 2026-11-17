@@ -1,0 +1,243 @@
+# Graph Report - project  (2026-11-17)
+
+## Corpus Check
+- 1 files · ~0 words
+- Verdict: corpus is large enough that graph structure adds value.
+
+## Summary
+- 835 nodes · 1937 edges · 34 communities (30 shown, 4 thin omitted)
+- Extraction: 91% EXTRACTED · 9% INFERRED · 0% AMBIGUOUS · INFERRED: 171 edges (avg confidence: 0.85)
+- Token cost: 0 input · 0 output
+
+## Community Hubs (Navigation)
+- Script sơ đồ Use Case
+- ADR và quyết định
+- Activity: làn và script
+- Đặc tả 26 UC
+- Skill và agent Claude
+- Khái niệm miền (Activity)
+- Thuật ngữ và entity
+- Script báo cáo Word
+- Lược đồ CSDL (schema.sql)
+- Quy tắc vẽ Activity
+- Phạm vi giai đoạn 2
+- Admin và module nghiệp vụ
+- Vai trò giai đoạn 2
+- Lỗi vẽ Use Case
+- Câu hỏi nghiệp vụ Q-xx
+- Kết luận và tác nhân
+- Khung và quy tắc viết UC
+- NFR và bộ hẹn giờ
+- Kịch bản research gốc
+- Vòng đời hợp đồng
+- Rà soát điểm mù
+- Kịch bản văn xuôi
+- Tác nhân và dàn ý báo cáo
+- Sơ đồ Use Case tổng quát
+- Trạng thái hợp tác
+- Ca ăn và đặt món
+- Kỹ thuật thu thập yêu cầu
+- Phiên bản bảng giá
+- Rà soát đặc tả UC
+- Tìm kiếm và xác minh NCC
+- Lệnh Visual Paradigm
+- Đối chiếu mã UC cũ
+- Luồng nghiệp vụ tổng thể
+- API (chưa điền)
+
+## God Nodes (most connected - your core abstractions)
+1. `Đặc tả Use Case giai đoạn 1 (uc-specs.md)` - 79 edges
+2. `Bảng thuật ngữ (glossary.md)` - 47 edges
+3. `Danh sách Use Case` - 46 edges
+4. `Quy tắc vẽ Activity Diagram` - 34 edges
+5. `Danh sách 26 UC xương sống giai đoạn 1` - 29 edges
+6. `Kịch bản nghiệp vụ hệ thống (scenario.md, bản chuẩn giai đoạn 1)` - 27 edges
+7. `UC-03 Đăng nhập` - 27 edges
+8. `Phạm vi giai đoạn 1 (26 UC)` - 26 edges
+9. `Kịch bản nghiệp vụ giai đoạn 2 (scenario-phase2.md)` - 24 edges
+10. `Phạm vi giai đoạn 2 (16 UC)` - 22 edges
+
+## Surprising Connections (you probably didn't know these)
+- `Ngân hàng câu hỏi (question-bank.md)` --implements--> `Kỹ thuật 5W+1H`  [INFERRED]
+  analysis/question-bank.md → analysis/references/Tài liệu kỹ thuật thu thập yêu cầu.pdf
+- `Ngân hàng câu hỏi (question-bank.md)` --implements--> `Xây dựng ngân hàng câu hỏi`  [INFERRED]
+  analysis/question-bank.md → analysis/references/Tài liệu kỹ thuật thu thập yêu cầu.pdf
+- `Quy ước Diagram (ADR-002, ADR-005, Visual Paradigm)` --rationale_for--> `Quy tắc vẽ Sequence Diagram (SD-xx, SK-xx)`  [INFERRED]
+  CLAUDE.md → design/sequence/drawing-rules.md
+- `UC-40 Danh sách phát suất và nhận suất` --shares_data_with--> `Danh sách phát suất (PickupList)`  [INFERRED]
+  analysis/use-cases.md → analysis/glossary.md
+- `NCC Bếp (SUPPLIER_KITCHEN)` --conceptually_related_to--> `Phạm vi giai đoạn 2 (16 UC)`  [INFERRED]
+  analysis/actors.md → analysis/use-cases.md
+
+## Import Cycles
+- None detected.
+
+## Hyperedges (group relationships)
+- **Quy trình vẽ Activity: đặc tả, bảng truy vết, script, project VP** — design_activity_drawing_rules_uc_specs_source, design_activity_uc_01_dang_ky_tai_khoan_doanh_nghiep_gen_trace_from_specs, design_activity_drawing_rules_ad_23_traceability_table, design_activity_drawing_rules_ad_29_gen_vp_activity, design_activity_drawing_rules_activity_vpp [EXTRACTED 1.00]
+- **Pipeline sinh Class/ERD từ domain_model.py và kiểm tra tự động** — design_class_diagram_domain_model_py, design_class_diagram_gen_vp_class, design_database_erd_gen_erd, design_database_erd_schema_sql, design_review_2026_11_16_kiem_tra_so_do_check_diagrams_py [EXTRACTED 1.00]
+- **Chuỗi cơ cấu suất: gói, bảng giá, thực đơn phục vụ, thực đơn tuần** — analysis_scenario_meal_package, analysis_scenario_meal_structure, analysis_scenario_price_list_version, analysis_scenario_service_menu, analysis_scenario_weekly_menu, analysis_scenario_line_identity [EXTRACTED 1.00]
+- **Cơ cấu suất: gói suất, cơ cấu phần, yêu cầu nhóm món, cơ cấu món** — analysis_glossary_term_meal_package, analysis_glossary_term_portion, analysis_glossary_term_portion_dish_group, analysis_glossary_term_portion_item, analysis_glossary_term_dish_structure_item, analysis_glossary_term_dish_category [EXTRACTED 1.00]
+- **Luồng đặt món → chốt đơn → giao nhận → bảng kê → thu tiền** — analysis_scenario_meal_order, analysis_scenario_order_closing, analysis_scenario_delivery, analysis_scenario_statement, analysis_scenario_payment_record [EXTRACTED 1.00]
+- **Phase 1 scope narrowing** — docs_decisions_003_moscow_development_scope_adr_003, docs_decisions_006_pham_vi_giai_doan_1_adr_006, docs_decisions_006_pham_vi_giai_doan_1_phase2_16_uc, docs_decisions_006_pham_vi_giai_doan_1_uc_42, docs_decisions_003_moscow_development_scope_moscow [EXTRACTED 1.00]
+- **Các mục rà soát dẫn tới Q-77 phiên bản bảng giá** — analysis_review_2026_11_12_blind_spot_review_r_36, analysis_review_2026_11_12_blind_spot_review_r_37, analysis_review_2026_11_12_blind_spot_review_r_38, analysis_review_2026_11_12_blind_spot_review_r_40, analysis_scenario_q_77 [EXTRACTED 1.00]
+- **Tác vụ theo lịch của Bộ hẹn giờ (chốt đơn, lập bảng kê, chuyển trạng thái hợp đồng)** — analysis_uc_uc_specs_timer_actor, analysis_uc_uc_specs_uc_34, analysis_uc_uc_specs_uc_22, analysis_uc_uc_specs_uc_21, analysis_uc_uc_specs_uc_17 [EXTRACTED 1.00]
+- **Quy trình phiên làm việc: start, elicit, handoff** — _claude_skills_start_skill_start_skill, _claude_skills_elicit_skill_elicit_skill, _claude_skills_handoff_skill_handoff_skill, claude_workflow_rules [EXTRACTED 1.00]
+- **Các activity do Bộ hẹn giờ kích hoạt** — design_activity_uc_21_ket_thuc_hop_dong_het_han_cham_dut, design_activity_uc_22_doi_soat_bang_ke_va_ghi_nhan_thanh_toan, design_activity_uc_34_chot_don, activity_lane_bộ_hẹn_giờ [EXTRACTED 1.00]
+- **Lỗi quan hệ và chiều mũi tên Use Case** — analysis_references_common_mistakes_draw_usecase_diagrams_include_direction, analysis_references_common_mistakes_draw_usecase_diagrams_extend_direction, analysis_references_common_mistakes_draw_usecase_diagrams_association_between_ucs, analysis_references_common_mistakes_draw_usecase_diagrams_child_uc_to_actor [EXTRACTED 1.00]
+- **Bộ quy tắc vẽ theo Visual Paradigm (Class, ERD, Sequence) do vp-rules-researcher soạn** — design_class_drawing_rules_class_drawing_rules, design_database_drawing_rules_erd_drawing_rules, design_sequence_drawing_rules_sequence_drawing_rules, _claude_agents_vp_rules_researcher_vp_rules_researcher [EXTRACTED 1.00]
+- **Bộ quy tắc viết WR-01 đến WR-53 và KT-01 đến KT-07** — analysis_uc_writing_rules_format_rules, analysis_uc_writing_rules_content_quality_rules, analysis_uc_writing_rules_style_rules, analysis_uc_writing_rules_structure_rules, analysis_uc_writing_rules_data_table_rules, analysis_uc_writing_rules_kt_checklist, analysis_uc_writing_rules_report_rules [EXTRACTED 1.00]
+- **Luồng hợp tác: lời mời, bảng giá, hợp đồng (UC-13, 14, 16, 17, 18, 19)** — design_activity_uc_13_gui_loi_moi_hop_tac, design_activity_uc_14_phan_hoi_loi_moi_hop_tac, design_activity_uc_16_lap_va_gui_bang_gia, design_activity_uc_17_xac_nhan_bang_gia, design_activity_uc_18_tao_va_gui_hop_dong, design_activity_uc_19_xac_nhan_hop_dong [INFERRED 0.85]
+- **Đăng ký, xác minh và hồ sơ công khai NCC** — design_activity_uc_02_dang_ky_tai_khoan_nha_cung_cap, design_activity_uc_06_xac_minh_tai_khoan_nha_cung_cap, design_activity_uc_11_quan_ly_ho_so_cong_khai_nha_cung_cap, design_activity_uc_12_tim_kiem_va_xem_ho_so_nha_cung_cap [INFERRED 0.85]
+- **Diagram tooling decisions chain** — docs_decisions_002_visual_paradigm_diagrams_adr_002, docs_decisions_005_plantuml_use_case_activity_adr_005, docs_decisions_005_plantuml_use_case_activity_gen_vp_activity, docs_progress_vp_rules_researcher, docs_progress_check_diagrams [INFERRED 0.85]
+- **Chuỗi thiết lập thực đơn (gói suất, ca, thực đơn phục vụ, thực đơn tuần)** — uc_28_use_case, uc_26_use_case, uc_27_use_case, uc_29_use_case [INFERRED 0.85]
+- **Vòng đời đơn: đặt, chốt, giao, nhận, thanh toán** — uc_32_use_case, uc_34_use_case, uc_37_use_case, uc_38_use_case, uc_22_use_case [INFERRED 0.85]
+- **Chuỗi đặt món, đơn hàng, bảng kê, thanh toán** — analysis_glossary_term_meal_registration, analysis_glossary_term_order, analysis_glossary_term_statement, analysis_glossary_term_payment, analysis_glossary_term_billing_period [INFERRED 0.85]
+- **Kiểm soát giờ và đồng thời khi đặt món và chốt đơn** — analysis_nfr_nfr_03, analysis_nfr_nfr_06, analysis_nfr_nfr_07, analysis_nfr_nfr_08, analysis_use_cases_uc_34 [INFERRED 0.85]
+- **Chuỗi dữ liệu gói suất, bảng giá, thực đơn, đặt món, đơn hàng, bảng kê** — analysis_uc_uc_specs_meal_package_structure, analysis_uc_uc_specs_price_list_versioning, analysis_uc_uc_specs_serving_menu, analysis_uc_uc_specs_weekly_menu, analysis_uc_uc_specs_meal_booking, analysis_uc_uc_specs_order_lifecycle, analysis_uc_uc_specs_billing_statement [INFERRED 0.85]
+- **Report generation pipeline** — docs_progress_uc_specs, docs_progress_build_uc_section, analysis_report_tools_insert_uc_diagram, docs_progress_writing_rules_wr, docs_progress_report_format_standard [INFERRED 0.85]
+- **Lỗi xác định actor** — analysis_references_common_mistakes_draw_usecase_diagrams_job_title_vs_actor, analysis_references_common_mistakes_draw_usecase_diagrams_indirect_actor, analysis_references_common_mistakes_draw_usecase_diagrams_internal_component_actor [INFERRED 0.85]
+
+## Communities (34 total, 4 thin omitted)
+
+### Community 0 - "Script sơ đồ Use Case"
+Cohesion: 0.05
+Nodes (42): actor_geom(), draw_actor(), _greedy_wrap(), load_relations(), load_use_cases(), main(), gen_vertical(), open_arrow() (+34 more)
+
+### Community 1 - "ADR và quyết định"
+Cohesion: 0.05
+Nodes (64): ADR template structure, ADR template, ADR-001 Multi-tenant SaaS, Tenant data isolation (filter by tenant column), ADR-002 Visual Paradigm diagrams, VP project files split per module (design/vp/), ADR-003 MoSCoW development scope, MoSCoW priority (Must/Should/Could) (+56 more)
+
+### Community 2 - "Activity: làn và script"
+Cohesion: 0.08
+Nodes (56): Làn ADMIN DOANH NGHIỆP, Làn BỘ HẸN GIỜ, Làn NGƯỜI DÙNG, Làn NHÀ CUNG CẤP, Làn NHÂN VIÊN DOANH NGHIỆP, Làn QUẢN TRỊ NỀN TẢNG, Quy tắc vẽ Activity Diagram, AD-19 Mỗi bước luồng chính là một action (+48 more)
+
+### Community 3 - "Đặc tả 26 UC"
+Cohesion: 0.13
+Nodes (55): Đặc tả Use Case giai đoạn 1 (uc-specs.md), Giả định đã duyệt G-01 đến G-28, Danh sách 26 UC xương sống giai đoạn 1, Bảng kê (UNPAID, PARTIALLY_PAID, PAID, cờ OVERDUE), Vòng đời hợp đồng (DRAFT, SENT, REJECTED, CANCELLED, CONFIRMED, ACTIVE, TERMINATING, EXPIRED, TERMINATED), Hợp đồng Phần A (dữ liệu cấu trúc) và Phần B (điều khoản văn bản), Phiếu giao nhận, Ngân hàng món và danh mục nhóm món (+47 more)
+
+### Community 4 - "Skill và agent Claude"
+Cohesion: 0.05
+Nodes (42): Agent vp-rules-researcher, .claude/CLAUDE.md graphify skill pointer, Kỹ thuật 5W+1H, 4 loại yêu cầu: Business, Stakeholder, Solution, Transition, Skill /elicit (thu thập yêu cầu 5W+1H), Skill /handoff (kết thúc phiên), Skill /start (nạp context đầu phiên), Thuật ngữ cốt lõi (ngân hàng món, cơ cấu suất, bảng giá, hợp đồng...) (+34 more)
+
+### Community 5 - "Khái niệm miền (Activity)"
+Cohesion: 0.06
+Nodes (54): Thông báo chấm dứt hợp đồng (đơn phương / thỏa thuận), Phiếu giao nhận, Ngân hàng món ăn, Nhóm món, Khóa doanh nghiệp, Lượt đặt món, Đơn hàng (REGULAR), Gói suất (+46 more)
+
+### Community 6 - "Thuật ngữ và entity"
+Cohesion: 0.07
+Nodes (47): Bảng thuật ngữ (glossary.md), Kỳ thanh toán (BillingPeriod), Yêu cầu kết nối (ConnectionRequest), Hợp đồng (Contract), Phụ lục hợp đồng (ContractAppendix), Mẫu hợp đồng (ContractTemplate), Giao nhận (Delivery), Địa chỉ giao hàng (DeliveryAddress) (+39 more)
+
+### Community 7 - "Script báo cáo Word"
+Cohesion: 0.12
+Nodes (26): abbreviation_page(), build_section(), cell(), clean(), ensure_numbering(), full_name(), label(), lines_of() (+18 more)
+
+### Community 8 - "Lược đồ CSDL (schema.sql)"
+Cohesion: 0.13
+Nodes (39): company, contract, contract_scope, contract_template, default_dish, delivery_address, dish, dish_category (+31 more)
+
+### Community 9 - "Quy tắc vẽ Activity"
+Cohesion: 0.31
+Nodes (29): Khung file mô tả Activity (_template), Project VP design/vp/activity.vpp và activity.xml, AD-22 Luồng thay thế không vẽ, AD-23 Bảng truy vết phần tử sơ đồ, AD-29 Script gen_vp_activity.py sinh XML và ảnh qua VP, Danh sách cấm AD-24 đến AD-28, vp.sh gọi dòng lệnh Visual Paradigm (ImportXML, ExportDiagramImage), UC-01 Đăng ký tài khoản doanh nghiệp (Activity) (+21 more)
+
+### Community 10 - "Phạm vi giai đoạn 2"
+Cohesion: 0.10
+Nodes (26): R-89 NCC bị vô hiệu hóa vẫn phải giao đơn đã chốt, Tài khoản nhân viên doanh nghiệp (bắt buộc email, kích hoạt lại), Nhiều Admin doanh nghiệp, luôn còn ít nhất 1 Admin, Đơn hàng REGULAR / SUPPLEMENTARY, Bảng trạng thái đơn hàng duy nhất, Chép thực đơn tuần sang khách hàng khác (Q-38), Mẫu hợp đồng riêng của NCC, Các mục rà soát điểm mù chuyển giai đoạn 2 (+18 more)
+
+### Community 11 - "Admin và module nghiệp vụ"
+Cohesion: 0.19
+Nodes (24): Admin doanh nghiệp (COMPANY_ADMIN), NCC (Admin NCC) (SUPPLIER_ADMIN), UC-13 «extend» UC-12, Module contract, Module menu, Module payment, Module supplier, Phạm vi giai đoạn 1 (26 UC) (+16 more)
+
+### Community 12 - "Vai trò giai đoạn 2"
+Cohesion: 0.23
+Nodes (24): Nhân viên quầy phát suất, Trưởng bộ phận (COMPANY_DEPT_LEAD), NCC Quản lý (SUPPLIER_MANAGER), Hướng phát triển (giai đoạn 2), Danh sách Use Case, Module order, Module report, Phạm vi giai đoạn 2 (16 UC) (+16 more)
+
+### Community 13 - "Lỗi vẽ Use Case"
+Cohesion: 0.11
+Nodes (5): Lỗi thường gặp khi vẽ Use Case, Bridging the Gap: 7 use case writing mistakes, Modern Analyst: Top 10 mistakes in Use Case Modelling, t4tutorials: Common mistakes of use case diagrams, Boundary: Hệ thống quản lý suất ăn doanh nghiệp
+
+### Community 14 - "Câu hỏi nghiệp vụ Q-xx"
+Cohesion: 0.14
+Nodes (8): R-25 Nhóm có lựa chọn và cấu trúc dòng đơn, R-44 Hợp đồng kế tiếp không gián đoạn, R-64 Tác vụ mở ca đặt cờ OPENED, Bảng câu hỏi nghiệp vụ Q-01 → Q-82, Trang tài khoản cá nhân và danh sách thông báo, Chép khung từ hợp đồng cũ, Tự cập nhật cơ cấu tuần đã khởi tạo khi xác nhận phiên bản mới, Hợp đồng kế tiếp, thời hạn không giao nhau
+
+### Community 15 - "Kết luận và tác nhân"
+Cohesion: 0.17
+Nodes (17): Khách (GUEST), Quản trị nền tảng (PLATFORM_ADMIN), Chương 5 Kết luận (conclusion.md), Ngoài phạm vi (VAT, thanh toán trực tuyến, chữ ký số...), Hạn chế do phạm vi giai đoạn 1, Doanh nghiệp (Company), NFR-14 Khóa lạc quan chuyển trạng thái, Chương 5 Kết luận (+9 more)
+
+### Community 16 - "Khung và quy tắc viết UC"
+Cohesion: 0.16
+Nodes (5): Khung đặc tả một UC (_template.md), Bảng thông tin UC (Mã, Module, Actor, Phụ trách, Trạng thái, Liên quan), Bảng đặc tả use case hai cột (Basic, Alternative, Exception flows), Phần Bổ sung chỉ trong file làm việc (FR, Dữ liệu, Câu hỏi còn mở), Quy tắc viết tài liệu và đặc tả Use Case (writing-rules.md)
+
+### Community 17 - "NFR và bộ hẹn giờ"
+Cohesion: 0.17
+Nodes (16): Bộ hẹn giờ (system), Chốt đơn (OrderClosing), Yêu cầu phi chức năng (nfr.md), NFR-01 Bảo mật phân quyền, phiên 30 phút, NFR-02 Đơn đã chốt giữ đơn giá, NFR-03 Thời gian khóa đặt món và tạo bảng kê, NFR-04 Hiệu năng, NFR-05 Khả dụng 06:00-22:00 (+8 more)
+
+### Community 18 - "Kịch bản research gốc"
+Cohesion: 0.15
+Nodes (14): Mô hình tham khảo CaterSoft (điểm dự trù, cơ cấu phần, cơ cấu món), Câu hỏi làm rõ: hồ sơ NCC, nội dung hợp đồng, thanh toán theo kỳ, Nội dung cần có trong hợp đồng DN – NCC, Kịch bản đặc tả hệ thống (bản research gốc), Kịch bản doanh nghiệp: mời hợp tác, bảng giá, hợp đồng, đặt món, thanh toán, Trường hồ sơ NCC công khai tham khảo, Kịch bản NCC quản lý món: ngân hàng món, khung suất, thực đơn tuần, R-24 Khóa ổn định cho phần, nhóm món, slot (+6 more)
+
+### Community 19 - "Vòng đời hợp đồng"
+Cohesion: 0.14
+Nodes (13): Hủy hợp đồng chưa có hiệu lực theo thỏa thuận, Hợp đồng (Phần A dữ liệu, Phần B điều khoản), Bảng trạng thái hợp đồng duy nhất, Mẫu hợp đồng mặc định của nền tảng, Hết hạn, chấm dứt thỏa thuận hoặc đơn phương, Địa chỉ giao hàng thuộc hợp đồng, Bảng kê cuối và bảng kê bổ sung nhãn Trễ, Chấm dứt đơn phương ngày 31/03/2027 (+5 more)
+
+### Community 20 - "Rà soát điểm mù"
+Cohesion: 0.21
+Nodes (11): Rà soát điểm mù nghiệp vụ trước khi code (R-01 → R-134), R-131 Bảng sự kiện và vai trò nhận thông báo, R-132 Hàng đợi thông báo (outbox) chống gửi trùng, R-42 Chuyển trạng thái đồng thời (khóa lạc quan, NFR-14), R-70 Khóa ngày–ca giữa đặt món và chốt đơn, R-76 Số giao do tài xế ghi khi Đã giao, Giao nhận: Xuất giao, Đã giao, xác nhận nhận hàng, Kịch bản nghiệp vụ hệ thống (scenario.md, bản chuẩn giai đoạn 1) (+3 more)
+
+### Community 21 - "Kịch bản văn xuôi"
+Cohesion: 0.15
+Nodes (11): S-02 Chuyển giá mẫu từ UC-28 sang UC-16, Gói suất (cơ cấu suất + đơn giá), mã gói cố định, Kịch bản vận hành hệ thống, bản văn xuôi, Tham gia nền tảng: chị Lan và anh Tâm đăng ký, Thực đơn tuần, đặt món, chốt đơn, giao nhận, bảng kê, Hướng mở rộng giai đoạn 2, Báo giá, thương lượng phiên bản 2 và hợp đồng HĐ-2026-0015, Nhiều bếp của một NCC, hợp đồng chọn bếp phục vụ (+3 more)
+
+### Community 22 - "Tác nhân và dàn ý báo cáo"
+Cohesion: 0.18
+Nodes (11): Nhân viên doanh nghiệp (EMPLOYEE), Tác nhân (actors.md), NCC Bếp (SUPPLIER_KITCHEN), Danh mục chữ viết tắt, Dàn ý báo cáo nộp, 1.4 Đối tượng sử dụng, 3.1 Khảo sát nghiệp vụ, 3.2.2 Yêu cầu phi chức năng (+3 more)
+
+### Community 23 - "Sơ đồ Use Case tổng quát"
+Cohesion: 0.27
+Nodes (10): NCC Giao hàng (SUPPLIER_DELIVERY), 3.3.1 Sơ đồ Use Case tổng quát, Các lỗi đã tránh khi vẽ sơ đồ Use Case, Sơ đồ Use Case mô tả bằng chữ, gen_uc_overview.py (bản sinh tham khảo, ngừng cập nhật), Quan hệ UC đã xét nhưng không thêm, Chênh lệch sơ đồ VP và 26 UC giai đoạn 1, Sơ đồ UC tổng quát Visual Paradigm (UC-00-tong-quat-vp.png) (+2 more)
+
+### Community 24 - "Trạng thái hợp tác"
+Cohesion: 0.25
+Nodes (6): Trạng thái doanh nghiệp ACTIVE / DISABLED và khóa doanh nghiệp, Lời mời hợp tác (SENT / VIEWED / ACCEPTED / DECLINED / CANCELLED), Quan hệ hợp tác ACTIVE / ENDED, Khóa doanh nghiệp đang có hợp đồng, NCC mời doanh nghiệp kết nối (UC-15), kết nối hai chiều, Phiên đăng nhập 30 phút, đổi quyền có hiệu lực ngay
+
+### Community 25 - "Ca ăn và đặt món"
+Cohesion: 0.25
+Nodes (7): Món mặc định của cơ cấu món, Lượt đặt món của nhân viên (PLACED … NOT_PICKED_UP), Ca ăn (giờ mở, đóng, giao), Khung thực đơn theo hợp đồng, Phát suất tại nhà ăn bằng mã QR (UC-40), Số lượng chọn n (1 ≤ n ≤ k) cho mọi nhóm món, Thực đơn tuần (DRAFT / PUBLISHED), tuần ISO 8601
+
+### Community 26 - "Kỹ thuật thu thập yêu cầu"
+Cohesion: 0.33
+Nodes (7): Ngân hàng câu hỏi (question-bank.md), Kỹ thuật 5W+1H, Thách thức thường gặp khi thu thập yêu cầu, Tài liệu kỹ thuật đặt câu hỏi thu thập yêu cầu, Kỹ thuật thu thập yêu cầu hiệu quả (chuẩn bị, thu thập, Prototyping, JAD, Gap Analysis), Xây dựng ngân hàng câu hỏi, Các loại yêu cầu (Business, Stakeholder, Solution, Transition)
+
+### Community 27 - "Phiên bản bảng giá"
+Cohesion: 0.43
+Nodes (5): 8 mục mức Cao nên quyết trước, R-36 Nhiều phiên bản CONFIRMED lệch thứ tự, R-37 Phiên bản mới bỏ gói đang gắn thực đơn phục vụ, R-38 Thực đơn phục vụ lưu mã gói, R-40 Cập nhật cơ cấu ngay khi doanh nghiệp xác nhận
+
+### Community 28 - "Rà soát đặc tả UC"
+Cohesion: 0.38
+Nodes (7): Liên kết UC với các mục R của bản rà soát điểm mù, Rà soát bản nháp đặc tả 23 UC xương sống (S-01 → S-20), S-01 Gom bảng kê mâu thuẫn chu kỳ Ngày (UC-22), S-04 Bỏ Bộ hẹn giờ khỏi dòng Actor, S-05 Tên UC theo sơ đồ tổng quát, S-08 Tách luồng UC-22 theo mục tiêu, Bảng đối chiếu tên UC bản nháp và sơ đồ
+
+### Community 29 - "Tìm kiếm và xác minh NCC"
+Cohesion: 0.50
+Nodes (3): Tìm kiếm NCC với bộ lọc và tìm theo tên, Trạng thái tài khoản NCC (PENDING_VERIFICATION … DISABLED), Lần gửi xác minh NCC (SUBMITTED / NEEDS_INFO / RESUBMITTED)
+
+## Knowledge Gaps
+- **80 isolated node(s):** `scenario.md 15 stages with sample data`, `Q-57 ai vận hành quầy phát suất`, `Pending reviews: report 3.3, Q-76..Q-82, Activity/Class/ERD`, `Giai đoạn 1 Đặc tả yêu cầu (đang làm)`, `Q-01 đến Q-82 tracking (81/82 chốt, Q-57 sang giai đoạn 2)` (+75 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 132 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **4 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+
+## Suggested Questions
+_Questions this graph is uniquely positioned to answer:_
+
+- **Why does `Đặc tả Use Case giai đoạn 1 (uc-specs.md)` connect `Đặc tả 26 UC` to `Khung và quy tắc viết UC`, `Activity: làn và script`?**
+  _High betweenness centrality (0.085) - this node is a cross-community bridge._
+- **What connects `scenario.md 15 stages with sample data`, `Q-57 ai vận hành quầy phát suất`, `Pending reviews: report 3.3, Q-76..Q-82, Activity/Class/ERD` to the rest of the system?**
+  _80 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **Should `Script sơ đồ Use Case` be split into smaller, more focused modules?**
+  _Cohesion score 0.053554040895813046 - nodes in this community are weakly interconnected._
+- **Why does `Nhật ký tiến độ` connect `ADR và quyết định` to `Script báo cáo Word`?**
+  _High betweenness centrality (0.050) - this node is a cross-community bridge._
+- **Should `ADR và quyết định` be split into smaller, more focused modules?**
+  _Cohesion score 0.05217391304347826 - nodes in this community are weakly interconnected._
+- **Why does `Quy tắc vẽ Activity Diagram` connect `Activity: làn và script` to `Quy tắc vẽ Activity`?**
+  _High betweenness centrality (0.046) - this node is a cross-community bridge._
+- **Should `Activity: làn và script` be split into smaller, more focused modules?**
+  _Cohesion score 0.08484848484848485 - nodes in this community are weakly interconnected._

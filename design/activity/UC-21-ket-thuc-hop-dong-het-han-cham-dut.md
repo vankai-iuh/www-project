@@ -85,7 +85,7 @@ Vẽ lại: `python3 design/activity/tools/gen_vp_activity.py UC-21`.
 | 6a.2 | Hệ thống đóng thông báo chấm dứt, chuyển hợp đồng về `ACTIVE`, bỏ cảnh báo và thông báo cho bên còn lại (Q-32). Kết thúc use case. | Không vẽ |
 | 1a.1 | Bộ hẹn giờ kích hoạt lúc 00:00 hằng ngày. | Không vẽ |
 | 1a.2 | Với hợp đồng `ACTIVE` còn đúng 30 ngày tới ngày kết thúc, hệ thống gửi email nhắc hai bên. Với hợp đồng `ACTIVE` đã qua ngày kết thúc (vd 00:00 ngày 12/10/2027 với hợp đồng kết thúc 11/10/2027), hệ thống chuyển sang `EXPIRED` và thông báo cho hai bên; bảng kê cuối được tạo theo lịch của UC-22. Kết thúc use case. | Không vẽ |
-| 1b.1 | Admin doanh nghiệp hoặc NCC mở hợp đồng `CONFIRMED`, chọn "Đề xuất hủy hợp đồng" và nhập lý do (vd "Ghi nhầm địa chỉ giao là xưởng 1 thay vì xưởng 2"). | Không vẽ |
+| 1b.1 | Admin doanh nghiệp hoặc NCC mở hợp đồng `CONFIRMED`, chọn "Đề xuất hủy hợp đồng" và nhập lý do (vd "Ghi nhầm địa chỉ giao là tầng 6 thay vì tầng 8"). | Không vẽ |
 | 1b.2 | Hệ thống lưu đề xuất hủy và gửi thông báo cho bên còn lại. | Không vẽ |
 | 1b.3 | Bên còn lại mở đề xuất và bấm "Xác nhận hủy". | Không vẽ |
 | 1b.4 | Hệ thống chuyển hợp đồng sang `CANCELLED`; khung và thực đơn tuần của hợp đồng không còn dùng; lượt đặt chưa chốt bị hủy và nhân viên nhận thông báo; hệ thống thông báo cho hai bên. Kết thúc use case. | Không vẽ |

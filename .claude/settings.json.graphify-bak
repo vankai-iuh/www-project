@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "WebSearch",
+      "WebFetch(domain:www.visual-paradigm.com)",
+      "WebFetch(domain:visual-paradigm.com)",
+      "WebFetch(domain:circle.visual-paradigm.com)"
+    ]
+  },
+  "enabledPlugins": {
+    "ponytail@ponytail": true
+  }
+}
