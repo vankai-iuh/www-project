@@ -23,6 +23,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build_uc_section import heading, para, resolve_styles, run  # noqa: E402
+from xml.sax.saxutils import escape  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[3]
 IMAGE = ROOT / "analysis" / "use-case-diagrams" / "UC-00-tong-quat-vp.png"
@@ -61,26 +62,28 @@ def heading_para(doc, text, style="Heading3"):
     return heading(doc, ">%s<" % text, style)
 
 
-def image_para(src_w, src_h):
-    h_cm = min(IMG_MAX_H_CM, IMG_MAX_W_CM * src_h / src_w)
+def image_para(src_w, src_h, rel_id=REL_ID, doc_pr_id=DOC_PR_ID, name="uc_overview.png", title="UC overview", caption=CAPTION,
+               max_w_cm=IMG_MAX_W_CM, max_h_cm=IMG_MAX_H_CM):
+    """Đoạn ảnh căn giữa, giữ tỉ lệ, vừa khung max_w_cm x max_h_cm; giữ cùng trang với đoạn sau."""
+    h_cm = min(max_h_cm, max_w_cm * src_h / src_w)
     cy = int(h_cm * EMU_PER_CM)
     cx = int(cy * src_w / src_h)
     drawing = (
         '<w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0">'
         '<wp:extent cx="%(cx)d" cy="%(cy)d"/><wp:effectExtent l="0" t="0" r="0" b="0"/>'
-        '<wp:docPr id="%(id)d" name="UC overview" descr="%(caption)s"/>'
+        '<wp:docPr id="%(id)d" name="%(title)s" descr="%(caption)s"/>'
         '<wp:cNvGraphicFramePr><a:graphicFrameLocks '
         'xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" noChangeAspect="1"/>'
         '</wp:cNvGraphicFramePr>'
         '<a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main">'
         '<a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">'
         '<pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">'
-        '<pic:nvPicPr><pic:cNvPr id="%(id)d" name="uc_overview.png"/><pic:cNvPicPr/></pic:nvPicPr>'
+        '<pic:nvPicPr><pic:cNvPr id="%(id)d" name="%(name)s"/><pic:cNvPicPr/></pic:nvPicPr>'
         '<pic:blipFill><a:blip r:embed="%(rel)s"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill>'
         '<pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="%(cx)d" cy="%(cy)d"/></a:xfrm>'
         '<a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr>'
         '</pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing>'
-    ) % dict(cx=cx, cy=cy, id=DOC_PR_ID, rel=REL_ID, caption=CAPTION)
+    ) % dict(cx=cx, cy=cy, id=doc_pr_id, rel=rel_id, name=name, title=title, caption=escape(caption, {'"': "&quot;"}))
     return ('<w:p><w:pPr><w:keepNext/><w:spacing w:before="120" w:after="0" w:line="240" '
             'w:lineRule="auto"/><w:ind w:firstLine="0"/><w:jc w:val="center"/></w:pPr>'
             '<w:r>%s</w:r></w:p>' % drawing)
