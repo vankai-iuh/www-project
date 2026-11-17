@@ -3,6 +3,27 @@
 > Mỗi lần thay đổi tài liệu hoặc code thì thêm **một mục ở đầu file**. File này là "ảnh chụp" tiến độ theo thời gian; trạng thái hiện tại xem `docs/STATUS.md`.
 > Mẫu: `## YYYY-MM-DD HH:MM — <người> — <tóm tắt>` · Nội dung · Mã liên quan · File · Tiến độ.
 
+## 2026-11-17, Mai Văn Khai và Claude: viết Chương 1 Tổng quan đề tài; script tìm đề mục bỏ qua mục lục
+
+- Nội dung: tạo `analysis/overview.md` làm nguồn Chương 1 theo bố cục mới 1.1 Giới thiệu đề tài, 1.2 Bối cảnh và lý do chọn đề tài, 1.3 Mục tiêu đề tài, 1.4 Đối tượng sử dụng, 1.5 Phạm vi đề tài (a. chức năng, b. kỹ thuật để "//" chờ chốt công nghệ, c. giới hạn), 1.6 Ý nghĩa và kết quả dự kiến (đổi tên từ "Ý nghĩa thực tiễn"). Viết theo lưu ý của nhóm: đoạn văn có liên kết, vấn đề trước giải pháp, mục tiêu cụ thể, không liệt kê tính năng không triển khai. `build_uc_section.py` sinh toàn bộ vùng giữa CHƯƠNG 1 và CHƯƠNG 2 từ file này. Chú thích NCC và SaaS chuyển lên Chương 1 (bỏ ở lời dẫn 3.2.1 và mục 3.1.1). Hàm `find_heading` dùng chung cho cả hai script: chỉ nhận đoạn có style đề mục, nên khi báo cáo có Mục lục script không dừng và không chèn nhầm (đã thử với mục lục giả lập). Báo cáo Word sinh lại.
+- Mã: ADR-001, ADR-004 (chờ chốt), ADR-006, WR-53
+- File: `analysis/overview.md` (mới), `analysis/report/tools/build_uc_section.py`, `analysis/report/tools/insert_uc_diagram.py`, `analysis/scenario-narrative.md`, `analysis/uc/writing-rules.md`, `analysis/report-outline.md`, `analysis/report/DacTaHeThong - Nhom 14.docx`, `docs/STATUS.md`, `docs/progress.md`
+- Tiến độ: Q-xx không đổi (81/82 đã chốt)
+
+## 2026-11-17, Mai Văn Khai và Claude: chuyển danh sách use case theo tác nhân vào báo cáo mục 3.2.1
+
+- Nội dung: lời dẫn và danh sách 26 use case theo tác nhân chính chuyển từ mục 3.3.2 sang mục 3.2.1 Yêu cầu chức năng, thay nội dung giữ chỗ cũ của 3.2.1. Đề mục "3.3.2. Danh sách Use Case theo Actor" bỏ; "3.3.3. Đặc tả chi tiết Use Case theo Actor" thành 3.3.2. `build_uc_section.py` thay nội dung dưới ba đề mục 3.1, 3.2.1, 3.3.2 bằng hàm chung `replace_body`, có kiểm tra đoạn tìm được đúng là đề mục (tránh khớp nhầm dòng mục lục); `insert_uc_diagram.py` lấy đề mục 3.3.2 mới làm mốc. Chạy lại hai script cho kết quả giống hệt. Báo cáo Word sinh lại.
+- Mã: không đổi nghiệp vụ
+- File: `analysis/report/tools/build_uc_section.py`, `analysis/report/tools/insert_uc_diagram.py`, `analysis/report/DacTaHeThong - Nhom 14.docx`, `analysis/report-outline.md`, `analysis/uc/writing-rules.md`, `CLAUDE.md`, `docs/STATUS.md`, `docs/progress.md`
+- Tiến độ: Q-xx không đổi (81/82 đã chốt)
+
+## 2026-11-17, Mai Văn Khai và Claude: rút gọn báo cáo mục 3.1 Khảo sát nghiệp vụ theo mục tiêu từng bước
+
+- Nội dung: viết lại mục 1 đến 14 của bản văn xuôi (nguồn của báo cáo 3.1). Mỗi mục là một đoạn tóm gọn các bước và quy tắc chính, bám theo kết quả cần đạt của bước đó (bản đầu có câu "Mục tiêu: …" ở mỗi mục, đã bỏ theo yêu cầu); bỏ chi tiết minh họa phụ (địa chỉ cụ thể, ví dụ món từng dòng, ngày thao tác trung gian). Độ dài mục 1 đến 14 giảm từ 3.537 xuống 2.627 từ. Số liệu mẫu và quy tắc nghiệp vụ giữ nguyên; chi tiết đầy đủ vẫn ở `analysis/scenario.md`. Báo cáo Word sinh lại.
+- Mã: UC-01 đến UC-38 (các UC giai đoạn 1 nêu trong kịch bản)
+- File: `analysis/scenario-narrative.md`, `analysis/report/DacTaHeThong - Nhom 14.docx`, `docs/progress.md`
+- Tiến độ: Q-xx không đổi (81/82 đã chốt)
+
 ## 2026-11-17, Mai Văn Khai và Claude: đổi bối cảnh doanh nghiệp mẫu sang văn phòng công nghệ dưới 100 nhân sự
 
 - Nội dung: doanh nghiệp A đổi thành Công ty TNHH Công nghệ An Phát (văn phòng tầng 8 tòa nhà Tân Thuận Tower, khoảng 80 nhân viên), phục vụ bữa trưa Thứ Hai đến Thứ Sáu, dự kiến từ 50 đến 70 suất mỗi ngày. Tính lại dữ liệu mẫu: đơn 26/10 gồm 60 suất (2.040.000đ), thực nhận 47 Suất thường và 12 Suất tăng cường (2.007.000đ); bảng kê tháng 10 gồm 5 ngày, 11.034.000đ. Năng lực NCC F từ 50 đến 1.500 suất, bộ lọc tìm kiếm từ 70 suất. Lý do chấm dứt mẫu: chuyển văn phòng ra ngoài khu vực giao. Giai đoạn 2: ví dụ đặt hộ, hủy đột xuất, phát suất, phiếu tổng hợp và bảng kê điều chỉnh viết lại cho văn phòng (thực tập sinh và nhân viên thời vụ chưa có email, tòa nhà mất điện). Quy tắc nghiệp vụ và Q-xx không đổi. Báo cáo Word sinh lại.

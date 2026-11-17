@@ -22,7 +22,7 @@ import zipfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from build_uc_section import para, run  # noqa: E402
+from build_uc_section import heading, para, resolve_styles, run  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[3]
 IMAGE = ROOT / "analysis" / "use-case-diagrams" / "UC-00-tong-quat-vp.png"
@@ -33,11 +33,11 @@ DOC_PR_ID = 990001
 
 H_33 = "3.3. Đặc tả Use Case"
 H_331 = "3.3.1. Sơ đồ Use Case tổng quát"
-H_332 = "3.3.2. Danh sách Use Case theo Actor"
+H_332 = "3.3.2. Đặc tả chi tiết Use Case theo Actor"
 CAPTION = "Hình 3.1. Sơ đồ Use Case tổng quát"
 LEAD = ("Sơ đồ biểu diễn các chức năng của nền tảng, gồm cả một số chức năng dự kiến cho "
         "giai đoạn phát triển sau. Phạm vi đặc tả chi tiết gồm 26 use case trình bày ở mục "
-        "3.3.2 và 3.3.3.")
+        "3.3.2.")
 
 EMU_PER_CM = 360000
 IMG_MAX_H_CM = 11.0          # vùng chữ trang ngang cao 16 cm, còn chỗ cho hai đề mục, đoạn dẫn, chú thích
@@ -56,11 +56,9 @@ def para_bounds(doc, pos):
     return start, end
 
 
-def heading_para(doc, text):
-    i = doc.find(">%s<" % text)
-    if i < 0:
-        sys.exit("Không tìm thấy đề mục: %s" % text)
-    return para_bounds(doc, i + 1)
+def heading_para(doc, text, style="Heading3"):
+    """Đoạn đề mục có đúng chữ text (bỏ qua dòng mục lục, xem build_uc_section.find_heading)."""
+    return heading(doc, ">%s<" % text, style)
 
 
 def image_para(src_w, src_h):
@@ -99,6 +97,7 @@ def main():
     part = {i.filename: d for i, d in items}
     doc = part["word/document.xml"].decode("utf-8")
     rels = part["word/_rels/document.xml.rels"].decode("utf-8")
+    resolve_styles(part["word/styles.xml"].decode("utf-8"))
 
     body_sect = re.findall(r"<w:sectPr>.*?</w:sectPr>", doc, re.S)[-1]
     portrait = body_sect
@@ -114,7 +113,7 @@ def main():
     doc = doc[:a] + para([run(LEAD)]) + image_para(*png_size(image)) + caption + doc[b:]
 
     # Ngắt section dọc ở đoạn ngay trước đề mục 3.3 (chỉ thêm một lần).
-    h, _ = heading_para(doc, H_33)
+    h, _ = heading_para(doc, H_33, "Heading2")
     p, q = para_bounds(doc, h - 1)
     prev = doc[p:q]
     if "<w:sectPr" not in prev:
