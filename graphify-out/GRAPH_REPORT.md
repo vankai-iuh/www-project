@@ -1,17 +1,17 @@
 # Graph Report - project  (2026-11-17)
 
 ## Corpus Check
-- 98 files · ~313,659 words
+- 101 files · ~319,282 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 11 file(s) not represented in the graph (top: (none) 6, .vpp 2, .xml 2)
 
 ## Summary
-- 974 nodes · 2077 edges · 45 communities (40 shown, 5 thin omitted)
-- Extraction: 92% EXTRACTED · 8% INFERRED · 0% AMBIGUOUS · INFERRED: 171 edges (avg confidence: 0.85)
+- 1008 nodes · 2156 edges · 45 communities (40 shown, 5 thin omitted)
+- Extraction: 92% EXTRACTED · 8% INFERRED · 0% AMBIGUOUS · INFERRED: 173 edges (avg confidence: 0.86)
 - Token cost: 1,117,819 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `1ee726ce`
+- Built from commit: `5bee1f55`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -51,7 +51,7 @@
 - Luồng nghiệp vụ tổng thể
 - API (chưa điền)
 - CHƯƠNG 1: GIỚI THIỆU ĐỀ TÀI
-- gen_vp_class.py
+- Tổng quan đề tài
 - 4. Kịch bản chi tiết
 - 4.1. GĐ1 – Tham gia nền tảng
 - 4.12. GĐ12 – Đối soát & thanh toán theo kỳ
@@ -75,16 +75,16 @@
 10. `Phạm vi giai đoạn 2 (16 UC)` - 22 edges
 
 ## Surprising Connections (you probably didn't know these)
+- `Đã làm` --references--> `find_heading()`  [INFERRED]
+  docs/handoff/2026-11-17-mai-van-khai-bao-cao-chuong-1-3-1.md → analysis/report/tools/build_uc_section.py
+- `Đã làm` --references--> `replace_body()`  [INFERRED]
+  docs/handoff/2026-11-17-mai-van-khai-bao-cao-chuong-1-3-1.md → analysis/report/tools/build_uc_section.py
 - `Ngân hàng câu hỏi (question-bank.md)` --implements--> `Kỹ thuật 5W+1H`  [INFERRED]
   analysis/question-bank.md → analysis/references/Tài liệu kỹ thuật thu thập yêu cầu.pdf
 - `Ngân hàng câu hỏi (question-bank.md)` --implements--> `Xây dựng ngân hàng câu hỏi`  [INFERRED]
   analysis/question-bank.md → analysis/references/Tài liệu kỹ thuật thu thập yêu cầu.pdf
 - `Quy ước Diagram (ADR-002, ADR-005, Visual Paradigm)` --rationale_for--> `Quy tắc vẽ Sequence Diagram (SD-xx, SK-xx)`  [INFERRED]
   CLAUDE.md → design/sequence/drawing-rules.md
-- `Hướng mở rộng giai đoạn 2` --conceptually_related_to--> `Kịch bản nghiệp vụ giai đoạn 2 (scenario-phase2.md)`  [INFERRED]
-  analysis/scenario-narrative.md → analysis/scenario-phase2.md
-- `UC-07 Gửi và xử lý yêu cầu hỗ trợ` --shares_data_with--> `Yêu cầu hỗ trợ (SupportTicket)`  [INFERRED]
-  analysis/use-cases.md → analysis/glossary.md
 
 ## Import Cycles
 - None detected.
@@ -117,16 +117,16 @@
 ## Communities (45 total, 5 thin omitted)
 
 ### Community 0 - "Script sơ đồ Use Case"
-Cohesion: 0.07
-Nodes (32): actor_geom(), draw_actor(), _greedy_wrap(), load_relations(), load_use_cases(), main(), gen_vertical(), open_arrow() (+24 more)
+Cohesion: 0.05
+Nodes (42): actor_geom(), draw_actor(), _greedy_wrap(), load_relations(), load_use_cases(), main(), gen_vertical(), open_arrow() (+34 more)
 
 ### Community 1 - "ADR và quyết định"
 Cohesion: 0.05
 Nodes (64): ADR template structure, ADR template, ADR-001 Multi-tenant SaaS, Tenant data isolation (filter by tenant column), ADR-002 Visual Paradigm diagrams, VP project files split per module (design/vp/), ADR-003 MoSCoW development scope, MoSCoW priority (Must/Should/Could) (+56 more)
 
 ### Community 2 - "Activity: làn và script"
-Cohesion: 0.10
-Nodes (50): Làn ADMIN DOANH NGHIỆP, Làn BỘ HẸN GIỜ, Làn NGƯỜI DÙNG, Làn NHÀ CUNG CẤP, Làn NHÂN VIÊN DOANH NGHIỆP, Làn QUẢN TRỊ NỀN TẢNG, Quy tắc vẽ Activity Diagram, AD-19 Mỗi bước luồng chính là một action (+42 more)
+Cohesion: 0.09
+Nodes (56): Làn ADMIN DOANH NGHIỆP, Làn BỘ HẸN GIỜ, Làn NGƯỜI DÙNG, Làn NHÀ CUNG CẤP, Làn NHÂN VIÊN DOANH NGHIỆP, Làn QUẢN TRỊ NỀN TẢNG, Quy tắc vẽ Activity Diagram, AD-19 Mỗi bước luồng chính là một action (+48 more)
 
 ### Community 3 - "Đặc tả 26 UC"
 Cohesion: 0.13
@@ -145,16 +145,16 @@ Cohesion: 0.08
 Nodes (41): Nhân viên doanh nghiệp (EMPLOYEE), Bảng thuật ngữ (glossary.md), Kỳ thanh toán (BillingPeriod), Yêu cầu kết nối (ConnectionRequest), Hợp đồng (Contract), Phụ lục hợp đồng (ContractAppendix), Mẫu hợp đồng (ContractTemplate), Giao nhận (Delivery) (+33 more)
 
 ### Community 7 - "Script báo cáo Word"
-Cohesion: 0.11
-Nodes (28): abbreviation_page(), annotate_first(), build_section(), cell(), clean(), ensure_numbering(), full_name(), label() (+20 more)
+Cohesion: 0.07
+Nodes (42): abbreviation_page(), annotate_first(), build_section(), cell(), clean(), ensure_numbering(), find_heading(), full_name() (+34 more)
 
 ### Community 8 - "Lược đồ CSDL (schema.sql)"
 Cohesion: 0.13
 Nodes (39): company, contract, contract_scope, contract_template, default_dish, delivery_address, dish, dish_category (+31 more)
 
 ### Community 9 - "Quy tắc vẽ Activity"
-Cohesion: 0.22
-Nodes (35): Khung file mô tả Activity (_template), Project VP design/vp/activity.vpp và activity.xml, AD-22 Luồng thay thế không vẽ, AD-23 Bảng truy vết phần tử sơ đồ, AD-29 Script gen_vp_activity.py sinh XML và ảnh qua VP, AD-49 Guard trong ngoặc vuông, loại trừ và phủ hết, Tự kiểm tra AK-01 đến AK-09, Danh sách cấm AD-24 đến AD-28 (+27 more)
+Cohesion: 0.31
+Nodes (29): Khung file mô tả Activity (_template), Project VP design/vp/activity.vpp và activity.xml, AD-22 Luồng thay thế không vẽ, AD-23 Bảng truy vết phần tử sơ đồ, AD-29 Script gen_vp_activity.py sinh XML và ảnh qua VP, Danh sách cấm AD-24 đến AD-28, vp.sh gọi dòng lệnh Visual Paradigm (ImportXML, ExportDiagramImage), UC-01 Đăng ký tài khoản doanh nghiệp (Activity) (+21 more)
 
 ### Community 10 - "Phạm vi giai đoạn 2"
 Cohesion: 0.10
@@ -210,7 +210,7 @@ Nodes (11): Chương 5 Kết luận (conclusion.md), Ngoài phạm vi (VAT, than
 
 ### Community 23 - "3.1. Khảo sát nghiệp vụ"
 Cohesion: 0.04
-Nodes (46): 1.1. Tổng quan đề tài, 1.2. Mục tiêu đề tài, 1.3. Phạm vi, 1.4. Đối tượng sử dụng, 1.5. Công nghệ sử dụng, 1.6. Ý nghĩa thực tiễn, 2.1. Kiến trúc phần mềm, 2.2. Công nghệ front-end (+38 more)
+Nodes (45): 1.1. Giới thiệu đề tài, 1.2. Bối cảnh và lý do chọn đề tài, 1.3. Mục tiêu đề tài, 1.4. Đối tượng sử dụng, 1.5. Phạm vi đề tài, 1.6. Ý nghĩa và kết quả dự kiến, 2.1. Kiến trúc phần mềm, 2.2. Công nghệ front-end (+37 more)
 
 ### Community 24 - "Trạng thái hợp tác"
 Cohesion: 0.25
@@ -240,9 +240,9 @@ Nodes (3): Tìm kiếm NCC với bộ lọc và tìm theo tên, Trạng thái t�
 Cohesion: 0.06
 Nodes (30): 1.1. Tổng quan đề tài, 1.2. Mục tiêu đề tài, 1.3. Phạm vi, 1.4. Đối tượng sử dụng, 1.5. Công nghệ sử dụng, 1.6. Ý nghĩa thực tiễn, 2.1. Kiến trúc phần mềm, 2.2. Công nghệ front-end (+22 more)
 
-### Community 35 - "gen_vp_class.py"
-Cohesion: 0.21
-Nodes (10): attrs(), build(), clip(), layout(), main(), model_base(), run_vp(), size() (+2 more)
+### Community 35 - "Tổng quan đề tài"
+Cohesion: 0.18
+Nodes (10): 1.1. Giới thiệu đề tài, 1.2. Bối cảnh và lý do chọn đề tài, 1.3. Mục tiêu đề tài, 1.4. Đối tượng sử dụng, 1.5. Phạm vi đề tài, 1.6. Ý nghĩa và kết quả dự kiến, a. Phạm vi chức năng, b. Phạm vi kỹ thuật (+2 more)
 
 ### Community 36 - "4. Kịch bản chi tiết"
 Cohesion: 0.17
@@ -278,23 +278,23 @@ Nodes (4): 4.7.1. Ca ăn (UC-26), 4.7.2. Thực đơn phục vụ (gói suất) 
 
 ## Knowledge Gaps
 - **80 isolated node(s):** `scenario.md 15 stages with sample data`, `Q-57 ai vận hành quầy phát suất`, `Pending reviews: report 3.3, Q-76..Q-82, Activity/Class/ERD`, `Giai đoạn 1 Đặc tả yêu cầu (đang làm)`, `Q-01 đến Q-82 tracking (81/82 chốt, Q-57 sang giai đoạn 2)` (+75 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 241 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 262 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **5 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `Đặc tả Use Case giai đoạn 1 (uc-specs.md)` connect `Đặc tả 26 UC` to `Khung và quy tắc viết UC`, `Activity: làn và script`?**
-  _High betweenness centrality (0.063) - this node is a cross-community bridge._
+  _High betweenness centrality (0.068) - this node is a cross-community bridge._
 - **What connects `scenario.md 15 stages with sample data`, `Q-57 ai vận hành quầy phát suất`, `Pending reviews: report 3.3, Q-76..Q-82, Activity/Class/ERD` to the rest of the system?**
   _80 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Script sơ đồ Use Case` be split into smaller, more focused modules?**
-  _Cohesion score 0.06980433632998413 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.053613053613053616 - nodes in this community are weakly interconnected._
 - **Why does `Nhật ký tiến độ` connect `ADR và quyết định` to `Script báo cáo Word`?**
-  _High betweenness centrality (0.037) - this node is a cross-community bridge._
+  _High betweenness centrality (0.041) - this node is a cross-community bridge._
 - **Should `ADR và quyết định` be split into smaller, more focused modules?**
   _Cohesion score 0.05217391304347826 - nodes in this community are weakly interconnected._
 - **Why does `Quy tắc vẽ Activity Diagram` connect `Activity: làn và script` to `Quy tắc vẽ Activity`?**
-  _High betweenness centrality (0.034) - this node is a cross-community bridge._
+  _High betweenness centrality (0.039) - this node is a cross-community bridge._
 - **Should `Activity: làn và script` be split into smaller, more focused modules?**
-  _Cohesion score 0.096045197740113 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.08509615384615385 - nodes in this community are weakly interconnected._
