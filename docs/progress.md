@@ -3,6 +3,24 @@
 > Mỗi lần thay đổi tài liệu hoặc code thì thêm **một mục ở đầu file**. File này là "ảnh chụp" tiến độ theo thời gian; trạng thái hiện tại xem `docs/STATUS.md`.
 > Mẫu: `## YYYY-MM-DD HH:MM — <người> — <tóm tắt>` · Nội dung · Mã liên quan · File · Tiến độ.
 
+## 2026-11-17, Mai Văn Khai và Claude: sửa đầu mũi tên bị mất một cánh trong ảnh Activity
+
+- Nội dung: VP cắt nét vẽ của control flow theo ô bao ghi trong XML; script ghi ô bao vừa khít đường kẻ (đường ngang cao 1 px, đường dọc rộng 1 px), nên một cánh của đầu mũi tên bị mất hoặc chỉ còn vệt mờ. `gen_vp_activity.py` nới ô bao mỗi phía 8 px (`ARROW_PAD`); vẽ lại 26 ảnh, kiểm tra tự động vẫn đạt AK-01 đến AK-10. Script Class không đặt ô bao cho đường nối nên không bị lỗi này.
+- Mã: AK-06
+- File: `design/activity/tools/gen_vp_activity.py`, `design/activity/UC-*.png`, `design/vp/activity.*`, `docs/progress.md`
+- Tiến độ: Activity bản nháp chờ duyệt lại
+
+## 2026-11-17, Mai Văn Khai và Claude: sửa thứ tự kiểm tra trong 26 sơ đồ Activity, guard true/false, vòng lặp UC-22
+
+- Nội dung:
+  - Lỗi 1: bước hệ thống viết gộp "Kiểm tra X, lưu Y và thông báo …" bị vẽ thành một action đứng trước nút quyết định, nên sơ đồ lưu và báo thành công trước khi xét lỗi (15 action ở UC-01, 02, 11, 16, 18, 19, 22, 26, 28, 29, 38, 41). `gen_trace_from_specs.py` tách thành action "Kiểm tra X." và action phần còn lại (`A<n>_2`), nút quyết định đặt giữa (AD-26 bổ sung, câu hỏi 1 của UC-13 chốt "tách").
+  - Lỗi 2: UC-22 ngoại lệ 3.1 nối "Không tạo bảng kê" vào bước tạo bảng kê. Vẽ lại thành vòng lặp: merge node trước nút quyết định, nút "Còn hợp đồng kế tiếp?" với `true` quay về merge node, `false` tới final node (AD-15).
+  - Cách ghi guard chốt: nút quyết định ghi điều kiện dạng câu hỏi ở phía trên bên phải, hai nhánh ghi `true` và `false` (AD-03, AK-08), thay "Ngược lại" và mệnh đề phủ định của UC-13. UC-13 sửa tay theo cách mới.
+  - `gen_vp_activity.py`: nhãn điều kiện của nút quyết định, Merge Node, đường vòng về merge node; sửa lỗi màu nền đen của nút quyết định có nhãn. `check_diagrams.py`: AK-07 cho merge node, AK-08 true/false, AK-09 cho phép Merge Node, AK-10 mới (action "Kiểm tra …" trước nút quyết định không lưu hay thông báo). Kết quả: 26 sơ đồ đạt AK-01 đến AK-10; chạy lại hai script cho cùng `activity.xml`.
+- Mã: AD-03, AD-15, AD-26, AK-07 đến AK-10, UC-13, UC-22
+- File: `design/activity/tools/gen_trace_from_specs.py`, `design/activity/tools/gen_vp_activity.py`, `design/tools/check_diagrams.py`, `design/activity/drawing-rules.md`, `design/activity/UC-*.md`, `design/activity/UC-*.png`, `design/vp/activity.*`, `design/review/2026-11-16-giai-thich.md`, `design/review/2026-11-16-kiem-tra-so-do.md`, `docs/progress.md`
+- Tiến độ: Activity bản nháp chờ duyệt lại; các lỗi 3 đến 6 của lần rà (nút kết thúc đè đường đi ở UC-16, UC-18; mũi tên chung đường ở UC-32; mã nội bộ trong chữ; câu "lưu bản nháp" bị cắt) chưa sửa
+
 ## 2026-11-17, Mai Văn Khai và Claude: đổi bối cảnh doanh nghiệp mẫu sang văn phòng công nghệ dưới 100 nhân sự
 
 - Nội dung: doanh nghiệp A đổi thành Công ty TNHH Công nghệ An Phát (văn phòng tầng 8 tòa nhà Tân Thuận Tower, khoảng 80 nhân viên), phục vụ bữa trưa Thứ Hai đến Thứ Sáu, dự kiến từ 50 đến 70 suất mỗi ngày. Tính lại dữ liệu mẫu: đơn 26/10 gồm 60 suất (2.040.000đ), thực nhận 47 Suất thường và 12 Suất tăng cường (2.007.000đ); bảng kê tháng 10 gồm 5 ngày, 11.034.000đ. Năng lực NCC F từ 50 đến 1.500 suất, bộ lọc tìm kiếm từ 70 suất. Lý do chấm dứt mẫu: chuyển văn phòng ra ngoài khu vực giao. Giai đoạn 2: ví dụ đặt hộ, hủy đột xuất, phát suất, phiếu tổng hợp và bảng kê điều chỉnh viết lại cho văn phòng (thực tập sinh và nhân viên thời vụ chưa có email, tòa nhà mất điện). Quy tắc nghiệp vụ và Q-xx không đổi. Báo cáo Word sinh lại.

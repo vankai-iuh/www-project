@@ -1,13 +1,13 @@
 # Activity: UC-41 Quản lý tài khoản cá nhân và thông báo
 
-> Sinh tự động bằng `design/activity/tools/gen_trace_from_specs.py` từ UC-41 trong `analysis/uc/uc-specs.md` (ngày 16/11/2026). Chờ người dùng rà theo mẫu chuẩn UC-13. Sửa đặc tả thì chạy lại script; sửa tay file này thì xóa dòng "Sinh tự động" để script không ghi đè.
+> Sinh tự động bằng `design/activity/tools/gen_trace_from_specs.py` từ UC-41 trong `analysis/uc/uc-specs.md` (ngày 17/11/2026). Chờ người dùng rà theo mẫu chuẩn UC-13. Sửa đặc tả thì chạy lại script; sửa tay file này thì xóa dòng "Sinh tự động" để script không ghi đè.
 
 | | |
 |---|---|
 | UC | UC-41 Quản lý tài khoản cá nhân và thông báo, `analysis/uc/uc-specs.md` |
 | Ảnh | `design/activity/UC-41-quan-ly-tai-khoan-ca-nhan-va-thong-bao.png` (xuất từ Visual Paradigm) |
 | Project VP | `design/vp/activity.vpp`, sơ đồ "UC-41-quan-ly-tai-khoan-ca-nhan-va-thong-bao"; XML nguồn `design/vp/activity.xml` |
-| Trạng thái | Đã vẽ tự động (16/11/2026), chờ duyệt |
+| Trạng thái | Đã vẽ tự động (17/11/2026), chờ duyệt |
 
 ![UC-41 activity](UC-41-quan-ly-tai-khoan-ca-nhan-va-thong-bao.png)
 
@@ -28,9 +28,10 @@ Vẽ lại: `python3 design/activity/tools/gen_vp_activity.py UC-41`.
 | A1 | Action | NGƯỜI DÙNG | Chọn "Tài khoản cá nhân". | bước 1 |
 | A2 | Action | HỆ THỐNG | Hiển thị họ tên, email (chỉ đọc), số điện thoại, vai trò và tổ chức của người dùng. | bước 2 |
 | A3 | Action | NGƯỜI DÙNG | Sửa họ tên, số điện thoại, rồi bấm "Lưu". | bước 3 |
-| A4 | Action | HỆ THỐNG | Kiểm tra họ tên không trống và số điện thoại đúng định dạng, lưu thay đổi và thông báo: "Đã cập nhật thông tin cá nhân." | bước 4 |
-| D4_1 | Decision Node | HỆ THỐNG | (không ghi chữ) | ngoại lệ 4.1 |
+| A4 | Action | HỆ THỐNG | Kiểm tra họ tên không trống và số điện thoại đúng định dạng. | bước 4 (vế "kiểm tra") |
+| D4_1 | Decision Node | HỆ THỐNG | Họ tên trống hoặc số điện thoại sai định dạng? | ngoại lệ 4.1 |
 | E4_1 | Action | HỆ THỐNG | Thông báo "Vui lòng kiểm tra lại họ tên và số điện thoại." | ngoại lệ 4.1 |
+| A4_2 | Action | HỆ THỐNG | Lưu thay đổi và thông báo: "Đã cập nhật thông tin cá nhân." | bước 4 (vế còn lại) |
 | F1 | Activity Final Node | HỆ THỐNG |  | kết thúc luồng chính sau bước 4 |
 
 ## 3. Control flow
@@ -42,8 +43,9 @@ Vẽ lại: `python3 design/activity/tools/gen_vp_activity.py UC-41`.
 | A2 | A3 |  | luồng chính |
 | A3 | A4 |  | luồng chính |
 | A4 | D4_1 |  | luồng chính |
-| D4_1 | E4_1 | Họ tên trống hoặc số điện thoại sai định dạng | ngoại lệ 4.1 ("Nếu họ tên trống hoặc số điện thoại sai định dạng") |
-| D4_1 | F1 | Ngược lại | phủ định ngoại lệ 4.1, đi tiếp luồng chính |
+| D4_1 | E4_1 | true | ngoại lệ 4.1 ("Nếu họ tên trống hoặc số điện thoại sai định dạng") |
+| D4_1 | A4_2 | false | phủ định ngoại lệ 4.1, đi tiếp luồng chính |
+| A4_2 | F1 |  | kết thúc luồng chính |
 | E4_1 | A3 |  | ngoại lệ 4.1 ("quay lại bước 3") |
 
 ## 4. Luồng thay thế không vẽ (AD-22)
@@ -69,7 +71,7 @@ Vẽ lại: `python3 design/activity/tools/gen_vp_activity.py UC-41`.
 
 ## 5. Câu hỏi còn mở
 
-- Guard của nhánh đi tiếp ghi "Ngược lại" (sinh tự động), khác UC-13 dùng mệnh đề phủ định viết tay. Chờ người dùng chọn một cách cho mọi sơ đồ.
+- Nút quyết định ghi điều kiện của ngoại lệ dạng câu hỏi; nhánh ngoại lệ ghi true, nhánh đi tiếp ghi false (AD-03, chốt 17/11/2026).
 - Action bỏ phần ví dụ "(vd …)" và mã dẫn chiếu trong ngoặc của đặc tả để sơ đồ gọn và đúng WR-51.
 
 ## 6. Kết quả rà ảnh

@@ -1,13 +1,13 @@
 # Activity: UC-04 Quản lý nhân viên doanh nghiệp
 
-> Sinh tự động bằng `design/activity/tools/gen_trace_from_specs.py` từ UC-04 trong `analysis/uc/uc-specs.md` (ngày 16/11/2026). Chờ người dùng rà theo mẫu chuẩn UC-13. Sửa đặc tả thì chạy lại script; sửa tay file này thì xóa dòng "Sinh tự động" để script không ghi đè.
+> Sinh tự động bằng `design/activity/tools/gen_trace_from_specs.py` từ UC-04 trong `analysis/uc/uc-specs.md` (ngày 17/11/2026). Chờ người dùng rà theo mẫu chuẩn UC-13. Sửa đặc tả thì chạy lại script; sửa tay file này thì xóa dòng "Sinh tự động" để script không ghi đè.
 
 | | |
 |---|---|
 | UC | UC-04 Quản lý nhân viên doanh nghiệp, `analysis/uc/uc-specs.md` |
 | Ảnh | `design/activity/UC-04-quan-ly-nhan-vien-doanh-nghiep.png` (xuất từ Visual Paradigm) |
 | Project VP | `design/vp/activity.vpp`, sơ đồ "UC-04-quan-ly-nhan-vien-doanh-nghiep"; XML nguồn `design/vp/activity.xml` |
-| Trạng thái | Đã vẽ tự động (16/11/2026), chờ duyệt |
+| Trạng thái | Đã vẽ tự động (17/11/2026), chờ duyệt |
 
 ![UC-04 activity](UC-04-quan-ly-nhan-vien-doanh-nghiep.png)
 
@@ -29,7 +29,7 @@ Vẽ lại: `python3 design/activity/tools/gen_vp_activity.py UC-04`.
 | A2 | Action | HỆ THỐNG | Hiển thị danh sách nhân viên (mã NV, họ tên, phòng ban, email, vai trò, trạng thái), lọc được theo phòng ban. | bước 2 |
 | A3 | Action | ADMIN DOANH NGHIỆP | Bấm "Thêm nhân viên", nhập mã NV, họ tên, phòng ban, email, số điện thoại, rồi bấm "Lưu". | bước 3 |
 | A4 | Action | HỆ THỐNG | Kiểm tra các trường bắt buộc, mã NV chưa trùng trong doanh nghiệp và email chưa được dùng trên nền tảng. | bước 4 |
-| D4_1 | Decision Node | HỆ THỐNG | (không ghi chữ) | ngoại lệ 4.1 |
+| D4_1 | Decision Node | HỆ THỐNG | Thiếu trường bắt buộc, mã NV đã tồn tại trong doanh nghiệp, hoặc email đã được sử dụng trên nền tảng? | ngoại lệ 4.1 |
 | E4_1 | Action | HỆ THỐNG | Thông báo "Mã NV đã tồn tại trong doanh nghiệp hoặc email đã được sử dụng." | ngoại lệ 4.1 |
 | A5 | Action | HỆ THỐNG | Tạo hồ sơ nhân viên với vai trò Nhân viên. Hệ thống tạo tài khoản PENDING_ACTIVATION và gửi email đặt mật khẩu. Hệ thống thông báo: "Đã thêm nhân viên <họ tên> (<mã NV>)." | bước 5 |
 | F1 | Activity Final Node | HỆ THỐNG |  | kết thúc luồng chính sau bước 5 |
@@ -43,8 +43,8 @@ Vẽ lại: `python3 design/activity/tools/gen_vp_activity.py UC-04`.
 | A2 | A3 |  | luồng chính |
 | A3 | A4 |  | luồng chính |
 | A4 | D4_1 |  | luồng chính |
-| D4_1 | E4_1 | Thiếu trường bắt buộc, mã NV đã tồn tại trong doanh nghiệp, hoặc email đã được sử dụng trên nền tảng | ngoại lệ 4.1 ("Nếu thiếu trường bắt buộc, mã NV đã tồn tại trong doanh nghiệp, hoặc email đã được sử dụng trên nền tảng") |
-| D4_1 | A5 | Ngược lại | phủ định ngoại lệ 4.1, đi tiếp luồng chính |
+| D4_1 | E4_1 | true | ngoại lệ 4.1 ("Nếu thiếu trường bắt buộc, mã NV đã tồn tại trong doanh nghiệp, hoặc email đã được sử dụng trên nền tảng") |
+| D4_1 | A5 | false | phủ định ngoại lệ 4.1, đi tiếp luồng chính |
 | A5 | F1 |  | kết thúc luồng chính |
 | E4_1 | A3 |  | ngoại lệ 4.1 ("quay lại bước 3") |
 
@@ -65,7 +65,7 @@ Vẽ lại: `python3 design/activity/tools/gen_vp_activity.py UC-04`.
 
 ## 5. Câu hỏi còn mở
 
-- Guard của nhánh đi tiếp ghi "Ngược lại" (sinh tự động), khác UC-13 dùng mệnh đề phủ định viết tay. Chờ người dùng chọn một cách cho mọi sơ đồ.
+- Nút quyết định ghi điều kiện của ngoại lệ dạng câu hỏi; nhánh ngoại lệ ghi true, nhánh đi tiếp ghi false (AD-03, chốt 17/11/2026).
 - Action bỏ phần ví dụ "(vd …)" và mã dẫn chiếu trong ngoặc của đặc tả để sơ đồ gọn và đúng WR-51.
 
 ## 6. Kết quả rà ảnh
