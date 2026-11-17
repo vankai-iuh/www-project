@@ -1,13 +1,13 @@
 # Activity: UC-25 Quản lý ngân hàng món và nhóm món
 
-> Sinh tự động bằng `design/activity/tools/gen_trace_from_specs.py` từ UC-25 trong `analysis/uc/uc-specs.md` (ngày 16/11/2026). Chờ người dùng rà theo mẫu chuẩn UC-13. Sửa đặc tả thì chạy lại script; sửa tay file này thì xóa dòng "Sinh tự động" để script không ghi đè.
+> Sinh tự động bằng `design/activity/tools/gen_trace_from_specs.py` từ UC-25 trong `analysis/uc/uc-specs.md` (ngày 17/11/2026). Chờ người dùng rà theo mẫu chuẩn UC-13. Sửa đặc tả thì chạy lại script; sửa tay file này thì xóa dòng "Sinh tự động" để script không ghi đè.
 
 | | |
 |---|---|
 | UC | UC-25 Quản lý ngân hàng món và nhóm món, `analysis/uc/uc-specs.md` |
 | Ảnh | `design/activity/UC-25-quan-ly-ngan-hang-mon-va-nhom-mon.png` (xuất từ Visual Paradigm) |
 | Project VP | `design/vp/activity.vpp`, sơ đồ "UC-25-quan-ly-ngan-hang-mon-va-nhom-mon"; XML nguồn `design/vp/activity.xml` |
-| Trạng thái | Đã vẽ tự động (16/11/2026), chờ duyệt |
+| Trạng thái | Đã vẽ tự động (17/11/2026), chờ duyệt |
 
 ![UC-25 activity](UC-25-quan-ly-ngan-hang-mon-va-nhom-mon.png)
 
@@ -29,7 +29,7 @@ Vẽ lại: `python3 design/activity/tools/gen_vp_activity.py UC-25`.
 | A2 | Action | HỆ THỐNG | Hiển thị danh sách món (mã, tên, các nhóm món, trạng thái), lọc được theo nhóm món. | bước 2 |
 | A3 | Action | NHÀ CUNG CẤP | Bấm "Thêm món", nhập mã món, tên món, chọn một hoặc nhiều nhóm món, nhập mô tả và ảnh (tùy chọn), rồi bấm "Lưu". | bước 3 |
 | A4 | Action | HỆ THỐNG | Kiểm tra mã món chưa trùng. | bước 4 |
-| D4_1 | Decision Node | HỆ THỐNG | (không ghi chữ) | ngoại lệ 4.1 |
+| D4_1 | Decision Node | HỆ THỐNG | Mã món đã tồn tại? | ngoại lệ 4.1 |
 | E4_1 | Action | HỆ THỐNG | Thông báo "Mã món đã tồn tại." | ngoại lệ 4.1 |
 | A5 | Action | HỆ THỐNG | Lưu món ở trạng thái ACTIVE và thông báo: "Đã thêm món <tên món> (<mã món>)." | bước 5 |
 | F1 | Activity Final Node | HỆ THỐNG |  | kết thúc luồng chính sau bước 5 |
@@ -43,8 +43,8 @@ Vẽ lại: `python3 design/activity/tools/gen_vp_activity.py UC-25`.
 | A2 | A3 |  | luồng chính |
 | A3 | A4 |  | luồng chính |
 | A4 | D4_1 |  | luồng chính |
-| D4_1 | E4_1 | Mã món đã tồn tại | ngoại lệ 4.1 ("Nếu mã món đã tồn tại") |
-| D4_1 | A5 | Ngược lại | phủ định ngoại lệ 4.1, đi tiếp luồng chính |
+| D4_1 | E4_1 | true | ngoại lệ 4.1 ("Nếu mã món đã tồn tại") |
+| D4_1 | A5 | false | phủ định ngoại lệ 4.1, đi tiếp luồng chính |
 | A5 | F1 |  | kết thúc luồng chính |
 | E4_1 | A3 |  | ngoại lệ 4.1 ("quay lại bước 3") |
 
@@ -69,7 +69,7 @@ Vẽ lại: `python3 design/activity/tools/gen_vp_activity.py UC-25`.
 
 ## 5. Câu hỏi còn mở
 
-- Guard của nhánh đi tiếp ghi "Ngược lại" (sinh tự động), khác UC-13 dùng mệnh đề phủ định viết tay. Chờ người dùng chọn một cách cho mọi sơ đồ.
+- Nút quyết định ghi điều kiện của ngoại lệ dạng câu hỏi; nhánh ngoại lệ ghi true, nhánh đi tiếp ghi false (AD-03, chốt 17/11/2026).
 - Action bỏ phần ví dụ "(vd …)" và mã dẫn chiếu trong ngoặc của đặc tả để sơ đồ gọn và đúng WR-51.
 
 ## 6. Kết quả rà ảnh
