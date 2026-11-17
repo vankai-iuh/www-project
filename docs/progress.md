@@ -3,6 +3,13 @@
 > Mỗi lần thay đổi tài liệu hoặc code thì thêm **một mục ở đầu file**. File này là "ảnh chụp" tiến độ theo thời gian; trạng thái hiện tại xem `docs/STATUS.md`.
 > Mẫu: `## YYYY-MM-DD HH:MM — <người> — <tóm tắt>` · Nội dung · Mã liên quan · File · Tiến độ.
 
+## 2026-11-17, Mai Văn Khai và Claude: đưa 26 sơ đồ Activity vào báo cáo mục 3.4
+
+- Nội dung: script mới `analysis/report/tools/insert_activity_diagrams.py` thay nội dung mục 3.4 bằng đoạn dẫn và 26 ảnh Activity, chia theo tác nhân chính đúng thứ tự `GROUPS` của mục 3.2.1 và 3.3.2. Trình bày bằng danh sách hai cấp in đậm ("1. Khách", "1.1. Đăng ký tài khoản doanh nghiệp"), ảnh căn giữa rộng tối đa 16 cm, cao tối đa 20 cm, chú thích "Hình 3.2" đến "Hình 3.27"; tên tác nhân, tên use case và ảnh giữ cùng trang. Hàm dùng chung mở rộng nhỏ: `para()` nhận cấp danh sách, `ensure_numbering()` nhận danh sách nhiều cấp, `image_para()` nhận tham số ảnh; kết quả của hai script cũ không đổi. Chạy lại cả ba script cho cùng `document.xml`, `numbering.xml`, rels; đã xuất PDF bằng LibreOffice để rà bố cục (mục 3.4 từ trang 105 tới 131).
+- Mã: WR-51, WR-53, ADR-005
+- File: `analysis/report/tools/insert_activity_diagrams.py` (mới), `analysis/report/tools/build_uc_section.py`, `analysis/report/tools/insert_uc_diagram.py`, `analysis/report/DacTaHeThong - Nhom 14.docx`, `analysis/report-outline.md`, `CLAUDE.md`, `docs/progress.md`
+- Tiến độ: 3.4 chờ nhóm duyệt trong Word
+
 ## 2026-11-17, Mai Văn Khai và Claude: sửa đầu mũi tên bị mất một cánh trong ảnh Activity
 
 - Nội dung: VP cắt nét vẽ của control flow theo ô bao ghi trong XML; script ghi ô bao vừa khít đường kẻ (đường ngang cao 1 px, đường dọc rộng 1 px), nên một cánh của đầu mũi tên bị mất hoặc chỉ còn vệt mờ. `gen_vp_activity.py` nới ô bao mỗi phía 8 px (`ARROW_PAD`); vẽ lại 26 ảnh, kiểm tra tự động vẫn đạt AK-01 đến AK-10. Script Class không đặt ô bao cho đường nối nên không bị lỗi này.

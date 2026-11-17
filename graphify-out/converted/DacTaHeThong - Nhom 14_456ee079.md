@@ -43,21 +43,30 @@ TP.HCM, ngày 03 tháng 10 năm 2026
 | VAT | Value Added Tax, thuế giá trị gia tăng |
 | WWW | World Wide Web |
 
-# CHƯƠNG 1: GIỚI THIỆU ĐỀ TÀI
-## 1.1. Tổng quan đề tài
-//
-## 1.2. Mục tiêu đề tài
-//
-## 1.3. Phạm vi
-//
+# CHƯƠNG 1: TỔNG QUAN ĐỀ TÀI
+## 1.1. Giới thiệu đề tài
+Việc tổ chức bữa ăn cho nhân viên thông qua nhà cung cấp suất ăn công nghiệp (NCC) bên ngoài đòi hỏi hai bên trao đổi thường xuyên về giá, số suất, thực đơn và thanh toán. Khi các trao đổi này diễn ra qua điện thoại, tin nhắn và bảng tính rời rạc, thông tin dễ sai lệch và khó đối chiếu. Đề tài xây dựng website quản lý suất ăn doanh nghiệp và thực đơn của NCC nhằm đưa toàn bộ quá trình hợp tác giữa hai bên lên một hệ thống chung.
+Website hoạt động như một nền tảng trung gian dùng chung cho nhiều doanh nghiệp và nhiều NCC. Doanh nghiệp dùng nền tảng để tìm NCC, gửi lời mời hợp tác, xác nhận bảng giá và hợp đồng, quản lý nhân viên, xác nhận nhận hàng và theo dõi thanh toán. NCC dùng nền tảng để quản lý hồ sơ, món ăn, gói suất, bảng giá, hợp đồng, ca ăn và thực đơn tuần, giao hàng và ghi nhận tiền thu. Nhân viên doanh nghiệp xem thực đơn và tự đặt suất ăn của mình; hệ thống tự chốt số lượng khi hết giờ đặt và tạo bảng kê theo kỳ thanh toán.
+## 1.2. Bối cảnh và lý do chọn đề tài
+Ở phía doanh nghiệp, người phụ trách bữa ăn thường gom số suất qua nhóm chat hoặc file Excel, không nắm chính xác số người ăn từng loại suất, thỏa thuận giá bằng lời với nhà bếp và phải đối chiếu thủ công số suất với số tiền phải trả vào cuối kỳ. Ở phía NCC, việc tiếp cận khách hàng mới gặp khó khăn, báo giá qua tin nhắn dễ nhầm lẫn, số suất thay đổi sát giờ nấu làm khó việc chuẩn bị, và việc thu tiền bị chậm. Khi giá, số lượng và kết quả giao nhận không được ghi nhận ở một nơi mà cả hai bên cùng tin cậy, việc đối chiếu cuối kỳ tốn thời gian và dễ phát sinh tranh chấp.
+Các vấn đề trên cho thấy nhu cầu về một hệ thống chung, trong đó mỗi thỏa thuận đều được bên còn lại xác nhận và mỗi số liệu đều truy được nguồn gốc. Cụ thể, giá chỉ có hiệu lực khi doanh nghiệp xác nhận, số suất được chốt tự động đúng giờ thay vì gom thủ công, và giá trị mỗi đơn được tính từ số suất doanh nghiệp đã xác nhận nhận. Đây là lý do nhóm chọn đề tài: xây dựng một nền tảng kết nối doanh nghiệp với NCC, số hóa quy trình từ lúc tìm kiếm đối tác tới khi thanh toán.
+## 1.3. Mục tiêu đề tài
+Mục tiêu tổng quát của đề tài là xây dựng một website cho phép doanh nghiệp và NCC thực hiện toàn bộ quá trình hợp tác cung cấp suất ăn trên một hệ thống thống nhất, với dữ liệu giá, số lượng và thanh toán được hai bên cùng xác nhận.
+Để đạt mục tiêu đó, đề tài đặt ra các mục tiêu cụ thể sau. Thứ nhất, doanh nghiệp tìm được NCC theo khu vực giao, năng lực, loại suất và mức giá, rồi gửi lời mời hợp tác ngay trên hệ thống. Thứ hai, bảng giá được quản lý theo gói suất và có phiên bản; mỗi phiên bản, cũng như mỗi hợp đồng, chỉ có hiệu lực khi doanh nghiệp xác nhận, và đơn đã chốt giữ nguyên đơn giá tại thời điểm chốt. Thứ ba, NCC thiết lập ca ăn, thực đơn phục vụ và thực đơn tuần theo đúng cơ cấu suất đã cam kết trong bảng giá. Thứ tư, nhân viên tự đặt món trong khoảng thời gian mở ca, và hệ thống tự khóa đặt món, chốt số lượng đúng giờ đóng ca. Thứ năm, hệ thống ghi nhận giao nhận, tạo bảng kê theo chu kỳ thanh toán của hợp đồng (ngày, tuần, tháng hoặc quý) và theo dõi công nợ. Cuối cùng, dữ liệu của mỗi doanh nghiệp và mỗi NCC được tách biệt, mỗi tổ chức chỉ xem được dữ liệu của mình.
 ## 1.4. Đối tượng sử dụng
-
-## 1.5. Công nghệ sử dụng
-Kiến trúc phần mềm: Multi-tenant Software as a Service (SaaS): một ứng dụng cung cấp cho nhiều tổ chức, khách hàng khác nhau.
-
-## 1.6. Ý nghĩa thực tiễn
+Hệ thống phục vụ năm nhóm người dùng. Khách là người chưa có tài khoản, được tìm kiếm và xem hồ sơ công khai của NCC, đăng ký tài khoản doanh nghiệp hoặc tài khoản NCC. Admin doanh nghiệp là người đại diện doanh nghiệp trên hệ thống: tìm NCC, gửi lời mời hợp tác, xác nhận bảng giá và hợp đồng, tạo tài khoản cho nhân viên, xác nhận nhận hàng, theo dõi thanh toán và chấm dứt hợp đồng; Admin doanh nghiệp đồng thời là nhân viên nên cũng đặt món được. Nhân viên doanh nghiệp xem thực đơn và tự đặt suất ăn của mình trong thời gian mở ca.
+Về phía cung cấp, mỗi NCC dùng một tài khoản quản trị duy nhất cho mọi công việc, từ hồ sơ công khai, ngân hàng món ăn, gói suất, bảng giá, hợp đồng, ca ăn, thực đơn tuần tới giao hàng và ghi nhận thanh toán. Quản trị nền tảng xác minh tài khoản NCC trước khi NCC xuất hiện trên trang tìm kiếm, và khóa hoặc mở khóa tài khoản doanh nghiệp. Bên cạnh các nhóm người dùng, hệ thống có một bộ hẹn giờ tự thực hiện các việc theo lịch như chốt đơn khi đóng ca, chuyển trạng thái bảng giá và hợp đồng, tạo bảng kê và gửi nhắc hạn.
+## 1.5. Phạm vi đề tài
+a. Phạm vi chức năng
+Đề tài triển khai 26 use case, bao phủ toàn bộ chuỗi nghiệp vụ giữa doanh nghiệp và NCC. Nhóm tài khoản gồm đăng ký tài khoản doanh nghiệp và NCC, đăng nhập, quản lý tài khoản cá nhân và thông báo, quản lý nhân viên doanh nghiệp, xác minh NCC, khóa và mở khóa doanh nghiệp. Nhóm kết nối gồm quản lý hồ sơ công khai của NCC, tìm kiếm và xem hồ sơ NCC, gửi và phản hồi lời mời hợp tác. Nhóm bảng giá và hợp đồng gồm lập, gửi và xác nhận bảng giá, tạo, gửi và xác nhận hợp đồng, kết thúc hợp đồng khi hết hạn hoặc chấm dứt. Nhóm thực đơn gồm quản lý ngân hàng món và nhóm món, thiết lập gói suất mẫu và cơ cấu suất, thiết lập ca ăn, thực đơn phục vụ, lập và công bố thực đơn tuần. Nhóm đơn hàng gồm đặt món, chốt đơn, giao hàng và xác nhận nhận hàng. Nhóm thanh toán gồm đối soát bảng kê và ghi nhận thanh toán.
+Hệ thống theo kiến trúc phần mềm cung cấp dưới dạng dịch vụ cho nhiều tổ chức (Multi-tenant Software as a Service, SaaS): một ứng dụng dùng chung cho nhiều doanh nghiệp và nhiều NCC, trong đó dữ liệu của mỗi tổ chức được tách biệt.
+b. Phạm vi kỹ thuật
 //
-
+c. Giới hạn đề tài
+Hệ thống chỉ tính tiền, đối soát và ghi nhận thanh toán; việc trả tiền giữa hai bên diễn ra ngoài hệ thống bằng tiền mặt hoặc chuyển khoản. Hợp đồng được hai bên ký trên bản giấy, hệ thống lưu bản scan, nếu có, làm bằng chứng. Mỗi NCC dùng một tài khoản quản trị và một bếp, mỗi nhân viên doanh nghiệp cần có email để tự đặt món, và mỗi email chỉ gắn với một tài khoản trên toàn nền tảng. Các tính năng mở rộng được trình bày ở mục Hướng phát triển.
+## 1.6. Ý nghĩa và kết quả dự kiến
+Về ý nghĩa thực tiễn, đề tài giúp doanh nghiệp nắm chính xác số suất của mỗi ngày, bảo đảm giá áp dụng đúng mức đã xác nhận và rút ngắn việc đối chiếu cuối kỳ, vì bảng kê được tổng hợp từ các đơn đã có số suất xác nhận. Đối với NCC, đề tài mở thêm kênh tiếp cận khách hàng qua hồ sơ công khai, cung cấp số lượng chốt đúng giờ làm cơ sở chuẩn bị và giúp theo dõi công nợ theo từng hợp đồng. Về mặt học thuật, đề tài là dịp để nhóm vận dụng quy trình phân tích, thiết kế và xây dựng một ứng dụng web nhiều người dùng với nghiệp vụ có trạng thái và tác vụ chạy theo lịch.
+Kết quả dự kiến gồm ba sản phẩm. Sản phẩm thứ nhất là website vận hành được toàn bộ luồng nghiệp vụ của 26 use case, từ đăng ký, kết nối, bảng giá, hợp đồng, thực đơn, đặt món tới giao nhận và thanh toán. Sản phẩm thứ hai là bộ tài liệu đặc tả yêu cầu, gồm kịch bản nghiệp vụ, sơ đồ use case và đặc tả chi tiết từng use case. Sản phẩm thứ ba là bộ tài liệu thiết kế, gồm sơ đồ hoạt động, sơ đồ lớp và sơ đồ thực thể liên kết, cùng mã nguồn của hệ thống.
 # CHƯƠNG 2: CƠ SỞ LÝ THUYẾT VÀ CÔNG NGHỆ
 ## 2.1. Kiến trúc phần mềm
 //
@@ -71,76 +80,36 @@ Kiến trúc phần mềm: Multi-tenant Software as a Service (SaaS): một ứn
 # CHƯƠNG 3: PHÂN TÍCH VÀ THIẾT KẾ HỆ THỐNG
 ## 3.1. Khảo sát nghiệp vụ
 ### 3.1.1. Bối cảnh
-Công ty trách nhiệm hữu hạn (TNHH) May mặc An Phát có xưởng sản xuất trong khu công nghiệp Tân Thuận (Phường Tân Thuận, Thành phố Hồ Chí Minh), với khoảng 300 nhân viên, phần lớn là công nhân may. Mỗi ngày công ty lo một bữa trưa cho nhân viên. Trước đây, chị Lan, Trưởng phòng Hành chính Nhân sự, phải gom số suất qua nhóm chat và file Excel. Chị thường không biết chính xác bao nhiêu người ăn chay, giá cả thì trao đổi miệng với nhà bếp, và cuối tháng mất nhiều ngày ngồi đối chiếu số suất với tiền phải trả.
-Công ty Suất ăn Phúc Lộc là một nhà cung cấp suất ăn công nghiệp có bếp trung tâm B01 tại Phường Tân Mỹ. Anh Tâm, quản lý của Phúc Lộc, cũng gặp những khó khăn tương tự ở phía mình: khó tìm khách mới, báo giá qua Zalo dễ nhầm lẫn, số suất thay đổi sát giờ nấu, và thu tiền chậm.
-Cả hai bên quyết định dùng nền tảng kết nối doanh nghiệp với nhà cung cấp suất ăn. Đây là một hệ thống phần mềm cung cấp dưới dạng dịch vụ (SaaS) dùng chung cho nhiều doanh nghiệp và nhiều nhà cung cấp, trong đó dữ liệu của mỗi tổ chức được tách biệt hoàn toàn.
+Công ty trách nhiệm hữu hạn (TNHH) Công nghệ An Phát có khoảng 80 nhân viên làm việc tại văn phòng ở Phường Tân Thuận, Thành phố Hồ Chí Minh, và mỗi ngày lo một bữa trưa cho nhân viên. Chị Lan, Trưởng phòng Hành chính Nhân sự, phải gom số suất qua nhóm chat và file Excel, thỏa thuận giá bằng lời với nhà bếp và mất nhiều ngày đối chiếu tiền cuối tháng. Công ty Suất ăn Phúc Lộc, nhà cung cấp suất ăn công nghiệp do anh Tâm quản lý, thì khó tìm khách mới, báo giá qua Zalo dễ nhầm lẫn, số suất thay đổi sát giờ nấu và thu tiền chậm. Hai bên chọn nền tảng kết nối doanh nghiệp với nhà cung cấp suất ăn, một hệ thống phần mềm cung cấp dưới dạng dịch vụ dùng chung cho nhiều doanh nghiệp và nhiều nhà cung cấp, trong đó dữ liệu của mỗi tổ chức được tách biệt hoàn toàn.
 ### 3.1.2. Tham gia nền tảng
-Ngày 01/10/2026, chị Lan vào nền tảng và chọn đăng ký tài khoản “Dành cho công ty”. Chị khai tên pháp lý, mã số thuế, địa chỉ công ty, quy mô nhân sự và thông tin liên hệ. Địa chỉ được nhập theo đơn vị hành chính hai cấp (từ cấp Tỉnh/Thành phố tới cấp Phường/Xã), trong đó Phường/Xã chọn từ danh mục của hệ thống. Mã số thuế không được trùng với một doanh nghiệp khác đã kích hoạt trên nền tảng: nếu trùng, hệ thống chặn đăng ký và hướng dẫn liên hệ quản trị. Bản ghi công ty chỉ được tạo khi chị kích hoạt tài khoản, và mã số thuế được kiểm tra lại lúc đó. Email đăng nhập cũng là duy nhất trên toàn nền tảng. Sau khi kích hoạt qua email, chị Lan trở thành Admin doanh nghiệp và dùng hệ thống được ngay. Doanh nghiệp là bên mua nên không cần qua bước duyệt.
-Phía nhà cung cấp, anh Tâm đăng ký tài khoản “Nhà cung cấp”, khai thông tin pháp lý, địa chỉ bếp và đính kèm giấy chứng nhận đăng ký kinh doanh. Anh cũng tải lên giấy chứng nhận an toàn thực phẩm. Giấy này không bắt buộc, nhưng giúp hồ sơ có nhãn “Có chứng nhận an toàn thực phẩm” và tăng uy tín. Tài khoản của Phúc Lộc ở trạng thái Chờ xác minh: anh Tâm đã đăng nhập và chuẩn bị dữ liệu được, nhưng Phúc Lộc chưa hiện trên trang tìm kiếm. Hai ngày sau, quản trị nền tảng kiểm tra mã số thuế và giấy đăng ký kinh doanh rồi chuyển Phúc Lộc sang Đã xác minh.
-Phúc Lộc dùng một tài khoản Admin nhà cung cấp duy nhất do anh Tâm đăng ký. Mọi việc phía nhà cung cấp, từ khai món, lập bảng giá, lập thực đơn tới giao hàng và ghi nhận thanh toán, đều thao tác trên tài khoản này; chị Mai, bếp trưởng, và anh Hùng, tài xế, cũng làm việc trên hệ thống qua tài khoản đó.
+Chị Lan đăng ký tài khoản “Dành cho công ty” với tên pháp lý, mã số thuế, địa chỉ theo đơn vị hành chính hai cấp, quy mô nhân sự và thông tin liên hệ. Mã số thuế không được trùng với doanh nghiệp khác đã kích hoạt, và email đăng nhập là duy nhất trên toàn nền tảng. Sau khi kích hoạt qua email, chị trở thành Admin doanh nghiệp và dùng hệ thống được ngay, vì doanh nghiệp là bên mua nên không cần duyệt. Anh Tâm đăng ký tài khoản “Nhà cung cấp”, đính kèm giấy chứng nhận đăng ký kinh doanh và có thể thêm giấy chứng nhận an toàn thực phẩm để hồ sơ có nhãn tương ứng. Phúc Lộc ở trạng thái Chờ xác minh: được chuẩn bị dữ liệu nhưng chưa hiện trên trang tìm kiếm, cho tới khi quản trị nền tảng kiểm tra giấy tờ và chuyển sang Đã xác minh. Mọi việc phía nhà cung cấp, kể cả việc của bếp trưởng và tài xế, đều thao tác trên một tài khoản Admin nhà cung cấp duy nhất.
 ### 3.1.3. Nhà cung cấp chuẩn bị dữ liệu
-Trong lúc chờ xác minh, anh Tâm hoàn thiện hồ sơ công khai của Phúc Lộc. Hồ sơ gồm ảnh bếp và ảnh suất ăn, khu vực giao hàng (Phường Tân Thuận, Tân Mỹ, Tân Hưng, Xã Nhà Bè), năng lực từ 100 tới 1.500 suất mỗi ngày, các ca phục vụ được (trưa, chiều), có cả suất mặn và suất chay.
-Chị Mai xây dựng ngân hàng món ăn. Mỗi món có mã riêng, thuộc một hoặc nhiều nhóm món (món mặn, món chay, cơm, canh, xào, tráng miệng…). Ví dụ Thịt kho tàu (M01) thuộc nhóm Món mặn; Rau muống xào tỏi (P03) thuộc cả nhóm Xào và Xào chay. Ở giai đoạn này, ngân hàng món chỉ quản lý món; danh mục nguyên liệu và định lượng (lượng nguyên liệu cho một phần, dùng để tính nguyên liệu cần mua) để dành cho giai đoạn sau.
-Anh Tâm lập bảng giá mẫu gồm ba gói suất. Trong suất ăn công nghiệp, giá được tính theo gói, không tính theo từng món. Mỗi gói có một cơ cấu suất chi tiết: suất gồm những phần nào; mỗi phần có những nhóm món nào, nhóm nào là món chính, nhóm nào là món phụ; mỗi nhóm có mấy dòng món; và nhân viên được chọn tối đa mấy món trong từng nhóm (số lượng chọn, mặc định 1). Số lượng chọn bằng số dòng món của nhóm thì cả nhóm đi kèm. Mỗi dòng món là một cơ cấu món lấy từ danh mục chung của Phúc Lộc, nhờ đó các phiên bản bảng giá về sau vẫn nhận ra cùng một dòng. Cơ cấu này là cam kết với khách hàng, nên được khai một lần ngay trong gói; bếp không khai lại ở đâu khác:
-- G01 Suất thường, giá mẫu 35.000đ: phần mặn có 1 món mặn (chọn tối đa 1 trong 2) kèm cơm, canh và tráng miệng; phần chay có 1 món chay kèm cơm, món xào chay và tráng miệng.
-- G02 Suất tăng cường, giá mẫu 40.000đ: như suất thường, mỗi phần thêm một món tráng miệng. Nhóm tráng miệng có hai dòng món nên anh Tâm đặt số lượng chọn là 2 để cả hai đi kèm; nếu để mặc định 1, nhân viên chỉ được chọn một trong hai.
-- G03 Suất cải thiện, giá mẫu 45.000đ: phần mặn có 2 món mặn đi kèm cả hai, cùng cơm, canh, xào và tráng miệng.
-Các gói mẫu này hiện trên hồ sơ công khai dưới dạng giá tham khảo.
+Anh Tâm hoàn thiện hồ sơ công khai gồm ảnh bếp và suất ăn, khu vực giao hàng, năng lực từ 50 tới 1.500 suất mỗi ngày, các ca phục vụ được, suất mặn và suất chay. Chị Mai, bếp trưởng, xây dựng ngân hàng món ăn: mỗi món có mã riêng và thuộc một hoặc nhiều nhóm món như món mặn, món chay, canh, xào, tráng miệng. Anh Tâm lập bảng giá mẫu theo gói suất, vì suất ăn công nghiệp tính giá theo gói chứ không theo món. Mỗi gói có một cơ cấu suất: suất gồm các phần (phần mặn, phần chay); mỗi phần gồm các nhóm món, là món chính hoặc món phụ; mỗi nhóm có một số cơ cấu món, mỗi cơ cấu món là một dòng trên thực đơn; số lượng chọn cho biết nhân viên được chọn tối đa mấy món trong nhóm, và khi bằng số dòng của nhóm thì cả nhóm đi kèm. Cơ cấu suất là cam kết với khách hàng nên chỉ khai một lần trong gói. Phúc Lộc có ba gói mẫu là Suất thường 35.000đ, Suất tăng cường 40.000đ (mỗi phần thêm một món tráng miệng) và Suất cải thiện 45.000đ (phần mặn có hai món mặn), hiện trên hồ sơ công khai dưới dạng giá tham khảo.
 ### 3.1.4. Tìm kiếm và kết nối hợp tác
-Ngày 02/10, chị Lan tìm nhà cung cấp. Bộ lọc khu vực mặc định lấy Phường Tân Thuận từ địa chỉ công ty. Chị lọc thêm năng lực từ 300 suất mỗi ngày, có suất chay, phục vụ bữa trưa, giá gói thấp nhất không quá 40.000đ. Trang tìm kiếm chỉ hiện những nhà cung cấp đã được xác minh. Chị mở hồ sơ Phúc Lộc, xem các gói mẫu, thực đơn mẫu, nhãn chứng nhận an toàn thực phẩm, rồi gửi một lời mời hợp tác ngắn: thông tin công ty (tự điền), số điện thoại của chị, đánh dấu “Gửi bảng giá”, và một lời nhắn chào hỏi. Lời mời chỉ là kênh liên hệ. Chị hoàn toàn có thể gọi điện thẳng cho Phúc Lộc.
-Anh Tâm nhận email thông báo và gọi lại cho chị Lan. Hai bên trao đổi số suất, giờ ăn, ngân sách ngoài hệ thống. Sau cuộc gọi, anh bấm Chấp nhận lời mời, và quan hệ hợp tác giữa An Phát và Phúc Lộc được tạo trên hệ thống. Ở giai đoạn này, kết nối luôn bắt đầu từ phía doanh nghiệp.
+Chị Lan tìm nhà cung cấp theo khu vực giao (mặc định là phường của công ty), năng lực, suất chay, ca phục vụ và mức giá; kết quả chỉ gồm nhà cung cấp đã được xác minh. Sau khi xem hồ sơ Phúc Lộc, chị gửi lời mời hợp tác gồm thông tin công ty, số điện thoại, yêu cầu gửi bảng giá và lời nhắn. Lời mời chỉ là một kênh liên hệ, doanh nghiệp vẫn có thể gọi trực tiếp cho nhà cung cấp. Anh Tâm nhận email, gọi lại trao đổi số suất, giờ ăn và ngân sách ngoài hệ thống, rồi chấp nhận lời mời. Quan hệ hợp tác giữa hai bên được tạo; ở giai đoạn này, kết nối luôn bắt đầu từ phía doanh nghiệp.
 ### 3.1.5. Báo giá và xác nhận bảng giá
-Anh Tâm gửi cho An Phát bảng giá phiên bản 1, chép từ bảng giá mẫu, kèm ngày áp dụng đề xuất là 12/10 và ghi chú “giá đã gồm vận chuyển trong khu vực, chưa gồm thuế giá trị gia tăng (VAT)”. Chị Lan thấy giá cao hơn ngân sách nên bấm Từ chối, ghi lý do “Suất thường đề nghị 33.000đ”. Sau một cuộc điện thoại thương lượng, anh Tâm tạo phiên bản 2 từ phiên bản trước: Suất thường 33.000đ, Suất tăng cường 38.000đ, Suất cải thiện 43.000đ, kèm lý do điều chỉnh. Ngày 05/10, chị Lan xác nhận phiên bản 2.
-Bảng giá chỉ có giá trị khi doanh nghiệp đã xác nhận. Nhờ vậy, nhà cung cấp không thể nhập một mức giá khác với mức đã thương lượng. Mọi thay đổi sau này, dù là đổi giá hay đổi cơ cấu gói (ví dụ bớt một món phụ), đều phải tạo phiên bản mới và chờ doanh nghiệp xác nhận lại. Giá được áp theo ngày phục vụ, và khi chốt đơn thì đơn giá được lưu cố định vào đơn. Nhân viên đặt món chỉ thấy tên gói, không thấy giá.
+Anh Tâm gửi bảng giá phiên bản 1 chép từ bảng giá mẫu, kèm ngày áp dụng đề xuất và ghi chú “giá đã gồm vận chuyển trong khu vực, chưa gồm thuế giá trị gia tăng (VAT)”. Chị Lan từ chối và nêu lý do. Sau khi thương lượng, anh Tâm tạo phiên bản 2 với Suất thường 33.000đ, Suất tăng cường 38.000đ, Suất cải thiện 43.000đ, và chị Lan xác nhận. Việc xác nhận ngăn nhà cung cấp nhập một mức giá khác với mức đã thương lượng. Mọi thay đổi về giá hoặc cơ cấu gói sau đó đều tạo phiên bản mới và chờ doanh nghiệp xác nhận lại. Giá áp theo ngày phục vụ, đơn giá được lưu cố định vào đơn khi chốt, và nhân viên đặt món chỉ thấy tên gói, không thấy giá.
 ### 3.1.6. Lập và xác nhận hợp đồng
-Ngày 06/10, anh Tâm tạo hợp đồng HĐ-2026-0015 từ mẫu hợp đồng mặc định của nền tảng. Phần thông tin hai bên được hệ thống tự điền từ hồ sơ; người đại diện của An Phát là ông Trần Văn Phát, Giám đốc. Anh Tâm nhập phạm vi (bữa trưa, Thứ Hai đến Thứ Bảy, dự kiến từ 250 đến 300 suất mỗi ngày), địa chỉ giao hàng (Nhà ăn xưởng 2, Lô C, đường số 3, khu công nghiệp Tân Thuận; người nhận là chị Lan), thời hạn từ 12/10/2026 đến 11/10/2027, chu kỳ thanh toán theo tháng với hạn 10 ngày bằng chuyển khoản, và thời hạn báo trước 30 ngày nếu một bên muốn đơn phương chấm dứt. Hợp đồng không ghi giá, chỉ dẫn chiếu “theo bảng giá đã được hai bên xác nhận trên hệ thống”. Phần điều khoản là văn bản lấy từ mẫu, anh Tâm sửa lại cho phù hợp.
-Anh Tâm xuất hợp đồng ra tệp Portable Document Format (PDF) và gửi email cho chị Lan. Hai bên in, ký bản giấy ngoài hệ thống. Ngày 08/10, chị Lan bấm Xác nhận hợp đồng và đính kèm bản scan có chữ ký. Vì ngày bắt đầu còn ở phía trước, hợp đồng ở trạng thái Chờ hiệu lực. Đến 00:00 ngày 12/10, hệ thống tự chuyển hợp đồng sang Hiệu lực. Ngay khi hợp đồng được xác nhận, Phúc Lộc đã được thiết lập khung và thực đơn tuần cho An Phát; còn đặt món và đơn hàng chỉ phát sinh cho những ngày phục vụ nằm trong thời hạn hợp đồng. Trong thời gian hiệu lực, nội dung hợp đồng giữ nguyên.
+Anh Tâm lập hợp đồng HĐ-2026-0015 từ mẫu của nền tảng; thông tin hai bên được tự điền từ hồ sơ. Hợp đồng ghi phạm vi (bữa trưa, Thứ Hai đến Thứ Sáu, dự kiến từ 50 đến 70 suất mỗi ngày), địa chỉ giao hàng, thời hạn từ 12/10/2026 đến 11/10/2027, chu kỳ thanh toán theo tháng với hạn 10 ngày và thời hạn báo trước 30 ngày khi đơn phương chấm dứt. Hợp đồng không ghi giá mà dẫn chiếu bảng giá đã được xác nhận trên hệ thống. Anh Tâm xuất hợp đồng ra tệp Portable Document Format (PDF) và gửi email; hai bên ký bản giấy ngoài hệ thống. Chị Lan xác nhận hợp đồng và đính kèm bản scan có chữ ký. Hợp đồng ở trạng thái Chờ hiệu lực, đến ngày bắt đầu thì hệ thống tự chuyển sang Hiệu lực. Từ khi hợp đồng được xác nhận, nhà cung cấp thiết lập được khung và thực đơn tuần; đặt món và đơn hàng chỉ phát sinh cho ngày phục vụ nằm trong thời hạn hợp đồng. Nội dung hợp đồng giữ nguyên trong thời gian hiệu lực.
 ### 3.1.7. Tạo tài khoản nhân viên
-Song song, chị Lan tạo tài khoản cho từng nhân viên: mã nhân viên, họ tên, phòng ban, email và số điện thoại. Ở giai đoạn này mọi nhân viên đều cần email: mỗi người nhận thư để tự đặt mật khẩu, rồi tự đăng nhập và đặt món. Khi nhân viên nghỉ việc, chị vô hiệu hóa tài khoản (không xóa) để giữ lịch sử đặt món.
-Chị Lan nâng anh Quang, nhân viên phòng Hành chính Nhân sự, lên Admin để cùng quản lý; công ty luôn phải còn ít nhất một Admin. Admin cũng là nhân viên, nên đặt món được như mọi người.
+Chị Lan tạo tài khoản cho từng nhân viên với mã nhân viên, họ tên, phòng ban, email và số điện thoại. Mọi nhân viên đều cần email để nhận thư tự đặt mật khẩu. Nhân viên nghỉ việc bị vô hiệu hóa tài khoản chứ không bị xóa, để giữ lịch sử đặt món. Chị nâng anh Quang lên Admin để cùng quản lý; công ty luôn còn ít nhất một Admin, và Admin vẫn đặt món như các nhân viên khác.
 ### 3.1.8. Thiết lập khung thực đơn
-Ngày 09/10, khi hợp đồng đã được xác nhận và đang chờ hiệu lực, chị Mai thiết lập khung thực đơn riêng cho An Phát. Chị tạo ca Trưa: mở đặt món lúc 14:00 ngày hôm trước, đóng (chốt số lượng) lúc 09:00 ngày phục vụ, giao dự kiến 11:15. Ca không khai ngày phục vụ riêng: ca phục vụ những ngày có thực đơn phục vụ, ở đây là Thứ Hai đến Thứ Bảy.
-Trong ca Trưa, chị tạo ba thực đơn phục vụ, mỗi thực đơn gắn với một gói đã được xác nhận. Suất thường và Suất tăng cường áp dụng các ngày Thứ Hai đến Thứ Năm và Thứ Bảy; riêng Thứ Sáu chỉ có Suất cải thiện. Chị không phải khai lại cơ cấu: thực đơn phục vụ dùng luôn cơ cấu suất của gói, gồm cơ cấu phần (phần mặn, phần chay), các nhóm món của từng phần (mỗi phần có đúng một nhóm loại món chính, các nhóm còn lại là món phụ) và các cơ cấu món, mỗi cơ cấu món là một dòng trên thực đơn tuần. Ví dụ, ở Suất thường, nhóm Món mặn của phần mặn có hai dòng và nhân viên được chọn tối đa một món. Chị chỉ chọn sẵn món mặc định cho từng dòng, như Thịt kho tàu và Cá basa cho hai dòng món mặn.
+Chị Mai tạo ca Trưa cho An Phát: mở đặt món lúc 14:00 ngày hôm trước, đóng và chốt số lượng lúc 09:00 ngày phục vụ, giao dự kiến 11:15. Trong ca, chị tạo ba thực đơn phục vụ, mỗi thực đơn gắn với một gói đã được xác nhận: Suất thường và Suất tăng cường cho Thứ Hai đến Thứ Năm, Suất cải thiện cho Thứ Sáu. Ca phục vụ những ngày có thực đơn phục vụ. Thực đơn phục vụ dùng lại cơ cấu suất của gói, trong đó mỗi phần có đúng một nhóm món chính; chị chỉ chọn sẵn món mặc định cho từng cơ cấu món.
 ### 3.1.9. Lập và công bố thực đơn tuần
-Thứ Ba 20/10, chị Mai chọn hợp đồng với An Phát, chọn Tuần 44 (từ 26/10 đến 01/11) và bấm Khởi tạo thực đơn tuần. Hệ thống chép toàn bộ khung sang tuần mới và điền sẵn các món mặc định. Chị chỉ còn điền hoặc đổi món ở từng dòng, và không thêm hay bớt dòng được. Mỗi dòng chỉ nhận món thuộc nhóm món của dòng, ví dụ dòng thuộc nhóm Canh chỉ chọn được món canh, còn dòng thuộc nhóm Xào chay của phần chay chỉ chọn được món xào chay. Ví dụ ngày Thứ Hai, phần mặn có Thịt kho tàu hoặc Cá basa sốt cà, kèm cơm, canh chua cá lóc và chuối; phần chay có Đậu hũ sốt nấm, kèm cơm, rau muống xào và chuối. Thứ Sáu là bữa cải thiện, có cả Gà chiên nước mắm lẫn Cá basa.
-Chị công bố thực đơn trước hạn 17:00 Thứ Sáu 23/10. Từ lúc đó, nhân viên mới xem được thực đơn. Trước giờ mở đặt món của từng ngày, chị vẫn sửa được món; từ giờ mở đặt món thì món của ngày đó cố định. Khi Phúc Lộc đổi cơ cấu suất bằng một phiên bản bảng giá mới, các tuần đã khởi tạo tự cập nhật theo cơ cấu mới, và chị Mai được báo những ô mới cần điền. Nếu tới giờ mở đặt món mà vẫn còn ô trống, ca vẫn mở: ô trống lấy món mặc định, không có món mặc định thì dòng đó tạm ẩn trong ngày, và chị Lan được báo suất ăn hôm đó thiếu món nào.
+Chị Mai chọn hợp đồng, chọn Tuần 44 (từ 26/10 đến 01/11/2026) và khởi tạo thực đơn tuần. Hệ thống chép khung sang tuần mới và điền sẵn món mặc định. Chị chỉ điền hoặc đổi món ở từng dòng, không thêm hay bớt dòng, và mỗi dòng chỉ nhận món thuộc nhóm món của dòng. Chị công bố thực đơn trước hạn 17:00 Thứ Sáu 23/10; từ lúc đó nhân viên mới xem được. Món của một ngày sửa được tới giờ mở đặt món của ngày đó. Khi cơ cấu suất đổi theo phiên bản bảng giá mới, các tuần đã khởi tạo tự cập nhật và nhà cung cấp được báo những ô cần điền. Nếu tới giờ mở đặt món mà còn ô trống, ô đó lấy món mặc định; không có món mặc định thì dòng tạm ẩn trong ngày và doanh nghiệp được báo suất ăn thiếu món nào.
 ### 3.1.10. Nhân viên đặt món
-14:00 Chủ Nhật 25/10, ca Trưa của ngày Thứ Hai mở đặt món. Anh Minh ở văn phòng mở ứng dụng, chọn Suất thường, phần mặn, món Cá basa sốt cà; mỗi nhóm món phụ của suất thường chỉ có một món nên tự động đi kèm. Chị Hoa chọn Suất thường, phần chay; phần chay chỉ có một món chính nên chị không phải chọn. Hai người được đổi hoặc hủy lựa chọn trước 09:00. Mỗi lần đặt cho một ngày, và mỗi người chỉ được một suất cho mỗi bữa mỗi ngày, tính chung cho mọi nhà cung cấp mà công ty đang hợp tác.
+Lúc 14:00 Chủ Nhật 25/10, ca Trưa của ngày Thứ Hai mở đặt món. Anh Minh chọn Suất thường, phần mặn, món Cá basa sốt cà; các nhóm món phụ chỉ có một món nên tự động đi kèm. Chị Hoa chọn Suất thường, phần chay; phần chay chỉ có một món chính nên chị không phải chọn. Nhân viên được đổi hoặc hủy lựa chọn trước 09:00. Mỗi lần đặt cho một ngày, và mỗi người chỉ được một suất cho mỗi bữa mỗi ngày, tính chung cho mọi nhà cung cấp mà công ty đang hợp tác.
 ### 3.1.11. Chốt đơn và chuẩn bị
-Đúng 09:00 Thứ Hai 26/10, hệ thống tự động khóa ca và chốt đơn. Toàn bộ lượt đặt của An Phát trong ca được gom thành một đơn hàng gồm 250 suất: 200 Suất thường (100 thịt kho, 65 cá basa, 35 chay) và 50 Suất tăng cường. Đơn giá của từng gói được lưu cố định vào đơn, giá trị tạm tính là 8.500.000đ. Phúc Lộc và chị Lan cùng nhận thông báo. Chị Mai xem đơn để biết số suất theo gói, phần và số phần từng món, rồi bếp bắt đầu nấu.
+Đúng 09:00 Thứ Hai 26/10, hệ thống tự động khóa ca và gom các lượt đặt của An Phát thành một đơn hàng 60 suất: 48 Suất thường (24 thịt kho, 15 cá basa, 9 chay) và 12 Suất tăng cường, giá trị tạm tính 2.040.000đ. Đơn giá của từng gói được lưu cố định vào đơn. Hai bên cùng nhận thông báo; chị Mai xem số suất theo gói, phần và số phần từng món để bếp nấu.
 ### 3.1.12. Giao nhận
-10:45, anh Hùng mở phiếu giao nhận trên điện thoại và bấm Xuất giao. 11:12, xe tới nhà ăn xưởng 2, anh bấm Đã giao, và hệ thống ghi giờ giao thực tế. Chị Lan kiểm đếm và thấy một suất thường bị đổ vỡ. Chị nhập số suất thực nhận là 199 Suất thường và 50 Suất tăng cường, ghi lý do, rồi bấm Xác nhận nhận hàng. Đơn chuyển sang Hoàn thành. Hợp đồng thanh toán theo tháng nên anh Hùng bàn giao ngay, không thu tiền tại chỗ. Nếu hợp đồng thanh toán theo ngày, chị Lan phải trả tiền rồi mới nhận hàng.
-Ngày 28/10, chị Lan bận họp và quên xác nhận nhận hàng. Hai giờ sau giờ giao thực tế, Phúc Lộc đánh dấu hoàn thành đơn. Chị Lan nhận thông báo, và số suất đã giao được coi là số suất chấp nhận.
+Anh Hùng, tài xế của Phúc Lộc, bấm Xuất giao khi rời bếp và Đã giao khi tới phòng ăn; hệ thống ghi giờ giao thực tế. Chị Lan kiểm đếm, thấy một suất thường bị đổ vỡ, nhập số thực nhận là 47 Suất thường và 12 Suất tăng cường kèm lý do, rồi bấm Xác nhận nhận hàng. Đơn chuyển sang Hoàn thành. Với chu kỳ thanh toán theo tháng, tài xế bàn giao ngay; nếu thanh toán theo ngày, doanh nghiệp trả tiền rồi mới nhận hàng. Nếu doanh nghiệp quên xác nhận, sau 2 giờ kể từ giờ giao thực tế nhà cung cấp được đánh dấu hoàn thành đơn, và số suất đã giao được coi là số suất chấp nhận.
 ### 3.1.13. Đối soát và thanh toán
-Khi mỗi đơn hoàn thành, hệ thống tính giá trị đơn bằng số suất chấp nhận nhân đơn giá. Ví dụ, đơn ngày 26/10 có giá trị 8.467.000đ. Hợp đồng thanh toán theo tháng, nên 00:00 ngày 02/11 hệ thống tạo bảng kê tháng 10. Bảng kê gom 6 ngày phục vụ từ 26/10 đến 31/10: 932 Suất thường, 215 Suất tăng cường, 255 Suất cải thiện, tổng 49.891.000đ, hạn thanh toán 10/11. Bảng kê chỉ là bản tổng hợp, vì số suất của từng đơn đã được xác nhận trước đó, nên chị Lan không phải xác nhận lại. Bảng kê đã tạo thì không bị sửa. Với hợp đồng thanh toán theo ngày, mỗi đơn có một bảng kê riêng, tạo ngay khi đơn hoàn thành, dù chị Lan xác nhận hay nhà cung cấp đánh dấu hoàn thành.
-Ngày 09/11, An Phát chuyển khoản và chị Lan đính kèm ảnh ủy nhiệm chi. Anh Tâm kiểm tra tài khoản rồi ghi nhận Đã thu cùng mã giao dịch, và bảng kê chuyển sang Đã thanh toán. Nếu quá hạn mà chưa thu đủ, hệ thống tự gửi email nhắc doanh nghiệp. Cả hai bên đều xem được sổ đối soát: số đặt, số giao, số chấp nhận, đã thu, còn nợ.
+Khi đơn hoàn thành, hệ thống tính giá trị đơn bằng số suất chấp nhận nhân đơn giá; ví dụ đơn ngày 26/10 có giá trị 2.007.000đ. Theo chu kỳ tháng, lúc 00:00 ngày 02/11 hệ thống tạo bảng kê tháng 10 gồm 198 Suất thường, 46 Suất tăng cường, 64 Suất cải thiện, tổng 11.034.000đ, hạn thanh toán 10/11/2026. Bảng kê tổng hợp từ các đơn đã có số suất xác nhận nên doanh nghiệp không phải xác nhận lại, và bảng kê đã tạo thì không bị sửa. Với chu kỳ theo ngày, mỗi đơn có một bảng kê riêng, tạo ngay khi đơn hoàn thành. An Phát chuyển khoản và chị Lan đính kèm ảnh ủy nhiệm chi; anh Tâm ghi nhận Đã thu cùng mã giao dịch, và bảng kê chuyển sang Đã thanh toán. Quá hạn mà chưa thu đủ thì hệ thống tự gửi email nhắc doanh nghiệp. Cả hai bên xem được sổ đối soát gồm số đặt, số giao, số chấp nhận, đã thu và còn nợ.
 ### 3.1.14. Kết thúc hợp tác
-Đầu năm 2027, An Phát quyết định chuyển sang tự tổ chức bếp ăn nội bộ. Ngày 01/03/2027, chị Lan gửi thông báo đơn phương chấm dứt hợp đồng trên hệ thống, ghi rõ lý do. Hợp đồng quy định báo trước 30 ngày, nên ngày chấm dứt sớm nhất là 31/03/2027. Ngày chấm dứt là ngày phục vụ cuối cùng, nên Phúc Lộc vẫn giao suất ăn ngày 31/03. Mỗi hợp đồng chỉ có một yêu cầu chấm dứt đang mở, nên trong lúc thông báo này còn hiệu lực, Phúc Lộc không gửi thêm yêu cầu chấm dứt khác. Trong thời gian này, hợp đồng ở trạng thái Sắp chấm dứt và vẫn vận hành bình thường; các trang của hợp đồng đều hiện cảnh báo về ngày chấm dứt. Nếu đổi ý, chị Lan được rút lại thông báo trước ngày đó.
-Từ 00:00 ngày 01/04/2027, hợp đồng chuyển sang Đã chấm dứt. Hệ thống không cho tạo thực đơn hay đặt món cho những ngày sau 31/03, hủy các lượt đặt chưa chốt và báo cho nhân viên. Các đơn đã chốt vẫn được giao nhận và thanh toán bình thường. Lúc 00:00 ngày 02/04, đúng lịch như các tháng khác, hệ thống tạo bảng kê cuối gồm các đơn đã hoàn thành; đơn nào hoàn thành sau thời điểm đó được gom vào một bảng kê bổ sung mang nhãn “Trễ”. Quan hệ hợp tác giữa An Phát và Phúc Lộc vẫn được giữ, kèm toàn bộ lịch sử bảng giá, cho tới khi một trong hai bên chủ động kết thúc quan hệ. Nếu sau này hai bên muốn hợp tác lại trong khi quan hệ còn, chỉ cần lập một hợp đồng mới, không phải kết nối lại từ đầu.
-Nếu hai bên không chấm dứt sớm, hệ thống nhắc cả hai 30 ngày trước ngày hết hạn 11/10/2027. Muốn tiếp tục hợp tác sau ngày đó thì hai bên lập hợp đồng mới; hợp đồng mới lập và xác nhận được ngay khi hợp đồng cũ còn hiệu lực, miễn thời hạn hai hợp đồng không giao nhau, và Phúc Lộc lập lại khung thực đơn cho hợp đồng mới. Nếu không, hợp đồng tự hết hiệu lực từ ngày hôm sau, và mọi việc diễn ra như trường hợp chấm dứt nêu trên.
+Ngày 01/03/2027, An Phát chuyển văn phòng ra ngoài khu vực giao của Phúc Lộc nên chị Lan gửi thông báo đơn phương chấm dứt kèm lý do. Với thời hạn báo trước 30 ngày, ngày chấm dứt sớm nhất là 31/03/2027, cũng là ngày phục vụ cuối. Trong thời gian chờ, hợp đồng ở trạng thái Sắp chấm dứt, vẫn vận hành bình thường và các trang của hợp đồng hiện cảnh báo; mỗi hợp đồng chỉ có một yêu cầu chấm dứt đang mở, và chị Lan được rút lại thông báo trước ngày chấm dứt. Từ 00:00 ngày 01/04/2027, hợp đồng chuyển sang Đã chấm dứt: hệ thống không cho tạo thực đơn hay đặt món cho ngày sau 31/03, hủy các lượt đặt chưa chốt và báo cho nhân viên, còn các đơn đã chốt vẫn được giao nhận và thanh toán. Hệ thống tạo bảng kê cuối đúng lịch, và đơn hoàn thành muộn hơn được gom vào bảng kê bổ sung mang nhãn “Trễ”. Quan hệ hợp tác và lịch sử bảng giá được giữ, nên muốn hợp tác lại chỉ cần lập hợp đồng mới. Nếu không chấm dứt sớm, hệ thống nhắc hai bên 30 ngày trước ngày hết hạn 11/10/2027. Muốn tiếp tục thì hai bên lập hợp đồng mới có thời hạn không giao với hợp đồng cũ và lập lại khung thực đơn; nếu không, hợp đồng tự hết hiệu lực từ ngày hôm sau và được xử lý như khi chấm dứt.
 ## 3.2. Phân tích yêu cầu hệ thống
-//
 ### 3.2.1. Yêu cầu chức năng
-Các chức năng được phân tách trên vai trò của các tác nhân tham gia vào hệ thống
-bao gồm:
-- Người dùng không có tài khoản (Guess):
-- A
-- B
-- C
-- XXX
-- YYY
-- ZZZ
-
-
-### 3.2.2. Yêu cầu phi chức năg
-
-## 3.3. Đặc tả Use Case
-### 3.3.1. Sơ đồ Use Case tổng quát
-Sơ đồ biểu diễn các chức năng của nền tảng, gồm cả một số chức năng dự kiến cho giai đoạn phát triển sau. Phạm vi đặc tả chi tiết gồm 26 use case trình bày ở mục 3.3.2 và 3.3.3.
-
-Hình 3.1. Sơ đồ Use Case tổng quát
-### 3.3.2. Danh sách Use Case theo Actor
-Hệ thống gồm 26 use case, phân nhóm theo tác nhân chính: khách, người dùng đã đăng nhập, admin doanh nghiệp, nhân viên doanh nghiệp, nhà cung cấp suất ăn công nghiệp (NCC), quản trị nền tảng và bộ hẹn giờ. Use case có nhiều tác nhân được xếp vào nhóm của tác nhân chính; đặc tả chi tiết của từng use case nằm ở mục 3.3.3.
+Hệ thống gồm 26 use case, phân nhóm theo tác nhân chính: khách, người dùng đã đăng nhập, admin doanh nghiệp, nhân viên doanh nghiệp, nhà cung cấp, quản trị nền tảng và bộ hẹn giờ. Use case có nhiều tác nhân được xếp vào nhóm của tác nhân chính; đặc tả chi tiết của từng use case nằm ở mục 3.3.2.
 Khách:
 - Đăng ký tài khoản doanh nghiệp
 - Đăng ký tài khoản nhà cung cấp
@@ -174,7 +143,14 @@ Quản trị nền tảng:
 - Khóa / mở khóa doanh nghiệp
 Bộ hẹn giờ:
 - Chốt đơn
-### 3.3.3. Đặc tả chi tiết Use Case theo Actor
+### 3.2.2. Yêu cầu phi chức năng
+
+## 3.3. Đặc tả Use Case
+### 3.3.1. Sơ đồ Use Case tổng quát
+Sơ đồ biểu diễn các chức năng của nền tảng, gồm cả một số chức năng dự kiến cho giai đoạn phát triển sau. Phạm vi đặc tả chi tiết gồm 26 use case trình bày ở mục 3.3.2.
+
+Hình 3.1. Sơ đồ Use Case tổng quát
+### 3.3.2. Đặc tả chi tiết Use Case theo Actor
 - Khách
 - Đăng ký tài khoản doanh nghiệp
 Quy trình đăng ký tài khoản doanh nghiệp:
@@ -603,8 +579,8 @@ Quy tắc nghiệp vụ:
 | Luồng sự kiện chính (Basic flows) | Luồng sự kiện chính (Basic flows) | Luồng sự kiện chính (Basic flows) |
 | Admin doanh nghiệp | Admin doanh nghiệp | Hệ thống |
 | 1. Admin mở thông báo “Đã giao”, hoặc mở “Đơn hàng”. | 1. Admin mở thông báo “Đã giao”, hoặc mở “Đơn hàng”. | 2. Hệ thống hiển thị đơn DELIVERED: số suất theo gói và phần, số giao, giờ giao thực tế, ô nhập số suất thực nhận (mặc định bằng số giao). |
-| 3. Admin kiểm đếm, nhập số suất thực nhận (ví dụ Suất thường 199, Suất tăng cường 50), ghi lý do chênh lệch (ví dụ “1 suất bị đổ vỡ”), rồi bấm “Xác nhận nhận hàng”. | 3. Admin kiểm đếm, nhập số suất thực nhận (ví dụ Suất thường 199, Suất tăng cường 50), ghi lý do chênh lệch (ví dụ “1 suất bị đổ vỡ”), rồi bấm “Xác nhận nhận hàng”. | 4. Hệ thống kiểm tra số liệu, chuyển đơn sang COMPLETED, lưu số suất chấp nhận, ghi chú, người và thời điểm xác nhận. |
-|  |  | 5. Hệ thống tính giá trị đơn (ví dụ 8.467.000đ) và thông báo cho NCC: “Doanh nghiệp đã xác nhận nhận <số suất> suất của đơn <loại bữa> <ngày phục vụ>.” |
+| 3. Admin kiểm đếm, nhập số suất thực nhận (ví dụ Suất thường 47, Suất tăng cường 12), ghi lý do chênh lệch (ví dụ “1 suất bị đổ vỡ”), rồi bấm “Xác nhận nhận hàng”. | 3. Admin kiểm đếm, nhập số suất thực nhận (ví dụ Suất thường 47, Suất tăng cường 12), ghi lý do chênh lệch (ví dụ “1 suất bị đổ vỡ”), rồi bấm “Xác nhận nhận hàng”. | 4. Hệ thống kiểm tra số liệu, chuyển đơn sang COMPLETED, lưu số suất chấp nhận, ghi chú, người và thời điểm xác nhận. |
+|  |  | 5. Hệ thống tính giá trị đơn (ví dụ 2.007.000đ) và thông báo cho NCC: “Doanh nghiệp đã xác nhận nhận <số suất> suất của đơn <loại bữa> <ngày phục vụ>.” |
 | Luồng sự kiện thay thế (Alternative Flows) | Luồng sự kiện thay thế (Alternative Flows) | Luồng sự kiện thay thế (Alternative Flows) |
 | Admin doanh nghiệp | Admin doanh nghiệp | Hệ thống |
 | 1a.1 Người giao hàng quên bấm Đã giao. Admin mở một đơn DELIVERING đã nhận hàng thực tế và bấm “Xác nhận nhận hàng”. | 1a.1 Người giao hàng quên bấm Đã giao. Admin mở một đơn DELIVERING đã nhận hàng thực tế và bấm “Xác nhận nhận hàng”. | 1a.2 Hệ thống ghi giờ giao thực tế bằng thời điểm hiện tại, đánh dấu “Giờ giao do doanh nghiệp ghi”, lấy số giao bằng số suất của đơn, hiển thị ô nhập số suất thực nhận và quay lại bước 3. |
@@ -651,7 +627,7 @@ Quy tắc nghiệp vụ:
 | Luồng sự kiện chính (Basic flows) | Luồng sự kiện chính (Basic flows) | Luồng sự kiện chính (Basic flows) |
 | Tác nhân | Tác nhân | Hệ thống |
 | 1. Admin doanh nghiệp mở hợp đồng ACTIVE (ví dụ HĐ-2026-0015) và chọn “Chấm dứt hợp đồng”. | 1. Admin doanh nghiệp mở hợp đồng ACTIVE (ví dụ HĐ-2026-0015) và chọn “Chấm dứt hợp đồng”. | 2. Hệ thống hiển thị hai cách chấm dứt (thỏa thuận, đơn phương), số ngày báo trước của hợp đồng (30 ngày) và ngày chấm dứt sớm nhất của cách đơn phương. |
-| 3. Admin chọn “Đơn phương”, nhập lý do (ví dụ “Chuyển sang mô hình bếp ăn nội bộ”) và ngày chấm dứt (ví dụ 31/03/2027), rồi bấm “Gửi thông báo” (ví dụ ngày 01/03/2027). | 3. Admin chọn “Đơn phương”, nhập lý do (ví dụ “Chuyển sang mô hình bếp ăn nội bộ”) và ngày chấm dứt (ví dụ 31/03/2027), rồi bấm “Gửi thông báo” (ví dụ ngày 01/03/2027). | 4. Hệ thống kiểm tra lý do, ngày chấm dứt và việc hợp đồng chưa có yêu cầu chấm dứt đang mở. |
+| 3. Admin chọn “Đơn phương”, nhập lý do (ví dụ “Chuyển văn phòng tới phường ngoài khu vực giao của nhà cung cấp”) và ngày chấm dứt (ví dụ 31/03/2027), rồi bấm “Gửi thông báo” (ví dụ ngày 01/03/2027). | 3. Admin chọn “Đơn phương”, nhập lý do (ví dụ “Chuyển văn phòng tới phường ngoài khu vực giao của nhà cung cấp”) và ngày chấm dứt (ví dụ 31/03/2027), rồi bấm “Gửi thông báo” (ví dụ ngày 01/03/2027). | 4. Hệ thống kiểm tra lý do, ngày chấm dứt và việc hợp đồng chưa có yêu cầu chấm dứt đang mở. |
 |  |  | 5. Hệ thống lưu thông báo chấm dứt, chuyển hợp đồng sang TERMINATING, gửi thông báo cho NCC và hiển thị: “Hợp đồng <số hợp đồng> sẽ chấm dứt sau ngày <ngày chấm dứt>.” Các trang của hợp đồng hiện cảnh báo này. |
 | 6. Bộ hẹn giờ kích hoạt lúc 00:00 ngày sau ngày chấm dứt (ví dụ 01/04/2027). | 6. Bộ hẹn giờ kích hoạt lúc 00:00 ngày sau ngày chấm dứt (ví dụ 01/04/2027). | 7. Hệ thống chuyển hợp đồng sang TERMINATED, hủy các lượt đặt chưa chốt của những ngày sau ngày chấm dứt và thông báo cho nhân viên có lượt đặt, rồi thông báo cho hai bên. Bảng kê cuối được tạo theo lịch của use case “Đối soát bảng kê và ghi nhận thanh toán”. |
 | Luồng sự kiện thay thế (Alternative Flows) | Luồng sự kiện thay thế (Alternative Flows) | Luồng sự kiện thay thế (Alternative Flows) |
@@ -662,7 +638,7 @@ Quy tắc nghiệp vụ:
 | 3c.1 Khi bên còn lại chưa phản hồi, bên đề xuất bấm “Rút đề xuất”. | 3c.1 Khi bên còn lại chưa phản hồi, bên đề xuất bấm “Rút đề xuất”. | 3c.2 Hệ thống đóng đề xuất, giữ hợp đồng ở ACTIVE và thông báo cho bên còn lại. Kết thúc use case. |
 | 6a.1 Trước ngày chấm dứt, bên đã gửi thông báo đơn phương bấm “Rút lại thông báo”. | 6a.1 Trước ngày chấm dứt, bên đã gửi thông báo đơn phương bấm “Rút lại thông báo”. | 6a.2 Hệ thống đóng thông báo chấm dứt, chuyển hợp đồng về ACTIVE, bỏ cảnh báo và thông báo cho bên còn lại. Kết thúc use case. |
 | 1a.1 Bộ hẹn giờ kích hoạt lúc 00:00 hằng ngày. | 1a.1 Bộ hẹn giờ kích hoạt lúc 00:00 hằng ngày. | 1a.2 Với hợp đồng ACTIVE còn đúng 30 ngày tới ngày kết thúc, hệ thống gửi email nhắc hai bên. Với hợp đồng ACTIVE đã qua ngày kết thúc (ví dụ 00:00 ngày 12/10/2027 với hợp đồng kết thúc 11/10/2027), hệ thống chuyển sang EXPIRED và thông báo cho hai bên; bảng kê cuối được tạo theo lịch của use case “Đối soát bảng kê và ghi nhận thanh toán”. Kết thúc use case. |
-| 1b.1 Admin doanh nghiệp hoặc NCC mở hợp đồng CONFIRMED, chọn “Đề xuất hủy hợp đồng” và nhập lý do (ví dụ “Ghi nhầm địa chỉ giao là xưởng 1 thay vì xưởng 2”). | 1b.1 Admin doanh nghiệp hoặc NCC mở hợp đồng CONFIRMED, chọn “Đề xuất hủy hợp đồng” và nhập lý do (ví dụ “Ghi nhầm địa chỉ giao là xưởng 1 thay vì xưởng 2”). | 1b.2 Hệ thống lưu đề xuất hủy và gửi thông báo cho bên còn lại. |
+| 1b.1 Admin doanh nghiệp hoặc NCC mở hợp đồng CONFIRMED, chọn “Đề xuất hủy hợp đồng” và nhập lý do (ví dụ “Ghi nhầm địa chỉ giao là tầng 6 thay vì tầng 8”). | 1b.1 Admin doanh nghiệp hoặc NCC mở hợp đồng CONFIRMED, chọn “Đề xuất hủy hợp đồng” và nhập lý do (ví dụ “Ghi nhầm địa chỉ giao là tầng 6 thay vì tầng 8”). | 1b.2 Hệ thống lưu đề xuất hủy và gửi thông báo cho bên còn lại. |
 | 1b.3 Bên còn lại mở đề xuất và bấm “Xác nhận hủy”. | 1b.3 Bên còn lại mở đề xuất và bấm “Xác nhận hủy”. | 1b.4 Hệ thống chuyển hợp đồng sang CANCELLED; khung và thực đơn tuần của hợp đồng không còn dùng; lượt đặt chưa chốt bị hủy và nhân viên nhận thông báo; hệ thống thông báo cho hai bên. Kết thúc use case. |
 | 1c.1 Bên còn lại mở đề xuất hủy, bấm “Từ chối” và nhập lý do. | 1c.1 Bên còn lại mở đề xuất hủy, bấm “Từ chối” và nhập lý do. | 1c.2 Hệ thống đóng đề xuất, giữ hợp đồng ở CONFIRMED và thông báo cho bên đề xuất. Kết thúc use case. |
 | 1d.1 Admin doanh nghiệp hoặc NCC mở “Đối tác”, chọn bên kia và bấm “Kết thúc quan hệ hợp tác” (ví dụ năm 2028, sau khi hợp đồng đã hết hạn, An Phát không muốn nhận bảng giá mới của Phúc Lộc). | 1d.1 Admin doanh nghiệp hoặc NCC mở “Đối tác”, chọn bên kia và bấm “Kết thúc quan hệ hợp tác” (ví dụ năm 2028, sau khi hợp đồng đã hết hạn, An Phát không muốn nhận bảng giá mới của Phúc Lộc). | 1d.2 Hệ thống kiểm tra hai bên không còn hợp đồng chưa kết thúc, chuyển quan hệ sang ENDED, chuyển bảng giá PENDING (nếu có) sang CANCELLED, giữ nguyên lịch sử và thông báo cho bên còn lại. Kết thúc use case. |
@@ -1246,7 +1222,7 @@ Quy tắc nghiệp vụ:
 | Luồng sự kiện chính (Basic flows) | Luồng sự kiện chính (Basic flows) | Luồng sự kiện chính (Basic flows) |
 | Tác nhân | Tác nhân | Hệ thống |
 | 1. Bộ hẹn giờ kích hoạt tác vụ lập bảng kê (ví dụ 00:00 ngày 02/11/2026). | 1. Bộ hẹn giờ kích hoạt tác vụ lập bảng kê (ví dụ 00:00 ngày 02/11/2026). | 2. Hệ thống xác định các hợp đồng có kỳ thanh toán vừa kết thúc theo chu kỳ (ví dụ hợp đồng giữa A và F chu kỳ Tháng, kỳ từ 12/10 đến 31/10). |
-|  |  | 3. Hệ thống gom các đơn COMPLETED của kỳ, tính tổng tiền (ví dụ 49.891.000đ), tính hạn thanh toán (ví dụ 10/11/2026), tạo bảng kê UNPAID, rồi gửi email và thông báo cho hai bên. |
+|  |  | 3. Hệ thống gom các đơn COMPLETED của kỳ, tính tổng tiền (ví dụ 11.034.000đ), tính hạn thanh toán (ví dụ 10/11/2026), tạo bảng kê UNPAID, rồi gửi email và thông báo cho hai bên. |
 | 4. Sau khi nhận tiền ngoài hệ thống, NCC mở bảng kê, bấm “Ghi nhận đã thu”, nhập số tiền, ngày, phương thức và mã giao dịch. | 4. Sau khi nhận tiền ngoài hệ thống, NCC mở bảng kê, bấm “Ghi nhận đã thu”, nhập số tiền, ngày, phương thức và mã giao dịch. | 5. Hệ thống kiểm tra số tiền, lưu lần thu, tính lại số còn phải thu, chuyển bảng kê sang PAID nếu đã thu đủ (hoặc PARTIALLY_PAID nếu còn thiếu) và thông báo cho Admin doanh nghiệp. |
 | Luồng sự kiện thay thế (Alternative Flows) | Luồng sự kiện thay thế (Alternative Flows) | Luồng sự kiện thay thế (Alternative Flows) |
 | Tác nhân | Tác nhân | Hệ thống |
@@ -1346,7 +1322,7 @@ Quy tắc nghiệp vụ:
 | Quản trị nền tảng | Quản trị nền tảng | Hệ thống |
 | 1. Quản trị chọn “Doanh nghiệp”. | 1. Quản trị chọn “Doanh nghiệp”. | 2. Hệ thống hiển thị danh sách doanh nghiệp (tên pháp lý, mã số thuế, ngày kích hoạt, trạng thái), tìm được theo tên hoặc mã số thuế. |
 | 3. Quản trị chọn một doanh nghiệp ACTIVE. | 3. Quản trị chọn một doanh nghiệp ACTIVE. | 4. Hệ thống hiển thị thông tin doanh nghiệp, danh sách Admin, các hợp đồng chưa kết thúc (nếu có) và lịch sử khóa, mở khóa. |
-| 5. Quản trị bấm “Khóa doanh nghiệp”, nhập lý do (ví dụ “Đăng ký giả mạo, trùng mã số thuế với Công ty TNHH May mặc An Phát đã được xác minh”) và xác nhận. | 5. Quản trị bấm “Khóa doanh nghiệp”, nhập lý do (ví dụ “Đăng ký giả mạo, trùng mã số thuế với Công ty TNHH May mặc An Phát đã được xác minh”) và xác nhận. | 6. Hệ thống kiểm tra đã có lý do và doanh nghiệp không còn hợp đồng chưa kết thúc. |
+| 5. Quản trị bấm “Khóa doanh nghiệp”, nhập lý do (ví dụ “Đăng ký giả mạo, trùng mã số thuế với Công ty TNHH Công nghệ An Phát đã được xác minh”) và xác nhận. | 5. Quản trị bấm “Khóa doanh nghiệp”, nhập lý do (ví dụ “Đăng ký giả mạo, trùng mã số thuế với Công ty TNHH Công nghệ An Phát đã được xác minh”) và xác nhận. | 6. Hệ thống kiểm tra đã có lý do và doanh nghiệp không còn hợp đồng chưa kết thúc. |
 |  |  | 7. Hệ thống chuyển doanh nghiệp sang DISABLED, thu hồi mọi phiên đăng nhập của doanh nghiệp, chuyển các lời mời hợp tác đang chờ sang CANCELLED, lưu lịch sử, gửi email kèm lý do cho mọi Admin của doanh nghiệp và thông báo: “Đã khóa doanh nghiệp <tên doanh nghiệp>.” |
 | Luồng sự kiện thay thế (Alternative Flows) | Luồng sự kiện thay thế (Alternative Flows) | Luồng sự kiện thay thế (Alternative Flows) |
 | Quản trị nền tảng | Quản trị nền tảng | Hệ thống |
@@ -1409,7 +1385,92 @@ Các trạng thái:
 | CLOSED (đơn hàng) | Đã chốt số lượng, NCC đang chuẩn bị |
 
 ## 3.4. Activity Diagram
-//
+Mục này trình bày sơ đồ hoạt động của 26 use case, xếp theo tác nhân chính như danh sách ở mục 3.2.1. Mỗi sơ đồ vẽ luồng sự kiện chính và các luồng ngoại lệ của đặc tả; luồng thay thế không vẽ.
+- Khách
+- Đăng ký tài khoản doanh nghiệp
+
+Hình 3.2. Activity Diagram Đăng ký tài khoản doanh nghiệp
+- Đăng ký tài khoản nhà cung cấp
+
+Hình 3.3. Activity Diagram Đăng ký tài khoản nhà cung cấp
+- Tìm kiếm và xem hồ sơ nhà cung cấp
+
+Hình 3.4. Activity Diagram Tìm kiếm và xem hồ sơ nhà cung cấp
+- Người dùng
+- Đăng nhập
+
+Hình 3.5. Activity Diagram Đăng nhập
+- Quản lý tài khoản cá nhân và thông báo
+
+Hình 3.6. Activity Diagram Quản lý tài khoản cá nhân và thông báo
+- Admin doanh nghiệp
+- Gửi lời mời hợp tác
+
+Hình 3.7. Activity Diagram Gửi lời mời hợp tác
+- Xác nhận bảng giá
+
+Hình 3.8. Activity Diagram Xác nhận bảng giá
+- Xác nhận hợp đồng
+
+Hình 3.9. Activity Diagram Xác nhận hợp đồng
+- Quản lý nhân viên doanh nghiệp
+
+Hình 3.10. Activity Diagram Quản lý nhân viên doanh nghiệp
+- Xác nhận nhận hàng
+
+Hình 3.11. Activity Diagram Xác nhận nhận hàng
+- Kết thúc hợp đồng (hết hạn / chấm dứt)
+
+Hình 3.12. Activity Diagram Kết thúc hợp đồng (hết hạn / chấm dứt)
+- Nhân viên doanh nghiệp
+- Đặt món
+
+Hình 3.13. Activity Diagram Đặt món
+- Nhà cung cấp
+- Quản lý hồ sơ công khai nhà cung cấp
+
+Hình 3.14. Activity Diagram Quản lý hồ sơ công khai nhà cung cấp
+- Quản lý ngân hàng món và nhóm món
+
+Hình 3.15. Activity Diagram Quản lý ngân hàng món và nhóm món
+- Thiết lập gói suất mẫu và cơ cấu suất
+
+Hình 3.16. Activity Diagram Thiết lập gói suất mẫu và cơ cấu suất
+- Phản hồi lời mời hợp tác
+
+Hình 3.17. Activity Diagram Phản hồi lời mời hợp tác
+- Lập và gửi bảng giá
+
+Hình 3.18. Activity Diagram Lập và gửi bảng giá
+- Tạo và gửi hợp đồng
+
+Hình 3.19. Activity Diagram Tạo và gửi hợp đồng
+- Thiết lập ca ăn
+
+Hình 3.20. Activity Diagram Thiết lập ca ăn
+- Thiết lập thực đơn phục vụ
+
+Hình 3.21. Activity Diagram Thiết lập thực đơn phục vụ
+- Lập và công bố thực đơn tuần
+
+Hình 3.22. Activity Diagram Lập và công bố thực đơn tuần
+- Giao hàng
+
+Hình 3.23. Activity Diagram Giao hàng
+- Đối soát bảng kê và ghi nhận thanh toán
+
+Hình 3.24. Activity Diagram Đối soát bảng kê và ghi nhận thanh toán
+- Quản trị nền tảng
+- Xác minh tài khoản nhà cung cấp
+
+Hình 3.25. Activity Diagram Xác minh tài khoản nhà cung cấp
+- Khóa / mở khóa doanh nghiệp
+
+Hình 3.26. Activity Diagram Khóa / mở khóa doanh nghiệp
+- Bộ hẹn giờ
+- Chốt đơn
+
+Hình 3.27. Activity Diagram Chốt đơn
 ## 3.5. Class Diagram
 //
 ## 3.6. Entity-Relationship Diagram (ERD)

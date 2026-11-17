@@ -175,12 +175,12 @@ def run(text, bold=False):
             '<w:t xml:space="preserve">%s</w:t></w:r>' % (b, escape(text)))
 
 
-def para(runs, style=None, num=None, ppr_extra=""):
+def para(runs, style=None, num=None, ppr_extra="", ilvl=0):
     ppr = ""
     if style:
         ppr += '<w:pStyle w:val="%s"/>' % STY.get(style, style)
     if num is not None:
-        ppr += '<w:numPr><w:ilvl w:val="0"/><w:numId w:val="%d"/></w:numPr>' % num
+        ppr += '<w:numPr><w:ilvl w:val="%d"/><w:numId w:val="%d"/></w:numPr>' % (ilvl, num)
     ppr += ppr_extra
     return "<w:p><w:pPr>%s</w:pPr>%s</w:p>" % (ppr, "".join(runs))
 
@@ -418,10 +418,12 @@ def resolve_styles(styles_xml):
         STY[key] = found[name.lower()]
 
 
-def ensure_numbering(num_xml):
-    """Thêm (nếu chưa có) ba kiểu danh sách của mục đặc tả UC; trả về numbering.xml và numId."""
+def ensure_numbering(num_xml, defs=NUM_DEFS):
+    """Thêm (nếu chưa có) các kiểu danh sách trong defs (mặc định ba kiểu của mục đặc tả UC);
+    trả về numbering.xml và numId. Định dạng, chữ và thụt trái là chuỗi/số cho danh sách một cấp,
+    hoặc ba danh sách cùng độ dài cho danh sách nhiều cấp (mỗi phần tử một cấp; thụt là cặp (trái, treo))."""
     ids = []
-    for name, fmt, text, left, bold, font in NUM_DEFS:
+    for name, fmt, text, left, bold, font in defs:
         m = re.search(r'<w:abstractNum [^>]*w:abstractNumId="(\d+)"[^>]*>(?:(?!</w:abstractNum>).)*'
                       r'<w:name w:val="%s"/>' % name, num_xml, flags=re.S)
         if m:
@@ -433,11 +435,16 @@ def ensure_numbering(num_xml):
                 rpr += '<w:rFonts w:ascii="%s" w:hAnsi="%s" w:hint="default"/>' % (font, font)
             if bold:
                 rpr += "<w:b/><w:bCs/>"
-            absn = ('<w:abstractNum w:abstractNumId="%s"><w:multiLevelType w:val="singleLevel"/>'
-                    '<w:name w:val="%s"/><w:lvl w:ilvl="0"><w:start w:val="1"/>'
-                    '<w:numFmt w:val="%s"/><w:lvlText w:val="%s"/><w:lvlJc w:val="left"/>'
-                    '<w:pPr><w:ind w:left="%d" w:hanging="360"/></w:pPr><w:rPr>%s</w:rPr>'
-                    '</w:lvl></w:abstractNum>' % (aid, name, fmt, text, left, rpr))
+            levels = (list(zip(fmt, text, left)) if isinstance(fmt, (list, tuple))
+                      else [(fmt, text, (left, 360))])
+            lvls = "".join('<w:lvl w:ilvl="%d"><w:start w:val="1"/>'
+                           '<w:numFmt w:val="%s"/><w:lvlText w:val="%s"/><w:lvlJc w:val="left"/>'
+                           '<w:pPr><w:ind w:left="%d" w:hanging="%d"/></w:pPr><w:rPr>%s</w:rPr>'
+                           '</w:lvl>' % (i, f, t, l, h, rpr)
+                           for i, (f, t, (l, h)) in enumerate(levels))
+            absn = ('<w:abstractNum w:abstractNumId="%s"><w:multiLevelType w:val="%s"/>'
+                    '<w:name w:val="%s"/>%s</w:abstractNum>'
+                    % (aid, "singleLevel" if len(levels) == 1 else "multilevel", name, lvls))
             pos = num_xml.find("<w:num ")
             pos = pos if pos >= 0 else num_xml.index("</w:numbering>")
             num_xml = num_xml[:pos] + absn + num_xml[pos:]
