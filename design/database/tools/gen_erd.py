@@ -24,7 +24,8 @@ from xml.sax.saxutils import escape
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "design" / "tools"))
-from domain_model import CLASSES, RELATIONS, ENUMS, SQL_TYPE, CLASS_DIAGRAMS  # noqa: E402
+from domain_model import (CLASSES, RELATIONS, ENUMS, SQL_TYPE, CLASS_DIAGRAMS, GENERALIZATIONS,  # noqa: E402
+                          ERD_INHERITANCE, ASSOCIATION_CLASSES, JOIN_TABLE_NAMES)
 
 OUT = ROOT / "design" / "database"
 FONT, FS, LINE_H = "Helvetica, Arial, sans-serif", 12, 18
@@ -40,22 +41,45 @@ def many(m):
     return "*" in m
 
 
+PARENT = {child: parent for child, parent, _s in GENERALIZATIONS}
+ACLASS_OF = {pair: cls for cls, pair in ASSOCIATION_CLASSES.items()}
+
+
+def table_of(c):
+    """Bảng chứa class c: lớp con của kế thừa single_table nằm trong bảng lớp cha; lớp cha concrete không có bảng."""
+    if ERD_INHERITANCE.get(PARENT.get(c)) == "single_table":
+        return snake(PARENT[c])
+    return None if ERD_INHERITANCE.get(c) == "concrete" else snake(c)
+
+
 def tables():
-    """Bảng, cột và khóa ngoại suy ra từ mô hình miền."""
+    """Bảng, cột và khóa ngoại suy ra từ mô hình miền (kế thừa ánh xạ theo ERD_INHERITANCE)."""
     tbl = {}
     for c, (_mod, at, src) in CLASSES.items():
-        cols = [dict(name="id", type="bigint", pk=True, fk=None, null=False, src="khóa chính thay thế (ER-21)")]
-        for n, t, s in at:
-            sql = SQL_TYPE.get(t, "varchar(30)")
-            if t in ENUMS:
-                sql = "varchar(30)"
-            cols.append(dict(name=snake(n), type=sql, pk=False, fk=None, null=True, src=s))
-        tbl[snake(c)] = dict(cls=c, cols=cols, src=src)
+        t = table_of(c)
+        if t is None:
+            continue
+        if t not in tbl:
+            tbl[t] = dict(cls=c, src=src, cols=[
+                dict(name="id", type="bigint", pk=True, fk=None, null=False, src="khóa chính thay thế (ER-21)")])
+            if ERD_INHERITANCE.get(c) == "single_table":
+                tbl[t]["cols"].append(dict(name="account_type", type="varchar(30)", pk=False, fk=None, null=False,
+                                           src="cột phân loại lớp con (single_table)"))
+        inherited = CLASSES[PARENT[c]][1] if ERD_INHERITANCE.get(PARENT.get(c)) == "concrete" else []
+        for n, typ, s in inherited + at:
+            sql = "varchar(30)" if typ in ENUMS else SQL_TYPE.get(typ, "varchar(30)")
+            if not any(cl["name"] == snake(n) for cl in tbl[t]["cols"]):
+                tbl[t]["cols"].append(dict(name=snake(n), type=sql, pk=False, fk=None, null=True, src=s))
     joins = []
     for i, (a, b, kind, ma, mb, src) in enumerate(RELATIONS):
-        ta, tb = snake(a), snake(b)
+        ta, tb = table_of(a), table_of(b)
+        acls = ACLASS_OF.get((a, b))
+        if acls:                                           # nhiều–nhiều có Association Class: bảng của class giữ hai khóa ngoại
+            for ref in (ta, tb):
+                tbl[snake(acls)]["cols"].append(dict(name=ref + "_id", type="bigint", pk=False, fk=ref, null=False, src=src))
+            continue
         if many(ma) and many(mb):                          # nhiều–nhiều: bảng nối
-            jn = "%s_%s" % (ta, tb)
+            jn = JOIN_TABLE_NAMES.get((a, b), "%s_%s" % (ta, tb))
             tbl[jn] = dict(cls=None, src=src, cols=[
                 dict(name=ta + "_id", type="bigint", pk=True, fk=ta, null=False, src=src),
                 dict(name=tb + "_id", type="bigint", pk=True, fk=tb, null=False, src=src)])
@@ -65,6 +89,9 @@ def tables():
             owner, ref, nullable = ta, tb, mb.startswith("0")
         else:
             owner, ref, nullable = tb, ta, ma.startswith("0")
+        owner_cls = a if owner == ta else b
+        if owner_cls in PARENT and ERD_INHERITANCE.get(PARENT[owner_cls]) == "single_table":
+            nullable = True                                # cột của một lớp con trong bảng chung: lớp con khác để rỗng
         col = ref + "_id"
         if any(cl["name"] == col for cl in tbl[owner]["cols"]):
             col = "%s_%s_id" % (ref, i)
@@ -76,9 +103,12 @@ def edges(tbl):
     """Mỗi khóa ngoại một đường: (bảng con, bảng cha, bội số phía cha, bội số phía con)."""
     out = []
     for i, (a, b, kind, ma, mb, src) in enumerate(RELATIONS):
-        ta, tb = snake(a), snake(b)
-        if many(ma) and many(mb):
-            jn = "%s_%s" % (ta, tb)
+        ta, tb = table_of(a), table_of(b)
+        if (a, b) in ACLASS_OF:
+            out.append((snake(ACLASS_OF[(a, b)]), ta, "1", "0..*"))
+            out.append((snake(ACLASS_OF[(a, b)]), tb, "1", "0..*"))
+        elif many(ma) and many(mb):
+            jn = JOIN_TABLE_NAMES.get((a, b), "%s_%s" % (ta, tb))
             out.append((jn, ta, "1", "0..*"))
             out.append((jn, tb, "1", "0..*"))
         elif many(ma):
@@ -88,11 +118,25 @@ def edges(tbl):
     return out
 
 
+def create_order(tbl):
+    """Thứ tự CREATE TABLE: bảng được tham chiếu tạo trước bảng có khóa ngoại tới nó (giữ thứ tự gốc khi được)."""
+    done, out = set(), []
+    while len(out) < len(tbl):
+        ready = [t for t in tbl if t not in done
+                 and all(c["fk"] in done or c["fk"] == t for c in tbl[t]["cols"] if c["fk"])]
+        if not ready:
+            sys.exit("Khóa ngoại tạo vòng giữa các bảng: %s" % sorted(set(tbl) - done))
+        done.add(ready[0])
+        out.append(ready[0])
+    return out
+
+
 def ddl(tbl):
     lines = ["-- DS-02: DDL MySQL 8 sinh từ design/tools/domain_model.py bằng design/database/tools/gen_erd.py.",
              "-- Đề xuất, chờ duyệt: tên bảng snake_case, khóa chính thay thế id, cột trạng thái varchar(30),",
              "-- chưa có cột tenant (câu hỏi 6 của design/database/drawing-rules.md).", ""]
-    for t, d in tbl.items():
+    for t in create_order(tbl):
+        d = tbl[t]
         defs = []
         for c in d["cols"]:
             s = "  %s %s%s" % (c["name"], c["type"].upper(), "" if c["null"] else " NOT NULL")
@@ -214,8 +258,13 @@ def main():
     for name, rows in CLASS_DIAGRAMS:
         trows = []
         for r in rows:
-            tr = [snake(c) for c in r]
-            trows.append(tr)
+            tr = []
+            for c in r:
+                t = table_of(c)
+                if t and t not in tr and not any(t in x for x in trows):
+                    tr.append(t)
+            if tr:
+                trows.append(tr)
         present = {t for r in trows for t in r}
         extra = [jn for jn, a, b, _i in joins if a in present and b in present]
         if extra:
