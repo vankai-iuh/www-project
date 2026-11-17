@@ -45,6 +45,7 @@ ACT_W = {"main": 230, "error": 200}
 DEC = (36, 36)          # decision node
 NODE = 20               # initial / final node
 MARGIN = 20             # lề sơ đồ
+ARROW_PAD = 8           # nới ô bao của control flow: VP cắt nét vẽ ngoài ô bao, làm mất một cánh đầu mũi tên
 
 
 # ------------------------------------------------------------------ đọc bảng truy vết
@@ -111,7 +112,8 @@ def layout(d):
         code = e["code"]
         col = "main"
         if lane == system and (code.startswith("E") or
-                               (code.startswith("F") and any(s.startswith("E") for s in incoming.get(code, [])))):
+                               (code[0] in "DF" and any(by[s].get("col", (None, ""))[1] == "error"
+                                                        for s in incoming.get(code, []) if s in by))):
             col = "error"
         e["col"] = (lane, col)
         k = e["kind"]
@@ -119,7 +121,7 @@ def layout(d):
             w = ACT_W[col if col == "error" else "main"]
             lines = wrap(e["text"], w)
             h = max(len(lines) * LINE_H + 22, 40)
-        elif k == "Decision Node":
+        elif k in ("Decision Node", "Merge Node"):
             w, h = DEC
         else:
             w, h = NODE, NODE
@@ -142,6 +144,15 @@ def layout(d):
                 if f["src"] == code and t and t["code"].startswith("E"):
                     eh = max(len(wrap(t["text"], ACT_W["error"])) * LINE_H + 22, 40)
                     y = max(y, cursor[(system, "error")] + eh / 2 - h / 2)
+        if k == "Decision Node" and e["text"]:
+            # điều kiện ghi phía trên bên phải hình thoi (AD-03); không đè phần tử phía trên
+            lx = col_x[e["col"]] + w / 2 + 8
+            right = (col_x[(lane, "main")] - ACT_W["main"] / 2 - 10 if col == "error"
+                     else lane_x[lane] + lane_w[lane] - 6)
+            lw = int(min(len(e["text"]) * CHAR_W + 16, right - lx))
+            lh = len(wrap(e["text"], lw)) * LINE_H + 4
+            y = max(y, cursor[e["col"]] - GAP + 8 + lh - h / 2)
+            e["lbl"] = (lx, lw, lh)
         e["x"] = col_x[e["col"]] - w / 2
         e["y"] = y
         e["cy"] = y + h / 2
@@ -195,6 +206,9 @@ def route(d, f):
     if a["col"][0] != d["system"] and b["col"][0] == d["system"]:
         sy = ay + ah * 0.7                                   # tác nhân sang nút quyết định ở hàng dưới
         return [(ax + aw, sy), (bcx, sy), (bcx, by_)]
+    if b["kind"] == "Merge Node" and bcy < acy:              # vòng lặp quay lên merge node: đi vòng bên trái
+        lx = d["lane_x"][d["system"]] + 15                   # sát mép trái làn, không cắt thông báo lỗi
+        return [(ax, acy), (lx, acy), (lx, bcy), (bx, bcy)]
     if a["code"].startswith("E") and bcy > acy:              # thông báo lỗi đi tiếp xuống bước sau: xuống rồi sang phải
         return [(acx, ay + ah), (acx, bcy), (bx, bcy)]
     if bcy > acy:                                            # xuống dưới, lệch cột
@@ -325,15 +339,20 @@ def build(diagrams):
                 a = dict(SHAPE_BASE)
                 if k == "Action":
                     a.update(ShowCallBehaviorOption="0")
-                if k in ("Initial Node", "Activity Final Node", "Decision Node"):
+                if k in ("Initial Node", "Activity Final Node", "Decision Node", "Merge Node"):
                     a["ConnectionPointType"] = "1"
-                if k == "Decision Node":
+                if k in ("Decision Node", "Merge Node"):
                     a["DecisionMergeNodeConnectionPointStyle"] = "2"
                 a.update(Height=int(e["h"]), Id=s, MetaModelElement=m, Model=m, Name=e["text"],
                          Width=int(e["w"]), X=int(round(e["x"])), Y=int(round(e["y"])), ZOrder=nextz())
                 if k == "Action":
                     cap = dict(Height=int(e["h"]), InternalHeight="-2147483648", InternalWidth="-2147483648",
                                Side="Center", Visible="true", Width=int(e["w"]), X="-143", Y="-197")
+                    fill = WHITE
+                elif "lbl" in e:
+                    lx, lw, lh = e["lbl"]
+                    cap = dict(Height=lh, InternalHeight=lh, InternalWidth=lw, Side="None", Visible="true",
+                               Width=lw, X=int(lx), Y=int(e["cy"] - lh))
                     fill = WHITE
                 else:
                     cap = dict(Height="0", InternalHeight="-2147483648", InternalWidth="-2147483648",
@@ -378,13 +397,14 @@ def build(diagrams):
             a = dict(Background=WHITE, ConnectorLabelOrientation="4", ConnectorLineJumps="4",
                      ConnectorStyle="Rectilinear", CreatorDiagramType="ActivityDiagram", Foreground=BLACK,
                      From=ids[f["src"]][1], FromConnectType="0", FromPinType="1", FromShapeXDiff="0",
-                     FromShapeYDiff="0", Height=int(max(ys) - min(ys)) or 1, Id=s, MetaModelElement=m, Model=m,
+                     FromShapeYDiff="0", Height=int(max(ys) - min(ys)) + 2 * ARROW_PAD, Id=s, MetaModelElement=m, Model=m,
                      ModelElementNameAlignment="4", Name=f["guard"], PaintThroughLabel="2", RequestRebuild="false",
                      RequestRebuildFromEnd="false", RequestRebuildToEnd="false", RequestResetCaption="false",
                      RequestResetCaptionFitWidth="false", RequestResetCaptionSize="false", Selectable="true",
                      ShowConnectorName="2", To=ids[f["dst"]][1], ToConnectType="0", ToPinType="1",
                      ToShapeXDiff="0", ToShapeYDiff="0", UseFromShapeCenter="false", UseToShapeCenter="false",
-                     Width=int(max(xs) - min(xs)) or 1, X=int(min(xs)), Y=int(min(ys)), ZOrder=nextz())
+                     Width=int(max(xs) - min(xs)) + 2 * ARROW_PAD,
+                     X=int(min(xs)) - ARROW_PAD, Y=int(min(ys)) - ARROW_PAD, ZOrder=nextz())
             if f["guard"]:
                 # nhãn đặt sát nút quyết định: trên đoạn ngang, bên phải đoạn dọc (như ảnh mẫu)
                 p0, p1 = pts[0], pts[1]

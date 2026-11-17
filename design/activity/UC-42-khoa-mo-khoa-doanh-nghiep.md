@@ -1,13 +1,13 @@
 # Activity: UC-42 Khóa / mở khóa doanh nghiệp
 
-> Sinh tự động bằng `design/activity/tools/gen_trace_from_specs.py` từ UC-42 trong `analysis/uc/uc-specs.md` (ngày 16/11/2026). Chờ người dùng rà theo mẫu chuẩn UC-13. Sửa đặc tả thì chạy lại script; sửa tay file này thì xóa dòng "Sinh tự động" để script không ghi đè.
+> Sinh tự động bằng `design/activity/tools/gen_trace_from_specs.py` từ UC-42 trong `analysis/uc/uc-specs.md` (ngày 17/11/2026). Chờ người dùng rà theo mẫu chuẩn UC-13. Sửa đặc tả thì chạy lại script; sửa tay file này thì xóa dòng "Sinh tự động" để script không ghi đè.
 
 | | |
 |---|---|
 | UC | UC-42 Khóa / mở khóa doanh nghiệp, `analysis/uc/uc-specs.md` |
 | Ảnh | `design/activity/UC-42-khoa-mo-khoa-doanh-nghiep.png` (xuất từ Visual Paradigm) |
 | Project VP | `design/vp/activity.vpp`, sơ đồ "UC-42-khoa-mo-khoa-doanh-nghiep"; XML nguồn `design/vp/activity.xml` |
-| Trạng thái | Đã vẽ tự động (16/11/2026), chờ duyệt |
+| Trạng thái | Đã vẽ tự động (17/11/2026), chờ duyệt |
 
 ![UC-42 activity](UC-42-khoa-mo-khoa-doanh-nghiep.png)
 
@@ -31,9 +31,9 @@ Vẽ lại: `python3 design/activity/tools/gen_vp_activity.py UC-42`.
 | A4 | Action | HỆ THỐNG | Hiển thị thông tin doanh nghiệp, danh sách Admin, các hợp đồng chưa kết thúc (nếu có) và lịch sử khóa, mở khóa. | bước 4 |
 | A5 | Action | QUẢN TRỊ NỀN TẢNG | Quản trị bấm "Khóa doanh nghiệp", nhập lý do và xác nhận. | bước 5 |
 | A6 | Action | HỆ THỐNG | Kiểm tra đã có lý do và doanh nghiệp không còn hợp đồng chưa kết thúc. | bước 6 |
-| D6_1 | Decision Node | HỆ THỐNG | (không ghi chữ) | ngoại lệ 6.1 |
+| D6_1 | Decision Node | HỆ THỐNG | Chưa nhập lý do? | ngoại lệ 6.1 |
 | E6_1 | Action | HỆ THỐNG | Thông báo "Vui lòng nhập lý do khóa." | ngoại lệ 6.1 |
-| D6_2 | Decision Node | HỆ THỐNG | (không ghi chữ) | ngoại lệ 6.2 |
+| D6_2 | Decision Node | HỆ THỐNG | Doanh nghiệp còn hợp đồng chưa kết thúc? | ngoại lệ 6.2 |
 | E6_2 | Action | HỆ THỐNG | Thông báo "Doanh nghiệp còn <số> hợp đồng chưa kết thúc (<danh sách số hợp đồng>). Giai đoạn 1 chỉ khóa được doanh nghiệp không có hợp đồng chưa kết thúc." | ngoại lệ 6.2 |
 | F1 | Activity Final Node | HỆ THỐNG |  | ngoại lệ 6.2 (kết thúc use case) |
 | A7 | Action | HỆ THỐNG | Chuyển doanh nghiệp sang DISABLED, thu hồi mọi phiên đăng nhập của doanh nghiệp, chuyển các lời mời hợp tác đang chờ sang CANCELLED, lưu lịch sử, gửi email kèm lý do cho mọi Admin của doanh nghiệp và thông báo: "Đã khóa doanh nghiệp <tên doanh nghiệp>." | bước 7 |
@@ -50,11 +50,11 @@ Vẽ lại: `python3 design/activity/tools/gen_vp_activity.py UC-42`.
 | A4 | A5 |  | luồng chính |
 | A5 | A6 |  | luồng chính |
 | A6 | D6_1 |  | luồng chính |
-| D6_1 | E6_1 | Chưa nhập lý do | ngoại lệ 6.1 ("Nếu chưa nhập lý do") |
-| D6_1 | D6_2 | Ngược lại | phủ định ngoại lệ 6.1, đi tiếp luồng chính |
-| D6_2 | E6_2 | Doanh nghiệp còn hợp đồng chưa kết thúc | ngoại lệ 6.2 ("Nếu doanh nghiệp còn hợp đồng chưa kết thúc") |
+| D6_1 | E6_1 | true | ngoại lệ 6.1 ("Nếu chưa nhập lý do") |
+| D6_1 | D6_2 | false | phủ định ngoại lệ 6.1, đi tiếp luồng chính |
+| D6_2 | E6_2 | true | ngoại lệ 6.2 ("Nếu doanh nghiệp còn hợp đồng chưa kết thúc") |
 | E6_2 | F1 |  | ngoại lệ 6.2 |
-| D6_2 | A7 | Ngược lại | phủ định ngoại lệ 6.2, đi tiếp luồng chính |
+| D6_2 | A7 | false | phủ định ngoại lệ 6.2, đi tiếp luồng chính |
 | A7 | F2 |  | kết thúc luồng chính |
 | E6_1 | A5 |  | ngoại lệ 6.1 ("quay lại bước 5") |
 
@@ -69,7 +69,7 @@ Vẽ lại: `python3 design/activity/tools/gen_vp_activity.py UC-42`.
 
 ## 5. Câu hỏi còn mở
 
-- Guard của nhánh đi tiếp ghi "Ngược lại" (sinh tự động), khác UC-13 dùng mệnh đề phủ định viết tay. Chờ người dùng chọn một cách cho mọi sơ đồ.
+- Nút quyết định ghi điều kiện của ngoại lệ dạng câu hỏi; nhánh ngoại lệ ghi true, nhánh đi tiếp ghi false (AD-03, chốt 17/11/2026).
 - Action bỏ phần ví dụ "(vd …)" và mã dẫn chiếu trong ngoặc của đặc tả để sơ đồ gọn và đúng WR-51.
 
 ## 6. Kết quả rà ảnh

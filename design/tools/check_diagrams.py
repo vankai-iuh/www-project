@@ -118,15 +118,26 @@ def check_activity():
         png = md.with_suffix(".png").exists()
         res["AK-06"] = (OK if style_ok and png else FAIL, note + ("" if png else "; chưa có PNG") +
                         "; dòng chữ của VP Community Edition ở góc ảnh")
-        # AK-07: decision một luồng vào
-        multi = [k for k in dec if len(inc.get(k, [])) != 1]
-        res["AK-07"] = (OK if not multi else FAIL, "decision nhiều luồng vào: %s" % multi if multi else "")
-        # AK-08: guard loại trừ và phủ hết
-        res["AK-08"] = (OK, "mỗi decision có nhánh điều kiện ngoại lệ và nhánh còn lại") if all(
-            len(out.get(k, [])) == 2 for k in dec) else (FAIL, "decision không đủ hai nhánh")
-        # AK-09: chỉ dùng ký hiệu đã duyệt (AD-01 đến AD-06)
-        used = set(kinds.values()) - {"Initial Node", "Action", "Decision Node", "Activity Final Node"}
-        res["AK-09"] = (OK if not used else FAIL, "ký hiệu ngoài AD-01 đến AD-06: %s" % used if used else "")
+        # AK-07: decision một luồng vào, merge node một luồng ra
+        merges = {k for k, v in kinds.items() if v == "Merge Node"}
+        multi = [k for k in dec if len(inc.get(k, [])) != 1] + [k for k in merges if len(out.get(k, [])) != 1]
+        res["AK-07"] = (OK if not multi else FAIL, "decision nhiều luồng vào hoặc merge nhiều luồng ra: %s" % multi if multi else "")
+        # AK-08: decision ghi điều kiện; hai nhánh ra là cặp true/false (loại trừ và phủ hết)
+        guards = {k: sorted(f[2] for f in flows if f[0] == k) for k in dec}
+        bad = [k for k in dec if guards[k] != ["false", "true"]]
+        notext = [e[0] for e in elems if e[1] == "Decision Node" and not e[3].endswith("?")]
+        res["AK-08"] = (OK if not bad and not notext else FAIL,
+                        "nhánh không phải true/false: %s" % bad if bad else
+                        "decision thiếu điều kiện: %s" % notext if notext else "điều kiện trên nút, nhánh true/false")
+        # AK-09: chỉ dùng ký hiệu đã duyệt (AD-01 đến AD-06, Merge Node theo AD-15)
+        used = set(kinds.values()) - {"Initial Node", "Action", "Decision Node", "Activity Final Node", "Merge Node"}
+        res["AK-09"] = (OK if not used else FAIL, "ký hiệu chưa duyệt: %s" % used if used else "")
+        # AK-10: action "Kiểm tra …" đứng ngay trước decision chỉ kiểm tra, không lưu, chuyển, tạo, gửi hay thông báo
+        texts = {e[0]: e[3] for e in elems}
+        early = [f[0] for f in flows if f[1] in dec and kinds.get(f[0]) == "Action"
+                 and texts[f[0]].startswith("Kiểm tra")
+                 and re.search(r"(?i)(^|\s)(lưu|chuyển|tạo|gửi|kích hoạt)\s|thông báo:", texts[f[0]])]
+        res["AK-10"] = (OK if not early else FAIL, "lưu hoặc thông báo trước khi kiểm tra: %s" % early if early else "")
         rows.append((code, md.stem, res))
     return rows
 
@@ -234,8 +245,8 @@ def main():
     lines = ["# Kết quả tự kiểm tra sơ đồ ngày 16/11/2026", "",
              "> Sinh bằng `python3 design/tools/check_diagrams.py`. Giải thích và việc cần quyết ở `design/review/2026-11-16-giai-thich.md`.", "",
              "## 1. Activity (%d sơ đồ)" % len(act), "",
-             "| UC | AK-01 | AK-02 | AK-03 | AK-04 | AK-05 | AK-06 | AK-07 | AK-08 | AK-09 |",
-             "|---|---|---|---|---|---|---|---|---|---|"]
+             "| UC | AK-01 | AK-02 | AK-03 | AK-04 | AK-05 | AK-06 | AK-07 | AK-08 | AK-09 | AK-10 |",
+             "|---|---|---|---|---|---|---|---|---|---|---|"]
     fails = []
     for code, stem, res in act:
         lines.append("| %s | %s |" % (code, " | ".join(res[k][0] for k in sorted(res))))

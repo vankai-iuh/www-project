@@ -1,13 +1,13 @@
 # Activity: UC-11 Quản lý hồ sơ công khai nhà cung cấp
 
-> Sinh tự động bằng `design/activity/tools/gen_trace_from_specs.py` từ UC-11 trong `analysis/uc/uc-specs.md` (ngày 16/11/2026). Chờ người dùng rà theo mẫu chuẩn UC-13. Sửa đặc tả thì chạy lại script; sửa tay file này thì xóa dòng "Sinh tự động" để script không ghi đè.
+> Sinh tự động bằng `design/activity/tools/gen_trace_from_specs.py` từ UC-11 trong `analysis/uc/uc-specs.md` (ngày 17/11/2026). Chờ người dùng rà theo mẫu chuẩn UC-13. Sửa đặc tả thì chạy lại script; sửa tay file này thì xóa dòng "Sinh tự động" để script không ghi đè.
 
 | | |
 |---|---|
 | UC | UC-11 Quản lý hồ sơ công khai nhà cung cấp, `analysis/uc/uc-specs.md` |
 | Ảnh | `design/activity/UC-11-quan-ly-ho-so-cong-khai-nha-cung-cap.png` (xuất từ Visual Paradigm) |
 | Project VP | `design/vp/activity.vpp`, sơ đồ "UC-11-quan-ly-ho-so-cong-khai-nha-cung-cap"; XML nguồn `design/vp/activity.xml` |
-| Trạng thái | Đã vẽ tự động (16/11/2026), chờ duyệt |
+| Trạng thái | Đã vẽ tự động (17/11/2026), chờ duyệt |
 
 ![UC-11 activity](UC-11-quan-ly-ho-so-cong-khai-nha-cung-cap.png)
 
@@ -30,11 +30,12 @@ Vẽ lại: `python3 design/activity/tools/gen_vp_activity.py UC-11`.
 | A3 | Action | NHÀ CUNG CẤP | Cập nhật thông tin hồ sơ và bấm "Xem trước". | bước 3 |
 | A4 | Action | HỆ THỐNG | Hiển thị thẻ kết quả và hồ sơ chi tiết đúng như doanh nghiệp sẽ thấy. | bước 4 |
 | A5 | Action | NHÀ CUNG CẤP | Bấm "Lưu". | bước 5 |
-| A6 | Action | HỆ THỐNG | Kiểm tra các trường bắt buộc, lưu hồ sơ và thông báo: "Đã cập nhật hồ sơ công khai." Nếu NCC ở VERIFIED, trang tìm kiếm dùng thông tin mới ngay. | bước 6 |
-| D6_1 | Decision Node | HỆ THỐNG | (không ghi chữ) | ngoại lệ 6.1 |
+| A6 | Action | HỆ THỐNG | Kiểm tra các trường bắt buộc. | bước 6 (vế "kiểm tra") |
+| D6_1 | Decision Node | HỆ THỐNG | Thiếu tên hiển thị, khu vực giao, năng lực hoặc chưa chọn ca phục vụ nào? | ngoại lệ 6.1 |
 | E6_1 | Action | HỆ THỐNG | Thông báo "Vui lòng nhập đủ các thông tin bắt buộc của thẻ kết quả." | ngoại lệ 6.1 |
-| D6_2 | Decision Node | HỆ THỐNG | (không ghi chữ) | ngoại lệ 6.2 |
+| D6_2 | Decision Node | HỆ THỐNG | Năng lực tối thiểu lớn hơn năng lực tối đa? | ngoại lệ 6.2 |
 | E6_2 | Action | HỆ THỐNG | Thông báo "Năng lực tối thiểu không được lớn hơn năng lực tối đa." | ngoại lệ 6.2 |
+| A6_2 | Action | HỆ THỐNG | Lưu hồ sơ và thông báo: "Đã cập nhật hồ sơ công khai." Nếu NCC ở VERIFIED, trang tìm kiếm dùng thông tin mới ngay. | bước 6 (vế còn lại) |
 | F1 | Activity Final Node | HỆ THỐNG |  | kết thúc luồng chính sau bước 6 |
 
 ## 3. Control flow
@@ -48,10 +49,11 @@ Vẽ lại: `python3 design/activity/tools/gen_vp_activity.py UC-11`.
 | A4 | A5 |  | luồng chính |
 | A5 | A6 |  | luồng chính |
 | A6 | D6_1 |  | luồng chính |
-| D6_1 | E6_1 | Thiếu tên hiển thị, khu vực giao, năng lực hoặc chưa chọn ca phục vụ nào | ngoại lệ 6.1 ("Nếu thiếu tên hiển thị, khu vực giao, năng lực hoặc chưa chọn ca phục vụ nào") |
-| D6_1 | D6_2 | Ngược lại | phủ định ngoại lệ 6.1, đi tiếp luồng chính |
-| D6_2 | E6_2 | Năng lực tối thiểu lớn hơn năng lực tối đa | ngoại lệ 6.2 ("Nếu năng lực tối thiểu lớn hơn năng lực tối đa") |
-| D6_2 | F1 | Ngược lại | phủ định ngoại lệ 6.2, đi tiếp luồng chính |
+| D6_1 | E6_1 | true | ngoại lệ 6.1 ("Nếu thiếu tên hiển thị, khu vực giao, năng lực hoặc chưa chọn ca phục vụ nào") |
+| D6_1 | D6_2 | false | phủ định ngoại lệ 6.1, đi tiếp luồng chính |
+| D6_2 | E6_2 | true | ngoại lệ 6.2 ("Nếu năng lực tối thiểu lớn hơn năng lực tối đa") |
+| D6_2 | A6_2 | false | phủ định ngoại lệ 6.2, đi tiếp luồng chính |
+| A6_2 | F1 |  | kết thúc luồng chính |
 | E6_1 | A3 |  | ngoại lệ 6.1 ("quay lại bước 3") |
 | E6_2 | A3 |  | ngoại lệ 6.2 ("quay lại bước 3") |
 
@@ -69,7 +71,7 @@ Vẽ lại: `python3 design/activity/tools/gen_vp_activity.py UC-11`.
 
 ## 5. Câu hỏi còn mở
 
-- Guard của nhánh đi tiếp ghi "Ngược lại" (sinh tự động), khác UC-13 dùng mệnh đề phủ định viết tay. Chờ người dùng chọn một cách cho mọi sơ đồ.
+- Nút quyết định ghi điều kiện của ngoại lệ dạng câu hỏi; nhánh ngoại lệ ghi true, nhánh đi tiếp ghi false (AD-03, chốt 17/11/2026).
 - Action bỏ phần ví dụ "(vd …)" và mã dẫn chiếu trong ngoặc của đặc tả để sơ đồ gọn và đúng WR-51.
 
 ## 6. Kết quả rà ảnh
