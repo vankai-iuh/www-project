@@ -397,7 +397,7 @@ Thông báo: người nhận của từng sự kiện theo bảng sự kiện th
 | **Quản trị nền tảng** | **Hệ thống** |
 | 1. Quản trị chọn "Doanh nghiệp". | 2. Hệ thống hiển thị danh sách doanh nghiệp (tên pháp lý, mã số thuế, ngày kích hoạt, trạng thái), tìm được theo tên hoặc mã số thuế. |
 | 3. Quản trị chọn một doanh nghiệp `ACTIVE`. | 4. Hệ thống hiển thị thông tin doanh nghiệp, danh sách Admin, các hợp đồng chưa kết thúc (nếu có) và lịch sử khóa, mở khóa. |
-| 5. Quản trị bấm "Khóa doanh nghiệp", nhập lý do (vd "Đăng ký giả mạo, trùng mã số thuế với Công ty TNHH May mặc An Phát đã được xác minh") và xác nhận. | 6. Hệ thống kiểm tra đã có lý do và doanh nghiệp không còn hợp đồng chưa kết thúc. |
+| 5. Quản trị bấm "Khóa doanh nghiệp", nhập lý do (vd "Đăng ký giả mạo, trùng mã số thuế với Công ty TNHH Công nghệ An Phát đã được xác minh") và xác nhận. | 6. Hệ thống kiểm tra đã có lý do và doanh nghiệp không còn hợp đồng chưa kết thúc. |
 | | 7. Hệ thống chuyển doanh nghiệp sang `DISABLED`, thu hồi mọi phiên đăng nhập của doanh nghiệp, chuyển các lời mời hợp tác đang chờ sang `CANCELLED`, lưu lịch sử, gửi email kèm lý do cho mọi Admin của doanh nghiệp và thông báo: "Đã khóa doanh nghiệp <tên doanh nghiệp>." |
 | **Luồng sự kiện thay thế (Alternative Flows)** | |
 | **Quản trị nền tảng** | **Hệ thống** |
@@ -1398,8 +1398,8 @@ Thông báo: người nhận của từng sự kiện theo bảng sự kiện th
 | **Luồng sự kiện chính (Basic flows)** | |
 | **Admin doanh nghiệp** | **Hệ thống** |
 | 1. Admin mở thông báo "Đã giao", hoặc mở "Đơn hàng". | 2. Hệ thống hiển thị đơn `DELIVERED`: số suất theo gói và phần, số giao, giờ giao thực tế, ô nhập số suất thực nhận (mặc định bằng số giao). |
-| 3. Admin kiểm đếm, nhập số suất thực nhận (vd Suất thường 199, Suất tăng cường 50), ghi lý do chênh lệch (vd "1 suất bị đổ vỡ"), rồi bấm "Xác nhận nhận hàng". | 4. Hệ thống kiểm tra số liệu, chuyển đơn sang `COMPLETED`, lưu số suất chấp nhận, ghi chú, người và thời điểm xác nhận. |
-| | 5. Hệ thống tính giá trị đơn (vd 8.467.000đ) và thông báo cho NCC: "Doanh nghiệp đã xác nhận nhận <số suất> suất của đơn <loại bữa> <ngày phục vụ>." |
+| 3. Admin kiểm đếm, nhập số suất thực nhận (vd Suất thường 47, Suất tăng cường 12), ghi lý do chênh lệch (vd "1 suất bị đổ vỡ"), rồi bấm "Xác nhận nhận hàng". | 4. Hệ thống kiểm tra số liệu, chuyển đơn sang `COMPLETED`, lưu số suất chấp nhận, ghi chú, người và thời điểm xác nhận. |
+| | 5. Hệ thống tính giá trị đơn (vd 2.007.000đ) và thông báo cho NCC: "Doanh nghiệp đã xác nhận nhận <số suất> suất của đơn <loại bữa> <ngày phục vụ>." |
 | **Luồng sự kiện thay thế (Alternative Flows)** | |
 | **Admin doanh nghiệp** | **Hệ thống** |
 | 1a.1 Người giao hàng quên bấm Đã giao. Admin mở một đơn `DELIVERING` đã nhận hàng thực tế và bấm "Xác nhận nhận hàng". | 1a.2 Hệ thống ghi giờ giao thực tế bằng thời điểm hiện tại, đánh dấu "Giờ giao do doanh nghiệp ghi", lấy số giao bằng số suất của đơn (BR-38.2), hiển thị ô nhập số suất thực nhận và quay lại bước 3. |
@@ -1456,7 +1456,7 @@ Thông báo: người nhận của từng sự kiện theo bảng sự kiện th
 | **Luồng sự kiện chính (Basic flows)** | |
 | **Tác nhân** | **Hệ thống** |
 | 1. Bộ hẹn giờ kích hoạt tác vụ lập bảng kê (vd 00:00 ngày 02/11/2026). | 2. Hệ thống xác định các hợp đồng có kỳ thanh toán vừa kết thúc theo chu kỳ (BR-22.1) (vd hợp đồng giữa A và F chu kỳ Tháng, kỳ từ 12/10 đến 31/10). |
-| | 3. Hệ thống gom các đơn `COMPLETED` của kỳ, tính tổng tiền (vd 49.891.000đ), tính hạn thanh toán (vd 10/11/2026), tạo bảng kê `UNPAID`, rồi gửi email và thông báo cho hai bên. |
+| | 3. Hệ thống gom các đơn `COMPLETED` của kỳ, tính tổng tiền (vd 11.034.000đ), tính hạn thanh toán (vd 10/11/2026), tạo bảng kê `UNPAID`, rồi gửi email và thông báo cho hai bên. |
 | 4. Sau khi nhận tiền ngoài hệ thống, NCC mở bảng kê, bấm "Ghi nhận đã thu", nhập số tiền, ngày, phương thức và mã giao dịch. | 5. Hệ thống kiểm tra số tiền, lưu lần thu, tính lại số còn phải thu, chuyển bảng kê sang `PAID` nếu đã thu đủ (hoặc `PARTIALLY_PAID` nếu còn thiếu) và thông báo cho Admin doanh nghiệp. |
 | **Luồng sự kiện thay thế (Alternative Flows)** | |
 | **Tác nhân** | **Hệ thống** |
@@ -1532,7 +1532,7 @@ Nhãn "Trễ" của bảng kê bổ sung (Q-70) không phải trạng thái; b�
 | **Luồng sự kiện chính (Basic flows)** | |
 | **Tác nhân** | **Hệ thống** |
 | 1. Admin doanh nghiệp mở hợp đồng `ACTIVE` (vd HĐ-2026-0015) và chọn "Chấm dứt hợp đồng". | 2. Hệ thống hiển thị hai cách chấm dứt (thỏa thuận, đơn phương), số ngày báo trước của hợp đồng (30 ngày) và ngày chấm dứt sớm nhất của cách đơn phương. |
-| 3. Admin chọn "Đơn phương", nhập lý do (vd "Chuyển sang mô hình bếp ăn nội bộ") và ngày chấm dứt (vd 31/03/2027), rồi bấm "Gửi thông báo" (vd ngày 01/03/2027). | 4. Hệ thống kiểm tra lý do, ngày chấm dứt và việc hợp đồng chưa có yêu cầu chấm dứt đang mở. |
+| 3. Admin chọn "Đơn phương", nhập lý do (vd "Chuyển văn phòng tới phường ngoài khu vực giao của nhà cung cấp") và ngày chấm dứt (vd 31/03/2027), rồi bấm "Gửi thông báo" (vd ngày 01/03/2027). | 4. Hệ thống kiểm tra lý do, ngày chấm dứt và việc hợp đồng chưa có yêu cầu chấm dứt đang mở. |
 | | 5. Hệ thống lưu thông báo chấm dứt, chuyển hợp đồng sang `TERMINATING`, gửi thông báo cho NCC và hiển thị: "Hợp đồng <số hợp đồng> sẽ chấm dứt sau ngày <ngày chấm dứt>." Các trang của hợp đồng hiện cảnh báo này. |
 | 6. Bộ hẹn giờ kích hoạt lúc 00:00 ngày sau ngày chấm dứt (vd 01/04/2027). | 7. Hệ thống chuyển hợp đồng sang `TERMINATED`, hủy các lượt đặt chưa chốt của những ngày sau ngày chấm dứt và thông báo cho nhân viên có lượt đặt, rồi thông báo cho hai bên. Bảng kê cuối được tạo theo lịch của UC-22. |
 | **Luồng sự kiện thay thế (Alternative Flows)** | |
@@ -1543,7 +1543,7 @@ Nhãn "Trễ" của bảng kê bổ sung (Q-70) không phải trạng thái; b�
 | 3c.1 Khi bên còn lại chưa phản hồi, bên đề xuất bấm "Rút đề xuất". | 3c.2 Hệ thống đóng đề xuất, giữ hợp đồng ở `ACTIVE` và thông báo cho bên còn lại. Kết thúc use case. |
 | 6a.1 Trước ngày chấm dứt, bên đã gửi thông báo đơn phương bấm "Rút lại thông báo". | 6a.2 Hệ thống đóng thông báo chấm dứt, chuyển hợp đồng về `ACTIVE`, bỏ cảnh báo và thông báo cho bên còn lại (Q-32). Kết thúc use case. |
 | 1a.1 Bộ hẹn giờ kích hoạt lúc 00:00 hằng ngày. | 1a.2 Với hợp đồng `ACTIVE` còn đúng 30 ngày tới ngày kết thúc, hệ thống gửi email nhắc hai bên. Với hợp đồng `ACTIVE` đã qua ngày kết thúc (vd 00:00 ngày 12/10/2027 với hợp đồng kết thúc 11/10/2027), hệ thống chuyển sang `EXPIRED` và thông báo cho hai bên; bảng kê cuối được tạo theo lịch của UC-22. Kết thúc use case. |
-| 1b.1 Admin doanh nghiệp hoặc NCC mở hợp đồng `CONFIRMED`, chọn "Đề xuất hủy hợp đồng" và nhập lý do (vd "Ghi nhầm địa chỉ giao là xưởng 1 thay vì xưởng 2"). | 1b.2 Hệ thống lưu đề xuất hủy và gửi thông báo cho bên còn lại. |
+| 1b.1 Admin doanh nghiệp hoặc NCC mở hợp đồng `CONFIRMED`, chọn "Đề xuất hủy hợp đồng" và nhập lý do (vd "Ghi nhầm địa chỉ giao là tầng 6 thay vì tầng 8"). | 1b.2 Hệ thống lưu đề xuất hủy và gửi thông báo cho bên còn lại. |
 | 1b.3 Bên còn lại mở đề xuất và bấm "Xác nhận hủy". | 1b.4 Hệ thống chuyển hợp đồng sang `CANCELLED`; khung và thực đơn tuần của hợp đồng không còn dùng; lượt đặt chưa chốt bị hủy và nhân viên nhận thông báo; hệ thống thông báo cho hai bên. Kết thúc use case. |
 | 1c.1 Bên còn lại mở đề xuất hủy, bấm "Từ chối" và nhập lý do. | 1c.2 Hệ thống đóng đề xuất, giữ hợp đồng ở `CONFIRMED` và thông báo cho bên đề xuất. Kết thúc use case. |
 | 1d.1 Admin doanh nghiệp hoặc NCC mở "Đối tác", chọn bên kia và bấm "Kết thúc quan hệ hợp tác" (vd năm 2028, sau khi hợp đồng đã hết hạn, An Phát không muốn nhận bảng giá mới của Phúc Lộc). | 1d.2 Hệ thống kiểm tra hai bên không còn hợp đồng chưa kết thúc, chuyển quan hệ sang `ENDED`, chuyển bảng giá `PENDING` (nếu có) sang `CANCELLED`, giữ nguyên lịch sử và thông báo cho bên còn lại. Kết thúc use case. |

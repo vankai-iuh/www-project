@@ -3,6 +3,24 @@
 > Mỗi lần thay đổi tài liệu hoặc code thì thêm **một mục ở đầu file**. File này là "ảnh chụp" tiến độ theo thời gian; trạng thái hiện tại xem `docs/STATUS.md`.
 > Mẫu: `## YYYY-MM-DD HH:MM — <người> — <tóm tắt>` · Nội dung · Mã liên quan · File · Tiến độ.
 
+## 2026-11-17, Mai Văn Khai và Claude: đổi bối cảnh doanh nghiệp mẫu sang văn phòng công nghệ dưới 100 nhân sự
+
+- Nội dung: doanh nghiệp A đổi thành Công ty TNHH Công nghệ An Phát (văn phòng tầng 8 tòa nhà Tân Thuận Tower, khoảng 80 nhân viên), phục vụ bữa trưa Thứ Hai đến Thứ Sáu, dự kiến từ 50 đến 70 suất mỗi ngày. Tính lại dữ liệu mẫu: đơn 26/10 gồm 60 suất (2.040.000đ), thực nhận 47 Suất thường và 12 Suất tăng cường (2.007.000đ); bảng kê tháng 10 gồm 5 ngày, 11.034.000đ. Năng lực NCC F từ 50 đến 1.500 suất, bộ lọc tìm kiếm từ 70 suất. Lý do chấm dứt mẫu: chuyển văn phòng ra ngoài khu vực giao. Giai đoạn 2: ví dụ đặt hộ, hủy đột xuất, phát suất, phiếu tổng hợp và bảng kê điều chỉnh viết lại cho văn phòng (thực tập sinh và nhân viên thời vụ chưa có email, tòa nhà mất điện). Quy tắc nghiệp vụ và Q-xx không đổi. Báo cáo Word sinh lại.
+- Mã: UC-04, UC-12, UC-18, UC-21, UC-22, UC-38, UC-42
+- File: `analysis/scenario.md`, `analysis/scenario-narrative.md`, `analysis/scenario-phase2.md`, `analysis/uc/uc-specs.md`, `design/activity/UC-21-ket-thuc-hop-dong-het-han-cham-dut.md`, `analysis/report/DacTaHeThong - Nhom 14.docx`, `docs/progress.md`
+- Tiến độ: Q-xx không đổi (81/82 đã chốt)
+
+## 2026-11-17, Mai Văn Khai và Claude: rà Danh mục chữ viết tắt, viết mục 3.1 Khảo sát nghiệp vụ
+
+- Nội dung:
+  - Báo cáo mục 3.1 dựng từ `analysis/scenario-narrative.md` mục 1 đến 14 (14 đề mục 3.1.1 đến 3.1.14, bỏ mã UC); mục 15 giai đoạn 2 không chép vì thuộc chương 5. `build_uc_section.py` thêm `scenario_section()` và `annotate_first()`.
+  - `scenario-narrative.md` sửa theo WR-01, WR-02, WR-53: bỏ mũi tên và gạch ngang nối ý; viết đủ ATTP, mã NV, HR, KCN, Admin NCC; chú thích TNHH, SaaS, PDF, VAT ở lần dùng đầu.
+  - Danh mục chữ viết tắt: mỗi từ có chú thích ở lần dùng đầu (MB, JPG, PNG, QR, ISO thêm bằng `FIRST_USE`); "vd" đổi thành "ví dụ" (60 chỗ); "SAAS" ở 1.5 sửa thành "SaaS". WWW và TP.HCM chỉ có trên bìa (tên môn, địa điểm).
+  - Khôi phục sơ đồ Use Case mục 3.3.1 bị mất ở bản Word chưa commit (chạy lại `insert_uc_diagram.py`).
+- Mã: WR-01, WR-02, WR-51, WR-53
+- File: `analysis/scenario-narrative.md`, `analysis/report/tools/build_uc_section.py`, `analysis/report/DacTaHeThong - Nhom 14.docx`, `analysis/report-outline.md`, `analysis/uc/writing-rules.md`, `docs/progress.md`
+- Tiến độ: 3.1 và Danh mục chữ viết tắt chờ nhóm review
+
 ## 2026-11-16, Mai Văn Khai và Claude: sơ đồ tổng hợp Class và ERD
 
 - Nội dung: thêm `class-0-tong-hop` vào `CLASS_DIAGRAMS` của `design/tools/domain_model.py`; chạy lại hai script, có `design/class/class-0-tong-hop.png` (Visual Paradigm, 36 class, 56 quan hệ) và `design/database/erd-0-tong-hop.png`, `.svg` (39 bảng). Hai sơ đồ này gồm toàn bộ phần tử của 4 sơ đồ nhóm; kiểm tra tự động chạy lại, kết quả không đổi. DS-02, DS-04 thêm dòng sơ đồ tổng hợp.
