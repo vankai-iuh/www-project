@@ -11,18 +11,16 @@
 | Mục báo cáo | Nguồn (Markdown) | Phụ trách | Trạng thái |
 |---|---|---|---|
 | Danh mục chữ viết tắt (trước chương 1) | Sinh bằng `analysis/report/tools/build_uc_section.py` (chỉ liệt kê từ có trong file, WR-53; chú thích lần dùng đầu ở nguồn hoặc `FIRST_USE`) | Mai Văn Khai | Chờ review |
-| **Chương 1: Giới thiệu đề tài** | | | |
-| 1.1 Tổng quan · 1.2 Mục tiêu · 1.3 Phạm vi · 1.6 Ý nghĩa thực tiễn | `analysis/overview.md` _(chưa tạo)_ | | Chưa làm |
-| 1.4 Đối tượng sử dụng | `analysis/actors.md` | | Đang viết |
-| 1.5 Công nghệ sử dụng | `docs/decisions/` (ADR-001 Multi-tenant SaaS, ADR-004 tech stack — đang đề xuất) | | Đang viết |
+| **Chương 1: Tổng quan đề tài** | | | |
+| 1.1 Giới thiệu đề tài · 1.2 Bối cảnh và lý do chọn đề tài · 1.3 Mục tiêu đề tài · 1.4 Đối tượng sử dụng · 1.5 Phạm vi đề tài · 1.6 Ý nghĩa và kết quả dự kiến | `analysis/overview.md` (nguồn: `CLAUDE.md`, `scenario.md`, `actors.md`, ADR-001, ADR-006). Xuất cùng lệnh `build_uc_section.py`, script sinh cả đề mục 1.n. Mục 1.5 b Phạm vi kỹ thuật để "//", bổ sung khi chốt công nghệ (ADR-004) | Mai Văn Khai | Chờ review |
 | **Chương 2: Cơ sở lý thuyết & công nghệ** | | | |
 | 2.1 Kiến trúc · 2.2 Front-end · 2.3 Back-end · 2.4 CSDL | `analysis/theory.md` _(chưa tạo, viết sau khi chốt tech stack)_ | | Chưa làm |
 | **Chương 3: Phân tích & thiết kế** | | | |
 | 3.1 Khảo sát nghiệp vụ (kịch bản) | `analysis/scenario-narrative.md` mục 1 đến 14 (văn xuôi giai đoạn 1; mục 15 giai đoạn 2 thuộc 5.3), mỗi mục một đề mục 3.1.n · chi tiết quy tắc: `analysis/scenario.md`. Xuất cùng lệnh `build_uc_section.py` | Mai Văn Khai | Chờ review |
-| 3.2.1 Yêu cầu chức năng (theo actor) | `analysis/actors.md` + FR trong `analysis/uc/uc-specs.md` (phần Bổ sung) | | Chưa làm |
+| 3.2.1 Yêu cầu chức năng: lời dẫn và danh sách use case theo tác nhân chính | `analysis/use-cases.md` + `analysis/uc/uc-specs.md`. Xuất cùng lệnh `build_uc_section.py` | Mai Văn Khai | Chờ review |
 | 3.2.2 Yêu cầu phi chức năng | `analysis/nfr.md` | | Chưa làm |
 | 3.3.1 Sơ đồ Use Case tổng quát | `analysis/use-case-diagrams/UC-00-tong-quat-vp.png`, vẽ bằng Visual Paradigm (ADR-005, cập nhật 15/11/2026), gồm 26 UC giai đoạn 1 và một số chức năng giai đoạn sau; chênh lệch với đặc tả: `analysis/use-case-diagram.md` mục 6. Chèn vào trang A4 ngang riêng bằng `python3 analysis/report/tools/insert_uc_diagram.py "analysis/report/DacTaHeThong - Nhom 14.docx"` | Mai Văn Khai | Chờ review |
-| 3.3.2 Danh sách UC theo actor (lời dẫn, danh sách); 3.3.3 Đặc tả chi tiết UC theo actor | `analysis/use-cases.md` + `analysis/uc/uc-specs.md` (đặc tả gộp, viết theo `analysis/uc/writing-rules.md`); chỉ đặc tả 26 UC giai đoạn 1 (ADR-006, Q-61). Xuất bằng `python3 analysis/report/tools/build_uc_section.py "analysis/report/DacTaHeThong - Nhom 14.docx"` | Mai Văn Khai | Chờ review |
+| 3.3.2 Đặc tả chi tiết UC theo actor | `analysis/use-cases.md` + `analysis/uc/uc-specs.md` (đặc tả gộp, viết theo `analysis/uc/writing-rules.md`); chỉ đặc tả 26 UC giai đoạn 1 (ADR-006, Q-61). Xuất bằng `python3 analysis/report/tools/build_uc_section.py "analysis/report/DacTaHeThong - Nhom 14.docx"` | Mai Văn Khai | Chờ review |
 | 3.4 Activity Diagram | `design/activity/UC-xx-*.png` (vẽ trong Visual Paradigm, ADR-005 cập nhật 15/11/2026) + `.md` (bảng truy vết); quy tắc `design/activity/drawing-rules.md`; chỉ UC giai đoạn 1. Đang thí điểm UC-13 | Mai Văn Khai | Đang viết |
 | 3.x Sequence Diagram _(bổ sung, chưa có trong .docx)_ | `design/sequence/UC-xx-*.md` + `.png` (VP) | | Chưa làm |
 | 3.5 Class Diagram | `design/class-diagram.md` + `.png` (VP) | | Chưa làm |
