@@ -31,7 +31,7 @@ Máy không tự kiểm được: bố cục có dễ đọc không, và nội d
 
 ## 4. Những chỗ bạn nên xem kỹ (máy tự chọn, chờ duyệt)
 
-1. **Activity, guard "Ngược lại".** 25 sơ đồ sinh tự động ghi nhánh đi tiếp là "Ngược lại"; UC-13 (soạn tay) ghi mệnh đề phủ định ("Chưa có lời mời đang chờ"). VP dùng `[else]` cho nhánh còn lại. Cần chọn một cách cho mọi sơ đồ.
+1. **Activity, guard "Ngược lại".** 25 sơ đồ sinh tự động ghi nhánh đi tiếp là "Ngược lại"; UC-13 (soạn tay) ghi mệnh đề phủ định ("Chưa có lời mời đang chờ"). VP dùng `[else]` cho nhánh còn lại. Cần chọn một cách cho mọi sơ đồ. **Đã chốt 17/11/2026:** nút quyết định ghi điều kiện dạng câu hỏi, hai nhánh ghi `true` và `false` (AD-03); bước "Kiểm tra X, lưu Y" tách đôi để nút quyết định đứng trước việc lưu (AD-26, AK-10).
 2. **Activity, vị trí nút quyết định.** Nếu bước của hệ thống chỉ là "Kiểm tra …" thì nút quyết định đặt sau action đó (như mẫu "Thêm sách"); bước khác (vd "Lưu…") thì đặt trước action. Đây là quy tắc máy tự áp dụng.
 3. **Activity, câu trên sơ đồ.** Bỏ phần "(vd …)" và mã dẫn chiếu trong ngoặc của đặc tả để sơ đồ gọn và đúng WR-51; câu thông báo giữ nguyên văn. Một số action dài vì đặc tả gộp nhiều việc trong một bước.
 4. **Activity, nhiều tác nhân.** UC-21 và UC-22 có làn ADMIN DOANH NGHIỆP, NHÀ CUNG CẤP, BỘ HẸN GIỜ theo người thực hiện từng bước. Tên làn viết đủ (NHÀ CUNG CẤP, NHÂN VIÊN DOANH NGHIỆP) theo WR-53.

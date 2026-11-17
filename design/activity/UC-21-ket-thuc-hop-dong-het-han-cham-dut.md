@@ -1,13 +1,13 @@
 # Activity: UC-21 Kết thúc hợp đồng (hết hạn / chấm dứt)
 
-> Sinh tự động bằng `design/activity/tools/gen_trace_from_specs.py` từ UC-21 trong `analysis/uc/uc-specs.md` (ngày 16/11/2026). Chờ người dùng rà theo mẫu chuẩn UC-13. Sửa đặc tả thì chạy lại script; sửa tay file này thì xóa dòng "Sinh tự động" để script không ghi đè.
+> Sinh tự động bằng `design/activity/tools/gen_trace_from_specs.py` từ UC-21 trong `analysis/uc/uc-specs.md` (ngày 17/11/2026). Chờ người dùng rà theo mẫu chuẩn UC-13. Sửa đặc tả thì chạy lại script; sửa tay file này thì xóa dòng "Sinh tự động" để script không ghi đè.
 
 | | |
 |---|---|
 | UC | UC-21 Kết thúc hợp đồng (hết hạn / chấm dứt), `analysis/uc/uc-specs.md` |
 | Ảnh | `design/activity/UC-21-ket-thuc-hop-dong-het-han-cham-dut.png` (xuất từ Visual Paradigm) |
 | Project VP | `design/vp/activity.vpp`, sơ đồ "UC-21-ket-thuc-hop-dong-het-han-cham-dut"; XML nguồn `design/vp/activity.xml` |
-| Trạng thái | Đã vẽ tự động (16/11/2026), chờ duyệt |
+| Trạng thái | Đã vẽ tự động (17/11/2026), chờ duyệt |
 
 ![UC-21 activity](UC-21-ket-thuc-hop-dong-het-han-cham-dut.png)
 
@@ -30,13 +30,13 @@ Vẽ lại: `python3 design/activity/tools/gen_vp_activity.py UC-21`.
 | A2 | Action | HỆ THỐNG | Hiển thị hai cách chấm dứt (thỏa thuận, đơn phương), số ngày báo trước của hợp đồng (30 ngày) và ngày chấm dứt sớm nhất của cách đơn phương. | bước 2 |
 | A3 | Action | ADMIN DOANH NGHIỆP | Chọn "Đơn phương", nhập lý do và ngày chấm dứt, rồi bấm "Gửi thông báo". | bước 3 |
 | A4 | Action | HỆ THỐNG | Kiểm tra lý do, ngày chấm dứt và việc hợp đồng chưa có yêu cầu chấm dứt đang mở. | bước 4 |
-| D4_1 | Decision Node | HỆ THỐNG | (không ghi chữ) | ngoại lệ 4.1 |
+| D4_1 | Decision Node | HỆ THỐNG | Chưa nhập lý do? | ngoại lệ 4.1 |
 | E4_1 | Action | HỆ THỐNG | Thông báo "Vui lòng nhập lý do chấm dứt." | ngoại lệ 4.1 |
-| D4_2 | Decision Node | HỆ THỐNG | (không ghi chữ) | ngoại lệ 4.2 |
+| D4_2 | Decision Node | HỆ THỐNG | Ngày chấm dứt không từ ngày mai trở đi, hoặc không trước ngày kết thúc? | ngoại lệ 4.2 |
 | E4_2 | Action | HỆ THỐNG | Thông báo "Ngày chấm dứt phải từ ngày mai trở đi và trước ngày kết thúc hợp đồng (<ngày kết thúc>)." | ngoại lệ 4.2 |
-| D4_3 | Decision Node | HỆ THỐNG | (không ghi chữ) | ngoại lệ 4.3 |
+| D4_3 | Decision Node | HỆ THỐNG | Chấm dứt đơn phương mà ngày chấm dứt sớm hơn ngày thông báo cộng số ngày báo trước? | ngoại lệ 4.3 |
 | E4_3 | Action | HỆ THỐNG | Thông báo "Hợp đồng quy định báo trước <số ngày báo trước> ngày. Ngày chấm dứt sớm nhất là <ngày chấm dứt sớm nhất>." | ngoại lệ 4.3 |
-| D4_4 | Decision Node | HỆ THỐNG | (không ghi chữ) | ngoại lệ 4.4 |
+| D4_4 | Decision Node | HỆ THỐNG | Hợp đồng đang có một yêu cầu chấm dứt chưa xử lý? | ngoại lệ 4.4 |
 | E4_4 | Action | HỆ THỐNG | Thông báo "Hợp đồng đang có một yêu cầu chấm dứt chưa xử lý. Bạn chỉ gửi được yêu cầu khác khi yêu cầu đó đã được rút hoặc bị từ chối." | ngoại lệ 4.4 |
 | F1 | Activity Final Node | HỆ THỐNG |  | ngoại lệ 4.4 (kết thúc use case) |
 | A5 | Action | HỆ THỐNG | Lưu thông báo chấm dứt, chuyển hợp đồng sang TERMINATING, gửi thông báo cho NCC và hiển thị: "Hợp đồng <số hợp đồng> sẽ chấm dứt sau ngày <ngày chấm dứt>." Các trang của hợp đồng hiện cảnh báo này. | bước 5 |
@@ -53,15 +53,15 @@ Vẽ lại: `python3 design/activity/tools/gen_vp_activity.py UC-21`.
 | A2 | A3 |  | luồng chính |
 | A3 | A4 |  | luồng chính |
 | A4 | D4_1 |  | luồng chính |
-| D4_1 | E4_1 | Chưa nhập lý do | ngoại lệ 4.1 ("Nếu chưa nhập lý do") |
-| D4_1 | D4_2 | Ngược lại | phủ định ngoại lệ 4.1, đi tiếp luồng chính |
-| D4_2 | E4_2 | Ngày chấm dứt không từ ngày mai trở đi, hoặc không trước ngày kết thúc | ngoại lệ 4.2 ("Nếu ngày chấm dứt không từ ngày mai trở đi, hoặc không trước ngày kết thúc") |
-| D4_2 | D4_3 | Ngược lại | phủ định ngoại lệ 4.2, đi tiếp luồng chính |
-| D4_3 | E4_3 | Chấm dứt đơn phương mà ngày chấm dứt sớm hơn ngày thông báo cộng số ngày báo trước | ngoại lệ 4.3 ("Nếu chấm dứt đơn phương mà ngày chấm dứt sớm hơn ngày thông báo cộng số ngày báo trước") |
-| D4_3 | D4_4 | Ngược lại | phủ định ngoại lệ 4.3, đi tiếp luồng chính |
-| D4_4 | E4_4 | Hợp đồng đang có một yêu cầu chấm dứt chưa xử lý | ngoại lệ 4.4 ("Nếu hợp đồng đang có một yêu cầu chấm dứt chưa xử lý") |
+| D4_1 | E4_1 | true | ngoại lệ 4.1 ("Nếu chưa nhập lý do") |
+| D4_1 | D4_2 | false | phủ định ngoại lệ 4.1, đi tiếp luồng chính |
+| D4_2 | E4_2 | true | ngoại lệ 4.2 ("Nếu ngày chấm dứt không từ ngày mai trở đi, hoặc không trước ngày kết thúc") |
+| D4_2 | D4_3 | false | phủ định ngoại lệ 4.2, đi tiếp luồng chính |
+| D4_3 | E4_3 | true | ngoại lệ 4.3 ("Nếu chấm dứt đơn phương mà ngày chấm dứt sớm hơn ngày thông báo cộng số ngày báo trước") |
+| D4_3 | D4_4 | false | phủ định ngoại lệ 4.3, đi tiếp luồng chính |
+| D4_4 | E4_4 | true | ngoại lệ 4.4 ("Nếu hợp đồng đang có một yêu cầu chấm dứt chưa xử lý") |
 | E4_4 | F1 |  | ngoại lệ 4.4 |
-| D4_4 | A5 | Ngược lại | phủ định ngoại lệ 4.4, đi tiếp luồng chính |
+| D4_4 | A5 | false | phủ định ngoại lệ 4.4, đi tiếp luồng chính |
 | A5 | A6 |  | luồng chính |
 | A6 | A7 |  | luồng chính |
 | A7 | F2 |  | kết thúc luồng chính |
@@ -99,7 +99,7 @@ Vẽ lại: `python3 design/activity/tools/gen_vp_activity.py UC-21`.
 
 ## 5. Câu hỏi còn mở
 
-- Guard của nhánh đi tiếp ghi "Ngược lại" (sinh tự động), khác UC-13 dùng mệnh đề phủ định viết tay. Chờ người dùng chọn một cách cho mọi sơ đồ.
+- Nút quyết định ghi điều kiện của ngoại lệ dạng câu hỏi; nhánh ngoại lệ ghi true, nhánh đi tiếp ghi false (AD-03, chốt 17/11/2026).
 - Action bỏ phần ví dụ "(vd …)" và mã dẫn chiếu trong ngoặc của đặc tả để sơ đồ gọn và đúng WR-51.
 
 ## 6. Kết quả rà ảnh
