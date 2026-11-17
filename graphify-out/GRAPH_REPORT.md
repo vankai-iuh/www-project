@@ -1,17 +1,17 @@
-# Graph Report - project  (2026-11-17)
+# Graph Report - project  (2026-11-18)
 
 ## Corpus Check
-- 101 files · ~319,282 words
+- 103 files · ~332,715 words
 - Verdict: corpus is large enough that graph structure adds value.
-- Unclassified: 11 file(s) not represented in the graph (top: (none) 6, .vpp 2, .xml 2)
+- Unclassified: 12 file(s) not represented in the graph (top: (none) 7, .vpp 2, .xml 2)
 
 ## Summary
-- 1008 nodes · 2156 edges · 45 communities (40 shown, 5 thin omitted)
-- Extraction: 92% EXTRACTED · 8% INFERRED · 0% AMBIGUOUS · INFERRED: 173 edges (avg confidence: 0.86)
+- 1066 nodes · 2235 edges · 48 communities (43 shown, 5 thin omitted)
+- Extraction: 92% EXTRACTED · 8% INFERRED · 0% AMBIGUOUS · INFERRED: 174 edges (avg confidence: 0.86)
 - Token cost: 1,117,819 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `5bee1f55`
+- Built from commit: `872abc65`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -61,6 +61,9 @@
 - 4.3. GĐ3 – Tìm kiếm & kết nối hợp tác
 - 4.7. GĐ7 – Thiết lập khung thực đơn
 - Mẫu Phân Tích Đặc Tả UseCase_5c26252e.md
+- gen_vp_class.py
+- 5. Các quan hệ và lý do
+- Handoff 2026-11-18, Mai Văn Khai: sơ đồ Activity, báo cáo 3.4, rà và sửa Class Diagram, ERD
 
 ## God Nodes (most connected - your core abstractions)
 1. `Đặc tả Use Case giai đoạn 1 (uc-specs.md)` - 79 edges
@@ -114,11 +117,11 @@
 - **Report generation pipeline** — docs_progress_uc_specs, docs_progress_build_uc_section, analysis_report_tools_insert_uc_diagram, docs_progress_writing_rules_wr, docs_progress_report_format_standard [INFERRED 0.85]
 - **Lỗi xác định actor** — analysis_references_common_mistakes_draw_usecase_diagrams_job_title_vs_actor, analysis_references_common_mistakes_draw_usecase_diagrams_indirect_actor, analysis_references_common_mistakes_draw_usecase_diagrams_internal_component_actor [INFERRED 0.85]
 
-## Communities (45 total, 5 thin omitted)
+## Communities (48 total, 5 thin omitted)
 
 ### Community 0 - "Script sơ đồ Use Case"
-Cohesion: 0.05
-Nodes (42): actor_geom(), draw_actor(), _greedy_wrap(), load_relations(), load_use_cases(), main(), gen_vertical(), open_arrow() (+34 more)
+Cohesion: 0.06
+Nodes (35): actor_geom(), draw_actor(), _greedy_wrap(), load_relations(), load_use_cases(), main(), gen_vertical(), open_arrow() (+27 more)
 
 ### Community 1 - "ADR và quyết định"
 Cohesion: 0.05
@@ -150,7 +153,7 @@ Nodes (42): abbreviation_page(), annotate_first(), build_section(), cell(), clea
 
 ### Community 8 - "Lược đồ CSDL (schema.sql)"
 Cohesion: 0.13
-Nodes (39): company, contract, contract_scope, contract_template, default_dish, delivery_address, dish, dish_category (+31 more)
+Nodes (40): company, contract, contract_scope, contract_template, default_dish, delivery_address, department, dish (+32 more)
 
 ### Community 9 - "Quy tắc vẽ Activity"
 Cohesion: 0.31
@@ -276,25 +279,37 @@ Nodes (5): 4.3.1. Tìm kiếm (UC-12), 4.3.2. Liên hệ hợp tác, 4.3.3. NCC 
 Cohesion: 0.50
 Nodes (4): 4.7.1. Ca ăn (UC-26), 4.7.2. Thực đơn phục vụ (gói suất) (UC-27), 4.7.3. Món mặc định (UC-27), 4.7. GĐ7 – Thiết lập khung thực đơn
 
+### Community 45 - "gen_vp_class.py"
+Cohesion: 0.09
+Nodes (16): attrs(), build(), conn_box(), import_shift(), label_rect(), layout(), main(), model_base() (+8 more)
+
+### Community 46 - "5. Các quan hệ và lý do"
+Cohesion: 0.08
+Nodes (24): 1. Phạm vi và góc nhìn, 2. Cách xác định lớp, 3.1. Chọn loại quan hệ, 3.2. Xác định multiplicity, 3.3. Đặt tên quan hệ, 3. Cách xác định quan hệ, 4.1. Tài khoản và tổ chức, 4.2. Nhà cung cấp và kết nối (+16 more)
+
+### Community 47 - "Handoff 2026-11-18, Mai Văn Khai: sơ đồ Activity, báo cáo 3.4, rà và sửa Class Diagram, ERD"
+Cohesion: 0.29
+Nodes (6): Bước tiếp theo (cho người kế tiếp), File thay đổi (nhánh này), Handoff 2026-11-18, Mai Văn Khai: sơ đồ Activity, báo cáo 3.4, rà và sửa Class Diagram, ERD, Quyết định mới, Vấn đề còn mở, Đã làm
+
 ## Knowledge Gaps
 - **80 isolated node(s):** `scenario.md 15 stages with sample data`, `Q-57 ai vận hành quầy phát suất`, `Pending reviews: report 3.3, Q-76..Q-82, Activity/Class/ERD`, `Giai đoạn 1 Đặc tả yêu cầu (đang làm)`, `Q-01 đến Q-82 tracking (81/82 chốt, Q-57 sang giai đoạn 2)` (+75 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 262 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 302 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **5 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `Đặc tả Use Case giai đoạn 1 (uc-specs.md)` connect `Đặc tả 26 UC` to `Khung và quy tắc viết UC`, `Activity: làn và script`?**
-  _High betweenness centrality (0.068) - this node is a cross-community bridge._
+  _High betweenness centrality (0.057) - this node is a cross-community bridge._
 - **What connects `scenario.md 15 stages with sample data`, `Q-57 ai vận hành quầy phát suất`, `Pending reviews: report 3.3, Q-76..Q-82, Activity/Class/ERD` to the rest of the system?**
   _80 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Script sơ đồ Use Case` be split into smaller, more focused modules?**
-  _Cohesion score 0.053613053613053616 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.06233538191395961 - nodes in this community are weakly interconnected._
 - **Why does `Nhật ký tiến độ` connect `ADR và quyết định` to `Script báo cáo Word`?**
-  _High betweenness centrality (0.041) - this node is a cross-community bridge._
+  _High betweenness centrality (0.048) - this node is a cross-community bridge._
 - **Should `ADR và quyết định` be split into smaller, more focused modules?**
   _Cohesion score 0.05217391304347826 - nodes in this community are weakly interconnected._
 - **Why does `Quy tắc vẽ Activity Diagram` connect `Activity: làn và script` to `Quy tắc vẽ Activity`?**
-  _High betweenness centrality (0.039) - this node is a cross-community bridge._
+  _High betweenness centrality (0.037) - this node is a cross-community bridge._
 - **Should `Activity: làn và script` be split into smaller, more focused modules?**
   _Cohesion score 0.08509615384615385 - nodes in this community are weakly interconnected._

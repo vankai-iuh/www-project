@@ -18,7 +18,9 @@ SQL_TYPE = {"String": "varchar(255)", "Text": "text", "Integer": "int", "Money":
 # Enumeration: tên kiểu -> (giá trị, nguồn)
 ENUMS = {
     "AccountStatus": (["PENDING_ACTIVATION", "ACTIVE", "DISABLED"], "G-01"),
-    "UserRole": (["COMPANY_ADMIN", "EMPLOYEE", "SUPPLIER_ADMIN", "PLATFORM_ADMIN"], "ADR-006, glossary Admin NCC"),
+    "CompanyRole": (["COMPANY_ADMIN", "EMPLOYEE"], "ADR-006, actors.md (Admin doanh nghiệp đồng thời là nhân viên)"),
+    # Giai đoạn 1 chỉ có Quản lý (một tài khoản mỗi NCC, ADR-006); Bếp, Giao hàng thêm ở giai đoạn 2 (UC-05, Q-33).
+    "SupplierRole": (["MANAGER"], "ADR-006, scenario-phase2 tài khoản nhân viên NCC"),
     "CompanyStatus": (["ACTIVE", "DISABLED"], "Q-61, glossary Doanh nghiệp"),
     "SupplierStatus": (["PENDING_VERIFICATION", "VERIFIED"], "BR-06.1, Q-65"),
     "SubmissionStatus": (["SUBMITTED", "NEEDS_INFO", "RESUBMITTED"], "Q-65"),
@@ -42,21 +44,30 @@ ENUMS = {
 # Class: tên -> (module, [ (thuộc tính, kiểu, nguồn) ], nguồn của class)
 CLASSES = {
     # account
+    # Tài khoản đăng nhập (UC-03) dùng chung; mỗi loại tác nhân là một lớp con (ADR-006, actors.md).
     "UserAccount": ("account", [
         ("email", "String", "BR-04.1, Q-45"), ("passwordHash", "String", "UC-01, UC-41"), ("fullName", "String", "Q-73"),
-        ("phone", "String", "Q-73"), ("role", "UserRole", "ADR-006"), ("status", "AccountStatus", "G-01")],
+        ("phone", "String", "Q-73"), ("status", "AccountStatus", "G-01")],
         "glossary Hồ sơ nhân viên và tài khoản"),
+    "CompanyUserAccount": ("account", [("role", "CompanyRole", "ADR-006, actors.md")],
+                           "actors.md Admin doanh nghiệp, Nhân viên doanh nghiệp"),
+    "SupplierUserAccount": ("account", [("role", "SupplierRole", "ADR-006, Q-33")], "ADR-006 tài khoản Admin NCC"),
+    "PlatformAdminAccount": ("account", [], "actors.md Quản trị nền tảng"),
+    # Tổ chức (tenant, ADR-001): phần chung của doanh nghiệp và nhà cung cấp.
+    "Organization": ("account", [("legalName", "String", "scenario GĐ1, BR-02.10"), ("taxCode", "String", "Q-60")],
+                     "ADR-001 tenant"),
     "Company": ("account", [
-        ("legalName", "String", "scenario GĐ1"), ("taxCode", "String", "Q-60"), ("address", "String", "scenario GĐ1"),
+        ("address", "String", "scenario GĐ1"),
         ("workforceSize", "Integer", "scenario GĐ1"), ("status", "CompanyStatus", "Q-61")], "glossary Doanh nghiệp"),
     "Employee": ("account", [
         ("employeeCode", "String", "BR-04.1, Q-79"), ("fullName", "String", "UC-04 bước 3"),
-        ("department", "String", "scenario GĐ6"), ("phone", "String", "UC-04 bước 3")], "glossary Nhân viên"),
+        ("phone", "String", "UC-04 bước 3")], "glossary Nhân viên"),
+    "Department": ("account", [("name", "String", "BR-01.9, BR-04.10")], "BR-04.10 phòng ban (Q-50 Trưởng bộ phận ở giai đoạn 2)"),
     "Ward": ("account", [("name", "String", "BR-11.2"), ("province", "String", "BR-18.5")],
              "BR-11.2 danh mục Phường/Xã"),
     # supplier
     "Supplier": ("supplier", [
-        ("legalName", "String", "BR-02.10"), ("taxCode", "String", "BR-02.10, Q-60"), ("displayName", "String", "BR-11.9"),
+        ("displayName", "String", "BR-11.9"),
         ("minCapacity", "Integer", "BR-11.4"), ("maxCapacity", "Integer", "BR-11.4"),
         ("servesVegetarian", "Boolean", "BR-11.9"), ("foodSafetyCertExpiry", "Date", "BR-11.5, Q-76"),
         ("status", "SupplierStatus", "BR-06.1")], "glossary Nhà cung cấp"),
@@ -84,7 +95,6 @@ CLASSES = {
     "Portion": ("menu", [("name", "String", "BR-28.2")], "glossary Cơ cấu phần"),
     "PortionDishGroup": ("menu", [("role", "DishGroupRole", "BR-28.2"), ("selectionQuantity", "Integer", "BR-28.4, Q-74")],
                          "glossary Yêu cầu nhóm món"),
-    "PortionItem": ("menu", [], "glossary Cơ cấu món trong phần (dòng)"),
     # contract
     "TemplatePriceItem": ("contract", [("samplePrice", "Money", "BR-16.10")], "glossary Bảng giá mẫu"),
     "PriceListVersion": ("contract", [
@@ -151,8 +161,12 @@ CLASSES = {
 # loại: "composition" (phía "từ" là toàn thể), "association". Phía "tới" giữ khóa ngoại khi multiplicity phía "từ" là 1 hoặc 0..1.
 RELATIONS = [
     ("Company", "Employee", "composition", "1", "1..*", "BR-04.4, glossary Nhân viên"),
-    ("UserAccount", "Employee", "association", "1", "0..1", "glossary Hồ sơ nhân viên và tài khoản"),
-    ("UserAccount", "Supplier", "association", "1", "0..1", "ADR-006 Admin NCC"),
+    # Tài khoản trỏ tới chủ của nó (khóa ngoại ở user_account), để giai đoạn 2 có hồ sơ nhân viên chưa có tài khoản
+    # và nhiều tài khoản cho một NCC mà không đổi cấu trúc bảng.
+    ("Employee", "CompanyUserAccount", "association", "1", "0..1", "glossary Hồ sơ nhân viên và tài khoản"),
+    ("Supplier", "SupplierUserAccount", "association", "1", "1", "ADR-006 Admin NCC (giai đoạn 2: 1..*, Q-33)"),
+    ("Company", "Department", "composition", "1", "1..*", "BR-01.9 phòng ban mặc định \"Chưa phân loại\""),
+    ("Department", "Employee", "association", "1", "0..*", "BR-04.10, UC-04 lọc theo phòng ban"),
     ("Ward", "Company", "association", "1", "0..*", "scenario GĐ1 địa chỉ công ty"),
     ("Supplier", "VerificationSubmission", "composition", "1", "1..*", "Q-65"),
     ("Supplier", "Kitchen", "composition", "1", "1", "BR-11.8, Q-63"),
@@ -165,17 +179,19 @@ RELATIONS = [
     ("Supplier", "DishCategory", "composition", "1", "0..*", "BR-25.6"),
     ("Dish", "DishCategory", "association", "0..*", "1..*", "BR-25.2"),
     ("DishCategory", "DishStructureItem", "association", "1", "0..*", "BR-28.9"),
-    ("Supplier", "MealPackage", "composition", "1", "0..*", "BR-28.7 gói mẫu"),
+    # Gói mẫu thuộc NCC; gói trong phiên bản bảng giá là bản chép riêng (Q-84). Mỗi gói thuộc đúng một trong hai.
+    ("Supplier", "MealPackage", "composition", "0..1", "0..*", "BR-28.7 gói mẫu, Q-84"),
     ("MealPackage", "Portion", "composition", "1", "1..*", "BR-28.2"),
     ("Portion", "PortionDishGroup", "composition", "1", "1..*", "BR-28.2"),
     ("DishCategory", "PortionDishGroup", "association", "1", "0..*", "BR-28.2"),
-    ("PortionDishGroup", "PortionItem", "composition", "1", "1..*", "BR-28.3"),
-    ("DishStructureItem", "PortionItem", "association", "1", "0..*", "BR-28.7"),
+    # Nhiều–nhiều không có dữ liệu riêng: dòng của cơ cấu nhận diện bằng chính cặp (mã gói, cơ cấu món) (câu hỏi 5).
+    ("PortionDishGroup", "DishStructureItem", "association", "0..*", "1..*", "BR-28.3, BR-28.7"),
     ("Supplier", "TemplatePriceItem", "composition", "1", "0..*", "BR-16.10"),
     ("MealPackage", "TemplatePriceItem", "association", "1", "0..1", "BR-16.10"),
     ("Partnership", "PriceListVersion", "composition", "1", "0..*", "BR-16.1, BR-16.2"),
     ("PriceListVersion", "PriceListPackage", "composition", "1", "1..*", "BR-16.11"),
-    ("PriceListPackage", "MealPackage", "association", "0..*", "1", "BR-16.8 gói và cơ cấu chép theo phiên bản"),
+    ("PriceListPackage", "MealPackage", "composition", "0..1", "1",
+     "BR-16.12, UC-16 bước 4, Q-84: phiên bản chép gói kèm cơ cấu suất"),
     ("Partnership", "Contract", "association", "1", "0..*", "BR-18.1"),
     ("ContractTemplate", "Contract", "association", "1", "0..*", "BR-18.3"),
     ("Contract", "ContractScope", "composition", "1", "1..*", "BR-18.7, Q-78"),
@@ -186,9 +202,9 @@ RELATIONS = [
     ("Contract", "MealShift", "composition", "1", "0..*", "BR-26.1"),
     ("MealType", "MealShift", "association", "1", "0..*", "BR-26.2"),
     ("MealShift", "ServingMenu", "composition", "1", "0..*", "BR-27.4"),
-    ("ServingMenu", "DefaultDish", "composition", "1", "0..*", "BR-27.5"),
+    # Nhiều–nhiều có dữ liệu riêng (món được chọn): DefaultDish là Association Class của quan hệ này (câu hỏi 5).
+    ("ServingMenu", "DishStructureItem", "association", "0..*", "0..*", "BR-27.5"),
     ("Dish", "DefaultDish", "association", "1", "0..*", "BR-27.5"),
-    ("DishStructureItem", "DefaultDish", "association", "1", "0..*", "BR-27.5"),
     ("Contract", "WeeklyMenu", "composition", "1", "0..*", "BR-29.1, G-14"),
     ("WeeklyMenu", "ShiftDay", "composition", "1", "0..*", "NFR-06"),
     ("MealShift", "ShiftDay", "association", "1", "0..*", "NFR-06"),
@@ -198,6 +214,8 @@ RELATIONS = [
     ("Employee", "MealRegistration", "association", "1", "0..*", "BR-32.4"),
     ("ShiftDay", "MealRegistration", "association", "1", "0..*", "BR-32.3"),
     ("MealRegistration", "Dish", "association", "0..*", "1..*", "BR-32.5 các món đã chọn"),
+    ("ServingMenu", "MealRegistration", "association", "1", "0..*", "UC-32 bước 5, BR-34.6 gói đã chọn"),
+    ("Portion", "MealRegistration", "association", "1", "0..*", "UC-32 bước 5, BR-34.6 phần đã chọn"),
     ("Contract", "Order", "association", "1", "0..*", "BR-34.2"),
     ("ShiftDay", "Order", "association", "1", "0..1", "BR-34.2"),
     ("Order", "OrderLine", "composition", "1", "1..*", "BR-34.6"),
@@ -208,32 +226,94 @@ RELATIONS = [
     ("UserAccount", "NotificationOutbox", "association", "1", "0..*", "NFR-13"),
 ]
 
+# Tên association (tiếng Anh, cụm động từ, đọc từ class đầu sang class sau của RELATIONS; câu hỏi 3 của
+# design/class/drawing-rules.md, chốt 17/11/2026). Composition không đặt tên: thoi đặc đã thể hiện toàn thể và bộ phận.
+RELATION_NAMES = {
+    ("Employee", "CompanyUserAccount"): "has",
+    ("Supplier", "SupplierUserAccount"): "has",
+    ("Department", "Employee"): "groups",
+    ("Ward", "Company"): "contains",
+    ("Supplier", "Ward"): "delivers to",
+    ("Company", "Invitation"): "sends",
+    ("Supplier", "Invitation"): "receives",
+    ("Company", "Partnership"): "joins",
+    ("Supplier", "Partnership"): "joins",
+    ("Dish", "DishCategory"): "belongs to",
+    ("DishCategory", "DishStructureItem"): "classifies",
+    ("DishCategory", "PortionDishGroup"): "is required in",
+    ("PortionDishGroup", "DishStructureItem"): "includes",
+    ("MealPackage", "TemplatePriceItem"): "has sample price",
+    ("Partnership", "Contract"): "results in",
+    ("ContractTemplate", "Contract"): "is template of",
+    ("MealType", "ContractScope"): "is covered by",
+    ("Ward", "DeliveryAddress"): "contains",
+    ("Kitchen", "Contract"): "serves",
+    ("MealType", "MealShift"): "is type of",
+    ("Dish", "DefaultDish"): "is chosen as",
+    ("ServingMenu", "DishStructureItem"): "sets default for",
+    ("MealShift", "ShiftDay"): "is scheduled as",
+    ("DishStructureItem", "MenuCell"): "defines",
+    ("Dish", "MenuCell"): "fills",
+    ("Employee", "MealRegistration"): "places",
+    ("ShiftDay", "MealRegistration"): "receives",
+    ("MealRegistration", "Dish"): "selects",
+    ("ServingMenu", "MealRegistration"): "is chosen in",
+    ("Portion", "MealRegistration"): "is chosen in",
+    ("Contract", "Order"): "generates",
+    ("ShiftDay", "Order"): "produces",
+    ("Order", "MealRegistration"): "aggregates",
+    ("Contract", "Statement"): "is billed in",
+    ("Statement", "Order"): "covers",
+    ("UserAccount", "NotificationOutbox"): "receives",
+}
+
+# Kế thừa: (lớp con, lớp cha, nguồn). Lớp cha trừu tượng; cách ánh xạ sang ERD theo ERD_INHERITANCE:
+# "single_table" = một bảng của lớp cha có cột account_type; "concrete" = không có bảng lớp cha, cột chép xuống bảng con.
+GENERALIZATIONS = [
+    ("CompanyUserAccount", "UserAccount", "ADR-006, actors.md"),
+    ("SupplierUserAccount", "UserAccount", "ADR-006, actors.md"),
+    ("PlatformAdminAccount", "UserAccount", "ADR-006, actors.md"),
+    ("Company", "Organization", "ADR-001"),
+    ("Supplier", "Organization", "ADR-001"),
+]
+ABSTRACT = {"UserAccount", "Organization"}
+# Association Class (CD-13, câu hỏi 5): class -> cặp lớp của association nhiều–nhiều mà class này mô tả.
+# Dùng khi quan hệ nhiều–nhiều có dữ liệu riêng và mỗi cặp đối tượng chỉ có một link.
+ASSOCIATION_CLASSES = {"DefaultDish": ("ServingMenu", "DishStructureItem")}
+# Tên bảng nối của quan hệ nhiều–nhiều trong ERD khi muốn ngắn gọn hơn tên ghép mặc định <bảng>_<bảng>.
+JOIN_TABLE_NAMES = {("PortionDishGroup", "DishStructureItem"): "portion_item"}
+ERD_INHERITANCE = {"UserAccount": "single_table", "Organization": "concrete"}
+
 # Class Diagram tách thành 4 sơ đồ theo nhóm nghiệp vụ (CD: không dồn mọi thứ vào một bản vẽ; câu hỏi 7 của
 # design/class/drawing-rules.md). Mỗi sơ đồ: (tên file, các hàng class từ trái sang phải). Class của nhóm khác được
 # vẽ lại để thể hiện quan hệ; quan hệ được vẽ khi cả hai đầu cùng có trên sơ đồ.
 CLASS_DIAGRAMS = [
     # Sơ đồ tổng hợp: mọi class và mọi quan hệ của 4 sơ đồ nhóm bên dưới, xếp theo luồng nghiệp vụ từ trên xuống.
     ("class-0-tong-hop", [
-        ["Ward", "Company", "Employee", "UserAccount", "NotificationOutbox", "Supplier", "VerificationSubmission", "Kitchen"],
-        ["Invitation", "Partnership", "PriceListVersion", "PriceListPackage", "TemplatePriceItem", "Dish", "DishCategory"],
-        ["ContractTemplate", "Contract", "ContractScope", "DeliveryAddress", "MealPackage", "Portion", "PortionDishGroup",
-         "PortionItem", "DishStructureItem"],
-        ["MealType", "MealShift", "ServingMenu", "DefaultDish", "WeeklyMenu", "ShiftDay", "MenuCell"],
-        ["MealRegistration", "Order", "OrderLine", "Statement", "Payment"]]),
+        ["NotificationOutbox", "UserAccount", "Organization"],
+        ["PlatformAdminAccount", "CompanyUserAccount", "SupplierUserAccount", "Ward"],
+        ["Department", "Employee", "Company", "Invitation", "Partnership", "Supplier", "Kitchen", "VerificationSubmission"],
+        ["ContractTemplate", "Contract", "PriceListVersion", "PriceListPackage", "TemplatePriceItem", "MealPackage",
+         "Dish", "DishCategory"],
+        ["MealType", "ContractScope", "DeliveryAddress", "MealShift", "ServingMenu", "DefaultDish", "Portion",
+         "PortionDishGroup", "DishStructureItem"],
+        ["Statement", "Payment", "Order", "OrderLine", "MealRegistration", "WeeklyMenu", "ShiftDay", "MenuCell"]]),
     ("class-1-tai-khoan-nha-cung-cap", [
-        ["Ward", "Company", "Employee", "UserAccount"],
-        ["Invitation", "Partnership", "NotificationOutbox"],
-        ["Kitchen", "Supplier", "VerificationSubmission"]]),
+        ["NotificationOutbox", "UserAccount", "Organization"],
+        ["PlatformAdminAccount", "CompanyUserAccount", "SupplierUserAccount"],
+        ["Employee", "Company", "Ward", "Supplier", "Kitchen"],
+        ["Department", "Invitation", "Partnership", "VerificationSubmission"]]),
     ("class-2-mon-goi-suat", [
-        ["Supplier", "Dish", "DishCategory"],
-        ["TemplatePriceItem", "MealPackage", "Portion", "PortionDishGroup"],
-        ["PortionItem", "DishStructureItem"]]),
+        ["Supplier"],
+        ["TemplatePriceItem", "MealPackage", "Dish", "DishCategory"],
+        ["Portion", "PortionDishGroup", "DishStructureItem"]]),
     ("class-3-bang-gia-hop-dong", [
         ["Partnership", "PriceListVersion", "PriceListPackage", "MealPackage"],
         ["ContractTemplate", "Contract", "Kitchen"],
         ["MealType", "ContractScope", "DeliveryAddress", "Ward"]]),
     ("class-4-thuc-don-dat-mon-thanh-toan", [
         ["MealType", "MealShift", "Contract", "Statement", "Payment"],
-        ["DefaultDish", "ServingMenu", "WeeklyMenu", "Order", "OrderLine"],
-        ["Dish", "DishStructureItem", "MenuCell", "ShiftDay", "MealRegistration", "Employee"]]),
+        ["ServingMenu", "WeeklyMenu", "Order", "OrderLine"],
+        ["DefaultDish", "ShiftDay", "MealRegistration", "Employee"],
+        ["Dish", "DishStructureItem", "MenuCell", "Portion"]]),
 ]

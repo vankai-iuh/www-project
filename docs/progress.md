@@ -3,6 +3,71 @@
 > Mỗi lần thay đổi tài liệu hoặc code thì thêm **một mục ở đầu file**. File này là "ảnh chụp" tiến độ theo thời gian; trạng thái hiện tại xem `docs/STATUS.md`.
 > Mẫu: `## YYYY-MM-DD HH:MM — <người> — <tóm tắt>` · Nội dung · Mã liên quan · File · Tiến độ.
 
+## 2026-11-18, Mai Văn Khai và Claude: bảng `portion_item`, chốt Q-83 và Q-84, sắp thứ tự DDL
+
+- Nội dung:
+  - ERD giữ tên bảng nối `portion_item` cho quan hệ nhiều–nhiều `PortionDishGroup` với `DishStructureItem` (`JOIN_TABLE_NAMES` trong `domain_model.py`); trên Class Diagram vẫn là association.
+  - Q-84 (câu hỏi 11 của quy tắc vẽ Class): gói trong mỗi phiên bản bảng giá là bản chép riêng kèm cơ cấu suất (khớp BR-16.12). Mô hình: `PriceListPackage` ◆ `MealPackage` (0..1 / 1), `Supplier` ◆ `MealPackage` đổi đầu toàn thể thành 0..1; mỗi gói thuộc đúng một trong hai. ERD: `meal_package` có `supplier_id` và `price_list_package_id` cho phép rỗng.
+  - Q-83 (câu hỏi 12): đặt lại sau khi hủy tạo lượt đặt mới; giới hạn một suất mỗi loại bữa mỗi ngày tính trên lượt chưa hủy. `MealRegistration` giữ class riêng. Đề nghị bổ sung vế này vào BR-32.4 khi cập nhật đặc tả (chưa sửa `uc-specs.md`).
+  - Phát hiện khi rà: `schema.sql` có khóa ngoại trỏ tới bảng tạo sau (4 chỗ trên bản trước, 8 chỗ sau thay đổi), chạy theo thứ tự trên MySQL sẽ lỗi. `gen_erd.py` sắp `CREATE TABLE` theo thứ tự khóa ngoại; còn 0 chỗ.
+  - Kịch bản thêm Q-83, Q-84 và một câu ở GĐ4, GĐ9. Kiểm tra CK-01 đến CK-13 đạt; ERD còn EK-09. Chạy lại hai script cho cùng kết quả.
+- Mã: Q-83, Q-84, DS-02, DS-04, BR-16.12, BR-32.4
+- File: `design/tools/domain_model.py`, `design/database/tools/gen_erd.py`, `design/database/schema.sql`, `design/database/erd-*`, `design/class/*.png`, `design/vp/class.*`, `analysis/scenario.md`, `analysis/glossary.md`, `design/class/drawing-rules.md`, `design/class/giai-thich-class-diagram.md`, `design/class-diagram.md`, `design/database/erd.md`, `design/review/2026-11-16-kiem-tra-so-do.md`, `docs/progress.md`
+- Tiến độ: Q-xx 83/84 đã chốt; Class và ERD bản nháp chờ nhóm duyệt
+
+## 2026-11-18, Mai Văn Khai và Claude: chốt câu hỏi 5 của quy tắc vẽ Class (quan hệ nhiều–nhiều, Association Class)
+
+- Nội dung: theo cách xác định người dùng chốt (tìm cặp lớp nhiều–nhiều từ nghiệp vụ, association đường liền, multiplicity "nhiều" hai đầu đúng theo nghiệp vụ, lớp trung gian khi quan hệ có dữ liệu riêng), phân tích 9 cặp lớp. Bỏ class `PortionItem` (không có dữ liệu riêng), thay bằng association `PortionDishGroup` với `DishStructureItem` 0..* / 1..* "includes" (BR-28.3, BR-28.7). `DefaultDish` thành Association Class của `ServingMenu` với `DishStructureItem` 0..* / 0..* "sets default for" (BR-27.5). Giữ class riêng cho `Partnership`, `Invitation`, `MenuCell` (cùng cặp có nhiều bản ghi); `MealRegistration`, `PriceListPackage` giữ class riêng, ghi câu hỏi 11, 12 cho nhóm vì đặc tả chưa đủ để kết luận.
+  - `gen_vp_class.py`: vẽ Association Class (thẻ `AssociationClass`, From là association, To là class; tìm trong thư viện VP, xác nhận bằng thử nghiệm). Nhãn và tên đặt sau khi vẽ xong mọi đường, tránh cả đường nối; thử thêm vị trí trượt dọc và cách xa đường.
+  - `gen_erd.py`: Association Class sinh bảng mang tên class có khóa ngoại tới hai đầu. ERD 40 bảng, `portion_item` thay bằng bảng nối `portion_dish_group_dish_structure_item`.
+  - Kiểm tra: CK-13 mới (Association Class gắn vào quan hệ nhiều–nhiều; không còn class nối rỗng, thử trên mô hình cũ bắt được `PortionItem`); CK-10 thêm luật nhãn không đè lên đường nối khác. CK-01 đến CK-13 đạt.
+- Mã: DS-02, DS-04, CD-13, CK-10, CK-13, BR-27.5, BR-28.3, BR-28.7
+- File: `design/tools/domain_model.py`, `design/class/tools/gen_vp_class.py`, `design/database/tools/gen_erd.py`, `design/tools/check_diagrams.py`, `design/class/drawing-rules.md`, `design/class/giai-thich-class-diagram.md`, `design/class-diagram.md`, `design/database/erd.md`, `analysis/glossary.md`, `design/class/*.png`, `design/database/erd-*`, `design/database/schema.sql`, `design/vp/class.*`, `design/review/2026-11-16-kiem-tra-so-do.md`, `docs/progress.md`
+- Tiến độ: Class và ERD bản nháp chờ nhóm duyệt; câu hỏi 11, 12 chờ nhóm trả lời
+
+## 2026-11-17, Mai Văn Khai và Claude: tài liệu giải thích Class Diagram
+
+- Nội dung: file mới `design/class/giai-thich-class-diagram.md` mô tả 41 lớp theo 6 nhóm (ý nghĩa, thuộc tính chính, nguồn), cách xác định lớp, cách chọn loại quan hệ (kế thừa, composition, association; kèm định nghĩa của Visual Paradigm), cách đọc multiplicity từ lời văn quy tắc nghiệp vụ, cách đặt tên quan hệ, và bảng lý do cho đủ 60 quan hệ và 5 quan hệ kế thừa (mỗi dòng ghi nguồn BR, Q, G, NFR, ADR). Đã đối chiếu tự động: đủ lớp, đủ quan hệ, loại và multiplicity khớp `domain_model.py`. `design/class-diagram.md` thêm liên kết.
+- Mã: DS-04
+- File: `design/class/giai-thich-class-diagram.md` (mới), `design/class-diagram.md`, `docs/progress.md`
+- Tiến độ: chờ nhóm đọc và duyệt
+
+## 2026-11-17, Mai Văn Khai và Claude: đặt tên tiếng Anh cho association, đối chiếu Class Diagram với tài liệu VP
+
+- Nội dung: đối chiếu 5 sơ đồ với "UML Class Diagram Tutorial" của Visual Paradigm (kế thừa, class trừu tượng in nghiêng, composition thoi đặc ở phía toàn thể, thuộc tính private, góc nhìn conceptual: đều khớp). Chốt câu hỏi 3 của `design/class/drawing-rules.md`: tên quan hệ tiếng Anh, cụm động từ ("Associations are typically named using a verb or verb phrase"). `RELATION_NAMES` trong `domain_model.py` đặt tên cho 37 association, đọc từ class đầu sang class sau; composition không đặt tên. `gen_vp_class.py` ghi tên vào mô hình và caption trên đường nối, đặt giữa đoạn dài nhất, ngoài khung class (VP dời caption cùng hình nên không bù khoảng dời); khoảng cách ngang giữa class nới từ 110 lên 160 px để tên vừa đoạn ngắn; hai đầu đường trên cùng một class cách nhau ít nhất 3 ô lưới để thoi và tam giác không chồng nhau. CK-12 mới (association có tên, composition không tên); CK-10 kiểm thêm tên nằm ngoài khung. Ghi chú trong quy tắc vẽ phân biệt rõ điều lấy từ tài liệu VP và điều rút ra từ thử nghiệm (chiều From/To của Generalization trong XML, thẻ nhãn multiplicity, khoảng dời khi nhập).
+- Mã: DS-04, CD-21, CK-10, CK-12
+- File: `design/tools/domain_model.py`, `design/class/tools/gen_vp_class.py`, `design/tools/check_diagrams.py`, `design/class/drawing-rules.md`, `design/class/*.png`, `design/vp/class.*`, `design/review/2026-11-16-kiem-tra-so-do.md`, `docs/progress.md`
+- Tiến độ: Class bản nháp chờ nhóm duyệt
+
+## 2026-11-17, Mai Văn Khai và Claude: sửa chiều mũi tên kế thừa trong Class Diagram
+
+- Nội dung: VP vẽ tam giác của Generalization ở đầu From (lớp cha), còn script ghi From là lớp con, nên cả 5 quan hệ kế thừa vẽ ngược (tam giác ở `CompanyUserAccount`, `Company`…) và file `.vpp` lưu sai lớp cha. `gen_vp_class.py` đổi From là lớp cha, To là lớp con ở đường vẽ, phần tử mô hình và danh sách quan hệ của class. CK-11 thêm kiểm tra: From của mỗi Generalization (trên sơ đồ và trong mô hình) phải là lớp cha; chạy trên bản lỗi báo "Chưa đạt", sau khi sửa đạt.
+- Mã: DS-04, CK-11
+- File: `design/class/tools/gen_vp_class.py`, `design/tools/check_diagrams.py`, `design/class/*.png`, `design/vp/class.*`, `design/review/2026-11-16-kiem-tra-so-do.md`, `docs/progress.md`
+- Tiến độ: Class bản nháp chờ nhóm duyệt
+
+## 2026-11-17, Mai Văn Khai và Claude: Class Diagram sẵn sàng mở rộng cho giai đoạn 2
+
+- Nội dung: rà khả năng mở rộng theo `analysis/scenario-phase2.md`, sửa 3 điểm sẽ phải đổi cấu trúc bảng ở giai đoạn 2:
+  - `SupplierAdminAccount` đổi thành `SupplierUserAccount` có `role : SupplierRole` (giai đoạn 1 chỉ `MANAGER`); khóa ngoại chuyển sang `user_account.supplier_id`, nên tài khoản Bếp, Giao hàng (UC-05, Q-33) chỉ cần đổi multiplicity.
+  - Quan hệ hồ sơ nhân viên và tài khoản đảo chiều: `Employee` 1 với `CompanyUserAccount` 0..1, khóa ngoại `user_account.employee_id`; hồ sơ không có tài khoản (thực tập sinh chưa có email, đặt hộ) lưu được.
+  - Phòng ban thành class `Department` thuộc `Company` (mặc định "Chưa phân loại", BR-01.9, BR-04.10), thay thuộc tính chuỗi `Employee.department`; chuẩn bị gán Trưởng bộ phận (Q-50).
+  - `gen_erd.py`: khóa ngoại của lớp con trong bảng chung `user_account` luôn cho phép rỗng. ERD 40 bảng. Kiểm tra CK-01 đến CK-11 đạt; ERD còn EK-09.
+- Mã: DS-02, DS-04, ADR-006, Q-33, Q-50, BR-01.9, BR-04.10
+- File: `design/tools/domain_model.py`, `design/database/tools/gen_erd.py`, `design/tools/check_diagrams.py`, `design/class/*.png`, `design/database/erd-*`, `design/database/schema.sql`, `design/vp/class.*`, `analysis/glossary.md`, `design/class-diagram.md`, `design/database/erd.md`, `design/review/2026-11-16-kiem-tra-so-do.md`, `docs/progress.md`
+- Tiến độ: Class và ERD bản nháp chờ nhóm duyệt
+
+## 2026-11-17, Mai Văn Khai và Claude: rà và sửa Class Diagram (kế thừa, đặt món, bố cục, glossary)
+
+- Nội dung:
+  - Mô hình (`domain_model.py`): `MealRegistration` nối thêm `ServingMenu` và `Portion` (UC-32 bước 5, BR-34.6: đơn đếm số suất theo gói và phần). Kế thừa: `UserAccount` trừu tượng với ba lớp con `CompanyUserAccount` (vai trò `CompanyRole`, gắn đúng một `Employee`), `SupplierAdminAccount` (gắn đúng một `Supplier`), `PlatformAdminAccount`; `Organization` trừu tượng (tên pháp lý, mã số thuế) là lớp cha của `Company` và `Supplier` (ADR-001, ADR-006). Bỏ enum `UserRole`.
+  - ERD: kế thừa tài khoản dùng một bảng `user_account` có cột `account_type`; `Organization` không có bảng, cột chép xuống `company` và `supplier`; `meal_registration` có `serving_menu_id`, `portion_id`. Vẫn 39 bảng.
+  - Sơ đồ (`gen_vp_class.py`): đường nối vuông góc tìm đường trên lưới, không cắt qua class, tránh trùng đoạn; nhãn multiplicity đặt sát đầu đường, ngoài khung (thẻ `MultiplicityARectangle`, `MultiplicityBRectangle`; script đo và bù khoảng dời VP cộng vào hình khi nhập XML); vẽ Generalization, class trừu tượng in nghiêng. Xếp lại hàng của 5 sơ đồ, sơ đồ tổng hợp giữ thuộc tính.
+  - Kiểm tra: CK-10 mới (đường không cắt class, không trùng đoạn, nhãn ngoài khung; chạy trên bản cũ báo lỗi ở cả 5 sơ đồ), CK-11 mới (kế thừa). Glossary thêm 14 class; CK-01 và EK-01 đạt. Chạy lại hai script cho cùng `class.xml` và `schema.sql`.
+- Mã: DS-02, DS-04, ADR-001, ADR-006, UC-32, BR-34.6
+- File: `design/tools/domain_model.py`, `design/class/tools/gen_vp_class.py`, `design/database/tools/gen_erd.py`, `design/tools/check_diagrams.py`, `design/class/*.png`, `design/database/erd-*`, `design/database/schema.sql`, `design/vp/class.*`, `design/class/drawing-rules.md`, `design/class-diagram.md`, `design/database/erd.md`, `analysis/glossary.md`, `design/review/2026-11-16-kiem-tra-so-do.md`, `docs/progress.md`
+- Tiến độ: Class và ERD bản nháp chờ nhóm duyệt; còn EK-09 (bảng `order`)
+
 ## 2026-11-17, Mai Văn Khai và Claude: đưa 26 sơ đồ Activity vào báo cáo mục 3.4
 
 - Nội dung: script mới `analysis/report/tools/insert_activity_diagrams.py` thay nội dung mục 3.4 bằng đoạn dẫn và 26 ảnh Activity, chia theo tác nhân chính đúng thứ tự `GROUPS` của mục 3.2.1 và 3.3.2. Trình bày bằng danh sách hai cấp in đậm ("1. Khách", "1.1. Đăng ký tài khoản doanh nghiệp"), ảnh căn giữa rộng tối đa 16 cm, cao tối đa 20 cm, chú thích "Hình 3.2" đến "Hình 3.27"; tên tác nhân, tên use case và ảnh giữ cùng trang. Hàm dùng chung mở rộng nhỏ: `para()` nhận cấp danh sách, `ensure_numbering()` nhận danh sách nhiều cấp, `image_para()` nhận tham số ảnh; kết quả của hai script cũ không đổi. Chạy lại cả ba script cho cùng `document.xml`, `numbering.xml`, rels; đã xuất PDF bằng LibreOffice để rà bố cục (mục 3.4 từ trang 105 tới 131).

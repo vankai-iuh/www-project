@@ -1,8 +1,8 @@
 # STATUS — Trạng thái dự án
 
 > File này là "trí nhớ chung" của team. Giữ **ngắn** (≤ 80 dòng): chỉ trạng thái hiện tại.
-> Lịch sử chi tiết nằm trong `docs/handoff/` (mới nhất: `2026-11-17-mai-van-khai-bao-cao-chuong-1-3-1.md`), quyết định nằm trong `docs/decisions/`.
-> Cập nhật lần cuối: 2026-11-17, bởi: Mai Văn Khai (handoff: báo cáo Chương 1, rút gọn 3.1, danh sách use case sang 3.2.1)
+> Lịch sử chi tiết nằm trong `docs/handoff/` (mới nhất: `2026-11-18-mai-van-khai-class-diagram-review.md`), quyết định nằm trong `docs/decisions/`.
+> Cập nhật lần cuối: 2026-11-18, bởi: Mai Văn Khai (handoff: rà và sửa Class Diagram, ERD; Q-83, Q-84)
 
 ## Giai đoạn hiện tại
 
@@ -28,9 +28,9 @@
 
 | Task | Người | Branch | Ghi chú |
 |---|---|---|---|
-| Báo cáo: Danh mục chữ viết tắt, Chương 1, 3.1, 3.2.1, 3.3.1 (sơ đồ), 3.3.2 | Mai Văn Khai | `khai/report-3-1-khao-sat-nghiep-vu` (chưa tạo PR) | Chương 1 (`analysis/overview.md`), 3.1, 3.2.1, 3.3.2 sinh bằng `build_uc_section.py`; 3.3.1 dùng sơ đồ Visual Paradigm, chèn bằng `insert_uc_diagram.py`. **Chờ nhóm review** bản Word |
+| Báo cáo: Danh mục chữ viết tắt, Chương 1, 3.1, 3.2.1, 3.3.1 (sơ đồ), 3.3.2, 3.4 (26 sơ đồ Activity theo tác nhân) | Mai Văn Khai | `main` (PR #10, #12 đã merge) | Sinh bằng `build_uc_section.py`, `insert_uc_diagram.py`, `insert_activity_diagrams.py`. **Chờ nhóm review bản Word** |
 | Review quyết định điểm mù Q-76 đến Q-82, NFR-14 | Cả nhóm | `main` (PR #6) | Đã đưa vào `scenario.md`, `nfr.md`, `uc-specs.md` và báo cáo (15/11). **Chờ nhóm review** |
-| Duyệt sơ đồ Activity (26, mẫu UC-13), Class và ERD (tổng hợp và 4 nhóm) | Mai Văn Khai | `main` (PR #8) | Bản nháp vẽ bằng script trong Visual Paradigm (ERD bằng script riêng). **Chờ duyệt** theo `design/review/2026-11-16-giai-thich.md` mục 4, 5: cách ghi guard, 10 class chưa có trong glossary, bảng `order`, 4 câu hỏi UC-13 |
+| Duyệt sơ đồ Activity (26), Class và ERD | Mai Văn Khai | Activity: `main` (PR #12); Class, ERD: `khai/class-diagram-review` (chưa tạo PR) | Activity đã sửa thứ tự kiểm tra, guard true/false. Class: kế thừa tài khoản và tổ chức, tên quan hệ tiếng Anh, Association Class `DefaultDish`, bảng `portion_item`, Q-83, Q-84; giải thích ở `design/class/giai-thich-class-diagram.md`. **Mai Văn Khai review và duyệt ngày 19/11** |
 
 ## Tiếp theo
 

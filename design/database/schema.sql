@@ -2,14 +2,10 @@
 -- Đề xuất, chờ duyệt: tên bảng snake_case, khóa chính thay thế id, cột trạng thái varchar(30),
 -- chưa có cột tenant (câu hỏi 6 của design/database/drawing-rules.md).
 
-CREATE TABLE user_account (
+CREATE TABLE ward (
   id BIGINT NOT NULL AUTO_INCREMENT,
-  email VARCHAR(255),
-  password_hash VARCHAR(255),
-  full_name VARCHAR(255),
-  phone VARCHAR(255),
-  role VARCHAR(30),
-  status VARCHAR(30),
+  name VARCHAR(255),
+  province VARCHAR(255),
   PRIMARY KEY (id)
 );
 
@@ -25,24 +21,24 @@ CREATE TABLE company (
   CONSTRAINT fk_company_ward_id FOREIGN KEY (ward_id) REFERENCES ward (id)
 );
 
+CREATE TABLE department (
+  id BIGINT NOT NULL AUTO_INCREMENT,
+  name VARCHAR(255),
+  company_id BIGINT NOT NULL,
+  PRIMARY KEY (id),
+  CONSTRAINT fk_department_company_id FOREIGN KEY (company_id) REFERENCES company (id)
+);
+
 CREATE TABLE employee (
   id BIGINT NOT NULL AUTO_INCREMENT,
   employee_code VARCHAR(255),
   full_name VARCHAR(255),
-  department VARCHAR(255),
   phone VARCHAR(255),
   company_id BIGINT NOT NULL,
-  user_account_id BIGINT NOT NULL,
+  department_id BIGINT NOT NULL,
   PRIMARY KEY (id),
   CONSTRAINT fk_employee_company_id FOREIGN KEY (company_id) REFERENCES company (id),
-  CONSTRAINT fk_employee_user_account_id FOREIGN KEY (user_account_id) REFERENCES user_account (id)
-);
-
-CREATE TABLE ward (
-  id BIGINT NOT NULL AUTO_INCREMENT,
-  name VARCHAR(255),
-  province VARCHAR(255),
-  PRIMARY KEY (id)
+  CONSTRAINT fk_employee_department_id FOREIGN KEY (department_id) REFERENCES department (id)
 );
 
 CREATE TABLE supplier (
@@ -55,9 +51,23 @@ CREATE TABLE supplier (
   serves_vegetarian BOOLEAN,
   food_safety_cert_expiry DATE,
   status VARCHAR(30),
-  user_account_id BIGINT NOT NULL,
+  PRIMARY KEY (id)
+);
+
+CREATE TABLE user_account (
+  id BIGINT NOT NULL AUTO_INCREMENT,
+  account_type VARCHAR(30) NOT NULL,
+  email VARCHAR(255),
+  password_hash VARCHAR(255),
+  full_name VARCHAR(255),
+  phone VARCHAR(255),
+  status VARCHAR(30),
+  role VARCHAR(30),
+  employee_id BIGINT,
+  supplier_id BIGINT,
   PRIMARY KEY (id),
-  CONSTRAINT fk_supplier_user_account_id FOREIGN KEY (user_account_id) REFERENCES user_account (id)
+  CONSTRAINT fk_user_account_employee_id FOREIGN KEY (employee_id) REFERENCES employee (id),
+  CONSTRAINT fk_user_account_supplier_id FOREIGN KEY (supplier_id) REFERENCES supplier (id)
 );
 
 CREATE TABLE verification_submission (
@@ -138,14 +148,38 @@ CREATE TABLE dish_structure_item (
   CONSTRAINT fk_dish_structure_item_dish_category_id FOREIGN KEY (dish_category_id) REFERENCES dish_category (id)
 );
 
+CREATE TABLE price_list_version (
+  id BIGINT NOT NULL AUTO_INCREMENT,
+  version_no INT,
+  proposed_effective_date DATE,
+  effective_date DATE,
+  note TEXT,
+  adjustment_reason TEXT,
+  reject_reason TEXT,
+  status VARCHAR(30),
+  partnership_id BIGINT NOT NULL,
+  PRIMARY KEY (id),
+  CONSTRAINT fk_price_list_version_partnership_id FOREIGN KEY (partnership_id) REFERENCES partnership (id)
+);
+
+CREATE TABLE price_list_package (
+  id BIGINT NOT NULL AUTO_INCREMENT,
+  unit_price DECIMAL(12,0),
+  price_list_version_id BIGINT NOT NULL,
+  PRIMARY KEY (id),
+  CONSTRAINT fk_price_list_package_price_list_version_id FOREIGN KEY (price_list_version_id) REFERENCES price_list_version (id)
+);
+
 CREATE TABLE meal_package (
   id BIGINT NOT NULL AUTO_INCREMENT,
   code VARCHAR(255),
   name VARCHAR(255),
   status VARCHAR(30),
-  supplier_id BIGINT NOT NULL,
+  supplier_id BIGINT,
+  price_list_package_id BIGINT,
   PRIMARY KEY (id),
-  CONSTRAINT fk_meal_package_supplier_id FOREIGN KEY (supplier_id) REFERENCES supplier (id)
+  CONSTRAINT fk_meal_package_supplier_id FOREIGN KEY (supplier_id) REFERENCES supplier (id),
+  CONSTRAINT fk_meal_package_price_list_package_id FOREIGN KEY (price_list_package_id) REFERENCES price_list_package (id)
 );
 
 CREATE TABLE portion (
@@ -167,15 +201,6 @@ CREATE TABLE portion_dish_group (
   CONSTRAINT fk_portion_dish_group_dish_category_id FOREIGN KEY (dish_category_id) REFERENCES dish_category (id)
 );
 
-CREATE TABLE portion_item (
-  id BIGINT NOT NULL AUTO_INCREMENT,
-  portion_dish_group_id BIGINT NOT NULL,
-  dish_structure_item_id BIGINT NOT NULL,
-  PRIMARY KEY (id),
-  CONSTRAINT fk_portion_item_portion_dish_group_id FOREIGN KEY (portion_dish_group_id) REFERENCES portion_dish_group (id),
-  CONSTRAINT fk_portion_item_dish_structure_item_id FOREIGN KEY (dish_structure_item_id) REFERENCES dish_structure_item (id)
-);
-
 CREATE TABLE template_price_item (
   id BIGINT NOT NULL AUTO_INCREMENT,
   sample_price DECIMAL(12,0),
@@ -184,30 +209,6 @@ CREATE TABLE template_price_item (
   PRIMARY KEY (id),
   CONSTRAINT fk_template_price_item_supplier_id FOREIGN KEY (supplier_id) REFERENCES supplier (id),
   CONSTRAINT fk_template_price_item_meal_package_id FOREIGN KEY (meal_package_id) REFERENCES meal_package (id)
-);
-
-CREATE TABLE price_list_version (
-  id BIGINT NOT NULL AUTO_INCREMENT,
-  version_no INT,
-  proposed_effective_date DATE,
-  effective_date DATE,
-  note TEXT,
-  adjustment_reason TEXT,
-  reject_reason TEXT,
-  status VARCHAR(30),
-  partnership_id BIGINT NOT NULL,
-  PRIMARY KEY (id),
-  CONSTRAINT fk_price_list_version_partnership_id FOREIGN KEY (partnership_id) REFERENCES partnership (id)
-);
-
-CREATE TABLE price_list_package (
-  id BIGINT NOT NULL AUTO_INCREMENT,
-  unit_price DECIMAL(12,0),
-  price_list_version_id BIGINT NOT NULL,
-  meal_package_id BIGINT NOT NULL,
-  PRIMARY KEY (id),
-  CONSTRAINT fk_price_list_package_price_list_version_id FOREIGN KEY (price_list_version_id) REFERENCES price_list_version (id),
-  CONSTRAINT fk_price_list_package_meal_package_id FOREIGN KEY (meal_package_id) REFERENCES meal_package (id)
 );
 
 CREATE TABLE contract_template (
@@ -240,18 +241,6 @@ CREATE TABLE contract (
   CONSTRAINT fk_contract_kitchen_id FOREIGN KEY (kitchen_id) REFERENCES kitchen (id)
 );
 
-CREATE TABLE contract_scope (
-  id BIGINT NOT NULL AUTO_INCREMENT,
-  serving_weekdays VARCHAR(255),
-  expected_min INT,
-  expected_max INT,
-  contract_id BIGINT NOT NULL,
-  meal_type_id BIGINT NOT NULL,
-  PRIMARY KEY (id),
-  CONSTRAINT fk_contract_scope_contract_id FOREIGN KEY (contract_id) REFERENCES contract (id),
-  CONSTRAINT fk_contract_scope_meal_type_id FOREIGN KEY (meal_type_id) REFERENCES meal_type (id)
-);
-
 CREATE TABLE delivery_address (
   id BIGINT NOT NULL AUTO_INCREMENT,
   point_name VARCHAR(255),
@@ -273,6 +262,18 @@ CREATE TABLE meal_type (
   default_close_time TIME,
   default_delivery_time TIME,
   PRIMARY KEY (id)
+);
+
+CREATE TABLE contract_scope (
+  id BIGINT NOT NULL AUTO_INCREMENT,
+  serving_weekdays VARCHAR(255),
+  expected_min INT,
+  expected_max INT,
+  contract_id BIGINT NOT NULL,
+  meal_type_id BIGINT NOT NULL,
+  PRIMARY KEY (id),
+  CONSTRAINT fk_contract_scope_contract_id FOREIGN KEY (contract_id) REFERENCES contract (id),
+  CONSTRAINT fk_contract_scope_meal_type_id FOREIGN KEY (meal_type_id) REFERENCES meal_type (id)
 );
 
 CREATE TABLE meal_shift (
@@ -301,12 +302,12 @@ CREATE TABLE serving_menu (
 CREATE TABLE default_dish (
   id BIGINT NOT NULL AUTO_INCREMENT,
   serving_menu_id BIGINT NOT NULL,
-  dish_id BIGINT NOT NULL,
   dish_structure_item_id BIGINT NOT NULL,
+  dish_id BIGINT NOT NULL,
   PRIMARY KEY (id),
   CONSTRAINT fk_default_dish_serving_menu_id FOREIGN KEY (serving_menu_id) REFERENCES serving_menu (id),
-  CONSTRAINT fk_default_dish_dish_id FOREIGN KEY (dish_id) REFERENCES dish (id),
-  CONSTRAINT fk_default_dish_dish_structure_item_id FOREIGN KEY (dish_structure_item_id) REFERENCES dish_structure_item (id)
+  CONSTRAINT fk_default_dish_dish_structure_item_id FOREIGN KEY (dish_structure_item_id) REFERENCES dish_structure_item (id),
+  CONSTRAINT fk_default_dish_dish_id FOREIGN KEY (dish_id) REFERENCES dish (id)
 );
 
 CREATE TABLE weekly_menu (
@@ -343,17 +344,18 @@ CREATE TABLE menu_cell (
   CONSTRAINT fk_menu_cell_dish_id FOREIGN KEY (dish_id) REFERENCES dish (id)
 );
 
-CREATE TABLE meal_registration (
+CREATE TABLE statement (
   id BIGINT NOT NULL AUTO_INCREMENT,
-  placed_at DATETIME,
+  period_start DATE,
+  period_end DATE,
+  total_amount DECIMAL(12,0),
+  due_date DATE,
   status VARCHAR(30),
-  employee_id BIGINT NOT NULL,
-  shift_day_id BIGINT NOT NULL,
-  order_id BIGINT,
+  overdue BOOLEAN,
+  late_supplement BOOLEAN,
+  contract_id BIGINT NOT NULL,
   PRIMARY KEY (id),
-  CONSTRAINT fk_meal_registration_employee_id FOREIGN KEY (employee_id) REFERENCES employee (id),
-  CONSTRAINT fk_meal_registration_shift_day_id FOREIGN KEY (shift_day_id) REFERENCES shift_day (id),
-  CONSTRAINT fk_meal_registration_order_id FOREIGN KEY (order_id) REFERENCES order (id)
+  CONSTRAINT fk_statement_contract_id FOREIGN KEY (contract_id) REFERENCES contract (id)
 );
 
 CREATE TABLE order (
@@ -374,6 +376,23 @@ CREATE TABLE order (
   CONSTRAINT fk_order_statement_id FOREIGN KEY (statement_id) REFERENCES statement (id)
 );
 
+CREATE TABLE meal_registration (
+  id BIGINT NOT NULL AUTO_INCREMENT,
+  placed_at DATETIME,
+  status VARCHAR(30),
+  employee_id BIGINT NOT NULL,
+  shift_day_id BIGINT NOT NULL,
+  serving_menu_id BIGINT NOT NULL,
+  portion_id BIGINT NOT NULL,
+  order_id BIGINT,
+  PRIMARY KEY (id),
+  CONSTRAINT fk_meal_registration_employee_id FOREIGN KEY (employee_id) REFERENCES employee (id),
+  CONSTRAINT fk_meal_registration_shift_day_id FOREIGN KEY (shift_day_id) REFERENCES shift_day (id),
+  CONSTRAINT fk_meal_registration_serving_menu_id FOREIGN KEY (serving_menu_id) REFERENCES serving_menu (id),
+  CONSTRAINT fk_meal_registration_portion_id FOREIGN KEY (portion_id) REFERENCES portion (id),
+  CONSTRAINT fk_meal_registration_order_id FOREIGN KEY (order_id) REFERENCES order (id)
+);
+
 CREATE TABLE order_line (
   id BIGINT NOT NULL AUTO_INCREMENT,
   package_code VARCHAR(255),
@@ -389,20 +408,6 @@ CREATE TABLE order_line (
   order_id BIGINT NOT NULL,
   PRIMARY KEY (id),
   CONSTRAINT fk_order_line_order_id FOREIGN KEY (order_id) REFERENCES order (id)
-);
-
-CREATE TABLE statement (
-  id BIGINT NOT NULL AUTO_INCREMENT,
-  period_start DATE,
-  period_end DATE,
-  total_amount DECIMAL(12,0),
-  due_date DATE,
-  status VARCHAR(30),
-  overdue BOOLEAN,
-  late_supplement BOOLEAN,
-  contract_id BIGINT NOT NULL,
-  PRIMARY KEY (id),
-  CONSTRAINT fk_statement_contract_id FOREIGN KEY (contract_id) REFERENCES contract (id)
 );
 
 CREATE TABLE payment (
@@ -443,6 +448,14 @@ CREATE TABLE dish_dish_category (
   PRIMARY KEY (dish_id, dish_category_id),
   CONSTRAINT fk_dish_dish_category_dish_id FOREIGN KEY (dish_id) REFERENCES dish (id),
   CONSTRAINT fk_dish_dish_category_dish_category_id FOREIGN KEY (dish_category_id) REFERENCES dish_category (id)
+);
+
+CREATE TABLE portion_item (
+  portion_dish_group_id BIGINT NOT NULL,
+  dish_structure_item_id BIGINT NOT NULL,
+  PRIMARY KEY (portion_dish_group_id, dish_structure_item_id),
+  CONSTRAINT fk_portion_item_portion_dish_group_id FOREIGN KEY (portion_dish_group_id) REFERENCES portion_dish_group (id),
+  CONSTRAINT fk_portion_item_dish_structure_item_id FOREIGN KEY (dish_structure_item_id) REFERENCES dish_structure_item (id)
 );
 
 CREATE TABLE meal_registration_dish (
