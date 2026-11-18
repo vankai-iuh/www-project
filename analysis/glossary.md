@@ -55,7 +55,7 @@
 | Dòng đơn | `OrderLine` | Một dòng của đơn hàng theo gói, phần, món, lưu bản sao tên và đơn giá tại thời điểm chốt cùng số suất đặt, giao, nhận (BR-34.6, BR-34.8). |
 | Nhân viên NCC | `SupplierStaff` | Tài khoản của NCC với vai trò Quản lý / Bếp / Giao hàng **Giai đoạn 2** (ADR-006). |
 | Giờ giao thực tế | `Order.deliveredAt` | Lúc tài xế bấm Đã giao; dùng tính tỷ lệ đúng giờ và mốc 2 giờ để F đánh dấu hoàn thành |
-| Đơn hàng | `Order` | Gom các lượt đặt món của một doanh nghiệp trong một ca/ngày **theo từng hợp đồng (NCC)** khi chốt; lưu cố định đơn giá. Loại: `REGULAR` / `SUPPLEMENTARY`. Mã đơn dạng <số hợp đồng>-<yyyyMMdd>-<loại bữa>-<số thứ tự>; dòng đơn lưu bản sao tên gói, phần, món (Q-81) |
+| Đơn hàng | `Order` (bảng `meal_order`) | Gom các lượt đặt món của một doanh nghiệp trong một ca/ngày **theo từng hợp đồng (NCC)** khi chốt; lưu cố định đơn giá. Loại: `REGULAR` / `SUPPLEMENTARY`. Mã đơn dạng <số hợp đồng>-<yyyyMMdd>-<loại bữa>-<số thứ tự>; dòng đơn lưu bản sao tên gói, phần, món (Q-81) |
 | Đơn bổ sung | `Order` (type `SUPPLEMENTARY`) | Admin DN lập sau khi ca chốt để thêm suất; NCC phải chấp nhận **Giai đoạn 2** (ADR-006). |
 | Chốt đơn | `OrderClosing` | Khóa đặt món khi đóng ca và chốt số lượng |
 | Phiếu tổng hợp sản xuất | `ProductionSummary` | Số phần từng món và nguyên liệu cần (số phần × định lượng) **Giai đoạn 2** (ADR-006). |

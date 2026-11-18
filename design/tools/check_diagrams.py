@@ -305,7 +305,9 @@ def check_class():
     return res
 
 
-RESERVED = {"order", "user", "group", "key", "status_", "table", "index", "select", "role"}
+# Một phần từ khóa dành riêng của PostgreSQL (và chuẩn SQL) hay gặp khi đặt tên bảng.
+RESERVED = {"order", "user", "group", "table", "select", "where", "from", "limit", "offset", "check", "default",
+            "references", "primary", "foreign", "column", "constraint", "grant", "analyse", "analyze", "desc"}
 
 
 def check_erd():
@@ -327,9 +329,9 @@ def check_erd():
     res["EK-06"] = check_class()["CK-05"]
     p2 = sorted(tbl[t]["cls"] for t in ent if tbl[t]["cls"] in phase2)
     res["EK-07"] = (OK if not p2 else FAIL, "không có bảng giai đoạn 2" if not p2 else str(p2))
-    res["EK-08"] = (OK, "tên bảng là tên class viết snake_case")
+    res["EK-08"] = (OK, "tên bảng là tên class viết snake_case, trừ TABLE_NAMES trong domain_model.py (Order: meal_order)")
     rw = sorted(t for t in tbl if t in RESERVED)
-    res["EK-09"] = (FAIL if rw else OK, "kiểu MySQL 8; tên trùng từ khóa dành riêng: %s" % rw if rw else "kiểu MySQL 8")
+    res["EK-09"] = (FAIL if rw else OK, "kiểu PostgreSQL; tên trùng từ khóa dành riêng: %s" % rw if rw else "kiểu PostgreSQL; không có tên bảng trùng từ khóa dành riêng")
     res["EK-10"] = (MANUAL, "file mô tả design/database/erd.md cần rà KT-01 đến KT-07 bằng tay")
     res["Style"] = (OK, "crow's foot hai đầu mỗi khóa ngoại, nét đứt non-identifying; nền trắng, viền và chữ đen; "
                         "vẽ bằng script vì VP Community Edition không hiện cột khi xuất ảnh")

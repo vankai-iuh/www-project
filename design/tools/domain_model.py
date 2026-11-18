@@ -12,8 +12,9 @@ Lựa chọn của dự án (đề xuất, chờ duyệt; xem design/review/2026
 """
 
 # Kiểu khái niệm (Class Diagram) và kiểu MySQL (ERD)
-SQL_TYPE = {"String": "varchar(255)", "Text": "text", "Integer": "int", "Money": "decimal(12,0)", "Date": "date",
-            "DateTime": "datetime", "Time": "time", "Boolean": "boolean"}
+# Kiểu cột PostgreSQL (ADR-004, chốt 19/11/2026).
+SQL_TYPE = {"String": "varchar(255)", "Text": "text", "Integer": "integer", "Money": "numeric(12,0)", "Date": "date",
+            "DateTime": "timestamptz", "Time": "time", "Boolean": "boolean"}
 
 # Enumeration: tên kiểu -> (giá trị, nguồn)
 ENUMS = {
@@ -289,6 +290,18 @@ ABSTRACT = {"UserAccount", "Organization"}
 ASSOCIATION_CLASSES = {"DefaultDish": ("ServingMenu", "DishStructureItem")}
 # Tên bảng nối của quan hệ nhiều–nhiều trong ERD khi muốn ngắn gọn hơn tên ghép mặc định <bảng>_<bảng>.
 JOIN_TABLE_NAMES = {("PortionDishGroup", "DishStructureItem"): "portion_item"}
+# Tên bảng khác tên class viết snake_case: tránh từ khóa dành riêng của SQL (EK-09, ADR-004 chốt 19/11/2026).
+TABLE_NAMES = {"Order": "meal_order"}
+# Bảng kỹ thuật: chỉ có trên ERD, không có class (câu hỏi 8 của design/class/drawing-rules.md).
+# Tên bảng -> (bảng được tham chiếu, các cột (tên, kiểu SQL, NOT NULL, nguồn), nguồn của bảng).
+TECH_TABLES = {
+    "refresh_token": ("user_account", [
+        ("token_hash", "varchar(64)", True, "ADR-004: chỉ lưu bản băm của refresh token"),
+        ("expires_at", "timestamptz", True, "ADR-004: hạn tuyệt đối của refresh token"),
+        ("last_used_at", "timestamptz", True, "NFR-01: hết phiên sau 30 phút không thao tác"),
+        ("revoked_at", "timestamptz", False, "BR-42.4, Q-64: thu hồi khi đăng xuất, khóa tài khoản hoặc doanh nghiệp")],
+        "ADR-004 xác thực bằng JWT"),
+}
 ERD_INHERITANCE = {"UserAccount": "single_table", "Organization": "concrete"}
 
 # Class Diagram tách thành 4 sơ đồ theo nhóm nghiệp vụ (CD: không dồn mọi thứ vào một bản vẽ; câu hỏi 7 của

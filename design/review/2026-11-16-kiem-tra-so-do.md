@@ -56,18 +56,18 @@ Chi tiết các mục chưa đạt:
 | CK-13 | Đạt | 1 Association Class, không có class nối rỗng |
 | Style | Đạt | nền trắng, viền và chữ đen trong XML; 5 sơ đồ PNG |
 
-## 3. ERD (4 sơ đồ, 41 bảng)
+## 3. ERD (4 sơ đồ, 42 bảng)
 
 | Mục | Kết quả | Chi tiết |
 |---|---|---|
 | EK-01 | Đạt | 37 bảng thực thể đều có class trong glossary |
 | EK-02 | Đạt | mọi cột có nguồn (thuộc tính class hoặc quan hệ) |
-| EK-03 | Đạt | mỗi bảng có khóa chính; 66 khóa ngoại trỏ tới bảng có thật |
+| EK-03 | Đạt | mỗi bảng có khóa chính; 67 khóa ngoại trỏ tới bảng có thật |
 | EK-04 | Đạt | 4 quan hệ nhiều nhiều đã tách bảng nối: supplier_ward, dish_dish_category, portion_item, meal_registration_dish |
 | EK-05 | Kiểm tay | ràng buộc ER-29 (unique, check) chưa vẽ; ghi trong schema.sql khi chốt |
 | EK-06 | Đạt | literal trạng thái khớp scenario và uc-specs; CompanyRole, SupplierRole, BillingCycle, PaymentMethod là mã đề xuất (tiếng Anh của giá trị trong đặc tả) |
 | EK-07 | Đạt | không có bảng giai đoạn 2 |
-| EK-08 | Đạt | tên bảng là tên class viết snake_case |
-| EK-09 | Chưa đạt | kiểu MySQL 8; tên trùng từ khóa dành riêng: ['order'] |
+| EK-08 | Đạt | tên bảng là tên class viết snake_case, trừ TABLE_NAMES trong domain_model.py (Order: meal_order) |
+| EK-09 | Đạt | kiểu PostgreSQL; không có tên bảng trùng từ khóa dành riêng |
 | EK-10 | Kiểm tay | file mô tả design/database/erd.md cần rà KT-01 đến KT-07 bằng tay |
 | Style | Đạt | crow's foot hai đầu mỗi khóa ngoại, nét đứt non-identifying; nền trắng, viền và chữ đen; vẽ bằng script vì VP Community Edition không hiện cột khi xuất ảnh |

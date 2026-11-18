@@ -49,23 +49,23 @@
 <line x1="213.1" y1="623.0" x2="203.3" y2="630.0"/>
 <line x1="213.1" y1="623.0" x2="207.9" y2="636.5"/>
 <line x1="222.0" y1="625.3" x2="213.9" y2="613.9"/>
-<line x1="502.1" y1="688.7" x2="250.1" y2="679.2" stroke-dasharray="6,4"/>
+<line x1="491.7" y1="688.3" x2="250.1" y2="679.2" stroke-dasharray="6,4"/>
 <line x1="255.8" y1="686.4" x2="256.4" y2="672.4"/>
 <line x1="261.8" y1="686.6" x2="262.4" y2="672.6"/>
-<line x1="490.1" y1="688.2" x2="501.7" y2="696.7"/>
-<line x1="490.1" y1="688.2" x2="502.1" y2="688.7"/>
-<line x1="490.1" y1="688.2" x2="502.4" y2="680.7"/>
-<line x1="484.3" y1="681.0" x2="483.8" y2="695.0"/>
-<line x1="729.1" y1="630.2" x2="1029.3" y2="464.2" stroke-dasharray="6,4"/>
+<line x1="479.7" y1="687.9" x2="491.4" y2="696.3"/>
+<line x1="479.7" y1="687.9" x2="491.7" y2="688.3"/>
+<line x1="479.7" y1="687.9" x2="492.0" y2="680.3"/>
+<line x1="474.0" y1="680.6" x2="473.4" y2="694.6"/>
+<line x1="729.5" y1="630.0" x2="1029.3" y2="464.2" stroke-dasharray="6,4"/>
 <line x1="1020.7" y1="461.0" x2="1027.4" y2="473.2"/>
 <line x1="1015.4" y1="463.9" x2="1022.2" y2="476.2"/>
-<line x1="739.6" y1="624.4" x2="725.2" y2="623.2"/>
-<line x1="739.6" y1="624.4" x2="729.1" y2="630.2"/>
-<line x1="739.6" y1="624.4" x2="732.9" y2="637.2"/>
-<circle cx="746.6" cy="620.6" r="5" fill="#ffffff"/>
-<line x1="1010.0" y1="876.0" x2="729.1" y2="745.7" stroke-dasharray="6,4"/>
-<line x1="731.5" y1="754.5" x2="737.4" y2="741.8"/>
-<line x1="737.0" y1="757.1" x2="742.9" y2="744.4"/>
+<line x1="740.0" y1="624.2" x2="725.6" y2="623.0"/>
+<line x1="740.0" y1="624.2" x2="729.5" y2="630.0"/>
+<line x1="740.0" y1="624.2" x2="733.4" y2="637.0"/>
+<circle cx="747.0" cy="620.3" r="5" fill="#ffffff"/>
+<line x1="1010.0" y1="876.0" x2="739.4" y2="750.5" stroke-dasharray="6,4"/>
+<line x1="741.9" y1="759.3" x2="747.8" y2="746.6"/>
+<line x1="747.3" y1="761.9" x2="753.2" y2="749.2"/>
 <line x1="999.1" y1="870.9" x2="1006.6" y2="883.3"/>
 <line x1="999.1" y1="870.9" x2="1010.0" y2="876.0"/>
 <line x1="999.1" y1="870.9" x2="1013.4" y2="868.7"/>
@@ -107,10 +107,10 @@
 <text x="748.7" y="125.0" text-anchor="end" fill="#000000">varchar(255)</text>
 <text x="503.2" y="143.0" fill="#000000" font-weight="normal"></text>
 <text x="529.2" y="143.0" fill="#000000">min_capacity</text>
-<text x="748.7" y="143.0" text-anchor="end" fill="#000000">int</text>
+<text x="748.7" y="143.0" text-anchor="end" fill="#000000">integer</text>
 <text x="503.2" y="161.0" fill="#000000" font-weight="normal"></text>
 <text x="529.2" y="161.0" fill="#000000">max_capacity</text>
-<text x="748.7" y="161.0" text-anchor="end" fill="#000000">int</text>
+<text x="748.7" y="161.0" text-anchor="end" fill="#000000">integer</text>
 <text x="503.2" y="179.0" fill="#000000" font-weight="normal"></text>
 <text x="529.2" y="179.0" fill="#000000">serves_vegetarian</text>
 <text x="748.7" y="179.0" text-anchor="end" fill="#000000">boolean</text>
@@ -128,7 +128,7 @@
 <text x="269.7" y="389.0" text-anchor="end" fill="#000000">bigint (N)</text>
 <text x="38.0" y="407.0" fill="#000000" font-weight="normal"></text>
 <text x="64.0" y="407.0" fill="#000000">sample_price</text>
-<text x="269.7" y="407.0" text-anchor="end" fill="#000000">decimal(12,0)</text>
+<text x="269.7" y="407.0" text-anchor="end" fill="#000000">numeric(12,0)</text>
 <text x="38.0" y="425.0" fill="#000000" font-weight="normal">FK</text>
 <text x="64.0" y="425.0" fill="#000000">supplier_id</text>
 <text x="269.7" y="425.0" text-anchor="end" fill="#000000">bigint (N)</text>
@@ -210,24 +210,24 @@
 <text x="38.0" y="707.0" fill="#000000" font-weight="normal">FK</text>
 <text x="64.0" y="707.0" fill="#000000">meal_package_id</text>
 <text x="242.1" y="707.0" text-anchor="end" fill="#000000">bigint (N)</text>
-<rect x="502.1" y="630.0" width="227.0" height="126.0" rx="6" fill="#ffffff" stroke="#000000"/>
-<line x1="502.1" y1="656.0" x2="729.1" y2="656.0" stroke="#000000"/>
+<rect x="491.7" y="630.0" width="247.7" height="126.0" rx="6" fill="#ffffff" stroke="#000000"/>
+<line x1="491.7" y1="656.0" x2="739.4" y2="656.0" stroke="#000000"/>
 <text x="615.6" y="647.0" text-anchor="middle" font-weight="bold" fill="#000000">portion_dish_group</text>
-<text x="510.1" y="671.0" fill="#000000" font-weight="bold">PK</text>
-<text x="536.1" y="671.0" fill="#000000" text-decoration="underline">id</text>
-<text x="721.1" y="671.0" text-anchor="end" fill="#000000">bigint (N)</text>
-<text x="510.1" y="689.0" fill="#000000" font-weight="normal"></text>
-<text x="536.1" y="689.0" fill="#000000">role</text>
-<text x="721.1" y="689.0" text-anchor="end" fill="#000000">varchar(30)</text>
-<text x="510.1" y="707.0" fill="#000000" font-weight="normal"></text>
-<text x="536.1" y="707.0" fill="#000000">selection_quantity</text>
-<text x="721.1" y="707.0" text-anchor="end" fill="#000000">int</text>
-<text x="510.1" y="725.0" fill="#000000" font-weight="normal">FK</text>
-<text x="536.1" y="725.0" fill="#000000">portion_id</text>
-<text x="721.1" y="725.0" text-anchor="end" fill="#000000">bigint (N)</text>
-<text x="510.1" y="743.0" fill="#000000" font-weight="normal">FK</text>
-<text x="536.1" y="743.0" fill="#000000">dish_category_id</text>
-<text x="721.1" y="743.0" text-anchor="end" fill="#000000">bigint (N)</text>
+<text x="499.7" y="671.0" fill="#000000" font-weight="bold">PK</text>
+<text x="525.7" y="671.0" fill="#000000" text-decoration="underline">id</text>
+<text x="731.4" y="671.0" text-anchor="end" fill="#000000">bigint (N)</text>
+<text x="499.7" y="689.0" fill="#000000" font-weight="normal"></text>
+<text x="525.7" y="689.0" fill="#000000">role</text>
+<text x="731.4" y="689.0" text-anchor="end" fill="#000000">varchar(30)</text>
+<text x="499.7" y="707.0" fill="#000000" font-weight="normal"></text>
+<text x="525.7" y="707.0" fill="#000000">selection_quantity</text>
+<text x="731.4" y="707.0" text-anchor="end" fill="#000000">integer</text>
+<text x="499.7" y="725.0" fill="#000000" font-weight="normal">FK</text>
+<text x="525.7" y="725.0" fill="#000000">portion_id</text>
+<text x="731.4" y="725.0" text-anchor="end" fill="#000000">bigint (N)</text>
+<text x="499.7" y="743.0" fill="#000000" font-weight="normal">FK</text>
+<text x="525.7" y="743.0" fill="#000000">dish_category_id</text>
+<text x="731.4" y="743.0" text-anchor="end" fill="#000000">bigint (N)</text>
 <rect x="981.0" y="630.0" width="240.8" height="108.0" rx="6" fill="#ffffff" stroke="#000000"/>
 <line x1="981.0" y1="656.0" x2="1221.8" y2="656.0" stroke="#000000"/>
 <text x="1101.4" y="647.0" text-anchor="middle" font-weight="bold" fill="#000000">dish_structure_item</text>
