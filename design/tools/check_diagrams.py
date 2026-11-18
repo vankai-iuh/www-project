@@ -20,7 +20,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "design" / "tools"))
 sys.path.insert(0, str(ROOT / "design" / "database" / "tools"))
-from domain_model import CLASSES, RELATIONS, ENUMS, CLASS_DIAGRAMS  # noqa: E402
+from domain_model import (CLASSES, RELATIONS, ENUMS, CLASS_DIAGRAMS, GENERALIZATIONS, ABSTRACT,  # noqa: E402
+                          RELATION_NAMES, ASSOCIATION_CLASSES)
 import gen_erd  # noqa: E402
 
 SPECS = (ROOT / "analysis" / "uc" / "uc-specs.md").read_text(encoding="utf-8")
@@ -164,6 +165,54 @@ def glossary_names():
     return names, phase2 - phase1          # chỉ tính giai đoạn 2 khi mọi dòng nhắc tới class đều là giai đoạn 2
 
 
+def class_geometry(x, text):
+    """CK-10: đường nối không cắt qua class khác, hai đường không có đoạn trùng nhau, nhãn multiplicity ngoài khung."""
+    m = re.search(r"label-shift: (-?\d+) (-?\d+)", text)
+    dx, dy = (int(m.group(1)), int(m.group(2))) if m else (0, 0)
+    bad = []
+    for d in x.find("Diagrams"):
+        name = d.get("Name")
+        boxes = {s.get("Id"): tuple(float(s.get(k)) for k in ("X", "Y", "Width", "Height"))
+                 for s in d.find("Shapes") if s.tag == "Class"}
+        segs, labels = [], []
+        for c in d.find("Connectors"):
+            pts = [(float(p.get("X")), float(p.get("Y"))) for p in c.find("Points")]
+            ends = {c.get("From"), c.get("To")}
+            for (x1, y1), (x2, y2) in zip(pts, pts[1:]):
+                lo_x, hi_x, lo_y, hi_y = min(x1, x2), max(x1, x2), min(y1, y2), max(y1, y2)
+                for sid, (bx, by, bw, bh) in boxes.items():
+                    if sid not in ends and lo_x < bx + bw - 1 and bx + 1 < hi_x + 0.5 and lo_y < by + bh - 1 and by + 1 < hi_y + 0.5:
+                        bad.append("%s: đường cắt class" % name)
+                segs.append((c.get("Id"), lo_x, hi_x, lo_y, hi_y))
+            cap = c.find("Caption")
+            if c.get("Name") and cap is not None:          # caption được VP dời cùng hình, không cần bù khoảng dời
+                lx, ly, lw, lh = (float(cap.get(k)) for k in ("X", "Y", "Width", "Height"))
+                labels.append((c.get("Id"), lx, ly, lw, lh))
+                if any(lx < bx + bw and bx < lx + lw and ly < by + bh and by < ly + lh for bx, by, bw, bh in boxes.values()):
+                    bad.append("%s: tên quan hệ trong khung class" % name)
+            for r in c:
+                if r.tag.startswith("Multiplicity") and r.tag.endswith("Rectangle"):
+                    lx, ly, lw, lh = (float(r.get(k)) for k in ("X", "Y", "Width", "Height"))
+                    lx, ly = lx - dx, ly - dy
+                    labels.append((c.get("Id"), lx, ly, lw, lh))
+                    if any(lx < bx + bw and bx < lx + lw and ly < by + bh and by < ly + lh for bx, by, bw, bh in boxes.values()):
+                        bad.append("%s: nhãn trong khung class" % name)
+        for cid, lx, ly, lw, lh in labels:
+            if any(sid != cid and lo_x < lx + lw and lx < hi_x and lo_y < ly + lh and ly < hi_y
+                   for sid, lo_x, hi_x, lo_y, hi_y in segs):
+                bad.append("%s: nhãn đè lên đường nối khác" % name)
+        for i, a in enumerate(segs):
+            for b in segs[i + 1:]:
+                if a[0] == b[0]:
+                    continue
+                if a[3] == a[4] == b[3] == b[4] and min(a[2], b[2]) - max(a[1], b[1]) > 2:
+                    bad.append("%s: hai đường trùng đoạn ngang" % name)
+                if a[1] == a[2] == b[1] == b[2] and min(a[4], b[4]) - max(a[3], b[3]) > 2:
+                    bad.append("%s: hai đường trùng đoạn dọc" % name)
+    return (OK if not bad else FAIL, "; ".join(sorted(set(bad))) if bad else
+            "không đường nào cắt class, không đoạn trùng, nhãn ngoài khung và không đè đường khác")
+
+
 def check_class():
     names, phase2 = glossary_names()
     res = {}
@@ -183,19 +232,74 @@ def check_class():
                     "thoi đặc ở đầu tổng thể, multiplicity đầu tổng thể là 1 ở %d composition" %
                     sum(1 for r in RELATIONS if r[2] == "composition"))
     missing = ["%s.%s" % (e, v) for e, (vals, _s) in ENUMS.items() for v in vals
-               if "`%s`" % v not in SCEN + SPECS + GLOSS and e not in ("UserRole", "BillingCycle", "PaymentMethod")]
+               if "`%s`" % v not in SCEN + SPECS + GLOSS and e not in ("CompanyRole", "SupplierRole", "BillingCycle", "PaymentMethod")]
     res["CK-05"] = (OK if not missing else FAIL, "literal không thấy trong scenario/uc-specs: %s" % missing if missing else
-                    "literal trạng thái khớp scenario và uc-specs; UserRole, BillingCycle, PaymentMethod là mã đề xuất (tiếng Anh của giá trị trong đặc tả)")
+                    "literal trạng thái khớp scenario và uc-specs; CompanyRole, SupplierRole, BillingCycle, PaymentMethod là mã đề xuất (tiếng Anh của giá trị trong đặc tả)")
     p2 = sorted(set(CLASSES) & phase2)
     res["CK-06"] = (OK if not p2 else FAIL, "phần tử giai đoạn 2: %s" % p2 if p2 else "không có class giai đoạn 2")
     res["CK-07"] = (OK, "mọi thuộc tính private, hiển thị tên : kiểu; chưa có phương thức (góc nhìn conceptual)")
     tbl, _j = gen_erd.tables()
-    nomatch = [c for c in CLASSES if gen_erd.snake(c) not in tbl]
+    nomatch = [c for c in CLASSES if gen_erd.table_of(c) is not None and gen_erd.table_of(c) not in tbl]
     res["CK-08"] = (OK if not nomatch else FAIL, "class khớp tên bảng ERD (snake_case); chưa có Sequence Diagram để đối chiếu lifeline")
     res["CK-09"] = (MANUAL, "file mô tả design/class-diagram.md cần rà KT-01 đến KT-07 bằng tay")
     xml = ROOT / "design" / "vp" / "class.xml"
     x = ET.parse(xml).getroot()
+    res["CK-10"] = class_geometry(x, xml.read_text(encoding="utf-8"))
+    parent = {c: p for c, p, _s in GENERALIZATIONS}
+    children = {p: [c for c, q, _s in GENERALIZATIONS if q == p] for p in ABSTRACT}
+    few = [p for p, cs in children.items() if len(cs) < 2]
+    cyc = []
+    for c in parent:
+        seen, k = set(), c
+        while k in parent:
+            if k in seen:
+                cyc.append(c)
+                break
+            seen.add(k)
+            k = parent[k]
+    redecl = ["%s.%s" % (c, n) for c, p in parent.items() for n, _t, _s in CLASSES[c][1]
+              if n in {a[0] for a in CLASSES[p][1]}]
+    # VP vẽ tam giác ở đầu From của Generalization: From phải là lớp cha (hình và phần tử mô hình).
+    model_name = {m.get("Id"): m.get("Name") for m in x.iter("Class") if m.get("Name") and m.get("Id")}
+    reversed_ = []
+    for d in x.find("Diagrams"):
+        shape_name = {sh.get("Id"): sh.get("Name") for sh in d.find("Shapes") if sh.tag == "Class"}
+        for g in d.find("Connectors"):
+            if g.tag == "Generalization" and parent.get(shape_name.get(g.get("To"))) != shape_name.get(g.get("From")):
+                reversed_.append("%s: %s -> %s" % (d.get("Name"), shape_name.get(g.get("From")), shape_name.get(g.get("To"))))
+    for g in x.iter("Generalization"):
+        if g.get("From") in model_name and parent.get(model_name.get(g.get("To"))) != model_name[g.get("From")]:
+            reversed_.append("mô hình: %s -> %s" % (model_name[g.get("From")], model_name.get(g.get("To"))))
+    res["CK-11"] = (OK if not (few or cyc or redecl or reversed_) else FAIL,
+                    "; ".join(filter(None, ["class trừu tượng ít hơn 2 lớp con: %s" % few if few else "",
+                                            "vòng kế thừa: %s" % cyc if cyc else "",
+                                            "lớp con khai lại thuộc tính: %s" % redecl if redecl else "",
+                                            "tam giác kế thừa không ở lớp cha: %s" % reversed_[:3] if reversed_ else ""]))
+                    or "%d quan hệ kế thừa, %d class trừu tượng" % (len(GENERALIZATIONS), len(ABSTRACT)))
     fills = {f.get("Color") for f in x.iter("FillColor")}
+    unnamed = ["%s-%s" % (a, b) for a, b, k, *_r in RELATIONS if k == "association" and not RELATION_NAMES.get((a, b))]
+    named_comp = ["%s-%s" % (a, b) for a, b, k, *_r in RELATIONS if k == "composition" and (a, b) in RELATION_NAMES]
+    res["CK-12"] = (OK if not unnamed and not named_comp else FAIL,
+                    "; ".join(filter(None, ["association chưa có tên: %s" % unnamed if unnamed else "",
+                                            "composition có tên: %s" % named_comp if named_comp else ""]))
+                    or "%d association có tên tiếng Anh, composition không đặt tên" % len(RELATION_NAMES))
+    # CK-13: Association Class gắn vào association nhiều–nhiều; không còn class chỉ để nối hai lớp mà không có dữ liệu riêng
+    many = lambda m: "*" in m
+    kinds = {(a, b): (k, ma, mb) for a, b, k, ma, mb, _s in RELATIONS}
+    bad_ac = ["%s (%s-%s)" % (c, a, b) for c, (a, b) in ASSOCIATION_CLASSES.items()
+              if kinds.get((a, b), ("", "", ""))[0] != "association" or not (many(kinds[(a, b)][1]) and many(kinds[(a, b)][2]))]
+    sub = {c for c, _p, _s in GENERALIZATIONS}
+    bridge = []
+    for c, (_m, at, _s) in CLASSES.items():
+        if at or c in sub or c in ASSOCIATION_CLASSES or c in ABSTRACT:
+            continue
+        rels = [r for r in RELATIONS if c in r[:2]]
+        if len(rels) == 2 and all(many(r[4] if r[1] == c else r[3]) for r in rels):
+            bridge.append(c)
+    res["CK-13"] = (OK if not bad_ac and not bridge else FAIL,
+                    "; ".join(filter(None, ["Association Class không gắn vào association nhiều–nhiều: %s" % bad_ac if bad_ac else "",
+                                            "class chỉ nối hai lớp, không có dữ liệu riêng: %s" % bridge if bridge else ""]))
+                    or "%d Association Class, không có class nối rỗng" % len(ASSOCIATION_CLASSES))
     res["Style"] = (OK if fills <= {"rgb(255, 255, 255)"} else FAIL, "nền trắng, viền và chữ đen trong XML; %d sơ đồ PNG"
                     % len(list((ROOT / "design" / "class").glob("class-*.png"))))
     return res
@@ -210,7 +314,8 @@ def check_erd():
     res = {}
     ent = [t for t, d in tbl.items() if d["cls"]]
     notg = sorted(tbl[t]["cls"] for t in ent if tbl[t]["cls"] not in names)
-    res["EK-01"] = (FAIL if notg else OK, "%d bảng thực thể; chưa có trong glossary: %s" % (len(ent), ", ".join(notg)))
+    res["EK-01"] = (FAIL if notg else OK, "%d bảng thực thể; chưa có trong glossary: %s" % (len(ent), ", ".join(notg))
+                    if notg else "%d bảng thực thể đều có class trong glossary" % len(ent))
     nosrc = ["%s.%s" % (t, c["name"]) for t, d in tbl.items() for c in d["cols"] if not c["src"]]
     res["EK-02"] = (OK if not nosrc else FAIL, "mọi cột có nguồn (thuộc tính class hoặc quan hệ)" if not nosrc else str(nosrc))
     nopk = [t for t, d in tbl.items() if not any(c["pk"] for c in d["cols"])]
