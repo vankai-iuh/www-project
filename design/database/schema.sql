@@ -70,14 +70,29 @@ CREATE TABLE user_account (
   CONSTRAINT fk_user_account_supplier_id FOREIGN KEY (supplier_id) REFERENCES supplier (id)
 );
 
+CREATE TABLE company_lock_log (
+  id BIGINT NOT NULL AUTO_INCREMENT,
+  new_status VARCHAR(30),
+  occurred_at DATETIME,
+  reason TEXT,
+  company_id BIGINT NOT NULL,
+  user_account_id BIGINT NOT NULL,
+  PRIMARY KEY (id),
+  CONSTRAINT fk_company_lock_log_company_id FOREIGN KEY (company_id) REFERENCES company (id),
+  CONSTRAINT fk_company_lock_log_user_account_id FOREIGN KEY (user_account_id) REFERENCES user_account (id)
+);
+
 CREATE TABLE verification_submission (
   id BIGINT NOT NULL AUTO_INCREMENT,
   submitted_at DATETIME,
   status VARCHAR(30),
   reason TEXT,
+  reviewed_at DATETIME,
   supplier_id BIGINT NOT NULL,
+  user_account_id BIGINT,
   PRIMARY KEY (id),
-  CONSTRAINT fk_verification_submission_supplier_id FOREIGN KEY (supplier_id) REFERENCES supplier (id)
+  CONSTRAINT fk_verification_submission_supplier_id FOREIGN KEY (supplier_id) REFERENCES supplier (id),
+  CONSTRAINT fk_verification_submission_user_account_id FOREIGN KEY (user_account_id) REFERENCES user_account (id)
 );
 
 CREATE TABLE kitchen (

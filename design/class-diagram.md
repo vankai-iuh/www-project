@@ -13,6 +13,10 @@
 - **Chuẩn bị cho giai đoạn 2:** tài khoản trỏ tới chủ của nó (khóa ngoại `user_account.employee_id`, `user_account.supplier_id`), nên hồ sơ nhân viên chưa có tài khoản (thực tập sinh chưa có email, đặt hộ) và nhiều tài khoản cho một nhà cung cấp (Bếp, Giao hàng, Q-33) chỉ cần đổi multiplicity, không đổi bảng. Phòng ban là class `Department` thuộc doanh nghiệp (mặc định "Chưa phân loại", BR-01.9) để giai đoạn 2 gán Trưởng bộ phận (Q-50).
 - **Ánh xạ sang ERD (DS-02):** tài khoản dùng một bảng `user_account` có cột `account_type` (single table); tổ chức không có bảng riêng, cột `legal_name`, `tax_code` chép xuống `company` và `supplier`.
 
+## Quản trị nền tảng
+
+`PlatformAdminAccount` nối với hai việc của Quản trị nền tảng ở giai đoạn 1 (cập nhật 19/11/2026): xét lần gửi xác minh (`reviews` `VerificationSubmission`, kèm `reviewedAt`; BR-06.4, UC-06 bước 6) và lịch sử khóa, mở khóa doanh nghiệp (`performs` `CompanyLockLog`; `Company` ◆ `CompanyLockLog`; BR-42.8, G-26).
+
 ## Gói trong phiên bản bảng giá
 
 Gói trong mỗi phiên bản là bản chép riêng kèm cơ cấu suất (Q-84): `PriceListPackage` (đơn giá) ◆ `MealPackage`. Mỗi `MealPackage` thuộc đúng một trong hai: bảng giá mẫu của nhà cung cấp hoặc một gói trong phiên bản, nên cả hai đầu toàn thể là 0..1.
