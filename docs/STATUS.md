@@ -1,8 +1,8 @@
 # STATUS — Trạng thái dự án
 
 > File này là "trí nhớ chung" của team. Giữ **ngắn** (≤ 80 dòng): chỉ trạng thái hiện tại.
-> Lịch sử chi tiết nằm trong `docs/handoff/` (mới nhất: `2026-11-17-mai-van-khai-bao-cao-chuong-1-3-1.md`), quyết định nằm trong `docs/decisions/`.
-> Cập nhật lần cuối: 2026-11-17, bởi: Mai Văn Khai (handoff: báo cáo Chương 1, rút gọn 3.1, danh sách use case sang 3.2.1)
+> Lịch sử chi tiết nằm trong `docs/handoff/` (mới nhất: `2026-11-18-mai-van-khai-class-diagram-review.md`), quyết định nằm trong `docs/decisions/`.
+> Cập nhật lần cuối: 2026-11-18, bởi: Mai Văn Khai (handoff: rà và sửa Class Diagram, ERD; Q-83, Q-84; PR #13)
 
 ## Giai đoạn hiện tại
 
@@ -28,9 +28,9 @@
 
 | Task | Người | Branch | Ghi chú |
 |---|---|---|---|
-| Báo cáo: Danh mục chữ viết tắt, Chương 1, 3.1, 3.2.1, 3.3.1 (sơ đồ), 3.3.2 | Mai Văn Khai | `khai/report-3-1-khao-sat-nghiep-vu` (chưa tạo PR) | Chương 1 (`analysis/overview.md`), 3.1, 3.2.1, 3.3.2 sinh bằng `build_uc_section.py`; 3.3.1 dùng sơ đồ Visual Paradigm, chèn bằng `insert_uc_diagram.py`. **Chờ nhóm review** bản Word |
+| Báo cáo: Danh mục chữ viết tắt, Chương 1, 3.1, 3.2.1, 3.3.1 (sơ đồ), 3.3.2, 3.4 (26 sơ đồ Activity theo tác nhân) | Mai Văn Khai | `main` (PR #10, #12 đã merge) | Sinh bằng `build_uc_section.py`, `insert_uc_diagram.py`, `insert_activity_diagrams.py`. **Chờ nhóm review bản Word** |
 | Review quyết định điểm mù Q-76 đến Q-82, NFR-14 | Cả nhóm | `main` (PR #6) | Đã đưa vào `scenario.md`, `nfr.md`, `uc-specs.md` và báo cáo (15/11). **Chờ nhóm review** |
-| Duyệt sơ đồ Activity (26, mẫu UC-13), Class và ERD (tổng hợp và 4 nhóm) | Mai Văn Khai | `main` (PR #8) | Bản nháp vẽ bằng script trong Visual Paradigm (ERD bằng script riêng). **Chờ duyệt** theo `design/review/2026-11-16-giai-thich.md` mục 4, 5: cách ghi guard, 10 class chưa có trong glossary, bảng `order`, 4 câu hỏi UC-13 |
+| Duyệt sơ đồ Activity (26), Class và ERD | Mai Văn Khai | Activity: `main` (PR #12); Class, ERD: `khai/class-diagram-review` (PR #13, chờ duyệt) | Activity đã sửa thứ tự kiểm tra, guard true/false. Class: kế thừa tài khoản và tổ chức, tên quan hệ tiếng Anh, Association Class `DefaultDish`, bảng `portion_item`, Q-83, Q-84; giải thích ở `design/class/giai-thich-class-diagram.md`. **Mai Văn Khai review và duyệt ngày 19/11** |
 
 ## Tiếp theo
 
@@ -43,6 +43,8 @@
 - [ ] Review trang Danh mục chữ viết tắt, mục 3.2.1 (danh sách use case theo tác nhân) và 3.3.2 (đặc tả chi tiết, không mã UC, BR, Q) của `analysis/report/DacTaHeThong - Nhom 14.docx` (chép từ `uc-specs.md`; sửa đặc tả thì chạy lại `analysis/report/tools/build_uc_section.py`). FR, Dữ liệu, bảng thông báo (S-09, S-10) thêm vào phần Bổ sung của từng UC
 - [ ] Duyệt quy tắc vẽ theo Visual Paradigm (agent viết 15/11): `design/class/drawing-rules.md`, `design/database/drawing-rules.md`, `design/sequence/drawing-rules.md`, bổ sung ở `design/activity/drawing-rules.md`; trả lời mục 8 "Câu hỏi còn mở" của từng file trước khi vẽ. Gọi lại agent cho loại sơ đồ khác: "dùng agent vp-rules-researcher cho <loại>"
 - [ ] Quyết ADR-002 cho Class, ERD, Sequence (thành viên vẽ hay Claude vẽ bằng script); vẽ Sequence theo `design/sequence/drawing-rules.md`; đưa sơ đồ đã duyệt vào báo cáo mục 3.4 đến 3.6
+- [ ] Mai Văn Khai review và duyệt PR #13 (Class, ERD): đọc `design/class/giai-thich-class-diagram.md`, 5 ảnh `design/class/class-*.png`; sau đó đưa Class vào báo cáo 3.5, ERD vào 3.6
+- [ ] Bổ sung vào `uc-specs.md` BR-32.4 vế "tính trên lượt chưa hủy" (Q-83); đổi tên bảng `order` (EK-09)
 
 ## Đã xong
 
@@ -61,12 +63,13 @@
 - [x] Bản rà soát điểm mù quyết đủ 134/134 (15/11): Q-76 đến Q-82, NFR-14; 14 mục chuyển giai đoạn 2 (`scenario-phase2.md` mục cuối)
 - [x] Quy tắc viết WR-01 đến WR-53, KT-01 đến KT-07 (`analysis/uc/writing-rules.md`, áp dụng mọi tài liệu); rà `uc-specs.md` theo quy tắc; tên UC bỏ `&` và viết đủ "nhà cung cấp" (14/11)
 - [x] Báo cáo (17/11): Chương 1 Tổng quan đề tài, 3.1 rút gọn, danh sách use case ở 3.2.1, đặc tả chi tiết ở 3.3.2; script tìm đề mục bỏ qua Mục lục
-- [x] Merge vào `main`: PR #1 đến #9
+- [x] Sơ đồ Activity: sửa thứ tự kiểm tra, guard true/false, vòng lặp UC-22, đầu mũi tên; báo cáo 3.4 có 26 sơ đồ theo tác nhân (17/11, PR #12)
+- [x] Merge vào `main`: PR #1 đến #12 (PR #11 merge nhầm vào nhánh của PR #10, đưa lại vào `main` bằng PR #12)
 - [x] Xuất lại `KichBanNghiepVu - Nhom 14.docx` từ `scenario.md` theo định dạng file chuẩn (13/11)
 
 ## Câu hỏi nghiệp vụ còn mở
 
-Theo dõi tại `analysis/scenario.md` mục 5. **Đã chốt** (81/82): từ Q-01 đến Q-56 và từ Q-58 đến Q-82. **Q-57** (ai vận hành quầy phát suất) chuyển giai đoạn 2 cùng UC-40. Lịch sử rà soát: `analysis/scenario-review.md`, `analysis/review/`.
+Theo dõi tại `analysis/scenario.md` mục 5. **Đã chốt** (84/85): từ Q-01 đến Q-56 và từ Q-58 đến Q-85 (Q-85 lần gửi xác minh chuyển `VERIFIED` khi được duyệt, chốt 19/11; Q-83 đặt lại sau khi hủy tạo lượt mới, Q-84 gói trong phiên bản là bản chép riêng, chốt 18/11). **Q-57** (ai vận hành quầy phát suất) chuyển giai đoạn 2 cùng UC-40. Lịch sử rà soát: `analysis/scenario-review.md`, `analysis/review/`.
 
 Nhật ký từng lần thay đổi: `docs/progress.md`.
 
