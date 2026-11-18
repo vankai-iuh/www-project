@@ -1,17 +1,17 @@
 # Graph Report - project  (2026-11-18)
 
 ## Corpus Check
-- 103 files · ~332,715 words
+- 103 files · ~334,369 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 12 file(s) not represented in the graph (top: (none) 7, .vpp 2, .xml 2)
 
 ## Summary
-- 1066 nodes · 2235 edges · 48 communities (43 shown, 5 thin omitted)
+- 1067 nodes · 2240 edges · 48 communities (43 shown, 5 thin omitted)
 - Extraction: 92% EXTRACTED · 8% INFERRED · 0% AMBIGUOUS · INFERRED: 174 edges (avg confidence: 0.86)
 - Token cost: 1,117,819 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `872abc65`
+- Built from commit: `a491cc8a`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -71,7 +71,7 @@
 3. `Danh sách Use Case` - 46 edges
 4. `Quy tắc vẽ Activity Diagram` - 34 edges
 5. `Danh sách 26 UC xương sống giai đoạn 1` - 29 edges
-6. `Kịch bản nghiệp vụ hệ thống (scenario.md, bản chuẩn giai đoạn 1)` - 27 edges
+6. `Kịch bản nghiệp vụ hệ thống (scenario.md, bản chuẩn giai đoạn 1)` - 28 edges
 7. `UC-03 Đăng nhập` - 27 edges
 8. `Phạm vi giai đoạn 1 (26 UC)` - 26 edges
 9. `Kịch bản nghiệp vụ giai đoạn 2 (scenario-phase2.md)` - 24 edges
@@ -121,7 +121,7 @@
 
 ### Community 0 - "Script sơ đồ Use Case"
 Cohesion: 0.06
-Nodes (35): actor_geom(), draw_actor(), _greedy_wrap(), load_relations(), load_use_cases(), main(), gen_vertical(), open_arrow() (+27 more)
+Nodes (37): actor_geom(), draw_actor(), _greedy_wrap(), load_relations(), load_use_cases(), main(), gen_vertical(), open_arrow() (+29 more)
 
 ### Community 1 - "ADR và quyết định"
 Cohesion: 0.05
@@ -129,7 +129,7 @@ Nodes (64): ADR template structure, ADR template, ADR-001 Multi-tenant SaaS, Ten
 
 ### Community 2 - "Activity: làn và script"
 Cohesion: 0.09
-Nodes (56): Làn ADMIN DOANH NGHIỆP, Làn BỘ HẸN GIỜ, Làn NGƯỜI DÙNG, Làn NHÀ CUNG CẤP, Làn NHÂN VIÊN DOANH NGHIỆP, Làn QUẢN TRỊ NỀN TẢNG, Quy tắc vẽ Activity Diagram, AD-19 Mỗi bước luồng chính là một action (+48 more)
+Nodes (54): Làn ADMIN DOANH NGHIỆP, Làn BỘ HẸN GIỜ, Làn NGƯỜI DÙNG, Làn NHÀ CUNG CẤP, Làn NHÂN VIÊN DOANH NGHIỆP, Làn QUẢN TRỊ NỀN TẢNG, Quy tắc vẽ Activity Diagram, AD-19 Mỗi bước luồng chính là một action (+46 more)
 
 ### Community 3 - "Đặc tả 26 UC"
 Cohesion: 0.13
@@ -152,8 +152,8 @@ Cohesion: 0.07
 Nodes (42): abbreviation_page(), annotate_first(), build_section(), cell(), clean(), ensure_numbering(), find_heading(), full_name() (+34 more)
 
 ### Community 8 - "Lược đồ CSDL (schema.sql)"
-Cohesion: 0.13
-Nodes (40): company, contract, contract_scope, contract_template, default_dish, delivery_address, department, dish (+32 more)
+Cohesion: 0.12
+Nodes (41): company, company_lock_log, contract, contract_scope, contract_template, default_dish, delivery_address, department (+33 more)
 
 ### Community 9 - "Quy tắc vẽ Activity"
 Cohesion: 0.31
@@ -304,12 +304,12 @@ _Questions this graph is uniquely positioned to answer:_
 - **What connects `scenario.md 15 stages with sample data`, `Q-57 ai vận hành quầy phát suất`, `Pending reviews: report 3.3, Q-76..Q-82, Activity/Class/ERD` to the rest of the system?**
   _80 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Script sơ đồ Use Case` be split into smaller, more focused modules?**
-  _Cohesion score 0.06233538191395961 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.060041407867494824 - nodes in this community are weakly interconnected._
 - **Why does `Nhật ký tiến độ` connect `ADR và quyết định` to `Script báo cáo Word`?**
-  _High betweenness centrality (0.048) - this node is a cross-community bridge._
+  _High betweenness centrality (0.049) - this node is a cross-community bridge._
 - **Should `ADR và quyết định` be split into smaller, more focused modules?**
   _Cohesion score 0.05217391304347826 - nodes in this community are weakly interconnected._
 - **Why does `Quy tắc vẽ Activity Diagram` connect `Activity: làn và script` to `Quy tắc vẽ Activity`?**
-  _High betweenness centrality (0.037) - this node is a cross-community bridge._
+  _High betweenness centrality (0.034) - this node is a cross-community bridge._
 - **Should `Activity: làn và script` be split into smaller, more focused modules?**
-  _Cohesion score 0.08509615384615385 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.08858166922683051 - nodes in this community are weakly interconnected._
