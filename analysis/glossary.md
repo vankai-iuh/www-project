@@ -7,7 +7,8 @@
 | Doanh nghiệp | `Company` | Công ty khách hàng, đặt suất ăn cho nhân viên Trạng thái `ACTIVE` / `DISABLED`; quản trị nền tảng khóa, mở khóa (UC-42, Q-61). |
 | Nhân viên | `Employee` | Người thuộc doanh nghiệp, đặt món trong ca |
 | Nhà cung cấp (NCC) | `Supplier` | Đơn vị cung cấp suất ăn công nghiệp |
-| Lần gửi xác minh | `VerificationSubmission` | Một lần NCC gửi hồ sơ xác minh: `SUBMITTED` / `NEEDS_INFO` / `RESUBMITTED`; NCC vẫn `PENDING_VERIFICATION` cho tới khi được duyệt (Q-65) |
+| Lần gửi xác minh | `VerificationSubmission` | Một lần NCC gửi hồ sơ xác minh: `SUBMITTED` / `NEEDS_INFO` / `RESUBMITTED` / `VERIFIED` (Q-85); NCC vẫn `PENDING_VERIFICATION` cho tới khi được duyệt (Q-65). Lưu người xử lý (quản trị nền tảng) và thời điểm xử lý (BR-06.4) |
+| Lịch sử khóa doanh nghiệp | `CompanyLockLog` | Một lần quản trị nền tảng khóa hoặc mở khóa doanh nghiệp: trạng thái mới (`DISABLED` khi khóa, `ACTIVE` khi mở khóa), người thực hiện, thời điểm, lý do (UC-42, BR-42.3, BR-42.8, G-26) |
 | Bếp | `Kitchen` | Điểm chế biến của NCC (vd B01) Giai đoạn 1 mỗi NCC đúng một bếp, lưu dạng danh sách; nhiều bếp **Giai đoạn 2** (Q-63). |
 | Lời mời hợp tác | `Invitation` | Yêu cầu hợp tác do doanh nghiệp gửi NCC qua email |
 | Yêu cầu kết nối | `ConnectionRequest` | NCC mời doanh nghiệp kết nối (có thể kèm bảng giá, link đăng ký nếu DN chưa có tài khoản) **Giai đoạn 2** (ADR-006). |

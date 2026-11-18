@@ -3,6 +3,36 @@
 > Mỗi lần thay đổi tài liệu hoặc code thì thêm **một mục ở đầu file**. File này là "ảnh chụp" tiến độ theo thời gian; trạng thái hiện tại xem `docs/STATUS.md`.
 > Mẫu: `## YYYY-MM-DD HH:MM — <người> — <tóm tắt>` · Nội dung · Mã liên quan · File · Tiến độ.
 
+## 2026-11-19, Mai Văn Khai và Claude: ràng buộc người thực hiện trong ERD
+
+- Nội dung: `design/database/erd.md` ghi ràng buộc kiểm tay (EK-05) cho `company_lock_log.user_account_id` và `verification_submission.user_account_id`: phải là tài khoản quản trị nền tảng (bảng `user_account` dùng chung cho bốn loại tài khoản nên khóa ngoại không chặn được); `reviewed_at` và `user_account_id` cùng có khi lần gửi `VERIFIED` hoặc `NEEDS_INFO`, cùng rỗng khi `SUBMITTED` hoặc `RESUBMITTED`. Theo lần rà ponytail-review mục 1.
+- Mã: DS-02, EK-05, BR-06.4, BR-42.8, Q-85
+- File: `design/database/erd.md`, `docs/progress.md`
+
+## 2026-11-19, Mai Văn Khai và Claude: chốt Q-85
+
+- Nội dung: quản trị bấm "Xác minh" thì lần gửi xác minh chuyển `VERIFIED`, cùng lúc NCC chuyển `VERIFIED`. Thêm `VERIFIED` vào `SubmissionStatus`; ghi vào kịch bản (GĐ xác minh, bảng Q) và glossary. Đề nghị bổ sung vào UC-06 bước 6 và bảng Các trạng thái của `uc-specs.md` (chưa sửa đặc tả).
+- Mã: Q-85, UC-06, BR-06.4, DS-04
+- File: `analysis/scenario.md`, `analysis/glossary.md`, `design/tools/domain_model.py`, `design/vp/class.*`, `design/review/2026-11-16-kiem-tra-so-do.md`, `docs/STATUS.md`, `docs/progress.md`
+- Tiến độ Q: 84/85 đã chốt (Q-57 chuyển giai đoạn 2)
+
+## 2026-11-19, Mai Văn Khai và Claude: quan hệ của Quản trị nền tảng trên Class Diagram, nêu Q-85
+
+- Nội dung:
+  - `PlatformAdminAccount` trước đây chỉ có kế thừa từ `UserAccount`, trong khi UC-06 và UC-42 yêu cầu lưu người thực hiện. Thêm association `PlatformAdminAccount` 0..1 "reviews" 0..* `VerificationSubmission` và thuộc tính `reviewedAt` (BR-06.4, UC-06 bước 6).
+  - Lớp mới `CompanyLockLog` (newStatus : `CompanyStatus`, occurredAt, reason) cho lịch sử khóa, mở khóa doanh nghiệp: `Company` ◆ 1 / 0..* `CompanyLockLog`, `PlatformAdminAccount` 1 "performs" 0..* `CompanyLockLog` (BR-42.3, BR-42.8, G-26). Không tạo enumeration `LOCK`/`UNLOCK` vì đặc tả không có giá trị đó (CK-05); dùng `ACTIVE`, `DISABLED` của BR-42.1. Thêm dòng glossary.
+  - ERD: bảng `company_lock_log`; `verification_submission` thêm `reviewed_at`, `user_account_id` cho phép rỗng. 41 class, 61 quan hệ, 41 bảng. CK-01 đến CK-13 đạt; ERD còn EK-09.
+  - Q-85 (còn mở): đặc tả chưa nói lần gửi xác minh chuyển sang trạng thái nào khi được duyệt; đề xuất `APPROVED`.
+- Mã: UC-06, UC-42, BR-06.4, BR-42.8, G-26, Q-85, DS-02, DS-04
+- File: `design/tools/domain_model.py`, `design/class/*.png`, `design/vp/class.*`, `design/database/erd-*`, `design/database/schema.sql`, `design/review/2026-11-16-kiem-tra-so-do.md`, `analysis/glossary.md`, `analysis/scenario.md`, `design/class/giai-thich-class-diagram.md`, `design/class-diagram.md`, `design/database/erd.md`, `docs/STATUS.md`, `docs/progress.md`
+- Tiến độ Q: 83/85 đã chốt (Q-57 giai đoạn 2, Q-85 còn mở)
+
+## 2026-11-19, Mai Văn Khai và Claude: tên thuộc tính tiếng Anh trong tài liệu giải thích Class Diagram
+
+- Nội dung: mục 4 của `design/class/giai-thich-class-diagram.md` ghi tên thuộc tính tiếng Anh, đúng tên trong `domain_model.py` (thay các mô tả tiếng Việt ở `Invitation`, `PriceListVersion`, `Contract`, `DeliveryAddress`, `MealType`, `Order`, `OrderLine`, `Statement`; giá trị loại món ghi `MAIN`, `SIDE`; lớp không có thuộc tính ghi "(none)"). Cột đổi tên thành "Thuộc tính" vì nay liệt kê đủ thuộc tính của mỗi lớp (thêm `voidReason` của `Payment`).
+- Mã: DS-04
+- File: `design/class/giai-thich-class-diagram.md`, `docs/progress.md`
+
 ## 2026-11-18, Mai Văn Khai và Claude: bảng `portion_item`, chốt Q-83 và Q-84, sắp thứ tự DDL
 
 - Nội dung:

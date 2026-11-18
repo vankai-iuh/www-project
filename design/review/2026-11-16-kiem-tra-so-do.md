@@ -37,14 +37,14 @@ Chi tiết các mục chưa đạt:
 
 - Không có.
 
-## 2. Class Diagram (4 sơ đồ, 40 class, 58 quan hệ)
+## 2. Class Diagram (4 sơ đồ, 41 class, 61 quan hệ)
 
 | Mục | Kết quả | Chi tiết |
 |---|---|---|
-| CK-01 | Đạt | 40 class đều có trong glossary |
-| CK-02 | Đạt | 140 thuộc tính và 58 quan hệ có nguồn |
-| CK-03 | Đạt | hai đầu của 58 association có multiplicity |
-| CK-04 | Đạt | thoi đặc ở đầu tổng thể, multiplicity đầu tổng thể là 1 ở 22 composition |
+| CK-01 | Đạt | 41 class đều có trong glossary |
+| CK-02 | Đạt | 144 thuộc tính và 61 quan hệ có nguồn |
+| CK-03 | Đạt | hai đầu của 61 association có multiplicity |
+| CK-04 | Đạt | thoi đặc ở đầu tổng thể, multiplicity đầu tổng thể là 1 ở 23 composition |
 | CK-05 | Đạt | literal trạng thái khớp scenario và uc-specs; CompanyRole, SupplierRole, BillingCycle, PaymentMethod là mã đề xuất (tiếng Anh của giá trị trong đặc tả) |
 | CK-06 | Đạt | không có class giai đoạn 2 |
 | CK-07 | Đạt | mọi thuộc tính private, hiển thị tên : kiểu; chưa có phương thức (góc nhìn conceptual) |
@@ -52,17 +52,17 @@ Chi tiết các mục chưa đạt:
 | CK-09 | Kiểm tay | file mô tả design/class-diagram.md cần rà KT-01 đến KT-07 bằng tay |
 | CK-10 | Đạt | không đường nào cắt class, không đoạn trùng, nhãn ngoài khung và không đè đường khác |
 | CK-11 | Đạt | 5 quan hệ kế thừa, 2 class trừu tượng |
-| CK-12 | Đạt | 36 association có tên tiếng Anh, composition không đặt tên |
+| CK-12 | Đạt | 38 association có tên tiếng Anh, composition không đặt tên |
 | CK-13 | Đạt | 1 Association Class, không có class nối rỗng |
 | Style | Đạt | nền trắng, viền và chữ đen trong XML; 5 sơ đồ PNG |
 
-## 3. ERD (4 sơ đồ, 40 bảng)
+## 3. ERD (4 sơ đồ, 41 bảng)
 
 | Mục | Kết quả | Chi tiết |
 |---|---|---|
-| EK-01 | Đạt | 36 bảng thực thể đều có class trong glossary |
+| EK-01 | Đạt | 37 bảng thực thể đều có class trong glossary |
 | EK-02 | Đạt | mọi cột có nguồn (thuộc tính class hoặc quan hệ) |
-| EK-03 | Đạt | mỗi bảng có khóa chính; 63 khóa ngoại trỏ tới bảng có thật |
+| EK-03 | Đạt | mỗi bảng có khóa chính; 66 khóa ngoại trỏ tới bảng có thật |
 | EK-04 | Đạt | 4 quan hệ nhiều nhiều đã tách bảng nối: supplier_ward, dish_dish_category, portion_item, meal_registration_dish |
 | EK-05 | Kiểm tay | ràng buộc ER-29 (unique, check) chưa vẽ; ghi trong schema.sql khi chốt |
 | EK-06 | Đạt | literal trạng thái khớp scenario và uc-specs; CompanyRole, SupplierRole, BillingCycle, PaymentMethod là mã đề xuất (tiếng Anh của giá trị trong đặc tả) |

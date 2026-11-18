@@ -1,6 +1,6 @@
 # Giải thích Class Diagram (DS-04): các lớp và cách xác định quan hệ
 
-> Bổ sung cho `design/class-diagram.md`. Viết ngày 17/11/2026, theo mô hình trong `design/tools/domain_model.py` (40 class, 58 quan hệ, 5 quan hệ kế thừa, 1 Association Class). Mỗi lớp và mỗi quan hệ dưới đây đều có nguồn trong `analysis/uc/uc-specs.md` (mã BR), `analysis/scenario.md` (mã Q, G), `analysis/nfr.md` (mã NFR) hoặc các ADR; phần nào không có nguồn thì không vẽ.
+> Bổ sung cho `design/class-diagram.md`. Viết ngày 17/11/2026, theo mô hình trong `design/tools/domain_model.py` (41 class, 61 quan hệ, 5 quan hệ kế thừa, 1 Association Class; cập nhật 19/11/2026). Mỗi lớp và mỗi quan hệ dưới đây đều có nguồn trong `analysis/uc/uc-specs.md` (mã BR), `analysis/scenario.md` (mã Q, G), `analysis/nfr.md` (mã NFR) hoặc các ADR; phần nào không có nguồn thì không vẽ.
 > Ký hiệu theo "UML Class Diagram Tutorial" của Visual Paradigm: https://www.visual-paradigm.com/guide/uml-unified-modeling-language/uml-class-diagram-tutorial/
 
 ## 1. Phạm vi và góc nhìn
@@ -56,14 +56,15 @@ Association có tên tiếng Anh là động từ hoặc cụm động từ, đ�
 
 ### 4.1. Tài khoản và tổ chức
 
-| Lớp | Ý nghĩa | Thuộc tính chính | Nguồn |
+| Lớp | Ý nghĩa | Thuộc tính | Nguồn |
 |---|---|---|---|
 | `UserAccount` (trừu tượng) | Phần chung của mọi tài khoản đăng nhập | email, passwordHash, fullName, phone, status | glossary, UC-03 |
 | `CompanyUserAccount` | Tài khoản của Admin doanh nghiệp hoặc nhân viên | role (`COMPANY_ADMIN`, `EMPLOYEE`) | ADR-006, `analysis/actors.md` |
 | `SupplierUserAccount` | Tài khoản của nhà cung cấp; giai đoạn 1 mỗi nhà cung cấp một tài khoản quản lý | role (`MANAGER`) | ADR-006 |
-| `PlatformAdminAccount` | Tài khoản của Quản trị nền tảng | (không có thuộc tính riêng) | `analysis/actors.md` |
+| `PlatformAdminAccount` | Tài khoản của Quản trị nền tảng: xét lần gửi xác minh nhà cung cấp (UC-06), khóa và mở khóa doanh nghiệp (UC-42) | (none) | `analysis/actors.md` |
 | `Organization` (trừu tượng) | Phần chung của doanh nghiệp và nhà cung cấp, đơn vị tách dữ liệu (tenant) | legalName, taxCode | ADR-001, Q-60 |
 | `Company` | Doanh nghiệp khách hàng | address, workforceSize, status | glossary Doanh nghiệp, Q-61 |
+| `CompanyLockLog` | Một lần quản trị nền tảng khóa hoặc mở khóa doanh nghiệp | newStatus (`DISABLED` khi khóa, `ACTIVE` khi mở khóa), occurredAt, reason | BR-42.3, BR-42.8, G-26 |
 | `Department` | Phòng ban của doanh nghiệp, mặc định "Chưa phân loại" | name | BR-01.9, BR-04.10 |
 | `Employee` | Hồ sơ nhân viên của doanh nghiệp | employeeCode, fullName, phone | glossary Nhân viên, BR-04.1 |
 | `Ward` | Danh mục Phường/Xã của hệ thống | name, province | BR-11.2 |
@@ -71,58 +72,58 @@ Association có tên tiếng Anh là động từ hoặc cụm động từ, đ�
 
 ### 4.2. Nhà cung cấp và kết nối
 
-| Lớp | Ý nghĩa | Thuộc tính chính | Nguồn |
+| Lớp | Ý nghĩa | Thuộc tính | Nguồn |
 |---|---|---|---|
 | `Supplier` | Nhà cung cấp suất ăn | displayName, minCapacity, maxCapacity, servesVegetarian, foodSafetyCertExpiry, status | glossary, BR-11.4, BR-11.9 |
-| `VerificationSubmission` | Một lần nhà cung cấp gửi hồ sơ xác minh | submittedAt, status, reason | Q-65 |
+| `VerificationSubmission` | Một lần nhà cung cấp gửi hồ sơ xác minh | submittedAt, status, reason, reviewedAt | Q-65, BR-06.4 |
 | `Kitchen` | Bếp của nhà cung cấp; giai đoạn 1 đúng một bếp | code, name, address | BR-11.8, Q-63 |
-| `Invitation` | Lời mời hợp tác doanh nghiệp gửi nhà cung cấp | người liên hệ, yêu cầu kèm theo, lời nhắn, status | glossary, BR-13.1, BR-13.8 |
+| `Invitation` | Lời mời hợp tác doanh nghiệp gửi nhà cung cấp | contactName, contactPhone, contactEmail, requestSampleMenu, requestPriceList, message, status | glossary, BR-13.1, BR-13.8 |
 | `Partnership` | Quan hệ hợp tác giữa một doanh nghiệp và một nhà cung cấp | startedAt, status (`ACTIVE`, `ENDED`) | Q-66 |
 
 ### 4.3. Món ăn và gói suất
 
-| Lớp | Ý nghĩa | Thuộc tính chính | Nguồn |
+| Lớp | Ý nghĩa | Thuộc tính | Nguồn |
 |---|---|---|---|
 | `Dish` | Một món trong ngân hàng món của nhà cung cấp | code, name, description, imageUrl, status | BR-25.1, BR-25.3 |
 | `DishCategory` | Nhóm món (Món mặn, Canh…) | code, name, status | BR-25.6 |
 | `DishStructureItem` | Một mục trong danh mục cơ cấu món, ví dụ "Món mặn 1" | displayName, status | BR-28.9 |
 | `MealPackage` | Gói suất (cơ cấu suất của một loại suất), ví dụ Suất thường | code, name, status | BR-28.7, BR-28.8 |
 | `Portion` | Cơ cấu phần của gói, ví dụ Phần mặn | name | BR-28.2 |
-| `PortionDishGroup` | Yêu cầu nhóm món trong một phần | role (Món chính, Món phụ), selectionQuantity | BR-28.2, BR-28.4, Q-74 |
+| `PortionDishGroup` | Yêu cầu nhóm món trong một phần | role (`MAIN`, `SIDE`), selectionQuantity | BR-28.2, BR-28.4, Q-74 |
 
 ### 4.4. Bảng giá và hợp đồng
 
-| Lớp | Ý nghĩa | Thuộc tính chính | Nguồn |
+| Lớp | Ý nghĩa | Thuộc tính | Nguồn |
 |---|---|---|---|
 | `TemplatePriceItem` | Giá mẫu của một gói trong bảng giá mẫu của nhà cung cấp | samplePrice | BR-16.10 |
-| `PriceListVersion` | Một phiên bản bảng giá của một cặp doanh nghiệp và nhà cung cấp | versionNo, ngày áp dụng, ghi chú, lý do điều chỉnh, status | BR-16.2, BR-16.11, Q-77 |
+| `PriceListVersion` | Một phiên bản bảng giá của một cặp doanh nghiệp và nhà cung cấp | versionNo, proposedEffectiveDate, effectiveDate, note, adjustmentReason, rejectReason, status | BR-16.2, BR-16.11, Q-77 |
 | `PriceListPackage` | Một gói trong một phiên bản, giữ đơn giá; cơ cấu của gói nằm ở bản chép `MealPackage` riêng của nó (Q-84) | unitPrice | BR-16.3, BR-16.11, BR-16.12 |
 | `ContractTemplate` | Mẫu hợp đồng mặc định của nền tảng | name, partBText | BR-18.3 |
-| `Contract` | Hợp đồng giữa doanh nghiệp và nhà cung cấp | số hợp đồng, thời hạn, chu kỳ và điều kiện thanh toán, đại diện hai bên, partBText, status | glossary, BR-18.x, Q-78 |
+| `Contract` | Hợp đồng giữa doanh nghiệp và nhà cung cấp | contractNo, startDate, endDate, billingCycle, paymentDueDays, paymentMethod, bankAccount, representativeA, representativeB, noticeDays, partBText, status | glossary, BR-18.x, Q-78 |
 | `ContractScope` | Một dòng phạm vi theo loại bữa | servingWeekdays, expectedMin, expectedMax | BR-18.7 |
-| `DeliveryAddress` | Địa chỉ giao hàng của hợp đồng | tên điểm nhận, đường, người nhận, số điện thoại, ghi chú | BR-18.5 |
-| `MealType` | Danh mục loại bữa (Sáng, Trưa, Chiều, Tối) | name, giờ mở, đóng, giao mặc định | BR-26.2, BR-26.10 |
+| `DeliveryAddress` | Địa chỉ giao hàng của hợp đồng | pointName, street, receiverName, receiverPhone, note | BR-18.5 |
+| `MealType` | Danh mục loại bữa (Sáng, Trưa, Chiều, Tối) | name, defaultOpenTime, defaultCloseTime, defaultDeliveryTime | BR-26.2, BR-26.10 |
 
 ### 4.5. Ca ăn và thực đơn
 
-| Lớp | Ý nghĩa | Thuộc tính chính | Nguồn |
+| Lớp | Ý nghĩa | Thuộc tính | Nguồn |
 |---|---|---|---|
 | `MealShift` | Ca ăn của hợp đồng | openDayOffset, openTime, closeTime, deliveryTime | BR-26.3 |
 | `ServingMenu` | Thực đơn phục vụ: một gói trong ca | name, packageCode, applicableWeekdays | BR-27.1, BR-27.3 |
-| `DefaultDish` (Association Class) | Món mặc định của một cơ cấu món trong một thực đơn phục vụ; mô tả quan hệ `ServingMenu` với `DishStructureItem` | (không có thuộc tính riêng; nối tới món được chọn) | BR-27.5 |
+| `DefaultDish` (Association Class) | Món mặc định của một cơ cấu món trong một thực đơn phục vụ; mô tả quan hệ `ServingMenu` với `DishStructureItem` | (none) | BR-27.5 |
 | `WeeklyMenu` | Thực đơn tuần của hợp đồng | weekStartDate, status | BR-29.1, Q-80 |
 | `ShiftDay` | Một ca trong một ngày phục vụ cụ thể | serviceDate, opened, closed | NFR-06, NFR-07 |
 | `MenuCell` | Một ô (dòng) của thực đơn tuần trong một ngày và ca | packageCode, hidden | BR-29.2, BR-29.12 |
 
 ### 4.6. Đặt món, đơn hàng và thanh toán
 
-| Lớp | Ý nghĩa | Thuộc tính chính | Nguồn |
+| Lớp | Ý nghĩa | Thuộc tính | Nguồn |
 |---|---|---|---|
 | `MealRegistration` | Lượt đặt suất của một nhân viên trong một ca | placedAt, status | glossary Đặt món, BR-32.3 |
-| `Order` | Đơn hàng gộp các lượt đặt của một hợp đồng trong một ngày và ca | orderCode, serviceDate, type, status, bản sao địa chỉ, deliveredAt | BR-34.2, Q-81 |
-| `OrderLine` | Một dòng của đơn theo gói, phần, món | bản sao tên gói, phần, món, đơn giá; số suất đặt, giao, nhận | BR-34.6, BR-34.8 |
-| `Statement` | Bảng kê thanh toán của một kỳ | kỳ, tổng tiền, hạn thanh toán, status, overdue | BR-22.1, BR-22.3 |
-| `Payment` | Một lần ghi nhận tiền thu | amount, paidDate, method, transactionRef, status | BR-22.7, Q-82 |
+| `Order` | Đơn hàng gộp các lượt đặt của một hợp đồng trong một ngày và ca | orderCode, serviceDate, type, status, deliveryAddressSnapshot, deliveredAt, deliveredTimeByCompany | BR-34.2, Q-81 |
+| `OrderLine` | Một dòng của đơn theo gói, phần, món | packageCode, packageName, portionName, dishCode, dishName, unitPrice, orderedQty, deliveredQty, acceptedQty, shortageReason | BR-34.6, BR-34.8 |
+| `Statement` | Bảng kê thanh toán của một kỳ | periodStart, periodEnd, totalAmount, dueDate, status, overdue, lateSupplement | BR-22.1, BR-22.3 |
+| `Payment` | Một lần ghi nhận tiền thu | amount, paidDate, method, transactionRef, status, voidReason | BR-22.7, Q-82 |
 
 ## 5. Các quan hệ và lý do
 
@@ -145,6 +146,8 @@ Khi chuyển sang ERD (DS-02), bốn loại tài khoản lưu chung bảng `user
 | `Employee` với `CompanyUserAccount` | Association, has | 1 / 0..1 | Tài khoản đăng nhập thuộc đúng một hồ sơ nhân viên; hồ sơ có thể chưa có tài khoản (glossary: tài khoản chỉ có khi nhân viên có email). Giai đoạn 1 mọi nhân viên đều có email. | glossary, ADR-006 |
 | `Supplier` với `SupplierUserAccount` | Association, has | 1 / 1 | Giai đoạn 1 mỗi nhà cung cấp có một tài khoản quản lý duy nhất. | ADR-006 |
 | `Ward` với `Company` | Association, contains | 1 / 0..* | Địa chỉ công ty nằm trong một Phường/Xã của danh mục hệ thống. | scenario giai đoạn 1 |
+| `Company` với `CompanyLockLog` | Composition | 1 / 0..* | Lịch sử khóa và mở khóa là của từng doanh nghiệp; doanh nghiệp chưa bị khóa lần nào thì chưa có dòng nào. | BR-42.8, G-26 |
+| `PlatformAdminAccount` với `CompanyLockLog` | Association, performs | 1 / 0..* | Mỗi lần khóa hoặc mở khóa ghi người thực hiện; chỉ quản trị nền tảng khóa, mở khóa doanh nghiệp. Tài khoản quản trị không phải toàn thể của lịch sử, nên là association. | BR-42.1, BR-42.8 |
 | `UserAccount` với `NotificationOutbox` | Association, receives | 1 / 0..* | Mỗi thông báo trong hàng đợi gửi cho một người nhận; một người nhận nhiều thông báo. | NFR-13 |
 
 ### 5.3. Nhà cung cấp và kết nối
@@ -152,6 +155,7 @@ Khi chuyển sang ERD (DS-02), bốn loại tài khoản lưu chung bảng `user
 | Quan hệ | Loại, tên | Multiplicity | Lý do | Nguồn |
 |---|---|---|---|---|
 | `Supplier` với `VerificationSubmission` | Composition | 1 / 1..* | Mỗi lần gửi xác minh thuộc một nhà cung cấp; lần gửi đầu tiên có ngay khi đăng ký, các lần sau khi bổ sung hồ sơ. | Q-65 |
+| `PlatformAdminAccount` với `VerificationSubmission` | Association, reviews | 0..1 / 0..* | Lịch sử xác minh lưu người xử lý; lần gửi đang chờ xét (`SUBMITTED`, `RESUBMITTED`) chưa có người xử lý, nên đầu quản trị là 0..1. | BR-06.4, UC-06 bước 6 |
 | `Supplier` với `Kitchen` | Composition | 1 / 1 | Bếp tạo từ địa chỉ bếp khi đăng ký và chỉ thuộc nhà cung cấp đó; giai đoạn 1 đúng một bếp. | BR-11.8, Q-63 |
 | `Supplier` với `Ward` | Association, delivers to | 0..* / 1..* | Khu vực giao chọn từ danh mục Phường/Xã, ít nhất một; một Phường/Xã được nhiều nhà cung cấp phục vụ. | BR-11.2 |
 | `Company` với `Invitation` | Association, sends | 1 / 0..* | Lời mời do một doanh nghiệp gửi. Lời mời có trạng thái và lịch sử riêng, nên là lớp riêng chứ không phải thuộc tính. | BR-13.2 |
