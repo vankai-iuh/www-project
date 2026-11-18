@@ -3,6 +3,11 @@
 > Mỗi lần thay đổi tài liệu hoặc code thì thêm **một mục ở đầu file**. File này là "ảnh chụp" tiến độ theo thời gian; trạng thái hiện tại xem `docs/STATUS.md`.
 > Mẫu: `## YYYY-MM-DD HH:MM — <người> — <tóm tắt>` · Nội dung · Mã liên quan · File · Tiến độ.
 
+## 2026-11-19, Mai Văn Khai và Claude: bỏ theo dõi các file riêng máy của graphify
+
+- Nội dung: `.gitignore` bỏ qua `graphify-out/cache/` (trừ `cache/semantic/`, tạo lại tốn token LLM), các thư mục ảnh chụp theo ngày `graphify-out/20*/`, `.graphify_python` (đường dẫn trình thông dịch của máy), `.graphify_build_state.json`, `.graphify_labels.pending.json`, `.graphify_detect.json`, `cost.json`. Gỡ 52 file này khỏi git (file vẫn còn trên máy). Vẫn chia sẻ `graph.json`, `GRAPH_REPORT.md`, `graph.html`, `manifest.json`, nhãn và `converted/`.
+- File: `.gitignore`, `docs/progress.md`
+
 ## 2026-11-19, Mai Văn Khai và Claude: ràng buộc người thực hiện trong ERD
 
 - Nội dung: `design/database/erd.md` ghi ràng buộc kiểm tay (EK-05) cho `company_lock_log.user_account_id` và `verification_submission.user_account_id`: phải là tài khoản quản trị nền tảng (bảng `user_account` dùng chung cho bốn loại tài khoản nên khóa ngoại không chặn được); `reviewed_at` và `user_account_id` cùng có khi lần gửi `VERIFIED` hoặc `NEEDS_INFO`, cùng rỗng khi `SUBMITTED` hoặc `RESUBMITTED`. Theo lần rà ponytail-review mục 1.
