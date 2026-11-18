@@ -1,6 +1,6 @@
 # Handoff 2026-11-18, Mai Văn Khai: sơ đồ Activity, báo cáo 3.4, rà và sửa Class Diagram, ERD
 
-Tiếp theo handoff `2026-11-17-mai-van-khai-bao-cao-chuong-1-3-1.md`. Chi tiết từng bước: `docs/progress.md` (các mục ngày 17/11 và 18/11). Nhánh đang làm: `khai/class-diagram-review` (tách từ `main` sau PR #12, chưa tạo PR).
+Tiếp theo handoff `2026-11-17-mai-van-khai-bao-cao-chuong-1-3-1.md`. Chi tiết từng bước: `docs/progress.md` (các mục ngày 17/11 và 18/11). Nhánh đang làm: `khai/class-diagram-review` (tách từ `main` sau PR #12), commit `24d6b44`, đã push, PR #13 vào `main` chờ duyệt.
 
 ## Đã làm
 
@@ -28,7 +28,7 @@ Tiếp theo handoff `2026-11-17-mai-van-khai-bao-cao-chuong-1-3-1.md`. Chi tiế
 
 ## Vấn đề còn mở
 
-- Mai Văn Khai review và duyệt Class Diagram, ERD ngày 19/11, rồi tạo PR từ `khai/class-diagram-review`.
+- Mai Văn Khai review và duyệt Class Diagram, ERD ngày 19/11 qua PR #13 (https://github.com/vankai-iuh/www-project/pull/13).
 - Đề nghị bổ sung vào `uc-specs.md`: BR-32.4 thêm vế "tính trên lượt chưa hủy" (Q-83). Chưa sửa đặc tả.
 - ERD: EK-09 (đổi tên bảng `order`); ràng buộc "đúng một trong hai" của `meal_package.supplier_id` và `price_list_package_id` chưa thành CHECK (EK-05). Chưa chạy `schema.sql` trên MySQL thật.
 - Activity còn lỗi 3 đến 6 của lần rà 17/11 (nút kết thúc đè đường đi ở UC-16, UC-18; mũi tên chung đường ở UC-32; mã nội bộ trong chữ; câu "lưu bản nháp" bị cắt) và thứ tự ngoại lệ 3.1 ở UC-17, UC-19.
@@ -38,5 +38,5 @@ Tiếp theo handoff `2026-11-17-mai-van-khai-bao-cao-chuong-1-3-1.md`. Chi tiế
 
 1. Đọc `design/class/giai-thich-class-diagram.md` và xem 5 ảnh `design/class/class-*.png`; duyệt hoặc ghi chỗ cần sửa.
 2. Chạy lại khi sửa mô hình: `python3 design/class/tools/gen_vp_class.py`, `python3 design/database/tools/gen_erd.py`, `python3 design/tools/check_diagrams.py`.
-3. Tạo PR `khai/class-diagram-review` vào `main` sau khi duyệt.
+3. Duyệt và merge PR #13; xóa các nhánh đã merge (`khai/report-3-1-khao-sat-nghiep-vu`, `khai/activity-fix-check-order`, `khai/report-3-4-activity`) để tránh tạo PR nhầm base.
 4. Đưa Class Diagram vào báo cáo mục 3.5 và ERD vào 3.6.
