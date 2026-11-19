@@ -3,6 +3,11 @@
 > Mỗi lần thay đổi tài liệu hoặc code thì thêm **một mục ở đầu file**. File này là "ảnh chụp" tiến độ theo thời gian; trạng thái hiện tại xem `docs/STATUS.md`.
 > Mẫu: `## YYYY-MM-DD HH:MM — <người> — <tóm tắt>` · Nội dung · Mã liên quan · File · Tiến độ.
 
+## 2026-11-19, Claude: cập nhật thiết kế giao diện sau đợt 0 và đợt 1
+
+- Nội dung: `admin-dashboard.md` trỏ menu quản trị sang khung điều hướng chung, bỏ ghi chú "chốt khi làm đợt 0"; `UC-03-dang-nhap.md` thêm liên kết "Đăng ký" vào bố cục, ghi kịch bản E2E đăng nhập của Admin doanh nghiệp qua UC-01.
+- File: `design/ui/admin-dashboard.md`, `design/ui/UC-03-dang-nhap.md`, `docs/progress.md`
+
 ## 2026-11-19, Mai Văn Khai và Claude: giao diện UC-01 (đợt 1)
 
 - Nội dung: theo `design/ui/UC-01-dang-ky-doanh-nghiep.md` đã xác nhận: trang chọn loại đăng ký, biểu mẫu đăng ký doanh nghiệp (hai nhóm, hai cột trên máy tính; chọn Tỉnh/Thành phố rồi Phường/Xã từ danh mục V5; zod chuẩn hóa mã số thuế, số điện thoại như backend; câu lỗi trùng backend), trang kích hoạt, liên kết "Đăng ký" ở trang đăng nhập, câu "Kích hoạt tài khoản thành công." ở trang đăng nhập. `ApiError` giữ `errors`, `registrationId`; `PublicShell` dùng chung cho trang công khai. Ảnh chụp phát hiện câu mật khẩu trống lệch backend, đã sửa. Kiểm tra: tsc, lint, Vitest 19/19, build, Playwright 25 đạt (thêm `e2e/register-company.spec.ts`, `e2e/db.ts` đọc link từ `notification_outbox`).
