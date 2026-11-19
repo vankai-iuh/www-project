@@ -27,7 +27,7 @@ Khi có lỗi ở bất kỳ tầng nào, một bộ xử lý chung (`@RestContr
 
 | Vấn đề | Cách giải quyết |
 |---|---|
-| 1 | Package theo module nghiệp vụ, trong mỗi module chia `web`, `service`, `domain` (entity và repository); module `account` làm mẫu đầu tiên |
+| 1 | MVC nhiều tầng: tầng là thư mục cấp đầu, trong mỗi tầng có thư mục con theo module nghiệp vụ (ADR-007); module `account` làm mẫu đầu tiên |
 | 2 | Câu thông báo đặt trong ngoại lệ nghiệp vụ tại service, chép đúng chữ từ đặc tả; câu của Bean Validation ghi trong thuộc tính `message` |
 | 3 | Một ngoại lệ nghiệp vụ dùng chung mang mã HTTP; bộ xử lý chung đổi mọi loại lỗi sang `ProblemDetail` (chuẩn RFC 9457, có sẵn trong Spring) |
 | 4 | DTO là `record`; mỗi DTO có phương thức tĩnh `from(entity)` viết tay (ADR-004, không dùng MapStruct) |
@@ -37,18 +37,22 @@ Khi có lỗi ở bất kỳ tầng nào, một bộ xử lý chung (`@RestContr
 ### Bước 1. Cấu trúc package
 
 ```
-vn/edu/iuh/nhom14/
-  common/        error, security, notification, storage, scheduling, time
-  account/       web/, service/, domain/
-  supplier/
-  contract/
-  menu/
-  order/
-  payment/
-  report/
+www/n14/
+  config/        SecurityConfig, OpenApiConfig, CorsConfig
+  controller/    account/, supplier/, contract/, menu/, order/, payment/
+  service/       (cùng các thư mục con theo module)
+  repository/    (như trên)
+  entity/        (như trên), enums/ cho các enum trạng thái
+  dto/           (như trên): record request và response
+  exception/     BusinessException, GlobalExceptionHandler
+  security/      JWT, người dùng hiện tại, kiểm tra tenant (0.4, 0.5)
+  scheduler/     tác vụ theo lịch (0.7)
+  notification/  hàng đợi thông báo, email (0.6)
+  storage/       lưu file (0.8)
+  util/          thời gian, tiền
 ```
 
-Giải thích: khớp với cột Module của `analysis/use-cases.md`, nên tìm mã theo UC rất nhanh. Module chỉ gọi service của module khác, không gọi thẳng repository của module khác, để quy tắc nghiệp vụ nằm một chỗ.
+Giải thích (ADR-007): MVC nhiều tầng theo lựa chọn của nhóm; thư mục con theo module khớp cột Module của `analysis/use-cases.md`, nên tìm mã theo UC nhanh và năm người ít sửa chung một thư mục. Controller chỉ gọi service, service gọi repository; service của module này không gọi thẳng repository của module khác mà gọi qua service của module đó, để quy tắc nghiệp vụ nằm một chỗ. Service viết thẳng lớp `@Service`, không tách cặp interface và `Impl`. Package nào chưa cần thì chưa tạo; module `report` thuộc giai đoạn 2.
 
 ### Bước 2. Ngoại lệ nghiệp vụ
 

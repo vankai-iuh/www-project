@@ -26,7 +26,7 @@
 | 3.5 Class Diagram | `design/class-diagram.md` + `.png` (VP) | | Chưa làm |
 | 3.6 ERD | `design/database/erd.md` + `.png` (VP) | | Chưa làm |
 | **Chương 4: Thực hiện & triển khai** | | | |
-| 4.1 Cấu hình môi trường | `development/README.md` _(chưa tạo)_ | | Chưa làm |
+| 4.1 Cấu hình môi trường | `README.md` của repo `enterprise-catering-platform` _(chưa viết)_ | | Chưa làm |
 | 4.2 Giao diện hệ thống | Ảnh chụp màn hình từ app | | Chưa làm |
 | **Chương 5: Kết luận** | | | |
 | 5.1 Kết quả · 5.2 Hạn chế · 5.3 Hướng phát triển | `analysis/conclusion.md` (khung, viết hoàn chỉnh cuối dự án). Hạn chế: UC giai đoạn 1 chưa code và hạn chế do phạm vi (ADR-006). Hướng phát triển: 16 UC giai đoạn 2, các tính năng phụ đã chuyển, và mục "Ngoài phạm vi giai đoạn 1" trong CLAUDE.md | | Đang viết |

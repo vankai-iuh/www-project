@@ -192,9 +192,9 @@
     "semantic_hash": "8a8bed5db7897843fa08a74d64a34b3c"
   },
   "analysis/scenario.md": {
-    "mtime": 1795071301.817768,
-    "seen": 1795071392.6585422,
-    "ast_hash": "213fbe0883ba64400d35b7f9e5a498ee",
+    "mtime": 1795071808.0186281,
+    "seen": 1795072033.6513212,
+    "ast_hash": "9e463de308013cd48663d8fd285b0c71",
     "semantic_hash": ""
   },
   "analysis/uc/_template.md": {
@@ -204,9 +204,9 @@
     "semantic_hash": "abe351baeadb5df230b33c86d4382143"
   },
   "analysis/uc/uc-specs.md": {
-    "mtime": 1795071301.8186326,
-    "seen": 1795071392.658544,
-    "ast_hash": "dd168a615d1027a7f671cdb11547aba8",
+    "mtime": 1795071808.0174232,
+    "seen": 1795072033.6513228,
+    "ast_hash": "6364adfc23a44bbec7d102b7076e7e79",
     "semantic_hash": ""
   },
   "analysis/uc/writing-rules.md": {
@@ -312,9 +312,9 @@
     "semantic_hash": ""
   },
   "design/activity/UC-22-doi-soat-bang-ke-va-ghi-nhan-thanh-toan.md": {
-    "mtime": 1795071361.7073662,
-    "seen": 1795071392.658559,
-    "ast_hash": "39d93270612987e78589eb5e60f814e7",
+    "mtime": 1795071818.5934248,
+    "seen": 1795072033.651339,
+    "ast_hash": "38b6e3df9d48a491784c162d72114211",
     "semantic_hash": ""
   },
   "design/activity/UC-25-quan-ly-ngan-hang-mon-va-nhom-mon.md": {
@@ -360,9 +360,9 @@
     "semantic_hash": ""
   },
   "design/activity/UC-37-giao-hang.md": {
-    "mtime": 1794928482.0627592,
-    "seen": 1794937095.106443,
-    "ast_hash": "2bc1d26dd5633be1675c6706f28d475f",
+    "mtime": 1795071411.7186747,
+    "seen": 1795072033.651345,
+    "ast_hash": "2a7b73054e1309fd98d0fc94c05f0e2b",
     "semantic_hash": ""
   },
   "design/activity/UC-38-xac-nhan-nhan-hang.md": {
@@ -438,8 +438,8 @@
     "semantic_hash": ""
   },
   "design/review/2026-11-16-kiem-tra-so-do.md": {
-    "mtime": 1795071373.2444074,
-    "seen": 1795071392.658577,
+    "mtime": 1795071818.946009,
+    "seen": 1795072033.651357,
     "ast_hash": "74ca83bab05885a25db9485acf7d41da",
     "semantic_hash": ""
   },
@@ -456,9 +456,9 @@
     "semantic_hash": "1ad44fdd86721231b3d0414dd06b1623"
   },
   "docs/STATUS.md": {
-    "mtime": 1795067496.1773748,
-    "seen": 1795067501.90047,
-    "ast_hash": "7425839c795e47116702109b6212206a",
+    "mtime": 1795071818.6209714,
+    "seen": 1795072033.65136,
+    "ast_hash": "76f42092b1940211d6871c244c658d5d",
     "semantic_hash": ""
   },
   "docs/decisions/000-template.md": {
@@ -552,9 +552,9 @@
     "semantic_hash": "c94242bd6a60c7e3d4041509446538c2"
   },
   "docs/progress.md": {
-    "mtime": 1795071390.2704487,
-    "seen": 1795071392.658626,
-    "ast_hash": "626a8939d03af3d5bea2d43c9ff90b5c",
+    "mtime": 1795071818.6214924,
+    "seen": 1795072033.651407,
+    "ast_hash": "1aeb5d81c8a6e4b0f54309d21bf38e1d",
     "semantic_hash": ""
   },
   "analysis/references/T\u00e0i li\u1ec7u k\u1ef9 thu\u1eadt thu th\u1eadp y\u00eau c\u1ea7u.pdf": {
@@ -576,9 +576,9 @@
     "semantic_hash": ""
   },
   "graphify-out/converted/DacTaHeThong - Nhom 14_456ee079.md": {
-    "mtime": 1795071391.2782996,
-    "seen": 1795071392.658627,
-    "ast_hash": "056c7977f83a62831bc5d856597211d4",
+    "mtime": 1795072032.3495307,
+    "seen": 1795072033.651409,
+    "ast_hash": "a2ed633f04aef3999fa8ec4a43480b0d",
     "semantic_hash": ""
   },
   "graphify-out/converted/KichBanNghiepVu - Nhom 14_b0621ed5.md": {
@@ -948,9 +948,9 @@
     "semantic_hash": ""
   },
   "docs/dev-guides/0-8-luu-file.md": {
-    "mtime": 1795016915.0095396,
-    "seen": 1795019712.332771,
-    "ast_hash": "3ca27c01388352a27c67aa51362a753c",
+    "mtime": 1795071405.0026648,
+    "seen": 1795072033.651372,
+    "ast_hash": "6e574b74bb6adf781a068f9bad71723d",
     "semantic_hash": ""
   },
   "docs/dev-guides/0-9-khung-frontend.md": {
@@ -1056,9 +1056,9 @@
     "semantic_hash": ""
   },
   "docs/dev-guides/uc-22-bang-ke-thanh-toan.md": {
-    "mtime": 1795071273.1835842,
-    "seen": 1795071392.658607,
-    "ast_hash": "34d51f9cfd85195f34317dc647428e34",
+    "mtime": 1795071808.0191476,
+    "seen": 1795072033.651388,
+    "ast_hash": "dc96faced2a1eceb6f7f6c3a1cec33d1",
     "semantic_hash": ""
   },
   "docs/dev-guides/uc-25-ngan-hang-mon.md": {
@@ -1104,9 +1104,9 @@
     "semantic_hash": ""
   },
   "docs/dev-guides/uc-37-giao-hang.md": {
-    "mtime": 1795017579.1722436,
-    "seen": 1795019712.332792,
-    "ast_hash": "e047ad72e3f6e81db0522455bd45b35e",
+    "mtime": 1795071405.0028057,
+    "seen": 1795072033.6513941,
+    "ast_hash": "3b105719cdb75f7ea997f3e70095fd35",
     "semantic_hash": ""
   },
   "docs/dev-guides/uc-38-xac-nhan-nhan-hang.md": {
@@ -1128,9 +1128,9 @@
     "semantic_hash": ""
   },
   "docs/development-plan.md": {
-    "mtime": 1795017751.6617005,
-    "seen": 1795019712.332795,
-    "ast_hash": "31186a9df3456e96a6662a3d0bf32830",
+    "mtime": 1795071405.00229,
+    "seen": 1795072033.651398,
+    "ast_hash": "397efa529c72f72a43b5ee183ad5a543",
     "semantic_hash": ""
   }
 }

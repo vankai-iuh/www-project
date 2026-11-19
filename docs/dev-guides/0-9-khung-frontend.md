@@ -8,15 +8,22 @@ Một khung React mà người làm UC chỉ cần thêm trang vào thư mục c
 
 ## 2. Tổng quan
 
+Cấu trúc theo `docs/architecture/frontend/project-structure.md` của repo mã nguồn (tham khảo bulletproof-react, ADR-007):
+
 ```
 src/
-  app/            router, bố cục theo vai trò, provider (TanStack Query, người dùng hiện tại)
+  app/            routes/ chia theo vai trò (public, company, employee, supplier, admin), router.tsx, provider.tsx
+  assets/
   components/ui/  component shadcn/ui (do CLI chép vào)
   components/     component dùng chung của dự án (DataTable, FormField, MoneyText, ConfirmDialog…)
+  config/         biến môi trường đã kiểm tra
+  features/       account, supplier, contract, menu, order, payment; mỗi feature chỉ có các thư mục cần: api/ (hook TanStack Query), components/, hooks/, types/, utils/
+  hooks/  types/  utils/  testing/
   lib/api/        schema.d.ts (sinh tự động), client.ts (openapi-fetch + middleware)
   lib/auth/       quản lý access token, làm mới token
-  features/       account, supplier, contract, menu, order, payment (mỗi module: pages, components, hooks)
 ```
+
+Feature không import lẫn nhau; trang cần dữ liệu của hai feature thì ghép ở `app/routes`. Chiều phụ thuộc một hướng: phần dùng chung, rồi `features`, rồi `app`. Chưa dùng `stores/`: dữ liệu từ server do TanStack Query giữ, người dùng hiện tại để trong provider.
 
 Năm tác nhân và trang chủ theo vai trò (UC-03 bước 5): Admin doanh nghiệp tới trang quản lý doanh nghiệp; Nhân viên tới thực đơn; nhà cung cấp tới trang tổng quan; Quản trị nền tảng tới trang quản trị; Khách xem trang công khai (tìm nhà cung cấp, đăng ký, đăng nhập).
 

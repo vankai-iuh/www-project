@@ -1,0 +1,47 @@
+# Dự án tham khảo (development)
+
+Bản dựng thử theo `docs/dev-guides/thu-vien.md`, Bước 0 đến Bước 9 và Bước 17, để kiểm tra hướng dẫn chạy được thật và để đối chiếu khi tự triển khai trong repo mã nguồn `enterprise-catering-platform` (ADR-007). Mã ở đây là khung nền tảng của giai đoạn 0 kèm một module mẫu (loại bữa), chưa có use case nào.
+
+## Có gì
+
+| Phần | Nội dung | Ứng với |
+|---|---|---|
+| `backend/pom.xml` | Starter Spring Boot 4.1.2 sinh từ start.spring.io, thêm springdoc 3.2.0, bỏ `thymeleaf-extras-springsecurity6` | Bước 1 đến 6 |
+| `backend/src/main/resources/` | `application.yaml`, `application-local.example.yaml`, `db/migration/V1__init_schema.sql`, `V2__meal_type_unique_name.sql` | Bước 1, 2, 3, 7, 8 |
+| `backend/.../config/` | `SecurityConfig` (JWT HS256, BCrypt, phân quyền theo đường dẫn), `SchedulingConfig` (Clock giờ Việt Nam) | Bước 4, 7 |
+| `backend/.../exception/` | `BusinessException`, `GlobalExceptionHandler` (ProblemDetail, lỗi kiểm dữ liệu có `errors`, 409) | Bước 3 |
+| `backend/.../security/` | `JwtService` (cấp access token), `CurrentUser` | Bước 4, 5 |
+| `backend/.../{controller,service,repository,entity,dto}/menu/` | Module mẫu loại bữa theo MVC nhiều tầng | Bước 3, ADR-007 |
+| `backend/.../controller/SpaController` | Trả `index.html` cho route của React khi chạy một origin | Bước 17 |
+| `backend/src/test/` | 11 test trên PostgreSQL thật: khởi động, 401, token hợp lệ, token bị sửa, 403, tạo và xem, ProblemDetail, lỗi trùng, cơ sở dữ liệu chặn trùng tên không phân biệt hoa thường, giờ lưu đúng trong bảng, OpenAPI | Bước 2 đến 4 |
+| `frontend/` | Vite, React 19, TypeScript ~6.0, Tailwind 4, shadcn/ui (radix, nova), React Router, TanStack Query, openapi-fetch, react-hook-form, zod, Vitest, ESLint với `import-x` | Bước 1.2, 9 |
+| `frontend/src/` | `app/` (router, provider, route theo vai trò), `features/menu/` (api, components), `lib/api` (client, `schema.d.ts` sinh tự động), `lib/auth`, `lib/format`, `testing/setup.ts` | Bước 9, ADR-007 |
+
+## Chạy
+
+Cần JDK 21, Node 24, PostgreSQL 17 (Bước 0). Tạo cơ sở dữ liệu `mealplatform` và `mealplatform_test` với locale ICU tiếng Việt (lệnh ở Bước 0), chép hai file mẫu rồi điền cổng, tài khoản, khóa JWT của máy mình:
+
+```bash
+cp backend/src/main/resources/application-local.example.yaml backend/src/main/resources/application-local.yaml
+cp backend/src/test/resources/application-test.example.yaml backend/src/test/resources/application-test.yaml
+```
+
+| Việc | Lệnh |
+|---|---|
+| Chạy backend | `cd backend && ./mvnw spring-boot:run` (http://localhost:8080, Swagger ở `/swagger-ui.html`) |
+| Test backend | `cd backend && ./mvnw test` |
+| Cài frontend | `cd frontend && npm ci` |
+| Chạy frontend | `npm run dev` (http://localhost:5173, `/api` chuyển sang backend) |
+| Sinh kiểu API | `npm run gen:api` (backend phải đang chạy) |
+| Test, lint, build frontend | `npx vitest run`, `npm run lint`, `npm run build` |
+| Chạy một origin như khi demo | Bước 17 của `docs/dev-guides/thu-vien.md` |
+
+Trang thử: `http://localhost:5173/meal-types` (danh sách), `http://localhost:5173/admin/meal-types/new` (biểu mẫu; gửi được khi có token của quản trị nền tảng, chưa có trang đăng nhập).
+
+## Kết quả chạy thử (19/11/2026)
+
+- Backend: biên dịch, Flyway chạy V1, V2, Hibernate `validate` không lỗi; `./mvnw test` 11/11 đạt; `./mvnw package` tạo jar chạy được.
+- Sửa sau lần rà: bỏ `hibernate.jdbc.time_zone` (làm lệch giờ trong cột `TIME`); tạo lại cơ sở dữ liệu với locale ICU `vi` (locale `C` làm `lower()` bỏ qua chữ có dấu); thêm ràng buộc duy nhất và xử lý 409 cho vi phạm ràng buộc.
+- Frontend: `tsc -b`, `npm run lint`, `npx vitest run` (3/3), `npm run build` đều đạt; proxy `/api` tới backend hoạt động; quy tắc chặn import chéo bắt đúng hai trường hợp thử.
+- Một origin: `/`, `/meal-types`, `/admin/meal-types/new` trả `index.html`; `/api/public/meal-types` trả JSON; `/swagger-ui.html` hoạt động.
+- Health báo `DOWN` khi chưa chạy Mailpit (thành phần `mail`); các thành phần khác `UP`.
