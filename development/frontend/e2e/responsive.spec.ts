@@ -23,7 +23,7 @@ test("trang sau đăng nhập không tràn ngang, nút Đăng xuất bấm đư�
   await page.getByLabel("Mật khẩu").fill(admin.password);
   await page.getByRole("button", { name: "Đăng nhập" }).click();
   await expect(page).toHaveURL(/\/admin$/); // chờ đăng nhập xong trước khi chuyển trang
-  for (const path of ["/admin", "/admin/meal-types/new"]) {
+  for (const path of ["/admin", "/admin/companies", "/account"]) {
     await page.goto(path);
     await expect(page.getByRole("button", { name: "Đăng xuất" })).toBeInViewport();
     await expectNoHorizontalOverflow(page);

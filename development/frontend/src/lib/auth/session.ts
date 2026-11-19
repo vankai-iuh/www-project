@@ -32,3 +32,8 @@ const HOME: [Role, string][] = [
 export function homePath(roles: string[] = []) {
   return HOME.find(([role]) => roles.includes(role))?.[1] ?? "/login";
 }
+
+/** Vai trò chính, quyết định menu và trang chủ (Admin doanh nghiệp có cả EMPLOYEE nhưng là COMPANY_ADMIN). */
+export function primaryRole(roles: string[] = []): Role | undefined {
+  return HOME.find(([role]) => roles.includes(role))?.[0];
+}

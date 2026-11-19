@@ -30,5 +30,6 @@ Màu, chữ, bo góc, đổ bóng, bố cục (kiểu Apple/iOS, màu Sharebite)
 | UC | File | Trạng thái |
 |---|---|---|
 | UC-03 Đăng nhập | [UC-03-dang-nhap.md](UC-03-dang-nhap.md) (viết sau mã, theo mã tham khảo) | Chờ xác nhận |
+| Khung điều hướng bốn vai trò (đợt 0) | [khung-dieu-huong.md](khung-dieu-huong.md) | Đã làm 19/11/2026 |
 | Trang tổng quan quản trị (dữ liệu minh họa) | [admin-dashboard.md](admin-dashboard.md) | Đã làm theo yêu cầu 19/11/2026 |
 | UC-01 Đăng ký tài khoản doanh nghiệp | [UC-01-dang-ky-doanh-nghiep.md](UC-01-dang-ky-doanh-nghiep.md) (viết trước mã giao diện) | Đã xác nhận 19/11/2026 |
