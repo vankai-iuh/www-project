@@ -16,5 +16,6 @@ app:
     secret: change-me-to-a-random-string-of-at-least-32-chars
   mail:
     from: no-reply@ecatering.local
+    link-base-url: http://localhost:5173
   storage:
     root: ./storage

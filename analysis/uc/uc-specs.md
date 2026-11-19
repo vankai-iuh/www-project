@@ -99,7 +99,7 @@ Thông báo: người nhận của từng sự kiện theo bảng sự kiện th
 
 #### UC-01 Đăng ký tài khoản doanh nghiệp
 
-> Module `account`. Liên quan: UC-04, UC-18, UC-42; Q-33, Q-44, Q-45, Q-60, Q-62, Q-71; ADR-006.
+> Module `account`. Liên quan: UC-04, UC-18, UC-42; Q-33, Q-44, Q-45, Q-60, Q-62, Q-71, Q-89, Q-90; ADR-006.
 
 **Quy trình đăng ký tài khoản doanh nghiệp**
 
@@ -121,6 +121,7 @@ Thông báo: người nhận của từng sự kiện theo bảng sự kiện th
 - BR-01.8: Bản ghi doanh nghiệp chỉ được tạo khi người đăng ký bấm link kích hoạt, và lúc đó hệ thống kiểm tra lại mã số thuế trong cùng giao dịch. Mã số thuế đang có bản đăng ký chờ kích hoạt thì hệ thống báo và cho gửi lại link tới email đã khai (hiển thị che một phần). Bản đăng ký chưa kích hoạt quá 7 ngày thì tự hủy (Q-60).
 - BR-01.9: Khi kích hoạt, hệ thống tạo hồ sơ nhân viên cho người đăng ký với mã NV tạm `ADMIN-01` và phòng ban "Chưa phân loại"; lần đăng nhập đầu, hệ thống nhắc cập nhật. Mã tạm không chặn việc đặt món (Q-62).
 - BR-01.10: Thông tin đăng ký gồm: tên pháp lý, mã số thuế, địa chỉ công ty (số nhà và đường; Phường/Xã; Tỉnh/Thành phố), quy mô nhân sự; họ tên người liên hệ, email, số điện thoại, mật khẩu.
+- BR-01.11: Mật khẩu từ 8 đến 72 ký tự, có ít nhất một chữ cái và một chữ số (Q-89). Số điện thoại là số Việt Nam 10 chữ số bắt đầu bằng 0, lưu dạng chỉ chữ số (Q-90).
 
 **Đặc tả use case**
 

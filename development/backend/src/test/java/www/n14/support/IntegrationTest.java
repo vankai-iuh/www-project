@@ -45,25 +45,34 @@ public abstract class IntegrationTest {
 
     protected MockMvc mvc;
 
+    /** Mỗi doanh nghiệp tạo trong test có mã số thuế riêng (chỉ mục ux_company_tax_code_active). */
+    private int taxCodeSeq = 0;
+
     @BeforeEach
     void resetState() {
         mvc = MockMvcBuilders.webAppContextSetup(context).apply(springSecurity()).build();
         clock.reset();
-        jdbc.execute("truncate refresh_token, user_account, employee, department, company, supplier, ward, meal_type "
+        jdbc.execute("truncate notification_outbox, account_token, pending_registration, refresh_token, user_account, "
+                + "employee, department, company, supplier, ward, meal_type "
                 + "restart identity cascade");
     }
 
     /** Tài khoản doanh nghiệp: tạo phường, doanh nghiệp, phòng ban, nhân viên, tài khoản. Trả id tài khoản. */
     protected long companyAccount(String email, String role, String status, String companyStatus) {
         long ward = insert("insert into ward (name, province) values ('Phường Tân Thuận', 'TP. Hồ Chí Minh')");
+        String taxCode = "03123456" + String.format("%02d", 78 + taxCodeSeq++);   // lần đầu 0312345678
         long company = insert("insert into company (legal_name, tax_code, status, ward_id) values "
-                + "('Công ty An Phát', '0312345678', ?, ?)", companyStatus, ward);
+                + "('Công ty An Phát', ?, ?, ?)", taxCode, companyStatus, ward);
         long department = insert("insert into department (name, company_id) values ('Chưa phân loại', ?)", company);
         long employee = insert("insert into employee (employee_code, full_name, company_id, department_id) values "
                 + "('NV001', 'Nguyễn Thị Lan', ?, ?)", company, department);
         return insert("insert into user_account (account_type, email, password_hash, full_name, status, role, employee_id) "
                 + "values ('COMPANY', ?, ?, 'Nguyễn Thị Lan', ?, ?, ?)",
                 email, passwordEncoder.encode(PASSWORD), status, role, employee);
+    }
+
+    protected long ward(String name, String province) {
+        return insert("insert into ward (name, province) values (?, ?)", name, province);
     }
 
     protected long supplierAccount(String email) {

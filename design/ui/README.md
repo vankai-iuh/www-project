@@ -25,3 +25,4 @@
 | UC | File | Trạng thái |
 |---|---|---|
 | UC-03 Đăng nhập | [UC-03-dang-nhap.md](UC-03-dang-nhap.md) (viết sau mã, theo mã tham khảo) | Chờ xác nhận |
+| UC-01 Đăng ký tài khoản doanh nghiệp | [UC-01-dang-ky-doanh-nghiep.md](UC-01-dang-ky-doanh-nghiep.md) (viết trước mã giao diện) | Chờ xác nhận |

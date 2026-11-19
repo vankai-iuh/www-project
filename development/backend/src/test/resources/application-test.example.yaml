@@ -3,6 +3,9 @@ spring:
     url: jdbc:postgresql://localhost:5432/mealplatform_test
     username: postgres
     password: change-me
+  mail: # cần để Spring tạo JavaMailSender; test không gửi SMTP thật
+    host: localhost
+    port: 1025
   flyway:
     clean-disabled: false
 
@@ -11,5 +14,12 @@ app:
     secret: change-me-to-a-random-string-of-at-least-32-chars
   mail:
     from: no-reply@ecatering.local
+    link-base-url: http://localhost:5173
+    send-delay: PT24H # test tự gọi OutboxSender, không để tác vụ nền gửi SMTP
   storage:
     root: ./target/test-storage
+
+management:
+  health:
+    mail:
+      enabled: false # test thay JavaMailSender bằng bản giả

@@ -22,6 +22,10 @@ public interface UserAccountRepository extends JpaRepository<UserAccount, Long> 
             where u.id = :id""")
     Optional<UserAccount> findWithOrganization(Long id);
 
+    /** Email đã có tài khoản, kể cả tài khoản bị vô hiệu hóa hoặc chờ kích hoạt (BR-01.6). */
+    @Query("select count(u) > 0 from UserAccount u where lower(u.email) = lower(:email)")
+    boolean emailTaken(String email);
+
     @Query("select count(u) > 0 from PlatformAdminAccount u")
     boolean existsPlatformAdmin();
 
