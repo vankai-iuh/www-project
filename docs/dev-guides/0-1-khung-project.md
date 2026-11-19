@@ -37,9 +37,9 @@ Mục này chỉ dựng khung rỗng chạy được; chưa có nghiệp vụ.
 
 ### Bước 1. Tạo backend
 
-1. Mở https://start.spring.io, chọn: Maven, Java, Spring Boot 4.1.2, Packaging Jar, Java 21. Group theo quy ước nhóm (ví dụ `vn.edu.iuh.nhom14`), Artifact `backend`.
+1. Mở https://start.spring.io, chọn: Maven, Java, Spring Boot 4.1.2, Packaging Jar, Java 21. Group `www.n14` (ADR-007), Artifact `e-catering-platform-api`.
 2. Thêm dependencies: Spring Web, Validation, Spring Security, OAuth2 Resource Server, Spring Data JPA, PostgreSQL Driver, Flyway Migration, Java Mail Sender, Thymeleaf, Spring Boot Actuator, Lombok.
-3. Tải về, giải nén vào `development/backend/`.
+3. Tải về, giải nén vào `backend/` của repo `enterprise-catering-platform` (đã làm, ADR-007).
 4. Thêm tay vào `pom.xml` hai thư viện Initializr không có:
 
 ```xml

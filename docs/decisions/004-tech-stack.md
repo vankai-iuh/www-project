@@ -27,7 +27,7 @@ Hệ thống chia hai phần: **backend Spring Boot cung cấp REST API** và **
 
 | Thư viện | Dùng cho | Lý do |
 |---|---|---|
-| `spring-boot-starter-web` | REST API (Spring MVC, Jackson) | Frontend React gọi API dạng JSON |
+| `spring-boot-starter-web` | REST API (Spring MVC, Jackson) | Frontend React gọi API dạng JSON | Spring Boot 4 đổi tên thành `spring-boot-starter-webmvc`; tương tự `spring-boot-starter-security-oauth2-resource-server`, `spring-boot-starter-flyway` (xem `docs/dev-guides/thu-vien.md`).
 | `spring-boot-starter-validation` | Kiểm tra dữ liệu vào (`@NotBlank`, `@Size`…) | Kiểm tra ở biên tin cậy; các ngoại lệ "Vui lòng nhập…" trong `analysis/uc/uc-specs.md` |
 | `spring-boot-starter-security` | Phân quyền theo loại tài khoản, băm mật khẩu BCrypt | NFR-01; bốn loại tài khoản (cột `account_type` của `user_account`) |
 | `spring-boot-starter-oauth2-resource-server` | Ký và kiểm tra JWT (thư viện Nimbus đi kèm, `NimbusJwtEncoder`, `NimbusJwtDecoder`) | Cách dùng JWT có sẵn của Spring Security; không cần thêm thư viện JWT riêng. Cách cấp và thu hồi token ở mục "Xác thực bằng JWT" |
@@ -82,7 +82,7 @@ Package theo module nghiệp vụ: `account`, `supplier`, `contract`, `menu`, `o
 | `react-day-picker`, `date-fns` | Chọn ngày, định dạng ngày giờ | Component Calendar và Date Picker của shadcn/ui dùng hai thư viện này (ngày phục vụ, thời hạn hợp đồng) |
 | `sonner` | Thông báo ngắn | Component Sonner của shadcn/ui; hiển thị câu thông báo của hệ thống trong đặc tả |
 | `vitest`, `@testing-library/react`, `@testing-library/user-event`, `jsdom` | Kiểm thử component và logic | Chạy chung cấu hình với Vite |
-| `oxlint` | Kiểm tra cách viết code, thống nhất giữa các thành viên | Có sẵn trong mẫu `react-ts` của `create-vite` (mẫu mới dùng oxlint thay ESLint) |
+| `eslint`, `eslint-plugin-import` | Kiểm tra cách viết code, thống nhất giữa các thành viên; chặn import chéo giữa các feature | Mẫu `react-ts` lúc tạo repo mã nguồn sinh ESLint; quy tắc `import/no-restricted-paths` của cấu trúc frontend (ADR-007) cần `eslint-plugin-import`. Thay `oxlint` ghi trước đây (cập nhật 19/11/2026) |
 
 Dùng sẵn, không thêm thư viện:
 
@@ -103,7 +103,7 @@ Thư mục `src/features/` chia theo cùng bảy module nghiệp vụ của back
   - Backend chạy bằng `mvn spring-boot:run`, frontend bằng `npm run dev`. Thông tin kết nối đặt trong `application-local.yml` hoặc biến môi trường, không commit mật khẩu.
 - Khi demo: build frontend rồi chép vào thư mục `static/` của backend, chạy một file jar. Không cần web server riêng.
 - Docker làm sau: đóng gói ứng dụng, Docker Compose (image `pgvector/pgvector` có sẵn extension, Mailpit), thêm `spring-boot-docker-compose` và Testcontainers.
-- Thư mục: `development/backend/` và `development/frontend/`.
+- Thư mục: `development/backend/` và `development/frontend/`; từ 19/11/2026 là `backend/`, `frontend/` của repo mã nguồn riêng (ADR-007).
 
 ## Phiên bản
 
@@ -132,7 +132,7 @@ Spring Boot 4 tách starter thành nhiều module nhỏ và dùng Jackson 3 (pac
 | Node.js | **24 LTS** | Thỏa yêu cầu của Vite 8 (`^20.19` hoặc `>=22.12`) và React Router 8 (`>=22.22`); ghi `"engines": {"node": ">=22.22"}` trong `package.json` |
 | Vite | **8.x** (mới nhất 8.3.8) | Bản ổn định hiện tại |
 | React, React DOM | **19.x** (mới nhất 19.3.1) | Mẫu `react-ts` của `create-vite` dùng sẵn |
-| TypeScript | theo mẫu `create-vite` (hiện `~7.0.2`) | Giữ bản mẫu tạo ra; nếu `openapi-typescript` hay thư viện khác báo lỗi với TypeScript 7 thì hạ về 6.x (chưa kiểm tra) |
+| TypeScript | theo mẫu `create-vite` lúc tạo (repo mã nguồn hiện `~6.0`) | Giữ bản mẫu tạo ra (cập nhật 19/11/2026) |
 | Tailwind CSS | **4.x** (mới nhất 4.3.5), cài qua `@tailwindcss/vite` | shadcn/ui hiện dùng Tailwind 4 |
 | shadcn CLI | bản mới nhất lúc chạy (`npx shadcn@latest init`) | Component được chép vào project nên không phụ thuộc phiên bản CLI về sau |
 | React Router | **8.x** (mới nhất 8.5.1) | Bản ổn định hiện tại |

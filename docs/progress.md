@@ -3,6 +3,36 @@
 > Mỗi lần thay đổi tài liệu hoặc code thì thêm **một mục ở đầu file**. File này là "ảnh chụp" tiến độ theo thời gian; trạng thái hiện tại xem `docs/STATUS.md`.
 > Mẫu: `## YYYY-MM-DD HH:MM — <người> — <tóm tắt>` · Nội dung · Mã liên quan · File · Tiến độ.
 
+## 2026-11-19, Mai Văn Khai và Claude: sửa theo lần rà ponytail-review dự án development (mục 1, 2)
+
+- Nội dung: (1) bỏ `hibernate.jdbc.time_zone: UTC` (cột `TIME` lưu 14:00 thành 06:00, đã kiểm bằng psql), thêm test đọc giá trị thô bằng `JdbcTemplate`. (2) Migration `V2__meal_type_unique_name.sql` (chỉ mục duy nhất `lower(name)`), `GlobalExceptionHandler` trả 409 cho `DataIntegrityViolationException`, test cơ sở dữ liệu chặn trùng. Khi chạy test phát hiện locale `C` làm `lower('TRƯA')` ra `trƯa`: tạo lại `mealplatform`, `mealplatform_test` với locale ICU `vi`. Backend 11/11 test đạt. Sửa `thu-vien.md` (Bước 0 lệnh `createdb`, Bước 2, Bước 3) và `development/README.md`.
+- Mã: NFR-07, NFR-14, ADR-004
+- File: `development/backend/...` (application.yaml, V2 migration, GlobalExceptionHandler, ApiFoundationTests), `development/README.md`, `docs/dev-guides/thu-vien.md`, `docs/progress.md`
+
+## 2026-11-19, Mai Văn Khai và Claude: dự án tham khảo trong development và chạy thử hướng dẫn thư viện
+
+- Nội dung: dựng `development/backend` (Spring Boot 4.1.2 từ start.spring.io, MVC nhiều tầng, gói `www.n14`, SecurityConfig JWT HS256, SchedulingConfig, ProblemDetail, module mẫu loại bữa, SpaController) và `development/frontend` (Vite, React 19, TypeScript ~6.0, Tailwind 4, shadcn/ui radix nova, React Router, TanStack Query, openapi-fetch, react-hook-form, zod, Vitest, ESLint với import-x) theo Bước 0 đến 9 và 17 của `thu-vien.md`. Kết quả: backend 9/9 test trên PostgreSQL thật, jar chạy một origin; frontend tsc, lint, 3/3 test, build đạt; proxy `/api` và quy tắc chặn import chéo hoạt động. Sửa `thu-vien.md` theo kết quả: cổng PostgreSQL, health `DOWN` khi chưa có Mailpit, cờ `shadcn init -b radix -p nova`, gói `cn`, component `field` thay `form`, `overrides` cho `openapi-typescript` với TypeScript 6, `cleanup` trong setup của Vitest, `eslint-plugin-import-x` kèm bộ phân giải TypeScript, phân quyền `/api/**` cho phép trang tĩnh, mã `SpaController`. Tạo hai cơ sở dữ liệu `mealplatform`, `mealplatform_test` trên PostgreSQL của máy.
+- Mã: ADR-004, ADR-007, NFR-10, NFR-14
+- File: `development/` (mới, chưa commit), `docs/dev-guides/thu-vien.md`, `docs/progress.md`
+
+## 2026-11-19, Mai Văn Khai và Claude: viết lại tài liệu thư viện thành hướng dẫn theo thứ tự
+
+- Nội dung: `docs/dev-guides/thu-vien.md` viết lại thành các bước theo thứ tự triển khai (Bước 0 chuẩn bị máy, Bước 1 đến 9 ứng với 0.1 đến 0.9, Bước 10 đến 17 ứng với giai đoạn 1 đến 9 của kế hoạch); mỗi thư viện kèm lệnh cài hoặc đoạn `<dependency>`, cấu hình `application.yaml`, `application-local.yaml`, `vite.config.ts`, `tsconfig`, `eslint.config.js`, đoạn mã khung (SecurityConfig với Nimbus HS256, SchedulingConfig, client `openapi-fetch`, provider TanStack Query, sinh PDF bằng openhtmltopdf với phông tiếng Việt) và cách kiểm tra.
+- Mã: ADR-004, ADR-007, NFR-04, NFR-06, NFR-07, NFR-10, NFR-13, NFR-14
+- File: `docs/dev-guides/thu-vien.md`, `docs/progress.md`
+
+## 2026-11-19, Mai Văn Khai và Claude: tài liệu thư viện theo giai đoạn và tính năng
+
+- Nội dung: `docs/dev-guides/thu-vien.md` (mới): nguyên tắc thêm thư viện; hiện trạng `pom.xml`, `package.json` của repo mã nguồn; từng mục 0.1 đến 0.9 (thư viện, cách dùng chính, chỗ đặt mã theo ADR-007, đoạn `<dependency>` và lệnh cài); bảng 26 UC (thư viện mới, tính năng dùng sẵn, component shadcn/ui); thư viện của giai đoạn 9 và giai đoạn 2; danh sách không thêm. Tên starter đối chiếu `pom.xml` sinh từ start.spring.io cho Spring Boot 4.1.2 (`spring-boot-starter-webmvc`, `spring-boot-starter-security-oauth2-resource-server`, `spring-boot-starter-flyway`). ADR-004: đổi `oxlint` thành ESLint kèm `eslint-plugin-import`, TypeScript theo repo (~6.0), ghi chú tên starter Spring Boot 4.
+- Mã: ADR-004, ADR-007, NFR-04, NFR-06, NFR-07, NFR-13, NFR-14
+- File: `docs/dev-guides/thu-vien.md` (mới), `docs/dev-guides/README.md`, `docs/decisions/004-tech-stack.md`, `docs/progress.md`
+
+## 2026-11-19, Mai Văn Khai và Claude: repo mã nguồn riêng và cấu trúc code (ADR-007)
+
+- Nội dung: chốt ADR-007: mã nguồn ở repo `enterprise-catering-platform`, repo này giữ đặc tả, ERD, sơ đồ (Mai Văn Khai tự chép sang khi hoàn thiện); backend MVC nhiều tầng, mỗi tầng chia thư mục con theo module, gói gốc `www.n14`, package bổ sung theo giai đoạn; frontend theo `project-structure.md` (bulletproof-react) với feature theo module. Rà khung repo mã nguồn: thiếu `.gitkeep` cho thư mục rỗng, `pom.xml` thiếu thư viện ADR-004 (JWT, Flyway, mail, Thymeleaf, actuator, springdoc, openhtmltopdf), chưa có `db/migration`, chưa chặn `application-local.yaml`, frontend chưa cài thư viện, README rỗng (chưa sửa repo mã nguồn). Bỏ `development/.gitkeep` của repo này.
+- Mã: ADR-007, ADR-004
+- File: `docs/decisions/007-repo-ma-nguon-va-cau-truc-code.md` (mới), `CLAUDE.md`, `docs/decisions/004-tech-stack.md`, `docs/dev-guides/README.md`, `docs/dev-guides/0-1-khung-project.md`, `docs/dev-guides/0-3-khuon-ma-backend.md`, `docs/dev-guides/0-9-khung-frontend.md`, `analysis/report-outline.md`, `docs/STATUS.md`, `docs/progress.md`
+
 ## 2026-11-19, Mai Văn Khai và Claude: NCC lập bảng kê thủ công (Q-88)
 
 - Nội dung: UC-22 thêm luồng thay thế 1e (NCC chọn hợp đồng, chọn kỳ đã kết thúc có đơn hoàn thành chưa vào bảng kê, bấm "Lập bảng kê"; hệ thống lập theo cùng quy tắc với bảng kê tự động rồi tiếp tục bước 3), ngoại lệ 1e.2.1, 1e.4.1, BR-22.15. Không lập cho kỳ chưa kết thúc, NCC không nhập số liệu, mỗi kỳ một bảng kê, ghi nhật ký. Luồng thay thế không vẽ trên Activity (AD-22), ảnh UC-22 không đổi. Mô hình không đổi.

@@ -1,0 +1,15 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/mealplatform_test
+    username: postgres
+    password: change-me
+  flyway:
+    clean-disabled: false
+
+app:
+  jwt:
+    secret: change-me-to-a-random-string-of-at-least-32-chars
+  mail:
+    from: no-reply@ecatering.local
+  storage:
+    root: ./target/test-storage

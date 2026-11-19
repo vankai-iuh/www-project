@@ -43,9 +43,10 @@ Bộ hẹn giờ là actor hệ thống (chốt đơn, chuyển trạng thái b�
 > **Đã chốt** (ADR-004, 19/11/2026). Danh sách thư viện kèm lý do ở `docs/decisions/004-tech-stack.md`. Trước mắt chạy bằng PostgreSQL và Mailpit cài trên máy; Docker làm sau.
 
 - Kiến trúc: **Multi-tenant SaaS** (ADR-001), mọi dữ liệu nghiệp vụ gắn tenant; lọc ở tầng service theo `company_id` hoặc `supplier_id`, không dùng `@TenantId`.
-- **Backend** (`development/backend/`): Java 21, Spring Boot 4.1 (REST API, Spring Security xác thực bằng JWT: access token hạn ngắn và refresh token lưu ở server, Spring Data JPA), Flyway, springdoc OpenAPI, Maven.
+- **Mã nguồn** ở repo riêng `enterprise-catering-platform` (ADR-007); repo này giữ đặc tả, thiết kế, kế hoạch. Đường dẫn `development/backend/`, `development/frontend/` trong tài liệu cũ là `backend/`, `frontend/` của repo đó.
+- **Backend** (`backend/`, MVC nhiều tầng, mỗi tầng chia thư mục con theo module, gói gốc `www.n14`): Java 21, Spring Boot 4.1 (REST API, Spring Security xác thực bằng JWT: access token hạn ngắn và refresh token lưu ở server, Spring Data JPA), Flyway, springdoc OpenAPI, Maven.
 - **Cơ sở dữ liệu**: PostgreSQL 17 (để sau này dùng pgvector cho tính năng AI).
-- **Frontend** (`development/frontend/`): Node 24, React 19, TypeScript, Vite 8, shadcn/ui (Tailwind CSS), TanStack Query, React Hook Form với Zod, kiểu API sinh từ OpenAPI.
+- **Frontend** (`frontend/`, cấu trúc theo `docs/architecture/frontend/project-structure.md` của repo mã nguồn): Node 24, React 19, TypeScript, Vite 8, shadcn/ui (Tailwind CSS), TanStack Query, React Hook Form với Zod, kiểu API sinh từ OpenAPI.
 
 ## Cấu trúc thư mục
 
@@ -71,9 +72,7 @@ design/              Giai đoạn 2: thiết kế
   activity/UC-xx-*.md/.png  Activity diagram theo UC, vẽ bằng Visual Paradigm, kèm bảng truy vết (báo cáo mục 3.4)
   sequence/UC-xx-*.md  Sequence diagram theo UC, tạo từ sequence/_template.md · ui/ wireframe
   vp/                Project Visual Paradigm (.vpp) cho Sequence/Class/ERD, mỗi module một file + common.vpp
-development/         Giai đoạn 3: mã nguồn
-  backend/           Spring Boot, package theo module nghiệp vụ
-  frontend/          React với shadcn/ui, src/features/ theo module nghiệp vụ
+(mã nguồn)           Giai đoạn 3: ở repo riêng enterprise-catering-platform (ADR-007)
 docs/           Context dùng chung cho team & Claude
   progress.md   Nhật ký tiến độ: mỗi lần thay đổi một mục, mới nhất ở trên
   STATUS.md     [chính] Trạng thái hiện tại: giai đoạn, task đã xong/đang làm/tiếp theo, ai phụ trách
