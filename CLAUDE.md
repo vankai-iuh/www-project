@@ -102,6 +102,7 @@ docs/           Context dùng chung cho team & Claude
 - **Mã truy vết** (ghi trong tài liệu, thiết kế, code và test để grep được):
   - Use case: `UC-01`, `UC-02`… · Yêu cầu chức năng: `FR-01.1` · Phi chức năng: `NFR-01`
   - Thiết kế: `DS-01` · Quyết định: `ADR-001` · Câu hỏi nghiệp vụ còn mở: `Q-01`
+- **Phát triển code** (bắt buộc, 19/11/2026): theo `docs/dev-guides/quy-tac-phat-trien.md` (nguyên tắc chung, 11 nhóm quy tắc backend Java Spring Boot, giao diện: thiết kế trong `design/ui/` được xác nhận trước khi code, kiểm thử toàn hệ thống bảy loại). Bước kiểm tra nào không chạy được thì nói rõ, không coi là đã đạt.
 - **Git**: mỗi người làm trên branch riêng (`<tên>/<UC-xx>-mo-ta-ngan`), merge vào `main` qua pull request. Luôn `git pull` trước khi bắt đầu phiên.
 
 ## Văn phong và định dạng tài liệu

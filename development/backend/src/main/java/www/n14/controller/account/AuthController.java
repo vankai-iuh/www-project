@@ -5,7 +5,6 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import java.time.Duration;
 import lombok.RequiredArgsConstructor;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.ResponseCookie;
 import org.springframework.http.ResponseEntity;
@@ -14,6 +13,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import www.n14.config.JwtProperties;
 import www.n14.dto.account.LoginRequest;
 import www.n14.dto.account.TokenResponse;
 import www.n14.service.account.AuthService;
@@ -29,12 +29,7 @@ public class AuthController {
     private static final String COOKIE_PATH = "/api/account/auth";
 
     private final AuthService auth;
-
-    @Value("${app.jwt.refresh-max-hours}")
-    private long refreshMaxHours;
-
-    @Value("${app.jwt.cookie-secure}")
-    private boolean cookieSecure;
+    private final JwtProperties jwt;
 
     @Operation(summary = "UC-03 Đăng nhập")
     @PostMapping("/login")
@@ -57,13 +52,13 @@ public class AuthController {
 
     private ResponseEntity<TokenResponse> withCookie(AuthService.Tokens tokens) {
         return ResponseEntity.ok()
-                .header(HttpHeaders.SET_COOKIE, cookie(tokens.refreshToken(), Duration.ofHours(refreshMaxHours)))
+                .header(HttpHeaders.SET_COOKIE, cookie(tokens.refreshToken(), Duration.ofHours(jwt.refreshMaxHours())))
                 .body(new TokenResponse(tokens.accessToken()));
     }
 
     private String cookie(String value, Duration maxAge) {
         return ResponseCookie.from(COOKIE, value)
-                .httpOnly(true).secure(cookieSecure).sameSite("Strict")
+                .httpOnly(true).secure(jwt.cookieSecure()).sameSite("Strict")
                 .path(COOKIE_PATH).maxAge(maxAge).build().toString();
     }
 }

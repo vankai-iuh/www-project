@@ -13,7 +13,9 @@ export default function LoginPage() {
     <main className="flex min-h-svh items-center justify-center p-6">
       <Card className="w-full max-w-sm">
         <CardHeader>
-          <CardTitle>Đăng nhập</CardTitle>
+          <CardTitle>
+            <h1>Đăng nhập</h1>
+          </CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
           {session.notice && <p role="status" className="text-sm text-muted-foreground">{session.notice}</p>}

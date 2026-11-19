@@ -13,7 +13,14 @@ public interface UserAccountRepository extends JpaRepository<UserAccount, Long> 
     @Query("select u from UserAccount u where lower(u.email) = lower(:email)")
     Optional<UserAccount> findByEmail(String email);
 
-    boolean existsByEmailIgnoreCase(String email);
+    /** Một truy vấn nạp kèm nhân viên, doanh nghiệp hoặc nhà cung cấp; gọi ở mỗi yêu cầu có token (0.4). */
+    @Query("""
+            select u from UserAccount u
+            left join fetch treat(u as CompanyUserAccount).employee e
+            left join fetch e.company
+            left join fetch treat(u as SupplierUserAccount).supplier
+            where u.id = :id""")
+    Optional<UserAccount> findWithOrganization(Long id);
 
     @Query("select count(u) > 0 from PlatformAdminAccount u")
     boolean existsPlatformAdmin();

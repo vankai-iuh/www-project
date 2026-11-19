@@ -14,6 +14,8 @@
 >
 > Đoạn code trong hướng dẫn là khung minh họa cho Spring Boot 4.1 và React 19 (ADR-004), không phải code chép nguyên; khi API thư viện khác với ví dụ thì làm theo tài liệu chính thức của phiên bản đang dùng.
 
+Quy tắc phát triển bắt buộc khi viết code và các bước kiểm tra sau khi làm: [quy-tac-phat-trien.md](quy-tac-phat-trien.md).
+
 Thư viện cần cho từng mục và từng UC (tên starter Spring Boot 4, lệnh cài, chỗ đặt mã): [thu-vien.md](thu-vien.md).
 
 ## Giai đoạn 0: Nền tảng kỹ thuật

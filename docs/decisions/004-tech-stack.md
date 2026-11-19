@@ -82,6 +82,7 @@ Package theo module nghiệp vụ: `account`, `supplier`, `contract`, `menu`, `o
 | `react-day-picker`, `date-fns` | Chọn ngày, định dạng ngày giờ | Component Calendar và Date Picker của shadcn/ui dùng hai thư viện này (ngày phục vụ, thời hạn hợp đồng) |
 | `sonner` | Thông báo ngắn | Component Sonner của shadcn/ui; hiển thị câu thông báo của hệ thống trong đặc tả |
 | `vitest`, `@testing-library/react`, `@testing-library/user-event`, `jsdom` | Kiểm thử component và logic | Chạy chung cấu hình với Vite |
+| `@playwright/test` (Chromium) | Kiểm thử End-to-End theo luồng người dùng và kiểm thử Responsive ở hai cỡ màn hình (375 x 812, 1280 x 800) | Một công cụ cho cả hai loại kiểm thử của quy tắc phát triển mục 4; tự khởi động backend và Vite khi chạy. Thêm ngày 19/11/2026 theo quyết định của Mai Văn Khai |
 | `eslint`, `eslint-plugin-import` | Kiểm tra cách viết code, thống nhất giữa các thành viên; chặn import chéo giữa các feature | Mẫu `react-ts` lúc tạo repo mã nguồn sinh ESLint; quy tắc `import/no-restricted-paths` của cấu trúc frontend (ADR-007) cần `eslint-plugin-import`. Thay `oxlint` ghi trước đây (cập nhật 19/11/2026) |
 
 Dùng sẵn, không thêm thư viện:

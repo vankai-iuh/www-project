@@ -21,14 +21,14 @@ public class AccountService {
     /** Rỗng khi tài khoản không còn, không ACTIVE, hoặc tổ chức bị khóa. Gọi ở mỗi yêu cầu có token. */
     @Transactional(readOnly = true)
     public Optional<CurrentUser> loadActiveUser(long accountId) {
-        return accounts.findById(accountId)
+        return accounts.findWithOrganization(accountId)
                 .filter(AccountService::canUse)
                 .map(AccountService::toCurrentUser);
     }
 
     @Transactional(readOnly = true)
     public MeResponse me(long accountId) {
-        UserAccount u = accounts.findById(accountId).orElseThrow();
+        UserAccount u = accounts.findWithOrganization(accountId).orElseThrow();
         return new MeResponse(u.getId(), u.getEmail(), u.getFullName(), u.roles(), u.organizationName());
     }
 
