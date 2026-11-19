@@ -120,7 +120,11 @@ Khởi tạo shadcn/ui (tạo `components.json`, thêm biến màu vào `src/ind
 
 ```bash
 npx shadcn@latest init -t vite -b radix -p nova -y --no-monorepo
+npm i @phosphor-icons/react
+npm uninstall lucide-react @fontsource-variable/geist
 ```
+
+Sau `init`, đặt `"iconLibrary": "phosphor"` trong `components.json` (biểu tượng Phosphor theo `design/ui/he-thong-giao-dien.md`); component thêm về sau tự dùng Phosphor, component đã thêm thì chạy lại `npx shadcn@latest add <tên> --overwrite`. Phông Geist bỏ vì dùng phông hệ thống; biến màu, phông, bo góc ghi trong `src/index.css` theo mục 7 của tài liệu đó (bản đầy đủ ở `development/frontend/src/index.css`).
 
 `-b radix` chọn thư viện nền Radix UI (ADR-004), `-p nova` chọn bộ giao diện mặc định; thiếu hai tùy chọn này thì CLI dừng lại hỏi. Gói `cn` do tác giả shadcn phát hành (repo `shadcn-ui/cn`), thay cho cặp `clsx` và `tailwind-merge` của bản cũ.
 

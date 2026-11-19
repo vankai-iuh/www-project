@@ -3,6 +3,51 @@
 > Mỗi lần thay đổi tài liệu hoặc code thì thêm **một mục ở đầu file**. File này là "ảnh chụp" tiến độ theo thời gian; trạng thái hiện tại xem `docs/STATUS.md`.
 > Mẫu: `## YYYY-MM-DD HH:MM — <người> — <tóm tắt>` · Nội dung · Mã liên quan · File · Tiến độ.
 
+## 2026-11-19, Mai Văn Khai: xác nhận sitemap và ma trận phân quyền
+
+- Nội dung: xác nhận mục 7 của `design/ui/sitemap-va-phan-quyen.md` (danh sách màn hình, thứ tự 11 đợt, menu theo vai trò và thanh tab dưới cùng trên điện thoại).
+- File: `design/ui/sitemap-va-phan-quyen.md`, `design/ui/README.md`, `docs/progress.md`
+
+## 2026-11-19, Mai Văn Khai và Claude: trang tổng quan quản trị (dữ liệu minh họa)
+
+- Nội dung: theo yêu cầu của Mai Văn Khai, dựng trang tổng quan quản trị giai đoạn 1 ở frontend, truy vấn thật làm sau. `design/ui/admin-dashboard.md` (mới): chỉ dữ liệu của UC-06, UC-42 (bốn ô số liệu, khối nhấn vàng, hàng chờ xác minh theo BR-06.5, khóa và mở khóa gần đây theo BR-42.8), trạng thái, cách thay dữ liệu minh họa bằng API. Mã: `useAdminDashboard` trả dữ liệu minh họa (`shortcut:`), `StatTile` dùng chung, `VerificationQueue`, `LockHistory`, `AdminDashboardPage`, menu quản trị (`navigation.ts`), hai trang giữ chỗ, `formatDate`, `formatDateTime`. Sửa theo ảnh chụp: viền và chiều cao huy hiệu, thanh đầu trang lặp tên. Kiểm tra: tsc, lint, Vitest 13/13, build, Playwright 12/12.
+- Mã: UC-06, UC-42, BR-06.5, BR-42.8, BR-03.9, UC-10 (giai đoạn 2)
+- File: `design/ui/admin-dashboard.md` (mới), `design/ui/README.md`, `design/ui/sitemap-va-phan-quyen.md`, `development/frontend/src/` (components/stat-tile.tsx, components/ui/badge.tsx, index.css, lib/format.ts và test, features/account/api/admin-dashboard.ts, features/account/components/{verification-queue,lock-history}.tsx và test, app/routes/admin/dashboard-page.tsx, app/routes/navigation.ts, app/routes/app-layout.tsx, app/router.tsx), `development/frontend/e2e/login.spec.ts`, `docs/progress.md`
+
+## 2026-11-19, Mai Văn Khai và Claude: sitemap và ma trận phân quyền màn hình
+
+- Nội dung: Mai Văn Khai xác nhận bản thiết kế UC-01; chốt câu "Đã gửi lại email kích hoạt.", giữ câu danh mục trống, Playwright đọc link từ `notification_outbox` (Claude chọn). `design/ui/sitemap-va-phan-quyen.md` (mới, chờ xác nhận): năm vai trò và trang chủ; sitemap khoảng 45 đường dẫn của 26 UC chia năm vùng; ma trận màn hình theo vai trò (Thao tác, Xem); phạm vi dữ liệu theo tổ chức; thứ tự xây dựng 11 đợt theo chuỗi phụ thuộc dữ liệu, kèm lý do không làm dashboard quản trị đầy đủ đầu tiên (UC-10 thuộc giai đoạn 2; làm khung trang chủ bốn vai trò ở đợt 0, xác minh nhà cung cấp UC-06 ở đợt 2); ô "việc cần làm" của từng trang chủ; menu theo vai trò.
+- Mã: UC-01 đến UC-42 (giai đoạn 1), ADR-001, ADR-006, NFR-10, BR-02.4, BR-03.9, BR-32.2
+- File: `design/ui/sitemap-va-phan-quyen.md` (mới), `design/ui/UC-01-dang-ky-doanh-nghiep.md`, `design/ui/README.md`, `docs/progress.md`
+
+## 2026-11-19, Mai Văn Khai và Claude: áp hệ thống giao diện vào frontend, biểu tượng Phosphor
+
+- Nội dung: Mai Văn Khai xác nhận hệ thống giao diện (phần làm việc nền sáng, phông hệ thống, các giá trị Claude chọn) và yêu cầu dùng biểu tượng Phosphor. Frontend tham khảo: `components.json` đặt `iconLibrary: phosphor`, cài `@phosphor-icons/react`, sinh lại dialog, sonner, select (chỉ đổi biểu tượng, đã so sánh); gỡ `lucide-react`, `@fontsource-variable/geist`. `src/index.css` viết lại theo mục 7 (bỏ khối chế độ tối, biến sidebar và biểu đồ chưa dùng; thêm màu thương hiệu, nền tối, trạng thái, bóng thẻ, `prefers-reduced-motion`, tiện ích `status-badge`). Component: nút viên thuốc cao 44 px, biến thể `brand`, `brand-blue`, `destructive` nền đỏ chữ trắng; ô nhập, ô chọn 44 px bo 12 px; thẻ bo 16 px có bóng; `Badge` thêm 5 biến thể trạng thái. Thanh đầu trang đen trong mờ, trang đăng nhập nền đen. Kiểm tra: tsc, lint, Vitest 9/9, build, Playwright 12/12; ảnh chụp thật ở hai cỡ màn hình đúng thiết kế. Cập nhật `he-thong-giao-dien.md` (mục 3a biểu tượng, trạng thái đã xác nhận), `design/ui/README.md`, `UC-03-dang-nhap.md`, ADR-004, `thu-vien.md`.
+- File: `development/frontend/` (components.json, package.json, package-lock.json, src/index.css, src/components/ui/{button,input,select,card,badge,dialog,sonner}.tsx, src/app/routes/app-layout.tsx, src/app/routes/public/login-page.tsx, src/app/routes/role-home-page.tsx, src/features/account/components/login-form.tsx), `design/ui/*`, `docs/decisions/004-tech-stack.md`, `docs/dev-guides/thu-vien.md`, `docs/progress.md`
+
+## 2026-11-19, Mai Văn Khai và Claude: huy hiệu trạng thái nền trắng
+
+- Nội dung: theo Mai Văn Khai, huy hiệu trạng thái dùng nền trắng, viền và chấm cùng màu chữ; `he-thong-giao-dien.md` mục 2.3 viết lại (một màu cho mỗi trạng thái, đều từ 4,8:1 trên trắng), ô thông báo dạng khối giữ nền nhạt; trang xem trước và ảnh chụp cập nhật.
+- File: `design/ui/he-thong-giao-dien.md`, `design/ui/xem-truoc-giao-dien.html`, hai ảnh `xem-truoc-giao-dien-*.png`, `docs/progress.md`
+
+## 2026-11-19, Mai Văn Khai và Claude: chỉnh hệ thống giao diện theo trang Sharebite cho doanh nghiệp
+
+- Nội dung: theo Mai Văn Khai, đọc màu nền thật từng khối của sharebite.com/how-it-works/companies bằng trình duyệt: navbar, hero, testimonial, form, footer đen `#111111`; khối vàng `#FFE86D`; khối xanh dương `#73CAFB` có thẻ trắng; khối bài viết trắng; nút viên thuốc vàng hoặc xanh dương chữ đen trên nền đen, nút đen trên nền màu. Viết lại `design/ui/he-thong-giao-dien.md`: bốn màu chủ đạo đen, trắng, vàng, xanh dương; bỏ vai trò thương hiệu của tomato; nút theo nền (bảng 2.4); thanh đầu trang và trang công khai nền đen; trang làm việc giữ nền sáng, có khối nhấn màu bo 24 px; thêm màu chữ phụ, viền ô, chữ lỗi trên nền đen (đã tính tương phản; trắng trên xanh dương 1,82 nên nút xanh dùng chữ đen). Trang xem trước và hai ảnh chụp làm lại; chụp ở 375 px phát hiện khối đen mất lề hai bên, đã sửa.
+- Mã: quy tắc phát triển mục 3
+- File: `design/ui/he-thong-giao-dien.md`, `design/ui/xem-truoc-giao-dien.html`, `design/ui/xem-truoc-giao-dien-may-tinh.png`, `design/ui/xem-truoc-giao-dien-dien-thoai.png`, `docs/progress.md`
+
+## 2026-11-19, Mai Văn Khai và Claude: hệ thống giao diện kiểu Apple/iOS, màu Sharebite
+
+- Nội dung: theo yêu cầu của Mai Văn Khai, `design/ui/he-thong-giao-dien.md` (mới, chờ xác nhận): màu trung tính, bảy màu thương hiệu và nền nhạt lấy từ biến CSS của sharebite.com (đọc ngày 19/11/2026), màu hành động và trạng thái, thang chữ iOS với phông hệ thống, bo góc (nút dạng viên, ô 12 px, thẻ 16 px, hộp thoại 24 px), đổ bóng nhẹ, bố cục, chuyển động, ánh xạ sang biến của shadcn/ui. Mọi cặp chữ và nền đã tính độ tương phản WCAG AA: không dùng chữ trắng trên màu pastel (tomato 2,44:1), viền ô nhập `#8E8E93` (3,26:1) thay `#D8D8D8` (1,43:1), chữ lỗi `#D70015` (5,38:1). Trang xem trước `xem-truoc-giao-dien.html` và ảnh chụp hai cỡ màn hình; chụp lần đầu phát hiện thanh đầu trang tràn và huy hiệu xuống dòng ở 375 px, đã sửa và ghi quy tắc. Chưa áp vào mã.
+- Mã: NFR, quy tắc phát triển mục 3
+- File: `design/ui/he-thong-giao-dien.md`, `design/ui/xem-truoc-giao-dien.html`, `design/ui/xem-truoc-giao-dien-may-tinh.png`, `design/ui/xem-truoc-giao-dien-dien-thoai.png` (mới), `design/ui/README.md`, `docs/progress.md`
+
+## 2026-11-19, Mai Văn Khai và Claude: danh mục Phường/Xã
+
+- Nội dung: Mai Văn Khai cung cấp `design/database/data/vietnam-sap-nhap-phuong-xa.xlsx` (10.601 dòng đối chiếu Phường/Xã cũ sang mới từ 1/7/2025). `design/database/tools/gen_ward_seed.py` (mới, đọc .xlsx bằng thư viện chuẩn) lấy đơn vị mới: 3.321 Phường/Xã, 34 Tỉnh/Thành phố, không có dòng thiếu hay mã trùng tên; sinh `V5__seed_wards.sql` với `ward.id` là mã của nhà nước. Chạy thử trên cơ sở dữ liệu thật: API trả 34 tỉnh, 168 Phường/Xã của Thành phố Hồ Chí Minh, sắp đúng thứ tự tiếng Việt; backend 33/33 test.
+- Mã: BR-01.2, UC-01, DS-02
+- File: `design/database/data/vietnam-sap-nhap-phuong-xa.xlsx` (mới), `design/database/tools/gen_ward_seed.py` (mới), `development/backend/src/main/resources/db/migration/V5__seed_wards.sql` (mới), `docs/dev-guides/uc-01-dang-ky-doanh-nghiep.md`, `docs/dev-guides/0-2-co-so-du-lieu.md`, `design/ui/UC-01-dang-ky-doanh-nghiep.md`, `development/README.md`, `docs/progress.md`
+
 ## 2026-11-19, Mai Văn Khai và Claude: UC-01 backend và thiết kế giao diện
 
 - Nội dung: nhánh `khai/UC-01-dang-ky-doanh-nghiep`. Chốt Q-89 (mật khẩu 8 đến 72 ký tự có chữ và số), Q-90 (số điện thoại 10 chữ số), thêm BR-01.11; danh mục Phường/Xã chờ file của Mai Văn Khai. Mô hình: `TECH_TABLES` thêm `account_token`, `pending_registration`; `NotificationOutbox` thêm 4 thuộc tính; sinh lại Class, ERD (45 bảng), kiểm tra đạt. Backend: migration V4, entity, `RegistrationService` (đăng ký, kích hoạt, gửi lại link, hủy quá 7 ngày), API danh mục, `EmailService` và `OutboxSender` (0.6 phần email), `RegistrationCleanupJob`, tiện ích `SecureTokens` dùng chung với UC-03; 33/33 test; chạy thử trên cơ sở dữ liệu thật. `design/ui/UC-01-dang-ky-doanh-nghiep.md` chờ xác nhận, có 3 điểm cần chốt; chưa viết mã giao diện theo quy tắc 3.1. Ghi 410 và 4 endpoint vào `design/api.md`.

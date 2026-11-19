@@ -1,6 +1,6 @@
 # Thiết kế giao diện: UC-01 Đăng ký tài khoản doanh nghiệp
 
-> Đầu ra của bước "Trước khi lập trình giao diện" (`docs/dev-guides/quy-tac-phat-trien.md` mục 3.1). Viết ngày 19/11/2026 theo đặc tả UC-01 (kèm BR-01.11, Q-89, Q-90) và API backend đã làm trong `development/backend`. Trạng thái: chờ Mai Văn Khai xác nhận; chưa viết mã giao diện. Phần dùng chung xem `design/ui/README.md`.
+> Đầu ra của bước "Trước khi lập trình giao diện" (`docs/dev-guides/quy-tac-phat-trien.md` mục 3.1). Viết ngày 19/11/2026 theo đặc tả UC-01 (kèm BR-01.11, Q-89, Q-90) và API backend đã làm trong `development/backend`. Trạng thái: Mai Văn Khai xác nhận ngày 19/11/2026; chốt mục 7 như ghi ở đó. Phần dùng chung xem `design/ui/README.md`.
 
 ## 1. Các trang
 
@@ -106,8 +106,8 @@ Component dùng: `Card`, `Field`, `Input`, `Select`, `Button`, `Separator`, `son
 - Playwright (hai cỡ màn hình): đăng ký, lấy link kích hoạt, kích hoạt, đăng nhập, vào trang quản lý doanh nghiệp; câu 4.4 có nút gửi lại; link sai hiện câu 7.1; trang `/register`, `/register/company`, `/activate` không tràn ngang.
 - Lấy link kích hoạt trong kịch bản Playwright: đọc từ Mailpit (`http://localhost:8025`, cần cài Mailpit) hoặc từ bảng `notification_outbox`; cách làm chốt khi viết kịch bản.
 
-## 7. Cần chốt trước khi viết mã
+## 7. Đã chốt (19/11/2026)
 
-1. Câu xác nhận khi gửi lại link thành công (đề xuất "Đã gửi lại email kích hoạt.").
-2. Câu khi danh mục Phường/Xã trống (đề xuất ở mục 5); chỉ xảy ra khi chưa nạp file danh mục.
-3. Cách lấy link kích hoạt trong kịch bản Playwright: cài Mailpit (gần thực tế nhất) hay đọc bảng `notification_outbox`.
+1. Gửi lại link thành công: thông báo ngắn "Đã gửi lại email kích hoạt."
+2. Danh mục Phường/Xã trống: giữ câu "Chưa có dữ liệu Phường/Xã. Vui lòng liên hệ quản trị nền tảng." (chỉ hiện khi cơ sở dữ liệu chưa chạy migration V5).
+3. Kịch bản Playwright lấy link kích hoạt từ bảng `notification_outbox` (không cần cài Mailpit); Claude chọn vì Mai Văn Khai chưa chọn, đổi sang Mailpit khi nhóm cài.

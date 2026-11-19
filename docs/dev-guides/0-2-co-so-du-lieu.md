@@ -16,7 +16,7 @@ Có ba loại nội dung:
 
 1. **Cấu trúc** (bảng, khóa, chỉ mục): lấy từ `schema.sql`.
 2. **Ràng buộc nghiệp vụ** mà ERD chưa vẽ (EK-05): duy nhất, CHECK, chỉ mục duy nhất có điều kiện.
-3. **Dữ liệu danh mục**: Phường/Xã, loại bữa kèm giờ mẫu, mẫu hợp đồng mặc định, tài khoản quản trị nền tảng.
+3. **Dữ liệu danh mục**: Phường/Xã (đã có: `design/database/tools/gen_ward_seed.py` sinh migration từ file Excel trong `design/database/data/`, xem ghi chú cuối `uc-01-dang-ky-doanh-nghiep.md`), loại bữa kèm giờ mẫu, mẫu hợp đồng mặc định, tài khoản quản trị nền tảng.
 
 ## 3. Các vấn đề cần giải quyết
 

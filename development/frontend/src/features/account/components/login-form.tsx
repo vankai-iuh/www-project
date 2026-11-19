@@ -52,8 +52,8 @@ export function LoginForm({ onSubmit }: { onSubmit: (v: LoginValues) => Promise<
             </Field>
           )}
         />
-        {serverError && <p role="alert" className="text-sm text-destructive">{serverError}</p>}
-        <Button type="submit" disabled={form.formState.isSubmitting}>Đăng nhập</Button>
+        {serverError && <p role="alert" className="rounded-lg bg-status-danger-bg px-3.5 py-3 text-[0.9375rem] text-destructive">{serverError}</p>}
+        <Button type="submit" className="w-full" disabled={form.formState.isSubmitting}>Đăng nhập</Button>
       </FieldGroup>
     </form>
   );

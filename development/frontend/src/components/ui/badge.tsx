@@ -18,6 +18,12 @@ const badgeVariants = cva(
         ghost:
           "hover:bg-muted hover:text-muted-foreground dark:hover:bg-muted/50",
         link: "text-primary underline-offset-4 hover:underline",
+        // Huy hiệu trạng thái (mục 2.3): nền trắng, viền và chấm cùng màu chữ.
+        pending: "status-badge h-7 gap-1.5 px-3 text-[0.8125rem] font-semibold border-current bg-card text-status-pending",
+        info: "status-badge h-7 gap-1.5 px-3 text-[0.8125rem] font-semibold border-current bg-card text-status-info",
+        success: "status-badge h-7 gap-1.5 px-3 text-[0.8125rem] font-semibold border-current bg-card text-status-success",
+        warning: "status-badge h-7 gap-1.5 px-3 text-[0.8125rem] font-semibold border-current bg-card text-status-warning",
+        danger: "status-badge h-7 gap-1.5 px-3 text-[0.8125rem] font-semibold border-current bg-card text-destructive",
       },
     },
     defaultVariants: {
