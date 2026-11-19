@@ -18,7 +18,7 @@ Vòng đời đơn trong UC này:
 
 Phiếu giao nhận là cách xem đơn dành cho giao hàng (BR-37.1): số suất theo gói và phần, bản sao địa chỉ, người nhận, ghi chú giao hàng.
 
-Chu kỳ Ngày: sau khi doanh nghiệp xác nhận, phiếu ghi "Chờ doanh nghiệp thanh toán trước khi bàn giao" cho tới khi nhà cung cấp ghi nhận đã thu (BR-37.7, UC-22).
+Chu kỳ Ngày: sau khi doanh nghiệp xác nhận, phiếu ghi "Chờ doanh nghiệp thanh toán trước khi bàn giao" cho tới khi doanh nghiệp tạo phiếu thanh toán và nhà cung cấp xác nhận đã thu (BR-37.7, UC-22).
 
 ## 3. Các vấn đề cần giải quyết
 

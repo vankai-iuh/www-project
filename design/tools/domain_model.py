@@ -33,13 +33,13 @@ ENUMS = {
     "ContractStatus": (["DRAFT", "SENT", "REJECTED", "CONFIRMED", "ACTIVE", "TERMINATING", "EXPIRED", "TERMINATED",
                         "CANCELLED"], "scenario GĐ5, Q-78"),
     "BillingCycle": (["DAY", "WEEK", "MONTH", "QUARTER"], "Q-24"),
-    "PaymentMethod": (["CASH", "BANK_TRANSFER"], "BR-18.6"),
+    "PaymentMethodType": (["CASH", "BANK_TRANSFER"], "BR-22.12, Q-87"),
     "WeeklyMenuStatus": (["DRAFT", "PUBLISHED"], "scenario GĐ8"),
     "RegistrationStatus": (["PLACED", "CANCELLED", "LOCKED"], "scenario GĐ9 (giai đoạn 1)"),
     "OrderStatus": (["CLOSED", "DELIVERING", "DELIVERED", "COMPLETED"], "scenario GĐ11 (giai đoạn 1)"),
     "OrderType": (["REGULAR"], "scenario GĐ11 (giai đoạn 1 chỉ có đơn thường)"),
     "StatementStatus": (["UNPAID", "PARTIALLY_PAID", "PAID"], "scenario GĐ12"),
-    "PaymentStatus": (["RECORDED", "VOIDED"], "Q-82"),
+    "PaymentStatus": (["PENDING", "RECORDED", "VOIDED"], "Q-82, Q-87"),
 }
 
 # Class: tên -> (module, [ (thuộc tính, kiểu, nguồn) ], nguồn của class)
@@ -110,7 +110,6 @@ CLASSES = {
     "Contract": ("contract", [
         ("contractNo", "String", "BR-18.9, Q-78"), ("startDate", "Date", "BR-18.11"), ("endDate", "Date", "BR-18.8"),
         ("billingCycle", "BillingCycle", "BR-18.6"), ("paymentDueDays", "Integer", "BR-18.6"),
-        ("paymentMethod", "PaymentMethod", "BR-18.6"), ("bankAccount", "String", "BR-18.6, Q-78"),
         ("representativeA", "String", "BR-18.13"), ("representativeB", "String", "BR-18.13"),
         ("noticeDays", "Integer", "BR-18.11"), ("partBText", "Text", "BR-18.3, Q-78"),
         ("status", "ContractStatus", "scenario GĐ5")], "glossary Hợp đồng"),
@@ -151,8 +150,15 @@ CLASSES = {
         ("periodStart", "Date", "BR-22.3"), ("periodEnd", "Date", "BR-22.3"), ("totalAmount", "Money", "BR-22.1"),
         ("dueDate", "Date", "BR-22.5"), ("status", "StatementStatus", "BR-22.7"), ("overdue", "Boolean", "Q-82"),
         ("lateSupplement", "Boolean", "Q-70")], "glossary Bảng kê thanh toán"),
+    # Phương thức thanh toán do NCC khai, không ghi trong hợp đồng (Q-87); lần thu chọn một phương thức.
+    "PaymentMethod": ("payment", [
+        ("type", "PaymentMethodType", "BR-22.12"), ("bankName", "String", "BR-22.12"),
+        ("accountNo", "String", "BR-22.12"), ("accountHolder", "String", "BR-22.12"),
+        ("status", "RecordStatus", "BR-22.12")], "glossary Phương thức thanh toán"),
+    # Phiếu thanh toán: doanh nghiệp tạo ở PENDING, NCC xác nhận thì RECORDED (Q-87); amount, paidDate là thực nhận.
     "Payment": ("payment", [
-        ("amount", "Money", "BR-22.7"), ("paidDate", "Date", "scenario GĐ12"), ("method", "PaymentMethod", "scenario GĐ12"),
+        ("code", "String", "BR-22.14"), ("requestedAmount", "Money", "BR-22.14"),
+        ("amount", "Money", "BR-22.7"), ("paidDate", "Date", "scenario GĐ12"),
         ("transactionRef", "String", "scenario GĐ12"), ("status", "PaymentStatus", "Q-82"),
         ("voidReason", "Text", "BR-22.11")], "glossary Thanh toán"),
     "NotificationOutbox": ("payment", [
@@ -229,6 +235,8 @@ RELATIONS = [
     ("Contract", "Statement", "association", "1", "0..*", "BR-22.1"),
     ("Statement", "Order", "association", "0..1", "1..*", "BR-22.2"),
     ("Statement", "Payment", "composition", "1", "0..*", "BR-22.7"),
+    ("Supplier", "PaymentMethod", "composition", "1", "0..*", "BR-22.12, Q-87"),
+    ("PaymentMethod", "Payment", "association", "1", "0..*", "BR-22.13, Q-87"),
     ("UserAccount", "NotificationOutbox", "association", "1", "0..*", "NFR-13"),
 ]
 
@@ -272,6 +280,7 @@ RELATION_NAMES = {
     ("Order", "MealRegistration"): "aggregates",
     ("Contract", "Statement"): "is billed in",
     ("Statement", "Order"): "covers",
+    ("PaymentMethod", "Payment"): "is used in",
     ("UserAccount", "NotificationOutbox"): "receives",
 }
 
@@ -318,7 +327,8 @@ CLASS_DIAGRAMS = [
          "Dish", "DishCategory"],
         ["MealType", "ContractScope", "DeliveryAddress", "MealShift", "ServingMenu", "DefaultDish", "Portion",
          "PortionDishGroup", "DishStructureItem"],
-        ["Statement", "Payment", "Order", "OrderLine", "MealRegistration", "WeeklyMenu", "ShiftDay", "MenuCell"]]),
+        ["PaymentMethod", "Statement", "Payment", "Order", "OrderLine", "MealRegistration", "WeeklyMenu", "ShiftDay",
+         "MenuCell"]]),
     ("class-1-tai-khoan-nha-cung-cap", [
         ["NotificationOutbox", "UserAccount", "Organization"],
         ["PlatformAdminAccount", "CompanyUserAccount", "SupplierUserAccount"],
@@ -333,7 +343,7 @@ CLASS_DIAGRAMS = [
         ["ContractTemplate", "Contract", "Kitchen"],
         ["MealType", "ContractScope", "DeliveryAddress", "Ward"]]),
     ("class-4-thuc-don-dat-mon-thanh-toan", [
-        ["MealType", "MealShift", "Contract", "Statement", "Payment"],
+        ["MealType", "MealShift", "Contract", "Statement", "Payment", "PaymentMethod"],
         ["ServingMenu", "WeeklyMenu", "Order", "OrderLine"],
         ["DefaultDish", "ShiftDay", "MealRegistration", "Employee"],
         ["Dish", "DishStructureItem", "MenuCell", "Portion"]]),

@@ -3,6 +3,87 @@
 > Mỗi lần thay đổi tài liệu hoặc code thì thêm **một mục ở đầu file**. File này là "ảnh chụp" tiến độ theo thời gian; trạng thái hiện tại xem `docs/STATUS.md`.
 > Mẫu: `## YYYY-MM-DD HH:MM — <người> — <tóm tắt>` · Nội dung · Mã liên quan · File · Tiến độ.
 
+## 2026-11-19, Mai Văn Khai và Claude: NCC lập bảng kê thủ công (Q-88)
+
+- Nội dung: UC-22 thêm luồng thay thế 1e (NCC chọn hợp đồng, chọn kỳ đã kết thúc có đơn hoàn thành chưa vào bảng kê, bấm "Lập bảng kê"; hệ thống lập theo cùng quy tắc với bảng kê tự động rồi tiếp tục bước 3), ngoại lệ 1e.2.1, 1e.4.1, BR-22.15. Không lập cho kỳ chưa kết thúc, NCC không nhập số liệu, mỗi kỳ một bảng kê, ghi nhật ký. Luồng thay thế không vẽ trên Activity (AD-22), ảnh UC-22 không đổi. Mô hình không đổi.
+- Mã: Q-88, UC-22, BR-22.15, NFR-06, NFR-09
+- File: `analysis/uc/uc-specs.md`, `analysis/scenario.md`, `design/activity/UC-22-doi-soat-bang-ke-va-ghi-nhan-thanh-toan.md`, `docs/dev-guides/uc-22-bang-ke-thanh-toan.md`, `analysis/report/DacTaHeThong - Nhom 14.docx`, `docs/STATUS.md`, `docs/progress.md`
+- Tiến độ: 87/88 câu hỏi đã chốt
+
+## 2026-11-19, Mai Văn Khai và Claude: phiếu thanh toán PENDING đưa vào giai đoạn 1 (Q-87)
+
+- Nội dung: UC-22 viết lại theo luồng phiếu: Admin doanh nghiệp mở bảng kê, chọn phương thức (Tiền mặt hoặc Chuyển khoản), bấm "Thanh toán"; hệ thống tạo `Payment` `PENDING` (số tiền yêu cầu bằng số còn phải thu, mã phiếu); NCC xác nhận thủ công (số tiền thực nhận, phương thức thực tế) thì `RECORDED`. BR-22.7, BR-22.11, BR-22.13 sửa; BR-22.14 mới; luồng chính 9 bước; luồng thay thế đánh số lại (4a sổ đối soát, 4b phương thức, 9a hủy lần thu); ngoại lệ 5.1, 7.1, 7.2, 9.1 mới hoặc đổi số; bỏ luồng "Báo đã thanh toán" kèm chứng từ và ngoại lệ file chứng từ. UC-37 ngoại lệ 5a.1 sửa theo. Mô hình: `PaymentStatus` thêm `PENDING`; `Payment` thêm `code`, `requestedAmount`. VietQR và webhook (Q-86) giữ ở giai đoạn 2, dựa trên phiếu của giai đoạn 1. Sinh lại Class, ERD, Activity UC-22 (thêm làn Admin doanh nghiệp), báo cáo 3.1, 3.3.2, 3.4.
+- Mã: Q-87, Q-86, UC-22, UC-37, BR-22.7, BR-22.11, BR-22.13, BR-22.14
+- File: `analysis/uc/uc-specs.md`, `analysis/scenario.md`, `analysis/scenario-phase2.md`, `analysis/scenario-narrative.md`, `analysis/glossary.md`, `design/tools/domain_model.py`, `design/class/*`, `design/vp/*`, `design/database/*`, `design/activity/UC-22-*`, `design/review/2026-11-16-kiem-tra-so-do.md`, `docs/dev-guides/uc-22-bang-ke-thanh-toan.md`, `docs/dev-guides/uc-37-giao-hang.md`, `docs/dev-guides/0-8-luu-file.md` (bỏ chứng từ thanh toán), `docs/development-plan.md`, BR-37.7 và UC-37 ngoại lệ 6a.1, `analysis/report/DacTaHeThong - Nhom 14.docx`, `docs/progress.md`
+
+## 2026-11-19, Mai Văn Khai và Claude: doanh nghiệp chọn phương thức và bấm Thanh toán để tạo phiếu (Q-86)
+
+- Nội dung: doanh nghiệp mở bảng kê, chọn phương thức thanh toán của NCC (Tiền mặt hoặc Chuyển khoản), bấm "Thanh toán"; hệ thống tạo `Payment` `PENDING` ghi phương thức đã chọn. Phiếu chuyển khoản có mã chuyển khoản và VietQR, chờ webhook hoặc NCC xác nhận; phiếu tiền mặt không có QR, NCC xác nhận khi nhận tiền.
+- Mã: Q-86, Q-87
+- File: `analysis/scenario-phase2.md`, `analysis/scenario.md`, `docs/progress.md`
+
+## 2026-11-19, Mai Văn Khai và Claude: phiếu giữ PENDING tới khi webhook hoặc NCC xác nhận (Q-86)
+
+- Nội dung: phiếu thanh toán giữ `PENDING`, không có thời hạn, không tự hủy, chỉ chuyển `RECORDED` khi webhook báo tiền về hoặc NCC xác nhận thủ công. Bỏ trạng thái `CANCELLED` và quy tắc đổi tài khoản thì hủy phiếu; doanh nghiệp trả bằng cách khác thì NCC xác nhận phiếu với phương thức thực tế.
+- Mã: Q-86, Q-87
+- File: `analysis/scenario-phase2.md`, `docs/progress.md`
+
+## 2026-11-19, Mai Văn Khai và Claude: phiếu thanh toán là lần thu tạo trước ở PENDING (Q-86)
+
+- Nội dung: giai đoạn 2, phiếu thanh toán là một `Payment` tạo trước ở `PENDING` (số tiền yêu cầu, mã chuyển khoản riêng của phiếu), chuyển `RECORDED` với số tiền thực nhận khi webhook tới hoặc khi NCC xác nhận thủ công; mỗi bảng kê tối đa một phiếu `PENDING`, đổi tài khoản thì phiếu cũ `CANCELLED`; tiền về cho phiếu đã hủy vẫn ghi nhận. Mã chuyển khoản chuyển từ `Statement` sang phiếu. Mô hình giai đoạn 1 không đổi.
+- Mã: Q-86, Q-87, BR-22.7
+- File: `analysis/scenario-phase2.md`, `analysis/scenario.md`, `docs/progress.md`
+
+## 2026-11-19, Mai Văn Khai và Claude: hướng thanh toán đi từ bảng kê (Q-87)
+
+- Nội dung: chốt hướng thanh toán: lần thu phát sinh từ bảng kê, một bảng kê có nhiều lần thu, mỗi lần một phần tiền; không ghi khoản tiền chung rồi cấn trừ vào nhiều bảng kê, không có khoản trả trước. Mô hình giữ nguyên (`Statement` ◆ `Payment` 1 / 0..*). Ghi vào BR-22.7, Q-87, kịch bản giai đoạn 2 (VietQR) và giải thích Class Diagram. Sinh lại mục 3.3.2 của báo cáo.
+- Mã: Q-87, Q-86, BR-22.7, UC-22
+- File: `analysis/uc/uc-specs.md`, `analysis/scenario.md`, `analysis/scenario-phase2.md`, `design/class/giai-thich-class-diagram.md`, `analysis/report/DacTaHeThong - Nhom 14.docx`, `docs/progress.md`
+
+## 2026-11-19, Mai Văn Khai và Claude: sửa theo lần rà ponytail-review (mục 1, 2)
+
+- Nội dung: (1) BR-22.12: phương thức đã dùng cho lần thu không sửa được ngân hàng, số tài khoản, chủ tài khoản; muốn đổi thì thêm phương thức mới và ngưng dùng phương thức cũ, để lần thu cũ giữ đúng tài khoản. (2) `gen_vp_activity.py UC-xx` luôn nhập đủ 26 sơ đồ vào `activity.vpp`, tham số chỉ lọc ảnh cần xuất (trước đây xóa các sơ đồ khác khỏi project); đã chạy thử với UC-22: 26 sơ đồ trong project, chỉ xuất ảnh UC-22. Sinh lại mục 3.3.2 của báo cáo.
+- Mã: Q-87, BR-22.12, UC-22, ADR-005
+- File: `analysis/uc/uc-specs.md`, `analysis/scenario.md`, `analysis/glossary.md`, `docs/dev-guides/uc-22-bang-ke-thanh-toan.md`, `design/activity/tools/gen_vp_activity.py`, `analysis/report/DacTaHeThong - Nhom 14.docx`, `docs/progress.md`
+
+## 2026-11-19, Mai Văn Khai và Claude: lớp PaymentMethod ở giai đoạn 1, bỏ phương thức và tài khoản nhận tiền khỏi hợp đồng (Q-87)
+
+- Nội dung: NCC tự khai phương thức thanh toán (Tiền mặt, Chuyển khoản kèm ngân hàng, số tài khoản, chủ tài khoản) ở UC-22 luồng 4c; hợp đồng không ghi phương thức và tài khoản nhận tiền; bảng kê hiển thị các phương thức đang dùng; mỗi lần thu ghi một phương thức (ngoại lệ 5.1 mới: chưa có phương thức; ngoại lệ số tiền đổi thành 5.2). Mô hình: lớp `PaymentMethod` (`Supplier` ◆ 1 / 0..*, `PaymentMethod` với `Payment` 1 / 0..* "is used in"), enum đổi tên `PaymentMethodType`, bỏ `Contract.paymentMethod`, `Contract.bankAccount`, `Payment.method`. Sinh lại Class Diagram (42 class, 63 quan hệ), ERD (43 bảng, 69 khóa ngoại), Activity UC-22 và các mục 3.1, 3.3.2, 3.4 của báo cáo Word. CK-01 đến CK-13 và Activity đều đạt. `schema.sql` chưa chạy thử lại vì PostgreSQL trên máy đang tắt. Chạy `gen_vp_activity.py UC-22` ghi đè `activity.vpp` chỉ còn một sơ đồ; đã chạy lại cho đủ 26 sơ đồ (chỉ ảnh UC-22 đổi).
+- Mã: Q-87, Q-78, Q-86, UC-18, UC-22, BR-18.6, BR-18.13, BR-22.12, BR-22.13, DS-02, DS-04
+- File: `analysis/scenario.md`, `analysis/scenario-phase2.md`, `analysis/scenario-narrative.md`, `analysis/uc/uc-specs.md`, `analysis/glossary.md`, `design/tools/domain_model.py`, `design/tools/check_diagrams.py`, `design/class/*.png`, `design/class/giai-thich-class-diagram.md`, `design/vp/class.*`, `design/vp/activity.*`, `design/database/erd-*`, `design/database/schema.sql`, `design/database/erd.md`, `design/activity/UC-22-*`, `design/review/2026-11-16-kiem-tra-so-do.md`, `docs/dev-guides/uc-18-tao-hop-dong.md`, `docs/dev-guides/uc-22-bang-ke-thanh-toan.md`, `analysis/report/DacTaHeThong - Nhom 14.docx`, `docs/STATUS.md`, `docs/progress.md`
+- Tiến độ: 86/87 câu hỏi đã chốt
+
+## 2026-11-19, Mai Văn Khai và Claude: phương thức thanh toán không ghi trong hợp đồng (Q-86)
+
+- Nội dung: giai đoạn 2 bỏ liên kết hợp đồng với phương thức thanh toán, để thanh toán linh động khi ngân hàng lỗi; doanh nghiệp chọn tài khoản chuyển khoản đang dùng của NCC khi lập phiếu thanh toán. Bỏ điểm cần chốt "ngưng phương thức hợp đồng đang dùng".
+- Mã: Q-86, BR-18.6
+- File: `analysis/scenario-phase2.md`, `analysis/scenario.md`, `docs/progress.md`
+
+## 2026-11-19, Mai Văn Khai và Claude: phương thức thanh toán do NCC cấu hình, chỉ ghi nhận số tiền (Q-86)
+
+- Nội dung: giai đoạn 2 thêm lớp `PaymentMethod` do NCC cấu hình (Tiền mặt, Chuyển khoản kèm tài khoản), thay enum và hai thuộc tính phương thức, tài khoản của hợp đồng; kết nối webhook gắn theo từng tài khoản. Lần thu tự động ghi đúng số tiền thực nhận kể cả vượt, NCC tự đối soát với doanh nghiệp; ghi nhận thủ công giai đoạn 1 giữ BR-22.7. Mô hình giai đoạn 1 không đổi.
+- Mã: Q-86, BR-18.6, BR-22.7
+- File: `analysis/scenario-phase2.md`, `analysis/scenario.md`, `docs/progress.md`
+
+## 2026-11-19, Mai Văn Khai và Claude: số tiền giao dịch khác phiếu thanh toán (Q-86)
+
+- Nội dung: giao dịch có số tiền khác phiếu vẫn được ghi nhận theo số tiền thực nhận, bảng kê chuyển `PARTIALLY_PAID`, phiếu sau lập theo số còn phải thu. Thêm điểm cần chốt: giao dịch lớn hơn số còn phải thu.
+- Mã: Q-86, BR-22.7
+- File: `analysis/scenario-phase2.md`, `docs/progress.md`
+
+## 2026-11-19, Mai Văn Khai và Claude: phiếu thanh toán cho mã VietQR (Q-86)
+
+- Nội dung: mã VietQR tạo từ phiếu thanh toán có số tiền bằng số còn phải thu của bảng kê, nên không có chuyển thừa; không cần chứng từ đính kèm. Bỏ hai điểm cần chốt tương ứng; giao dịch có số tiền khác phiếu vào "Giao dịch chưa khớp".
+- Mã: Q-86, UC-22
+- File: `analysis/scenario-phase2.md`, `analysis/scenario.md`, `docs/progress.md`
+
+## 2026-11-19, Mai Văn Khai và Claude: thanh toán VietQR tự động ghi nhận đưa vào giai đoạn 2 (Q-86)
+
+- Nội dung: phân tích lại quan hệ của `Statement`, `Payment` với `Contract`, `Order`, `Supplier`, `Company`: giữ nguyên ba quan hệ hiện có, không nối thẳng với tổ chức (đi qua `Contract` và `Partnership`). Chốt Q-86: doanh nghiệp trả bằng mã VietQR, dịch vụ báo biến động số dư gửi webhook để tự ghi nhận lần thu; webhook lỗi thì NCC ghi nhận thủ công. Thuộc giai đoạn 2; giai đoạn 1 giữ BR-22.6, BR-22.7. Ghi nội dung nghiệp vụ, các điểm cần chốt và thay đổi mô hình dự kiến vào `scenario-phase2.md` GĐ12. Chưa sửa `domain_model.py`.
+- Mã: Q-86, UC-22, BR-22.6, BR-22.7, BR-22.11, NFR-06, ADR-006
+- File: `analysis/scenario.md`, `analysis/scenario-phase2.md`, `CLAUDE.md`, `docs/STATUS.md`, `docs/progress.md`
+- Tiến độ: 85/86 câu hỏi đã chốt
+
 ## 2026-11-19, Mai Văn Khai và Claude: hướng dẫn triển khai từng mục của kế hoạch phát triển
 
 - Nội dung: thư mục `docs/dev-guides/` gồm mục lục và 36 file hướng dẫn (9 mục nền tảng của giai đoạn 0, 26 UC, giai đoạn 9). Mỗi file theo cùng khung: mục tiêu, tổng quan, các vấn đề cần giải quyết kèm giải thích, cách tiếp cận và lý do, các bước thực hiện (API, dữ liệu, frontend), kiểm thử, tài liệu liên quan. Nội dung lấy từ đặc tả UC (BR, câu thông báo, ngoại lệ), NFR và ADR-004; đoạn code là khung minh họa.

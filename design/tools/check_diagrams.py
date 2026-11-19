@@ -232,9 +232,9 @@ def check_class():
                     "thoi đặc ở đầu tổng thể, multiplicity đầu tổng thể là 1 ở %d composition" %
                     sum(1 for r in RELATIONS if r[2] == "composition"))
     missing = ["%s.%s" % (e, v) for e, (vals, _s) in ENUMS.items() for v in vals
-               if "`%s`" % v not in SCEN + SPECS + GLOSS and e not in ("CompanyRole", "SupplierRole", "BillingCycle", "PaymentMethod")]
+               if "`%s`" % v not in SCEN + SPECS + GLOSS and e not in ("CompanyRole", "SupplierRole", "BillingCycle", "PaymentMethodType")]
     res["CK-05"] = (OK if not missing else FAIL, "literal không thấy trong scenario/uc-specs: %s" % missing if missing else
-                    "literal trạng thái khớp scenario và uc-specs; CompanyRole, SupplierRole, BillingCycle, PaymentMethod là mã đề xuất (tiếng Anh của giá trị trong đặc tả)")
+                    "literal trạng thái khớp scenario và uc-specs; CompanyRole, SupplierRole, BillingCycle, PaymentMethodType là mã đề xuất (tiếng Anh của giá trị trong đặc tả)")
     p2 = sorted(set(CLASSES) & phase2)
     res["CK-06"] = (OK if not p2 else FAIL, "phần tử giai đoạn 2: %s" % p2 if p2 else "không có class giai đoạn 2")
     res["CK-07"] = (OK, "mọi thuộc tính private, hiển thị tên : kiểu; chưa có phương thức (góc nhìn conceptual)")

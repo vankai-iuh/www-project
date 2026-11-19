@@ -1,6 +1,6 @@
 # 0.8 Lưu file tải lên
 
-> Giai đoạn 0. Cần có trước: 0.3, 0.5. Mục sau dùng kết quả này: UC-02, UC-11 (giấy chứng nhận đăng ký kinh doanh, giấy an toàn thực phẩm), UC-19 (bản scan hợp đồng), UC-22 (chứng từ thanh toán), UC-25 (ảnh món), UC-18 (lưu file PDF hợp đồng đã sinh).
+> Giai đoạn 0. Cần có trước: 0.3, 0.5. Mục sau dùng kết quả này: UC-02, UC-11 (giấy chứng nhận đăng ký kinh doanh, giấy an toàn thực phẩm), UC-19 (bản scan hợp đồng), UC-25 (ảnh món), UC-18 (lưu file PDF hợp đồng đã sinh).
 
 ## 1. Mục tiêu
 
@@ -108,4 +108,4 @@ ResponseEntity<Resource> scan(@PathVariable Long id) {
 ## 7. Tài liệu liên quan
 
 - `docs/decisions/004-tech-stack.md` (lưu file trên ổ đĩa)
-- `analysis/uc/uc-specs.md` các ngoại lệ về file ở UC-02, UC-11, UC-19, UC-22
+- `analysis/uc/uc-specs.md` các ngoại lệ về file ở UC-02, UC-11, UC-19

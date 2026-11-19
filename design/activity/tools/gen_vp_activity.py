@@ -474,8 +474,8 @@ def run_vp(*args):
 
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
-    files = sorted(p for p in ACT.glob("UC-*.md") if not args or p.name.split("-")[0] + "-" + p.name.split("-")[1] in args)
-    diagrams = [layout(load(p)) for p in files]
+    # Project luôn chứa đủ các sơ đồ (file .vpp tạo lại mỗi lần chạy); tham số UC-xx chỉ lọc ảnh cần xuất.
+    diagrams = [layout(load(p)) for p in sorted(ACT.glob("UC-*.md"))]
     if not diagrams:
         sys.exit("Không có sơ đồ nào để vẽ.")
     XML_OUT.parent.mkdir(parents=True, exist_ok=True)
@@ -486,7 +486,7 @@ def main():
     if VPP.exists():
         VPP.unlink()
     run_vp("ImportXML", "-project", str(VPP), "-file", str(XML_OUT))
-    for d in diagrams:
+    for d in (d for d in diagrams if not args or "-".join(d["stem"].split("-")[:2]) in args):
         # Xuất một sơ đồ thì -out là đường dẫn file ảnh.
         png = ACT / (d["stem"] + ".png")
         run_vp("ExportDiagramImage", "-project", str(VPP), "-out", str(png), "-diagram", d["stem"], "-type", "png")

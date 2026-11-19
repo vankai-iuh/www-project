@@ -26,7 +26,7 @@ Hai ràng buộc về số lượng (BR-18.2):
 
 1. **Điều kiện tạo** (BR-18.1, 2.1, 2.2): quan hệ `ACTIVE`; có bảng giá `CONFIRMED` hoặc `ACTIVE`; chưa có hợp đồng đang soạn hoặc chờ.
 2. **Số hợp đồng** dạng `HĐ-<năm>-<4 chữ số>` theo dãy riêng của từng nhà cung cấp và năm, cấp khi tạo nháp, không tái sử dụng kể cả khi hủy (BR-18.9). Hai bản nháp tạo cùng lúc không được trùng số.
-3. **Điền sẵn từ hợp đồng gần nhất** (BR-18.13): người đại diện của cặp, tài khoản nhận tiền của nhà cung cấp.
+3. **Điền sẵn từ hợp đồng gần nhất** (BR-18.13): người đại diện của cặp. Hợp đồng không ghi phương thức và tài khoản nhận tiền (Q-87).
 4. **Kiểm giao thời hạn** với các hợp đồng chưa kết thúc (6.2), dùng ngày kết thúc hoặc ngày chấm dứt.
 5. **Hai cảnh báo không chặn:** địa chỉ giao ngoài khu vực giao; bảng giá chưa hiệu lực tại ngày bắt đầu.
 6. **PDF tiếng Việt** gồm Phần A và Phần B, không in bảng giá.
