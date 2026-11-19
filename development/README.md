@@ -16,6 +16,7 @@ Bản dựng thử theo `docs/dev-guides/thu-vien.md`, Bước 0 đến Bước 
 | `backend/.../controller/SpaController` | Trả `index.html` cho route của React khi chạy một origin | Bước 17 |
 | `backend/src/test/` | `AuthTests` 11 test cho UC-03; `support/IntegrationTest` (dọn dữ liệu, tạo tài khoản bằng SQL, đồng hồ tua được); cùng 11 test trên PostgreSQL thật: khởi động, 401, token hợp lệ, token bị sửa, 403, tạo và xem, ProblemDetail, lỗi trùng, cơ sở dữ liệu chặn trùng tên không phân biệt hoa thường, giờ lưu đúng trong bảng, OpenAPI | Bước 2 đến 4 |
 | `frontend/` | Vite, React 19, TypeScript ~6.0, Tailwind 4, shadcn/ui (radix, nova), React Router, TanStack Query, openapi-fetch, react-hook-form, zod, Vitest, ESLint với `import-x` | Bước 1.2, 9 |
+| `frontend/e2e/`, `playwright.config.ts` | Playwright: đăng nhập, giữ phiên khi tải lại, đăng xuất, chặn trang khi chưa đăng nhập, không tràn ngang ở 375 x 812 và 1280 x 800 | Quy tắc mục 4, `design/ui/UC-03-dang-nhap.md` |
 | `frontend/src/` | `app/` (router, provider, route theo vai trò), `features/menu/` (api, components), `lib/api` (client, `schema.d.ts` sinh tự động), `lib/auth`, `lib/format`, `testing/setup.ts` | Bước 9, ADR-007 |
 
 ## Chạy
@@ -35,6 +36,7 @@ cp backend/src/test/resources/application-test.example.yaml backend/src/test/res
 | Chạy frontend | `npm run dev` (http://localhost:5173, `/api` chuyển sang backend) |
 | Sinh kiểu API | `npm run gen:api` (backend phải đang chạy) |
 | Test, lint, build frontend | `npx vitest run`, `npm run lint`, `npm run build` |
+| End-to-End và Responsive | `npm run e2e` (Playwright; lần đầu chạy `npx playwright install chromium`; tự khởi động backend và Vite) |
 | Chạy một origin như khi demo | Bước 17 của `docs/dev-guides/thu-vien.md` |
 
 Trang thử: `http://localhost:5173/login`, đăng nhập bằng `app.admin.email`, `app.admin.password` trong `application-local.yaml` (tài khoản quản trị tạo lúc khởi động), rồi vào `/admin/meal-types/new`; `http://localhost:5173/meal-types` xem không cần đăng nhập.
@@ -42,6 +44,7 @@ Trang thử: `http://localhost:5173/login`, đăng nhập bằng `app.admin.emai
 ## Kết quả chạy thử (19/11/2026)
 
 - Backend: biên dịch, Flyway chạy V1 đến V3, Hibernate `validate` không lỗi; `./mvnw test` 22/22 đạt; `./mvnw package` tạo jar chạy được.
+- Playwright (19/11/2026): 12/12 (6 kịch bản x 2 cỡ màn hình); phát hiện và sửa trang đăng nhập thiếu tiêu đề `h1`.
 - UC-03 (19/11/2026): frontend 9/9 test; chạy thử qua proxy: đăng nhập, cookie HttpOnly đúng đường dẫn, làm mới, `/me`, đăng xuất rồi làm mới bị từ chối, sai mật khẩu nhận câu 4.1.
 - Sửa sau lần rà: bỏ `hibernate.jdbc.time_zone` (làm lệch giờ trong cột `TIME`); tạo lại cơ sở dữ liệu với locale ICU `vi` (locale `C` làm `lower()` bỏ qua chữ có dấu); thêm ràng buộc duy nhất và xử lý 409 cho vi phạm ràng buộc.
 - Frontend: `tsc -b`, `npm run lint`, `npx vitest run` (3/3), `npm run build` đều đạt; proxy `/api` tới backend hoạt động; quy tắc chặn import chéo bắt đúng hai trường hợp thử.

@@ -537,6 +537,46 @@ Thêm `"src/lib/api/schema.d.ts"` vào `globalIgnores` vì file sinh tự độn
 
 Kiểm tra: tạo tạm một file trong `src/features/payment` import từ `@/features/menu/...`, chạy `npx eslint <file>` thấy lỗi `Unexpected path … imported in restricted zone`; xóa file tạm.
 
+### 9.6. Kiểm thử End-to-End và Responsive bằng Playwright
+
+```bash
+npm i -D @playwright/test
+npx playwright install chromium
+npm pkg set scripts.e2e="playwright test"
+```
+
+`playwright.config.ts` (đã chạy thử, bản đầy đủ ở `development/frontend/playwright.config.ts`):
+
+```ts
+import { defineConfig } from "@playwright/test";
+
+export default defineConfig({
+  testDir: "./e2e",
+  workers: 1,
+  use: { baseURL: "http://localhost:5173", trace: "retain-on-failure" },
+  projects: [
+    { name: "desktop", use: { browserName: "chromium", viewport: { width: 1280, height: 800 } } },
+    { name: "mobile", use: { browserName: "chromium", viewport: { width: 375, height: 812 }, isMobile: true, hasTouch: true } },
+  ],
+  webServer: [
+    { command: "./mvnw -q spring-boot:run", cwd: "../backend",
+      url: "http://localhost:8080/actuator/health/liveness", reuseExistingServer: true, timeout: 180_000 },
+    { command: "npm run dev -- --port 5173 --strictPort", url: "http://localhost:5173", reuseExistingServer: true },
+  ],
+});
+```
+
+Đi kèm (đã gặp khi chạy thử):
+
+- Vitest mặc định cũng nhận file `*.spec.ts` trong `e2e/`: thêm `include: ["src/**/*.test.{ts,tsx}"]` vào khóa `test` của `vite.config.ts`.
+- Kiểm tra kiểu cho `e2e/`: thêm `"playwright.config.ts", "e2e"` vào `include` và `"DOM"` vào `lib` của `tsconfig.node.json` (mã trong `page.evaluate` chạy ở trình duyệt); import giữa các file trong `e2e/` ghi đuôi `.ts`.
+- Thêm `/test-results/`, `/playwright-report/` vào `.gitignore` của frontend.
+- Không dùng `waitForLoadState("networkidle")` với Vite dev (kết nối HMR không bao giờ đóng); chờ một phần tử cụ thể, vd tiêu đề trang. Sau khi bấm "Đăng nhập" phải chờ URL đổi rồi mới `goto` trang khác.
+- `workers: 1` vì các kịch bản dùng chung tài khoản quản trị; chạy song song thì bộ đếm sai mật khẩu bị cộng chéo.
+- Tài khoản dùng trong kịch bản đọc từ biến môi trường `E2E_ADMIN_EMAIL`, `E2E_ADMIN_PASSWORD` (mặc định trùng `application-local.example.yaml`).
+
+Kiểm tra: `npm run e2e` chạy mỗi kịch bản ở hai project `desktop` và `mobile`.
+
 ## Bước 10. Giai đoạn 1: tài khoản và tổ chức (UC-03, UC-01, UC-02, UC-06, UC-04)
 
 Backend không thêm thư viện; dùng các bước 2 đến 8:

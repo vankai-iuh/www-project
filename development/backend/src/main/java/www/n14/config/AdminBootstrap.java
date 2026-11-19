@@ -2,7 +2,6 @@ package www.n14.config;
 
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -22,19 +21,16 @@ class AdminBootstrap implements ApplicationRunner {
 
     private final UserAccountRepository accounts;
     private final PasswordEncoder passwordEncoder;
-
-    @Value("${app.admin.email:}")
-    private String email;
-
-    @Value("${app.admin.password:}")
-    private String password;
+    private final AdminProperties admin;
 
     @Override
     public void run(ApplicationArguments args) {
-        if (!StringUtils.hasText(email) || !StringUtils.hasText(password) || accounts.existsPlatformAdmin()) {
+        if (!StringUtils.hasText(admin.email()) || !StringUtils.hasText(admin.password())
+                || accounts.existsPlatformAdmin()) {
             return;
         }
-        accounts.save(new PlatformAdminAccount(email.strip(), passwordEncoder.encode(password), "Quản trị nền tảng"));
-        log.info("Created platform admin account {}", email);
+        accounts.save(new PlatformAdminAccount(admin.email().strip(), passwordEncoder.encode(admin.password()),
+                "Quản trị nền tảng"));
+        log.info("Created the first platform admin account"); // không ghi email vào log (quy tắc 2.8)
     }
 }

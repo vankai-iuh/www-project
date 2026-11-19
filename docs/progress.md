@@ -3,6 +3,24 @@
 > Mỗi lần thay đổi tài liệu hoặc code thì thêm **một mục ở đầu file**. File này là "ảnh chụp" tiến độ theo thời gian; trạng thái hiện tại xem `docs/STATUS.md`.
 > Mẫu: `## YYYY-MM-DD HH:MM — <người> — <tóm tắt>` · Nội dung · Mã liên quan · File · Tiến độ.
 
+## 2026-11-19, Mai Văn Khai và Claude: thiết kế giao diện UC-03, Playwright cho End-to-End và Responsive
+
+- Nội dung: `design/ui/UC-03-dang-nhap.md` (mới, viết theo đặc tả và mã tham khảo, chờ xác nhận): các trang và vai trò, luồng chính, luồng thay thế, câu thông báo của năm ngoại lệ, bố cục hai cỡ màn hình, trạng thái. Thêm Playwright 1.65.1 (Chromium) vào frontend tham khảo theo quyết định của Mai Văn Khai: `playwright.config.ts` (hai project 1280 x 800 và 375 x 812, tự khởi động backend và Vite), `e2e/login.spec.ts`, `e2e/responsive.spec.ts`; 12/12 đạt. Kiểm thử phát hiện trang đăng nhập không có tiêu đề (CardTitle là `div`), đã sửa thành `h1`. Ghi Playwright vào ADR-004, `thu-vien.md` Bước 9.6 (lệnh cài, cấu hình, các lỗi đã gặp), quy tắc mục 4 (hiện trạng End-to-End, Responsive), `development/README.md`.
+- Mã: UC-03, ADR-004, NFR-04
+- File: `design/ui/UC-03-dang-nhap.md` (mới), `design/ui/README.md`, `development/frontend/` (playwright.config.ts, e2e/, vite.config.ts, tsconfig.node.json, package.json, .gitignore, login-page.tsx), `docs/decisions/004-tech-stack.md`, `docs/dev-guides/thu-vien.md`, `docs/dev-guides/quy-tac-phat-trien.md`, `development/README.md`, `docs/progress.md`
+
+## 2026-11-19, Mai Văn Khai và Claude: sửa ba chỗ lệch quy tắc, bổ sung quy tắc giao diện và kiểm thử
+
+- Nội dung: (1) cấu hình `app.jwt.*`, `app.admin.*` chuyển sang `record` `JwtProperties`, `AdminProperties` với `@ConfigurationProperties` và `@ConfigurationPropertiesScan`, bỏ hết `@Value`; (2) `AdminBootstrap` không ghi email vào log; (3) đọc người dùng hiện tại bằng một truy vấn `left join fetch treat(...)` thay vì ba câu (đã đếm bằng log SQL). Backend 22/22 test, khởi động và đăng nhập thử đạt. `quy-tac-phat-trien.md`: thêm mục 3 Giao diện (3.1 trước khi lập trình, đầu ra trong `design/ui/`; 3.2 khi lập trình, do Claude bổ sung chờ duyệt) và mục 4 Kiểm thử toàn hệ thống (bảy loại, bảng áp vào dự án và hiện trạng: chưa có công cụ E2E và hiệu năng). `design/ui/README.md` (mới): quy ước giao diện dùng chung.
+- Mã: NFR-04, NFR-10, NFR-14, BR-03.9, BR-03.10, ADR-007
+- File: `development/backend/...` (BackendApplication, config/JwtProperties, config/AdminProperties, SecurityConfig, AdminBootstrap, JwtService, AuthService, AuthController, UserAccountRepository, AccountService), `docs/dev-guides/quy-tac-phat-trien.md`, `design/ui/README.md` (mới), `CLAUDE.md`, `docs/progress.md`
+
+## 2026-11-19, Mai Văn Khai và Claude: quy tắc phát triển phần mềm
+
+- Nội dung: `docs/dev-guides/quy-tac-phat-trien.md` (mới) ghi bộ quy tắc do Mai Văn Khai đưa ra: nguyên tắc chung (Ponytail, tận dụng cái có sẵn, giữ kiến trúc, các bước kiểm tra sau khi làm) và 11 nhóm quy tắc backend Java Spring Boot, kèm ghi chú áp vào dự án (ADR-007, Lombok đã dùng, Flyway, ProblemDetail, chưa có công cụ static analysis). `CLAUDE.md` mục Quy ước và README của `docs/dev-guides/` trỏ tới file này. Đối chiếu mã `development/` với quy tắc: ba chỗ lệch (cấu hình `app.jwt.*` đọc bằng `@Value` rải ở bốn lớp, log email quản trị, ba truy vấn mỗi yêu cầu khi đọc người dùng hiện tại), chưa sửa.
+- Mã: ADR-004, ADR-007
+- File: `docs/dev-guides/quy-tac-phat-trien.md` (mới), `docs/dev-guides/README.md`, `CLAUDE.md`, `docs/progress.md`
+
 ## 2026-11-19, Mai Văn Khai và Claude: UC-03 Đăng nhập trong dự án tham khảo
 
 - Nội dung: nhánh `khai/UC-03-dang-nhap`. Mô hình: `UserAccount` thêm `failedLoginCount`, `lockedUntil` (BR-03.5, G-03), sinh lại Class, ERD, kiểm tra đạt. Backend: migration V3, entity tài khoản kế thừa SINGLE_TABLE (`COMPANY`, `SUPPLIER`, `PLATFORM_ADMIN`), `AuthService` (đăng nhập, khóa 15 phút, xoay vòng refresh token, đăng xuất), `CurrentUserConverter` đọc vai trò và trạng thái từ cơ sở dữ liệu mỗi yêu cầu, `AdminBootstrap`; 22/22 test. Frontend: `authFetch` làm mới một lần rồi gửi lại, `AuthProvider` khôi phục phiên, trang đăng nhập, chặn trang theo vai trò, bố cục có nút Đăng xuất; 9/9 test; chạy thử đầu cuối qua proxy đạt. Ghi 429 cho ngoại lệ 4.4 và bốn endpoint vào `design/api.md`.

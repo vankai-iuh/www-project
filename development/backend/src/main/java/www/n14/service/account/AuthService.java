@@ -11,11 +11,11 @@ import java.time.Instant;
 import java.util.Base64;
 import java.util.HexFormat;
 import lombok.RequiredArgsConstructor;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import www.n14.config.JwtProperties;
 import www.n14.entity.account.AccountStatus;
 import www.n14.entity.account.RefreshToken;
 import www.n14.entity.account.UserAccount;
@@ -45,12 +45,7 @@ public class AuthService {
     private final PasswordEncoder passwordEncoder;
     private final JwtService jwtService;
     private final Clock clock;
-
-    @Value("${app.jwt.refresh-idle-minutes}")
-    private long refreshIdleMinutes;
-
-    @Value("${app.jwt.refresh-max-hours}")
-    private long refreshMaxHours;
+    private final JwtProperties jwt;
 
     /** Hai token cấp cho người dùng; refresh token gốc chỉ trả về để đặt cookie, cơ sở dữ liệu giữ bản băm. */
     public record Tokens(String accessToken, String refreshToken) {
@@ -100,7 +95,7 @@ public class AuthService {
         boolean usable = token != null
                 && token.getRevokedAt() == null
                 && token.getExpiresAt().isAfter(now)
-                && !token.getLastUsedAt().plus(Duration.ofMinutes(refreshIdleMinutes)).isBefore(now) // NFR-01
+                && !token.getLastUsedAt().plus(Duration.ofMinutes(jwt.refreshIdleMinutes())).isBefore(now) // NFR-01
                 && AccountService.canUse(token.getUserAccount());
         if (!usable) {
             throw new BusinessException(HttpStatus.UNAUTHORIZED, SESSION_EXPIRED);
@@ -123,7 +118,7 @@ public class AuthService {
         byte[] bytes = new byte[32];
         RANDOM.nextBytes(bytes);
         String raw = Base64.getUrlEncoder().withoutPadding().encodeToString(bytes);
-        refreshTokens.save(new RefreshToken(hash(raw), account, now, now.plus(Duration.ofHours(refreshMaxHours))));
+        refreshTokens.save(new RefreshToken(hash(raw), account, now, now.plus(Duration.ofHours(jwt.refreshMaxHours()))));
         return new Tokens(jwtService.issueAccessToken(account.getId()), raw);
     }
 
