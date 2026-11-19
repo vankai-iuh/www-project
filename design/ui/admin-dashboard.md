@@ -15,7 +15,7 @@ Không có số liệu nào khác (doanh thu, số đơn, biểu đồ): quản 
 
 ## 2. Bố cục
 
-- Thanh đầu trang đen như mọi trang sau đăng nhập; dưới thanh đầu trang là menu quản trị: Tổng quan, Xác minh nhà cung cấp, Doanh nghiệp (cuộn ngang trên điện thoại).
+- Thanh đầu trang đen như mọi trang sau đăng nhập; menu quản trị (Tổng quan, Xác minh nhà cung cấp, Doanh nghiệp, Tài khoản) theo `khung-dieu-huong.md`: hàng tab dưới thanh đầu trang trên máy tính, thanh tab dưới cùng trên điện thoại.
 - Tiêu đề "Tổng quan" cỡ Large Title (máy tính) hoặc Title 1 (điện thoại); dòng phụ "Dữ liệu minh họa" màu chữ mờ cho tới khi có truy vấn thật.
 - Bốn ô số liệu: thẻ trắng bo 16 px; máy tính 4 cột, điện thoại 2 cột. Mỗi ô: biểu tượng Phosphor 24 px, số cỡ Title 1, nhãn cỡ Subhead.
 - Khối nhấn vàng bo 24 px, nút đen.
@@ -35,7 +35,7 @@ Không có số liệu nào khác (doanh thu, số đơn, biểu đồ): quản 
 - Dữ liệu minh họa nằm trong `src/features/account/api/admin-dashboard.ts` (hook `useAdminDashboard`, có ghi chú `shortcut:`). Tên đơn vị ngoài An Phát, Phúc Lộc là hư cấu.
 - Khi làm truy vấn thật: một API `GET /api/admin/dashboard` trả đúng cấu trúc `AdminDashboard`, sinh kiểu bằng `npm run gen:api`, thay thân hàm `queryFn`; giao diện không đổi. API làm cùng UC-06 (đợt 2) hoặc UC-42 (đợt 9).
 - `/admin/supplier-verifications`, `/admin/companies` hiện là trang giữ chỗ.
-- Menu quản trị hiện là hàng tab dưới thanh đầu trang, cuộn ngang trên điện thoại (`src/app/routes/navigation.ts`, `app-layout.tsx`). Thanh tab dưới cùng kiểu iOS cho điện thoại (`sitemap-va-phan-quyen.md` mục 6) chốt khi làm khung đợt 0.
+- Menu quản trị đã chuyển sang khung điều hướng chung của đợt 0 (`khung-dieu-huong.md`, 19/11/2026).
 
 ## 5. Đã làm và kiểm thử (19/11/2026)
 

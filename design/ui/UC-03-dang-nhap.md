@@ -61,7 +61,7 @@ Trang đăng nhập (giống nhau ở hai cỡ màn hình, chỉ khác độ r�
 |   | [__________________________] |   |
 |   | (câu lỗi của backend)        |   |
 |   | [        Đăng nhập         ] |   |
-|   | Quên mật khẩu                |   |
+|   | Quên mật khẩu        Đăng ký |   |
 |   +------------------------------+   |
 +--------------------------------------+
 ```
@@ -95,4 +95,4 @@ Trang sau đăng nhập:
 - Vitest: biểu mẫu báo thiếu dữ liệu và hiện câu của backend; chọn trang chủ theo vai trò; làm mới token một lần, gửi lại khi gặp 401, báo hết phiên.
 - Playwright (End-to-End và Responsive, `development/frontend/e2e/`): đăng nhập sai rồi đúng, vào đúng trang chủ, tải lại vẫn giữ phiên, đăng xuất hiện đúng câu, chưa đăng nhập mở trang quản trị thì về `/login`; không tràn ngang ở 375 x 812 và 1280 x 800.
 
-Hiện mới có kịch bản cho tài khoản quản trị nền tảng, vì chưa có chức năng tạo tài khoản doanh nghiệp, nhà cung cấp (UC-01, UC-02). Ba trang chủ còn lại đã được kiểm ở test backend và Vitest (`homePath`).
+Kịch bản đăng nhập có cho tài khoản quản trị nền tảng và, từ 19/11/2026, cho Admin doanh nghiệp vừa đăng ký và kích hoạt qua UC-01 (`e2e/register-company.spec.ts`, vào `/company`). Trang chủ nhà cung cấp chờ UC-02; trang chủ nhân viên chờ UC-04. Hai trang này đã được kiểm ở test backend và Vitest (`homePath`, `primaryRole`). Liên kết "Đăng ký" ở cuối thẻ dẫn tới `/register` (UC-01).
