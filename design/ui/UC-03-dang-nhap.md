@@ -66,9 +66,9 @@ Trang đăng nhập (giống nhau ở hai cỡ màn hình, chỉ khác độ r�
 +--------------------------------------+
 ```
 
-- Thẻ (Card) rộng tối đa 384 px, căn giữa theo cả hai chiều; trên điện thoại 375 px thẻ chiếm hết bề ngang trừ lề 24 px mỗi bên.
-- Thông báo sau đăng xuất hoặc hết phiên: chữ màu nhạt (`text-muted-foreground`) ở đầu thẻ.
-- Lỗi của từng ô: dưới ô, màu `destructive`, ô có viền đỏ. Lỗi từ backend: dưới biểu mẫu, màu `destructive`, `role="alert"`.
+- Nền đen toàn trang (trang công khai, `he-thong-giao-dien.md` mục 5); thẻ trắng rộng tối đa 384 px, căn giữa theo cả hai chiều; trên điện thoại 375 px thẻ chiếm hết bề ngang trừ lề 16 px mỗi bên. Nút "Đăng nhập" màu đen rộng hết thẻ.
+- Thông báo sau đăng xuất hoặc hết phiên: ô nền xanh nhạt `bg-status-info-bg`, chữ `text-status-info` ở đầu thẻ.
+- Lỗi của từng ô: dưới ô, màu `destructive`, ô có viền đỏ. Lỗi từ backend: ô nền đỏ nhạt dưới biểu mẫu, chữ `destructive`, `role="alert"`.
 
 Trang sau đăng nhập:
 
@@ -79,7 +79,7 @@ Trang sau đăng nhập:
 | Tiêu đề trang chủ theo vai trò                               |
 ```
 
-- Thanh đầu trang: họ tên đậm, tên tổ chức màu nhạt, nút "Đăng xuất" dạng viền ở bên phải. Trên điện thoại giữ một hàng; tên dài thì xuống dòng trong phần bên trái.
+- Thanh đầu trang đen trong mờ: biểu tượng ứng dụng (ô vàng), tên ứng dụng, họ tên, tên tổ chức màu xám, nút "Đăng xuất" dạng nhạt chữ trắng ở bên phải. Dưới 640 px chỉ còn biểu tượng và nút "Đăng xuất".
 
 ## 4. Trạng thái
 

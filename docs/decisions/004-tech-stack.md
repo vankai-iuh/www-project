@@ -73,7 +73,7 @@ Package theo module nghiệp vụ: `account`, `supplier`, `contract`, `menu`, `o
 | `vite`, `react`, `react-dom`, `typescript` | Khung dự án và build | Cách khởi tạo được shadcn/ui hướng dẫn; build nhanh, ít cấu hình |
 | `tailwindcss` | CSS tiện ích | shadcn/ui viết bằng Tailwind |
 | shadcn/ui (thêm component bằng CLI `shadcn`), kèm `@radix-ui/*`, `class-variance-authority`, `clsx`, `tailwind-merge` | Bộ component: Button, Dialog, Table, Form, Select, Calendar, Tabs… | Component được chép vào `src/components/ui` nên sửa được theo yêu cầu; Radix lo khả năng truy cập bằng bàn phím và trình đọc màn hình |
-| `lucide-react` | Biểu tượng trong giao diện | Bộ biểu tượng mặc định của shadcn/ui. Quy tắc không dùng icon chỉ áp dụng cho tài liệu |
+| `@phosphor-icons/react` | Biểu tượng trong giao diện | Bộ Phosphor (phosphoricons.com), shadcn/ui hỗ trợ qua `"iconLibrary": "phosphor"`. Thay `lucide-react` ngày 19/11/2026 theo yêu cầu của Mai Văn Khai (`design/ui/he-thong-giao-dien.md` mục 3a). Quy tắc không dùng icon chỉ áp dụng cho tài liệu |
 | `react-router` | Định tuyến, chia trang theo vai trò | Năm tác nhân, mỗi tác nhân một nhóm trang; chặn trang khi chưa đăng nhập |
 | `@tanstack/react-query` | Gọi API, cache, tải lại, trạng thái chờ và lỗi | Phần lớn dữ liệu nằm ở server; khi gặp lỗi 409 do xung đột phiên bản (NFR-14) thì tải lại dữ liệu và báo người dùng |
 | `openapi-typescript`, `openapi-fetch` | Sinh kiểu TypeScript từ OpenAPI của backend và gọi API có kiểu | Đổi DTO ở backend thì frontend báo lỗi lúc build, không đợi tới lúc chạy. Middleware của `openapi-fetch` gắn access token vào mỗi yêu cầu, gặp 401 thì chờ lượt làm mới chung (mục "Làm mới token đồng thời") rồi gửi lại một lần |

@@ -44,6 +44,7 @@ Trang thử: `http://localhost:5173/login`, đăng nhập bằng `app.admin.emai
 ## Kết quả chạy thử (19/11/2026)
 
 - Backend: biên dịch, Flyway chạy V1 đến V3, Hibernate `validate` không lỗi; `./mvnw test` 22/22 đạt; `./mvnw package` tạo jar chạy được.
+- Danh mục Phường/Xã (19/11/2026): `V5__seed_wards.sql`, 3.321 Phường/Xã, 34 Tỉnh/Thành phố, sinh từ file Excel của nhóm; API danh mục chạy thử đạt.
 - UC-01 backend (19/11/2026): 33/33 test backend; migration V4; email qua hàng đợi `notification_outbox` (chưa kiểm gửi SMTP thật vì máy chưa có Mailpit, đã kiểm bằng `JavaMailSender` giả). Giao diện chờ xác nhận `design/ui/UC-01-dang-ky-doanh-nghiep.md`.
 - Playwright (19/11/2026): 12/12 (6 kịch bản x 2 cỡ màn hình); phát hiện và sửa trang đăng nhập thiếu tiêu đề `h1`.
 - UC-03 (19/11/2026): frontend 9/9 test; chạy thử qua proxy: đăng nhập, cookie HttpOnly đúng đường dẫn, làm mới, `/me`, đăng xuất rồi làm mới bị từ chối, sai mật khẩu nhận câu 4.1.
