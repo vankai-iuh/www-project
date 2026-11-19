@@ -3,6 +3,11 @@
 > Mỗi lần thay đổi tài liệu hoặc code thì thêm **một mục ở đầu file**. File này là "ảnh chụp" tiến độ theo thời gian; trạng thái hiện tại xem `docs/STATUS.md`.
 > Mẫu: `## YYYY-MM-DD HH:MM — <người> — <tóm tắt>` · Nội dung · Mã liên quan · File · Tiến độ.
 
+## 2026-11-19, Mai Văn Khai và Claude: khung điều hướng bốn vai trò (đợt 0)
+
+- Nội dung: `design/ui/khung-dieu-huong.md` (mới): menu theo vai trò chính với biểu tượng Phosphor, hàng tab trên máy tính, thanh tab dưới cùng kiểu iOS trên điện thoại (tối đa 5 ô, mục dư vào trang "Thêm"), nhãn ngắn cho thanh tab, trang giữ chỗ cho mọi đường dẫn. Mã: `navigation.ts` (menu bốn vai trò, `splitTabs`), `primaryRole` (Admin doanh nghiệp chỉ thấy menu Admin), `app-layout.tsx`, `more-page.tsx`, `RequireRole` không truyền vai trò cho `/account`, router đủ đường dẫn của menu. Ảnh chụp phát hiện nhãn "Xác minh nhà cung cấp" làm lệch thanh tab, thêm nhãn ngắn. Kiểm tra: tsc, lint, Vitest 16/16, Playwright 17/17 (thêm `e2e/navigation.spec.ts`).
+- File: `design/ui/khung-dieu-huong.md` (mới), `development/frontend/src/app/` (router.tsx, routes/{app-layout,more-page,navigation,role-home-page,require-role}.tsx/.ts, routes/navigation.test.ts), `src/lib/auth/session.ts`, `e2e/navigation.spec.ts`, `e2e/responsive.spec.ts`, `docs/progress.md`
+
 ## 2026-11-19, Mai Văn Khai: xác nhận sitemap và ma trận phân quyền
 
 - Nội dung: xác nhận mục 7 của `design/ui/sitemap-va-phan-quyen.md` (danh sách màn hình, thứ tự 11 đợt, menu theo vai trò và thanh tab dưới cùng trên điện thoại).
