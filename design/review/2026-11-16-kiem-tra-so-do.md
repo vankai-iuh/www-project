@@ -42,7 +42,7 @@ Chi tiết các mục chưa đạt:
 | Mục | Kết quả | Chi tiết |
 |---|---|---|
 | CK-01 | Đạt | 42 class đều có trong glossary |
-| CK-02 | Đạt | 150 thuộc tính và 63 quan hệ có nguồn |
+| CK-02 | Đạt | 154 thuộc tính và 63 quan hệ có nguồn |
 | CK-03 | Đạt | hai đầu của 63 association có multiplicity |
 | CK-04 | Đạt | thoi đặc ở đầu tổng thể, multiplicity đầu tổng thể là 1 ở 24 composition |
 | CK-05 | Đạt | literal trạng thái khớp scenario và uc-specs; CompanyRole, SupplierRole, BillingCycle, PaymentMethodType là mã đề xuất (tiếng Anh của giá trị trong đặc tả) |
@@ -56,13 +56,13 @@ Chi tiết các mục chưa đạt:
 | CK-13 | Đạt | 1 Association Class, không có class nối rỗng |
 | Style | Đạt | nền trắng, viền và chữ đen trong XML; 5 sơ đồ PNG |
 
-## 3. ERD (4 sơ đồ, 43 bảng)
+## 3. ERD (4 sơ đồ, 45 bảng)
 
 | Mục | Kết quả | Chi tiết |
 |---|---|---|
 | EK-01 | Đạt | 38 bảng thực thể đều có class trong glossary |
 | EK-02 | Đạt | mọi cột có nguồn (thuộc tính class hoặc quan hệ) |
-| EK-03 | Đạt | mỗi bảng có khóa chính; 69 khóa ngoại trỏ tới bảng có thật |
+| EK-03 | Đạt | mỗi bảng có khóa chính; 71 khóa ngoại trỏ tới bảng có thật |
 | EK-04 | Đạt | 4 quan hệ nhiều nhiều đã tách bảng nối: supplier_ward, dish_dish_category, portion_item, meal_registration_dish |
 | EK-05 | Kiểm tay | ràng buộc ER-29 (unique, check) chưa vẽ; ghi trong schema.sql khi chốt |
 | EK-06 | Đạt | literal trạng thái khớp scenario và uc-specs; CompanyRole, SupplierRole, BillingCycle, PaymentMethodType là mã đề xuất (tiếng Anh của giá trị trong đặc tả) |

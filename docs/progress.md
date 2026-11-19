@@ -3,6 +3,13 @@
 > Mỗi lần thay đổi tài liệu hoặc code thì thêm **một mục ở đầu file**. File này là "ảnh chụp" tiến độ theo thời gian; trạng thái hiện tại xem `docs/STATUS.md`.
 > Mẫu: `## YYYY-MM-DD HH:MM — <người> — <tóm tắt>` · Nội dung · Mã liên quan · File · Tiến độ.
 
+## 2026-11-19, Mai Văn Khai và Claude: UC-01 backend và thiết kế giao diện
+
+- Nội dung: nhánh `khai/UC-01-dang-ky-doanh-nghiep`. Chốt Q-89 (mật khẩu 8 đến 72 ký tự có chữ và số), Q-90 (số điện thoại 10 chữ số), thêm BR-01.11; danh mục Phường/Xã chờ file của Mai Văn Khai. Mô hình: `TECH_TABLES` thêm `account_token`, `pending_registration`; `NotificationOutbox` thêm 4 thuộc tính; sinh lại Class, ERD (45 bảng), kiểm tra đạt. Backend: migration V4, entity, `RegistrationService` (đăng ký, kích hoạt, gửi lại link, hủy quá 7 ngày), API danh mục, `EmailService` và `OutboxSender` (0.6 phần email), `RegistrationCleanupJob`, tiện ích `SecureTokens` dùng chung với UC-03; 33/33 test; chạy thử trên cơ sở dữ liệu thật. `design/ui/UC-01-dang-ky-doanh-nghiep.md` chờ xác nhận, có 3 điểm cần chốt; chưa viết mã giao diện theo quy tắc 3.1. Ghi 410 và 4 endpoint vào `design/api.md`.
+- Mã: UC-01, BR-01.1 đến BR-01.11, Q-60, Q-75, Q-89, Q-90, NFR-06, NFR-13, DS-02, DS-03
+- File: `analysis/scenario.md`, `analysis/uc/uc-specs.md`, `analysis/use-cases.md`, `design/tools/domain_model.py`, `design/class/*`, `design/vp/class.*`, `design/database/*`, `design/api.md`, `design/ui/UC-01-dang-ky-doanh-nghiep.md` (mới), `design/ui/README.md`, `development/backend/...`, `development/frontend/src/lib/api/schema.d.ts`, `development/README.md`, `docs/dev-guides/uc-01-dang-ky-doanh-nghiep.md`, `docs/progress.md`
+- Tiến độ: 89/90 câu hỏi đã chốt
+
 ## 2026-11-19, Mai Văn Khai và Claude: thiết kế giao diện UC-03, Playwright cho End-to-End và Responsive
 
 - Nội dung: `design/ui/UC-03-dang-nhap.md` (mới, viết theo đặc tả và mã tham khảo, chờ xác nhận): các trang và vai trò, luồng chính, luồng thay thế, câu thông báo của năm ngoại lệ, bố cục hai cỡ màn hình, trạng thái. Thêm Playwright 1.65.1 (Chromium) vào frontend tham khảo theo quyết định của Mai Văn Khai: `playwright.config.ts` (hai project 1280 x 800 và 375 x 812, tự khởi động backend và Vite), `e2e/login.spec.ts`, `e2e/responsive.spec.ts`; 12/12 đạt. Kiểm thử phát hiện trang đăng nhập không có tiêu đề (CardTitle là `div`), đã sửa thành `h1`. Ghi Playwright vào ADR-004, `thu-vien.md` Bước 9.6 (lệnh cài, cấu hình, các lỗi đã gặp), quy tắc mục 4 (hiện trạng End-to-End, Responsive), `development/README.md`.

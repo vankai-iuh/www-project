@@ -19,9 +19,14 @@ import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExcep
 @RestControllerAdvice
 public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
 
+    /** Câu chung khi có trường sai (UC-01 ngoại lệ 4.1); câu của từng trường nằm trong thuộc tính errors. */
+    static final String INVALID_FIELDS = "Vui lòng kiểm tra lại các trường được đánh dấu.";
+
     @ExceptionHandler(BusinessException.class)
     ProblemDetail business(BusinessException e) {
-        return ProblemDetail.forStatusAndDetail(e.getStatus(), e.getMessage());
+        ProblemDetail body = ProblemDetail.forStatusAndDetail(e.getStatus(), e.getMessage());
+        e.getProperties().forEach(body::setProperty);
+        return body;
     }
 
     /** Hai người sửa cùng lúc (NFR-14): người sau nhận 409 và tải lại dữ liệu. */
@@ -47,7 +52,7 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
             HttpHeaders headers, HttpStatusCode status, WebRequest request) {
         Map<String, String> errors = new LinkedHashMap<>();
         e.getBindingResult().getFieldErrors().forEach(f -> errors.putIfAbsent(f.getField(), f.getDefaultMessage()));
-        ProblemDetail body = ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, "Dữ liệu không hợp lệ.");
+        ProblemDetail body = ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, INVALID_FIELDS);
         body.setProperty("errors", errors);
         return ResponseEntity.badRequest().body(body);
     }

@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="vi">
+<body style="font-family: Arial, sans-serif; line-height: 1.5;">
+<p>Xin chào <span th:text="${fullName}">Nguyễn Thị Lan</span>,</p>
+<p>Bạn đã đăng ký tài khoản doanh nghiệp <strong th:text="${companyName}">Công ty An Phát</strong>
+  trên nền tảng suất ăn doanh nghiệp.</p>
+<p>Bấm vào link dưới đây để kích hoạt tài khoản. Link có hiệu lực trong 24 giờ.</p>
+<p><a th:href="${link}" th:text="${link}">link kích hoạt</a></p>
+<p>Nếu bạn không đăng ký, vui lòng bỏ qua email này.</p>
+</body>
+</html>

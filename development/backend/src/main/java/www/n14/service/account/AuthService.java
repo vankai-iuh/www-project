@@ -1,15 +1,9 @@
 package www.n14.service.account;
 
 import jakarta.annotation.PostConstruct;
-import java.nio.charset.StandardCharsets;
-import java.security.MessageDigest;
-import java.security.NoSuchAlgorithmException;
-import java.security.SecureRandom;
 import java.time.Clock;
 import java.time.Duration;
 import java.time.Instant;
-import java.util.Base64;
-import java.util.HexFormat;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -23,6 +17,7 @@ import www.n14.exception.BusinessException;
 import www.n14.repository.account.RefreshTokenRepository;
 import www.n14.repository.account.UserAccountRepository;
 import www.n14.security.JwtService;
+import www.n14.security.SecureTokens;
 
 /** UC-03 Đăng nhập, làm mới token, đăng xuất (hướng dẫn 0.4, uc-03). */
 @Service
@@ -38,7 +33,6 @@ public class AuthService {
 
     private static final int MAX_FAILED = 5;                          // BR-03.5
     private static final Duration LOCK_DURATION = Duration.ofMinutes(15);
-    private static final SecureRandom RANDOM = new SecureRandom();
 
     private final UserAccountRepository accounts;
     private final RefreshTokenRepository refreshTokens;
@@ -91,7 +85,7 @@ public class AuthService {
     public Tokens refresh(String rawRefreshToken) {
         Instant now = Instant.now(clock);
         RefreshToken token = rawRefreshToken == null ? null
-                : refreshTokens.findByTokenHash(hash(rawRefreshToken)).orElse(null);
+                : refreshTokens.findByTokenHash(SecureTokens.sha256(rawRefreshToken)).orElse(null);
         boolean usable = token != null
                 && token.getRevokedAt() == null
                 && token.getExpiresAt().isAfter(now)
@@ -109,26 +103,16 @@ public class AuthService {
         if (rawRefreshToken == null) {
             return;
         }
-        refreshTokens.findByTokenHash(hash(rawRefreshToken))
+        refreshTokens.findByTokenHash(SecureTokens.sha256(rawRefreshToken))
                 .filter(t -> t.getRevokedAt() == null)
                 .ifPresent(t -> t.setRevokedAt(Instant.now(clock)));
     }
 
     private Tokens issue(UserAccount account, Instant now) {
-        byte[] bytes = new byte[32];
-        RANDOM.nextBytes(bytes);
-        String raw = Base64.getUrlEncoder().withoutPadding().encodeToString(bytes);
-        refreshTokens.save(new RefreshToken(hash(raw), account, now, now.plus(Duration.ofHours(jwt.refreshMaxHours()))));
+        String raw = SecureTokens.newToken();
+        refreshTokens.save(new RefreshToken(SecureTokens.sha256(raw), account, now,
+                now.plus(Duration.ofHours(jwt.refreshMaxHours()))));
         return new Tokens(jwtService.issueAccessToken(account.getId()), raw);
-    }
-
-    static String hash(String raw) {
-        try {
-            byte[] digest = MessageDigest.getInstance("SHA-256").digest(raw.getBytes(StandardCharsets.UTF_8));
-            return HexFormat.of().formatHex(digest);
-        } catch (NoSuchAlgorithmException e) {
-            throw new IllegalStateException(e);
-        }
     }
 
     /** Băm BCrypt của một chuỗi ngẫu nhiên, chỉ dùng để so khi email không tồn tại. */
@@ -136,6 +120,6 @@ public class AuthService {
 
     @PostConstruct
     void initDummyHash() {
-        dummyHash = passwordEncoder.encode(Long.toString(RANDOM.nextLong()));
+        dummyHash = passwordEncoder.encode(SecureTokens.newToken());
     }
 }

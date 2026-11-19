@@ -99,6 +99,20 @@ Mỗi ngày (khuôn 0.7): bản đăng ký `PENDING` tạo quá 7 ngày thì chu
 | Hai bản đăng ký cùng mã (tạo trước khi có ràng buộc chờ, hoặc qua thời gian) kích hoạt lần lượt | Bản sau nhận câu 7.2 |
 | Bản đăng ký quá 7 ngày | Bị hủy; mã và email đăng ký lại được |
 
+## Ghi chú khi dựng bản tham khảo (19/11/2026)
+
+Backend UC-01 đã làm trong `development/` (nhánh `khai/UC-01-dang-ky-doanh-nghiep`); giao diện chờ xác nhận `design/ui/UC-01-dang-ky-doanh-nghiep.md`.
+
+- Mô hình: `TECH_TABLES` thêm `account_token`, `pending_registration`; `NotificationOutbox` thêm `subject`, `body`, `lastError`, `dedupeKey`. Migration `V4__registration_and_outbox.sql` thêm cả chỉ mục `ux_company_tax_code_active` (doanh nghiệp không `DISABLED`) và `ux_pending_registration_tax_code` (một bản đăng ký chờ cho mỗi mã số thuế).
+- Quyết định: mật khẩu 8 đến 72 ký tự có chữ và số (Q-89); số điện thoại 10 chữ số bắt đầu bằng 0 (Q-90); ngoại lệ 7.1 trả 410 (`design/api.md`); câu chung của mọi lỗi kiểm dữ liệu là câu 4.1.
+- Chuẩn hóa mã số thuế và số điện thoại trong constructor của `record` `CompanyRegistrationRequest`, nên `@Pattern` kiểm trên giá trị đã chuẩn hóa.
+- Email (0.6, phần tối thiểu): `EmailService.enqueue` (bắt buộc trong giao dịch, dựng HTML bằng Thymeleaf lúc ghi, chống trùng bằng `dedupe_key`), `scheduler/OutboxSender` gửi ngoài giao dịch, thử tối đa 5 lần. Chưa làm thông báo trong hệ thống (chuông, cách B của 0.6) vì UC-01 chỉ cần email.
+- `activate` dùng `noRollbackFor = BusinessException.class` để việc hủy bản đăng ký ở ngoại lệ 7.2 được ghi. Trường hợp hai bản đăng ký cùng mã kích hoạt đúng cùng lúc trả câu 409 chung (ghi `shortcut` trong mã).
+- Hủy bản đăng ký quá 7 ngày: `scheduler/RegistrationCleanupJob` lúc 00:30, xóa bản đăng ký, token, email trong hàng đợi và tài khoản chờ.
+- Tiện ích dùng chung `security/SecureTokens` (token ngẫu nhiên, SHA-256), `AuthService` của UC-03 dùng lại.
+- Kiểm thử: `RegistrationTests` 11 trường hợp (mục 6 ở trên, gửi email thành công và thử lại khi lỗi với `JavaMailSender` giả, danh mục công khai); toàn bộ backend 33/33.
+- Chưa có: dữ liệu danh mục Phường/Xã (chờ file của nhóm), giao diện, kiểm thử Playwright.
+
 ## 7. Tài liệu liên quan
 
 - `docs/dev-guides/0-2-co-so-du-lieu.md` (bước 2, 3), `0-6-thong-bao-email.md`, `0-7-tac-vu-theo-lich.md`

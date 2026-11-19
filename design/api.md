@@ -15,6 +15,7 @@
 | 403 | Không đúng vai trò, hoặc truy cập dữ liệu của tenant khác (NFR-10) |
 | 404 | Không có đối tượng |
 | 409 | Xung đột phiên bản hoặc trạng thái đã đổi (NFR-14), vi phạm ràng buộc duy nhất (NFR-07) |
+| 410 | Link trong email không còn hiệu lực: hết hạn, đã dùng, hoặc đã có link mới (UC-01 ngoại lệ 7.1; chốt 19/11/2026) |
 | 429 | Đăng nhập khi tài khoản đang bị khóa 15 phút vì sai mật khẩu 5 lần liên tiếp (UC-03 ngoại lệ 4.4, BR-03.5; chốt 19/11/2026) |
 
 ## Endpoint
@@ -24,4 +25,8 @@
 | POST | `/api/account/auth/login` | UC-03 | Khách | Đăng nhập; trả access token, đặt cookie refresh token. Lỗi: 401 (4.1), 403 (4.2, 4.3, 4.5), 429 (4.4) |
 | POST | `/api/account/auth/refresh` | UC-03 | Có cookie | Xoay vòng refresh token, trả access token mới; 401 khi đã thu hồi, hết hạn, quá 30 phút không dùng (5b) |
 | POST | `/api/account/auth/logout` | UC-03 | Có cookie | Thu hồi refresh token, xóa cookie, 204 (5a) |
+| POST | `/api/public/registrations/company` | UC-01 | Khách | Đăng ký doanh nghiệp; 201 trả câu bước 5 và `registrationId`. Lỗi: 400 (4.1, có `errors` theo trường), 409 (4.2, 4.3, 4.4 có `registrationId`) |
+| POST | `/api/public/registrations/activate` | UC-01 | Khách | Kích hoạt bằng token trong link; 200 câu bước 7. Lỗi: 410 (7.1, có `registrationId` khi bản đăng ký còn chờ), 409 (7.2) |
+| POST | `/api/public/registrations/{id}/resend` | UC-01 | Khách | Gửi lại link tới email đã khai, link cũ hết hiệu lực (6a); 204 |
+| GET | `/api/public/provinces`, `/api/public/wards?province=` | UC-01 | Khách | Danh mục Tỉnh/Thành phố và Phường/Xã (BR-01.2) |
 | GET | `/api/account/me` | UC-03 | Đã đăng nhập | Id, email, họ tên, vai trò, tên tổ chức; frontend chọn trang chủ theo vai trò |

@@ -164,7 +164,9 @@ CLASSES = {
         ("voidReason", "Text", "BR-22.11")], "glossary Thanh toán"),
     "NotificationOutbox": ("payment", [
         ("eventType", "String", "NFR-13"), ("recipientEmail", "String", "NFR-13"), ("attempts", "Integer", "NFR-13"),
-        ("sentAt", "DateTime", "NFR-13")], "glossary Hàng đợi thông báo"),
+        ("sentAt", "DateTime", "NFR-13"), ("subject", "String", "0.6 bước 4: tiêu đề email đã dựng"),
+        ("body", "Text", "0.6 bước 4: nội dung HTML đã dựng từ mẫu"), ("lastError", "Text", "0.6 bước 5: lỗi gửi gần nhất"),
+        ("dedupeKey", "String", "NFR-13: khóa chống gửi trùng")], "glossary Hàng đợi thông báo"),
 }
 
 # Quan hệ: (từ, tới, loại, multiplicity đầu "từ", multiplicity đầu "tới", nguồn)
@@ -311,6 +313,19 @@ TECH_TABLES = {
         ("last_used_at", "timestamptz", True, "NFR-01: hết phiên sau 30 phút không thao tác"),
         ("revoked_at", "timestamptz", False, "BR-42.4, Q-64: thu hồi khi đăng xuất, khóa tài khoản hoặc doanh nghiệp")],
         "ADR-004 xác thực bằng JWT"),
+    "account_token": ("user_account", [
+        ("token_hash", "varchar(64)", True, "BR-01.7: chỉ lưu bản băm của token trong link"),
+        ("purpose", "varchar(30)", True, "0.2: ACTIVATION, SET_PASSWORD, RESET_PASSWORD"),
+        ("expires_at", "timestamptz", True, "BR-01.7: link kích hoạt hiệu lực 24 giờ"),
+        ("used_at", "timestamptz", False, "UC-01 ngoại lệ 7.1: link dùng một lần; gửi lại thì link cũ hết hiệu lực")],
+        "0.2, UC-01, UC-04, UC-41 token trong link gửi qua email"),
+    "pending_registration": ("user_account", [
+        ("organization_type", "varchar(30)", True, "BR-01.1: mã số thuế duy nhất theo loại tổ chức"),
+        ("tax_code", "varchar(20)", True, "BR-01.1, BR-01.8: mã số thuế chuẩn hóa, kiểm trùng khi chờ kích hoạt"),
+        ("form_data", "jsonb", True, "BR-01.10: thông tin công ty đã khai, chưa tạo doanh nghiệp (BR-01.8)"),
+        ("status", "varchar(30)", True, "BR-01.8: PENDING, ACTIVATED, CANCELLED"),
+        ("created_at", "timestamptz", True, "BR-01.8: tự hủy sau 7 ngày")],
+        "BR-01.8, Q-60 bản đăng ký chờ kích hoạt"),
 }
 ERD_INHERITANCE = {"UserAccount": "single_table", "Organization": "concrete"}
 
