@@ -12,7 +12,7 @@ import org.springframework.security.oauth2.jwt.JwtEncoder;
 import org.springframework.security.oauth2.jwt.JwtEncoderParameters;
 import org.springframework.stereotype.Service;
 
-/** Cấp access token hạn ngắn (ADR-004). Refresh token lưu ở server, làm ở UC-03. */
+/** Cấp access token hạn ngắn (ADR-004). Token chỉ mang id tài khoản; vai trò đọc lại từ cơ sở dữ liệu. */
 @Service
 @RequiredArgsConstructor
 public class JwtService {
@@ -23,11 +23,10 @@ public class JwtService {
     @Value("${app.jwt.access-token-minutes}")
     private long accessTokenMinutes;
 
-    public String issueAccessToken(long accountId, String accountType) {
+    public String issueAccessToken(long accountId) {
         Instant now = Instant.now(clock);
         JwtClaimsSet claims = JwtClaimsSet.builder()
                 .subject(Long.toString(accountId))
-                .claim("account_type", accountType)
                 .issuedAt(now)
                 .expiresAt(now.plus(Duration.ofMinutes(accessTokenMinutes)))
                 .build();

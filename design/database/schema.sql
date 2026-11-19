@@ -71,6 +71,8 @@ CREATE TABLE user_account (
   full_name VARCHAR(255),
   phone VARCHAR(255),
   status VARCHAR(30),
+  failed_login_count INTEGER,
+  locked_until TIMESTAMPTZ,
   role VARCHAR(30),
   employee_id BIGINT,
   supplier_id BIGINT,

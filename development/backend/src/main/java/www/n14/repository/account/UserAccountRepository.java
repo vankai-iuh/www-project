@@ -1,0 +1,32 @@
+package www.n14.repository.account;
+
+import java.time.Instant;
+import java.util.Optional;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Modifying;
+import org.springframework.data.jpa.repository.Query;
+import www.n14.entity.account.UserAccount;
+
+public interface UserAccountRepository extends JpaRepository<UserAccount, Long> {
+
+    /** lower(email) khớp chỉ mục ux_user_account_email (V3). */
+    @Query("select u from UserAccount u where lower(u.email) = lower(:email)")
+    Optional<UserAccount> findByEmail(String email);
+
+    boolean existsByEmailIgnoreCase(String email);
+
+    @Query("select count(u) > 0 from PlatformAdminAccount u")
+    boolean existsPlatformAdmin();
+
+    /** Tăng trực tiếp trong SQL để hai lần sai cùng lúc không đếm thiếu; khóa dòng tới hết giao dịch. */
+    @Modifying(flushAutomatically = true, clearAutomatically = true)
+    @Query("update UserAccount u set u.failedLoginCount = u.failedLoginCount + 1 where u.id = :id")
+    void incrementFailedLogins(Long id);
+
+    @Query("select u.failedLoginCount from UserAccount u where u.id = :id")
+    int failedLoginCount(Long id);
+
+    @Modifying(flushAutomatically = true, clearAutomatically = true)
+    @Query("update UserAccount u set u.failedLoginCount = 0, u.lockedUntil = :until where u.id = :id")
+    void resetFailedLogins(Long id, Instant until);
+}

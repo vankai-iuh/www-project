@@ -2,57 +2,40 @@ package www.n14;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
-import static org.springframework.security.test.web.servlet.setup.SecurityMockMvcConfigurers.springSecurity;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.MediaType;
-import org.springframework.jdbc.core.JdbcTemplate;
-import org.springframework.test.context.ActiveProfiles;
-import org.springframework.test.web.servlet.MockMvc;
-import org.springframework.test.web.servlet.setup.MockMvcBuilders;
-import org.springframework.web.context.WebApplicationContext;
 import www.n14.entity.menu.MealType;
+import org.springframework.beans.factory.annotation.Autowired;
 import www.n14.repository.menu.MealTypeRepository;
-import www.n14.security.JwtService;
+import www.n14.support.IntegrationTest;
 
 /** Kiểm các bước 0.3 đến 0.5: JWT, phân quyền theo đường dẫn, ProblemDetail, OpenAPI. Chạy trên PostgreSQL thật (profile test). */
-@SpringBootTest
-@ActiveProfiles("test")
-class ApiFoundationTests {
+class ApiFoundationTests extends IntegrationTest {
 
     private static final String VALID_BODY = """
             {"name":"Trưa","defaultOpenTime":"14:00:00","defaultCloseTime":"09:00:00","defaultDeliveryTime":"11:15:00"}
             """;
 
-    @Autowired WebApplicationContext context;
-    @Autowired JwtService jwtService;
     @Autowired MealTypeRepository mealTypes;
-    @Autowired JdbcTemplate jdbc;
 
-    MockMvc mvc;
+    private String adminToken;
 
-    @BeforeEach
-    void setUp() {
-        mvc = MockMvcBuilders.webAppContextSetup(context).apply(springSecurity()).build();
-        mealTypes.deleteAll();
+    /** Một tài khoản quản trị cho mỗi test (dữ liệu được dọn trước mỗi test). */
+    private String admin() {
+        if (adminToken == null) {
+            adminToken = bearer(platformAdmin("admin@ecatering.local"));
+        }
+        return adminToken;
     }
 
-    @AfterEach
-    void tearDown() {
-        mealTypes.deleteAll();
-    }
-
-    private String bearer(String accountType) {
-        return "Bearer " + jwtService.issueAccessToken(7L, accountType);
+    private String companyAdmin() {
+        return bearer(companyAccount("lan@anphat.vn", "COMPANY_ADMIN", "ACTIVE", "ACTIVE"));
     }
 
     @Test
@@ -62,28 +45,30 @@ class ApiFoundationTests {
 
     @Test
     void validTokenIdentifiesCurrentUser() throws Exception {
-        mvc.perform(get("/api/account/me").header("Authorization", bearer("SUPPLIER_ADMIN")))
+        long id = supplierAccount("tam@phucloc.vn");
+        mvc.perform(get("/api/account/me").header("Authorization", bearer(id)))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.accountId").value(7))
-                .andExpect(jsonPath("$.accountType").value("SUPPLIER_ADMIN"));
+                .andExpect(jsonPath("$.id").value(id))
+                .andExpect(jsonPath("$.roles[0]").value("SUPPLIER_ADMIN"))
+                .andExpect(jsonPath("$.organizationName").value("Phúc Lộc"));
     }
 
     @Test
     void tamperedTokenReturns401() throws Exception {
-        mvc.perform(get("/api/account/me").header("Authorization", bearer("SUPPLIER_ADMIN") + "x"))
+        mvc.perform(get("/api/account/me").header("Authorization", bearer(supplierAccount("tam@phucloc.vn")) + "x"))
                 .andExpect(status().isUnauthorized());
     }
 
     @Test
     void adminApiRejectsOtherRoles() throws Exception {
-        mvc.perform(post("/api/admin/meal-types").header("Authorization", bearer("COMPANY_ADMIN"))
+        mvc.perform(post("/api/admin/meal-types").header("Authorization", companyAdmin())
                         .contentType(MediaType.APPLICATION_JSON).content(VALID_BODY))
                 .andExpect(status().isForbidden());
     }
 
     @Test
     void adminCreatesMealTypeAndPublicListShowsIt() throws Exception {
-        mvc.perform(post("/api/admin/meal-types").header("Authorization", bearer("PLATFORM_ADMIN"))
+        mvc.perform(post("/api/admin/meal-types").header("Authorization", admin())
                         .contentType(MediaType.APPLICATION_JSON).content(VALID_BODY))
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.name").value("Trưa"));
@@ -94,7 +79,7 @@ class ApiFoundationTests {
 
     @Test
     void missingFieldReturnsProblemDetailWithMessageFromSpec() throws Exception {
-        mvc.perform(post("/api/admin/meal-types").header("Authorization", bearer("PLATFORM_ADMIN"))
+        mvc.perform(post("/api/admin/meal-types").header("Authorization", admin())
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("{\"name\":\" \",\"defaultOpenTime\":\"14:00:00\",\"defaultCloseTime\":\"09:00:00\",\"defaultDeliveryTime\":\"11:15:00\"}"))
                 .andExpect(status().isBadRequest())
@@ -104,7 +89,7 @@ class ApiFoundationTests {
     @Test
     void duplicateNameReturnsBusinessError() throws Exception {
         for (int expected : new int[] {201, 409}) {
-            mvc.perform(post("/api/admin/meal-types").header("Authorization", bearer("PLATFORM_ADMIN"))
+            mvc.perform(post("/api/admin/meal-types").header("Authorization", admin())
                             .contentType(MediaType.APPLICATION_JSON).content(VALID_BODY))
                     .andExpect(status().is(expected));
         }
@@ -113,7 +98,7 @@ class ApiFoundationTests {
     /** Giờ lưu trong bảng đúng như người dùng nhập; đọc giá trị thô bằng SQL vì ứng dụng tự đọc lại thì lệch hai chiều triệt tiêu nhau. */
     @Test
     void timeColumnsStoreExactLocalTime() throws Exception {
-        mvc.perform(post("/api/admin/meal-types").header("Authorization", bearer("PLATFORM_ADMIN"))
+        mvc.perform(post("/api/admin/meal-types").header("Authorization", admin())
                         .contentType(MediaType.APPLICATION_JSON).content(VALID_BODY))
                 .andExpect(status().isCreated());
         String stored = jdbc.queryForObject(

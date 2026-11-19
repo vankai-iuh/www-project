@@ -42,7 +42,7 @@ Chi tiết các mục chưa đạt:
 | Mục | Kết quả | Chi tiết |
 |---|---|---|
 | CK-01 | Đạt | 42 class đều có trong glossary |
-| CK-02 | Đạt | 148 thuộc tính và 63 quan hệ có nguồn |
+| CK-02 | Đạt | 150 thuộc tính và 63 quan hệ có nguồn |
 | CK-03 | Đạt | hai đầu của 63 association có multiplicity |
 | CK-04 | Đạt | thoi đặc ở đầu tổng thể, multiplicity đầu tổng thể là 1 ở 24 composition |
 | CK-05 | Đạt | literal trạng thái khớp scenario và uc-specs; CompanyRole, SupplierRole, BillingCycle, PaymentMethodType là mã đề xuất (tiếng Anh của giá trị trong đặc tả) |

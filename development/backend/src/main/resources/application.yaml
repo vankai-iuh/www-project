@@ -34,3 +34,5 @@ app:
   jwt:
     access-token-minutes: 15
     refresh-idle-minutes: 30
+    refresh-max-hours: 12
+    cookie-secure: false

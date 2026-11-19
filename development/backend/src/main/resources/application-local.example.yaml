@@ -9,6 +9,9 @@ spring:
     port: 1025
 
 app:
+  admin:
+    email: admin@ecatering.local
+    password: change-me-admin-password
   jwt:
     secret: change-me-to-a-random-string-of-at-least-32-chars
   mail:
