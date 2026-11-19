@@ -112,7 +112,8 @@ Backend UC-01 đã làm trong `development/` (nhánh `khai/UC-01-dang-ky-doanh-n
 - Tiện ích dùng chung `security/SecureTokens` (token ngẫu nhiên, SHA-256), `AuthService` của UC-03 dùng lại.
 - Kiểm thử: `RegistrationTests` 11 trường hợp (mục 6 ở trên, gửi email thành công và thử lại khi lỗi với `JavaMailSender` giả, danh mục công khai); toàn bộ backend 33/33.
 - Danh mục Phường/Xã: `V5__seed_wards.sql` sinh bằng `python3 design/database/tools/gen_ward_seed.py <file .sql>` từ `design/database/data/vietnam-sap-nhap-phuong-xa.xlsx` (bảng đối chiếu cũ sang mới từ 1/7/2025; lấy cột Tỉnh/TP mới, Phường/Xã mới, Mã phường/xã mới): 3.321 Phường/Xã, 34 Tỉnh/Thành phố; `ward.id` là mã của nhà nước. Chạy với `--stats` để kiểm dữ liệu trước khi sinh. Danh mục đổi thì sinh migration mới, không sửa V5.
-- Chưa có: giao diện, kiểm thử Playwright.
+- Giao diện (đợt 1, theo `design/ui/UC-01-dang-ky-doanh-nghiep.md`): `/register`, `/register/company`, `/activate`; `features/account/api/registration.ts` (danh mục, đăng ký, kích hoạt, gửi lại link), `company-registration-form.tsx` (zod chuẩn hóa mã số thuế, số điện thoại như backend; lỗi theo trường từ `errors` của ProblemDetail; câu 4.3 dưới ô Email; câu 4.2, 4.4 dưới biểu mẫu, 4.4 có nút gửi lại), `activate-page.tsx` (gọi kích hoạt đúng một lần dù StrictMode, chuyển `/login` kèm câu bước 7). `ApiError` trong `lib/api/client.ts` giữ `errors`, `registrationId`.
+- Kiểm thử: Vitest 3 trường hợp biểu mẫu; Playwright `e2e/register-company.spec.ts` 4 kịch bản ở hai cỡ màn hình (đăng ký, kích hoạt, đăng nhập; 4.4; 4.3; 7.1), link kích hoạt đọc từ `notification_outbox` qua `e2e/db.ts` (đặt `E2E_DATABASE_URL`).
 
 ## 7. Tài liệu liên quan
 
