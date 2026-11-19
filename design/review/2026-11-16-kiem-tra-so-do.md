@@ -37,35 +37,35 @@ Chi tiết các mục chưa đạt:
 
 - Không có.
 
-## 2. Class Diagram (4 sơ đồ, 41 class, 61 quan hệ)
+## 2. Class Diagram (4 sơ đồ, 42 class, 63 quan hệ)
 
 | Mục | Kết quả | Chi tiết |
 |---|---|---|
-| CK-01 | Đạt | 41 class đều có trong glossary |
-| CK-02 | Đạt | 144 thuộc tính và 61 quan hệ có nguồn |
-| CK-03 | Đạt | hai đầu của 61 association có multiplicity |
-| CK-04 | Đạt | thoi đặc ở đầu tổng thể, multiplicity đầu tổng thể là 1 ở 23 composition |
-| CK-05 | Đạt | literal trạng thái khớp scenario và uc-specs; CompanyRole, SupplierRole, BillingCycle, PaymentMethod là mã đề xuất (tiếng Anh của giá trị trong đặc tả) |
+| CK-01 | Đạt | 42 class đều có trong glossary |
+| CK-02 | Đạt | 148 thuộc tính và 63 quan hệ có nguồn |
+| CK-03 | Đạt | hai đầu của 63 association có multiplicity |
+| CK-04 | Đạt | thoi đặc ở đầu tổng thể, multiplicity đầu tổng thể là 1 ở 24 composition |
+| CK-05 | Đạt | literal trạng thái khớp scenario và uc-specs; CompanyRole, SupplierRole, BillingCycle, PaymentMethodType là mã đề xuất (tiếng Anh của giá trị trong đặc tả) |
 | CK-06 | Đạt | không có class giai đoạn 2 |
 | CK-07 | Đạt | mọi thuộc tính private, hiển thị tên : kiểu; chưa có phương thức (góc nhìn conceptual) |
 | CK-08 | Đạt | class khớp tên bảng ERD (snake_case); chưa có Sequence Diagram để đối chiếu lifeline |
 | CK-09 | Kiểm tay | file mô tả design/class-diagram.md cần rà KT-01 đến KT-07 bằng tay |
 | CK-10 | Đạt | không đường nào cắt class, không đoạn trùng, nhãn ngoài khung và không đè đường khác |
 | CK-11 | Đạt | 5 quan hệ kế thừa, 2 class trừu tượng |
-| CK-12 | Đạt | 38 association có tên tiếng Anh, composition không đặt tên |
+| CK-12 | Đạt | 39 association có tên tiếng Anh, composition không đặt tên |
 | CK-13 | Đạt | 1 Association Class, không có class nối rỗng |
 | Style | Đạt | nền trắng, viền và chữ đen trong XML; 5 sơ đồ PNG |
 
-## 3. ERD (4 sơ đồ, 42 bảng)
+## 3. ERD (4 sơ đồ, 43 bảng)
 
 | Mục | Kết quả | Chi tiết |
 |---|---|---|
-| EK-01 | Đạt | 37 bảng thực thể đều có class trong glossary |
+| EK-01 | Đạt | 38 bảng thực thể đều có class trong glossary |
 | EK-02 | Đạt | mọi cột có nguồn (thuộc tính class hoặc quan hệ) |
-| EK-03 | Đạt | mỗi bảng có khóa chính; 67 khóa ngoại trỏ tới bảng có thật |
+| EK-03 | Đạt | mỗi bảng có khóa chính; 69 khóa ngoại trỏ tới bảng có thật |
 | EK-04 | Đạt | 4 quan hệ nhiều nhiều đã tách bảng nối: supplier_ward, dish_dish_category, portion_item, meal_registration_dish |
 | EK-05 | Kiểm tay | ràng buộc ER-29 (unique, check) chưa vẽ; ghi trong schema.sql khi chốt |
-| EK-06 | Đạt | literal trạng thái khớp scenario và uc-specs; CompanyRole, SupplierRole, BillingCycle, PaymentMethod là mã đề xuất (tiếng Anh của giá trị trong đặc tả) |
+| EK-06 | Đạt | literal trạng thái khớp scenario và uc-specs; CompanyRole, SupplierRole, BillingCycle, PaymentMethodType là mã đề xuất (tiếng Anh của giá trị trong đặc tả) |
 | EK-07 | Đạt | không có bảng giai đoạn 2 |
 | EK-08 | Đạt | tên bảng là tên class viết snake_case, trừ TABLE_NAMES trong domain_model.py (Order: meal_order) |
 | EK-09 | Đạt | kiểu PostgreSQL; không có tên bảng trùng từ khóa dành riêng |

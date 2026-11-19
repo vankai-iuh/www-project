@@ -62,7 +62,7 @@ Vẽ lại: `python3 design/activity/tools/gen_vp_activity.py UC-37`.
 |---|---|---|
 | 3a.1 | NCC chọn một phiếu `DELIVERED` đã quá 2 giờ kể từ giờ giao thực tế mà doanh nghiệp chưa xác nhận, và bấm "Đánh dấu hoàn thành". | Không vẽ |
 | 3a.2 | Hệ thống chuyển đơn sang `COMPLETED` với số suất chấp nhận bằng số giao (BR-37.5), và thông báo cho Admin doanh nghiệp: "Đơn <loại bữa> <ngày phục vụ> đã được đánh dấu hoàn thành." Kết thúc use case. | Không vẽ |
-| 6a.1 | Nếu hợp đồng dùng chu kỳ Ngày, sau khi doanh nghiệp xác nhận nhận hàng, phiếu giao nhận hiển thị "Chờ doanh nghiệp thanh toán trước khi bàn giao" cho tới khi NCC ghi nhận đã thu (BR-37.7, UC-22). Kết thúc use case. | Không vẽ |
+| 6a.1 | Nếu hợp đồng dùng chu kỳ Ngày, sau khi doanh nghiệp xác nhận nhận hàng, phiếu giao nhận hiển thị "Chờ doanh nghiệp thanh toán trước khi bàn giao" cho tới khi doanh nghiệp tạo phiếu thanh toán và NCC xác nhận đã thu (BR-37.7, UC-22). Kết thúc use case. | Không vẽ |
 | 3a.2.1 | Nếu chưa đủ 2 giờ kể từ giờ giao thực tế. Hệ thống thông báo: "Chỉ được đánh dấu hoàn thành sau <giờ giao thực tế + 2 giờ>." và kết thúc use case. | Không vẽ |
 
 ## 5. Câu hỏi còn mở
