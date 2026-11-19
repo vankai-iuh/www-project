@@ -36,7 +36,7 @@ cp backend/src/test/resources/application-test.example.yaml backend/src/test/res
 | Chạy frontend | `npm run dev` (http://localhost:5173, `/api` chuyển sang backend) |
 | Sinh kiểu API | `npm run gen:api` (backend phải đang chạy) |
 | Test, lint, build frontend | `npx vitest run`, `npm run lint`, `npm run build` |
-| End-to-End và Responsive | `npm run e2e` (Playwright; lần đầu chạy `npx playwright install chromium`; tự khởi động backend và Vite) |
+| End-to-End và Responsive | `npm run e2e` (Playwright; lần đầu chạy `npx playwright install chromium`; tự khởi động backend và Vite). Kịch bản UC-01 đọc link kích hoạt từ cơ sở dữ liệu bằng `psql`: đặt `E2E_DATABASE_URL` nếu không phải `postgresql://localhost:5432/mealplatform`, vd `E2E_DATABASE_URL=postgresql://<user>@localhost:5678/mealplatform npm run e2e`. Mỗi lần chạy thêm vài doanh nghiệp thử vào cơ sở dữ liệu chạy (mã số thuế bắt đầu bằng 09, email `e2e+…@example.test`) |
 | Chạy một origin như khi demo | Bước 17 của `docs/dev-guides/thu-vien.md` |
 
 Trang thử: `http://localhost:5173/login`, đăng nhập bằng `app.admin.email`, `app.admin.password` trong `application-local.yaml` (tài khoản quản trị tạo lúc khởi động), rồi vào `/admin/meal-types/new`; `http://localhost:5173/meal-types` xem không cần đăng nhập.
@@ -46,6 +46,7 @@ Trang thử: `http://localhost:5173/login`, đăng nhập bằng `app.admin.emai
 - Backend: biên dịch, Flyway chạy V1 đến V3, Hibernate `validate` không lỗi; `./mvnw test` 22/22 đạt; `./mvnw package` tạo jar chạy được.
 - Danh mục Phường/Xã (19/11/2026): `V5__seed_wards.sql`, 3.321 Phường/Xã, 34 Tỉnh/Thành phố, sinh từ file Excel của nhóm; API danh mục chạy thử đạt.
 - UC-01 backend (19/11/2026): 33/33 test backend; migration V4; email qua hàng đợi `notification_outbox` (chưa kiểm gửi SMTP thật vì máy chưa có Mailpit, đã kiểm bằng `JavaMailSender` giả). Giao diện chờ xác nhận `design/ui/UC-01-dang-ky-doanh-nghiep.md`.
+- UC-01 giao diện và khung điều hướng (19/11/2026): Vitest 19/19, Playwright 25 đạt, 1 bỏ qua có chủ đích (chỉ chạy ở điện thoại).
 - Playwright (19/11/2026): 12/12 (6 kịch bản x 2 cỡ màn hình); phát hiện và sửa trang đăng nhập thiếu tiêu đề `h1`.
 - UC-03 (19/11/2026): frontend 9/9 test; chạy thử qua proxy: đăng nhập, cookie HttpOnly đúng đường dẫn, làm mới, `/me`, đăng xuất rồi làm mới bị từ chối, sai mật khẩu nhận câu 4.1.
 - Sửa sau lần rà: bỏ `hibernate.jdbc.time_zone` (làm lệch giờ trong cột `TIME`); tạo lại cơ sở dữ liệu với locale ICU `vi` (locale `C` làm `lower()` bỏ qua chữ có dấu); thêm ràng buộc duy nhất và xử lý 409 cho vi phạm ràng buộc.

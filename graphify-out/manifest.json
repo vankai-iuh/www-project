@@ -552,9 +552,9 @@
     "semantic_hash": "c94242bd6a60c7e3d4041509446538c2"
   },
   "docs/progress.md": {
-    "mtime": 1795105539.133061,
-    "seen": 1795105543.272353,
-    "ast_hash": "55ffc0fbdb28a90a8637ad476775217a",
+    "mtime": 1795105779.2011876,
+    "seen": 1795105783.1189709,
+    "ast_hash": "2ef83054d14dc0420f1167eb51af4e2a",
     "semantic_hash": ""
   },
   "analysis/references/T\u00e0i li\u1ec7u k\u1ef9 thu\u1eadt thu th\u1eadp y\u00eau c\u1ea7u.pdf": {
@@ -1308,9 +1308,9 @@
     "semantic_hash": ""
   },
   "development/frontend/src/app/router.tsx": {
-    "mtime": 1795105041.3997889,
-    "seen": 1795105543.272206,
-    "ast_hash": "008dd52d4a8c4bda44dc63fea49f4a9c",
+    "mtime": 1795105622.5341575,
+    "seen": 1795105783.118825,
+    "ast_hash": "781c6a2d0e69fec50228f821c49feebb",
     "semantic_hash": ""
   },
   "development/frontend/src/app/routes/admin/meal-type-create-page.tsx": {
@@ -1680,9 +1680,9 @@
     "semantic_hash": ""
   },
   "development/frontend/src/app/routes/app-layout.tsx": {
-    "mtime": 1795105133.4250264,
-    "seen": 1795105543.272208,
-    "ast_hash": "9f02e901f71c0d807f76f384865376bc",
+    "mtime": 1795105719.0562177,
+    "seen": 1795105783.118827,
+    "ast_hash": "bd809d41bd8f750d3ab9dcbfff85f29d",
     "semantic_hash": ""
   },
   "development/frontend/src/app/routes/public/login-page.tsx": {
@@ -1692,15 +1692,15 @@
     "semantic_hash": ""
   },
   "development/frontend/src/app/routes/require-role.tsx": {
-    "mtime": 1795092942.0143306,
-    "seen": 1795093031.8035562,
-    "ast_hash": "1fc0160ca6193a0104f081ee4f55e97d",
+    "mtime": 1795105622.528789,
+    "seen": 1795105783.118832,
+    "ast_hash": "3b3285580ca8bbbfd1c0bd4b89ba69eb",
     "semantic_hash": ""
   },
   "development/frontend/src/app/routes/role-home-page.tsx": {
-    "mtime": 1795103835.4873772,
-    "seen": 1795105543.272212,
-    "ast_hash": "50d9b1d1751452ed40da54840cc92b6a",
+    "mtime": 1795105622.496348,
+    "seen": 1795105783.118832,
+    "ast_hash": "8e7604c8e986d8c1e5d1d1c78eb74649",
     "semantic_hash": ""
   },
   "development/frontend/src/app/routes/root-redirect.tsx": {
@@ -1734,9 +1734,9 @@
     "semantic_hash": ""
   },
   "development/frontend/src/lib/auth/session.ts": {
-    "mtime": 1795092919.9527326,
-    "seen": 1795093031.803575,
-    "ast_hash": "c609ab774ce8899103b18e7abacded86",
+    "mtime": 1795105590.1199734,
+    "seen": 1795105783.118853,
+    "ast_hash": "d063e1bafdd223df5faacff1b19d91e2",
     "semantic_hash": ""
   },
   "development/frontend/src/lib/auth/token.test.ts": {
@@ -1770,9 +1770,9 @@
     "semantic_hash": ""
   },
   "development/frontend/e2e/responsive.spec.ts": {
-    "mtime": 1795096367.1481178,
-    "seen": 1795098352.155722,
-    "ast_hash": "06d04ef8b6ac44a4ec41f5c16d3a6ad5",
+    "mtime": 1795105643.2211976,
+    "seen": 1795105783.1188202,
+    "ast_hash": "d799f9d85b71049024990ea32b997793",
     "semantic_hash": ""
   },
   "development/frontend/playwright.config.ts": {
@@ -1782,9 +1782,9 @@
     "semantic_hash": ""
   },
   "design/ui/README.md": {
-    "mtime": 1795105539.1324148,
-    "seen": 1795105543.272298,
-    "ast_hash": "35ec20a04bfdba7e6c8b0deeeeea3c52",
+    "mtime": 1795105779.2014227,
+    "seen": 1795105783.118916,
+    "ast_hash": "f65c0ca4a9b70d7a9cda83781889265a",
     "semantic_hash": ""
   },
   "design/ui/UC-03-dang-nhap.md": {
@@ -2016,9 +2016,9 @@
     "semantic_hash": ""
   },
   "development/frontend/src/app/routes/navigation.ts": {
-    "mtime": 1795105041.3691282,
-    "seen": 1795105543.272209,
-    "ast_hash": "5a01eb8c20e19e288ec1ce3400f58dfa",
+    "mtime": 1795105719.05611,
+    "seen": 1795105783.118829,
+    "ast_hash": "6d00e873f88ecc74553058b9f7bcb3e4",
     "semantic_hash": ""
   },
   "development/frontend/src/components/stat-tile.tsx": {
@@ -2091,6 +2091,30 @@
     "mtime": 1795103404.3924463,
     "seen": 1795105543.272397,
     "ast_hash": "a1273871ca51ac325b4c8ba5a2041b70",
+    "semantic_hash": ""
+  },
+  "development/frontend/e2e/navigation.spec.ts": {
+    "mtime": 1795105643.1972775,
+    "seen": 1795105783.118819,
+    "ast_hash": "5475e5c38fd34aad1b632851905b7c06",
+    "semantic_hash": ""
+  },
+  "development/frontend/src/app/routes/more-page.tsx": {
+    "mtime": 1795105622.4935422,
+    "seen": 1795105783.118828,
+    "ast_hash": "e5ab5b549ad76ad94084014cf39a2dbf",
+    "semantic_hash": ""
+  },
+  "development/frontend/src/app/routes/navigation.test.ts": {
+    "mtime": 1795105590.1270516,
+    "seen": 1795105783.118829,
+    "ast_hash": "92aa43972b1fd25e78b663e864d11523",
+    "semantic_hash": ""
+  },
+  "design/ui/khung-dieu-huong.md": {
+    "mtime": 1795105719.0564256,
+    "seen": 1795105783.1189198,
+    "ast_hash": "41ed985bff132102dd9be436726ee637",
     "semantic_hash": ""
   },
   "development/frontend/package-lock.json": {

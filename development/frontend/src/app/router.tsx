@@ -4,7 +4,10 @@ import MorePage from "./routes/more-page";
 import { RequireRole } from "./routes/require-role";
 import { RoleHomePage } from "./routes/role-home-page";
 import { RootRedirect } from "./routes/root-redirect";
+import ActivatePage from "./routes/public/activate-page";
 import LoginPage from "./routes/public/login-page";
+import RegisterCompanyPage from "./routes/public/register-company-page";
+import RegisterPage from "./routes/public/register-page";
 import MealTypesPage from "./routes/public/meal-types-page";
 import MealTypeCreatePage from "./routes/admin/meal-type-create-page";
 import AdminDashboardPage from "./routes/admin/dashboard-page";
@@ -21,6 +24,10 @@ export const router = createBrowserRouter([
   { path: "/", element: <RootRedirect /> },
   { path: "/login", element: <LoginPage /> },
   { path: "/forgot-password", element: <RoleHomePage title="Quên mật khẩu" note="Màn hình này sẽ có ở UC-41." /> },
+  { path: "/register", element: <RegisterPage /> },
+  { path: "/register/company", element: <RegisterCompanyPage /> },
+  { path: "/register/supplier", element: <RoleHomePage title="Đăng ký nhà cung cấp" note="Màn hình này sẽ có ở UC-02." /> },
+  { path: "/activate", element: <ActivatePage /> },
   { path: "/meal-types", element: <MealTypesPage /> },
   {
     element: <AppLayout />,

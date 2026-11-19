@@ -3,6 +3,12 @@
 > Mỗi lần thay đổi tài liệu hoặc code thì thêm **một mục ở đầu file**. File này là "ảnh chụp" tiến độ theo thời gian; trạng thái hiện tại xem `docs/STATUS.md`.
 > Mẫu: `## YYYY-MM-DD HH:MM — <người> — <tóm tắt>` · Nội dung · Mã liên quan · File · Tiến độ.
 
+## 2026-11-19, Mai Văn Khai và Claude: giao diện UC-01 (đợt 1)
+
+- Nội dung: theo `design/ui/UC-01-dang-ky-doanh-nghiep.md` đã xác nhận: trang chọn loại đăng ký, biểu mẫu đăng ký doanh nghiệp (hai nhóm, hai cột trên máy tính; chọn Tỉnh/Thành phố rồi Phường/Xã từ danh mục V5; zod chuẩn hóa mã số thuế, số điện thoại như backend; câu lỗi trùng backend), trang kích hoạt, liên kết "Đăng ký" ở trang đăng nhập, câu "Kích hoạt tài khoản thành công." ở trang đăng nhập. `ApiError` giữ `errors`, `registrationId`; `PublicShell` dùng chung cho trang công khai. Ảnh chụp phát hiện câu mật khẩu trống lệch backend, đã sửa. Kiểm tra: tsc, lint, Vitest 19/19, build, Playwright 25 đạt (thêm `e2e/register-company.spec.ts`, `e2e/db.ts` đọc link từ `notification_outbox`).
+- Mã: UC-01, BR-01.1, BR-01.2, BR-01.11, Q-89, Q-90
+- File: `development/frontend/src/` (lib/api/client.ts, lib/api/schema.d.ts, features/account/api/registration.ts, features/account/components/company-registration-form.tsx và test, app/routes/public/{public-shell,login-page,register-page,register-company-page,activate-page}.tsx, app/router.tsx), `development/frontend/e2e/{db.ts,register-company.spec.ts,responsive.spec.ts}`, `development/README.md`, `docs/dev-guides/uc-01-dang-ky-doanh-nghiep.md`, `analysis/use-cases.md`, `design/ui/sitemap-va-phan-quyen.md`, `design/ui/README.md`, `docs/progress.md`
+
 ## 2026-11-19, Mai Văn Khai và Claude: khung điều hướng bốn vai trò (đợt 0)
 
 - Nội dung: `design/ui/khung-dieu-huong.md` (mới): menu theo vai trò chính với biểu tượng Phosphor, hàng tab trên máy tính, thanh tab dưới cùng kiểu iOS trên điện thoại (tối đa 5 ô, mục dư vào trang "Thêm"), nhãn ngắn cho thanh tab, trang giữ chỗ cho mọi đường dẫn. Mã: `navigation.ts` (menu bốn vai trò, `splitTabs`), `primaryRole` (Admin doanh nghiệp chỉ thấy menu Admin), `app-layout.tsx`, `more-page.tsx`, `RequireRole` không truyền vai trò cho `/account`, router đủ đường dẫn của menu. Ảnh chụp phát hiện nhãn "Xác minh nhà cung cấp" làm lệch thanh tab, thêm nhãn ngắn. Kiểm tra: tsc, lint, Vitest 16/16, Playwright 17/17 (thêm `e2e/navigation.spec.ts`).

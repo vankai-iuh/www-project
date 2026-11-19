@@ -209,11 +209,16 @@ export interface components {
             phone: string;
             password: string;
         };
-        MessageResponse: {
+        RegistrationResponse: {
             message?: string;
+            /** Format: int64 */
+            registrationId?: number;
         };
         ActivationRequest: {
             token: string;
+        };
+        MessageResponse: {
+            message?: string;
         };
         MealTypeRequest: {
             name: string;
@@ -304,7 +309,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "*/*": components["schemas"]["MessageResponse"];
+                    "*/*": components["schemas"]["RegistrationResponse"];
                 };
             };
         };
