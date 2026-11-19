@@ -3,6 +3,26 @@
 > Mỗi lần thay đổi tài liệu hoặc code thì thêm **một mục ở đầu file**. File này là "ảnh chụp" tiến độ theo thời gian; trạng thái hiện tại xem `docs/STATUS.md`.
 > Mẫu: `## YYYY-MM-DD HH:MM — <người> — <tóm tắt>` · Nội dung · Mã liên quan · File · Tiến độ.
 
+## 2026-11-19, Mai Văn Khai và Claude: cập nhật trạng thái sau mỗi tính năng
+
+- Nội dung: `/orchestrate` thêm mục 0: Orchestrator là nơi duy nhất ghi `docs/STATUS.md` (bắt đầu UC, từng mốc phát triển, gộp, kiểm tra, sửa, bị chặn, nghiệm thu) và `docs/progress.md`; hai agent lập trình mở đầu báo cáo bằng dòng "Trạng thái". `STATUS.md` cập nhật theo thực tế: Thiết kế và Develop "Đang làm", thêm dòng bản tham khảo `development/`.
+- File: `.claude/skills/orchestrate/SKILL.md`, `.claude/agents/{backend-developer,frontend-developer}.md`, `docs/STATUS.md`, `docs/progress.md`
+
+## 2026-11-19, Mai Văn Khai và Claude: model và effort cho bốn agent
+
+- Nội dung: thêm `model`, `effort` vào frontmatter: backend-developer opus, high; frontend-developer sonnet, medium; qa-reviewer opus, high; security-reviewer opus, xhigh. Sửa `qa-reviewer.md` có dòng trống trước `---` làm frontmatter không được đọc. Xóa `database-reviewer.md` (file rỗng, ngoài năm vai trò).
+- File: `.claude/agents/{backend-developer,frontend-developer,qa-reviewer,security-reviewer}.md`, `.claude/agents/database-reviewer.md` (xóa), `docs/progress.md`
+
+## 2026-11-19, Mai Văn Khai và Claude: hướng dẫn tự code từng bước sau mỗi UC
+
+- Nội dung: theo yêu cầu có tài liệu để tự code lại, hai agent lập trình thêm "Nhật ký từng bước" vào báo cáo (Mục đích, File, Làm, Vì sao, Kiểm tra); Orchestrator khi nghiệm thu viết lại mục 5 và mục 6 của `docs/dev-guides/uc-xx-*.md` theo mã đã dựng, tự kiểm mỗi file thay đổi có trong một bước. Khung bước ghi ở `docs/dev-guides/README.md` mục 5.
+- File: `.claude/agents/{backend-developer,frontend-developer}.md`, `.claude/skills/orchestrate/SKILL.md`, `docs/dev-guides/README.md`, `docs/progress.md`
+
+## 2026-11-19, Mai Văn Khai và Claude: năm vai trò phát triển bằng agent
+
+- Nội dung: để đẩy nhanh phát triển, thêm bốn agent trong `.claude/agents/`: `backend-developer`, `frontend-developer` (viết mã, chạy test của phần mình, không commit, không chạy E2E), `qa-reviewer` (bản của Mai Văn Khai, thêm mục ngữ cảnh dự án; người duy nhất chạy test khi kiểm tra), `security-reviewer` (chỉ đọc: xác thực, phân quyền, tách dữ liệu tổ chức, IDOR, lộ dữ liệu). Vai trò Orchestrator là skill `/orchestrate UC-xx` chạy ở phiên chính, vì subagent không gọi được subagent khác: chuẩn bị và chốt hợp đồng API, giao backend và frontend song song, gộp và sinh kiểu API, giao QA và Security song song, tối đa hai vòng sửa, nghiệm thu theo `quy-tac-phat-trien.md` mục 4.
+- File: `.claude/agents/{backend-developer,frontend-developer,qa-reviewer,security-reviewer}.md`, `.claude/skills/orchestrate/SKILL.md` (mới), `CLAUDE.md`, `docs/progress.md`
+
 ## 2026-11-19, Claude: cập nhật thiết kế giao diện sau đợt 0 và đợt 1
 
 - Nội dung: `admin-dashboard.md` trỏ menu quản trị sang khung điều hướng chung, bỏ ghi chú "chốt khi làm đợt 0"; `UC-03-dang-nhap.md` thêm liên kết "Đăng ký" vào bố cục, ghi kịch bản E2E đăng nhập của Admin doanh nghiệp qua UC-01.

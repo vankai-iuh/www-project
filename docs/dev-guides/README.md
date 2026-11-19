@@ -6,7 +6,7 @@
 > 2. **Tổng quan:** mục này nằm ở đâu trong hệ thống, vì sao cần, liên quan tới phần nào khác.
 > 3. **Các vấn đề cần giải quyết:** từng vấn đề kèm giải thích vì sao nó khó hoặc dễ sai.
 > 4. **Cách tiếp cận:** giải pháp cho từng vấn đề và lý do chọn.
-> 5. **Các bước thực hiện:** làm gì, ở file nào, theo thứ tự nào, kèm giải thích.
+> 5. **Các bước thực hiện:** làm gì, ở file nào, theo thứ tự nào, kèm giải thích. Sau khi dựng xong một UC (skill `/orchestrate`), mục này được viết lại theo mã đã dựng để thành viên tự code lại; mỗi bước gồm: Mục đích (một câu), File (đường dẫn tạo mới hoặc sửa), Làm (các ý theo thứ tự, đoạn mã then chốt ngắn), Vì sao (lựa chọn và bẫy đã gặp), Kiểm tra (lệnh chạy sau bước và kết quả mong đợi).
 > 6. **Kiểm thử và điều kiện hoàn thành.**
 > 7. **Tài liệu liên quan trong repo.**
 >
