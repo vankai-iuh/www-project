@@ -1,6 +1,6 @@
 # Dự án tham khảo (development)
 
-Bản dựng thử theo `docs/dev-guides/thu-vien.md`, Bước 0 đến Bước 9 và Bước 17, để kiểm tra hướng dẫn chạy được thật và để đối chiếu khi tự triển khai trong repo mã nguồn `enterprise-catering-platform` (ADR-007). Mã ở đây là khung nền tảng của giai đoạn 0 kèm một module mẫu (loại bữa), chưa có use case nào.
+Bản dựng thử theo `docs/dev-guides/thu-vien.md`, Bước 0 đến Bước 9 và Bước 17, để kiểm tra hướng dẫn chạy được thật và để đối chiếu khi tự triển khai trong repo mã nguồn `enterprise-catering-platform` (ADR-007). Mã ở đây là khung nền tảng của giai đoạn 0, một module mẫu (loại bữa) và UC-03 Đăng nhập (ghi chú ở cuối `docs/dev-guides/uc-03-dang-nhap.md`).
 
 ## Có gì
 
@@ -12,8 +12,9 @@ Bản dựng thử theo `docs/dev-guides/thu-vien.md`, Bước 0 đến Bước 
 | `backend/.../exception/` | `BusinessException`, `GlobalExceptionHandler` (ProblemDetail, lỗi kiểm dữ liệu có `errors`, 409) | Bước 3 |
 | `backend/.../security/` | `JwtService` (cấp access token), `CurrentUser` | Bước 4, 5 |
 | `backend/.../{controller,service,repository,entity,dto}/menu/` | Module mẫu loại bữa theo MVC nhiều tầng | Bước 3, ADR-007 |
+| `backend/.../{controller,service,repository,entity,dto}/account/`, `security/CurrentUserConverter`, `config/AdminBootstrap`, `V3__login_lockout.sql` | UC-03: đăng nhập, làm mới, đăng xuất, khóa 15 phút, kiểm trạng thái tài khoản và tổ chức ở mỗi yêu cầu, tài khoản quản trị đầu tiên | 0.4, 0.5, UC-03 |
 | `backend/.../controller/SpaController` | Trả `index.html` cho route của React khi chạy một origin | Bước 17 |
-| `backend/src/test/` | 11 test trên PostgreSQL thật: khởi động, 401, token hợp lệ, token bị sửa, 403, tạo và xem, ProblemDetail, lỗi trùng, cơ sở dữ liệu chặn trùng tên không phân biệt hoa thường, giờ lưu đúng trong bảng, OpenAPI | Bước 2 đến 4 |
+| `backend/src/test/` | `AuthTests` 11 test cho UC-03; `support/IntegrationTest` (dọn dữ liệu, tạo tài khoản bằng SQL, đồng hồ tua được); cùng 11 test trên PostgreSQL thật: khởi động, 401, token hợp lệ, token bị sửa, 403, tạo và xem, ProblemDetail, lỗi trùng, cơ sở dữ liệu chặn trùng tên không phân biệt hoa thường, giờ lưu đúng trong bảng, OpenAPI | Bước 2 đến 4 |
 | `frontend/` | Vite, React 19, TypeScript ~6.0, Tailwind 4, shadcn/ui (radix, nova), React Router, TanStack Query, openapi-fetch, react-hook-form, zod, Vitest, ESLint với `import-x` | Bước 1.2, 9 |
 | `frontend/src/` | `app/` (router, provider, route theo vai trò), `features/menu/` (api, components), `lib/api` (client, `schema.d.ts` sinh tự động), `lib/auth`, `lib/format`, `testing/setup.ts` | Bước 9, ADR-007 |
 
@@ -36,11 +37,12 @@ cp backend/src/test/resources/application-test.example.yaml backend/src/test/res
 | Test, lint, build frontend | `npx vitest run`, `npm run lint`, `npm run build` |
 | Chạy một origin như khi demo | Bước 17 của `docs/dev-guides/thu-vien.md` |
 
-Trang thử: `http://localhost:5173/meal-types` (danh sách), `http://localhost:5173/admin/meal-types/new` (biểu mẫu; gửi được khi có token của quản trị nền tảng, chưa có trang đăng nhập).
+Trang thử: `http://localhost:5173/login`, đăng nhập bằng `app.admin.email`, `app.admin.password` trong `application-local.yaml` (tài khoản quản trị tạo lúc khởi động), rồi vào `/admin/meal-types/new`; `http://localhost:5173/meal-types` xem không cần đăng nhập.
 
 ## Kết quả chạy thử (19/11/2026)
 
-- Backend: biên dịch, Flyway chạy V1, V2, Hibernate `validate` không lỗi; `./mvnw test` 11/11 đạt; `./mvnw package` tạo jar chạy được.
+- Backend: biên dịch, Flyway chạy V1 đến V3, Hibernate `validate` không lỗi; `./mvnw test` 22/22 đạt; `./mvnw package` tạo jar chạy được.
+- UC-03 (19/11/2026): frontend 9/9 test; chạy thử qua proxy: đăng nhập, cookie HttpOnly đúng đường dẫn, làm mới, `/me`, đăng xuất rồi làm mới bị từ chối, sai mật khẩu nhận câu 4.1.
 - Sửa sau lần rà: bỏ `hibernate.jdbc.time_zone` (làm lệch giờ trong cột `TIME`); tạo lại cơ sở dữ liệu với locale ICU `vi` (locale `C` làm `lower()` bỏ qua chữ có dấu); thêm ràng buộc duy nhất và xử lý 409 cho vi phạm ràng buộc.
 - Frontend: `tsc -b`, `npm run lint`, `npx vitest run` (3/3), `npm run build` đều đạt; proxy `/api` tới backend hoạt động; quy tắc chặn import chéo bắt đúng hai trường hợp thử.
 - Một origin: `/`, `/meal-types`, `/admin/meal-types/new` trả `index.html`; `/api/public/meal-types` trả JSON; `/swagger-ui.html` hoạt động.

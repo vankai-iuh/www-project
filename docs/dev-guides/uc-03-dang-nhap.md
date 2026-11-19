@@ -89,6 +89,19 @@ Trả: id tài khoản, họ tên, email, loại tài khoản, vai trò, tên t�
 
 Điều kiện hoàn thành: các trường hợp trên đạt; bốn vai trò vào đúng trang chủ; quy trình chung ở mục 1.2 của kế hoạch.
 
+## Ghi chú khi dựng bản tham khảo (19/11/2026)
+
+Đã làm UC-03 trong dự án tham khảo `development/` (nhánh `khai/UC-03-dang-nhap`), đối chiếu khi tự triển khai:
+
+- Quyết định: ngoại lệ 4.4 trả 429 (ghi ở `design/api.md`); giá trị cột `account_type` là `COMPANY`, `SUPPLIER`, `PLATFORM_ADMIN`; token chỉ mang `sub`, vai trò và tổ chức đọc lại từ cơ sở dữ liệu ở mỗi yêu cầu (`security/CurrentUserConverter`, `service/account/AccountService.loadActiveUser`).
+- Migration `V3__login_lockout.sql`: hai cột khóa đăng nhập, chỉ mục duy nhất `lower(email)`, chỉ mục duy nhất `refresh_token.token_hash`.
+- `AuthService.login` dùng `@Transactional(noRollbackFor = BusinessException.class)` để lần sai mật khẩu vẫn được ghi khi ném lỗi; tăng bộ đếm bằng câu `UPDATE` trực tiếp. Email không tồn tại vẫn chạy một lần so BCrypt để thời gian phản hồi như khi có tài khoản (BR-03.6).
+- Làm mới token khóa dòng `refresh_token` (`@Lock(PESSIMISTIC_WRITE)`), nên hai yêu cầu làm mới cùng lúc với cùng token thì yêu cầu sau bị từ chối.
+- Tài khoản quản trị đầu tiên tạo lúc khởi động từ `app.admin.email`, `app.admin.password` (`config/AdminBootstrap`).
+- Frontend: `lib/auth/token.ts` (làm mới một lần cho cả tab, `navigator.locks` giữa các tab), `lib/api/client.ts` (`authFetch`: gặp 401 thì làm mới rồi gửi lại, thất bại thì báo hết phiên), `lib/auth/auth-provider.tsx` (khôi phục phiên khi tải lại trang bằng cookie), `app/routes/require-role.tsx` (chặn trang theo vai trò).
+- Kiểm thử: `AuthTests` 11 trường hợp ở mục 6 của hướng dẫn này và của 0.4 (đồng hồ tua được `support/MutableClock`); frontend 6 test cho token, gửi lại, hết phiên, trang chủ theo vai trò, biểu mẫu.
+- Chưa làm: `mustUpdateProfile` của `/me` (cần UC-01), dọn token cũ theo lịch (0.4 bước 7, cần 0.7), trang quên mật khẩu (UC-41).
+
 ## 7. Tài liệu liên quan
 
 - `docs/dev-guides/0-4-xac-thuc-phan-quyen.md`, `0-9-khung-frontend.md`

@@ -48,7 +48,8 @@ CLASSES = {
     # Tài khoản đăng nhập (UC-03) dùng chung; mỗi loại tác nhân là một lớp con (ADR-006, actors.md).
     "UserAccount": ("account", [
         ("email", "String", "BR-04.1, Q-45"), ("passwordHash", "String", "UC-01, UC-41"), ("fullName", "String", "Q-73"),
-        ("phone", "String", "Q-73"), ("status", "AccountStatus", "G-01")],
+        ("phone", "String", "Q-73"), ("status", "AccountStatus", "G-01"),
+        ("failedLoginCount", "Integer", "BR-03.5, G-03"), ("lockedUntil", "DateTime", "BR-03.5, G-03")],
         "glossary Hồ sơ nhân viên và tài khoản"),
     "CompanyUserAccount": ("account", [("role", "CompanyRole", "ADR-006, actors.md")],
                            "actors.md Admin doanh nghiệp, Nhân viên doanh nghiệp"),

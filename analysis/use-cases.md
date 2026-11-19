@@ -43,7 +43,7 @@ Trong các UC giai đoạn 1, một số phần phụ cũng chuyển giai đoạ
 |---|---|---|---|---|---|---|---|---|---|
 | UC-01 | Đăng ký tài khoản doanh nghiệp | Guest | account | M | Must | 1 | Đã chốt | Chưa làm | Chưa làm |
 | UC-02 | Đăng ký tài khoản nhà cung cấp | Guest | account | S | Must | 1 | Đã chốt | Chưa làm | Chưa làm |
-| UC-03 | Đăng nhập | Tất cả (trừ Guest) | account | S | Must | 1 | Đã chốt | Chưa làm | Chưa làm |
+| UC-03 | Đăng nhập | Tất cả (trừ Guest) | account | S | Must | 1 | Đã chốt | Chưa làm | Bản tham khảo (`development/`, 19/11/2026) |
 | UC-04 | Quản lý nhân viên doanh nghiệp | Doanh nghiệp | account | L | Must | 1 | Đã chốt | Chưa làm | Chưa làm |
 | UC-05 | Quản lý tài khoản nhân viên NCC (Quản lý / Bếp / Giao hàng) | NCC | account | S | — | 2 | — | — | — |
 | UC-06 | Xác minh tài khoản nhà cung cấp | Quản trị nền tảng | account | S | Must | 1 | Đã chốt | Chưa làm | Chưa làm |

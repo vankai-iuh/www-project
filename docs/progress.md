@@ -3,6 +3,12 @@
 > Mỗi lần thay đổi tài liệu hoặc code thì thêm **một mục ở đầu file**. File này là "ảnh chụp" tiến độ theo thời gian; trạng thái hiện tại xem `docs/STATUS.md`.
 > Mẫu: `## YYYY-MM-DD HH:MM — <người> — <tóm tắt>` · Nội dung · Mã liên quan · File · Tiến độ.
 
+## 2026-11-19, Mai Văn Khai và Claude: UC-03 Đăng nhập trong dự án tham khảo
+
+- Nội dung: nhánh `khai/UC-03-dang-nhap`. Mô hình: `UserAccount` thêm `failedLoginCount`, `lockedUntil` (BR-03.5, G-03), sinh lại Class, ERD, kiểm tra đạt. Backend: migration V3, entity tài khoản kế thừa SINGLE_TABLE (`COMPANY`, `SUPPLIER`, `PLATFORM_ADMIN`), `AuthService` (đăng nhập, khóa 15 phút, xoay vòng refresh token, đăng xuất), `CurrentUserConverter` đọc vai trò và trạng thái từ cơ sở dữ liệu mỗi yêu cầu, `AdminBootstrap`; 22/22 test. Frontend: `authFetch` làm mới một lần rồi gửi lại, `AuthProvider` khôi phục phiên, trang đăng nhập, chặn trang theo vai trò, bố cục có nút Đăng xuất; 9/9 test; chạy thử đầu cuối qua proxy đạt. Ghi 429 cho ngoại lệ 4.4 và bốn endpoint vào `design/api.md`.
+- Mã: UC-03, BR-03.1 đến BR-03.10, NFR-01, NFR-10, ADR-004, DS-02, DS-03, DS-04
+- File: `design/tools/domain_model.py`, `design/class/*`, `design/vp/class.*`, `design/database/*`, `design/api.md`, `development/backend/...`, `development/frontend/...`, `development/README.md`, `docs/dev-guides/uc-03-dang-nhap.md`, `analysis/use-cases.md`, `docs/progress.md`
+
 ## 2026-11-19, Mai Văn Khai và Claude: sửa theo lần rà ponytail-review dự án development (mục 1, 2)
 
 - Nội dung: (1) bỏ `hibernate.jdbc.time_zone: UTC` (cột `TIME` lưu 14:00 thành 06:00, đã kiểm bằng psql), thêm test đọc giá trị thô bằng `JdbcTemplate`. (2) Migration `V2__meal_type_unique_name.sql` (chỉ mục duy nhất `lower(name)`), `GlobalExceptionHandler` trả 409 cho `DataIntegrityViolationException`, test cơ sở dữ liệu chặn trùng. Khi chạy test phát hiện locale `C` làm `lower('TRƯA')` ra `trƯa`: tạo lại `mealplatform`, `mealplatform_test` với locale ICU `vi`. Backend 11/11 test đạt. Sửa `thu-vien.md` (Bước 0 lệnh `createdb`, Bước 2, Bước 3) và `development/README.md`.
