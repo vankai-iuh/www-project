@@ -1,0 +1,86 @@
+---
+name: orchestrate
+description: Điều phối phát triển một UC bằng các agent backend-developer, frontend-developer, qa-reviewer, security-reviewer - chia việc, giao hợp đồng API, gộp, cho kiểm tra độc lập, nghiệm thu. Dùng khi người dùng gõ /orchestrate UC-xx, hoặc nói "điều phối", "giao cho các agent làm UC-xx".
+---
+
+Phiên chính đóng vai Orchestrator: chia việc, giao việc, gộp kết quả, nghiệm thu. Orchestrator không tự viết mã tính năng; chỉ sửa nhỏ khi gộp (vd chạy `npm run gen:api`) và cập nhật tài liệu. Subagent không gọi được subagent khác, nên mọi lần gọi agent đều từ phiên chính.
+
+Thư mục mã mặc định là `development/` (dự án tham khảo). Người dùng nói làm ở repo `enterprise-catering-platform` thì đổi đường dẫn trong mọi bản giao việc.
+
+## 0. Trạng thái và tiến độ (chỉ Orchestrator ghi)
+
+Agent con không sửa `docs/STATUS.md`, `docs/progress.md` (chạy song song sẽ ghi đè nhau); chúng báo trạng thái trong báo cáo, Orchestrator ghi lại. Cập nhật tại các mốc:
+
+| Mốc | Ghi gì |
+|---|---|
+| Bắt đầu UC | `docs/STATUS.md` mục "Đang làm": thêm dòng `UC-xx <tên>`, người (`git config user.name`) và agent, nhánh, Ghi chú "Chuẩn bị". Bảng giai đoạn: "3. Develop" thành "Đang làm" nếu chưa |
+| Giao phát triển, gộp, giao kiểm tra, sửa vòng n | Sửa cột Ghi chú của dòng đó: mốc hiện tại, agent đang chạy, kết quả mốc trước (vd "Kiểm tra: QA FAIL 2 lỗi, Security PASS; đang sửa vòng 1") |
+| Bị chặn hoặc chờ người dùng (thiết kế chưa xác nhận, lỗi sau hai vòng) | Ghi Chú "Chờ ...", lý do, việc người dùng cần làm |
+| Nghiệm thu xong | Chuyển dòng sang "Đã xong" kèm ngày và kết quả kiểm thử; cập nhật dòng "Cập nhật lần cuối"; làm các việc ở mục 7 (hướng dẫn, `use-cases.md`, sitemap, `progress.md`) |
+
+Giữ `STATUS.md` dưới 80 dòng: gộp hoặc bỏ dòng "Đã xong" cũ khi cần, lịch sử chi tiết nằm trong `progress.md`.
+
+## 1. Chuẩn bị (Orchestrator tự làm)
+
+1. Đọc phần của UC trong `analysis/uc/uc-specs.md` (grep `UC-xx`), `docs/dev-guides/uc-xx-*.md`, dòng của UC trong `design/ui/sitemap-va-phan-quyen.md`. Tìm mã liên quan bằng `graphify query` trước khi grep.
+2. Kiểm bản thiết kế giao diện `design/ui/UC-xx-*.md`:
+   - Chưa có: viết theo `quy-tac-phat-trien.md` mục 3.1 (mẫu `design/ui/UC-01-dang-ky-doanh-nghiep.md`), rồi dừng và hỏi người dùng xác nhận. Trong lúc chờ có thể giao phần backend (bước 3) nếu hợp đồng API không phụ thuộc giao diện.
+   - Đã có nhưng chưa ghi "Đã xác nhận": hỏi người dùng xác nhận trước khi giao frontend.
+3. Chốt hợp đồng API (đối chiếu `design/api.md`): mỗi endpoint gồm phương thức, đường dẫn, vai trò được gọi, request, response, từng mã lỗi kèm câu thông báo đúng đặc tả. Thay đổi schema thì ghi bảng và cột. Đây là phần chung duy nhất giữa hai agent lập trình, phải đủ để làm song song không cần hỏi nhau.
+4. Kiểm nhánh git hiện tại theo quy ước `<tên>/<UC-xx>-mo-ta-ngan`; chưa đúng thì đề xuất tạo nhánh với người dùng.
+
+## 2. Bản giao việc (task brief)
+
+Mỗi lần gọi agent gửi một bản giao việc tự đủ, vì agent bắt đầu không có ngữ cảnh của phiên:
+
+```
+UC: UC-xx <tên>. Thư mục mã: development/<backend|frontend>.
+Phạm vi: <các bước, luồng, ngoại lệ thuộc phần việc này; phần nào KHÔNG làm>.
+Hợp đồng API: <dán nguyên mục đã chốt ở bước 1.3>.
+Tài liệu: <đường dẫn đặc tả, thiết kế giao diện, hướng dẫn UC>.
+Mã để bắt chước: <file mẫu gần nhất>.
+Kết quả cần trả: theo mục "Báo cáo khi xong" của agent.
+Quy tắc: chạy `graphify query` trước khi grep hoặc đọc file nguồn.
+```
+
+## 3. Phát triển (song song)
+
+- Gọi `backend-developer` và `frontend-developer` trong cùng một lượt (hai lệnh Agent trong một tin nhắn) để chạy song song. Hai agent sửa hai thư mục khác nhau nên dùng chung cây làm việc, không cần worktree.
+- UC chỉ có backend hoặc chỉ có frontend thì gọi một agent.
+- Không gọi thêm agent khác cho cùng phần việc; chờ thông báo hoàn thành, không đoán kết quả.
+
+## 4. Gộp (Orchestrator tự làm)
+
+1. Đọc hai báo cáo; đối chiếu chỗ lệch hợp đồng API.
+2. Backend có endpoint mới: khởi động backend, chạy `npm run gen:api` trong frontend, tắt backend; rồi `npx tsc -b`. Lỗi kiểu do lệch hợp đồng thì gửi lại cho agent liên quan bằng SendMessage (giữ ngữ cảnh), không gọi agent mới.
+3. Xem `git status` và `git diff --stat` để có danh sách file thay đổi cho bước kiểm tra.
+
+## 5. Kiểm tra độc lập (song song)
+
+- Gọi `qa-reviewer` và `security-reviewer` trong cùng một lượt, mỗi agent nhận: UC, danh sách file thay đổi, đường dẫn đặc tả và thiết kế, các lệnh kiểm thử. Chỉ QA chạy test (hai agent dùng chung cơ sở dữ liệu kiểm thử và cổng 8080).
+- Tự đọc lại các lỗi được báo trước khi chuyển: lỗi nào không có tình huống cụ thể hoặc sai thì bỏ, ghi lý do.
+
+## 6. Sửa lỗi
+
+- Gửi các lỗi đã xác nhận cho đúng agent lập trình bằng SendMessage, kèm file, dòng, tình huống và cách sửa đề xuất.
+- Sau khi sửa, gửi lại cho reviewer đã báo lỗi đó kiểm lại (SendMessage).
+- Tối đa hai vòng sửa. Sau hai vòng còn lỗi nghiêm trọng thì dừng và báo người dùng, kèm danh sách lỗi và đề xuất.
+
+## 7. Nghiệm thu
+
+UC chỉ được báo là xong khi:
+
+- QA kết luận APPROVED, Security kết luận PASS.
+- Orchestrator tự chạy lần cuối: backend `./mvnw -q test`; frontend `npx tsc -b`, `npm run lint`, `npx vitest run`, `npm run build`, `npm run e2e`. Bước nào không chạy được thì ghi rõ, không coi là đạt (`quy-tac-phat-trien.md` mục 4).
+- Ảnh chụp các trang mới ở 375 x 812 và 1280 x 800 đã được xem.
+
+Sau đó:
+
+1. Viết lại hướng dẫn tự code `docs/dev-guides/uc-xx-*.md` từ nhật ký từng bước của hai agent lập trình và từ `git diff`, để thành viên đọc là tự code lại được:
+   - Mục 5 "Các bước thực hiện": thay bằng các bước khớp với mã đã dựng, backend trước rồi frontend (gồm bước `npm run gen:api`), mỗi bước theo khung ở `docs/dev-guides/README.md` mục 5. Ý thiết kế cũ còn đúng thì giữ, chỗ mã làm khác thì sửa theo mã.
+   - Mục 6 "Kiểm thử": bảng trường hợp khớp với test đã viết, ghi tên lớp test hoặc file spec và lệnh chạy.
+   - Mục "Ghi chú khi dựng bản tham khảo": quyết định đã chốt, bẫy đã gặp, `shortcut` còn lại.
+   - Tự kiểm: mỗi file trong `git diff --stat` xuất hiện ở mục "File" của ít nhất một bước; mỗi lệnh kiểm tra trong hướng dẫn đã được chạy thật trong vòng này. Viết theo `analysis/uc/writing-rules.md`.
+2. Cập nhật trạng thái UC trong `analysis/use-cases.md`, cột trạng thái trong `design/ui/sitemap-va-phan-quyen.md`, `development/README.md` nếu đổi cách chạy. Theo quy tắc viết `analysis/uc/writing-rules.md`.
+3. Thêm mục vào đầu `docs/progress.md`: nội dung, mã UC, BR, Q liên quan, file đã sửa, kết quả kiểm thử, ghi rõ phần do agent nào làm.
+4. Báo người dùng ngắn gọn: đã làm gì, kết quả kiểm thử, lỗi reviewer tìm ra và đã sửa, việc còn mở. Hỏi trước khi commit, trừ khi người dùng đã yêu cầu commit trong lời giao việc.
