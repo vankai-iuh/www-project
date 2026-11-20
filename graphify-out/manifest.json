@@ -54,9 +54,9 @@
     "semantic_hash": "7f38133a7e6019c3c85dfe94df3ab795"
   },
   "design/database/schema.sql": {
-    "mtime": 1795165392.7671947,
-    "seen": 1795165445.7730439,
-    "ast_hash": "612ea39916031990d4a2fa4dfbd7e019",
+    "mtime": 1795179246.479064,
+    "seen": 1795181680.871547,
+    "ast_hash": "db3592536ca745c71574db0cf76e2a48",
     "semantic_hash": ""
   },
   "design/database/tools/gen_erd.py": {
@@ -72,9 +72,9 @@
     "semantic_hash": ""
   },
   "design/tools/domain_model.py": {
-    "mtime": 1795165392.715088,
-    "seen": 1795165445.773049,
-    "ast_hash": "c7bf170f69290564dd267280aef0397d",
+    "mtime": 1795179239.7033453,
+    "seen": 1795181680.871552,
+    "ast_hash": "5b273636148f07115e248fa04c7a4262",
     "semantic_hash": ""
   },
   ".claude/CLAUDE.md": {
@@ -222,9 +222,9 @@
     "semantic_hash": "5e56e3c98217d75fbab105a7a5b0c0e9"
   },
   "analysis/use-cases.md": {
-    "mtime": 1795168187.5445464,
-    "seen": 1795168218.650998,
-    "ast_hash": "e951fd4d68f5298725228cf321883cea",
+    "mtime": 1795181364.099069,
+    "seen": 1795181680.87183,
+    "ast_hash": "62493e163019577fb6f3be12a916f94c",
     "semantic_hash": ""
   },
   "design/activity/UC-01-dang-ky-tai-khoan-doanh-nghiep.md": {
@@ -396,9 +396,9 @@
     "semantic_hash": ""
   },
   "design/api.md": {
-    "mtime": 1795166763.5915754,
-    "seen": 1795168218.6510239,
-    "ast_hash": "283dd0395b619f043eed83d35f7fa8cb",
+    "mtime": 1795179256.9171767,
+    "seen": 1795181680.871854,
+    "ast_hash": "bf422eef8593cf749e853fe42c0390f3",
     "semantic_hash": ""
   },
   "design/architecture.md": {
@@ -456,9 +456,9 @@
     "semantic_hash": "1ad44fdd86721231b3d0414dd06b1623"
   },
   "docs/STATUS.md": {
-    "mtime": 1795177936.4770055,
-    "seen": 1795178179.9159522,
-    "ast_hash": "d4931044a2a8616991daed6c5fcbc026",
+    "mtime": 1795181674.7883248,
+    "seen": 1795181680.87188,
+    "ast_hash": "6fd111583da3f0da6405a4a585c8d4e2",
     "semantic_hash": ""
   },
   "docs/decisions/000-template.md": {
@@ -552,9 +552,9 @@
     "semantic_hash": "c94242bd6a60c7e3d4041509446538c2"
   },
   "docs/progress.md": {
-    "mtime": 1795177936.477904,
-    "seen": 1795178179.916,
-    "ast_hash": "007bd07354486209e15ed55606e706cd",
+    "mtime": 1795181674.7894807,
+    "seen": 1795181680.8719318,
+    "ast_hash": "c10c81b911ce4c107018b16d8e401553",
     "semantic_hash": ""
   },
   "analysis/references/T\u00e0i li\u1ec7u k\u1ef9 thu\u1eadt thu th\u1eadp y\u00eau c\u1ea7u.pdf": {
@@ -816,62 +816,62 @@
     "semantic_hash": ""
   },
   "design/database/erd-0-tong-hop.png": {
-    "mtime": 1795165393.415325,
-    "seen": 1795165445.77344,
-    "ast_hash": "b37a2159efb9553dfb69828b99f7283e",
+    "mtime": 1795179247.2479365,
+    "seen": 1795181680.871969,
+    "ast_hash": "7353863b7f52ad910a72f93491c60bad",
     "semantic_hash": ""
   },
   "design/database/erd-0-tong-hop.svg": {
-    "mtime": 1795165392.7684681,
-    "seen": 1795165445.773441,
-    "ast_hash": "e07684c2a1bd3236c02c64c2d3c8bf7c",
+    "mtime": 1795179246.481375,
+    "seen": 1795181680.87197,
+    "ast_hash": "f7159459c2c98a6fbe096a57628eab0a",
     "semantic_hash": ""
   },
   "design/database/erd-1-tai-khoan-nha-cung-cap.png": {
-    "mtime": 1795165393.648399,
-    "seen": 1795165445.773441,
+    "mtime": 1795179247.48601,
+    "seen": 1795181680.8719711,
     "ast_hash": "334fd6cb88bf153c26cad03ce60268a0",
     "semantic_hash": ""
   },
   "design/database/erd-1-tai-khoan-nha-cung-cap.svg": {
-    "mtime": 1795165393.4193368,
-    "seen": 1795165445.773442,
+    "mtime": 1795179247.2538073,
+    "seen": 1795181680.871972,
     "ast_hash": "64786f82e5d19d03d3d6fc1a27426520",
     "semantic_hash": ""
   },
   "design/database/erd-2-mon-goi-suat.png": {
-    "mtime": 1795165393.8072348,
-    "seen": 1795165445.773443,
-    "ast_hash": "112203f7e4b3bdf14bb986a3b52bc45b",
+    "mtime": 1795179247.6445746,
+    "seen": 1795181680.871972,
+    "ast_hash": "378114ebaa53357fe9060a8fb62d7bd0",
     "semantic_hash": ""
   },
   "design/database/erd-2-mon-goi-suat.svg": {
-    "mtime": 1795165393.65094,
-    "seen": 1795165445.7734442,
-    "ast_hash": "69144b426f5387db769b13e0502093c7",
+    "mtime": 1795179247.4885135,
+    "seen": 1795181680.871973,
+    "ast_hash": "d4ce01a548c4ea3f6a6a6c70fc993e1d",
     "semantic_hash": ""
   },
   "design/database/erd-3-bang-gia-hop-dong.png": {
-    "mtime": 1795165393.9879117,
-    "seen": 1795165445.7734451,
-    "ast_hash": "ddcbf83f5d8d081aa73b9c3a575ea0e4",
+    "mtime": 1795179247.793201,
+    "seen": 1795181680.871974,
+    "ast_hash": "d6c6e7167f8bc665e3af5ee6ac1c8349",
     "semantic_hash": ""
   },
   "design/database/erd-3-bang-gia-hop-dong.svg": {
-    "mtime": 1795165393.8092847,
-    "seen": 1795165445.7734451,
-    "ast_hash": "86ed8537c565f5343c4d3b416e27695d",
+    "mtime": 1795179247.647486,
+    "seen": 1795181680.871975,
+    "ast_hash": "d11904b1df8af512a9471c2005d743b7",
     "semantic_hash": ""
   },
   "design/database/erd-4-thuc-don-dat-mon-thanh-toan.png": {
-    "mtime": 1795165394.235433,
-    "seen": 1795165445.7734458,
+    "mtime": 1795179248.0350356,
+    "seen": 1795181680.871975,
     "ast_hash": "e5e7b9820ad10b5d9fad8c93109e38c7",
     "semantic_hash": ""
   },
   "design/database/erd-4-thuc-don-dat-mon-thanh-toan.svg": {
-    "mtime": 1795165393.9909794,
-    "seen": 1795165445.7734468,
+    "mtime": 1795179247.795671,
+    "seen": 1795181680.871976,
     "ast_hash": "78f89b1bd2135649e97ef9202510935a",
     "semantic_hash": ""
   },
@@ -1158,9 +1158,9 @@
     "semantic_hash": ""
   },
   "development/backend/src/main/java/www/n14/config/SecurityConfig.java": {
-    "mtime": 1795165170.537028,
-    "seen": 1795165445.773058,
-    "ast_hash": "54a259cb2314b4b70f759aa8bc8c8cf5",
+    "mtime": 1795179479.2218547,
+    "seen": 1795181680.8715599,
+    "ast_hash": "37bb92d1c8c9fa49dce7d1713fb5b034",
     "semantic_hash": ""
   },
   "development/backend/src/main/java/www/n14/controller/SpaController.java": {
@@ -1308,9 +1308,9 @@
     "semantic_hash": ""
   },
   "development/frontend/src/app/router.tsx": {
-    "mtime": 1795165059.4635108,
-    "seen": 1795165127.812734,
-    "ast_hash": "aba5be29347638115feb3cf72d2bf003",
+    "mtime": 1795179333.8984067,
+    "seen": 1795181680.8717089,
+    "ast_hash": "287dead4cddc8ca141d6f88ed05a25c8",
     "semantic_hash": ""
   },
   "development/frontend/src/app/routes/admin/meal-type-create-page.tsx": {
@@ -1422,9 +1422,9 @@
     "semantic_hash": ""
   },
   "development/frontend/src/lib/api/schema.d.ts": {
-    "mtime": 1795165532.3714113,
-    "seen": 1795166758.064199,
-    "ast_hash": "0934d9f78b0fe0888ee2adeed977a818",
+    "mtime": 1795180639.9710085,
+    "seen": 1795181680.8717902,
+    "ast_hash": "ed091ce6be2424cca7d69c616f0adc6e",
     "semantic_hash": ""
   },
   "development/frontend/src/lib/auth/token.ts": {
@@ -1680,9 +1680,9 @@
     "semantic_hash": ""
   },
   "development/frontend/src/app/routes/app-layout.tsx": {
-    "mtime": 1795161762.3440785,
-    "seen": 1795161768.380147,
-    "ast_hash": "bd809d41bd8f750d3ab9dcbfff85f29d",
+    "mtime": 1795179333.8979657,
+    "seen": 1795181680.871714,
+    "ast_hash": "c0d12130cca7772d9bf561aae330172a",
     "semantic_hash": ""
   },
   "development/frontend/src/app/routes/public/login-page.tsx": {
@@ -1770,9 +1770,9 @@
     "semantic_hash": ""
   },
   "development/frontend/e2e/responsive.spec.ts": {
-    "mtime": 1795165099.2391477,
-    "seen": 1795165127.812727,
-    "ast_hash": "70411bb055dc2c4f2b14247f5c310cdd",
+    "mtime": 1795179333.899219,
+    "seen": 1795181680.871702,
+    "ast_hash": "282521f17fcca8a6c079f3f5e7f2d1cb",
     "semantic_hash": ""
   },
   "development/frontend/playwright.config.ts": {
@@ -2010,9 +2010,9 @@
     "semantic_hash": ""
   },
   "development/frontend/src/app/routes/navigation.ts": {
-    "mtime": 1795165168.5322454,
-    "seen": 1795165445.773196,
-    "ast_hash": "6d00e873f88ecc74553058b9f7bcb3e4",
+    "mtime": 1795179333.8976138,
+    "seen": 1795181680.871716,
+    "ast_hash": "bc816d5e98f29a5b26baf64eff9c9238",
     "semantic_hash": ""
   },
   "development/frontend/src/components/stat-tile.tsx": {
@@ -2058,9 +2058,9 @@
     "semantic_hash": ""
   },
   "design/ui/sitemap-va-phan-quyen.md": {
-    "mtime": 1795168187.5450153,
-    "seen": 1795168218.651042,
-    "ast_hash": "4205caae43cff86ae82353d272668490",
+    "mtime": 1795181364.0996332,
+    "seen": 1795181680.8718731,
+    "ast_hash": "6ee3745768afc43d8d6010b4e9d1d016",
     "semantic_hash": ""
   },
   "design/ui/xem-truoc-giao-dien.html": {
@@ -2814,9 +2814,9 @@
     "semantic_hash": ""
   },
   "development/frontend/src/app/routes/supplier/dishes-page.tsx": {
-    "mtime": 1795165059.460902,
-    "seen": 1795165127.81275,
-    "ast_hash": "bec6404992f8720cd06f4ac88927e5ba",
+    "mtime": 1795179457.7565393,
+    "seen": 1795181680.871726,
+    "ast_hash": "eb7ef5f6a92a030d63961bc34ab69e2d",
     "semantic_hash": ""
   },
   "development/frontend/src/components/image-upload-button.tsx": {
@@ -2904,9 +2904,9 @@
     "semantic_hash": ""
   },
   "development/backend/src/test/java/www/n14/menu/DishBankTests.java": {
-    "mtime": 1795166701.784299,
-    "seen": 1795166758.064102,
-    "ast_hash": "73860f82c8d468c7f8db56b30bd41605",
+    "mtime": 1795179694.666614,
+    "seen": 1795181680.871685,
+    "ast_hash": "893c2d8242623612a01fe65b6390e4c4",
     "semantic_hash": ""
   },
   "development/backend/src/test/java/www/n14/menu/DishCodeRaceTests.java": {
@@ -2922,15 +2922,231 @@
     "semantic_hash": ""
   },
   "docs/backlog-loi-nho.md": {
-    "mtime": 1795177897.2413454,
-    "seen": 1795178179.915953,
-    "ast_hash": "398f3ffba13f4b9b6089f581e042ba0d",
+    "mtime": 1795180750.9558911,
+    "seen": 1795181680.871881,
+    "ast_hash": "b80c4e15aabdf95ca85458a33c709fe7",
     "semantic_hash": ""
   },
   "docs/quy-uoc-tai-lieu.md": {
     "mtime": 1795177921.862289,
     "seen": 1795178179.916,
     "ast_hash": "fafcc230cbcf913d302af303c055fd4a",
+    "semantic_hash": ""
+  },
+  "docs/handoff/2026-11-20-mai-van-khai-uc-25-che-do-theo-dot.md": {
+    "mtime": 1795178204.6573153,
+    "seen": 1795178219.0277162,
+    "ast_hash": "f4c21864206845cc8cea0f181c1512d5",
+    "semantic_hash": ""
+  },
+  "development/backend/src/main/java/www/n14/controller/menu/MealPackageController.java": {
+    "mtime": 1795179479.216664,
+    "seen": 1795181680.871572,
+    "ast_hash": "b5e4318a3dd4eccb080de2937f65556d",
+    "semantic_hash": ""
+  },
+  "development/backend/src/main/java/www/n14/controller/menu/StructureItemController.java": {
+    "mtime": 1795179479.2188609,
+    "seen": 1795181680.871574,
+    "ast_hash": "cbe01dd7703c4e8bd5f777808f868883",
+    "semantic_hash": ""
+  },
+  "development/backend/src/main/java/www/n14/dto/menu/PackageRequest.java": {
+    "mtime": 1795179394.6531312,
+    "seen": 1795181680.871598,
+    "ast_hash": "00e6fe9d5a8cc790ac72d75cba95faed",
+    "semantic_hash": ""
+  },
+  "development/backend/src/main/java/www/n14/dto/menu/PackageResponse.java": {
+    "mtime": 1795179394.655166,
+    "seen": 1795181680.8715992,
+    "ast_hash": "a33cf70023c2e28ca3fe26840f593bc9",
+    "semantic_hash": ""
+  },
+  "development/backend/src/main/java/www/n14/dto/menu/PackageSummary.java": {
+    "mtime": 1795180620.1831286,
+    "seen": 1795181680.8716002,
+    "ast_hash": "710e084b86f0e18701c44afe1a4a1b00",
+    "semantic_hash": ""
+  },
+  "development/backend/src/main/java/www/n14/dto/menu/StructureItemRequest.java": {
+    "mtime": 1795179394.658911,
+    "seen": 1795181680.8716002,
+    "ast_hash": "86cc997e80916f128ae2e6d017debe87",
+    "semantic_hash": ""
+  },
+  "development/backend/src/main/java/www/n14/dto/menu/StructureItemResponse.java": {
+    "mtime": 1795179394.6609924,
+    "seen": 1795181680.8716009,
+    "ast_hash": "5182fd8489d57653b3a514ef4da4de2b",
+    "semantic_hash": ""
+  },
+  "development/backend/src/main/java/www/n14/entity/menu/DishGroupRole.java": {
+    "mtime": 1795179358.8896425,
+    "seen": 1795181680.8716218,
+    "ast_hash": "ba8039ef6eb3ba23b5abe7ff78f2b46b",
+    "semantic_hash": ""
+  },
+  "development/backend/src/main/java/www/n14/entity/menu/DishStructureItem.java": {
+    "mtime": 1795179358.891783,
+    "seen": 1795181680.8716228,
+    "ast_hash": "ca0fb9af90ae29446d6400b905f14520",
+    "semantic_hash": ""
+  },
+  "development/backend/src/main/java/www/n14/entity/menu/MealPackage.java": {
+    "mtime": 1795179358.894019,
+    "seen": 1795181680.871624,
+    "ast_hash": "00abba452f4b7b7c233751d78bc719d2",
+    "semantic_hash": ""
+  },
+  "development/backend/src/main/java/www/n14/entity/menu/Portion.java": {
+    "mtime": 1795179358.8959007,
+    "seen": 1795181680.871625,
+    "ast_hash": "63fb4a99df454d02e8e4b46c41f2fde9",
+    "semantic_hash": ""
+  },
+  "development/backend/src/main/java/www/n14/entity/menu/PortionDishGroup.java": {
+    "mtime": 1795179358.8978195,
+    "seen": 1795181680.871626,
+    "ast_hash": "c057cb561890640f44e5d58032e80f40",
+    "semantic_hash": ""
+  },
+  "development/backend/src/main/java/www/n14/repository/menu/DishStructureItemRepository.java": {
+    "mtime": 1795179373.3622336,
+    "seen": 1795181680.871646,
+    "ast_hash": "b1bf74c88a942b8905040042598d7caa",
+    "semantic_hash": ""
+  },
+  "development/backend/src/main/java/www/n14/repository/menu/MealPackageRepository.java": {
+    "mtime": 1795179373.3602364,
+    "seen": 1795181680.871647,
+    "ast_hash": "b31afbce300236c5575472d04f70ef95",
+    "semantic_hash": ""
+  },
+  "development/backend/src/main/java/www/n14/service/menu/MealPackageService.java": {
+    "mtime": 1795179440.3271246,
+    "seen": 1795181680.871664,
+    "ast_hash": "26e35fb9e26ae87a6d20ac200c9bfbf1",
+    "semantic_hash": ""
+  },
+  "development/backend/src/main/java/www/n14/service/menu/PackageStructureValidator.java": {
+    "mtime": 1795179411.40551,
+    "seen": 1795181680.871665,
+    "ast_hash": "a38037698d3e05308ea9c7f466fece52",
+    "semantic_hash": ""
+  },
+  "development/backend/src/main/java/www/n14/service/menu/StructureItemService.java": {
+    "mtime": 1795179458.381611,
+    "seen": 1795181680.871666,
+    "ast_hash": "d2a89d54ad2eabbd7d0ba1f8ec87dfc1",
+    "semantic_hash": ""
+  },
+  "development/backend/src/main/resources/db/migration/V10__meal_package_structure.sql": {
+    "mtime": 1795179333.2662435,
+    "seen": 1795181680.87167,
+    "ast_hash": "5acc2c733a36d4be549c5449444b574b",
+    "semantic_hash": ""
+  },
+  "development/backend/src/test/java/www/n14/menu/MealPackageCodeRaceTests.java": {
+    "mtime": 1795179614.645358,
+    "seen": 1795181680.871686,
+    "ast_hash": "119bb17a6081d5bdc1d17d02ffb1ec71",
+    "semantic_hash": ""
+  },
+  "development/backend/src/test/java/www/n14/menu/MealPackageTests.java": {
+    "mtime": 1795179588.6314194,
+    "seen": 1795181680.871687,
+    "ast_hash": "e567a9b62edc1d9bbd6fd217ece6721d",
+    "semantic_hash": ""
+  },
+  "development/backend/src/test/java/www/n14/menu/PackageStructureValidatorTests.java": {
+    "mtime": 1795179505.9921787,
+    "seen": 1795181680.871688,
+    "ast_hash": "1a9e392a7d961813a9668a9762500aac",
+    "semantic_hash": ""
+  },
+  "development/frontend/e2e/meal-package.spec.ts": {
+    "mtime": 1795180195.663042,
+    "seen": 1795181680.8716989,
+    "ast_hash": "04666bdda1d7b8ec8220d80c2efddff3",
+    "semantic_hash": ""
+  },
+  "development/frontend/src/app/routes/supplier/package-edit-page.tsx": {
+    "mtime": 1795179431.9523184,
+    "seen": 1795181680.871727,
+    "ast_hash": "bf8cf65946ab9cb17f283081c3263970",
+    "semantic_hash": ""
+  },
+  "development/frontend/src/app/routes/supplier/packages-page.tsx": {
+    "mtime": 1795179431.9502885,
+    "seen": 1795181680.8717282,
+    "ast_hash": "a7d9f7ecec3022e0fbf9d2e472939f4e",
+    "semantic_hash": ""
+  },
+  "development/frontend/src/features/menu/api/packages.ts": {
+    "mtime": 1795180646.6570394,
+    "seen": 1795181680.871762,
+    "ast_hash": "a7f2838f5652002d21346e1e5bd6a1cc",
+    "semantic_hash": ""
+  },
+  "development/frontend/src/features/menu/api/structure-items.ts": {
+    "mtime": 1795179803.9602072,
+    "seen": 1795181680.871763,
+    "ast_hash": "9f3c6ae2d2d42746831c6ab72c8d3f9e",
+    "semantic_hash": ""
+  },
+  "development/frontend/src/features/menu/components/menu-links.tsx": {
+    "mtime": 1795179431.9462883,
+    "seen": 1795181680.8717718,
+    "ast_hash": "08030a9047b2678cf9f5034468f6c9f5",
+    "semantic_hash": ""
+  },
+  "development/frontend/src/features/menu/components/package-editor.test.tsx": {
+    "mtime": 1795179506.9575424,
+    "seen": 1795181680.8717718,
+    "ast_hash": "4d9c5d30673b26dc297f9eeccdbacc02",
+    "semantic_hash": ""
+  },
+  "development/frontend/src/features/menu/components/package-editor.tsx": {
+    "mtime": 1795180050.4491403,
+    "seen": 1795181680.871773,
+    "ast_hash": "0cd80ead3ae3b48ffcb601f70a661d35",
+    "semantic_hash": ""
+  },
+  "development/frontend/src/features/menu/components/package-list.tsx": {
+    "mtime": 1795179472.5607882,
+    "seen": 1795181680.871774,
+    "ast_hash": "43b25f83eaf3a70973972c5b4dae7dee",
+    "semantic_hash": ""
+  },
+  "development/frontend/src/features/menu/components/package-tree.tsx": {
+    "mtime": 1795179408.4297476,
+    "seen": 1795181680.871775,
+    "ast_hash": "6a27057a3ba61f035615388b9d4e0ade",
+    "semantic_hash": ""
+  },
+  "development/frontend/src/features/menu/components/structure-item-tab.tsx": {
+    "mtime": 1795179463.918171,
+    "seen": 1795181680.871775,
+    "ast_hash": "702147daca20a6ed09589f79c2d45c7a",
+    "semantic_hash": ""
+  },
+  "development/frontend/src/features/menu/package-schema.test.ts": {
+    "mtime": 1795179500.3636425,
+    "seen": 1795181680.871777,
+    "ast_hash": "728de690235920f92fea5667b26b752c",
+    "semantic_hash": ""
+  },
+  "development/frontend/src/features/menu/package-schema.ts": {
+    "mtime": 1795179349.360658,
+    "seen": 1795181680.871777,
+    "ast_hash": "8522b1396a289fbad27346624e5e6a20",
+    "semantic_hash": ""
+  },
+  "design/ui/UC-28-goi-suat-mau.md": {
+    "mtime": 1795179781.432311,
+    "seen": 1795181680.8718688,
+    "ast_hash": "3991b811fa242b0c8275d997f483b745",
     "semantic_hash": ""
   },
   "development/frontend/package-lock.json": {
