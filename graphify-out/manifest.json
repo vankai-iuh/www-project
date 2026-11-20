@@ -456,9 +456,9 @@
     "semantic_hash": "1ad44fdd86721231b3d0414dd06b1623"
   },
   "docs/STATUS.md": {
-    "mtime": 1795181674.7883248,
-    "seen": 1795181680.87188,
-    "ast_hash": "6fd111583da3f0da6405a4a585c8d4e2",
+    "mtime": 1795181684.8855972,
+    "seen": 1795181781.294626,
+    "ast_hash": "5f4876e6a159d83d5b7827380b16fc00",
     "semantic_hash": ""
   },
   "docs/decisions/000-template.md": {
