@@ -5,7 +5,8 @@ import {
 import type { Role } from "@/lib/auth/session";
 
 /** tabLabel: nhãn ngắn cho thanh tab điện thoại khi nhãn đầy đủ quá dài cho một ô. */
-export type NavItem = { to: string; label: string; tabLabel?: string; icon: Icon; end?: boolean };
+/** also: đường dẫn tiền tố khác cũng làm mục này sáng (vd "Món và gói suất" sáng cả ở /supplier/packages). */
+export type NavItem = { to: string; label: string; tabLabel?: string; icon: Icon; end?: boolean; also?: string };
 
 const account: NavItem = { to: "/account", label: "Tài khoản", icon: UserCircleIcon };
 
@@ -28,7 +29,7 @@ export const NAVIGATION: Record<Role, NavItem[]> = {
     { to: "/supplier/weekly-menus", label: "Thực đơn tuần", icon: CalendarBlankIcon },
     { to: "/supplier/customers", label: "Khách hàng", icon: BuildingsIcon },
     { to: "/supplier/contracts", label: "Hợp đồng và bảng giá", tabLabel: "Hợp đồng", icon: FileTextIcon },
-    { to: "/supplier/dishes", label: "Món và gói suất", tabLabel: "Món", icon: CookingPotIcon },
+    { to: "/supplier/dishes", label: "Món và gói suất", tabLabel: "Món", icon: CookingPotIcon, also: "/supplier/packages" },
     { to: "/supplier/statements", label: "Thanh toán", icon: ReceiptIcon },
     { to: "/supplier/profile", label: "Hồ sơ", icon: IdentificationCardIcon },
     account,

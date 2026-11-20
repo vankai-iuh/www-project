@@ -109,8 +109,7 @@ class DishBankTests extends IntegrationTest {
     private long cell(long dishId, long categoryId, LocalDate date) {
         long shiftDay = id("insert into shift_day (service_date, weekly_menu_id, meal_shift_id) values (?, ?, ?)",
                 date, weeklyMenu, mealShift);
-        long item = id("insert into dish_structure_item (display_name, status, dish_category_id) "
-                + "values ('Món mặn 1', 'ACTIVE', ?)", categoryId);
+        long item = structureItem(categoryId);
         return id("insert into menu_cell (package_code, hidden, shift_day_id, dish_structure_item_id, dish_id) "
                 + "values ('STD', false, ?, ?, ?)", shiftDay, item, dishId);
     }
@@ -118,10 +117,15 @@ class DishBankTests extends IntegrationTest {
     private void defaultDish(long dishId, long categoryId) {
         long menu = id("insert into serving_menu (name, package_code, meal_shift_id) values ('Suất thường', 'STD', ?)",
                 mealShift);
-        long item = id("insert into dish_structure_item (display_name, status, dish_category_id) "
-                + "values ('Món mặn 1', 'ACTIVE', ?)", categoryId);
+        long item = structureItem(categoryId);
         id("insert into default_dish (serving_menu_id, dish_structure_item_id, dish_id) values (?, ?, ?)",
                 menu, item, dishId);
+    }
+
+    /** Cơ cấu món "Món mặn 1" của nhóm, dùng chung khi đã có (tên duy nhất trong nhóm, V10). */
+    private long structureItem(long categoryId) {
+        return id("insert into dish_structure_item (display_name, status, dish_category_id) values ('Món mặn 1', 'ACTIVE', ?) "
+                + "on conflict (dish_category_id, lower(display_name)) do update set status = excluded.status", categoryId);
     }
 
     /** Nhân viên đã chọn món dishId khi đặt món (UC-32): dòng meal_registration_dish. */

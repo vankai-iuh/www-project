@@ -1,5 +1,5 @@
 import { DotsThreeOutlineIcon, ForkKnifeIcon } from "@phosphor-icons/react";
-import { NavLink, Outlet, useNavigate } from "react-router";
+import { NavLink, Outlet, useLocation, useNavigate } from "react-router";
 import { Button } from "@/components/ui/button";
 import { primaryRole, useSession } from "@/lib/auth/session";
 import { NAVIGATION, splitTabs, type NavItem } from "./navigation";
@@ -14,6 +14,7 @@ export function AppLayout() {
   const role = primaryRole(user?.roles);
   const items = role ? NAVIGATION[role] : [];
   const { tabs, more } = splitTabs(items);
+  const { pathname } = useLocation();
 
   return (
     <div className="min-h-svh pb-[calc(4rem+env(safe-area-inset-bottom))] md:pb-0">
@@ -53,7 +54,7 @@ export function AppLayout() {
                   to={i.to}
                   end={i.end}
                   className={({ isActive }) =>
-                    `inline-flex h-11 items-center border-b-2 px-3 text-[0.9375rem] whitespace-nowrap ${isActive ? "border-foreground font-semibold" : "border-transparent text-muted-foreground hover:text-foreground"}`
+                    `inline-flex h-11 items-center border-b-2 px-3 text-[0.9375rem] whitespace-nowrap ${isActive || alsoActive(i, pathname) ? "border-foreground font-semibold" : "border-transparent text-muted-foreground hover:text-foreground"}`
                   }
                 >
                   {i.label}
@@ -81,20 +82,23 @@ export function AppLayout() {
   );
 }
 
+const alsoActive = (i: NavItem, pathname: string) => !!i.also && pathname.startsWith(i.also);
+
 function Tab({ item }: { item: NavItem }) {
   const TabIcon = item.icon;
+  const also = alsoActive(item, useLocation().pathname);
   return (
     <li className="flex-1">
       <NavLink
         to={item.to}
         end={item.end}
         className={({ isActive }) =>
-          `flex h-full flex-col items-center justify-center gap-0.5 text-[0.6875rem] ${isActive ? "font-semibold text-foreground" : "text-muted-foreground"}`
+          `flex h-full flex-col items-center justify-center gap-0.5 text-[0.6875rem] ${isActive || also ? "font-semibold text-foreground" : "text-muted-foreground"}`
         }
       >
         {({ isActive }) => (
           <>
-            <TabIcon className="size-6" weight={isActive ? "fill" : "regular"} aria-hidden="true" />
+            <TabIcon className="size-6" weight={isActive || also ? "fill" : "regular"} aria-hidden="true" />
             <span className="max-w-full truncate px-1">{item.tabLabel ?? item.label}</span>
           </>
         )}

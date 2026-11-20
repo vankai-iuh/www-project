@@ -22,6 +22,43 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/menu/structure-items/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** UC-28 Đổi tên cơ cấu món đang dùng */
+        put: operations["rename"];
+        post?: never;
+        /** UC-28 Xóa cơ cấu món chưa dùng */
+        delete: operations["delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/menu/packages/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** UC-28 Xem gói kèm cơ cấu suất */
+        get: operations["get"];
+        /** UC-28 Sửa gói (luồng 3a): thay toàn bộ cơ cấu */
+        put: operations["update_1"];
+        post?: never;
+        /** UC-28 Xóa gói chưa dùng trong bảng giá (luồng 3b), mã giữ lại */
+        delete: operations["delete_1"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/menu/dishes/{id}": {
         parameters: {
             query?: never;
@@ -31,10 +68,10 @@ export interface paths {
         };
         get?: never;
         /** UC-25 Sửa món (bỏ qua mã) */
-        put: operations["update_1"];
+        put: operations["update_2"];
         post?: never;
         /** UC-25 Xóa món chưa từng dùng trong thực đơn tuần */
-        delete: operations["delete"];
+        delete: operations["delete_2"];
         options?: never;
         head?: never;
         patch?: never;
@@ -49,7 +86,7 @@ export interface paths {
         };
         get?: never;
         /** UC-25 Sửa tên nhóm món (mã không đổi) */
-        put: operations["rename"];
+        put: operations["rename_1"];
         post?: never;
         delete?: never;
         options?: never;
@@ -195,6 +232,110 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/menu/structure-items": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** UC-28 Danh mục cơ cấu món, sắp theo mã nhóm rồi id, lọc theo nhóm và trạng thái */
+        get: operations["list"];
+        put?: never;
+        /** UC-28 Thêm cơ cấu món (luồng 8a) */
+        post: operations["create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/menu/structure-items/{id}/deactivate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** UC-28 Ngừng dùng cơ cấu món */
+        post: operations["deactivate"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/menu/structure-items/{id}/activate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** UC-28 Dùng lại cơ cấu món */
+        post: operations["activate_1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/menu/packages": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** UC-28 Danh sách gói suất mẫu, sắp theo mã, lọc theo trạng thái */
+        get: operations["list_1"];
+        put?: never;
+        /** UC-28 Thêm gói suất mẫu kèm cơ cấu suất */
+        post: operations["create_1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/menu/packages/{id}/deactivate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** UC-28 Ngừng dùng gói (luồng 3c) */
+        post: operations["deactivate_1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/menu/packages/{id}/activate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** UC-28 Dùng lại gói */
+        post: operations["activate_2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/menu/dishes": {
         parameters: {
             query?: never;
@@ -203,10 +344,10 @@ export interface paths {
             cookie?: never;
         };
         /** UC-25 Danh sách món, sắp theo mã, lọc theo nhóm món và trạng thái */
-        get: operations["list"];
+        get: operations["list_2"];
         put?: never;
         /** UC-25 Thêm món */
-        post: operations["create"];
+        post: operations["create_2"];
         delete?: never;
         options?: never;
         head?: never;
@@ -241,7 +382,7 @@ export interface paths {
         get?: never;
         put?: never;
         /** UC-25 Ngừng sử dụng món, trả các chỗ đang dùng món */
-        post: operations["deactivate"];
+        post: operations["deactivate_2"];
         delete?: never;
         options?: never;
         head?: never;
@@ -258,7 +399,7 @@ export interface paths {
         get?: never;
         put?: never;
         /** UC-25 Dùng lại món */
-        post: operations["activate_1"];
+        post: operations["activate_3"];
         delete?: never;
         options?: never;
         head?: never;
@@ -273,10 +414,10 @@ export interface paths {
             cookie?: never;
         };
         /** UC-25 Danh mục nhóm món, sắp theo mã */
-        get: operations["list_1"];
+        get: operations["list_3"];
         put?: never;
         /** UC-25 Thêm nhóm món */
-        post: operations["create_1"];
+        post: operations["create_3"];
         delete?: never;
         options?: never;
         head?: never;
@@ -293,7 +434,7 @@ export interface paths {
         get?: never;
         put?: never;
         /** UC-25 Ngừng dùng nhóm món */
-        post: operations["deactivate_1"];
+        post: operations["deactivate_3"];
         delete?: never;
         options?: never;
         head?: never;
@@ -310,7 +451,7 @@ export interface paths {
         get?: never;
         put?: never;
         /** UC-25 Dùng lại nhóm món */
-        post: operations["activate_2"];
+        post: operations["activate_4"];
         delete?: never;
         options?: never;
         head?: never;
@@ -361,7 +502,7 @@ export interface paths {
         get?: never;
         put?: never;
         /** Thêm loại bữa (quản trị nền tảng) */
-        post: operations["create_2"];
+        post: operations["create_4"];
         delete?: never;
         options?: never;
         head?: never;
@@ -479,7 +620,7 @@ export interface paths {
             cookie?: never;
         };
         /** Danh mục loại bữa */
-        get: operations["list_2"];
+        get: operations["list_4"];
         put?: never;
         post?: never;
         delete?: never;
@@ -496,7 +637,7 @@ export interface paths {
             cookie?: never;
         };
         /** UC-06 Danh sách nhà cung cấp chờ xác minh */
-        get: operations["list_3"];
+        get: operations["list_5"];
         put?: never;
         post?: never;
         delete?: never;
@@ -619,6 +760,77 @@ export interface components {
         };
         MessageResponse: {
             message?: string;
+        };
+        StructureItemRequest: {
+            /** Format: int64 */
+            dishCategoryId?: number;
+            displayName: string;
+        };
+        StructureItemResponse: {
+            /** Format: int64 */
+            id?: number;
+            /** Format: int64 */
+            dishCategoryId?: number;
+            categoryName?: string;
+            displayName?: string;
+            /** @enum {string} */
+            status?: "ACTIVE" | "INACTIVE";
+        };
+        GroupRequest: {
+            /** Format: int64 */
+            dishCategoryId: number;
+            /** @enum {string} */
+            role: "MAIN" | "SIDE";
+            /** Format: int32 */
+            selectionQuantity?: number;
+            structureItemIds?: number[];
+        };
+        PackageRequest: {
+            code: string;
+            name: string;
+            portions?: components["schemas"]["PortionRequest"][];
+        };
+        PortionRequest: {
+            name: string;
+            groups?: components["schemas"]["GroupRequest"][];
+        };
+        Group: {
+            /** Format: int64 */
+            id?: number;
+            /** Format: int64 */
+            dishCategoryId?: number;
+            categoryName?: string;
+            /** @enum {string} */
+            categoryStatus?: "ACTIVE" | "INACTIVE";
+            /** @enum {string} */
+            role?: "MAIN" | "SIDE";
+            /** Format: int32 */
+            selectionQuantity?: number;
+            items?: components["schemas"]["Item"][];
+        };
+        Item: {
+            /** Format: int64 */
+            id?: number;
+            displayName?: string;
+            /** @enum {string} */
+            status?: "ACTIVE" | "INACTIVE";
+        };
+        PackageResponse: {
+            /** Format: int64 */
+            id?: number;
+            code?: string;
+            name?: string;
+            /** @enum {string} */
+            status?: "ACTIVE" | "INACTIVE";
+            usedInPriceList?: boolean;
+            samplePrice?: number;
+            portions?: components["schemas"]["Portion"][];
+        };
+        Portion: {
+            /** Format: int64 */
+            id?: number;
+            name?: string;
+            groups?: components["schemas"]["Group"][];
         };
         DishRequest: {
             code?: string;
@@ -828,6 +1040,38 @@ export interface components {
             name?: string;
             province?: string;
         };
+        PackageSummary: {
+            /** Format: int64 */
+            id?: number;
+            code?: string;
+            name?: string;
+            /** @enum {string} */
+            status?: "ACTIVE" | "INACTIVE";
+            usedInPriceList?: boolean;
+            samplePrice?: number;
+            portions?: components["schemas"]["SummaryPortion"][];
+        };
+        SummaryGroup: {
+            /** Format: int64 */
+            id?: number;
+            /** Format: int64 */
+            dishCategoryId?: number;
+            categoryName?: string;
+            /** @enum {string} */
+            categoryStatus?: "ACTIVE" | "INACTIVE";
+            /** @enum {string} */
+            role?: "MAIN" | "SIDE";
+            /** Format: int32 */
+            selectionQuantity?: number;
+            /** Format: int32 */
+            itemCount?: number;
+        };
+        SummaryPortion: {
+            /** Format: int64 */
+            id?: number;
+            name?: string;
+            groups?: components["schemas"]["SummaryGroup"][];
+        };
         PendingVerificationResponse: {
             /** Format: int64 */
             supplierId?: number;
@@ -953,7 +1197,121 @@ export interface operations {
             };
         };
     };
+    rename: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StructureItemRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["StructureItemResponse"];
+                };
+            };
+        };
+    };
+    delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PackageResponse"];
+                };
+            };
+        };
+    };
     update_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PackageRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PackageResponse"];
+                };
+            };
+        };
+    };
+    delete_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    update_2: {
         parameters: {
             query?: never;
             header?: never;
@@ -979,7 +1337,7 @@ export interface operations {
             };
         };
     };
-    delete: {
+    delete_2: {
         parameters: {
             query?: never;
             header?: never;
@@ -999,7 +1357,7 @@ export interface operations {
             };
         };
     };
-    rename: {
+    rename_1: {
         parameters: {
             query?: never;
             header?: never;
@@ -1277,12 +1635,193 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "*/*": components["schemas"]["DishResponse"][];
+                    "*/*": components["schemas"]["StructureItemResponse"][];
                 };
             };
         };
     };
     create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StructureItemRequest"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["StructureItemResponse"];
+                };
+            };
+        };
+    };
+    deactivate: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["StructureItemResponse"];
+                };
+            };
+        };
+    };
+    activate_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["StructureItemResponse"];
+                };
+            };
+        };
+    };
+    list_1: {
+        parameters: {
+            query?: {
+                status?: "ACTIVE" | "INACTIVE";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PackageSummary"][];
+                };
+            };
+        };
+    };
+    create_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PackageRequest"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PackageResponse"];
+                };
+            };
+        };
+    };
+    deactivate_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PackageResponse"];
+                };
+            };
+        };
+    };
+    activate_2: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PackageResponse"];
+                };
+            };
+        };
+    };
+    list_2: {
+        parameters: {
+            query?: {
+                categoryId?: number;
+                status?: "ACTIVE" | "INACTIVE";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["DishResponse"][];
+                };
+            };
+        };
+    };
+    create_2: {
         parameters: {
             query?: never;
             header?: never;
@@ -1357,7 +1896,7 @@ export interface operations {
             };
         };
     };
-    deactivate: {
+    deactivate_2: {
         parameters: {
             query?: never;
             header?: never;
@@ -1379,7 +1918,7 @@ export interface operations {
             };
         };
     };
-    activate_1: {
+    activate_3: {
         parameters: {
             query?: never;
             header?: never;
@@ -1401,7 +1940,7 @@ export interface operations {
             };
         };
     };
-    list_1: {
+    list_3: {
         parameters: {
             query?: never;
             header?: never;
@@ -1421,7 +1960,7 @@ export interface operations {
             };
         };
     };
-    create_1: {
+    create_3: {
         parameters: {
             query?: never;
             header?: never;
@@ -1445,7 +1984,7 @@ export interface operations {
             };
         };
     };
-    deactivate_1: {
+    deactivate_3: {
         parameters: {
             query?: never;
             header?: never;
@@ -1467,7 +2006,7 @@ export interface operations {
             };
         };
     };
-    activate_2: {
+    activate_4: {
         parameters: {
             query?: never;
             header?: never;
@@ -1539,7 +2078,7 @@ export interface operations {
             };
         };
     };
-    create_2: {
+    create_4: {
         parameters: {
             query?: never;
             header?: never;
@@ -1713,7 +2252,7 @@ export interface operations {
             };
         };
     };
-    list_2: {
+    list_4: {
         parameters: {
             query?: never;
             header?: never;
@@ -1733,7 +2272,7 @@ export interface operations {
             };
         };
     };
-    list_3: {
+    list_5: {
         parameters: {
             query?: never;
             header?: never;

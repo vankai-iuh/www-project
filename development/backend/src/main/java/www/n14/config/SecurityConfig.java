@@ -60,7 +60,8 @@ public class SecurityConfig {
                                 "/actuator/health").permitAll()
                         .requestMatchers("/api/admin/**").hasRole("PLATFORM_ADMIN")
                         .requestMatchers("/api/supplier/**").hasRole("SUPPLIER_ADMIN")
-                        .requestMatchers("/api/menu/dishes/**", "/api/menu/dish-categories/**").hasRole("SUPPLIER_ADMIN")
+                        .requestMatchers("/api/menu/dishes/**", "/api/menu/dish-categories/**",
+                                "/api/menu/packages/**", "/api/menu/structure-items/**").hasRole("SUPPLIER_ADMIN")
                         .requestMatchers("/api/**").authenticated()
                         .anyRequest().permitAll())
                 .oauth2ResourceServer(o -> o.jwt(j -> j.jwtAuthenticationConverter(currentUser)))

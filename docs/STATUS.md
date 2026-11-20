@@ -2,7 +2,7 @@
 
 > File này là "trí nhớ chung" của team. Giữ **ngắn** (≤ 80 dòng): chỉ trạng thái hiện tại.
 > Lịch sử chi tiết nằm trong `docs/handoff/` (mới nhất: `2026-11-20-mai-van-khai-uc-25-che-do-theo-dot.md`), quyết định nằm trong `docs/decisions/`.
-> Cập nhật lần cuối: 2026-11-20, bởi: Mai Văn Khai và Claude (handoff: UC-25 xong, chế độ theo đợt cho `/orchestrate`)
+> Cập nhật lần cuối: 2026-11-20, bởi: Mai Văn Khai và Claude (`/orchestrate` UC-28, đợt 3 xong)
 
 ## Giai đoạn hiện tại
 
@@ -31,7 +31,7 @@
 | Báo cáo: Danh mục chữ viết tắt, Chương 1, 3.1, 3.2.1, 3.3.1 (sơ đồ), 3.3.2, 3.4 (26 sơ đồ Activity theo tác nhân) | Mai Văn Khai | `main` (PR #10, #12 đã merge) | Sinh bằng `build_uc_section.py`, `insert_uc_diagram.py`, `insert_activity_diagrams.py`. **Chờ nhóm review bản Word** |
 | Review quyết định điểm mù Q-76 đến Q-82, NFR-14 | Cả nhóm | `main` (PR #6) | Đã đưa vào `scenario.md`, `nfr.md`, `uc-specs.md` và báo cáo (15/11). **Chờ nhóm review** |
 | Duyệt sơ đồ Activity (26), Class và ERD | Mai Văn Khai | Activity: `main` (PR #12); Class, ERD: `khai/class-diagram-review` (PR #13, chờ duyệt) | Activity đã sửa thứ tự kiểm tra, guard true/false. Class: kế thừa tài khoản và tổ chức, tên quan hệ tiếng Anh, Association Class `DefaultDish`, bảng `portion_item`, Q-83, Q-84; giải thích ở `design/class/giai-thich-class-diagram.md`. **Mai Văn Khai review và duyệt ngày 19/11** |
-| Bản tham khảo `development/`: giai đoạn 0, UC-03, UC-01, UC-02, UC-06, UC-11 (đợt 2, PR #15 đã merge), UC-25 (đợt 3) | Mai Văn Khai và Claude với agent | `khai/UC-25-ngan-hang-mon` (đã commit, chưa push) | Backend 106/106, Vitest 68/68, Playwright 60 đạt (2 bỏ qua có chủ đích). Tiếp: `/orchestrate đợt 3` (UC-28) ở phiên mới, chế độ theo đợt. Giới hạn tần suất API công khai và thời gian chờ gửi lại link để tới giai đoạn 9 (quyết 20/11) |
+| Bản tham khảo `development/`: giai đoạn 0, UC-03, UC-01, UC-02, UC-06, UC-11 (đợt 2, PR #15 đã merge), đợt 3 xong (UC-25, UC-28) | Mai Văn Khai và Claude với agent | `khai/UC-25-ngan-hang-mon` (đã commit, chưa push) | Backend 123/123, Vitest 78/78, Playwright 68 đạt (2 bỏ qua có chủ đích). Giới hạn tần suất API công khai và thời gian chờ gửi lại link để tới giai đoạn 9 (quyết 20/11) |
 
 ## Tiếp theo
 
@@ -45,12 +45,13 @@
 - [ ] Duyệt quy tắc vẽ theo Visual Paradigm (agent viết 15/11): `design/class/drawing-rules.md`, `design/database/drawing-rules.md`, `design/sequence/drawing-rules.md`, bổ sung ở `design/activity/drawing-rules.md`; trả lời mục 8 "Câu hỏi còn mở" của từng file trước khi vẽ. Gọi lại agent cho loại sơ đồ khác: "dùng agent vp-rules-researcher cho <loại>"
 - [ ] Quyết ADR-002 cho Class, ERD, Sequence (thành viên vẽ hay Claude vẽ bằng script); vẽ Sequence theo `design/sequence/drawing-rules.md`; đưa sơ đồ đã duyệt vào báo cáo mục 3.4 đến 3.6
 - [ ] Mai Văn Khai review và duyệt PR #13 (Class, ERD): đọc `design/class/giai-thich-class-diagram.md`, 5 ảnh `design/class/class-*.png`; sau đó đưa Class vào báo cáo 3.5, ERD vào 3.6
-- [ ] `/orchestrate đợt 3` (UC-28) ở phiên mới, theo chế độ theo đợt (ADR-008 cập nhật 20/11). Sau khi xong hết tính năng: đợt dọn lỗi nhỏ `docs/backlog-loi-nho.md`, viết hướng dẫn tự code cho các UC từ UC-28 trở đi. Khi làm UC-27: quyết món mặc định của hợp đồng đã kết thúc có còn chặn bỏ nhóm, xóa món không (`docs/dev-guides/uc-25-ngan-hang-mon.md`, ghi chú khi dựng)
+- [ ] `/orchestrate đợt 4` (UC-12, UC-13, UC-14, UC-04) ở phiên mới, theo chế độ theo đợt (ADR-008 cập nhật 20/11). Sau khi xong hết tính năng: đợt dọn lỗi nhỏ `docs/backlog-loi-nho.md`, viết hướng dẫn tự code còn nợ cho UC-28 và các UC sau (hướng dẫn UC-28 hiện là bản thiết kế cũ, chưa khớp mã). Khi làm UC-27: quyết món mặc định của hợp đồng đã kết thúc có còn chặn bỏ nhóm, xóa món không (`docs/dev-guides/uc-25-ngan-hang-mon.md`, ghi chú khi dựng)
 - [ ] Nhóm đọc `docs/development-plan.md`, ADR-008, `docs/dev-guides/` (hướng dẫn tự code từng UC) và phân công UC; bản tham khảo đã có giai đoạn 0, UC-03, UC-01, UC-02, UC-06, UC-11, UC-25
 - [ ] Bổ sung vào `uc-specs.md` BR-32.4 vế "tính trên lượt chưa hủy" (Q-83)
 
 ## Đã xong
 
+- [x] `/orchestrate` UC-28 Gói suất mẫu và cơ cấu suất (20/11/2026, chế độ theo đợt, V10, `/supplier/packages`, thẻ Cơ cấu món): QA APPROVED, Security PASS, không vòng sửa; backend 123/123, Vitest 78/78, Playwright 68 đạt
 - [x] `/orchestrate` (20/11/2026), QA APPROVED, Security PASS: đợt 2 UC-02 Đăng ký, UC-06 Xác minh, UC-11 Hồ sơ công khai nhà cung cấp; đợt 3 UC-25 Ngân hàng món và nhóm món (V9, `/supplier/dishes`, hai vòng sửa). Hướng dẫn tự code `docs/dev-guides/uc-02-*.md`, `uc-06-*.md`, `uc-11-*.md`, `uc-25-*.md`
 - [x] Kịch bản nghiệp vụ gốc, kịch bản hoàn chỉnh `analysis/scenario.md` (15 giai đoạn, dữ liệu mẫu, trạng thái) và bản văn xuôi `analysis/scenario-narrative.md`
 - [x] Cấu trúc thư mục 3 giai đoạn, workflow `/start` · `/handoff` · `/elicit`, khung analysis và design
@@ -69,7 +70,6 @@
 - [x] Quy tắc viết WR-01 đến WR-53, KT-01 đến KT-07 (`analysis/uc/writing-rules.md`, áp dụng mọi tài liệu); rà `uc-specs.md` theo quy tắc; tên UC bỏ `&` và viết đủ "nhà cung cấp" (14/11)
 - [x] Báo cáo (17/11): Chương 1 Tổng quan đề tài, 3.1 rút gọn, danh sách use case ở 3.2.1, đặc tả chi tiết ở 3.3.2; script tìm đề mục bỏ qua Mục lục
 - [x] Sơ đồ Activity: sửa thứ tự kiểm tra, guard true/false, vòng lặp UC-22, đầu mũi tên; báo cáo 3.4 có 26 sơ đồ theo tác nhân (17/11, PR #12)
-- [x] Merge vào `main`: PR #1 đến #12; xuất lại `KichBanNghiepVu - Nhom 14.docx` theo định dạng file chuẩn (13/11)
 
 ## Câu hỏi nghiệp vụ còn mở
 
