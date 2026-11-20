@@ -9,7 +9,7 @@ async function expectNoHorizontalOverflow(page: Page) {
 }
 
 test("trang công khai không tràn ngang", async ({ page }) => {
-  for (const path of ["/login", "/register", "/register/company", "/meal-types", "/forgot-password"]) {
+  for (const path of ["/login", "/register", "/register/company", "/register/supplier", "/meal-types", "/forgot-password"]) {
     await page.goto(path);
     // Không dùng waitForLoadState("networkidle"): Vite dev giữ kết nối HMR nên mạng không bao giờ rảnh.
     await expect(page.getByRole("heading").first()).toBeVisible();

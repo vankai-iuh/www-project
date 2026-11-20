@@ -126,6 +126,15 @@ class RegistrationTests extends IntegrationTest {
                 .andExpect(jsonPath("$.errors.phone").value("Số điện thoại gồm 10 chữ số, bắt đầu bằng 0."));
     }
 
+    /** 72 ký tự nhưng 143 byte UTF-8: BCrypt ném lỗi nếu không chặn trước (UC-02 dùng chung quy tắc). */
+    @Test
+    void passwordLongerThan72BytesIsMarked() throws Exception {
+        var body = new HashMap<>(form("0312345678", "lan@anphat.vn"));
+        body.put("password", "1" + "Đ".repeat(71));
+        register(body).andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.errors.password").value("Mật khẩu tối thiểu 8 ký tự, gồm cả chữ và số."));
+    }
+
     @Test
     void taxCodeOfActiveCompanyIsRejectedButLockedCompanyIsNot() throws Exception {
         companyAccount("admin@khac.vn", "COMPANY_ADMIN", "ACTIVE", "ACTIVE");   // mã 0312345678

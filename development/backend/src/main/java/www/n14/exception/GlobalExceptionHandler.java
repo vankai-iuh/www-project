@@ -9,10 +9,12 @@ import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.ProblemDetail;
 import org.springframework.http.ResponseEntity;
 import org.springframework.orm.ObjectOptimisticLockingFailureException;
+import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.context.request.WebRequest;
+import org.springframework.web.multipart.MaxUploadSizeExceededException;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
 
 /** Mọi lỗi trả về dạng ProblemDetail (RFC 9457). */
@@ -46,14 +48,37 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
                 "Dữ liệu đã tồn tại hoặc vừa được người khác cập nhật. Vui lòng tải lại.");
     }
 
+    /**
+     * Request vượt giới hạn multipart (spring.servlet.multipart) bị chặn trước khi tới controller: trả 400 với câu
+     * của UC-02 ngoại lệ 4.3 thay vì 413 mặc định. shortcut: UC khác có câu riêng cho file thì tách theo đường dẫn.
+     */
+    @Override
+    protected ResponseEntity<Object> handleMaxUploadSizeExceededException(MaxUploadSizeExceededException e,
+            HttpHeaders headers, HttpStatusCode status, WebRequest request) {
+        return ResponseEntity.badRequest().body(ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST,
+                "Chỉ chấp nhận file PDF, JPG, PNG, tối đa 5 MB."));
+    }
+
     /** Lỗi kiểm dữ liệu: thêm thuộc tính errors (trường, câu thông báo) để frontend tô đỏ ô nhập. */
     @Override
     protected ResponseEntity<Object> handleMethodArgumentNotValid(MethodArgumentNotValidException e,
             HttpHeaders headers, HttpStatusCode status, WebRequest request) {
         Map<String, String> errors = new LinkedHashMap<>();
-        e.getBindingResult().getFieldErrors().forEach(f -> errors.putIfAbsent(f.getField(), f.getDefaultMessage()));
+        e.getBindingResult().getFieldErrors().forEach(f -> errors.putIfAbsent(f.getField(), message(f)));
         ProblemDetail body = ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, INVALID_FIELDS);
         body.setProperty("errors", errors);
         return ResponseEntity.badRequest().body(body);
+    }
+
+    /** Lỗi chuyển kiểu (vd wardId=abc) mang câu tiếng Anh kèm tên lớp Java: thay bằng câu tiếng Việt. */
+    private static String message(FieldError f) {
+        if (!f.isBindingFailure()) {
+            return f.getDefaultMessage();
+        }
+        return switch (f.getField()) {
+            case "wardId" -> "Vui lòng chọn Phường/Xã.";
+            case "foodSafetyIssuedOn", "foodSafetyExpiresOn" -> "Ngày không đúng định dạng.";
+            default -> "Giá trị không hợp lệ.";
+        };
     }
 }

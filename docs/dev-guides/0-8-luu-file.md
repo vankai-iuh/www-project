@@ -41,7 +41,7 @@ spring:
   servlet:
     multipart:
       max-file-size: 5MB
-      max-request-size: 6MB
+      max-request-size: 11MB   # UC-02 gửi hai file 5 MB
 app:
   storage:
     root: ./data/uploads
@@ -89,7 +89,8 @@ ResponseEntity<Resource> scan(@PathVariable Long id) {
     Contract c = contractService.getVisible(id);                  // 404 nếu không thuộc tổ chức
     return ResponseEntity.ok()
             .contentType(MediaType.APPLICATION_PDF)
-            .header(HttpHeaders.CONTENT_DISPOSITION, "inline; filename=\"" + c.getScanName() + "\"")
+            .header(HttpHeaders.CONTENT_DISPOSITION,
+                    ContentDisposition.attachment().filename(c.getScanName(), StandardCharsets.UTF_8).build().toString())
             .body(fileStorage.load(c.getScanKey()));
 }
 ```
@@ -109,3 +110,10 @@ ResponseEntity<Resource> scan(@PathVariable Long id) {
 
 - `docs/decisions/004-tech-stack.md` (lưu file trên ổ đĩa)
 - `analysis/uc/uc-specs.md` các ngoại lệ về file ở UC-02, UC-11, UC-19
+
+## Ghi chú khi dựng bản tham khảo (20/11/2026, UC-02)
+
+- Phần tối thiểu đã làm cùng UC-02: `file/FileStorage.java` (gói tên `file`, không đặt `storage` vì `.gitignore` của backend bỏ qua `storage/`), `file/StoredFile.java`, `config/StorageProperties.java`. Chi tiết từng bước ở `uc-02-dang-ky-nha-cung-cap.md` bước 2.
+- File lưu xong tự xóa khi giao dịch rollback; `deleteAfterCommit` xóa file khi hủy bản ghi chứa nó.
+- Tên gốc được làm sạch (bỏ ký tự điều khiển, `\`, `"`) trước khi lưu. Khi trả file dùng `ContentDisposition.attachment().filename(name, UTF_8)` như ví dụ bước 4 và `Content-Type` theo loại đã nhận diện, không ghép chuỗi tên vào header (security-reviewer, 20/11/2026).
+- Vượt giới hạn multipart trả 400 câu 4.3 của UC-02 cho mọi đường dẫn (`shortcut` trong `GlobalExceptionHandler`); UC có câu riêng thì tách theo đường dẫn.

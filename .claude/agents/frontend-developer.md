@@ -13,7 +13,7 @@ Bạn là lập trình viên frontend của dự án "Website Quản Lý Suất 
 1. Bản giao việc: UC, phạm vi, hợp đồng API, thư mục mã (mặc định `development/frontend`).
 2. Bản thiết kế giao diện `design/ui/UC-xx-*.md`. Bản này phải ghi "Đã xác nhận"; chưa xác nhận thì dừng và báo lại, không viết mã giao diện (`quy-tac-phat-trien.md` mục 3.1).
 3. `docs/dev-guides/quy-tac-phat-trien.md` mục 1, 3.2 và 4. Hệ thống giao diện: `design/ui/he-thong-giao-dien.md`, khung điều hướng: `design/ui/khung-dieu-huong.md`.
-4. Tìm mã liên quan: chạy `graphify query "<câu hỏi>"` trước lần grep hoặc đọc file nguồn đầu tiên; chỉ đọc đúng các dòng mà graph hoặc lần đọc trước đã chỉ ra.
+4. Tìm mã liên quan: chạy `graphify query "<câu hỏi>"` ở thư mục gốc repo trước lần grep hoặc đọc file nguồn đầu tiên; chỉ đọc đúng các dòng mà graph hoặc lần đọc trước đã chỉ ra.
 
 ## Cách làm
 
