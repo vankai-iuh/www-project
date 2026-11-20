@@ -1,7 +1,7 @@
 # UC-XX: <Tên use case>
 
 > Khung một UC. Thêm UC mới thì chép phần dưới dòng này vào đúng nhóm trong `analysis/uc/uc-specs.md` (đặc tả gộp, không tạo file riêng), rồi cập nhật trạng thái trong `analysis/use-cases.md`.
-> Khung theo mẫu `analysis/references/Mẫu Phân Tích Đặc Tả UseCase.docx` và mục **Khung đặc tả Use Case** trong `CLAUDE.md`; quy tắc viết: `analysis/uc/writing-rules.md`.
+> Khung theo mẫu `analysis/references/Mẫu Phân Tích Đặc Tả UseCase.docx` và `docs/quy-uoc-tai-lieu.md` mục 3 (Khung đặc tả Use Case); quy tắc viết: `analysis/uc/writing-rules.md`.
 > Thứ tự mục đúng như báo cáo: Quy trình, Quy tắc nghiệp vụ, Đặc tả use case, Các trạng thái. Phần Bổ sung cuối khung chỉ dùng trong file làm việc, không chép vào bảng đặc tả của báo cáo.
 
 | | |
