@@ -3,10 +3,10 @@ import { CAPACITY_ORDER_ERROR, profileSchema, toFormValues, toRequest, type Prof
 
 const valid: ProfileFormInput = {
   displayName: "Bếp Phúc Lộc",
-  deliveryWards: [{ id: 1, name: "Phường Tân Thuận", province: "Thành phố Hồ Chí Minh" }],
+  deliveryWards: [{ id: 1, name: "Phường Tân Thuận", provinceId: 79, provinceName: "Thành phố Hồ Chí Minh" }],
   minCapacity: "50", maxCapacity: "500", servesSavory: true, servesVegetarian: false, mealTypeIds: [2],
   businessContact: "", dailyOutput: "", preparationLeadTimeHours: "",
-  kitchen: { name: "", address: "12 Tân Thuận Đông", province: "Thành phố Hồ Chí Minh", wardId: "1" },
+  kitchen: { name: "", address: "12 Tân Thuận Đông", province: "79", wardId: "1" },
 };
 
 const messages = (v: ProfileFormInput) => {

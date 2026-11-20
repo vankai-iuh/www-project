@@ -12,3 +12,6 @@
 | 3 | UC-28 | `MealPackageService.java:84-107` | Hai người sửa cùng một gói cùng lúc: không có khóa dòng hay cột phiên bản, người sau ghi đè | Thêm `@Version` cho `MealPackage` nếu áp NFR-14 cho gói | Chưa sửa |
 | 3 | UC-28 | `MealPackageTests.java` | Thiếu test `PUT`, `deactivate`, `activate` vào gói đã xóa ra 404 (mã đã chặn qua `own()`) | Thêm test | Chưa sửa |
 | 3 | UC-28 | `package-editor.tsx` | Hộp thoại rời trang chỉ chặn điều hướng trong ứng dụng, chưa có `beforeunload` khi đóng tab | Thêm `beforeunload` khi biểu mẫu có thay đổi | Chưa sửa |
+| Refactor địa chỉ | UC-01, UC-02, UC-11 | `SupplierProfileTests`, `RegistrationTests`, `SupplierRegistrationTests` | Chưa có test chặn hồi quy: sửa hồ sơ bếp không tạo thêm dòng `address`; kích hoạt tạo đúng một dòng `address` | Thêm assert đếm bảng `address` trước và sau | Chưa sửa |
+| Refactor địa chỉ | UC-18 | `AddressMigrationTests` | Test V11 chưa phủ `delivery_address` (bảng chưa có dữ liệu ở giai đoạn này) | Thêm khi làm UC-18, cùng entity `DeliveryAddress` với `@OneToOne Address` | Chưa sửa |
+| Refactor địa chỉ | UC-34 | `Address.fullText()` | Hàm dựng địa chỉ đầy đủ chưa có test, chưa nơi nào gọi | Thêm test khi UC-34 dùng cho `delivery_address_snapshot` | Chưa sửa |

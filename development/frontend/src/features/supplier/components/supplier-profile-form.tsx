@@ -11,7 +11,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Field, FieldError, FieldGroup, FieldLabel, FieldLegend, FieldSet } from "@/components/ui/field";
 import { ApiError } from "@/lib/api/client";
-import { useWards } from "@/lib/api/locations";
+import { useProvinces, useWards } from "@/lib/api/locations";
 import { useMealTypes } from "@/lib/api/meal-types";
 import { openFile } from "@/lib/open-file";
 import { formatDate } from "@/lib/format";
@@ -42,6 +42,7 @@ export function SupplierProfileForm({ profile, onSave }: {
     resolver: zodResolver(profileSchema), defaultValues: toFormValues(profile),
   });
   const mealTypes = useMealTypes();
+  const provinces = useProvinces();
   const avatar = useUploadAvatar();
   const addPhoto = useAddMenuPhoto();
   const deletePhoto = useDeleteMenuPhoto();
@@ -68,7 +69,7 @@ export function SupplierProfileForm({ profile, onSave }: {
   const onlyOrderError = messages.length > 0 && messages.every((m) => m === CAPACITY_ORDER_ERROR);
   const general = problem ?? (cardEmpty ? REQUIRED_CARD_ERROR : messages.length > 0 && !onlyOrderError ? GENERAL_ERROR : undefined);
   const kitchenProvince = useWatch({ control: form.control, name: "kitchen.province" });
-  const kitchenWards = useWards(kitchenProvince || undefined);
+  const kitchenWards = useWards(kitchenProvince ? Number(kitchenProvince) : undefined);
 
   const previewModel = (): SupplierProfileViewModel => {
     const v = form.getValues();
@@ -95,7 +96,7 @@ export function SupplierProfileForm({ profile, onSave }: {
       preparationLeadTimeHours: Number(v.preparationLeadTimeHours) || undefined,
       kitchen: {
         code: profile.kitchen?.code, name: v.kitchen.name, address: v.kitchen.address,
-        wardName, provinceName: v.kitchen.province,
+        wardName, provinceName: provinces.data?.find((p) => String(p.id) === v.kitchen.province)?.name ?? profile.kitchen?.provinceName,
       },
       avatar: <AuthImage source={profile.avatarFileName ? "avatar" : null} version={profile.avatarFileName} alt="Ảnh đại diện" fallback={v.displayName} className="size-16 shrink-0" />,
       photos: profile.menuPhotos?.length ? (
