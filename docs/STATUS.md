@@ -2,7 +2,7 @@
 
 > File này là "trí nhớ chung" của team. Giữ **ngắn** (≤ 80 dòng): chỉ trạng thái hiện tại.
 > Lịch sử chi tiết nằm trong `docs/handoff/` (mới nhất: `2026-11-18-mai-van-khai-class-diagram-review.md`), quyết định nằm trong `docs/decisions/`.
-> Cập nhật lần cuối: 2026-11-20, bởi: Mai Văn Khai và Claude (`/orchestrate UC-06` nghiệm thu)
+> Cập nhật lần cuối: 2026-11-20, bởi: Mai Văn Khai và Claude (`/orchestrate UC-11` nghiệm thu, xong đợt 2)
 
 ## Giai đoạn hiện tại
 
@@ -31,7 +31,7 @@
 | Báo cáo: Danh mục chữ viết tắt, Chương 1, 3.1, 3.2.1, 3.3.1 (sơ đồ), 3.3.2, 3.4 (26 sơ đồ Activity theo tác nhân) | Mai Văn Khai | `main` (PR #10, #12 đã merge) | Sinh bằng `build_uc_section.py`, `insert_uc_diagram.py`, `insert_activity_diagrams.py`. **Chờ nhóm review bản Word** |
 | Review quyết định điểm mù Q-76 đến Q-82, NFR-14 | Cả nhóm | `main` (PR #6) | Đã đưa vào `scenario.md`, `nfr.md`, `uc-specs.md` và báo cáo (15/11). **Chờ nhóm review** |
 | Duyệt sơ đồ Activity (26), Class và ERD | Mai Văn Khai | Activity: `main` (PR #12); Class, ERD: `khai/class-diagram-review` (PR #13, chờ duyệt) | Activity đã sửa thứ tự kiểm tra, guard true/false. Class: kế thừa tài khoản và tổ chức, tên quan hệ tiếng Anh, Association Class `DefaultDish`, bảng `portion_item`, Q-83, Q-84; giải thích ở `design/class/giai-thich-class-diagram.md`. **Mai Văn Khai review và duyệt ngày 19/11** |
-| Bản tham khảo `development/`: giai đoạn 0, UC-03, UC-01, UC-02, UC-06, khung điều hướng bốn vai trò, trang tổng quan quản trị (dữ liệu thật) | Mai Văn Khai và Claude với agent | `khai/UC-06-xac-minh-nha-cung-cap` (tách từ nhánh UC-02, chưa push) | Backend 69/69, Vitest 40/40, Playwright 41 đạt. Tiếp: UC-11 hồ sơ nhà cung cấp (đợt 2). Chờ Mai Văn Khai quyết: giới hạn tần suất API đăng ký công khai, thời gian chờ gửi lại link |
+| Bản tham khảo `development/`: giai đoạn 0, UC-03, UC-01, UC-02, UC-06, UC-11 (xong đợt 2), khung điều hướng, trang tổng quan quản trị và nhà cung cấp | Mai Văn Khai và Claude với agent | `khai/UC-11-ho-so-nha-cung-cap` (tách từ nhánh UC-06, chưa push) | Backend 89/89, Vitest 59/59, Playwright 51 đạt. Tiếp: đợt 3 theo sitemap mục 5.2. Chờ Mai Văn Khai quyết: giới hạn tần suất API đăng ký công khai, thời gian chờ gửi lại link |
 
 ## Tiếp theo
 
@@ -50,7 +50,7 @@
 
 ## Đã xong
 
-- [x] UC-02 Đăng ký và UC-06 Xác minh tài khoản nhà cung cấp (20/11/2026, `/orchestrate`): QA APPROVED, Security PASS; hướng dẫn tự code `docs/dev-guides/uc-02-*.md`, `uc-06-*.md`
+- [x] Đợt 2 (20/11/2026, `/orchestrate`): UC-02 Đăng ký, UC-06 Xác minh, UC-11 Hồ sơ công khai nhà cung cấp; QA APPROVED, Security PASS; hướng dẫn tự code `docs/dev-guides/uc-02-*.md`, `uc-06-*.md`, `uc-11-*.md`
 - [x] Kịch bản nghiệp vụ gốc, kịch bản hoàn chỉnh `analysis/scenario.md` (15 giai đoạn, dữ liệu mẫu, trạng thái) và bản văn xuôi `analysis/scenario-narrative.md`
 - [x] Cấu trúc thư mục 3 giai đoạn, workflow `/start` · `/handoff` · `/elicit`, khung analysis và design
 - [x] ADR-007 (19/11): mã nguồn ở repo riêng `enterprise-catering-platform`; backend MVC nhiều tầng chia module trong mỗi tầng, gói `www.n14`

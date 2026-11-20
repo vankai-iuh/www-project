@@ -35,5 +35,11 @@
 | GET | `/api/admin/supplier-verifications/{supplierId}/submissions/{submissionId}/business-license`, `/api/admin/supplier-verifications/{supplierId}/food-safety-cert` | UC-06 | Quản trị nền tảng | Tải file (`Content-Disposition: attachment`, `Content-Type` theo loại đã nhận diện); 404 khi không thuộc nhà cung cấp |
 | POST | `/api/admin/supplier-verifications/{supplierId}/submissions/{submissionId}/verify` | UC-06 | Quản trị nền tảng | Xác minh (bước 6); 409 "Trạng thái đã thay đổi, vui lòng tải lại." khi lần gửi không còn chờ xét (NFR-14) |
 | POST | `/api/admin/supplier-verifications/{supplierId}/submissions/{submissionId}/reject` | UC-06 | Quản trị nền tảng | Từ chối kèm `reason` (5a); 400 câu 5a.2.1 hoặc lý do quá 1000 ký tự; 409 như trên |
+| GET | `/api/supplier/profile` | UC-11 | Admin nhà cung cấp | Hồ sơ tự khai, bếp B01, giấy an toàn thực phẩm (`valid` tính theo ngày hôm nay), ảnh, `missingFields` (BR-11.11), lần gửi xác minh gần nhất (lý do khi `NEEDS_INFO`); `priceRange`, `samplePackages` trống tới UC-16, UC-28 |
+| PUT | `/api/supplier/profile` | UC-11 | Admin nhà cung cấp | Lưu hồ sơ; 400 câu 6.1 hoặc 6.2 hoặc câu chung, `errors` theo trường (khối bếp dùng khóa `kitchen.address`, `kitchen.wardId`); không nhận tên pháp lý, mã số thuế (BR-11.7) |
+| POST, GET | `/api/supplier/profile/avatar` | UC-11 | Admin nhà cung cấp | Tải lên ảnh đại diện (JPG, PNG, 5 MB) và đọc ảnh (`inline`) |
+| POST, GET, DELETE | `/api/supplier/profile/menu-photos`, `/api/supplier/profile/menu-photos/{photoId}` | UC-11 | Admin nhà cung cấp | Ảnh thực đơn mẫu, tối đa 10; ảnh của nhà cung cấp khác 404 |
+| POST, GET | `/api/supplier/profile/food-safety-cert` | UC-11 | Admin nhà cung cấp | Giấy chứng nhận an toàn thực phẩm kèm ngày cấp, ngày hết hạn (3a; 3a.2.1, 3a.2.2) và tải file |
+| POST | `/api/supplier/verification/resubmit` | UC-11 | Admin nhà cung cấp | Gửi xác minh lại khi lần gửi gần nhất `NEEDS_INFO` (1a): tên pháp lý, mã số thuế, file tùy chọn; tạo lần gửi `RESUBMITTED`; 400 câu 1a.2.1, 409 câu NFR-14 |
 | GET | `/api/admin/dashboard` | UC-06, UC-42 | Quản trị nền tảng | Số liệu trang tổng quan quản trị, hàng chờ tối đa 5, 5 lần khóa, mở khóa gần nhất |
 | GET | `/api/account/me` | UC-03 | Đã đăng nhập | Id, email, họ tên, vai trò, tên tổ chức; frontend chọn trang chủ theo vai trò |

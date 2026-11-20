@@ -4,6 +4,94 @@
  */
 
 export interface paths {
+    "/api/supplier/profile": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** UC-11 Hồ sơ công khai của nhà cung cấp đang đăng nhập */
+        get: operations["profile"];
+        /** UC-11 Lưu hồ sơ công khai */
+        put: operations["update"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/supplier/verification/resubmit": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** UC-11 Sửa thông tin pháp lý và gửi xác minh lại sau khi bị yêu cầu bổ sung */
+        post: operations["resubmit"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/supplier/profile/menu-photos": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** UC-11 Thêm ảnh thực đơn mẫu (JPG, PNG, tối đa 5 MB, tối đa 10 ảnh) */
+        post: operations["addMenuPhoto"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/supplier/profile/food-safety-cert": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** UC-11 Tải giấy chứng nhận an toàn thực phẩm */
+        get: operations["foodSafetyCert"];
+        put?: never;
+        /** UC-11 Tải lên giấy chứng nhận an toàn thực phẩm kèm ngày cấp, ngày hết hạn */
+        post: operations["changeFoodSafetyCert"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/supplier/profile/avatar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** UC-11 Xem ảnh đại diện */
+        get: operations["avatar"];
+        put?: never;
+        /** UC-11 Tải lên ảnh đại diện (JPG, PNG, tối đa 5 MB) */
+        post: operations["changeAvatar"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/public/registrations/{id}/resend": {
         parameters: {
             query?: never;
@@ -174,6 +262,24 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/supplier/profile/menu-photos/{photoId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** UC-11 Xem ảnh thực đơn mẫu */
+        get: operations["menuPhoto"];
+        put?: never;
+        post?: never;
+        /** UC-11 Xóa ảnh thực đơn mẫu */
+        delete: operations["deleteMenuPhoto"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/public/wards": {
         parameters: {
             query?: never;
@@ -284,7 +390,7 @@ export interface paths {
             cookie?: never;
         };
         /** UC-06 Tải giấy chứng nhận an toàn thực phẩm */
-        get: operations["foodSafetyCert"];
+        get: operations["foodSafetyCert_1"];
         put?: never;
         post?: never;
         delete?: never;
@@ -331,6 +437,51 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        KitchenInput: {
+            name?: string;
+            address: string;
+            /** Format: int64 */
+            wardId: number;
+        };
+        SupplierProfileRequest: {
+            displayName: string;
+            businessContact?: string;
+            /** Format: int32 */
+            minCapacity: number;
+            /** Format: int32 */
+            maxCapacity: number;
+            servesSavory?: boolean;
+            servesVegetarian?: boolean;
+            /** Format: int32 */
+            dailyOutput?: number;
+            /** Format: int32 */
+            preparationLeadTimeHours?: number;
+            deliveryWardIds: number[];
+            mealTypeIds: number[];
+            kitchen?: components["schemas"]["KitchenInput"];
+        };
+        MessageResponse: {
+            message?: string;
+        };
+        ResubmitVerificationRequest: {
+            legalName: string;
+            taxCode: string;
+            /** Format: binary */
+            businessLicense?: string;
+        };
+        MenuPhoto: {
+            /** Format: int64 */
+            id?: number;
+            fileName?: string;
+        };
+        FoodSafetyCertRequest: {
+            /** Format: binary */
+            file: string;
+            /** Format: date */
+            issuedOn: string;
+            /** Format: date */
+            expiresOn: string;
+        };
         SupplierRegistrationRequest: {
             legalName: string;
             taxCode: string;
@@ -373,9 +524,6 @@ export interface components {
         ActivationRequest: {
             token: string;
         };
-        MessageResponse: {
-            message?: string;
-        };
         RejectVerificationRequest: {
             reason: string;
         };
@@ -406,6 +554,67 @@ export interface components {
             email: string;
             password: string;
         };
+        FoodSafetyCert: {
+            fileName?: string;
+            /** Format: date */
+            issuedOn?: string;
+            /** Format: date */
+            expiresOn?: string;
+            valid?: boolean;
+        };
+        KitchenInfo: {
+            code?: string;
+            name?: string;
+            address?: string;
+            /** Format: int64 */
+            wardId?: number;
+            wardName?: string;
+            provinceName?: string;
+        };
+        LatestSubmission: {
+            /** @enum {string} */
+            status?: "SUBMITTED" | "NEEDS_INFO" | "RESUBMITTED" | "VERIFIED";
+            /** Format: date-time */
+            submittedAt?: string;
+            reason?: string;
+        };
+        MealTypeItem: {
+            /** Format: int64 */
+            id?: number;
+            name?: string;
+        };
+        SupplierProfileResponse: {
+            /** Format: int64 */
+            supplierId?: number;
+            legalName?: string;
+            taxCode?: string;
+            /** @enum {string} */
+            status?: "PENDING_VERIFICATION" | "VERIFIED";
+            /** Format: date-time */
+            verifiedAt?: string;
+            displayName?: string;
+            avatarFileName?: string;
+            businessContact?: string;
+            /** Format: int32 */
+            minCapacity?: number;
+            /** Format: int32 */
+            maxCapacity?: number;
+            servesSavory?: boolean;
+            servesVegetarian?: boolean;
+            /** Format: int32 */
+            dailyOutput?: number;
+            /** Format: int32 */
+            preparationLeadTimeHours?: number;
+            deliveryWards?: components["schemas"]["WardResponse"][];
+            mealTypes?: components["schemas"]["MealTypeItem"][];
+            kitchen?: components["schemas"]["KitchenInfo"];
+            foodSafetyCert?: components["schemas"]["FoodSafetyCert"];
+            menuPhotos?: components["schemas"]["MenuPhoto"][];
+            missingFields?: string[];
+            latestSubmission?: components["schemas"]["LatestSubmission"];
+            priceRange?: unknown;
+            samplePackages?: unknown[];
+        };
         WardResponse: {
             /** Format: int64 */
             id?: number;
@@ -428,18 +637,6 @@ export interface components {
             fullName?: string;
             email?: string;
             phone?: string;
-        };
-        FoodSafetyCert: {
-            fileName?: string;
-            /** Format: date */
-            issuedOn?: string;
-            /** Format: date */
-            expiresOn?: string;
-        };
-        KitchenInfo: {
-            address?: string;
-            wardName?: string;
-            provinceName?: string;
         };
         Submission: {
             /** Format: int64 */
@@ -505,6 +702,192 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    profile: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["SupplierProfileResponse"];
+                };
+            };
+        };
+    };
+    update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SupplierProfileRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["MessageResponse"];
+                };
+            };
+        };
+    };
+    resubmit: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "multipart/form-data": components["schemas"]["ResubmitVerificationRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["MessageResponse"];
+                };
+            };
+        };
+    };
+    addMenuPhoto: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "multipart/form-data": {
+                    /** Format: binary */
+                    file?: string;
+                };
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["MenuPhoto"];
+                };
+            };
+        };
+    };
+    foodSafetyCert: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": string;
+                };
+            };
+        };
+    };
+    changeFoodSafetyCert: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "multipart/form-data": components["schemas"]["FoodSafetyCertRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["MessageResponse"];
+                };
+            };
+        };
+    };
+    avatar: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": string;
+                };
+            };
+        };
+    };
+    changeAvatar: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "multipart/form-data": {
+                    /** Format: binary */
+                    file?: string;
+                };
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["MessageResponse"];
+                };
+            };
+        };
+    };
     resend: {
         parameters: {
             query?: never;
@@ -737,6 +1120,48 @@ export interface operations {
             };
         };
     };
+    menuPhoto: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                photoId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": string;
+                };
+            };
+        };
+    };
+    deleteMenuPhoto: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                photoId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     wards: {
         parameters: {
             query: {
@@ -864,7 +1289,7 @@ export interface operations {
             };
         };
     };
-    foodSafetyCert: {
+    foodSafetyCert_1: {
         parameters: {
             query?: never;
             header?: never;

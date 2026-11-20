@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import { admin } from "./accounts.ts";
-import { login, registerAndActivateSupplier, unique } from "./supplier-helpers.ts";
+import { login, PASSWORD, registerAndActivateSupplier, unique } from "./supplier-helpers.ts";
 
 // Responsive: chạy ở cả hai project (desktop 1280 x 800, mobile 375 x 812). Không trang nào tràn ngang.
 
@@ -44,4 +44,19 @@ test("chi tiết xác minh nhà cung cấp không tràn ngang, hai nút bấm đ
   await expect(verify).toBeInViewport();
   await expect(page.getByRole("button", { name: "Từ chối" })).toBeEnabled();
   await expectNoHorizontalOverflow(page);
+});
+
+test("trang hồ sơ nhà cung cấp không tràn ngang, nút Lưu bấm được", async ({ page }) => {
+  const email = await registerAndActivateSupplier(page, `Bếp Hồ Sơ Responsive ${unique()}`);
+  await login(page, email, PASSWORD);
+  await expect(page).toHaveURL(/\/supplier$/);
+  for (const path of ["/supplier", "/supplier/profile", "/supplier/profile/legal"]) {
+    await page.goto(path);
+    await expect(page.getByRole("button", { name: "Đăng xuất" })).toBeInViewport();
+    await expectNoHorizontalOverflow(page);
+  }
+  await page.goto("/supplier/profile");
+  const save = page.getByRole("button", { name: "Lưu", exact: true });
+  await save.scrollIntoViewIfNeeded();
+  await expect(save).toBeInViewport();
 });

@@ -1,18 +1,16 @@
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { Controller, useForm, type Control, type Path } from "react-hook-form";
 import { z } from "zod";
+import { FilePicker } from "@/components/file-picker";
+import { FILE_ERROR, validFile } from "@/lib/validation";
 import { Button } from "@/components/ui/button";
-import { Field, FieldError, FieldGroup, FieldLabel, FieldLegend, FieldSet } from "@/components/ui/field";
-import { Input } from "@/components/ui/input";
+import { FieldGroup, FieldLegend, FieldSet } from "@/components/ui/field";
 import { Separator } from "@/components/ui/separator";
 import type { SupplierRegistration } from "../api/registration";
 import { applySubmitError, BASE_EMPTY, baseShape, GENERAL_ERROR, type SubmitProblem } from "../registration-schema";
 import { ContactFields, ProvinceWardFields, TextInput } from "./registration-fields";
 
-const FILE_ERROR = "Chỉ chấp nhận file PDF, JPG, PNG, tối đa 5 MB."; // ngoại lệ 4.3
-const MAX_BYTES = 5 * 1024 * 1024;
-const validFile = (f: File) => /\.(pdf|jpe?g|png)$/i.test(f.name) && f.size <= MAX_BYTES;
 
 const file = z.instanceof(File).nullable().refine((f) => !f || validFile(f), FILE_ERROR);
 
@@ -46,71 +44,23 @@ const EMPTY: FormInput = {
   ...BASE_EMPTY, businessLicense: null, foodSafetyCert: null, foodSafetyIssuedOn: "", foodSafetyExpiresOn: "",
 };
 
-const size = (f: File) =>
-  f.size < 0.1 * 1024 * 1024
-    ? `${Math.max(1, Math.round(f.size / 1024))} KB`
-    : `${(f.size / 1024 / 1024).toLocaleString("vi-VN", { minimumFractionDigits: 1, maximumFractionDigits: 1 })} MB`;
-
 /** Ô chọn file: báo sai loại hoặc quá 5 MB ngay khi chọn (design UC-02 mục 4). */
 function FileInput({ control, name, label, onPick }: {
   control: Control<FormInput>; name: "businessLicense" | "foodSafetyCert"; label: string; onPick: () => void;
 }) {
-  const input = useRef<HTMLInputElement>(null);
   return (
     <Controller
       name={name}
       control={control}
       render={({ field, fieldState }) => (
-        <Field data-invalid={fieldState.invalid}>
-          <FieldLabel htmlFor={name}>{label}</FieldLabel>
-          <Input
-            ref={input}
-            id={name}
-            type="file"
-            accept=".pdf,.jpg,.jpeg,.png"
-            className="sr-only"
-            tabIndex={-1}
-            aria-invalid={fieldState.invalid}
-            onBlur={field.onBlur}
-            onChange={(e) => {
-              field.onChange(e.target.files?.[0] ?? null);
-              onPick();
-            }}
-          />
-          <div className="flex flex-wrap items-center gap-2 text-[0.8125rem] text-muted-foreground">
-            <Button
-              type="button"
-              variant="outline"
-              aria-invalid={fieldState.invalid}
-              className={fieldState.invalid ? "border-destructive" : undefined}
-              onClick={() => input.current?.click()}
-            >
-              {field.value instanceof File ? "Chọn file khác" : "Chọn file"}
-            </Button>
-            {field.value instanceof File ? (
-              <>
-                <span>{field.value.name} · {size(field.value)}</span>
-                <Button
-                  type="button"
-                  variant="ghost"
-                  size="sm"
-                  aria-label={`Bỏ file ${label}`}
-                  onClick={() => {
-                    field.onChange(null);
-                    if (input.current) input.current.value = "";
-                    onPick();
-                  }}
-                >
-                  Bỏ
-                </Button>
-              </>
-            ) : (
-              <span>Chưa chọn file</span>
-            )}
-          </div>
-          <p className="text-[0.8125rem] text-muted-foreground">PDF, JPG, PNG, tối đa 5 MB.</p>
-          {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
-        </Field>
+        <FilePicker
+          id={name}
+          label={label}
+          value={field.value instanceof File ? field.value : null}
+          onChange={(f) => { field.onChange(f); onPick(); }}
+          onBlur={field.onBlur}
+          error={fieldState.error}
+        />
       )}
     />
   );
