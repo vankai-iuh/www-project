@@ -85,8 +85,8 @@ public class RegistrationService {
     private static final Map<OrganizationType, String> ORGANIZATION_KIND = Map.of(
             OrganizationType.COMPANY, "doanh nghiệp", OrganizationType.SUPPLIER, "nhà cung cấp");
     static final String VERIFICATION_EVENT = "SUPPLIER_VERIFICATION_REQUEST";
-    private static final String VERIFICATION_SUBJECT = "Yêu cầu xác minh nhà cung cấp mới";
-    private static final String VERIFICATION_TEMPLATE = "supplier-verification-request";
+    static final String VERIFICATION_SUBJECT = "Yêu cầu xác minh nhà cung cấp mới";
+    static final String VERIFICATION_TEMPLATE = "supplier-verification-request";
     private static final String FILE_CATEGORY = "registration";
     static final long MAX_FILE_BYTES = 5L * 1024 * 1024;           // BR-02.7
     static final Duration LINK_VALIDITY = Duration.ofHours(24);   // BR-01.7

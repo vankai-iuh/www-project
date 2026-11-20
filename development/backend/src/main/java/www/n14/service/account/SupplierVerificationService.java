@@ -2,28 +2,37 @@ package www.n14.service.account;
 
 import java.time.Clock;
 import java.time.Instant;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.regex.Pattern;
 import lombok.RequiredArgsConstructor;
 import org.springframework.core.io.Resource;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.multipart.MultipartFile;
 import www.n14.dto.account.MessageResponse;
 import www.n14.dto.account.PendingVerificationResponse;
+import www.n14.dto.account.ResubmitVerificationRequest;
 import www.n14.dto.account.SupplierVerificationDetailResponse;
 import www.n14.dto.account.SupplierVerificationDetailResponse.Contact;
 import www.n14.dto.account.SupplierVerificationDetailResponse.FoodSafetyCert;
 import www.n14.dto.account.SupplierVerificationDetailResponse.KitchenInfo;
 import www.n14.dto.account.SupplierVerificationDetailResponse.Submission;
+import www.n14.entity.account.AccountStatus;
+import www.n14.entity.account.PlatformAdminAccount;
 import www.n14.entity.account.SupplierUserAccount;
 import www.n14.entity.account.UserAccount;
 import www.n14.entity.supplier.Kitchen;
+import www.n14.entity.supplier.SubmissionStatus;
 import www.n14.entity.supplier.Supplier;
+import www.n14.entity.supplier.SupplierStatus;
 import www.n14.entity.supplier.VerificationSubmission;
 import www.n14.exception.BusinessException;
+import www.n14.exception.GlobalExceptionHandler;
 import www.n14.file.FileStorage;
 import www.n14.file.StoredFile;
 import www.n14.repository.account.UserAccountRepository;
@@ -50,6 +59,10 @@ public class SupplierVerificationService {
     static final String NEEDS_INFO_EVENT = "SUPPLIER_NEEDS_INFO";
     private static final String NEEDS_INFO_SUBJECT = "Hồ sơ nhà cung cấp cần bổ sung";
     private static final String NEEDS_INFO_TEMPLATE = "supplier-needs-info";
+    static final String RESUBMITTED = "Đã gửi lại hồ sơ xác minh.";
+    static final String TAX_CODE_USED = "Mã số thuế đã được đăng ký.";   // UC-11 ngoại lệ 1a.2.1
+    private static final String TAX_CODE_INDEX = "ux_supplier_tax_code";
+    private static final String RESUBMIT_FILE_CATEGORY = "verification";
     private static final Pattern TRAILING_PUNCTUATION = Pattern.compile("[.!?…\\s]+$");
 
     private final VerificationSubmissionRepository submissions;
@@ -122,6 +135,57 @@ public class SupplierVerificationService {
         notifySupplier(v, NEEDS_INFO_EVENT, NEEDS_INFO_SUBJECT, NEEDS_INFO_TEMPLATE,
                 Map.of("reason", TRAILING_PUNCTUATION.matcher(cleaned).replaceAll("")));
         return new MessageResponse(INFO_REQUESTED);
+    }
+
+    /**
+     * UC-11 luồng 1a (BR-11.10): chỉ khi nhà cung cấp còn PENDING_VERIFICATION và lần gửi mới nhất ở NEEDS_INFO,
+     * không thì 409 (NFR-14). Khóa dòng nhà cung cấp nên hai lần gửi lại cùng lúc chạy lần lượt: lần sau thấy lần
+     * gửi RESUBMITTED vừa tạo và nhận 409. Không gửi file thì lần gửi mới tham chiếu file của lần trước.
+     */
+    @Transactional
+    public MessageResponse resubmit(long supplierId, ResubmitVerificationRequest r) {
+        Supplier s = suppliers.findForUpdate(supplierId).orElseThrow();
+        VerificationSubmission last = submissions.findFirstBySupplierIdOrderBySubmittedAtDescIdDesc(supplierId)
+                .filter(v -> v.getStatus() == SubmissionStatus.NEEDS_INFO
+                        && s.getStatus() == SupplierStatus.PENDING_VERIFICATION)
+                .orElseThrow(() -> new BusinessException(HttpStatus.CONFLICT, STATE_CHANGED));
+        Map<String, String> errors = new LinkedHashMap<>();
+        if (suppliers.existsByTaxCodeAndIdNot(r.taxCode(), supplierId)) {
+            errors.put("taxCode", TAX_CODE_USED);
+        }
+        MultipartFile license = r.businessLicense();
+        if (license != null && (license.getSize() > RegistrationService.MAX_FILE_BYTES
+                || files.detect(license) == null)) {   // PDF, JPG, PNG như UC-02
+            errors.put("businessLicense", RegistrationService.FILE_INVALID);
+        }
+        if (!errors.isEmpty()) {
+            throw new BusinessException(HttpStatus.BAD_REQUEST, GlobalExceptionHandler.INVALID_FIELDS,
+                    Map.of("errors", errors));
+        }
+        s.changeLegalInfo(r.legalName(), r.taxCode());
+        try {
+            // Nhà cung cấp khác vừa nhận cùng mã số thuế sau bước kiểm trên: chỉ mục duy nhất chặn, báo như 1a.2.1.
+            // Ghi xuống trước khi lưu file nên không để lại file mồ côi.
+            suppliers.flush();
+        } catch (DataIntegrityViolationException e) {
+            if (!String.valueOf(e.getMostSpecificCause().getMessage()).contains(TAX_CODE_INDEX)) {
+                throw e;
+            }
+            throw new BusinessException(HttpStatus.BAD_REQUEST, GlobalExceptionHandler.INVALID_FIELDS,
+                    Map.of("errors", Map.of("taxCode", TAX_CODE_USED)));
+        }
+        StoredFile file = license == null
+                ? new StoredFile(last.getBusinessLicenseFileKey(), last.getBusinessLicenseFileName())
+                : files.save(license, RESUBMIT_FILE_CATEGORY);
+        VerificationSubmission next = submissions.save(VerificationSubmission.resubmitted(s, file, clock.instant()));
+        // Báo quản trị như UC-02 (BR-02.11); shortcut: chỉ email, chưa có thông báo trong hệ thống.
+        for (PlatformAdminAccount admin : accounts.findPlatformAdmins(AccountStatus.ACTIVE)) {
+            email.enqueue(RegistrationService.VERIFICATION_EVENT, admin, RegistrationService.VERIFICATION_SUBJECT,
+                    RegistrationService.VERIFICATION_TEMPLATE,
+                    Map.of("legalName", s.getLegalName(), "taxCode", s.getTaxCode(), "resubmitted", true),
+                    RegistrationService.VERIFICATION_EVENT + ":" + next.getId() + ":" + admin.getId());
+        }
+        return new MessageResponse(RESUBMITTED);
     }
 
     /**

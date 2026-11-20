@@ -58,7 +58,7 @@ Trong các UC giai đoạn 1, một số phần phụ cũng chuyển giai đoạ
 
 | Mã | Tên use case | Actor chính | Module | Độ lớn | Ưu tiên (dev) | Giai đoạn | Đặc tả | Thiết kế | Code |
 |---|---|---|---|---|---|---|---|---|---|
-| UC-11 | Quản lý hồ sơ công khai nhà cung cấp | NCC | supplier | M | Must | 1 | Đã chốt | Chưa làm | Chưa làm |
+| UC-11 | Quản lý hồ sơ công khai nhà cung cấp | NCC | supplier | M | Must | 1 | Đã chốt | Chưa làm | Bản tham khảo: backend và giao diện xong, có E2E, QA và Security đã duyệt (20/11/2026) |
 | UC-12 | Tìm kiếm và xem hồ sơ nhà cung cấp | Guest, Doanh nghiệp | supplier | M | Must | 1 | Đã chốt | Chưa làm | Chưa làm |
 | UC-13 | Gửi lời mời hợp tác | Doanh nghiệp | supplier | S | Must | 1 | Đã chốt | Chưa làm | Chưa làm |
 | UC-14 | Phản hồi lời mời hợp tác | NCC | supplier | S | Must | 1 | Đã chốt | Chưa làm | Chưa làm |

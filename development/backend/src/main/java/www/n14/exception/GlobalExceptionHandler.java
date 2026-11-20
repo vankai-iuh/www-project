@@ -14,18 +14,21 @@ import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.context.request.ServletWebRequest;
 import org.springframework.web.context.request.WebRequest;
 import org.springframework.web.multipart.MaxUploadSizeExceededException;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
+import www.n14.dto.supplier.SupplierProfileRequest;
+import www.n14.service.supplier.SupplierProfileService;
 
 /** Mọi lỗi trả về dạng ProblemDetail (RFC 9457). */
 @RestControllerAdvice
 public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
 
     /** Câu chung khi có trường sai (UC-01 ngoại lệ 4.1); câu của từng trường nằm trong thuộc tính errors. */
-    static final String INVALID_FIELDS = "Vui lòng kiểm tra lại các trường được đánh dấu.";
+    public static final String INVALID_FIELDS = "Vui lòng kiểm tra lại các trường được đánh dấu.";
     /** Câu khi giá trị không chuyển được sang kiểu cần (UC-02, đường dẫn /abc thay cho id số). */
-    static final String INVALID_VALUE = "Giá trị không hợp lệ.";
+    public static final String INVALID_VALUE = "Giá trị không hợp lệ.";
 
     @ExceptionHandler(BusinessException.class)
     ProblemDetail business(BusinessException e) {
@@ -53,13 +56,24 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
 
     /**
      * Request vượt giới hạn multipart (spring.servlet.multipart) bị chặn trước khi tới controller: trả 400 với câu
-     * của UC-02 ngoại lệ 4.3 thay vì 413 mặc định. shortcut: UC khác có câu riêng cho file thì tách theo đường dẫn.
+     * của UC-02 ngoại lệ 4.3 thay vì 413 mặc định; các API file của UC-11 dùng câu và trường lỗi riêng.
      */
     @Override
     protected ResponseEntity<Object> handleMaxUploadSizeExceededException(MaxUploadSizeExceededException e,
             HttpHeaders headers, HttpStatusCode status, WebRequest request) {
-        return ResponseEntity.badRequest().body(ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST,
-                "Chỉ chấp nhận file PDF, JPG, PNG, tối đa 5 MB."));
+        String path = request instanceof ServletWebRequest r ? r.getRequest().getRequestURI() : "";
+        String fileInvalid = SupplierProfileService.FILE_INVALID;
+        ProblemDetail body;
+        if (path.startsWith("/api/supplier/profile/avatar") || path.startsWith("/api/supplier/profile/menu-photos")) {
+            body = withErrors(SupplierProfileService.IMAGE_INVALID, Map.of("file", SupplierProfileService.IMAGE_INVALID));
+        } else if (path.startsWith("/api/supplier/profile/food-safety-cert")) {
+            body = withErrors(fileInvalid, Map.of("file", fileInvalid));
+        } else if (path.startsWith("/api/supplier/verification/resubmit")) {
+            body = withErrors(INVALID_FIELDS, Map.of("businessLicense", fileInvalid));
+        } else {
+            body = ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, fileInvalid);
+        }
+        return ResponseEntity.badRequest().body(body);
     }
 
     /** Biến đường dẫn hay tham số sai kiểu (vd /supplier-verifications/abc): không trả câu tiếng Anh kèm tên kiểu Java. */
@@ -75,9 +89,16 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
             HttpHeaders headers, HttpStatusCode status, WebRequest request) {
         Map<String, String> errors = new LinkedHashMap<>();
         e.getBindingResult().getFieldErrors().forEach(f -> errors.putIfAbsent(f.getField(), message(f)));
-        ProblemDetail body = ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, INVALID_FIELDS);
+        // UC-11 ngoại lệ 6.1: thiếu trường bắt buộc của thẻ kết quả có câu chung riêng.
+        String detail = e.getTarget() instanceof SupplierProfileRequest r && r.requiredFieldMissing()
+                ? SupplierProfileRequest.REQUIRED_MISSING : INVALID_FIELDS;
+        return ResponseEntity.badRequest().body(withErrors(detail, errors));
+    }
+
+    private static ProblemDetail withErrors(String detail, Map<String, String> errors) {
+        ProblemDetail body = ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, detail);
         body.setProperty("errors", errors);
-        return ResponseEntity.badRequest().body(body);
+        return body;
     }
 
     /** Lỗi chuyển kiểu (vd wardId=abc) mang câu tiếng Anh kèm tên lớp Java: thay bằng câu tiếng Việt. */
@@ -87,7 +108,7 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
         }
         return switch (f.getField()) {
             case "wardId" -> "Vui lòng chọn Phường/Xã.";
-            case "foodSafetyIssuedOn", "foodSafetyExpiresOn" -> "Ngày không đúng định dạng.";
+            case "foodSafetyIssuedOn", "foodSafetyExpiresOn", "issuedOn", "expiresOn" -> "Ngày không đúng định dạng.";
             default -> INVALID_VALUE;
         };
     }

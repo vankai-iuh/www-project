@@ -103,6 +103,15 @@ public class FileStorage {
      * ContentDisposition (không ghép chuỗi vào header). File không còn trên đĩa: 404. Quyền xem do UC kiểm trước.
      */
     public ResponseEntity<Resource> download(StoredFile file) {
+        return serve(file, ContentDisposition.attachment());
+    }
+
+    /** Như download nhưng để trình duyệt hiển thị tại chỗ (ảnh đại diện, ảnh thực đơn mẫu của UC-11). */
+    public ResponseEntity<Resource> inline(StoredFile file) {
+        return serve(file, ContentDisposition.inline());
+    }
+
+    private ResponseEntity<Resource> serve(StoredFile file, ContentDisposition.Builder disposition) {
         Path path = resolve(file.key());
         if (!Files.isRegularFile(path)) {
             throw new BusinessException(HttpStatus.NOT_FOUND, NOT_FOUND);
@@ -110,7 +119,7 @@ public class FileStorage {
         MediaType type = Arrays.stream(FileType.values()).filter(t -> file.key().endsWith(t.extension))
                 .map(t -> t.mediaType).findFirst().orElse(MediaType.APPLICATION_OCTET_STREAM);
         return ResponseEntity.ok().contentType(type)
-                .header(HttpHeaders.CONTENT_DISPOSITION, ContentDisposition.attachment()
+                .header(HttpHeaders.CONTENT_DISPOSITION, disposition
                         .filename(file.originalName(), StandardCharsets.UTF_8).build().toString())
                 .body(new FileSystemResource(path));
     }

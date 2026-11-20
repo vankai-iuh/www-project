@@ -1,4 +1,4 @@
-import { type Page } from "@playwright/test";
+import type { APIRequestContext, Page } from "@playwright/test";
 import { pickLocation } from "./address.ts";
 import { latestActivationToken } from "./db.ts";
 
@@ -23,7 +23,7 @@ export async function fillSupplierForm(page: Page, taxCode: string, email: strin
   await submitButton(page).click();
 }
 
-/** Đăng ký rồi kích hoạt một nhà cung cấp mới (trạng thái chờ xác minh), trả về tên pháp lý duy nhất. */
+/** Đăng ký rồi kích hoạt một nhà cung cấp mới (trạng thái chờ xác minh), trả về email đăng nhập (mật khẩu PASSWORD). */
 export async function registerAndActivateSupplier(page: Page, legalName: string) {
   const email = `e2e+${unique()}@example.test`;
   await page.goto("/register/supplier");
@@ -31,6 +31,7 @@ export async function registerAndActivateSupplier(page: Page, legalName: string)
   await page.getByRole("status").waitFor();
   await page.goto(`/activate?token=${latestActivationToken(email)}`);
   await page.waitForURL(/\/login$/);
+  return email;
 }
 
 export async function login(page: Page, email: string, password: string) {
@@ -38,4 +39,20 @@ export async function login(page: Page, email: string, password: string) {
   await page.getByLabel("Email").fill(email);
   await page.getByLabel("Mật khẩu").fill(password);
   await page.getByRole("button", { name: "Đăng nhập" }).click();
+}
+
+/**
+ * Danh mục loại bữa có ít nhất một ca để nhà cung cấp chọn ca phục vụ (UC-11). Cơ sở dữ liệu mới chưa có loại bữa nào,
+ * nên tạo "Trưa" qua API quản trị khi danh mục trống.
+ */
+export async function ensureMealType(request: APIRequestContext, adminEmail: string, adminPassword: string) {
+  const list = await request.get("/api/public/meal-types");
+  if (((await list.json()) as unknown[]).length > 0) return;
+  const login = await request.post("/api/account/auth/login", { data: { email: adminEmail, password: adminPassword } });
+  const { accessToken } = (await login.json()) as { accessToken: string };
+  const created = await request.post("/api/admin/meal-types", {
+    headers: { Authorization: `Bearer ${accessToken}` },
+    data: { name: "Trưa", defaultOpenTime: "07:00:00", defaultCloseTime: "09:30:00", defaultDeliveryTime: "11:00:00" },
+  });
+  if (!created.ok()) throw new Error(`Không tạo được loại bữa: ${created.status()}`);
 }

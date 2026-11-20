@@ -64,6 +64,13 @@ public class VerificationSubmission {
         return s;
     }
 
+    /** UC-11 luồng 1a: lần gửi lại sau NEEDS_INFO, kèm giấy phép mới hoặc giấy phép của lần gửi trước (BR-11.10). */
+    public static VerificationSubmission resubmitted(Supplier supplier, StoredFile businessLicense, Instant now) {
+        VerificationSubmission s = first(supplier, businessLicense, now);
+        s.status = SubmissionStatus.RESUBMITTED;
+        return s;
+    }
+
     /** Lần gửi đang chờ xét: SUBMITTED hoặc RESUBMITTED của nhà cung cấp chưa xác minh (BR-06.5). */
     public boolean awaitingReview() {
         return (status == SubmissionStatus.SUBMITTED || status == SubmissionStatus.RESUBMITTED)

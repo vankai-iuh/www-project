@@ -13,6 +13,9 @@ import MealTypesPage from "./routes/public/meal-types-page";
 import MealTypeCreatePage from "./routes/admin/meal-type-create-page";
 import AdminDashboardPage from "./routes/admin/dashboard-page";
 import SupplierVerificationsPage from "./routes/admin/supplier-verifications-page";
+import SupplierDashboardPage from "./routes/supplier/dashboard-page";
+import SupplierProfilePage from "./routes/supplier/profile-page";
+import SupplierProfileLegalPage from "./routes/supplier/profile-legal-page";
 import SupplierVerificationDetailPage from "./routes/admin/supplier-verification-detail-page";
 
 /** Trang chưa làm: tiêu đề và UC sẽ làm (design/ui/khung-dieu-huong.md mục 3, sitemap mục 2). */
@@ -52,14 +55,15 @@ export const router = createBrowserRouter([
       {
         element: <RequireRole role="SUPPLIER_ADMIN" />,
         children: [
-          { path: "/supplier", element: <RoleHomePage title="Tổng quan" note={NO_TASKS} /> },
+          { path: "/supplier", element: <SupplierDashboardPage /> },
           todo("/supplier/orders/*", "Đơn hàng", "UC-37"),
           todo("/supplier/weekly-menus/*", "Thực đơn tuần", "UC-29"),
           todo("/supplier/customers/*", "Khách hàng", "UC-14"),
           todo("/supplier/contracts/*", "Hợp đồng và bảng giá", "UC-16, UC-18"),
           todo("/supplier/dishes/*", "Món và gói suất", "UC-25, UC-28"),
           todo("/supplier/statements/*", "Thanh toán", "UC-22"),
-          todo("/supplier/profile", "Hồ sơ", "UC-11"),
+          { path: "/supplier/profile", element: <SupplierProfilePage /> },
+          { path: "/supplier/profile/legal", element: <SupplierProfileLegalPage /> },
         ],
       },
       {

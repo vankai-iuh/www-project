@@ -47,4 +47,11 @@ public class Kitchen {
         k.supplier = supplier;
         return k;
     }
+
+    /** UC-11 bước 6: nhà cung cấp sửa tên, địa chỉ bếp (BR-11.8). */
+    public void update(String name, String address, Ward ward) {
+        this.name = name;
+        this.address = address;
+        this.ward = ward;
+    }
 }

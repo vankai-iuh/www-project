@@ -1,19 +1,14 @@
 import type { FieldValues, Path, UseFormReturn } from "react-hook-form";
 import { z } from "zod";
 import { ApiError } from "@/lib/api/client";
+import { digitsOnly, legalNameField, taxCodeField } from "@/lib/validation";
 
 /** Phần dùng chung (không phải component) của biểu mẫu đăng ký UC-01, UC-02. */
 
-/** Bỏ khoảng trắng, dấu chấm, dấu gạch trước khi kiểm, như backend (BR-01.1, Q-90). */
-const digitsOnly = (s: string) => s.replace(/[\s.-]/g, "");
-
 // Câu thông báo trùng với @NotBlank, @Pattern của các request đăng ký ở backend.
 export const baseShape = {
-  legalName: z.string().trim().min(1, "Vui lòng nhập tên pháp lý."),
-  taxCode: z.string().transform(digitsOnly).pipe(
-    z.string().min(1, "Vui lòng nhập mã số thuế.")
-      .regex(/^\d{10}(\d{3})?$/, "Mã số thuế gồm 10 chữ số, hoặc 10 chữ số kèm 3 chữ số chi nhánh."),
-  ),
+  legalName: legalNameField,
+  taxCode: taxCodeField,
   address: z.string().trim().min(1, "Vui lòng nhập số nhà và đường."),
   province: z.string().min(1, "Vui lòng chọn Tỉnh/Thành phố."),
   wardId: z.string().min(1, "Vui lòng chọn Phường/Xã."),

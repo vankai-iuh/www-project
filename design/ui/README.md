@@ -35,3 +35,4 @@ Màu, chữ, bo góc, đổ bóng, bố cục (kiểu Apple/iOS, màu Sharebite)
 | UC-01 Đăng ký tài khoản doanh nghiệp | [UC-01-dang-ky-doanh-nghiep.md](UC-01-dang-ky-doanh-nghiep.md) (viết trước mã giao diện) | Đã xác nhận và làm 19/11/2026 |
 | UC-02 Đăng ký tài khoản nhà cung cấp | [UC-02-dang-ky-nha-cung-cap.md](UC-02-dang-ky-nha-cung-cap.md) | Đã xác nhận 20/11/2026 và làm |
 | UC-06 Xác minh tài khoản nhà cung cấp | [UC-06-xac-minh-nha-cung-cap.md](UC-06-xac-minh-nha-cung-cap.md) | Đã xác nhận 20/11/2026 và làm |
+| UC-11 Quản lý hồ sơ công khai nhà cung cấp | [UC-11-ho-so-nha-cung-cap.md](UC-11-ho-so-nha-cung-cap.md) | Đã xác nhận 20/11/2026 và làm |
