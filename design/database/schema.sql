@@ -256,6 +256,7 @@ CREATE TABLE meal_package (
   code VARCHAR(255),
   name VARCHAR(255),
   status VARCHAR(30),
+  deleted_at TIMESTAMPTZ,
   supplier_id BIGINT,
   price_list_package_id BIGINT,
   PRIMARY KEY (id),
