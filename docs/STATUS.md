@@ -1,12 +1,12 @@
 # STATUS — Trạng thái dự án
 
 > File này là "trí nhớ chung" của team. Giữ **ngắn** (≤ 80 dòng): chỉ trạng thái hiện tại.
-> Lịch sử chi tiết nằm trong `docs/handoff/` (mới nhất: `2026-11-18-mai-van-khai-class-diagram-review.md`), quyết định nằm trong `docs/decisions/`.
-> Cập nhật lần cuối: 2026-11-20, bởi: Mai Văn Khai và Claude (`/orchestrate UC-11` nghiệm thu, xong đợt 2)
+> Lịch sử chi tiết nằm trong `docs/handoff/` (mới nhất: `2026-11-20-mai-van-khai-orchestrate-dot-2.md`), quyết định nằm trong `docs/decisions/`.
+> Cập nhật lần cuối: 2026-11-20, bởi: Mai Văn Khai và Claude (handoff: bản tham khảo tới hết đợt 2, ADR-008 quy trình agent `/orchestrate`)
 
 ## Giai đoạn hiện tại
 
-**Giai đoạn 1 — Đặc tả yêu cầu** (`analysis/`)
+**Giai đoạn 1 — Đặc tả yêu cầu** (`analysis/`, chờ nhóm review) song song **Giai đoạn 3 — Develop** (bản tham khảo `development/` tới hết đợt 2)
 
 | Giai đoạn | Trạng thái |
 |---|---|
@@ -45,7 +45,8 @@
 - [ ] Duyệt quy tắc vẽ theo Visual Paradigm (agent viết 15/11): `design/class/drawing-rules.md`, `design/database/drawing-rules.md`, `design/sequence/drawing-rules.md`, bổ sung ở `design/activity/drawing-rules.md`; trả lời mục 8 "Câu hỏi còn mở" của từng file trước khi vẽ. Gọi lại agent cho loại sơ đồ khác: "dùng agent vp-rules-researcher cho <loại>"
 - [ ] Quyết ADR-002 cho Class, ERD, Sequence (thành viên vẽ hay Claude vẽ bằng script); vẽ Sequence theo `design/sequence/drawing-rules.md`; đưa sơ đồ đã duyệt vào báo cáo mục 3.4 đến 3.6
 - [ ] Mai Văn Khai review và duyệt PR #13 (Class, ERD): đọc `design/class/giai-thich-class-diagram.md`, 5 ảnh `design/class/class-*.png`; sau đó đưa Class vào báo cáo 3.5, ERD vào 3.6
-- [ ] Nhóm đọc `docs/development-plan.md`, `docs/dev-guides/` (hướng dẫn tự code từng UC) và phân công UC; bản tham khảo đã có giai đoạn 0, UC-03, UC-01
+- [ ] Mai Văn Khai quyết giới hạn tần suất API đăng ký công khai và thời gian chờ gửi lại link; sau đó `/orchestrate` đợt 3 (sitemap mục 5.2) ở phiên mới
+- [ ] Nhóm đọc `docs/development-plan.md`, ADR-008, `docs/dev-guides/` (hướng dẫn tự code từng UC) và phân công UC; bản tham khảo đã có giai đoạn 0, UC-03, UC-01, UC-02, UC-06, UC-11
 - [ ] Bổ sung vào `uc-specs.md` BR-32.4 vế "tính trên lượt chưa hủy" (Q-83)
 
 ## Đã xong
@@ -53,7 +54,7 @@
 - [x] Đợt 2 (20/11/2026, `/orchestrate`): UC-02 Đăng ký, UC-06 Xác minh, UC-11 Hồ sơ công khai nhà cung cấp; QA APPROVED, Security PASS; hướng dẫn tự code `docs/dev-guides/uc-02-*.md`, `uc-06-*.md`, `uc-11-*.md`
 - [x] Kịch bản nghiệp vụ gốc, kịch bản hoàn chỉnh `analysis/scenario.md` (15 giai đoạn, dữ liệu mẫu, trạng thái) và bản văn xuôi `analysis/scenario-narrative.md`
 - [x] Cấu trúc thư mục 3 giai đoạn, workflow `/start` · `/handoff` · `/elicit`, khung analysis và design
-- [x] ADR-007 (19/11): mã nguồn ở repo riêng `enterprise-catering-platform`; backend MVC nhiều tầng chia module trong mỗi tầng, gói `www.n14`
+- [x] ADR-007 (19/11): repo mã nguồn riêng, MVC nhiều tầng chia module, gói `www.n14`; ADR-008 (20/11): phát triển bằng agent qua `/orchestrate`
 - [x] ADR-001 (Multi-tenant SaaS), ADR-002 (Visual Paradigm), ADR-003 (MoSCoW cho development), ADR-005 (PlantUML cho Use Case và Activity); ADR-004 tech stack (chốt 19/11: Spring Boot, React với shadcn/ui, PostgreSQL, JWT)
 - [x] Gom UC thành 5 nhóm, đánh số lại (bảng đối chiếu mã cũ trong `use-cases.md`)
 - [x] ADR-006 (13/11): giai đoạn 1 gồm 25 UC, cập nhật thành **26 UC** khi thêm UC-42 (Q-61); 16 UC sang giai đoạn 2 (`analysis/scenario-phase2.md`); NCC dùng một tài khoản Admin NCC
