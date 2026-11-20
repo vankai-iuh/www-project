@@ -39,6 +39,23 @@ public class CompanyUserAccount extends UserAccount {
         return a;
     }
 
+    /** UC-04 bước 5: nhân viên mới chưa có mật khẩu, tự đặt qua link trong email (BR-04.9). */
+    public static CompanyUserAccount pendingEmployee(String email, Employee employee) {
+        CompanyUserAccount a = new CompanyUserAccount();
+        a.setEmail(email);
+        a.setFullName(employee.getFullName());
+        a.setPhone(employee.getPhone());
+        a.setStatus(AccountStatus.PENDING_ACTIVATION);
+        a.role = CompanyRole.EMPLOYEE;
+        a.employee = employee;
+        return a;
+    }
+
+    /** Admin đang hoạt động: tính vào điều kiện còn ít nhất một Admin (BR-04.4). */
+    public boolean activeAdmin() {
+        return role == CompanyRole.COMPANY_ADMIN && getStatus() == AccountStatus.ACTIVE;
+    }
+
     /** Kích hoạt: gắn hồ sơ nhân viên, trở thành Admin doanh nghiệp (UC-01 bước 7, BR-01.5). */
     public void activateAsAdmin(Employee employee) {
         this.employee = employee;

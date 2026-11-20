@@ -46,4 +46,17 @@ public interface MealPackageRepository extends JpaRepository<MealPackage, Long> 
         BigDecimal getSamplePrice();
         Boolean getUsed();
     }
+
+    /** UC-12 bước 6: gói trong bảng giá mẫu của nhà cung cấp (template_price_item, UC-16), sắp theo mã gói. */
+    @Query(value = """
+            select t.meal_package_id as "id", t.sample_price as "samplePrice"
+            from template_price_item t join meal_package mp on mp.id = t.meal_package_id
+            where t.supplier_id = :supplierId and mp.deleted_at is null
+            order by mp.code, t.id""", nativeQuery = true)
+    List<SamplePriceRow> findSamplePrices(Long supplierId);
+
+    interface SamplePriceRow {
+        Long getId();
+        BigDecimal getSamplePrice();
+    }
 }

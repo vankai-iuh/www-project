@@ -15,3 +15,8 @@
 | Refactor địa chỉ | UC-01, UC-02, UC-11 | `SupplierProfileTests`, `RegistrationTests`, `SupplierRegistrationTests` | Chưa có test chặn hồi quy: sửa hồ sơ bếp không tạo thêm dòng `address`; kích hoạt tạo đúng một dòng `address` | Thêm assert đếm bảng `address` trước và sau | Chưa sửa |
 | Refactor địa chỉ | UC-18 | `AddressMigrationTests` | Test V11 chưa phủ `delivery_address` (bảng chưa có dữ liệu ở giai đoạn này) | Thêm khi làm UC-18, cùng entity `DeliveryAddress` với `@OneToOne Address` | Chưa sửa |
 | Refactor địa chỉ | UC-34 | `Address.fullText()` | Hàm dựng địa chỉ đầy đủ chưa có test, chưa nơi nào gọi | Thêm test khi UC-34 dùng cho `delivery_address_snapshot` | Chưa sửa |
+| 4 | UC-04 | `EmployeeService.java:227-229` | Hai Admin cùng thêm nhân viên với cùng một tên phòng ban mới: chỉ mục `ux_department_company_name` chặn yêu cầu sau, câu lỗi chưa kiểm (có thể 500) | Bắt vi phạm chỉ mục rồi đọc lại phòng ban vừa tạo | Chưa sửa |
+| 4 | UC-04 | `src/features/account/**` (trang nhân viên, điện thoại) | Email dài bị ngắt giữa từ | `break-all` hoặc `truncate` kèm `title` | Chưa sửa |
+| 4 | UC-13 | `sent-invitation-list` (điện thoại) | Tên nhà cung cấp dài sát nhãn trạng thái | Cho tên xuống dòng, nhãn và nút xuống hàng riêng | Chưa sửa |
+| 4 | UC-12, UC-14 | `e2e/responsive.spec.ts` | Thiếu `/suppliers/:id`, `/supplier/invitations/:id` | Thêm hai trang | Chưa sửa |
+| 4 | UC-12, UC-13, UC-04 | Test backend | Thiếu test: token hợp lệ của tài khoản bị vô hiệu hóa trên `/api/public/**` xem như khách; `q` chứa `_`, `\`; lọc `departmentId` của tổ chức khác; prefill và gửi tới nhà cung cấp chưa hiển thị 404; ảnh của nhà cung cấp ẩn với đối tác; token cũ sau hạ quyền nhận 403 | Thêm test | Chưa sửa |

@@ -1,5 +1,6 @@
 import { Link } from "react-router";
 import { Button } from "@/components/ui/button";
+import { useNewInvitationCount } from "@/features/supplier/api/invitations";
 import { useSupplierProfile } from "@/features/supplier/api/profile";
 import { VerificationNotice } from "@/features/supplier/components/verification-notice";
 import { H1 } from "./profile-page";
@@ -7,6 +8,7 @@ import { H1 } from "./profile-page";
 /** Tổng quan nhà cung cấp (design/ui/UC-11-ho-so-nha-cung-cap.md mục 6). */
 export default function SupplierDashboardPage() {
   const { data: profile, isPending, error } = useSupplierProfile();
+  const newInvitations = useNewInvitationCount().data;
   const missing = profile?.missingFields ?? [];
   return (
     <main className="mx-auto max-w-[1120px] space-y-6 px-4 py-6 md:px-6 md:py-8">
@@ -18,6 +20,11 @@ export default function SupplierDashboardPage() {
           <section className="space-y-3 rounded-2xl bg-card p-4 shadow-card md:p-5">
             <h2 className="text-[1.0625rem] font-semibold">Trạng thái xác minh</h2>
             <VerificationNotice profile={profile} />
+          </section>
+          <section className="space-y-3 rounded-2xl bg-card p-4 shadow-card md:p-5">
+            <h2 className="text-[1.0625rem] font-semibold">Lời mời mới</h2>
+            <p className="text-[0.9375rem]">{newInvitations ? `${newInvitations} lời mời đang chờ phản hồi.` : "Không có lời mời mới."}</p>
+            <Link to="/supplier/invitations" className="text-[0.9375rem] text-status-info underline-offset-4 hover:underline">Xem lời mời</Link>
           </section>
           {missing.length > 0 && (
             <section className="space-y-3 rounded-2xl bg-card p-4 shadow-card md:p-5">

@@ -1,5 +1,7 @@
 # UC-12 Tìm kiếm và xem hồ sơ nhà cung cấp
 
+> Ghi chú 20/11/2026: bản tham khảo đợt 4 dùng đường dẫn API theo `design/ui/dot-4-hop-tac-nhan-vien.md` mục 9 (`/api/company/**`, `/api/supplier/**`, `/api/public/**`), khác các đường dẫn bên dưới; hướng dẫn này sẽ viết lại theo mã sau khi xong hết tính năng.
+
 > Giai đoạn 2, module `supplier`, mức Must. Cần có trước: UC-11 (hồ sơ, cờ hiển thị). Giá tham khảo cần UC-16 (bảng giá mẫu) và UC-28 (gói mẫu); trước khi có thì hiển thị "Chưa có giá tham khảo". Đặc tả: UC-12.
 
 ## 1. Mục tiêu
