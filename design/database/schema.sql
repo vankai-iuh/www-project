@@ -193,7 +193,7 @@ CREATE TABLE dish (
   code VARCHAR(255),
   name VARCHAR(255),
   description TEXT,
-  image_url VARCHAR(255),
+  image_file_key VARCHAR(255),
   status VARCHAR(30),
   supplier_id BIGINT NOT NULL,
   PRIMARY KEY (id),

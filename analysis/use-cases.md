@@ -82,7 +82,7 @@ Trong các UC giai đoạn 1, một số phần phụ cũng chuyển giai đoạ
 
 | Mã | Tên use case | Actor chính | Module | Độ lớn | Ưu tiên (dev) | Giai đoạn | Đặc tả | Thiết kế | Code |
 |---|---|---|---|---|---|---|---|---|---|
-| UC-25 | Quản lý ngân hàng món và nhóm món | NCC | menu | M | Must | 1 | Đã chốt | Chưa làm | Chưa làm |
+| UC-25 | Quản lý ngân hàng món và nhóm món | NCC | menu | M | Must | 1 | Đã chốt | Chưa làm | Bản tham khảo: backend và giao diện xong, có E2E, QA và Security đã duyệt (20/11/2026) |
 | UC-26 | Thiết lập ca ăn | NCC | menu | S | Must | 1 | Đã chốt | Chưa làm | Chưa làm |
 | UC-27 | Thiết lập thực đơn phục vụ | NCC | menu | M | Must | 1 | Đã chốt | Chưa làm | Chưa làm |
 | UC-28 | Thiết lập gói suất mẫu và cơ cấu suất | NCC | menu | M | Must | 1 | Đã chốt | Chưa làm | Chưa làm |

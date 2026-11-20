@@ -50,7 +50,7 @@ test("trang hồ sơ nhà cung cấp không tràn ngang, nút Lưu bấm đượ
   const email = await registerAndActivateSupplier(page, `Bếp Hồ Sơ Responsive ${unique()}`);
   await login(page, email, PASSWORD);
   await expect(page).toHaveURL(/\/supplier$/);
-  for (const path of ["/supplier", "/supplier/profile", "/supplier/profile/legal"]) {
+  for (const path of ["/supplier", "/supplier/profile", "/supplier/profile/legal", "/supplier/dishes", "/supplier/dishes?tab=categories"]) {
     await page.goto(path);
     await expect(page.getByRole("button", { name: "Đăng xuất" })).toBeInViewport();
     await expectNoHorizontalOverflow(page);

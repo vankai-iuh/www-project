@@ -73,7 +73,14 @@ Thư mục `db/demo` với migration chỉ nạp ở profile `demo`: hai doanh n
 3. `./mvnw package` ra một file jar; chạy bằng `java -jar` với profile `demo`.
 4. Sau đó làm Docker theo ADR-004: Dockerfile cho ứng dụng, Docker Compose với `pgvector/pgvector` và Mailpit, Testcontainers cho kiểm thử.
 
-### Bước 6. Tài liệu
+### Bước 6. Chống lạm dụng API công khai
+
+Mai Văn Khai quyết ngày 20/11/2026: làm trước khi đưa lên môi trường thật, không làm trong lúc dựng bản tham khảo chạy cục bộ. Hai rủi ro do security-reviewer nêu ở UC-02:
+
+- Giới hạn tần suất theo IP cho `/api/public/registrations/**` (vài lần mỗi giờ), trả 429 kèm câu tiếng Việt; có thể thêm hạn mức dung lượng cho thư mục lưu file `registration`. Không có giới hạn thì một script gửi được hàng nghìn bản đăng ký nhà cung cấp, mỗi bản tới 10 MB nằm trên đĩa 7 ngày, kèm email kích hoạt tới địa chỉ bất kỳ.
+- Thời gian chờ giữa hai lần gửi lại link kích hoạt (`POST /api/public/registrations/{id}/resend`), ví dụ 60 giây kể từ token gần nhất; cần thêm câu thông báo vào đặc tả UC-01, UC-02 luồng 6a. Không có thì một người lặp qua mã bản đăng ký để dội email vào mọi người đang chờ kích hoạt và làm link cũ mất hiệu lực.
+
+### Bước 7. Tài liệu
 
 - `analysis/use-cases.md`: cột Code của từng UC.
 - `development/README.md`: hoàn thiện (Chương 4.1 của báo cáo).

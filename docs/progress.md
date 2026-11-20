@@ -3,6 +3,20 @@
 > Mỗi lần thay đổi tài liệu hoặc code thì thêm **một mục ở đầu file**. File này là "ảnh chụp" tiến độ theo thời gian; trạng thái hiện tại xem `docs/STATUS.md`.
 > Mẫu: `## YYYY-MM-DD HH:MM — <người> — <tóm tắt>` · Nội dung · Mã liên quan · File · Tiến độ.
 
+## 2026-11-20, Mai Văn Khai và Claude: UC-25 ngân hàng món và nhóm món (`/orchestrate`)
+
+- Nội dung: Orchestrator viết thiết kế giao diện `design/ui/UC-25-ngan-hang-mon.md` kèm hợp đồng API mục 9 (Mai Văn Khai xác nhận 20/11, chốt sáu mục: mã chữ hoa tối đa 20 ký tự không sửa được, chặn xóa món đang là món mặc định, nhóm món có "Dùng lại", không phân trang, ảnh JPG, PNG 5 MB, các câu thông báo mới). backend-developer: V9 (chỉ mục duy nhất mã món, cột `image_file_key`), entity `Dish`, 13 endpoint `/api/menu/dishes/**`, `/api/menu/dish-categories/**` chỉ cho `SUPPLIER_ADMIN`, `DishService.usageFrom` dùng lại cho UC-27, UC-29, test `DishBankTests`, `DishCodeRaceTests`; đồng bộ `domain_model.py`, `schema.sql`, ERD, `design/api.md`. frontend-developer: trang `/supplier/dishes` hai thẻ Món, Nhóm món, hộp thoại món có ảnh, xác nhận 4a, hộp "Các chỗ đang dùng món", chuyển `image-upload-button.tsx` sang `src/components`, Vitest, `e2e/dish-bank.spec.ts`. Orchestrator trả nhãn menu "Món và gói suất" (dùng chung với UC-28). Kiểm tra lần 1: QA REJECTED (E2E chập chờn do điều hướng cắt ngang lần làm mới phiên, năm lỗi nhỏ), Security PASS (ba rủi ro). Vòng sửa 1: `usageFrom` và SQL gốc lọc theo nhà cung cấp, `@DynamicUpdate` cho `Dish`, kiểm cả `meal_registration_dish` khi xóa, chỉ báo trùng mã khi đúng tên chỉ mục, thêm test chéo nhà cung cấp; frontend chờ tiêu đề trong E2E, chỉ khóa nút Xóa khi 409, ảnh lỗi khi thêm chuyển sang sửa, nới cột, hiện lỗi tải nhóm. Kiểm tra lần 2: QA APPROVED, Security PASS. Vòng sửa 2: mã dài đè cột tên, câu lỗi ảnh không tắt. Viết lại hướng dẫn tự code UC-25 (13 bước).
+- Kết quả: backend 106/106; `tsc`, lint, Vitest 68/68, build đạt; Playwright toàn bộ 60 đạt, 2 bỏ qua có chủ đích (lần chạy đầu một kịch bản quản trị của `responsive.spec.ts` chập chờn do refresh token xoay vòng của UC-03, chạy lại 10 lần đều đạt); ảnh chụp 375 x 812 và 1280 x 800 đã xem.
+- Còn mở: món mặc định của hợp đồng đã kết thúc vẫn chặn bỏ nhóm và xóa món (quyết khi làm UC-27); CSP cho ảnh món khi mở cho doanh nghiệp, nhân viên (UC-29, UC-32); UC-29 phải kiểm món thuộc nhà cung cấp và thuộc nhóm của dòng khi điền ô.
+- Mã: UC-25, BR-25.1 đến BR-25.7, Q-42, Q-58, Q-59, Q-80, NFR-10
+- File: `design/ui/UC-25-ngan-hang-mon.md`, `design/api.md`, `design/tools/domain_model.py`, `design/database/schema.sql` và ảnh ERD 0, 2, 4, `development/backend` (V9, module menu, `SecurityConfig`, `GlobalExceptionHandler`, test menu), `development/frontend` (feature menu, `dishes-page.tsx`, `router.tsx`, `src/components/image-upload-button.tsx`, `schema.d.ts`, e2e), `docs/dev-guides/uc-25-ngan-hang-mon.md`, `analysis/use-cases.md`, `design/ui/sitemap-va-phan-quyen.md`, `docs/STATUS.md`
+
+## 2026-11-20, Mai Văn Khai: merge đợt 2, hoãn hai rủi ro API công khai
+
+- Nội dung: PR #15 (bản tham khảo tới hết đợt 2) đã merge vào `main`. Mai Văn Khai quyết để giới hạn tần suất các API đăng ký công khai và thời gian chờ gửi lại link kích hoạt tới giai đoạn 9, làm trước khi lên môi trường thật; ghi ở `docs/dev-guides/9-hoan-thien-demo.md` bước 6. Tạo nhánh `khai/UC-25-ngan-hang-mon` cho đợt 3.
+- Mã: UC-01, UC-02 (luồng 6a), NFR-12
+- File: `docs/dev-guides/9-hoan-thien-demo.md`, `docs/STATUS.md`, `docs/progress.md`
+
 ## 2026-11-20, Mai Văn Khai và Claude: handoff, ADR-008
 
 - Nội dung: handoff cuối phiên 19/11 đến 20/11 (bản tham khảo tới hết đợt 2, quy trình agent); ADR-008 ghi quyết định phát triển bằng agent qua `/orchestrate`; `STATUS.md` cập nhật giai đoạn, bước tiếp theo.

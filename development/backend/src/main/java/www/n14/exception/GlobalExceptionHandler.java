@@ -19,6 +19,7 @@ import org.springframework.web.context.request.WebRequest;
 import org.springframework.web.multipart.MaxUploadSizeExceededException;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
 import www.n14.dto.supplier.SupplierProfileRequest;
+import www.n14.service.menu.DishService;
 import www.n14.service.supplier.SupplierProfileService;
 
 /** Mọi lỗi trả về dạng ProblemDetail (RFC 9457). */
@@ -56,7 +57,7 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
 
     /**
      * Request vượt giới hạn multipart (spring.servlet.multipart) bị chặn trước khi tới controller: trả 400 với câu
-     * của UC-02 ngoại lệ 4.3 thay vì 413 mặc định; các API file của UC-11 dùng câu và trường lỗi riêng.
+     * của UC-02 ngoại lệ 4.3 thay vì 413 mặc định; các API file của UC-11, ảnh món UC-25 dùng câu và trường lỗi riêng.
      */
     @Override
     protected ResponseEntity<Object> handleMaxUploadSizeExceededException(MaxUploadSizeExceededException e,
@@ -66,6 +67,8 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
         ProblemDetail body;
         if (path.startsWith("/api/supplier/profile/avatar") || path.startsWith("/api/supplier/profile/menu-photos")) {
             body = withErrors(SupplierProfileService.IMAGE_INVALID, Map.of("file", SupplierProfileService.IMAGE_INVALID));
+        } else if (path.startsWith("/api/menu/dishes/") && path.endsWith("/image")) {
+            body = withErrors(DishService.IMAGE_INVALID, Map.of("file", DishService.IMAGE_INVALID));
         } else if (path.startsWith("/api/supplier/profile/food-safety-cert")) {
             body = withErrors(fileInvalid, Map.of("file", fileInvalid));
         } else if (path.startsWith("/api/supplier/verification/resubmit")) {
