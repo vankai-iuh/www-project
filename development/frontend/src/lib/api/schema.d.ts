@@ -72,6 +72,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/admin/supplier-verifications/{supplierId}/submissions/{submissionId}/verify": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** UC-06 Xác minh nhà cung cấp */
+        post: operations["verify"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/supplier-verifications/{supplierId}/submissions/{submissionId}/reject": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** UC-06 Từ chối, yêu cầu nhà cung cấp bổ sung hồ sơ */
+        post: operations["reject"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/admin/meal-types": {
         parameters: {
             query?: never;
@@ -191,6 +225,91 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/admin/supplier-verifications": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** UC-06 Danh sách nhà cung cấp chờ xác minh */
+        get: operations["list_1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/supplier-verifications/{supplierId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** UC-06 Hồ sơ và lịch sử xác minh của nhà cung cấp */
+        get: operations["detail"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/supplier-verifications/{supplierId}/submissions/{submissionId}/business-license": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** UC-06 Tải giấy chứng nhận đăng ký kinh doanh của một lần gửi */
+        get: operations["businessLicense"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/supplier-verifications/{supplierId}/food-safety-cert": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** UC-06 Tải giấy chứng nhận an toàn thực phẩm */
+        get: operations["foodSafetyCert"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/dashboard": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Tổng quan quản trị nền tảng */
+        get: operations["dashboard"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/account/me": {
         parameters: {
             query?: never;
@@ -257,6 +376,9 @@ export interface components {
         MessageResponse: {
             message?: string;
         };
+        RejectVerificationRequest: {
+            reason: string;
+        };
         MealTypeRequest: {
             name: string;
             /** Format: time-local */
@@ -289,6 +411,82 @@ export interface components {
             id?: number;
             name?: string;
             province?: string;
+        };
+        PendingVerificationResponse: {
+            /** Format: int64 */
+            supplierId?: number;
+            /** Format: int64 */
+            submissionId?: number;
+            legalName?: string;
+            taxCode?: string;
+            /** Format: date-time */
+            submittedAt?: string;
+            /** @enum {string} */
+            status?: "SUBMITTED" | "NEEDS_INFO" | "RESUBMITTED" | "VERIFIED";
+        };
+        Contact: {
+            fullName?: string;
+            email?: string;
+            phone?: string;
+        };
+        FoodSafetyCert: {
+            fileName?: string;
+            /** Format: date */
+            issuedOn?: string;
+            /** Format: date */
+            expiresOn?: string;
+        };
+        KitchenInfo: {
+            address?: string;
+            wardName?: string;
+            provinceName?: string;
+        };
+        Submission: {
+            /** Format: int64 */
+            submissionId?: number;
+            /** @enum {string} */
+            status?: "SUBMITTED" | "NEEDS_INFO" | "RESUBMITTED" | "VERIFIED";
+            /** Format: date-time */
+            submittedAt?: string;
+            reason?: string;
+            /** Format: date-time */
+            reviewedAt?: string;
+            reviewerName?: string;
+            businessLicenseFileName?: string;
+        };
+        SupplierVerificationDetailResponse: {
+            /** Format: int64 */
+            supplierId?: number;
+            legalName?: string;
+            taxCode?: string;
+            /** @enum {string} */
+            supplierStatus?: "PENDING_VERIFICATION" | "VERIFIED";
+            kitchen?: components["schemas"]["KitchenInfo"];
+            contact?: components["schemas"]["Contact"];
+            foodSafetyCert?: components["schemas"]["FoodSafetyCert"];
+            submissions?: components["schemas"]["Submission"][];
+        };
+        AdminDashboardResponse: {
+            /** Format: int64 */
+            pendingVerifications?: number;
+            /** Format: int64 */
+            verifiedSuppliers?: number;
+            /** Format: int64 */
+            activeCompanies?: number;
+            /** Format: int64 */
+            disabledCompanies?: number;
+            verificationQueue?: components["schemas"]["PendingVerificationResponse"][];
+            recentLockEvents?: components["schemas"]["LockEvent"][];
+        };
+        LockEvent: {
+            /** Format: int64 */
+            companyId?: number;
+            companyName?: string;
+            /** @enum {string} */
+            newStatus?: "ACTIVE" | "DISABLED";
+            /** Format: date-time */
+            occurredAt?: string;
+            reason?: string;
         };
         MeResponse: {
             /** Format: int64 */
@@ -385,6 +583,56 @@ export interface operations {
         requestBody: {
             content: {
                 "application/json": components["schemas"]["ActivationRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["MessageResponse"];
+                };
+            };
+        };
+    };
+    verify: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                supplierId: number;
+                submissionId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["MessageResponse"];
+                };
+            };
+        };
+    };
+    reject: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                supplierId: number;
+                submissionId: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RejectVerificationRequest"];
             };
         };
         responses: {
@@ -547,6 +795,113 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["MealTypeResponse"][];
+                };
+            };
+        };
+    };
+    list_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PendingVerificationResponse"][];
+                };
+            };
+        };
+    };
+    detail: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                supplierId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["SupplierVerificationDetailResponse"];
+                };
+            };
+        };
+    };
+    businessLicense: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                supplierId: number;
+                submissionId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": string;
+                };
+            };
+        };
+    };
+    foodSafetyCert: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                supplierId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": string;
+                };
+            };
+        };
+    };
+    dashboard: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["AdminDashboardResponse"];
                 };
             };
         };

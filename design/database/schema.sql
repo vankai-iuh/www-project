@@ -62,6 +62,7 @@ CREATE TABLE supplier (
   food_safety_cert_file_key VARCHAR(255),
   food_safety_cert_file_name VARCHAR(255),
   status VARCHAR(30),
+  verified_at TIMESTAMPTZ,
   PRIMARY KEY (id)
 );
 

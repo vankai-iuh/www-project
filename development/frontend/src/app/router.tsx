@@ -12,6 +12,8 @@ import RegisterPage from "./routes/public/register-page";
 import MealTypesPage from "./routes/public/meal-types-page";
 import MealTypeCreatePage from "./routes/admin/meal-type-create-page";
 import AdminDashboardPage from "./routes/admin/dashboard-page";
+import SupplierVerificationsPage from "./routes/admin/supplier-verifications-page";
+import SupplierVerificationDetailPage from "./routes/admin/supplier-verification-detail-page";
 
 /** Trang chưa làm: tiêu đề và UC sẽ làm (design/ui/khung-dieu-huong.md mục 3, sitemap mục 2). */
 const todo = (path: string, title: string, uc: string) => ({
@@ -41,7 +43,8 @@ export const router = createBrowserRouter([
         element: <RequireRole role="PLATFORM_ADMIN" />,
         children: [
           { path: "/admin", element: <AdminDashboardPage /> },
-          todo("/admin/supplier-verifications/*", "Xác minh nhà cung cấp", "UC-06"),
+          { path: "/admin/supplier-verifications", element: <SupplierVerificationsPage /> },
+          { path: "/admin/supplier-verifications/:supplierId", element: <SupplierVerificationDetailPage /> },
           todo("/admin/companies/*", "Doanh nghiệp", "UC-42"),
           { path: "/admin/meal-types/new", element: <MealTypeCreatePage /> },
         ],

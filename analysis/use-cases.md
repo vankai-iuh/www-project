@@ -46,7 +46,7 @@ Trong các UC giai đoạn 1, một số phần phụ cũng chuyển giai đoạ
 | UC-03 | Đăng nhập | Tất cả (trừ Guest) | account | S | Must | 1 | Đã chốt | Chưa làm | Bản tham khảo (`development/`, 19/11/2026) |
 | UC-04 | Quản lý nhân viên doanh nghiệp | Doanh nghiệp | account | L | Must | 1 | Đã chốt | Chưa làm | Chưa làm |
 | UC-05 | Quản lý tài khoản nhân viên NCC (Quản lý / Bếp / Giao hàng) | NCC | account | S | — | 2 | — | — | — |
-| UC-06 | Xác minh tài khoản nhà cung cấp | Quản trị nền tảng | account | S | Must | 1 | Đã chốt | Chưa làm | Chưa làm |
+| UC-06 | Xác minh tài khoản nhà cung cấp | Quản trị nền tảng | account | S | Must | 1 | Đã chốt | Chưa làm | Bản tham khảo: backend và giao diện xong, có E2E, QA và Security đã duyệt (20/11/2026) |
 | UC-07 | Gửi và xử lý yêu cầu hỗ trợ | Doanh nghiệp, NCC, Quản trị | account | M | — | 2 | — | — | — |
 | UC-08 | Xử lý vi phạm NCC (cảnh báo / tạm khóa / vô hiệu hóa) | Quản trị nền tảng | account | S | — | 2 | — | — | — |
 | UC-09 | Quản lý danh mục hệ thống (Phường/Xã, loại bữa, mẫu hợp đồng mặc định) | Quản trị nền tảng | account | S | — | 2 | — | — | — |

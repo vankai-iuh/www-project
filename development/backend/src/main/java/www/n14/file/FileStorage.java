@@ -3,18 +3,27 @@ package www.n14.file;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.UncheckedIOException;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Arrays;
 import java.util.List;
 import java.util.UUID;
 import java.util.function.IntPredicate;
+import org.springframework.core.io.FileSystemResource;
+import org.springframework.core.io.Resource;
+import org.springframework.http.ContentDisposition;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.support.TransactionSynchronization;
 import org.springframework.transaction.support.TransactionSynchronizationManager;
 import org.springframework.util.StringUtils;
 import org.springframework.web.multipart.MultipartFile;
 import www.n14.config.StorageProperties;
+import www.n14.exception.BusinessException;
 
 /**
  * Lưu file tải lên trên ổ đĩa (0.8, ADR-004). Loại file nhận theo byte đầu, không tin đuôi hay Content-Type;
@@ -24,15 +33,17 @@ import www.n14.config.StorageProperties;
 public class FileStorage {
 
     public enum FileType {
-        PDF(".pdf", '%', 'P', 'D', 'F', '-'),
-        PNG(".png", 0x89, 'P', 'N', 'G', 0x0D, 0x0A, 0x1A, 0x0A),
-        JPG(".jpg", 0xFF, 0xD8, 0xFF);
+        PDF(".pdf", MediaType.APPLICATION_PDF, '%', 'P', 'D', 'F', '-'),
+        PNG(".png", MediaType.IMAGE_PNG, 0x89, 'P', 'N', 'G', 0x0D, 0x0A, 0x1A, 0x0A),
+        JPG(".jpg", MediaType.IMAGE_JPEG, 0xFF, 0xD8, 0xFF);
 
         private final String extension;
+        private final MediaType mediaType;
         private final byte[] signature;
 
-        FileType(String extension, int... signature) {
+        FileType(String extension, MediaType mediaType, int... signature) {
             this.extension = extension;
+            this.mediaType = mediaType;
             this.signature = new byte[signature.length];
             for (int i = 0; i < signature.length; i++) {
                 this.signature[i] = (byte) signature[i];
@@ -45,6 +56,7 @@ public class FileStorage {
         }
     }
 
+    public static final String NOT_FOUND = "Không tìm thấy file.";
     private static final int HEAD_BYTES = 8;
     private static final int MAX_NAME_LENGTH = 255;
     private static final String DEFAULT_NAME = "file";
@@ -84,6 +96,23 @@ public class FileStorage {
         }
         afterCompletion(status -> status == TransactionSynchronization.STATUS_ROLLED_BACK, List.of(key));
         return new StoredFile(key, displayName(file));
+    }
+
+    /**
+     * Trả file đã lưu để tải về: Content-Type theo loại đã nhận diện lúc lưu (đuôi của khóa), tên gốc đặt qua
+     * ContentDisposition (không ghép chuỗi vào header). File không còn trên đĩa: 404. Quyền xem do UC kiểm trước.
+     */
+    public ResponseEntity<Resource> download(StoredFile file) {
+        Path path = resolve(file.key());
+        if (!Files.isRegularFile(path)) {
+            throw new BusinessException(HttpStatus.NOT_FOUND, NOT_FOUND);
+        }
+        MediaType type = Arrays.stream(FileType.values()).filter(t -> file.key().endsWith(t.extension))
+                .map(t -> t.mediaType).findFirst().orElse(MediaType.APPLICATION_OCTET_STREAM);
+        return ResponseEntity.ok().contentType(type)
+                .header(HttpHeaders.CONTENT_DISPOSITION, ContentDisposition.attachment()
+                        .filename(file.originalName(), StandardCharsets.UTF_8).build().toString())
+                .body(new FileSystemResource(path));
     }
 
     /** Xóa file khi giao dịch hiện tại commit, để rollback không làm mất file còn được tham chiếu. */

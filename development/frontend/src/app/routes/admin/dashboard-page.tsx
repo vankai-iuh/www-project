@@ -16,7 +16,6 @@ export default function AdminDashboardPage() {
     <main className="mx-auto max-w-[1120px] space-y-6 px-4 py-6 md:px-6 md:py-8">
       <div>
         <h1 className="text-[1.75rem] leading-[2.125rem] font-bold md:text-[2.125rem] md:leading-[2.5625rem]">Tổng quan</h1>
-        <p className="text-[0.9375rem] text-muted-foreground">Dữ liệu minh họa</p>
       </div>
 
       {error && (

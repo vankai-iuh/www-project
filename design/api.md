@@ -30,4 +30,10 @@
 | POST | `/api/public/registrations/activate` | UC-01, UC-02 | Khách | Kích hoạt bằng token trong link; 200 câu bước 7 (doanh nghiệp) hoặc câu bước 8 của UC-02 (nhà cung cấp). Lỗi: 410 (7.1, có `registrationId` khi bản đăng ký còn chờ), 409 (7.2) |
 | POST | `/api/public/registrations/{id}/resend` | UC-01, UC-02 | Khách | Gửi lại link tới email đã khai, link cũ hết hiệu lực (6a); 204 |
 | GET | `/api/public/provinces`, `/api/public/wards?province=` | UC-01 | Khách | Danh mục Tỉnh/Thành phố và Phường/Xã (BR-01.2) |
+| GET | `/api/admin/supplier-verifications` | UC-06 | Quản trị nền tảng | Nhà cung cấp `PENDING_VERIFICATION` có lần gửi mới nhất `SUBMITTED` hoặc `RESUBMITTED`, cũ nhất trước (BR-06.5); rỗng trả `[]` (câu 2.1 ở frontend) |
+| GET | `/api/admin/supplier-verifications/{supplierId}` | UC-06 | Quản trị nền tảng | Thông tin pháp lý, bếp, người liên hệ, giấy an toàn thực phẩm, lịch sử lần gửi (người xử lý, lý do); 404 |
+| GET | `/api/admin/supplier-verifications/{supplierId}/submissions/{submissionId}/business-license`, `/api/admin/supplier-verifications/{supplierId}/food-safety-cert` | UC-06 | Quản trị nền tảng | Tải file (`Content-Disposition: attachment`, `Content-Type` theo loại đã nhận diện); 404 khi không thuộc nhà cung cấp |
+| POST | `/api/admin/supplier-verifications/{supplierId}/submissions/{submissionId}/verify` | UC-06 | Quản trị nền tảng | Xác minh (bước 6); 409 "Trạng thái đã thay đổi, vui lòng tải lại." khi lần gửi không còn chờ xét (NFR-14) |
+| POST | `/api/admin/supplier-verifications/{supplierId}/submissions/{submissionId}/reject` | UC-06 | Quản trị nền tảng | Từ chối kèm `reason` (5a); 400 câu 5a.2.1 hoặc lý do quá 1000 ký tự; 409 như trên |
+| GET | `/api/admin/dashboard` | UC-06, UC-42 | Quản trị nền tảng | Số liệu trang tổng quan quản trị, hàng chờ tối đa 5, 5 lần khóa, mở khóa gần nhất |
 | GET | `/api/account/me` | UC-03 | Đã đăng nhập | Id, email, họ tên, vai trò, tên tổ chức; frontend chọn trang chủ theo vai trò |

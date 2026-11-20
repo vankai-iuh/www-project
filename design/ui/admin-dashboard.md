@@ -32,9 +32,8 @@ Không có số liệu nào khác (doanh thu, số đơn, biểu đồ): quản 
 
 ## 4. Dữ liệu minh họa và việc còn lại
 
-- Dữ liệu minh họa nằm trong `src/features/account/api/admin-dashboard.ts` (hook `useAdminDashboard`, có ghi chú `shortcut:`). Tên đơn vị ngoài An Phát, Phúc Lộc là hư cấu.
-- Khi làm truy vấn thật: một API `GET /api/admin/dashboard` trả đúng cấu trúc `AdminDashboard`, sinh kiểu bằng `npm run gen:api`, thay thân hàm `queryFn`; giao diện không đổi. API làm cùng UC-06 (đợt 2) hoặc UC-42 (đợt 9).
-- `/admin/supplier-verifications`, `/admin/companies` hiện là trang giữ chỗ.
+- Từ 20/11/2026 (UC-06) trang dùng dữ liệu thật từ `GET /api/admin/dashboard`; đã bỏ dữ liệu minh họa và dòng phụ "Dữ liệu minh họa". Hàng chờ dẫn tới `/admin/supplier-verifications/:supplierId`. Khối "Khóa, mở khóa gần đây" đọc `company_lock_log`, trống cho tới UC-42.
+- `/admin/supplier-verifications` và trang chi tiết đã làm ở UC-06 (`UC-06-xac-minh-nha-cung-cap.md`); `/admin/companies` còn là trang giữ chỗ.
 - Menu quản trị đã chuyển sang khung điều hướng chung của đợt 0 (`khung-dieu-huong.md`, 19/11/2026).
 
 ## 5. Đã làm và kiểm thử (19/11/2026)

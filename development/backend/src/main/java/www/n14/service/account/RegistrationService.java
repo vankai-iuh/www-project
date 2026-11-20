@@ -258,7 +258,7 @@ public class RegistrationService {
         kitchens.save(Kitchen.first(form.address(), ward, supplier));
         dishCategories.saveAll(DishCategory.defaults(supplier));
         VerificationSubmission submission = submissions.save(
-                VerificationSubmission.first(supplier, account, form.businessLicense(), now));
+                VerificationSubmission.first(supplier, form.businessLicense(), now));
         account.activateAsAdmin(supplier);
         // BR-02.11. shortcut: chỉ báo qua email; thông báo trong hệ thống (chuông, UC-41) thêm khi làm 0.6 cách B.
         for (PlatformAdminAccount admin : accounts.findPlatformAdmins(AccountStatus.ACTIVE)) {
