@@ -3,6 +3,11 @@
 > Mỗi lần thay đổi tài liệu hoặc code thì thêm **một mục ở đầu file**. File này là "ảnh chụp" tiến độ theo thời gian; trạng thái hiện tại xem `docs/STATUS.md`.
 > Mẫu: `## YYYY-MM-DD HH:MM — <người> — <tóm tắt>` · Nội dung · Mã liên quan · File · Tiến độ.
 
+## 2026-11-20, Mai Văn Khai và Claude: handoff, ADR-008
+
+- Nội dung: handoff cuối phiên 19/11 đến 20/11 (bản tham khảo tới hết đợt 2, quy trình agent); ADR-008 ghi quyết định phát triển bằng agent qua `/orchestrate`; `STATUS.md` cập nhật giai đoạn, bước tiếp theo.
+- File: `docs/handoff/2026-11-20-mai-van-khai-orchestrate-dot-2.md` (mới), `docs/decisions/008-quy-trinh-phat-trien-voi-agent.md` (mới), `docs/STATUS.md`, `docs/progress.md`
+
 ## 2026-11-20, Mai Văn Khai và Claude: UC-11 Quản lý hồ sơ công khai nhà cung cấp (`/orchestrate`)
 
 - Nội dung: Orchestrator viết thiết kế giao diện `design/ui/UC-11-ho-so-nha-cung-cap.md` (Mai Văn Khai xác nhận 20/11, chốt sáu mục), chốt hợp đồng API, bổ sung mô hình (`Supplier` sáu thuộc tính, quan hệ "serves" với `MealType`, lớp `SupplierMenuPhoto`). backend-developer: 10 endpoint dưới `/api/supplier` (hồ sơ, ảnh đại diện, ảnh thực đơn mẫu, giấy an toàn thực phẩm, gửi xác minh lại), V8, `missingProfileFields()` dùng lại cho UC-12, khóa dòng `supplier` khi ghi, `/api/supplier/**` cho `SUPPLIER_ADMIN`. frontend-developer (làm lại một lần do lỗi mạng): trang hồ sơ, trang pháp lý, trang tổng quan nhà cung cấp, `SupplierProfileView` cho UC-12, chuyển phần dùng chung sang `src/components`, `src/lib`. Orchestrator thêm `ensureMealType` cho E2E vì danh mục loại bữa trống. QA và Security bị dừng giữa chừng do giới hạn sử dụng rồi làm tiếp. Kiểm tra lần 1: QA REJECTED (xem trước thiếu tên pháp lý, mã số thuế, ngày xác minh; tiêu đề nhóm đè mép thẻ), Security PASS; Orchestrator bỏ một lỗi QA báo sai (file mồ côi khi rollback). Vòng sửa 1: hai lỗi trên, nút ở đầu trang, câu 6.1 chỉ khi trống, giới hạn danh sách id, trùng mã số thuế khi gửi lại trả 400. Lần kiểm 2: QA APPROVED. Đồng bộ `domain_model.py`, `schema.sql`, ERD, `design/api.md`. Viết lại hướng dẫn tự code UC-11 (14 bước). Xong đợt 2 của sitemap.
