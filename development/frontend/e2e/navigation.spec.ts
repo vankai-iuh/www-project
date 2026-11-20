@@ -31,7 +31,8 @@ test("menu quản trị đúng chỗ theo cỡ màn hình và chuyển trang đ�
 test("thanh tab không che nội dung cuối trang trên điện thoại", async ({ page, isMobile }) => {
   test.skip(!isMobile, "chỉ có trên điện thoại");
   await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
-  const lastLink = page.getByRole("link", { name: /Công ty TNHH Công nghệ An Phát/ });
+  // Phần tử cuối của nội dung trang (dữ liệu thật thay đổi, nên không dựa vào một tên cố định).
+  const lastLink = page.locator("main").locator("p, a, li").last();
   const tabBar = page.getByRole("navigation", { name: "Thanh tab" });
   const [linkBox, barBox] = [await lastLink.boundingBox(), await tabBar.boundingBox()];
   expect(linkBox!.y + linkBox!.height).toBeLessThanOrEqual(barBox!.y);

@@ -7,6 +7,7 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import java.time.Instant;
 import java.time.LocalDate;
 import lombok.AccessLevel;
 import lombok.Getter;
@@ -35,6 +36,7 @@ public class Supplier {
     private LocalDate foodSafetyCertExpiry;
     private String foodSafetyCertFileKey;
     private String foodSafetyCertFileName;
+    private Instant verifiedAt;
 
     /** UC-02 bước 7: nhà cung cấp mới chờ xác minh (BR-02.4); giấy an toàn thực phẩm tùy chọn (BR-02.3). */
     public Supplier(String legalName, String taxCode, StoredFile foodSafetyCert, LocalDate issuedOn, LocalDate expiresOn) {
@@ -47,5 +49,11 @@ public class Supplier {
             this.foodSafetyCertFileKey = foodSafetyCert.key();
             this.foodSafetyCertFileName = foodSafetyCert.originalName();
         }
+    }
+
+    /** UC-06 bước 6: hiện trên trang tìm kiếm (BR-06.1); người xác minh ghi ở lần gửi. */
+    void verify(Instant now) {
+        this.status = SupplierStatus.VERIFIED;
+        this.verifiedAt = now;
     }
 }

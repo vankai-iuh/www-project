@@ -1,27 +1,9 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test } from "@playwright/test";
 import { pickLocation } from "./address.ts";
 import { latestActivationToken } from "./db.ts";
+import { fillSupplierForm, newTaxCode, PASSWORD, submitButton, unique } from "./supplier-helpers.ts";
 
-// UC-02 theo design/ui/UC-02-dang-ky-nha-cung-cap.md mục 6. Mỗi lần chạy tạo mã số thuế, email mới.
-const unique = () => `${Date.now()}${Math.floor(Math.random() * 1000)}`;
-const newTaxCode = () => `08${unique().slice(-8)}`;
-const PASSWORD = "MatKhau123";
-const pdf = { name: "gpkd.pdf", mimeType: "application/pdf", buffer: Buffer.from("%PDF-1.4\n1 0 obj\n<<>>\nendobj\ntrailer\n<<>>\n%%EOF\n") };
-// Ô file có role button trong Chromium, nên lấy nút gửi theo tên đúng hoàn toàn.
-const submitButton = (page: Page) => page.getByRole("button", { name: "Đăng ký", exact: true });
-
-async function fillSupplierForm(page: Page, taxCode: string, email: string) {
-  await page.getByLabel("Tên pháp lý").fill("Công ty TNHH Bếp Kiểm Thử E2E");
-  await page.getByLabel("Mã số thuế").fill(taxCode);
-  await page.getByLabel("Số nhà và đường").fill("12 Tân Thuận Đông");
-  await pickLocation(page);
-  await page.getByLabel("Họ tên").fill("Trần Văn Bếp");
-  await page.getByLabel("Email").fill(email);
-  await page.getByLabel("Số điện thoại").fill("0909 123 456");
-  await page.getByLabel("Mật khẩu").fill(PASSWORD);
-  await page.locator("#businessLicense").setInputFiles(pdf);
-  await submitButton(page).click();
-}
+// UC-02 theo design/ui/UC-02-dang-ky-nha-cung-cap.md mục 6. Helper dùng chung ở supplier-helpers.ts.
 
 test("đăng ký, kích hoạt, trang đăng nhập hiện câu chờ xác minh, đăng nhập vào trang nhà cung cấp", async ({ page }) => {
   const email = `e2e+${unique()}@example.test`;

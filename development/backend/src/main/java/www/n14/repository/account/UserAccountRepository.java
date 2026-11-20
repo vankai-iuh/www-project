@@ -8,6 +8,7 @@ import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import www.n14.entity.account.AccountStatus;
 import www.n14.entity.account.PlatformAdminAccount;
+import www.n14.entity.account.SupplierUserAccount;
 import www.n14.entity.account.UserAccount;
 
 public interface UserAccountRepository extends JpaRepository<UserAccount, Long> {
@@ -34,6 +35,10 @@ public interface UserAccountRepository extends JpaRepository<UserAccount, Long> 
 
     @Query("select u from PlatformAdminAccount u where u.status = :status")
     List<PlatformAdminAccount> findPlatformAdmins(AccountStatus status);
+
+    /** Tài khoản của nhà cung cấp (giai đoạn 1 chỉ có Admin NCC, ADR-006). */
+    @Query("select u from SupplierUserAccount u where u.supplier.id = :supplierId order by u.id")
+    List<SupplierUserAccount> findSupplierAccounts(Long supplierId);
 
     /** Tăng trực tiếp trong SQL để hai lần sai cùng lúc không đếm thiếu; khóa dòng tới hết giao dịch. */
     @Modifying(flushAutomatically = true, clearAutomatically = true)

@@ -46,6 +46,7 @@ Trang thử: `http://localhost:5173/login`, đăng nhập bằng `app.admin.emai
 - Backend: biên dịch, Flyway chạy V1 đến V3, Hibernate `validate` không lỗi; `./mvnw test` 22/22 đạt; `./mvnw package` tạo jar chạy được.
 - Danh mục Phường/Xã (19/11/2026): `V5__seed_wards.sql`, 3.321 Phường/Xã, 34 Tỉnh/Thành phố, sinh từ file Excel của nhóm; API danh mục chạy thử đạt.
 - UC-01 backend (19/11/2026): 33/33 test backend; migration V4; email qua hàng đợi `notification_outbox` (chưa kiểm gửi SMTP thật vì máy chưa có Mailpit, đã kiểm bằng `JavaMailSender` giả). Giao diện chờ xác nhận `design/ui/UC-01-dang-ky-doanh-nghiep.md`.
+- UC-06 (20/11/2026, `/orchestrate`): backend 69/69, Vitest 40/40, Playwright 41 đạt, 1 bỏ qua có chủ đích. Kịch bản "Xem file" chỉ kiểm tab mới được mở và file trả về là PDF, vì Chromium chạy ẩn không có trình xem PDF.
 - UC-02 (20/11/2026, `/orchestrate`): backend 53/53, Vitest 28/28, Playwright 33 đạt, 1 bỏ qua có chủ đích. Sửa migration chưa commit (V6) trên cơ sở dữ liệu đã chạy bản cũ thì Flyway báo lệch checksum: gỡ thay đổi của migration đó và xóa dòng của nó trong `flyway_schema_history`, hoặc tạo lại cơ sở dữ liệu.
 - UC-01 giao diện và khung điều hướng (19/11/2026): Vitest 19/19, Playwright 25 đạt, 1 bỏ qua có chủ đích (chỉ chạy ở điện thoại).
 - Playwright (19/11/2026): 12/12 (6 kịch bản x 2 cỡ màn hình); phát hiện và sửa trang đăng nhập thiếu tiêu đề `h1`.

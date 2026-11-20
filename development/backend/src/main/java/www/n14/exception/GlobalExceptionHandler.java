@@ -2,6 +2,7 @@ package www.n14.exception;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
+import org.springframework.beans.TypeMismatchException;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
@@ -23,6 +24,8 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
 
     /** Câu chung khi có trường sai (UC-01 ngoại lệ 4.1); câu của từng trường nằm trong thuộc tính errors. */
     static final String INVALID_FIELDS = "Vui lòng kiểm tra lại các trường được đánh dấu.";
+    /** Câu khi giá trị không chuyển được sang kiểu cần (UC-02, đường dẫn /abc thay cho id số). */
+    static final String INVALID_VALUE = "Giá trị không hợp lệ.";
 
     @ExceptionHandler(BusinessException.class)
     ProblemDetail business(BusinessException e) {
@@ -35,7 +38,7 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
     @ExceptionHandler(ObjectOptimisticLockingFailureException.class)
     ProblemDetail conflict() {
         return ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT,
-                "Dữ liệu đã được người khác cập nhật. Vui lòng tải lại.");
+                "Trạng thái đã thay đổi, vui lòng tải lại.");
     }
 
     /**
@@ -59,6 +62,13 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
                 "Chỉ chấp nhận file PDF, JPG, PNG, tối đa 5 MB."));
     }
 
+    /** Biến đường dẫn hay tham số sai kiểu (vd /supplier-verifications/abc): không trả câu tiếng Anh kèm tên kiểu Java. */
+    @Override
+    protected ResponseEntity<Object> handleTypeMismatch(TypeMismatchException e, HttpHeaders headers,
+            HttpStatusCode status, WebRequest request) {
+        return ResponseEntity.badRequest().body(ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, INVALID_VALUE));
+    }
+
     /** Lỗi kiểm dữ liệu: thêm thuộc tính errors (trường, câu thông báo) để frontend tô đỏ ô nhập. */
     @Override
     protected ResponseEntity<Object> handleMethodArgumentNotValid(MethodArgumentNotValidException e,
@@ -78,7 +88,7 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
         return switch (f.getField()) {
             case "wardId" -> "Vui lòng chọn Phường/Xã.";
             case "foodSafetyIssuedOn", "foodSafetyExpiresOn" -> "Ngày không đúng định dạng.";
-            default -> "Giá trị không hợp lệ.";
+            default -> INVALID_VALUE;
         };
     }
 }

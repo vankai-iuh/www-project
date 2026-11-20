@@ -76,7 +76,8 @@ CLASSES = {
         ("servesVegetarian", "Boolean", "BR-11.9"), ("foodSafetyCertExpiry", "Date", "BR-11.5, Q-76"),
         ("foodSafetyCertIssuedOn", "Date", "BR-02.3"), ("foodSafetyCertFileKey", "String", "BR-02.3, 0.8 lưu file"),
         ("foodSafetyCertFileName", "String", "BR-02.3"),
-        ("status", "SupplierStatus", "BR-06.1")], "glossary Nhà cung cấp"),
+        ("status", "SupplierStatus", "BR-06.1"), ("verifiedAt", "DateTime", "UC-06 bước 6 ngày xác minh")],
+        "glossary Nhà cung cấp"),
     "VerificationSubmission": ("supplier", [
         ("submittedAt", "DateTime", "Q-65"), ("status", "SubmissionStatus", "Q-65"), ("reason", "Text", "BR-06.3"),
         ("reviewedAt", "DateTime", "BR-06.4, UC-06 bước 6"),

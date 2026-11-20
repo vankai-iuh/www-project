@@ -8,4 +8,6 @@ public interface CompanyRepository extends JpaRepository<Company, Long> {
 
     /** Mã số thuế đã thuộc doanh nghiệp đã kích hoạt; doanh nghiệp bị khóa không tính (BR-01.1, Q-75). */
     boolean existsByTaxCodeAndStatusNot(String taxCode, CompanyStatus status);
+
+    long countByStatus(CompanyStatus status);
 }

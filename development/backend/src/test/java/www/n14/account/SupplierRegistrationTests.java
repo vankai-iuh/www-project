@@ -175,7 +175,7 @@ class SupplierRegistrationTests extends IntegrationTest {
                         + "user_account_id, submitted_at is not null as submitted from verification_submission"))
                 .containsEntry("status", "SUBMITTED").containsEntry("business_license_file_key", licenseKey)
                 .containsEntry("business_license_file_name", "giay-phep.pdf")
-                .containsEntry("user_account_id", accountId).containsEntry("submitted", true);
+                .containsEntry("user_account_id", null).containsEntry("submitted", true);   // người xử lý, UC-06
         assertThat(jdbc.queryForMap("select status, supplier_id is not null as linked from user_account where id = ?",
                 accountId)).containsEntry("status", "ACTIVE").containsEntry("linked", true);
         assertThat(jdbc.queryForObject("select status from pending_registration", String.class)).isEqualTo("ACTIVATED");
