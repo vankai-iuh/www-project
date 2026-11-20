@@ -1,8 +1,8 @@
 # STATUS — Trạng thái dự án
 
 > File này là "trí nhớ chung" của team. Giữ **ngắn** (≤ 80 dòng): chỉ trạng thái hiện tại.
-> Lịch sử chi tiết nằm trong `docs/handoff/` (mới nhất: `2026-11-20-mai-van-khai-uc-25-che-do-theo-dot.md`), quyết định nằm trong `docs/decisions/`.
-> Cập nhật lần cuối: 2026-11-20, bởi: Mai Văn Khai và Claude (`/orchestrate` UC-28, đợt 3 xong)
+> Lịch sử chi tiết nằm trong `docs/handoff/` (mới nhất: `2026-11-20-mai-van-khai-uc-28-goi-suat-mau.md`), quyết định nằm trong `docs/decisions/`.
+> Cập nhật lần cuối: 2026-11-20, bởi: Mai Văn Khai và Claude (handoff: UC-28 xong, đợt 3 xong)
 
 ## Giai đoạn hiện tại
 
