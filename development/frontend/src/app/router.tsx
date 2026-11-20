@@ -15,6 +15,7 @@ import AdminDashboardPage from "./routes/admin/dashboard-page";
 import SupplierVerificationsPage from "./routes/admin/supplier-verifications-page";
 import SupplierDashboardPage from "./routes/supplier/dashboard-page";
 import SupplierProfilePage from "./routes/supplier/profile-page";
+import SupplierDishesPage from "./routes/supplier/dishes-page";
 import SupplierProfileLegalPage from "./routes/supplier/profile-legal-page";
 import SupplierVerificationDetailPage from "./routes/admin/supplier-verification-detail-page";
 
@@ -60,7 +61,8 @@ export const router = createBrowserRouter([
           todo("/supplier/weekly-menus/*", "Thực đơn tuần", "UC-29"),
           todo("/supplier/customers/*", "Khách hàng", "UC-14"),
           todo("/supplier/contracts/*", "Hợp đồng và bảng giá", "UC-16, UC-18"),
-          todo("/supplier/dishes/*", "Món và gói suất", "UC-25, UC-28"),
+          { path: "/supplier/dishes", element: <SupplierDishesPage /> },
+          todo("/supplier/packages/*", "Gói suất", "UC-28"),
           todo("/supplier/statements/*", "Thanh toán", "UC-22"),
           { path: "/supplier/profile", element: <SupplierProfilePage /> },
           { path: "/supplier/profile/legal", element: <SupplierProfileLegalPage /> },

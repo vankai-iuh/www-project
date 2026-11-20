@@ -26,7 +26,7 @@ import {
 import { AuthImage } from "./auth-image";
 import { DeliveryAreaField } from "./delivery-area-field";
 import { FoodSafetyDialog } from "./food-safety-dialog";
-import { ImageUploadButton } from "./image-upload-button";
+import { ImageUploadButton } from "@/components/image-upload-button";
 import { SupplierProfileView, type SupplierProfileViewModel } from "./supplier-profile-view";
 
 const MAX_PHOTOS = 10;

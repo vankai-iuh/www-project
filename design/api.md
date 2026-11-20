@@ -41,5 +41,13 @@
 | POST, GET, DELETE | `/api/supplier/profile/menu-photos`, `/api/supplier/profile/menu-photos/{photoId}` | UC-11 | Admin nhà cung cấp | Ảnh thực đơn mẫu, tối đa 10; ảnh của nhà cung cấp khác 404 |
 | POST, GET | `/api/supplier/profile/food-safety-cert` | UC-11 | Admin nhà cung cấp | Giấy chứng nhận an toàn thực phẩm kèm ngày cấp, ngày hết hạn (3a; 3a.2.1, 3a.2.2) và tải file |
 | POST | `/api/supplier/verification/resubmit` | UC-11 | Admin nhà cung cấp | Gửi xác minh lại khi lần gửi gần nhất `NEEDS_INFO` (1a): tên pháp lý, mã số thuế, file tùy chọn; tạo lần gửi `RESUBMITTED`; 400 câu 1a.2.1, 409 câu NFR-14 |
+| GET, POST | `/api/menu/dish-categories` | UC-25 | Admin nhà cung cấp | Danh mục nhóm món sắp theo mã; thêm nhóm `{ code, name }` (mã trim, đổi chữ hoa, `A-Z0-9_` tối đa 20); 400 `errors` theo trường, 409 câu 3e.2.1 kèm `errors.code` |
+| PUT | `/api/menu/dish-categories/{id}` | UC-25 | Admin nhà cung cấp | Sửa tên nhóm món (mã không đổi); 400; 404 "Không tìm thấy nhóm món." khi không thuộc nhà cung cấp |
+| POST | `/api/menu/dish-categories/{id}/deactivate`, `/api/menu/dish-categories/{id}/activate` | UC-25 | Admin nhà cung cấp | Ngừng dùng, dùng lại nhóm món (BR-25.6: chỉ chặn dùng mới); 404 |
+| GET, POST | `/api/menu/dishes?categoryId=&status=` | UC-25 | Admin nhà cung cấp | Danh sách món sắp theo mã, lọc theo nhóm và trạng thái; thêm món `DishRequest`: 400 `errors` theo trường, 400 câu 4a.1 khi không có nhóm và `confirmNoCategory` khác `true`, 400 "Nhóm món <tên> đã ngừng dùng.", 404 nhóm không thuộc nhà cung cấp, 409 câu 4.1 kèm `errors.code` |
+| PUT | `/api/menu/dishes/{id}` | UC-25 | Admin nhà cung cấp | Sửa món (bỏ qua mã) như trên; 409 câu 3a.2.1 kèm `usage` khi bỏ nhóm mà món đang ở ô thực đơn tuần từ hôm nay hoặc là món mặc định thuộc nhóm đó (BR-25.7); 404 |
+| POST | `/api/menu/dishes/{id}/deactivate`, `/api/menu/dishes/{id}/activate` | UC-25 | Admin nhà cung cấp | Ngừng sử dụng trả `{ dish, usage }` (chỗ dùng mọi nhóm, ô từ hôm nay; BR-25.5); dùng lại trả món; 404 |
+| DELETE | `/api/menu/dishes/{id}` | UC-25 | Admin nhà cung cấp | Xóa món kèm nhóm và ảnh, 204; 409 câu 3d.2.1 khi món từng có trong thực đơn tuần hoặc đã được chọn khi đặt món, 409 câu món mặc định khi món là món mặc định của thực đơn phục vụ; 404 |
+| POST, GET | `/api/menu/dishes/{id}/image` | UC-25 | Admin nhà cung cấp | Tải lên ảnh món (JPG, PNG, 5 MB, thay ảnh cũ) và đọc ảnh (`inline`); 400 "Chỉ chấp nhận ảnh JPG, PNG, tối đa 5 MB."; 404 |
 | GET | `/api/admin/dashboard` | UC-06, UC-42 | Quản trị nền tảng | Số liệu trang tổng quan quản trị, hàng chờ tối đa 5, 5 lần khóa, mở khóa gần nhất |
 | GET | `/api/account/me` | UC-03 | Đã đăng nhập | Id, email, họ tên, vai trò, tên tổ chức; frontend chọn trang chủ theo vai trò |
