@@ -12,8 +12,9 @@ Lựa chọn của dự án (đề xuất, chờ duyệt; xem design/review/2026
 """
 
 # Kiểu khái niệm (Class Diagram) và kiểu MySQL (ERD)
-SQL_TYPE = {"String": "varchar(255)", "Text": "text", "Integer": "int", "Money": "decimal(12,0)", "Date": "date",
-            "DateTime": "datetime", "Time": "time", "Boolean": "boolean"}
+# Kiểu cột PostgreSQL (ADR-004, chốt 19/11/2026).
+SQL_TYPE = {"String": "varchar(255)", "Text": "text", "Integer": "integer", "Money": "numeric(12,0)", "Date": "date",
+            "DateTime": "timestamptz", "Time": "time", "Boolean": "boolean"}
 
 # Enumeration: tên kiểu -> (giá trị, nguồn)
 ENUMS = {
@@ -32,13 +33,13 @@ ENUMS = {
     "ContractStatus": (["DRAFT", "SENT", "REJECTED", "CONFIRMED", "ACTIVE", "TERMINATING", "EXPIRED", "TERMINATED",
                         "CANCELLED"], "scenario GĐ5, Q-78"),
     "BillingCycle": (["DAY", "WEEK", "MONTH", "QUARTER"], "Q-24"),
-    "PaymentMethod": (["CASH", "BANK_TRANSFER"], "BR-18.6"),
+    "PaymentMethodType": (["CASH", "BANK_TRANSFER"], "BR-22.12, Q-87"),
     "WeeklyMenuStatus": (["DRAFT", "PUBLISHED"], "scenario GĐ8"),
     "RegistrationStatus": (["PLACED", "CANCELLED", "LOCKED"], "scenario GĐ9 (giai đoạn 1)"),
     "OrderStatus": (["CLOSED", "DELIVERING", "DELIVERED", "COMPLETED"], "scenario GĐ11 (giai đoạn 1)"),
     "OrderType": (["REGULAR"], "scenario GĐ11 (giai đoạn 1 chỉ có đơn thường)"),
     "StatementStatus": (["UNPAID", "PARTIALLY_PAID", "PAID"], "scenario GĐ12"),
-    "PaymentStatus": (["RECORDED", "VOIDED"], "Q-82"),
+    "PaymentStatus": (["PENDING", "RECORDED", "VOIDED"], "Q-82, Q-87"),
 }
 
 # Class: tên -> (module, [ (thuộc tính, kiểu, nguồn) ], nguồn của class)
@@ -47,7 +48,8 @@ CLASSES = {
     # Tài khoản đăng nhập (UC-03) dùng chung; mỗi loại tác nhân là một lớp con (ADR-006, actors.md).
     "UserAccount": ("account", [
         ("email", "String", "BR-04.1, Q-45"), ("passwordHash", "String", "UC-01, UC-41"), ("fullName", "String", "Q-73"),
-        ("phone", "String", "Q-73"), ("status", "AccountStatus", "G-01")],
+        ("phone", "String", "Q-73"), ("status", "AccountStatus", "G-01"),
+        ("failedLoginCount", "Integer", "BR-03.5, G-03"), ("lockedUntil", "DateTime", "BR-03.5, G-03")],
         "glossary Hồ sơ nhân viên và tài khoản"),
     "CompanyUserAccount": ("account", [("role", "CompanyRole", "ADR-006, actors.md")],
                            "actors.md Admin doanh nghiệp, Nhân viên doanh nghiệp"),
@@ -72,12 +74,24 @@ CLASSES = {
         ("displayName", "String", "BR-11.9"),
         ("minCapacity", "Integer", "BR-11.4"), ("maxCapacity", "Integer", "BR-11.4"),
         ("servesVegetarian", "Boolean", "BR-11.9"), ("foodSafetyCertExpiry", "Date", "BR-11.5, Q-76"),
-        ("status", "SupplierStatus", "BR-06.1")], "glossary Nhà cung cấp"),
+        ("foodSafetyCertIssuedOn", "Date", "BR-02.3"), ("foodSafetyCertFileKey", "String", "BR-02.3, 0.8 lưu file"),
+        ("foodSafetyCertFileName", "String", "BR-02.3"),
+        ("avatarFileKey", "String", "BR-11.9 ảnh đại diện"), ("avatarFileName", "String", "BR-11.9 ảnh đại diện"),
+        ("businessContact", "String", "BR-11.9 liên hệ công việc"), ("servesSavory", "Boolean", "BR-11.9 loại hình có mặn"),
+        ("dailyOutput", "Integer", "BR-11.9 sản lượng"),
+        ("preparationLeadTimeHours", "Integer", "BR-11.9 thời gian cần để chuẩn bị đơn"),
+        ("status", "SupplierStatus", "BR-06.1"), ("verifiedAt", "DateTime", "UC-06 bước 6 ngày xác minh")],
+        "glossary Nhà cung cấp"),
     "VerificationSubmission": ("supplier", [
         ("submittedAt", "DateTime", "Q-65"), ("status", "SubmissionStatus", "Q-65"), ("reason", "Text", "BR-06.3"),
-        ("reviewedAt", "DateTime", "BR-06.4, UC-06 bước 6")], "glossary Lần gửi xác minh"),
+        ("reviewedAt", "DateTime", "BR-06.4, UC-06 bước 6"),
+        ("businessLicenseFileKey", "String", "BR-02.2, 0.8 lưu file"), ("businessLicenseFileName", "String", "BR-02.2")],
+        "glossary Lần gửi xác minh"),
     "Kitchen": ("supplier", [("code", "String", "BR-11.8"), ("name", "String", "BR-11.8"),
                              ("address", "String", "BR-11.8")], "glossary Bếp, Q-63"),
+    "SupplierMenuPhoto": ("supplier", [("fileKey", "String", "BR-11.9 ảnh thực đơn mẫu"),
+                                       ("fileName", "String", "BR-11.9"), ("sortOrder", "Integer", "BR-11.9"),
+                                       ("createdAt", "DateTime", "BR-11.9")], "BR-11.9 ảnh thực đơn mẫu"),
     "Invitation": ("supplier", [
         ("contactName", "String", "UC-13 bước 3"), ("contactPhone", "String", "UC-13 ngoại lệ 4.1"),
         ("contactEmail", "String", "UC-13 ngoại lệ 4.1"), ("requestSampleMenu", "Boolean", "BR-13.8"),
@@ -109,7 +123,6 @@ CLASSES = {
     "Contract": ("contract", [
         ("contractNo", "String", "BR-18.9, Q-78"), ("startDate", "Date", "BR-18.11"), ("endDate", "Date", "BR-18.8"),
         ("billingCycle", "BillingCycle", "BR-18.6"), ("paymentDueDays", "Integer", "BR-18.6"),
-        ("paymentMethod", "PaymentMethod", "BR-18.6"), ("bankAccount", "String", "BR-18.6, Q-78"),
         ("representativeA", "String", "BR-18.13"), ("representativeB", "String", "BR-18.13"),
         ("noticeDays", "Integer", "BR-18.11"), ("partBText", "Text", "BR-18.3, Q-78"),
         ("status", "ContractStatus", "scenario GĐ5")], "glossary Hợp đồng"),
@@ -150,13 +163,22 @@ CLASSES = {
         ("periodStart", "Date", "BR-22.3"), ("periodEnd", "Date", "BR-22.3"), ("totalAmount", "Money", "BR-22.1"),
         ("dueDate", "Date", "BR-22.5"), ("status", "StatementStatus", "BR-22.7"), ("overdue", "Boolean", "Q-82"),
         ("lateSupplement", "Boolean", "Q-70")], "glossary Bảng kê thanh toán"),
+    # Phương thức thanh toán do NCC khai, không ghi trong hợp đồng (Q-87); lần thu chọn một phương thức.
+    "PaymentMethod": ("payment", [
+        ("type", "PaymentMethodType", "BR-22.12"), ("bankName", "String", "BR-22.12"),
+        ("accountNo", "String", "BR-22.12"), ("accountHolder", "String", "BR-22.12"),
+        ("status", "RecordStatus", "BR-22.12")], "glossary Phương thức thanh toán"),
+    # Phiếu thanh toán: doanh nghiệp tạo ở PENDING, NCC xác nhận thì RECORDED (Q-87); amount, paidDate là thực nhận.
     "Payment": ("payment", [
-        ("amount", "Money", "BR-22.7"), ("paidDate", "Date", "scenario GĐ12"), ("method", "PaymentMethod", "scenario GĐ12"),
+        ("code", "String", "BR-22.14"), ("requestedAmount", "Money", "BR-22.14"),
+        ("amount", "Money", "BR-22.7"), ("paidDate", "Date", "scenario GĐ12"),
         ("transactionRef", "String", "scenario GĐ12"), ("status", "PaymentStatus", "Q-82"),
         ("voidReason", "Text", "BR-22.11")], "glossary Thanh toán"),
     "NotificationOutbox": ("payment", [
         ("eventType", "String", "NFR-13"), ("recipientEmail", "String", "NFR-13"), ("attempts", "Integer", "NFR-13"),
-        ("sentAt", "DateTime", "NFR-13")], "glossary Hàng đợi thông báo"),
+        ("sentAt", "DateTime", "NFR-13"), ("subject", "String", "0.6 bước 4: tiêu đề email đã dựng"),
+        ("body", "Text", "0.6 bước 4: nội dung HTML đã dựng từ mẫu"), ("lastError", "Text", "0.6 bước 5: lỗi gửi gần nhất"),
+        ("dedupeKey", "String", "NFR-13: khóa chống gửi trùng")], "glossary Hàng đợi thông báo"),
 }
 
 # Quan hệ: (từ, tới, loại, multiplicity đầu "từ", multiplicity đầu "tới", nguồn)
@@ -175,6 +197,8 @@ RELATIONS = [
     ("Company", "CompanyLockLog", "composition", "1", "0..*", "BR-42.8, G-26"),
     ("PlatformAdminAccount", "CompanyLockLog", "association", "1", "0..*", "BR-42.8 người thực hiện"),
     ("Supplier", "Kitchen", "composition", "1", "1", "BR-11.8, Q-63"),
+    ("Supplier", "SupplierMenuPhoto", "composition", "1", "0..10", "BR-11.9 ảnh thực đơn mẫu"),
+    ("Supplier", "MealType", "association", "0..*", "0..*", "BR-11.2 ca phục vụ được (ít nhất một khi hiển thị, BR-11.9)"),
     ("Supplier", "Ward", "association", "0..*", "1..*", "BR-11.2 khu vực giao"),
     ("Company", "Invitation", "association", "1", "0..*", "BR-13.2"),
     ("Supplier", "Invitation", "association", "1", "0..*", "BR-13.2"),
@@ -203,6 +227,7 @@ RELATIONS = [
     ("MealType", "ContractScope", "association", "1", "0..*", "BR-18.7"),
     ("Contract", "DeliveryAddress", "composition", "1", "1", "BR-18.5"),
     ("Ward", "DeliveryAddress", "association", "1", "0..*", "BR-18.5"),
+    ("Ward", "Kitchen", "association", "1", "0..*", "BR-02.6 địa chỉ bếp"),
     ("Kitchen", "Contract", "association", "1", "0..*", "BR-18.10"),
     ("Contract", "MealShift", "composition", "1", "0..*", "BR-26.1"),
     ("MealType", "MealShift", "association", "1", "0..*", "BR-26.2"),
@@ -228,6 +253,8 @@ RELATIONS = [
     ("Contract", "Statement", "association", "1", "0..*", "BR-22.1"),
     ("Statement", "Order", "association", "0..1", "1..*", "BR-22.2"),
     ("Statement", "Payment", "composition", "1", "0..*", "BR-22.7"),
+    ("Supplier", "PaymentMethod", "composition", "1", "0..*", "BR-22.12, Q-87"),
+    ("PaymentMethod", "Payment", "association", "1", "0..*", "BR-22.13, Q-87"),
     ("UserAccount", "NotificationOutbox", "association", "1", "0..*", "NFR-13"),
 ]
 
@@ -239,6 +266,7 @@ RELATION_NAMES = {
     ("Department", "Employee"): "groups",
     ("Ward", "Company"): "contains",
     ("Supplier", "Ward"): "delivers to",
+    ("Supplier", "MealType"): "serves",
     ("PlatformAdminAccount", "VerificationSubmission"): "reviews",
     ("PlatformAdminAccount", "CompanyLockLog"): "performs",
     ("Company", "Invitation"): "sends",
@@ -254,6 +282,7 @@ RELATION_NAMES = {
     ("ContractTemplate", "Contract"): "is template of",
     ("MealType", "ContractScope"): "is covered by",
     ("Ward", "DeliveryAddress"): "contains",
+    ("Ward", "Kitchen"): "contains",
     ("Kitchen", "Contract"): "serves",
     ("MealType", "MealShift"): "is type of",
     ("Dish", "DefaultDish"): "is chosen as",
@@ -271,6 +300,7 @@ RELATION_NAMES = {
     ("Order", "MealRegistration"): "aggregates",
     ("Contract", "Statement"): "is billed in",
     ("Statement", "Order"): "covers",
+    ("PaymentMethod", "Payment"): "is used in",
     ("UserAccount", "NotificationOutbox"): "receives",
 }
 
@@ -289,6 +319,31 @@ ABSTRACT = {"UserAccount", "Organization"}
 ASSOCIATION_CLASSES = {"DefaultDish": ("ServingMenu", "DishStructureItem")}
 # Tên bảng nối của quan hệ nhiều–nhiều trong ERD khi muốn ngắn gọn hơn tên ghép mặc định <bảng>_<bảng>.
 JOIN_TABLE_NAMES = {("PortionDishGroup", "DishStructureItem"): "portion_item"}
+# Tên bảng khác tên class viết snake_case: tránh từ khóa dành riêng của SQL (EK-09, ADR-004 chốt 19/11/2026).
+TABLE_NAMES = {"Order": "meal_order"}
+# Bảng kỹ thuật: chỉ có trên ERD, không có class (câu hỏi 8 của design/class/drawing-rules.md).
+# Tên bảng -> (bảng được tham chiếu, các cột (tên, kiểu SQL, NOT NULL, nguồn), nguồn của bảng).
+TECH_TABLES = {
+    "refresh_token": ("user_account", [
+        ("token_hash", "varchar(64)", True, "ADR-004: chỉ lưu bản băm của refresh token"),
+        ("expires_at", "timestamptz", True, "ADR-004: hạn tuyệt đối của refresh token"),
+        ("last_used_at", "timestamptz", True, "NFR-01: hết phiên sau 30 phút không thao tác"),
+        ("revoked_at", "timestamptz", False, "BR-42.4, Q-64: thu hồi khi đăng xuất, khóa tài khoản hoặc doanh nghiệp")],
+        "ADR-004 xác thực bằng JWT"),
+    "account_token": ("user_account", [
+        ("token_hash", "varchar(64)", True, "BR-01.7: chỉ lưu bản băm của token trong link"),
+        ("purpose", "varchar(30)", True, "0.2: ACTIVATION, SET_PASSWORD, RESET_PASSWORD"),
+        ("expires_at", "timestamptz", True, "BR-01.7: link kích hoạt hiệu lực 24 giờ"),
+        ("used_at", "timestamptz", False, "UC-01 ngoại lệ 7.1: link dùng một lần; gửi lại thì link cũ hết hiệu lực")],
+        "0.2, UC-01, UC-04, UC-41 token trong link gửi qua email"),
+    "pending_registration": ("user_account", [
+        ("organization_type", "varchar(30)", True, "BR-01.1: mã số thuế duy nhất theo loại tổ chức"),
+        ("tax_code", "varchar(20)", True, "BR-01.1, BR-01.8: mã số thuế chuẩn hóa, kiểm trùng khi chờ kích hoạt"),
+        ("form_data", "jsonb", True, "BR-01.10: thông tin công ty đã khai, chưa tạo doanh nghiệp (BR-01.8)"),
+        ("status", "varchar(30)", True, "BR-01.8: PENDING, ACTIVATED, CANCELLED"),
+        ("created_at", "timestamptz", True, "BR-01.8: tự hủy sau 7 ngày")],
+        "BR-01.8, Q-60 bản đăng ký chờ kích hoạt"),
+}
 ERD_INHERITANCE = {"UserAccount": "single_table", "Organization": "concrete"}
 
 # Class Diagram tách thành 4 sơ đồ theo nhóm nghiệp vụ (CD: không dồn mọi thứ vào một bản vẽ; câu hỏi 7 của
@@ -300,17 +355,18 @@ CLASS_DIAGRAMS = [
         ["NotificationOutbox", "UserAccount", "Organization"],
         ["PlatformAdminAccount", "CompanyUserAccount", "SupplierUserAccount", "Ward"],
         ["Department", "Employee", "Company", "CompanyLockLog", "Invitation", "Partnership", "Supplier", "Kitchen",
-         "VerificationSubmission"],
+         "VerificationSubmission", "SupplierMenuPhoto"],
         ["ContractTemplate", "Contract", "PriceListVersion", "PriceListPackage", "TemplatePriceItem", "MealPackage",
          "Dish", "DishCategory"],
         ["MealType", "ContractScope", "DeliveryAddress", "MealShift", "ServingMenu", "DefaultDish", "Portion",
          "PortionDishGroup", "DishStructureItem"],
-        ["Statement", "Payment", "Order", "OrderLine", "MealRegistration", "WeeklyMenu", "ShiftDay", "MenuCell"]]),
+        ["PaymentMethod", "Statement", "Payment", "Order", "OrderLine", "MealRegistration", "WeeklyMenu", "ShiftDay",
+         "MenuCell"]]),
     ("class-1-tai-khoan-nha-cung-cap", [
         ["NotificationOutbox", "UserAccount", "Organization"],
         ["PlatformAdminAccount", "CompanyUserAccount", "SupplierUserAccount"],
         ["Employee", "Company", "Ward", "Supplier", "Kitchen"],
-        ["Department", "CompanyLockLog", "Invitation", "Partnership", "VerificationSubmission"]]),
+        ["Department", "CompanyLockLog", "Invitation", "Partnership", "VerificationSubmission", "SupplierMenuPhoto"]]),
     ("class-2-mon-goi-suat", [
         ["Supplier"],
         ["TemplatePriceItem", "MealPackage", "Dish", "DishCategory"],
@@ -320,7 +376,7 @@ CLASS_DIAGRAMS = [
         ["ContractTemplate", "Contract", "Kitchen"],
         ["MealType", "ContractScope", "DeliveryAddress", "Ward"]]),
     ("class-4-thuc-don-dat-mon-thanh-toan", [
-        ["MealType", "MealShift", "Contract", "Statement", "Payment"],
+        ["MealType", "MealShift", "Contract", "Statement", "Payment", "PaymentMethod"],
         ["ServingMenu", "WeeklyMenu", "Order", "OrderLine"],
         ["DefaultDish", "ShiftDay", "MealRegistration", "Employee"],
         ["Dish", "DishStructureItem", "MenuCell", "Portion"]]),

@@ -35,15 +35,18 @@ Bộ hẹn giờ là actor hệ thống (chốt đơn, chuyển trạng thái b�
 
 ### Ngoài phạm vi giai đoạn 1
 
-- **Giai đoạn 2** (ADR-006): 16 UC (UC-05, 07, 08, 09, 10, 15, 20, 23, 24, 30, 31, 33, 35, 36, 39, 40) và các phần phụ: sao chép (chép thực đơn tuần, nhân bản gói suất, mẫu hợp đồng riêng), import Excel nhân viên, đặt nhiều ngày một lần, khoản điều chỉnh bảng kê, danh mục nguyên liệu và định lượng của món, nhiều bếp của một NCC, chép khung từ hợp đồng cũ, khóa doanh nghiệp đang có hợp đồng. Báo cáo chỉ liệt kê ở Hướng phát triển; nội dung nghiệp vụ lưu ở `analysis/scenario-phase2.md`.
+- **Giai đoạn 2** (ADR-006): 16 UC (UC-05, 07, 08, 09, 10, 15, 20, 23, 24, 30, 31, 33, 35, 36, 39, 40) và các phần phụ: sao chép (chép thực đơn tuần, nhân bản gói suất, mẫu hợp đồng riêng), import Excel nhân viên, đặt nhiều ngày một lần, khoản điều chỉnh bảng kê, danh mục nguyên liệu và định lượng của món, nhiều bếp của một NCC, chép khung từ hợp đồng cũ, khóa doanh nghiệp đang có hợp đồng, thanh toán bằng mã VietQR tự động ghi nhận qua webhook (Q-86). Báo cáo chỉ liệt kê ở Hướng phát triển; nội dung nghiệp vụ lưu ở `analysis/scenario-phase2.md`.
 - Không làm: hóa đơn điện tử VAT, thanh toán trực tuyến qua cổng thanh toán, chữ ký số, giao hàng qua bên thứ ba, một email có tài khoản ở nhiều tổ chức (Q-45 bỏ hẳn: một email chỉ có một tài khoản trên toàn nền tảng), đổi email (Q-72).
 
 ## Tech stack
 
-> **Chưa chốt.** Đề xuất ở `docs/decisions/004-tech-stack.md` (ADR-004, trạng thái Đề xuất), chờ nhóm chốt rồi cập nhật tại đây.
+> **Đã chốt** (ADR-004, 19/11/2026). Danh sách thư viện kèm lý do ở `docs/decisions/004-tech-stack.md`. Trước mắt chạy bằng PostgreSQL và Mailpit cài trên máy; Docker làm sau.
 
-- Kiến trúc: **Multi-tenant SaaS** (ADR-001), mọi dữ liệu nghiệp vụ gắn tenant.
-- Đề xuất (ADR-004): Java 21 · Spring Boot 3 (Spring MVC + Thymeleaf, Spring Security, Spring Data JPA) · MySQL 8 + Flyway · Maven
+- Kiến trúc: **Multi-tenant SaaS** (ADR-001), mọi dữ liệu nghiệp vụ gắn tenant; lọc ở tầng service theo `company_id` hoặc `supplier_id`, không dùng `@TenantId`.
+- **Mã nguồn** ở repo riêng `enterprise-catering-platform` (ADR-007); repo này giữ đặc tả, thiết kế, kế hoạch. Đường dẫn `development/backend/`, `development/frontend/` trong tài liệu cũ là `backend/`, `frontend/` của repo đó.
+- **Backend** (`backend/`, MVC nhiều tầng, mỗi tầng chia thư mục con theo module, gói gốc `www.n14`): Java 21, Spring Boot 4.1 (REST API, Spring Security xác thực bằng JWT: access token hạn ngắn và refresh token lưu ở server, Spring Data JPA), Flyway, springdoc OpenAPI, Maven.
+- **Cơ sở dữ liệu**: PostgreSQL 17 (để sau này dùng pgvector cho tính năng AI).
+- **Frontend** (`frontend/`, cấu trúc theo `docs/architecture/frontend/project-structure.md` của repo mã nguồn): Node 24, React 19, TypeScript, Vite 8, shadcn/ui (Tailwind CSS), TanStack Query, React Hook Form với Zod, kiểu API sinh từ OpenAPI.
 
 ## Cấu trúc thư mục
 
@@ -69,7 +72,7 @@ design/              Giai đoạn 2: thiết kế
   activity/UC-xx-*.md/.png  Activity diagram theo UC, vẽ bằng Visual Paradigm, kèm bảng truy vết (báo cáo mục 3.4)
   sequence/UC-xx-*.md  Sequence diagram theo UC, tạo từ sequence/_template.md · ui/ wireframe
   vp/                Project Visual Paradigm (.vpp) cho Sequence/Class/ERD, mỗi module một file + common.vpp
-development/         Giai đoạn 3: mã nguồn (package theo module nghiệp vụ)
+(mã nguồn)           Giai đoạn 3: ở repo riêng enterprise-catering-platform (ADR-007)
 docs/           Context dùng chung cho team & Claude
   progress.md   Nhật ký tiến độ: mỗi lần thay đổi một mục, mới nhất ở trên
   STATUS.md     [chính] Trạng thái hiện tại: giai đoạn, task đã xong/đang làm/tiếp theo, ai phụ trách
@@ -84,7 +87,7 @@ docs/           Context dùng chung cho team & Claude
 3. **Cuối phiên** (hoặc khi người dùng gõ "handoff"): cập nhật `docs/STATUS.md` và tạo một file trong `docs/handoff/` ghi: đã làm gì, file nào thay đổi, vấn đề còn mở, bước tiếp theo.
 4. Nếu `docs/STATUS.md` hoặc các thư mục trong `docs/` chưa tồn tại, hãy đề xuất tạo trước khi tiếp tục.
 5. **Sau mỗi lần thay đổi tài liệu/code**: thêm 1 mục vào đầu `docs/progress.md` (thời điểm, nội dung, Q-xx/UC-xx liên quan, file đã sửa, tiến độ Q-xx đã chốt). Đây là "ảnh chụp" tiến độ theo yêu cầu của nhóm.
-6. Lệnh tắt: `/start` (bước 1), `/handoff` (bước 3), `/elicit` (thu thập & làm rõ yêu cầu cho một UC bằng 5W+1H, ghi vào `analysis/uc/uc-specs.md`). Định nghĩa trong `.claude/skills/`.
+6. Lệnh tắt: `/start` (bước 1), `/handoff` (bước 3), `/elicit` (thu thập & làm rõ yêu cầu cho một UC bằng 5W+1H, ghi vào `analysis/uc/uc-specs.md`). Định nghĩa trong `.claude/skills/` `/orchestrate UC-xx` (điều phối bốn agent trong `.claude/agents/`: backend-developer, frontend-developer, qa-reviewer, security-reviewer).
 
 ## Quy ước
 
@@ -99,6 +102,7 @@ docs/           Context dùng chung cho team & Claude
 - **Mã truy vết** (ghi trong tài liệu, thiết kế, code và test để grep được):
   - Use case: `UC-01`, `UC-02`… · Yêu cầu chức năng: `FR-01.1` · Phi chức năng: `NFR-01`
   - Thiết kế: `DS-01` · Quyết định: `ADR-001` · Câu hỏi nghiệp vụ còn mở: `Q-01`
+- **Phát triển code** (bắt buộc, 19/11/2026): theo `docs/dev-guides/quy-tac-phat-trien.md` (nguyên tắc chung, 11 nhóm quy tắc backend Java Spring Boot, giao diện: thiết kế trong `design/ui/` được xác nhận trước khi code, kiểm thử toàn hệ thống bảy loại). Bước kiểm tra nào không chạy được thì nói rõ, không coi là đã đạt.
 - **Git**: mỗi người làm trên branch riêng (`<tên>/<UC-xx>-mo-ta-ngan`), merge vào `main` qua pull request. Luôn `git pull` trước khi bắt đầu phiên.
 
 ## Văn phong và định dạng tài liệu

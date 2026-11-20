@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Xem trước giao diện</title>
+<!-- Trang xem trước cho design/ui/he-thong-giao-dien.md; tự chứa, mở thẳng bằng trình duyệt. Không phải mã ứng dụng. -->
+<style>
+  :root {
+    --black: #111111; --white: #FFFFFF; --yellow: #FFE86D; --blue: #73CAFB;
+    --bg: #F5F5F7; --text-2: #4A4A4A; --text-3: #707070; --on-dark-2: #A1A1A6;
+    --input: #8E8E93; --input-dark: #6E6E73; --separator: #E5E5EA; --separator-dark: #2C2C2E; --fill: #F0F0F0;
+    --ring: #73CAFB; --danger: #D70015; --danger-on-dark: #FF8A80;
+    --shadow-card: 0 1px 2px rgba(0,0,0,.04), 0 4px 16px rgba(0,0,0,.05);
+    --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--black); font: 400 16px/24px var(--font); -webkit-font-smoothing: antialiased; }
+  header { position: sticky; top: 0; z-index: 10; height: 56px; display: flex; align-items: center; justify-content: space-between;
+    padding: 0 16px; background: rgba(17,17,17,.88); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--separator-dark); color: var(--white); }
+  .brand { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 17px; white-space: nowrap; }
+  .brand-name, .who { display: none; } /* điện thoại: chỉ biểu tượng và nút Đăng xuất */
+  .logo { width: 28px; height: 28px; border-radius: 9px; background: var(--yellow); }
+  .who { font-size: 15px; } .who span { color: var(--on-dark-2); }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+  .dark { background: var(--black); color: var(--white); }
+  .hero { padding-top: 40px; padding-bottom: 48px; } /* chỉ lề trên, dưới; lề hai bên do .wrap */
+  h1 { font-size: 28px; line-height: 34px; font-weight: 700; letter-spacing: -.01em; margin: 0 0 8px; }
+  h2 { font-size: 22px; line-height: 28px; font-weight: 600; letter-spacing: -.01em; margin: 32px 0 12px; }
+  h3 { font-size: 17px; line-height: 22px; font-weight: 600; margin: 0 0 4px; }
+  .sub { font-size: 15px; line-height: 20px; color: var(--text-2); margin: 0; }
+  .dark .sub { color: var(--on-dark-2); }
+  .note { font-size: 13px; line-height: 18px; color: var(--text-3); }
+  .dark .note { color: var(--on-dark-2); }
+  .card { background: var(--white); color: var(--black); border-radius: 16px; box-shadow: var(--shadow-card); padding: 20px; }
+  .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .two { display: grid; gap: 24px; align-items: start; }
+  .btn { height: 44px; padding: 0 20px; border-radius: 9999px; border: 1px solid transparent; font: 600 16px var(--font); cursor: pointer; white-space: nowrap; }
+  .btn-primary { background: var(--black); color: var(--white); } .btn-primary:hover { background: #333; }
+  .btn-secondary { background: var(--white); color: var(--black); border-color: var(--input); }
+  .btn-ghost { background: transparent; color: inherit; } .btn-ghost:hover { background: var(--fill); }
+  .dark .btn-ghost:hover, header .btn-ghost:hover { background: rgba(255,255,255,.1); }
+  .btn-yellow { background: var(--yellow); color: var(--black); }
+  .btn-blue { background: var(--blue); color: var(--black); }
+  .btn-danger { background: var(--danger); color: var(--white); }
+  .btn:focus-visible, input:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+  .full { width: 100%; }
+  label { display: block; font-size: 15px; font-weight: 500; margin: 0 0 6px; }
+  input { width: 100%; height: 44px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--input); background: var(--white); font: 16px var(--font); color: var(--black); }
+  input::placeholder { color: var(--text-3); }
+  input[aria-invalid="true"] { border-color: var(--danger); }
+  .field { margin-bottom: 16px; } .field-error { color: var(--danger); font-size: 13px; line-height: 18px; margin-top: 6px; }
+  .alert { background: #FFF1F0; color: var(--danger); border-radius: 12px; padding: 12px 14px; font-size: 15px; margin-bottom: 16px; }
+  .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+  .sw { border-radius: 16px; overflow: hidden; background: var(--white); box-shadow: var(--shadow-card); font-size: 13px; line-height: 18px; }
+  .sw div:first-child { height: 64px; } .sw div:last-child { padding: 8px 12px; }
+  /* Huy hiệu: nền trắng, viền và chấm cùng màu chữ (Mai Văn Khai chốt 19/11/2026). */
+  .badge { flex-shrink: 0; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px;
+    border-radius: 9999px; font-size: 13px; font-weight: 600; background: var(--white); border: 1px solid currentColor; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+  .wait { color: #8A6D00; } .info { color: #0B6BA8; } .ok { color: #1D7A3A; } .warn { color: #C2410C; } .err { color: var(--danger); }
+  .blocks { display: grid; gap: 16px; }
+  .block { border-radius: 24px; padding: 24px; }
+  .block-yellow { background: var(--yellow); } .block-blue { background: var(--blue); } .block-dark { background: var(--black); color: var(--white); }
+  .block p { margin: 4px 0 16px; font-size: 15px; line-height: 20px; }
+  .block-dark p { color: var(--on-dark-2); }
+  .list { background: var(--white); border-radius: 16px; box-shadow: var(--shadow-card); overflow: hidden; }
+  .item { gap: 12px; display: flex; align-items: center; justify-content: space-between; min-height: 56px; padding: 10px 16px; position: relative; }
+  .item + .item::before { content: ""; position: absolute; top: 0; left: 16px; right: 0; border-top: 1px solid var(--separator); }
+  .item .title { font-weight: 600; } .item .meta { font-size: 13px; color: var(--text-3); }
+  section.light { padding: 8px 0 56px; }
+  @media (min-width: 640px) { .brand-name, .who { display: inline; } }
+  @media (min-width: 768px) {
+    header { padding: 0 24px; } .wrap { padding: 0 24px; } .hero { padding-top: 64px; padding-bottom: 72px; }
+    h1 { font-size: 34px; line-height: 41px; } .two { grid-template-columns: 1fr 1fr; } .blocks { grid-template-columns: repeat(3, 1fr); }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><span class="logo" aria-hidden="true"></span><span class="brand-name">Suất ăn doanh nghiệp</span></div>
+  <div class="row"><span class="who">Nguyễn Thị Lan <span>· Công ty An Phát</span></span><button class="btn btn-ghost">Đăng xuất</button></div>
+</header>
+
+<section class="dark">
+  <div class="wrap hero two">
+    <div>
+      <h1>Suất ăn cho nhân viên, gọn trong một nơi</h1>
+      <p class="sub">Trang công khai nền đen như trang "How Sharebite works for companies". Nút chính màu vàng, nút thứ hai màu xanh dương, chữ trên nút luôn là màu đen.</p>
+      <div class="row" style="margin-top:24px">
+        <button class="btn btn-yellow">Đăng ký doanh nghiệp</button>
+        <button class="btn btn-blue">Tìm nhà cung cấp</button>
+        <button class="btn btn-ghost">Đăng nhập</button>
+      </div>
+      <p class="note" style="margin-top:16px">Chữ phụ trên nền đen #A1A1A6 (7,34:1).</p>
+    </div>
+    <div class="card">
+      <h3>Đăng nhập</h3>
+      <p class="note" style="margin:0 0 16px">Thẻ trắng bo 16 px trên nền đen; ô nhập cao 44 px bo 12 px.</p>
+      <div class="field"><label for="e">Email</label><input id="e" type="email" placeholder="ten@congty.vn" value="lan@anphat.vn"></div>
+      <div class="field"><label for="p">Mật khẩu</label><input id="p" type="password" aria-invalid="true" value="abc">
+        <div class="field-error">Mật khẩu tối thiểu 8 ký tự, gồm cả chữ và số.</div></div>
+      <div class="alert" role="alert">Email hoặc mật khẩu không đúng.</div>
+      <button class="btn btn-primary full">Đăng nhập</button>
+    </div>
+  </div>
+</section>
+
+<section class="light">
+  <div class="wrap">
+    <h2>Bốn màu chủ đạo</h2>
+    <div class="swatches">
+      <div class="sw"><div style="background:var(--black)"></div><div><b>Đen</b><br>#111111</div></div>
+      <div class="sw"><div style="background:var(--white);border-bottom:1px solid var(--separator)"></div><div><b>Trắng</b><br>#FFFFFF</div></div>
+      <div class="sw"><div style="background:var(--yellow)"></div><div><b>Vàng (lemon)</b><br>#FFE86D</div></div>
+      <div class="sw"><div style="background:var(--blue)"></div><div><b>Xanh dương (blueberry)</b><br>#73CAFB</div></div>
+    </div>
+
+    <h2>Khối nhấn trong trang làm việc</h2>
+    <div class="blocks">
+      <div class="block block-yellow"><h3>Bảng giá chờ xác nhận</h3><p>Phúc Lộc gửi phiên bản 2, áp dụng từ 01/11/2026.</p><button class="btn btn-primary">Xem bảng giá</button></div>
+      <div class="block block-blue"><h3>Thực đơn tuần sau đã công bố</h3><p>Nhân viên đặt món từ 14:00 hôm trước tới 09:00.</p><button class="btn btn-primary">Xem thực đơn</button></div>
+      <div class="block block-dark"><h3>Bảng kê tháng 10/2026</h3><p>11.034.000đ, hạn thanh toán 10/11/2026.</p><button class="btn btn-yellow">Thanh toán</button></div>
+    </div>
+
+    <h2>Nút trên nền sáng và trạng thái</h2>
+    <div class="card" style="display:grid;gap:16px">
+      <div class="row">
+        <button class="btn btn-primary">Đăng ký</button>
+        <button class="btn btn-secondary">Gửi lại link</button>
+        <button class="btn btn-ghost">Hủy</button>
+        <button class="btn btn-danger">Hủy lần thu</button>
+      </div>
+      <div class="row">
+        <span class="badge wait"><span class="dot"></span>Chờ xác nhận</span>
+        <span class="badge info"><span class="dot"></span>Đã gửi</span>
+        <span class="badge ok"><span class="dot"></span>Hiệu lực</span>
+        <span class="badge warn"><span class="dot"></span>Sắp chấm dứt</span>
+        <span class="badge err"><span class="dot"></span>Quá hạn</span>
+      </div>
+      <p class="note" style="margin:0">Vàng và xanh dương vừa là màu chủ đạo vừa là màu của trạng thái chờ và thông tin.</p>
+    </div>
+
+    <h2>Danh sách</h2>
+    <div class="list">
+      <div class="item"><div><div class="title">HĐ-2026-0015</div><div class="meta">Phúc Lộc · 12/10/2026 đến 11/10/2027</div></div><span class="badge ok"><span class="dot"></span>Hiệu lực</span></div>
+      <div class="item"><div><div class="title">Bảng giá phiên bản 2</div><div class="meta">Suất thường 35.000đ</div></div><span class="badge wait"><span class="dot"></span>Chờ xác nhận</span></div>
+      <div class="item"><div><div class="title">Bảng kê tháng 10/2026</div><div class="meta">11.034.000đ · hạn 10/11/2026</div></div><span class="badge err"><span class="dot"></span>Quá hạn</span></div>
+    </div>
+  </div>
+</section>
+</body>
+</html>

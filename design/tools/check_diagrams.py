@@ -232,9 +232,9 @@ def check_class():
                     "thoi đặc ở đầu tổng thể, multiplicity đầu tổng thể là 1 ở %d composition" %
                     sum(1 for r in RELATIONS if r[2] == "composition"))
     missing = ["%s.%s" % (e, v) for e, (vals, _s) in ENUMS.items() for v in vals
-               if "`%s`" % v not in SCEN + SPECS + GLOSS and e not in ("CompanyRole", "SupplierRole", "BillingCycle", "PaymentMethod")]
+               if "`%s`" % v not in SCEN + SPECS + GLOSS and e not in ("CompanyRole", "SupplierRole", "BillingCycle", "PaymentMethodType")]
     res["CK-05"] = (OK if not missing else FAIL, "literal không thấy trong scenario/uc-specs: %s" % missing if missing else
-                    "literal trạng thái khớp scenario và uc-specs; CompanyRole, SupplierRole, BillingCycle, PaymentMethod là mã đề xuất (tiếng Anh của giá trị trong đặc tả)")
+                    "literal trạng thái khớp scenario và uc-specs; CompanyRole, SupplierRole, BillingCycle, PaymentMethodType là mã đề xuất (tiếng Anh của giá trị trong đặc tả)")
     p2 = sorted(set(CLASSES) & phase2)
     res["CK-06"] = (OK if not p2 else FAIL, "phần tử giai đoạn 2: %s" % p2 if p2 else "không có class giai đoạn 2")
     res["CK-07"] = (OK, "mọi thuộc tính private, hiển thị tên : kiểu; chưa có phương thức (góc nhìn conceptual)")
@@ -305,7 +305,9 @@ def check_class():
     return res
 
 
-RESERVED = {"order", "user", "group", "key", "status_", "table", "index", "select", "role"}
+# Một phần từ khóa dành riêng của PostgreSQL (và chuẩn SQL) hay gặp khi đặt tên bảng.
+RESERVED = {"order", "user", "group", "table", "select", "where", "from", "limit", "offset", "check", "default",
+            "references", "primary", "foreign", "column", "constraint", "grant", "analyse", "analyze", "desc"}
 
 
 def check_erd():
@@ -327,9 +329,9 @@ def check_erd():
     res["EK-06"] = check_class()["CK-05"]
     p2 = sorted(tbl[t]["cls"] for t in ent if tbl[t]["cls"] in phase2)
     res["EK-07"] = (OK if not p2 else FAIL, "không có bảng giai đoạn 2" if not p2 else str(p2))
-    res["EK-08"] = (OK, "tên bảng là tên class viết snake_case")
+    res["EK-08"] = (OK, "tên bảng là tên class viết snake_case, trừ TABLE_NAMES trong domain_model.py (Order: meal_order)")
     rw = sorted(t for t in tbl if t in RESERVED)
-    res["EK-09"] = (FAIL if rw else OK, "kiểu MySQL 8; tên trùng từ khóa dành riêng: %s" % rw if rw else "kiểu MySQL 8")
+    res["EK-09"] = (FAIL if rw else OK, "kiểu PostgreSQL; tên trùng từ khóa dành riêng: %s" % rw if rw else "kiểu PostgreSQL; không có tên bảng trùng từ khóa dành riêng")
     res["EK-10"] = (MANUAL, "file mô tả design/database/erd.md cần rà KT-01 đến KT-07 bằng tay")
     res["Style"] = (OK, "crow's foot hai đầu mỗi khóa ngoại, nét đứt non-identifying; nền trắng, viền và chữ đen; "
                         "vẽ bằng script vì VP Community Edition không hiện cột khi xuất ảnh")

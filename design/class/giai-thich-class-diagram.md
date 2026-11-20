@@ -1,6 +1,6 @@
 # Giải thích Class Diagram (DS-04): các lớp và cách xác định quan hệ
 
-> Bổ sung cho `design/class-diagram.md`. Viết ngày 17/11/2026, theo mô hình trong `design/tools/domain_model.py` (41 class, 61 quan hệ, 5 quan hệ kế thừa, 1 Association Class; cập nhật 19/11/2026). Mỗi lớp và mỗi quan hệ dưới đây đều có nguồn trong `analysis/uc/uc-specs.md` (mã BR), `analysis/scenario.md` (mã Q, G), `analysis/nfr.md` (mã NFR) hoặc các ADR; phần nào không có nguồn thì không vẽ.
+> Bổ sung cho `design/class-diagram.md`. Viết ngày 17/11/2026, theo mô hình trong `design/tools/domain_model.py` (42 class, 63 quan hệ, 5 quan hệ kế thừa, 1 Association Class; cập nhật 19/11/2026, thêm `PaymentMethod` theo Q-87). Mỗi lớp và mỗi quan hệ dưới đây đều có nguồn trong `analysis/uc/uc-specs.md` (mã BR), `analysis/scenario.md` (mã Q, G), `analysis/nfr.md` (mã NFR) hoặc các ADR; phần nào không có nguồn thì không vẽ.
 > Ký hiệu theo "UML Class Diagram Tutorial" của Visual Paradigm: https://www.visual-paradigm.com/guide/uml-unified-modeling-language/uml-class-diagram-tutorial/
 
 ## 1. Phạm vi và góc nhìn
@@ -99,7 +99,7 @@ Association có tên tiếng Anh là động từ hoặc cụm động từ, đ�
 | `PriceListVersion` | Một phiên bản bảng giá của một cặp doanh nghiệp và nhà cung cấp | versionNo, proposedEffectiveDate, effectiveDate, note, adjustmentReason, rejectReason, status | BR-16.2, BR-16.11, Q-77 |
 | `PriceListPackage` | Một gói trong một phiên bản, giữ đơn giá; cơ cấu của gói nằm ở bản chép `MealPackage` riêng của nó (Q-84) | unitPrice | BR-16.3, BR-16.11, BR-16.12 |
 | `ContractTemplate` | Mẫu hợp đồng mặc định của nền tảng | name, partBText | BR-18.3 |
-| `Contract` | Hợp đồng giữa doanh nghiệp và nhà cung cấp | contractNo, startDate, endDate, billingCycle, paymentDueDays, paymentMethod, bankAccount, representativeA, representativeB, noticeDays, partBText, status | glossary, BR-18.x, Q-78 |
+| `Contract` | Hợp đồng giữa doanh nghiệp và nhà cung cấp | contractNo, startDate, endDate, billingCycle, paymentDueDays, representativeA, representativeB, noticeDays, partBText, status | glossary, BR-18.x, Q-78, Q-87 |
 | `ContractScope` | Một dòng phạm vi theo loại bữa | servingWeekdays, expectedMin, expectedMax | BR-18.7 |
 | `DeliveryAddress` | Địa chỉ giao hàng của hợp đồng | pointName, street, receiverName, receiverPhone, note | BR-18.5 |
 | `MealType` | Danh mục loại bữa (Sáng, Trưa, Chiều, Tối) | name, defaultOpenTime, defaultCloseTime, defaultDeliveryTime | BR-26.2, BR-26.10 |
@@ -123,7 +123,8 @@ Association có tên tiếng Anh là động từ hoặc cụm động từ, đ�
 | `Order` | Đơn hàng gộp các lượt đặt của một hợp đồng trong một ngày và ca | orderCode, serviceDate, type, status, deliveryAddressSnapshot, deliveredAt, deliveredTimeByCompany | BR-34.2, Q-81 |
 | `OrderLine` | Một dòng của đơn theo gói, phần, món | packageCode, packageName, portionName, dishCode, dishName, unitPrice, orderedQty, deliveredQty, acceptedQty, shortageReason | BR-34.6, BR-34.8 |
 | `Statement` | Bảng kê thanh toán của một kỳ | periodStart, periodEnd, totalAmount, dueDate, status, overdue, lateSupplement | BR-22.1, BR-22.3 |
-| `Payment` | Một lần ghi nhận tiền thu | amount, paidDate, method, transactionRef, status, voidReason | BR-22.7, Q-82 |
+| `PaymentMethod` | Phương thức thanh toán NCC khai để nhận tiền; không ghi trong hợp đồng | type, bankName, accountNo, accountHolder, status | BR-22.12, Q-87 |
+| `Payment` | Phiếu thanh toán (lần thu) của bảng kê: doanh nghiệp tạo ở `PENDING`, NCC xác nhận thì `RECORDED` | code, requestedAmount, amount, paidDate, transactionRef, status, voidReason | BR-22.7, BR-22.14, Q-82, Q-87 |
 
 ## 5. Các quan hệ và lý do
 
@@ -225,7 +226,9 @@ Khi chuyển sang ERD (DS-02), bốn loại tài khoản lưu chung bảng `user
 | `Order` với `MealRegistration` | Association, aggregates | 0..1 / 0..* | Chốt đơn gom các lượt đặt của hợp đồng thành đơn; lượt đặt chưa chốt hoặc đã hủy chưa thuộc đơn nào. | BR-34.2 |
 | `Contract` với `Statement` | Association, is billed in | 1 / 0..* | Bảng kê tạo theo chu kỳ thanh toán của hợp đồng. | BR-22.1 |
 | `Statement` với `Order` | Association, covers | 0..1 / 1..* | Bảng kê gom các đơn hoàn thành của kỳ; kỳ không có đơn thì không tạo bảng kê, nên bảng kê có ít nhất một đơn; đơn chưa vào bảng kê nào khi chưa hoàn thành. | BR-22.2, BR-22.9 |
-| `Statement` với `Payment` | Composition | 1 / 0..* | Một bảng kê thu được nhiều lần; mỗi lần thu thuộc một bảng kê. | BR-22.7 |
+| `Statement` với `Payment` | Composition | 1 / 0..* | Một bảng kê thu được nhiều lần, mỗi lần một phần tiền; lần thu phát sinh từ bảng kê và chỉ thuộc bảng kê đó. Không dùng lớp khoản tiền chung phân bổ cho nhiều bảng kê (cấn trừ), theo hướng nghiệp vụ đi từ bảng kê. | BR-22.7, Q-87 |
+| `Supplier` với `PaymentMethod` | Composition | 1 / 0..* | NCC tự khai phương thức thanh toán, được khai nhiều tài khoản; phương thức không có nghĩa ngoài NCC. Lúc mới đăng ký NCC chưa có phương thức nào. | BR-22.12, Q-87 |
+| `PaymentMethod` với `Payment` | Association, is used in | 1 / 0..* | Mỗi lần thu ghi một phương thức đang dùng của NCC. Không nối `Contract` với `PaymentMethod`: hợp đồng không ghi phương thức để hai bên đổi cách trả linh động. Phương thức đã dùng chỉ ngưng dùng, không xóa, nên lần thu cũ vẫn trỏ được tới. | BR-22.13, Q-87 |
 
 ### 5.8. Quan hệ nhiều–nhiều
 
