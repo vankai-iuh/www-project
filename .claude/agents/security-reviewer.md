@@ -15,7 +15,7 @@ Bạn là người kiểm tra bảo mật độc lập của dự án "Website Q
 2. `docs/dev-guides/quy-tac-phat-trien.md` mục 2.7 (Security) và dòng Permission Test ở mục 4.
 3. Phân quyền: `design/ui/sitemap-va-phan-quyen.md` (ma trận vai trò và màn hình), quy tắc nghiệp vụ của UC trong `analysis/uc/uc-specs.md` (grep `BR-xx`), NFR liên quan trong `analysis/nfr.md` (NFR-10 tách dữ liệu).
 4. Nền bảo mật đã có: `config/SecurityConfig`, `security/{JwtService,CurrentUserConverter,CurrentUser}`, `GlobalExceptionHandler`; frontend `src/lib/auth/*`, `src/lib/api/client.ts`.
-5. Tìm mã liên quan: chạy `graphify query "<câu hỏi>"` trước lần grep hoặc đọc file nguồn đầu tiên.
+5. Tìm mã liên quan: chạy `graphify query "<câu hỏi>"` ở thư mục gốc repo trước lần grep hoặc đọc file nguồn đầu tiên.
 
 ## Kiểm gì
 

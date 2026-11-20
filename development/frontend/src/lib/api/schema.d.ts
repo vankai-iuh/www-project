@@ -13,8 +13,25 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** UC-01 Gửi lại link kích hoạt tới email đã khai */
+        /** UC-01, UC-02 Gửi lại link kích hoạt tới email đã khai */
         post: operations["resend"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/public/registrations/supplier": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** UC-02 Đăng ký tài khoản nhà cung cấp, kèm giấy chứng nhận đăng ký kinh doanh */
+        post: operations["registerSupplier"];
         delete?: never;
         options?: never;
         head?: never;
@@ -47,7 +64,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** UC-01 Kích hoạt tài khoản bằng token trong link */
+        /** UC-01, UC-02 Kích hoạt tài khoản bằng token trong link */
         post: operations["activate"];
         delete?: never;
         options?: never;
@@ -195,6 +212,31 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        SupplierRegistrationRequest: {
+            legalName: string;
+            taxCode: string;
+            address: string;
+            /** Format: int64 */
+            wardId: number;
+            contactName: string;
+            /** Format: email */
+            email: string;
+            phone: string;
+            password: string;
+            /** Format: binary */
+            businessLicense: string;
+            /** Format: binary */
+            foodSafetyCert?: string;
+            /** Format: date */
+            foodSafetyIssuedOn?: string;
+            /** Format: date */
+            foodSafetyExpiresOn?: string;
+        };
+        RegistrationResponse: {
+            message?: string;
+            /** Format: int64 */
+            registrationId?: number;
+        };
         CompanyRegistrationRequest: {
             legalName: string;
             taxCode: string;
@@ -208,11 +250,6 @@ export interface components {
             email: string;
             phone: string;
             password: string;
-        };
-        RegistrationResponse: {
-            message?: string;
-            /** Format: int64 */
-            registrationId?: number;
         };
         ActivationRequest: {
             token: string;
@@ -287,6 +324,30 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+        };
+    };
+    registerSupplier: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "multipart/form-data": components["schemas"]["SupplierRegistrationRequest"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["RegistrationResponse"];
+                };
             };
         };
     };

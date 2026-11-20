@@ -7,6 +7,7 @@ import { RootRedirect } from "./routes/root-redirect";
 import ActivatePage from "./routes/public/activate-page";
 import LoginPage from "./routes/public/login-page";
 import RegisterCompanyPage from "./routes/public/register-company-page";
+import RegisterSupplierPage from "./routes/public/register-supplier-page";
 import RegisterPage from "./routes/public/register-page";
 import MealTypesPage from "./routes/public/meal-types-page";
 import MealTypeCreatePage from "./routes/admin/meal-type-create-page";
@@ -26,7 +27,7 @@ export const router = createBrowserRouter([
   { path: "/forgot-password", element: <RoleHomePage title="Quên mật khẩu" note="Màn hình này sẽ có ở UC-41." /> },
   { path: "/register", element: <RegisterPage /> },
   { path: "/register/company", element: <RegisterCompanyPage /> },
-  { path: "/register/supplier", element: <RoleHomePage title="Đăng ký nhà cung cấp" note="Màn hình này sẽ có ở UC-02." /> },
+  { path: "/register/supplier", element: <RegisterSupplierPage /> },
   { path: "/activate", element: <ActivatePage /> },
   { path: "/meal-types", element: <MealTypesPage /> },
   {

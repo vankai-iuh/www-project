@@ -42,7 +42,7 @@ Trong các UC giai đoạn 1, một số phần phụ cũng chuyển giai đoạ
 | Mã | Tên use case | Actor chính | Module | Độ lớn | Ưu tiên (dev) | Giai đoạn | Đặc tả | Thiết kế | Code |
 |---|---|---|---|---|---|---|---|---|---|
 | UC-01 | Đăng ký tài khoản doanh nghiệp | Guest | account | M | Must | 1 | Đã chốt | Chưa làm | Bản tham khảo: backend và giao diện xong, có E2E (19/11/2026) |
-| UC-02 | Đăng ký tài khoản nhà cung cấp | Guest | account | S | Must | 1 | Đã chốt | Chưa làm | Chưa làm |
+| UC-02 | Đăng ký tài khoản nhà cung cấp | Guest | account | S | Must | 1 | Đã chốt | Chưa làm | Bản tham khảo: backend và giao diện xong, có E2E, QA và Security đã duyệt (20/11/2026) |
 | UC-03 | Đăng nhập | Tất cả (trừ Guest) | account | S | Must | 1 | Đã chốt | Chưa làm | Bản tham khảo (`development/`, 19/11/2026) |
 | UC-04 | Quản lý nhân viên doanh nghiệp | Doanh nghiệp | account | L | Must | 1 | Đã chốt | Chưa làm | Chưa làm |
 | UC-05 | Quản lý tài khoản nhân viên NCC (Quản lý / Bếp / Giao hàng) | NCC | account | S | — | 2 | — | — | — |

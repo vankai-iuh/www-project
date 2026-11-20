@@ -1,10 +1,13 @@
 package www.n14.repository.account;
 
 import java.time.Instant;
+import java.util.List;
 import java.util.Optional;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
+import www.n14.entity.account.AccountStatus;
+import www.n14.entity.account.PlatformAdminAccount;
 import www.n14.entity.account.UserAccount;
 
 public interface UserAccountRepository extends JpaRepository<UserAccount, Long> {
@@ -28,6 +31,9 @@ public interface UserAccountRepository extends JpaRepository<UserAccount, Long> 
 
     @Query("select count(u) > 0 from PlatformAdminAccount u")
     boolean existsPlatformAdmin();
+
+    @Query("select u from PlatformAdminAccount u where u.status = :status")
+    List<PlatformAdminAccount> findPlatformAdmins(AccountStatus status);
 
     /** Tăng trực tiếp trong SQL để hai lần sai cùng lúc không đếm thiếu; khóa dòng tới hết giao dịch. */
     @Modifying(flushAutomatically = true, clearAutomatically = true)

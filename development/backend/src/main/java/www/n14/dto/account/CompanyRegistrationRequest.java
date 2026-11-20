@@ -28,6 +28,7 @@ public record CompanyRegistrationRequest(
         String phone,
         @NotBlank(message = "Vui lòng nhập mật khẩu.")
         @Pattern(regexp = "(?=.*\\p{L})(?=.*\\d).{8,72}", message = "Mật khẩu tối thiểu 8 ký tự, gồm cả chữ và số.")
+        @MaxUtf8Bytes(value = 72, message = "Mật khẩu tối thiểu 8 ký tự, gồm cả chữ và số.")
         String password) {
 
     private static final String SEPARATORS = "[\\s.\\-]";

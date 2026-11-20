@@ -1,5 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import { admin } from "./accounts.ts";
+import { pickLocation } from "./address.ts";
 import { latestActivationToken } from "./db.ts";
 
 // UC-01 theo design/ui/UC-01-dang-ky-doanh-nghiep.md mục 2. Mỗi lần chạy tạo mã số thuế, email mới.
@@ -11,10 +12,7 @@ async function fillCompanyForm(page: Page, taxCode: string, email: string) {
   await page.getByLabel("Tên pháp lý").fill("Công ty TNHH Kiểm thử E2E");
   await page.getByLabel("Mã số thuế").fill(`${taxCode.slice(0, 4)} ${taxCode.slice(4)}`);
   await page.getByLabel("Số nhà và đường").fill("12 Tân Thuận Đông");
-  await page.getByRole("combobox", { name: "Tỉnh/Thành phố" }).click();
-  await page.getByRole("option", { name: "Thành phố Hồ Chí Minh" }).click();
-  await page.getByRole("combobox", { name: "Phường/Xã" }).click();
-  await page.getByRole("option", { name: "Phường Tân Thuận", exact: true }).click();
+  await pickLocation(page);
   await page.getByLabel("Quy mô nhân sự").fill("80");
   await page.getByLabel("Họ tên").fill("Nguyễn Thị Lan");
   await page.getByLabel("Email").fill(email);

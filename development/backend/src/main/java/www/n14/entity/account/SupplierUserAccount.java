@@ -22,6 +22,23 @@ public class SupplierUserAccount extends UserAccount {
     @JoinColumn(name = "supplier_id")
     private Supplier supplier;
 
+    /** Tài khoản chờ kích hoạt của người đăng ký nhà cung cấp (UC-02 bước 5); chưa gắn nhà cung cấp. */
+    public static SupplierUserAccount pendingAdmin(String email, String passwordHash, String fullName, String phone) {
+        SupplierUserAccount a = new SupplierUserAccount();
+        a.setEmail(email);
+        a.setPasswordHash(passwordHash);
+        a.setFullName(fullName);
+        a.setPhone(phone);
+        a.setStatus(AccountStatus.PENDING_ACTIVATION);
+        return a;
+    }
+
+    /** Kích hoạt: gắn nhà cung cấp, trở thành Admin NCC (UC-02 bước 7, BR-02.5). */
+    public void activateAsAdmin(Supplier supplier) {
+        this.supplier = supplier;
+        setStatus(AccountStatus.ACTIVE);
+    }
+
     @Override
     public List<String> roles() {
         return List.of("SUPPLIER_ADMIN");

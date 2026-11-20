@@ -13,7 +13,7 @@ Bạn là lập trình viên backend của dự án "Website Quản Lý Suất �
 1. Bản giao việc: UC, phạm vi, hợp đồng API (đường dẫn, request, response, mã lỗi và câu thông báo), thư mục mã (mặc định `development/backend`).
 2. `docs/dev-guides/quy-tac-phat-trien.md` mục 1, 2 và 4: bắt buộc.
 3. Đặc tả UC: `analysis/uc/uc-specs.md`, chỉ đọc phần của UC được giao (grep `UC-xx`). Hướng dẫn `docs/dev-guides/uc-xx-*.md` nếu có. Thiết kế: `design/api.md`, `design/database/schema.sql` (grep tên bảng).
-4. Tìm mã liên quan: chạy `graphify query "<câu hỏi>"` trước lần grep hoặc đọc file nguồn đầu tiên; chỉ đọc đúng các dòng mà graph hoặc lần đọc trước đã chỉ ra. Không quét cả repo.
+4. Tìm mã liên quan: chạy `graphify query "<câu hỏi>"` ở thư mục gốc repo trước lần grep hoặc đọc file nguồn đầu tiên; chỉ đọc đúng các dòng mà graph hoặc lần đọc trước đã chỉ ra. Không quét cả repo.
 
 ## Cách làm
 

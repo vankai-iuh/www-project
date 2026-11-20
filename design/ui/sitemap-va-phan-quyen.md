@@ -25,7 +25,7 @@ Công khai (Khách)
   /reset-password?token=          Đặt lại mật khẩu (UC-41)
   /register                       Chọn loại đăng ký (UC-01, UC-02)        [đã làm]
   /register/company               Đăng ký doanh nghiệp (UC-01)           [đã làm]
-  /register/supplier              Đăng ký nhà cung cấp (UC-02)
+  /register/supplier              Đăng ký nhà cung cấp (UC-02)           [đã làm]
   /activate?token=                Kích hoạt tài khoản (UC-01, UC-02)     [đã làm]
   /set-password?token=            Đặt mật khẩu lần đầu cho nhân viên (UC-04)
   /suppliers                      Tìm nhà cung cấp (UC-12)
@@ -158,7 +158,7 @@ Theo `docs/development-plan.md` (giai đoạn 1 đến 8) và chuỗi phụ thu�
 |---|---|---|---|---|
 | 0 | Khung bốn vùng: bố cục, menu theo vai trò, trang chủ có ô trống; trang tài khoản tối thiểu | Tất cả | Mọi màn hình sau gắn vào khung này; kiểm phân quyền chuyển trang ngay từ đầu | Xong (`khung-dieu-huong.md`) |
 | 1 | Đăng nhập (UC-03); đăng ký doanh nghiệp, kích hoạt (UC-01) | Khách | Tạo ra tài khoản doanh nghiệp, điểm vào của mọi luồng | Xong |
-| 2 | Đăng ký nhà cung cấp (UC-02); xác minh nhà cung cấp (UC-06); hồ sơ nhà cung cấp (UC-11) | Khách, Quản trị, NCC | Tạo ra nhà cung cấp đã xác minh, có hồ sơ đủ để tìm thấy | Chưa làm |
+| 2 | Đăng ký nhà cung cấp (UC-02); xác minh nhà cung cấp (UC-06); hồ sơ nhà cung cấp (UC-11) | Khách, Quản trị, NCC | Tạo ra nhà cung cấp đã xác minh, có hồ sơ đủ để tìm thấy | UC-02 xong (20/11/2026); UC-06, UC-11 chưa làm |
 | 3 | Ngân hàng món (UC-25); gói suất mẫu (UC-28) | NCC | Gói suất là đầu vào của bảng giá; làm song song với đợt 4 | Chưa làm |
 | 4 | Tìm nhà cung cấp (UC-12); mời hợp tác (UC-13); phản hồi lời mời (UC-14); nhân viên (UC-04) | Khách, Admin DN, NCC | Tạo quan hệ hợp tác; có nhân viên để đặt món ở đợt 7 | Chưa làm |
 | 5 | Bảng giá (UC-16, UC-17); hợp đồng (UC-18, UC-19) | NCC, Admin DN | Có bảng giá và hợp đồng hiệu lực mới thiết lập được thực đơn | Chưa làm |

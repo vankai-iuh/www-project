@@ -26,7 +26,8 @@
 | POST | `/api/account/auth/refresh` | UC-03 | Có cookie | Xoay vòng refresh token, trả access token mới; 401 khi đã thu hồi, hết hạn, quá 30 phút không dùng (5b) |
 | POST | `/api/account/auth/logout` | UC-03 | Có cookie | Thu hồi refresh token, xóa cookie, 204 (5a) |
 | POST | `/api/public/registrations/company` | UC-01 | Khách | Đăng ký doanh nghiệp; 201 trả câu bước 5 và `registrationId`. Lỗi: 400 (4.1, có `errors` theo trường), 409 (4.2, 4.3, 4.4 có `registrationId`) |
-| POST | `/api/public/registrations/activate` | UC-01 | Khách | Kích hoạt bằng token trong link; 200 câu bước 7. Lỗi: 410 (7.1, có `registrationId` khi bản đăng ký còn chờ), 409 (7.2) |
-| POST | `/api/public/registrations/{id}/resend` | UC-01 | Khách | Gửi lại link tới email đã khai, link cũ hết hiệu lực (6a); 204 |
+| POST | `/api/public/registrations/supplier` | UC-02 | Khách | Đăng ký nhà cung cấp, `multipart/form-data` trường phẳng kèm file `businessLicense` (bắt buộc), `foodSafetyCert` và hai ngày (tùy chọn); 201 như UC-01. Lỗi: 400 (4.1 có `errors`; 4.3 file sai loại hoặc quá 5 MB; 4.4 ngày hết hạn), 409 (4.2, 4.5, 4.6 có `registrationId`) |
+| POST | `/api/public/registrations/activate` | UC-01, UC-02 | Khách | Kích hoạt bằng token trong link; 200 câu bước 7 (doanh nghiệp) hoặc câu bước 8 của UC-02 (nhà cung cấp). Lỗi: 410 (7.1, có `registrationId` khi bản đăng ký còn chờ), 409 (7.2) |
+| POST | `/api/public/registrations/{id}/resend` | UC-01, UC-02 | Khách | Gửi lại link tới email đã khai, link cũ hết hiệu lực (6a); 204 |
 | GET | `/api/public/provinces`, `/api/public/wards?province=` | UC-01 | Khách | Danh mục Tỉnh/Thành phố và Phường/Xã (BR-01.2) |
 | GET | `/api/account/me` | UC-03 | Đã đăng nhập | Id, email, họ tên, vai trò, tên tổ chức; frontend chọn trang chủ theo vai trò |

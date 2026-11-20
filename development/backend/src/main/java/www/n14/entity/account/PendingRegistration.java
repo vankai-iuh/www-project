@@ -17,7 +17,7 @@ import lombok.NoArgsConstructor;
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
 
-/** Bản đăng ký chờ kích hoạt (BR-01.8); doanh nghiệp chỉ được tạo khi kích hoạt. */
+/** Bản đăng ký chờ kích hoạt (BR-01.8, BR-02.1); doanh nghiệp, nhà cung cấp chỉ được tạo khi kích hoạt. */
 @Entity
 @Table(name = "pending_registration")
 @Getter
@@ -34,7 +34,7 @@ public class PendingRegistration {
     private String taxCode;
 
     @JdbcTypeCode(SqlTypes.JSON)
-    private CompanyForm formData;
+    private RegistrationForm formData;
 
     @Enumerated(EnumType.STRING)
     private RegistrationStatus status;
@@ -43,10 +43,11 @@ public class PendingRegistration {
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "user_account_id")
-    private CompanyUserAccount userAccount;
+    private UserAccount userAccount;
 
-    public PendingRegistration(String taxCode, CompanyForm formData, CompanyUserAccount userAccount, Instant now) {
-        this.organizationType = OrganizationType.COMPANY;
+    public PendingRegistration(OrganizationType organizationType, String taxCode, RegistrationForm formData,
+            UserAccount userAccount, Instant now) {
+        this.organizationType = organizationType;
         this.taxCode = taxCode;
         this.formData = formData;
         this.userAccount = userAccount;
