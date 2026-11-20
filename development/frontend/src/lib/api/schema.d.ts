@@ -988,6 +988,8 @@ export interface components {
             /** Format: int64 */
             wardId?: number;
             wardName?: string;
+            /** Format: int64 */
+            provinceId?: number;
             provinceName?: string;
         };
         LatestSubmission: {
@@ -1038,7 +1040,14 @@ export interface components {
             /** Format: int64 */
             id?: number;
             name?: string;
-            province?: string;
+            /** Format: int64 */
+            provinceId?: number;
+            provinceName?: string;
+        };
+        ProvinceResponse: {
+            /** Format: int64 */
+            id?: number;
+            name?: string;
         };
         PackageSummary: {
             /** Format: int64 */
@@ -2213,7 +2222,7 @@ export interface operations {
     wards: {
         parameters: {
             query: {
-                province: string;
+                provinceId: number;
             };
             header?: never;
             path?: never;
@@ -2247,7 +2256,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "*/*": string[];
+                    "*/*": components["schemas"]["ProvinceResponse"][];
                 };
             };
         };

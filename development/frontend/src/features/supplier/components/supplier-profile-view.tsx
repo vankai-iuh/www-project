@@ -10,7 +10,7 @@ export type SupplierProfileViewModel = {
   /** Ngày xác minh (ISO). */
   verifiedAt?: string;
   hasValidCert: boolean;
-  deliveryWards: { id: number; name: string; province: string }[];
+  deliveryWards: { id: number; name: string; provinceName: string }[];
   minCapacity?: number;
   maxCapacity?: number;
   servesSavory: boolean;
@@ -32,7 +32,7 @@ const PRICE_NOTE = "Giá tham khảo. Giá chính thức theo bảng giá hai b�
 /** Gom khu vực giao theo tỉnh: "Thành phố Hồ Chí Minh: Phường A, Phường B". */
 function groupWards(wards: SupplierProfileViewModel["deliveryWards"]) {
   const byProvince = new Map<string, string[]>();
-  wards.forEach((w) => byProvince.set(w.province, [...(byProvince.get(w.province) ?? []), w.name]));
+  wards.forEach((w) => byProvince.set(w.provinceName, [...(byProvince.get(w.provinceName) ?? []), w.name]));
   return [...byProvince].map(([province, names]) => `${province}: ${names.join(", ")}`);
 }
 

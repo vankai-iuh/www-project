@@ -82,10 +82,11 @@ public class SupplierProfileService {
     public SupplierProfileResponse profile(long supplierId) {
         Supplier s = suppliers.findById(supplierId).orElseThrow();
         KitchenInfo kitchen = kitchens.findBySupplierIdAndCode(supplierId, Kitchen.FIRST_CODE)
-                .map(k -> new KitchenInfo(k.getCode(), k.getName(), k.getAddress(),
-                        k.getWard() == null ? null : k.getWard().getId(),
-                        k.getWard() == null ? null : k.getWard().getName(),
-                        k.getWard() == null ? null : k.getWard().getProvince()))
+                .map(k -> {
+                    Ward w = k.getAddress().getWard();
+                    return new KitchenInfo(k.getCode(), k.getName(), k.getAddress().getStreet(), w.getId(),
+                            w.getName(), w.getProvince().getId(), w.getProvince().getName());
+                })
                 .orElse(null);
         // BR-11.5: còn hiệu lực hết ngày hết hạn, theo ngày của đồng hồ ứng dụng (giờ Việt Nam).
         FoodSafetyCert cert = s.getFoodSafetyCertFileKey() == null ? null : new FoodSafetyCert(
@@ -96,7 +97,7 @@ public class SupplierProfileService {
                         v.getStatus() == SubmissionStatus.NEEDS_INFO ? v.getReason() : null))
                 .orElse(null);
         List<WardResponse> deliveryWards = s.getDeliveryWards().stream()
-                .sorted(Comparator.comparing(Ward::getProvince).thenComparing(Ward::getName))
+                .sorted(Comparator.comparing((Ward w) -> w.getProvince().getName()).thenComparing(Ward::getName))
                 .map(WardResponse::from).toList();
         List<MealTypeItem> served = s.getMealTypes().stream().sorted(Comparator.comparing(MealType::getId))
                 .map(m -> new MealTypeItem(m.getId(), m.getName())).toList();

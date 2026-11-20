@@ -59,7 +59,6 @@ CLASSES = {
     "Organization": ("account", [("legalName", "String", "scenario GĐ1, BR-02.10"), ("taxCode", "String", "Q-60")],
                      "ADR-001 tenant"),
     "Company": ("account", [
-        ("address", "String", "scenario GĐ1"),
         ("workforceSize", "Integer", "scenario GĐ1"), ("status", "CompanyStatus", "Q-61")], "glossary Doanh nghiệp"),
     "Employee": ("account", [
         ("employeeCode", "String", "BR-04.1, Q-79"), ("fullName", "String", "UC-04 bước 3"),
@@ -67,8 +66,11 @@ CLASSES = {
     "Department": ("account", [("name", "String", "BR-01.9, BR-04.10")], "BR-04.10 phòng ban (Q-50 Trưởng bộ phận ở giai đoạn 2)"),
     "CompanyLockLog": ("account", [("newStatus", "CompanyStatus", "BR-42.1, BR-42.8"), ("occurredAt", "DateTime", "BR-42.8"),
                                    ("reason", "Text", "BR-42.3, BR-42.8")], "BR-42.8, G-26 lịch sử khóa và mở khóa"),
-    "Ward": ("account", [("name", "String", "BR-11.2"), ("province", "String", "BR-18.5")],
-             "BR-11.2 danh mục Phường/Xã"),
+    # Địa chỉ hành chính hai cấp sau sáp nhập (từ 1/7/2025), thiết kế lại 20/11/2026 (design/database/thiet-ke-lai-dia-chi.md).
+    "Province": ("account", [("name", "String", "BR-01.2")], "BR-01.2 danh mục Tỉnh/Thành phố"),
+    "Ward": ("account", [("name", "String", "BR-11.2")], "BR-11.2 danh mục Phường/Xã"),
+    "Address": ("account", [("street", "String", "BR-01.2, BR-11.8, BR-18.5 số nhà và đường")],
+                "thiet-ke-lai-dia-chi.md địa chỉ của công ty, bếp, điểm giao"),
     # supplier
     "Supplier": ("supplier", [
         ("displayName", "String", "BR-11.9"),
@@ -87,8 +89,7 @@ CLASSES = {
         ("reviewedAt", "DateTime", "BR-06.4, UC-06 bước 6"),
         ("businessLicenseFileKey", "String", "BR-02.2, 0.8 lưu file"), ("businessLicenseFileName", "String", "BR-02.2")],
         "glossary Lần gửi xác minh"),
-    "Kitchen": ("supplier", [("code", "String", "BR-11.8"), ("name", "String", "BR-11.8"),
-                             ("address", "String", "BR-11.8")], "glossary Bếp, Q-63"),
+    "Kitchen": ("supplier", [("code", "String", "BR-11.8"), ("name", "String", "BR-11.8")], "glossary Bếp, Q-63"),
     "SupplierMenuPhoto": ("supplier", [("fileKey", "String", "BR-11.9 ảnh thực đơn mẫu"),
                                        ("fileName", "String", "BR-11.9"), ("sortOrder", "Integer", "BR-11.9"),
                                        ("createdAt", "DateTime", "BR-11.9")], "BR-11.9 ảnh thực đơn mẫu"),
@@ -131,7 +132,7 @@ CLASSES = {
     "ContractScope": ("contract", [("servingWeekdays", "String", "BR-18.7, Q-78"), ("expectedMin", "Integer", "BR-18.7"),
                                    ("expectedMax", "Integer", "BR-18.7")], "BR-18.7 phạm vi theo loại bữa"),
     "DeliveryAddress": ("contract", [
-        ("pointName", "String", "BR-18.5"), ("street", "String", "BR-18.5"), ("receiverName", "String", "BR-18.5"),
+        ("pointName", "String", "BR-18.5"), ("receiverName", "String", "BR-18.5"),
         ("receiverPhone", "String", "BR-18.5"), ("note", "Text", "BR-18.5")], "glossary Địa chỉ giao hàng"),
     # menu setup
     "MealType": ("menu", [("name", "String", "BR-26.2"), ("defaultOpenTime", "Time", "BR-26.10"),
@@ -193,7 +194,10 @@ RELATIONS = [
     ("Supplier", "SupplierUserAccount", "association", "1", "1", "ADR-006 Admin NCC (giai đoạn 2: 1..*, Q-33)"),
     ("Company", "Department", "composition", "1", "1..*", "BR-01.9 phòng ban mặc định \"Chưa phân loại\""),
     ("Department", "Employee", "association", "1", "0..*", "BR-04.10, UC-04 lọc theo phòng ban"),
-    ("Ward", "Company", "association", "1", "0..*", "scenario GĐ1 địa chỉ công ty"),
+    ("Province", "Ward", "association", "1", "1..*", "BR-01.2 Phường/Xã thuộc Tỉnh/Thành phố"),
+    ("Ward", "Address", "association", "1", "0..*", "BR-01.2"),
+    # Khóa ngoại ở bảng chủ (address_id), mỗi địa chỉ thuộc đúng một chủ (UNIQUE ở migration V11).
+    ("Address", "Company", "association", "1", "0..1", "scenario GĐ1 địa chỉ công ty"),
     ("Supplier", "VerificationSubmission", "composition", "1", "1..*", "Q-65"),
     ("PlatformAdminAccount", "VerificationSubmission", "association", "0..1", "0..*", "BR-06.4 người xử lý, UC-06 bước 6"),
     ("Company", "CompanyLockLog", "composition", "1", "0..*", "BR-42.8, G-26"),
@@ -228,8 +232,8 @@ RELATIONS = [
     ("Contract", "ContractScope", "composition", "1", "1..*", "BR-18.7, Q-78"),
     ("MealType", "ContractScope", "association", "1", "0..*", "BR-18.7"),
     ("Contract", "DeliveryAddress", "composition", "1", "1", "BR-18.5"),
-    ("Ward", "DeliveryAddress", "association", "1", "0..*", "BR-18.5"),
-    ("Ward", "Kitchen", "association", "1", "0..*", "BR-02.6 địa chỉ bếp"),
+    ("Address", "DeliveryAddress", "association", "1", "0..1", "BR-18.5"),
+    ("Address", "Kitchen", "association", "1", "0..1", "BR-02.6 địa chỉ bếp"),
     ("Kitchen", "Contract", "association", "1", "0..*", "BR-18.10"),
     ("Contract", "MealShift", "composition", "1", "0..*", "BR-26.1"),
     ("MealType", "MealShift", "association", "1", "0..*", "BR-26.2"),
@@ -266,7 +270,9 @@ RELATION_NAMES = {
     ("Employee", "CompanyUserAccount"): "has",
     ("Supplier", "SupplierUserAccount"): "has",
     ("Department", "Employee"): "groups",
-    ("Ward", "Company"): "contains",
+    ("Province", "Ward"): "contains",
+    ("Ward", "Address"): "contains",
+    ("Address", "Company"): "locates",
     ("Supplier", "Ward"): "delivers to",
     ("Supplier", "MealType"): "serves",
     ("PlatformAdminAccount", "VerificationSubmission"): "reviews",
@@ -283,8 +289,8 @@ RELATION_NAMES = {
     ("Partnership", "Contract"): "results in",
     ("ContractTemplate", "Contract"): "is template of",
     ("MealType", "ContractScope"): "is covered by",
-    ("Ward", "DeliveryAddress"): "contains",
-    ("Ward", "Kitchen"): "contains",
+    ("Address", "DeliveryAddress"): "locates",
+    ("Address", "Kitchen"): "locates",
     ("Kitchen", "Contract"): "serves",
     ("MealType", "MealShift"): "is type of",
     ("Dish", "DefaultDish"): "is chosen as",
@@ -355,7 +361,7 @@ CLASS_DIAGRAMS = [
     # Sơ đồ tổng hợp: mọi class và mọi quan hệ của 4 sơ đồ nhóm bên dưới, xếp theo luồng nghiệp vụ từ trên xuống.
     ("class-0-tong-hop", [
         ["NotificationOutbox", "UserAccount", "Organization"],
-        ["PlatformAdminAccount", "CompanyUserAccount", "SupplierUserAccount", "Ward"],
+        ["PlatformAdminAccount", "CompanyUserAccount", "SupplierUserAccount", "Province", "Ward", "Address"],
         ["Department", "Employee", "Company", "CompanyLockLog", "Invitation", "Partnership", "Supplier", "Kitchen",
          "VerificationSubmission", "SupplierMenuPhoto"],
         ["ContractTemplate", "Contract", "PriceListVersion", "PriceListPackage", "TemplatePriceItem", "MealPackage",
@@ -367,7 +373,8 @@ CLASS_DIAGRAMS = [
     ("class-1-tai-khoan-nha-cung-cap", [
         ["NotificationOutbox", "UserAccount", "Organization"],
         ["PlatformAdminAccount", "CompanyUserAccount", "SupplierUserAccount"],
-        ["Employee", "Company", "Ward", "Supplier", "Kitchen"],
+        ["Province", "Ward", "Address"],
+        ["Employee", "Company", "Supplier", "Kitchen"],
         ["Department", "CompanyLockLog", "Invitation", "Partnership", "VerificationSubmission", "SupplierMenuPhoto"]]),
     ("class-2-mon-goi-suat", [
         ["Supplier"],
@@ -376,7 +383,7 @@ CLASS_DIAGRAMS = [
     ("class-3-bang-gia-hop-dong", [
         ["Partnership", "PriceListVersion", "PriceListPackage", "MealPackage"],
         ["ContractTemplate", "Contract", "Kitchen"],
-        ["MealType", "ContractScope", "DeliveryAddress", "Ward"]]),
+        ["MealType", "ContractScope", "DeliveryAddress", "Address", "Ward"]]),
     ("class-4-thuc-don-dat-mon-thanh-toan", [
         ["MealType", "MealShift", "Contract", "Statement", "Payment", "PaymentMethod"],
         ["ServingMenu", "WeeklyMenu", "Order", "OrderLine"],

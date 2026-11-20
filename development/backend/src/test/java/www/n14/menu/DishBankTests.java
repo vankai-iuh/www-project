@@ -92,12 +92,13 @@ class DishBankTests extends IntegrationTest {
     /** Hợp đồng của nhà cung cấp với một doanh nghiệp, ca Trưa và thực đơn tuần để gắn ô và món mặc định. */
     private void menuContext() {
         long ward = ward("Phường Tân Thuận", "TP. Hồ Chí Minh");
-        company = id("insert into company (legal_name, tax_code, status, ward_id) values "
-                + "('Công ty An Phát', '0399999999', 'ACTIVE', ?)", ward);
+        company = id("insert into company (legal_name, tax_code, status, address_id) values "
+                + "('Công ty An Phát', '0399999999', 'ACTIVE', ?)", address("1 Lê Lợi", ward));
         long partnership = id("insert into partnership (status, company_id, supplier_id) values ('ACTIVE', ?, ?)",
                 company, supplierId);
         long template = id("insert into contract_template (name) values ('Mẫu chuẩn')");
-        long kitchen = id("insert into kitchen (code, name, supplier_id) values ('B01', 'Bếp 1', ?)", supplierId);
+        long kitchen = id("insert into kitchen (code, name, supplier_id, address_id) values ('B01', 'Bếp 1', ?, ?)",
+                supplierId, address("2 Lê Lợi", ward));
         long contract = id("insert into contract (contract_no, status, partnership_id, contract_template_id, kitchen_id) "
                 + "values ('HD-01', 'ACTIVE', ?, ?, ?)", partnership, template, kitchen);
         long lunch = id("insert into meal_type (name) values ('Trưa')");

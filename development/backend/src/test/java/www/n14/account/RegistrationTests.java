@@ -106,6 +106,8 @@ class RegistrationTests extends IntegrationTest {
         assertThat(jdbc.queryForMap("select legal_name, tax_code, status, workforce_size from company"))
                 .containsEntry("legal_name", "Công ty TNHH An Phát").containsEntry("status", "ACTIVE")
                 .containsEntry("workforce_size", 120);
+        assertThat(jdbc.queryForMap("select a.street, a.ward_id from company c join address a on a.id = c.address_id"))
+                .containsEntry("street", "12 Tân Thuận Đông").containsEntry("ward_id", wardId);
         assertThat(jdbc.queryForObject("select name from department", String.class)).isEqualTo("Chưa phân loại");
         assertThat(jdbc.queryForObject("select employee_code from employee", String.class)).isEqualTo("ADMIN-01");
         assertThat(jdbc.queryForObject("select status from pending_registration", String.class)).isEqualTo("ACTIVATED");
@@ -215,12 +217,26 @@ class RegistrationTests extends IntegrationTest {
     }
 
     @Test
-    void wardCatalogIsPublic() throws Exception {
-        mvc.perform(get("/api/public/provinces"))
-                .andExpect(status().isOk()).andExpect(jsonPath("$[0]").value("TP. Hồ Chí Minh"));
-        mvc.perform(get("/api/public/wards")
-                        .param("province", "TP. Hồ Chí Minh"))
-                .andExpect(status().isOk()).andExpect(jsonPath("$[0].name").value("Phường Tân Thuận"));
+    void wardCatalogIsPublicAndKeyedByProvinceId() throws Exception {
+        ward("Phường An Khánh", "TP. Hồ Chí Minh");
+        long hanoiWard = ward("Phường Ba Đình", "Hà Nội");   // tên đứng trước theo mọi collation
+        long hcm = jdbc.queryForObject("select id from province where name = 'TP. Hồ Chí Minh'", Long.class);
+        long hanoi = jdbc.queryForObject("select id from province where name = 'Hà Nội'", Long.class);
+        mvc.perform(get("/api/public/provinces")).andExpect(status().isOk())
+                .andExpect(jsonPath("$.length()").value(2))
+                .andExpect(jsonPath("$[0].id").value(hanoi)).andExpect(jsonPath("$[0].name").value("Hà Nội"))
+                .andExpect(jsonPath("$[1].id").value(hcm)).andExpect(jsonPath("$[1].name").value("TP. Hồ Chí Minh"));
+        mvc.perform(get("/api/public/wards").param("provinceId", String.valueOf(hcm))).andExpect(status().isOk())
+                .andExpect(jsonPath("$.length()").value(2))
+                .andExpect(jsonPath("$[0].name").value("Phường An Khánh"))
+                .andExpect(jsonPath("$[1].id").value(wardId))
+                .andExpect(jsonPath("$[1].name").value("Phường Tân Thuận"))
+                .andExpect(jsonPath("$[1].provinceId").value(hcm))
+                .andExpect(jsonPath("$[1].provinceName").value("TP. Hồ Chí Minh"));
+        mvc.perform(get("/api/public/wards").param("provinceId", String.valueOf(hanoi)))
+                .andExpect(jsonPath("$[0].id").value(hanoiWard));
+        mvc.perform(get("/api/public/wards").param("provinceId", "999999"))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.length()").value(0));
     }
 
     private ResultActions login(String email) throws Exception {

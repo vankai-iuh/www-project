@@ -280,14 +280,14 @@ class MealPackageTests extends IntegrationTest {
                 .andExpect(jsonPath("$.detail").value(ITEM_IN_USE));
         // Dùng trong thực đơn tuần (menu_cell) cũng chặn: chèn thẳng bằng SQL.
         long ward = ward("Phường Tân Thuận", "TP. Hồ Chí Minh");
-        long company = jdbc.queryForObject("insert into company (legal_name, tax_code, status, ward_id) values "
-                + "('Công ty An Phát', '0399999999', 'ACTIVE', ?) returning id", Long.class, ward);
+        long company = jdbc.queryForObject("insert into company (legal_name, tax_code, status, address_id) values "
+                + "('Công ty An Phát', '0399999999', 'ACTIVE', ?) returning id", Long.class, address("1 Lê Lợi", ward));
         long partnership = jdbc.queryForObject("insert into partnership (status, company_id, supplier_id) values "
                 + "('ACTIVE', ?, ?) returning id", Long.class, company, supplierId);
         long template = jdbc.queryForObject("insert into contract_template (name) values ('Mẫu chuẩn') returning id",
                 Long.class);
-        long kitchen = jdbc.queryForObject("insert into kitchen (code, name, supplier_id) values ('B01', 'Bếp 1', ?) "
-                + "returning id", Long.class, supplierId);
+        long kitchen = jdbc.queryForObject("insert into kitchen (code, name, supplier_id, address_id) "
+                + "values ('B01', 'Bếp 1', ?, ?) returning id", Long.class, supplierId, address("2 Lê Lợi", ward));
         long contract = jdbc.queryForObject("insert into contract (contract_no, status, partnership_id, "
                 + "contract_template_id, kitchen_id) values ('HD-01', 'ACTIVE', ?, ?, ?) returning id",
                 Long.class, partnership, template, kitchen);

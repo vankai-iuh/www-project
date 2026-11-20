@@ -32,6 +32,7 @@
 | Review quyết định điểm mù Q-76 đến Q-82, NFR-14 | Cả nhóm | `main` (PR #6) | Đã đưa vào `scenario.md`, `nfr.md`, `uc-specs.md` và báo cáo (15/11). **Chờ nhóm review** |
 | Duyệt sơ đồ Activity (26), Class và ERD | Mai Văn Khai | Activity: `main` (PR #12); Class, ERD: `khai/class-diagram-review` (PR #13, chờ duyệt) | Activity đã sửa thứ tự kiểm tra, guard true/false. Class: kế thừa tài khoản và tổ chức, tên quan hệ tiếng Anh, Association Class `DefaultDish`, bảng `portion_item`, Q-83, Q-84; giải thích ở `design/class/giai-thich-class-diagram.md`. **Mai Văn Khai review và duyệt ngày 19/11** |
 | Bản tham khảo `development/`: giai đoạn 0, UC-03, UC-01, UC-02, UC-06, UC-11 (đợt 2, PR #15 đã merge), đợt 3 xong (UC-25, UC-28) | Mai Văn Khai và Claude với agent | `khai/UC-25-ngan-hang-mon` (đã commit, chưa push) | Backend 123/123, Vitest 78/78, Playwright 68 đạt (2 bỏ qua có chủ đích). Giới hạn tần suất API công khai và thời gian chờ gửi lại link để tới giai đoạn 9 (quyết 20/11) |
+| Đợt 4: UC-12 Tìm nhà cung cấp, UC-13 Mời hợp tác, UC-14 Phản hồi lời mời, UC-04 Nhân viên | Mai Văn Khai và Claude với agent | `khai/dot-4-hop-tac-nhan-vien` | Thiết kế `design/ui/dot-4-hop-tac-nhan-vien.md` đã xác nhận (20/11, chốt 12 đề xuất); đang giao backend-developer, frontend-developer |
 
 ## Tiếp theo
 
@@ -51,6 +52,7 @@
 
 ## Đã xong
 
+- [x] Thiết kế lại ERD địa chỉ hành chính (20/11/2026, V11, `design/database/thiet-ke-lai-dia-chi.md`): bảng `province`, `address`; QA APPROVED; backend 125/125, Vitest 78/78, Playwright 68 đạt. Còn nợ: sinh lại ảnh Class Diagram bằng Visual Paradigm (`gen_vp_class.py`)
 - [x] `/orchestrate` UC-28 Gói suất mẫu và cơ cấu suất (20/11/2026, chế độ theo đợt, V10, `/supplier/packages`, thẻ Cơ cấu món): QA APPROVED, Security PASS, không vòng sửa; backend 123/123, Vitest 78/78, Playwright 68 đạt
 - [x] `/orchestrate` (20/11/2026), QA APPROVED, Security PASS: đợt 2 UC-02 Đăng ký, UC-06 Xác minh, UC-11 Hồ sơ công khai nhà cung cấp; đợt 3 UC-25 Ngân hàng món và nhóm món (V9, `/supplier/dishes`, hai vòng sửa). Hướng dẫn tự code `docs/dev-guides/uc-02-*.md`, `uc-06-*.md`, `uc-11-*.md`, `uc-25-*.md`
 - [x] Kịch bản nghiệp vụ gốc, kịch bản hoàn chỉnh `analysis/scenario.md` (15 giai đoạn, dữ liệu mẫu, trạng thái) và bản văn xuôi `analysis/scenario-narrative.md`
