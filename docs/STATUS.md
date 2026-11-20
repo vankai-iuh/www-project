@@ -45,7 +45,7 @@
 - [ ] Duyệt quy tắc vẽ theo Visual Paradigm (agent viết 15/11): `design/class/drawing-rules.md`, `design/database/drawing-rules.md`, `design/sequence/drawing-rules.md`, bổ sung ở `design/activity/drawing-rules.md`; trả lời mục 8 "Câu hỏi còn mở" của từng file trước khi vẽ. Gọi lại agent cho loại sơ đồ khác: "dùng agent vp-rules-researcher cho <loại>"
 - [ ] Quyết ADR-002 cho Class, ERD, Sequence (thành viên vẽ hay Claude vẽ bằng script); vẽ Sequence theo `design/sequence/drawing-rules.md`; đưa sơ đồ đã duyệt vào báo cáo mục 3.4 đến 3.6
 - [ ] Mai Văn Khai review và duyệt PR #13 (Class, ERD): đọc `design/class/giai-thich-class-diagram.md`, 5 ảnh `design/class/class-*.png`; sau đó đưa Class vào báo cáo 3.5, ERD vào 3.6
-- [ ] Commit UC-25; `/orchestrate UC-28` (xong đợt 3, sitemap mục 5.2). Khi làm UC-27: quyết món mặc định của hợp đồng đã kết thúc có còn chặn bỏ nhóm, xóa món không (`docs/dev-guides/uc-25-ngan-hang-mon.md`, ghi chú khi dựng)
+- [ ] `/orchestrate đợt 3` (UC-28) ở phiên mới, theo chế độ theo đợt (ADR-008 cập nhật 20/11). Sau khi xong hết tính năng: đợt dọn lỗi nhỏ `docs/backlog-loi-nho.md`, viết hướng dẫn tự code cho các UC từ UC-28 trở đi. Khi làm UC-27: quyết món mặc định của hợp đồng đã kết thúc có còn chặn bỏ nhóm, xóa món không (`docs/dev-guides/uc-25-ngan-hang-mon.md`, ghi chú khi dựng)
 - [ ] Nhóm đọc `docs/development-plan.md`, ADR-008, `docs/dev-guides/` (hướng dẫn tự code từng UC) và phân công UC; bản tham khảo đã có giai đoạn 0, UC-03, UC-01, UC-02, UC-06, UC-11, UC-25
 - [ ] Bổ sung vào `uc-specs.md` BR-32.4 vế "tính trên lượt chưa hủy" (Q-83)
 
