@@ -97,7 +97,9 @@ CLASSES = {
         ("contactName", "String", "UC-13 bước 3"), ("contactPhone", "String", "UC-13 ngoại lệ 4.1"),
         ("contactEmail", "String", "UC-13 ngoại lệ 4.1"), ("requestSampleMenu", "Boolean", "BR-13.8"),
         ("requestPriceList", "Boolean", "BR-13.8"), ("message", "Text", "BR-13.1"),
-        ("status", "InvitationStatus", "scenario GĐ3")], "glossary Lời mời hợp tác"),
+        ("status", "InvitationStatus", "scenario GĐ3"), ("createdAt", "DateTime", "UC-13 luồng 1a ngày gửi"),
+        ("respondedAt", "DateTime", "UC-14 ngày phản hồi"), ("declineReason", "Text", "BR-14.3")],
+        "glossary Lời mời hợp tác"),
     "Partnership": ("supplier", [("startedAt", "DateTime", "Q-66"), ("status", "PartnershipStatus", "Q-66")],
                     "glossary Quan hệ hợp tác"),
     # menu

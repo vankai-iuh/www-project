@@ -116,20 +116,20 @@
 <line x1="876.3" y1="2161.1" x2="871.3" y2="2172.0"/>
 <line x1="876.3" y1="2161.1" x2="878.6" y2="2175.3"/>
 <circle cx="879.6" cy="2153.8" r="5" fill="#ffffff"/>
-<line x1="1277.3" y1="712.9" x2="870.3" y2="690.3" stroke-dasharray="6,4"/>
-<line x1="875.9" y1="697.6" x2="876.7" y2="683.7"/>
-<line x1="881.9" y1="698.0" x2="882.7" y2="684.0"/>
-<line x1="1265.3" y1="712.3" x2="1276.9" y2="720.9"/>
-<line x1="1265.3" y1="712.3" x2="1277.3" y2="712.9"/>
-<line x1="1265.3" y1="712.3" x2="1277.7" y2="704.9"/>
-<circle cx="1257.3" cy="711.8" r="5" fill="#ffffff"/>
-<line x1="1531.9" y1="734.8" x2="1932.0" y2="781.4" stroke-dasharray="6,4"/>
-<line x1="1926.8" y1="773.7" x2="1925.2" y2="787.6"/>
-<line x1="1920.9" y1="773.0" x2="1919.3" y2="786.9"/>
-<line x1="1543.8" y1="736.2" x2="1532.8" y2="726.9"/>
-<line x1="1543.8" y1="736.2" x2="1531.9" y2="734.8"/>
-<line x1="1543.8" y1="736.2" x2="1531.0" y2="742.8"/>
-<circle cx="1551.8" cy="737.1" r="5" fill="#ffffff"/>
+<line x1="1277.3" y1="734.6" x2="870.3" y2="695.0" stroke-dasharray="6,4"/>
+<line x1="875.6" y1="702.6" x2="876.9" y2="688.7"/>
+<line x1="881.6" y1="703.2" x2="882.9" y2="689.2"/>
+<line x1="1265.4" y1="733.5" x2="1276.5" y2="742.6"/>
+<line x1="1265.4" y1="733.5" x2="1277.3" y2="734.6"/>
+<line x1="1265.4" y1="733.5" x2="1278.1" y2="726.7"/>
+<circle cx="1257.4" cy="732.7" r="5" fill="#ffffff"/>
+<line x1="1531.9" y1="756.9" x2="1932.0" y2="787.9" stroke-dasharray="6,4"/>
+<line x1="1926.6" y1="780.5" x2="1925.5" y2="794.4"/>
+<line x1="1920.6" y1="780.0" x2="1919.5" y2="794.0"/>
+<line x1="1543.9" y1="757.8" x2="1532.5" y2="748.9"/>
+<line x1="1543.9" y1="757.8" x2="1531.9" y2="756.9"/>
+<line x1="1543.9" y1="757.8" x2="1531.3" y2="764.9"/>
+<circle cx="1551.8" cy="758.4" r="5" fill="#ffffff"/>
 <line x1="1621.9" y1="676.0" x2="870.3" y2="683.0" stroke-dasharray="6,4"/>
 <line x1="876.4" y1="689.9" x2="876.2" y2="675.9"/>
 <line x1="882.4" y1="689.8" x2="882.2" y2="675.8"/>
@@ -764,7 +764,7 @@
 <text x="968.3" y="743.0" fill="#000000" font-weight="normal">FK</text>
 <text x="994.3" y="743.0" fill="#000000">user_account_id</text>
 <text x="1179.3" y="743.0" text-anchor="end" fill="#000000">bigint (N)</text>
-<rect x="1277.3" y="612.0" width="254.6" height="216.0" rx="6" fill="#ffffff" stroke="#000000"/>
+<rect x="1277.3" y="612.0" width="254.6" height="270.0" rx="6" fill="#ffffff" stroke="#000000"/>
 <line x1="1277.3" y1="638.0" x2="1531.9" y2="638.0" stroke="#000000"/>
 <text x="1404.6" y="629.0" text-anchor="middle" font-weight="bold" fill="#000000">invitation</text>
 <text x="1285.3" y="653.0" fill="#000000" font-weight="bold">PK</text>
@@ -791,12 +791,21 @@
 <text x="1285.3" y="779.0" fill="#000000" font-weight="normal"></text>
 <text x="1311.3" y="779.0" fill="#000000">status</text>
 <text x="1523.9" y="779.0" text-anchor="end" fill="#000000">varchar(30)</text>
-<text x="1285.3" y="797.0" fill="#000000" font-weight="normal">FK</text>
-<text x="1311.3" y="797.0" fill="#000000">company_id</text>
-<text x="1523.9" y="797.0" text-anchor="end" fill="#000000">bigint (N)</text>
-<text x="1285.3" y="815.0" fill="#000000" font-weight="normal">FK</text>
-<text x="1311.3" y="815.0" fill="#000000">supplier_id</text>
-<text x="1523.9" y="815.0" text-anchor="end" fill="#000000">bigint (N)</text>
+<text x="1285.3" y="797.0" fill="#000000" font-weight="normal"></text>
+<text x="1311.3" y="797.0" fill="#000000">created_at</text>
+<text x="1523.9" y="797.0" text-anchor="end" fill="#000000">timestamptz</text>
+<text x="1285.3" y="815.0" fill="#000000" font-weight="normal"></text>
+<text x="1311.3" y="815.0" fill="#000000">responded_at</text>
+<text x="1523.9" y="815.0" text-anchor="end" fill="#000000">timestamptz</text>
+<text x="1285.3" y="833.0" fill="#000000" font-weight="normal"></text>
+<text x="1311.3" y="833.0" fill="#000000">decline_reason</text>
+<text x="1523.9" y="833.0" text-anchor="end" fill="#000000">text</text>
+<text x="1285.3" y="851.0" fill="#000000" font-weight="normal">FK</text>
+<text x="1311.3" y="851.0" fill="#000000">company_id</text>
+<text x="1523.9" y="851.0" text-anchor="end" fill="#000000">bigint (N)</text>
+<text x="1285.3" y="869.0" fill="#000000" font-weight="normal">FK</text>
+<text x="1311.3" y="869.0" fill="#000000">supplier_id</text>
+<text x="1523.9" y="869.0" text-anchor="end" fill="#000000">bigint (N)</text>
 <rect x="1621.9" y="612.0" width="220.1" height="126.0" rx="6" fill="#ffffff" stroke="#000000"/>
 <line x1="1621.9" y1="638.0" x2="1842.0" y2="638.0" stroke="#000000"/>
 <text x="1732.0" y="629.0" text-anchor="middle" font-weight="bold" fill="#000000">partnership</text>

@@ -19,6 +19,13 @@ import SupplierDishesPage from "./routes/supplier/dishes-page";
 import PackageEditPage from "./routes/supplier/package-edit-page";
 import PackagesPage from "./routes/supplier/packages-page";
 import SupplierProfileLegalPage from "./routes/supplier/profile-legal-page";
+import { CompanySuppliersPage, CompanySupplierProfilePage } from "./routes/company/suppliers-page";
+import CompanyInvitationsPage from "./routes/company/invitations-page";
+import EmployeesPage from "./routes/company/employees-page";
+import CompanyDashboardPage from "./routes/company/dashboard-page";
+import { SupplierInvitationsPage, SupplierInvitationDetailPage } from "./routes/supplier/invitations-page";
+import { SuppliersPage, SupplierProfilePublicPage } from "./routes/public/suppliers-page";
+import SetPasswordPage from "./routes/public/set-password-page";
 import SupplierVerificationDetailPage from "./routes/admin/supplier-verification-detail-page";
 
 /** Trang chưa làm: tiêu đề và UC sẽ làm (design/ui/khung-dieu-huong.md mục 3, sitemap mục 2). */
@@ -26,7 +33,6 @@ const todo = (path: string, title: string, uc: string) => ({
   path,
   element: <RoleHomePage title={title} note={`Màn hình này sẽ có ở ${uc}.`} />,
 });
-const NO_TASKS = "Chưa có việc cần làm.";
 
 // Route theo vùng của sitemap (design/ui/sitemap-va-phan-quyen.md); nhóm cần đăng nhập bọc bởi RequireRole.
 export const router = createBrowserRouter([
@@ -37,7 +43,10 @@ export const router = createBrowserRouter([
   { path: "/register/company", element: <RegisterCompanyPage /> },
   { path: "/register/supplier", element: <RegisterSupplierPage /> },
   { path: "/activate", element: <ActivatePage /> },
+  { path: "/set-password", element: <SetPasswordPage /> },
   { path: "/meal-types", element: <MealTypesPage /> },
+  { path: "/suppliers", element: <SuppliersPage /> },
+  { path: "/suppliers/:id", element: <SupplierProfilePublicPage /> },
   {
     element: <AppLayout />,
     children: [
@@ -61,7 +70,8 @@ export const router = createBrowserRouter([
           { path: "/supplier", element: <SupplierDashboardPage /> },
           todo("/supplier/orders/*", "Đơn hàng", "UC-37"),
           todo("/supplier/weekly-menus/*", "Thực đơn tuần", "UC-29"),
-          todo("/supplier/customers/*", "Khách hàng", "UC-14"),
+          { path: "/supplier/invitations", element: <SupplierInvitationsPage /> },
+          { path: "/supplier/invitations/:id", element: <SupplierInvitationDetailPage /> },
           todo("/supplier/contracts/*", "Hợp đồng và bảng giá", "UC-16, UC-18"),
           { path: "/supplier/dishes", element: <SupplierDishesPage /> },
           { path: "/supplier/packages", element: <PackagesPage /> },
@@ -75,12 +85,14 @@ export const router = createBrowserRouter([
       {
         element: <RequireRole role="COMPANY_ADMIN" />,
         children: [
-          { path: "/company", element: <RoleHomePage title="Tổng quan" note={NO_TASKS} /> },
-          todo("/company/suppliers/*", "Nhà cung cấp", "UC-12, UC-13"),
+          { path: "/company", element: <CompanyDashboardPage /> },
+          { path: "/company/suppliers", element: <CompanySuppliersPage /> },
+          { path: "/company/suppliers/:id", element: <CompanySupplierProfilePage /> },
+          { path: "/company/invitations", element: <CompanyInvitationsPage /> },
           todo("/company/contracts/*", "Hợp đồng và bảng giá", "UC-17, UC-19"),
           todo("/company/orders/*", "Đơn hàng", "UC-38"),
           todo("/company/statements/*", "Thanh toán", "UC-22"),
-          todo("/company/employees/*", "Nhân viên", "UC-04"),
+          { path: "/company/employees", element: <EmployeesPage /> },
         ],
       },
       { element: <RequireRole role="EMPLOYEE" />, children: [todo("/employee/menu", "Thực đơn", "UC-32")] },

@@ -1,5 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import { admin } from "./accounts.ts";
+import { open, openFilters, registerAndActivateCompany } from "./partner-helpers.ts";
 import { login, PASSWORD, registerAndActivateSupplier, unique } from "./supplier-helpers.ts";
 
 // Responsive: chạy ở cả hai project (desktop 1280 x 800, mobile 375 x 812). Không trang nào tràn ngang.
@@ -10,7 +11,7 @@ async function expectNoHorizontalOverflow(page: Page) {
 }
 
 test("trang công khai không tràn ngang", async ({ page }) => {
-  for (const path of ["/login", "/register", "/register/company", "/register/supplier", "/meal-types", "/forgot-password"]) {
+  for (const path of ["/login", "/register", "/register/company", "/register/supplier", "/meal-types", "/forgot-password", "/suppliers", "/set-password?token=x"]) {
     await page.goto(path);
     // Không dùng waitForLoadState("networkidle"): Vite dev giữ kết nối HMR nên mạng không bao giờ rảnh.
     await expect(page.getByRole("heading").first()).toBeVisible();
@@ -59,4 +60,32 @@ test("trang hồ sơ nhà cung cấp không tràn ngang, nút Lưu bấm đượ
   const save = page.getByRole("button", { name: "Lưu", exact: true });
   await save.scrollIntoViewIfNeeded();
   await expect(save).toBeInViewport();
+});
+
+test("trang doanh nghiệp đợt 4 không tràn ngang; bộ lọc tìm nhà cung cấp mở được", async ({ page }) => {
+  const email = await registerAndActivateCompany(page);
+  await login(page, email, PASSWORD);
+  await expect(page).toHaveURL(/\/company$/);
+  for (const path of ["/company", "/company/suppliers", "/company/invitations", "/company/employees"]) {
+    await page.goto(path);
+    await expect(page.getByRole("heading").first()).toBeVisible();
+    await expect(page.getByRole("button", { name: "Đăng xuất" })).toBeInViewport();
+    await expectNoHorizontalOverflow(page);
+  }
+  await open(page, "/company/suppliers", "Tìm nhà cung cấp");
+  await openFilters(page); // điện thoại: bộ lọc gập
+  const search = page.getByRole("button", { name: "Tìm", exact: true });
+  await search.scrollIntoViewIfNeeded(); // bộ lọc dài, nút ở cuối
+  await expect(search).toBeInViewport();
+});
+
+test("trang nhà cung cấp đợt 4 không tràn ngang", async ({ page }) => {
+  const email = await registerAndActivateSupplier(page, `Bếp Lời Mời Responsive ${unique()}`);
+  await login(page, email, PASSWORD);
+  await expect(page).toHaveURL(/\/supplier$/);
+  for (const path of ["/supplier", "/supplier/invitations"]) {
+    await page.goto(path);
+    await expect(page.getByRole("heading").first()).toBeVisible();
+    await expectNoHorizontalOverflow(page);
+  }
 });

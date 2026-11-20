@@ -13,3 +13,12 @@ export const taxCodeField = z.string().transform(digitsOnly).pipe(
 export const FILE_ERROR = "Chỉ chấp nhận file PDF, JPG, PNG, tối đa 5 MB.";
 const MAX_BYTES = 5 * 1024 * 1024;
 export const validFile = (f: File) => /\.(pdf|jpe?g|png)$/i.test(f.name) && f.size <= MAX_BYTES;
+
+// Dùng chung ở đăng ký, lời mời hợp tác (UC-13), nhân viên (UC-04); câu thiếu giá trị đổi được theo từng biểu mẫu.
+export const phoneField = (required = "Vui lòng nhập số điện thoại.") => z.string().transform(digitsOnly).pipe(
+  z.string().min(1, required).regex(/^0\d{9}$/, "Số điện thoại gồm 10 chữ số, bắt đầu bằng 0."),
+);
+export const emailField = (required = "Vui lòng nhập email.") =>
+  z.string().trim().min(1, required).pipe(z.email("Email không đúng định dạng."));
+export const passwordField = z.string().min(1, "Vui lòng nhập mật khẩu.")
+  .regex(/^(?=.*\p{L})(?=.*\d).{8,72}$/u, "Mật khẩu tối thiểu 8 ký tự, gồm cả chữ và số.");

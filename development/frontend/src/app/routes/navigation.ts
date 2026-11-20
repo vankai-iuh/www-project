@@ -16,7 +16,7 @@ export const NAVIGATION: Record<Role, NavItem[]> = {
   COMPANY_ADMIN: [
     { to: "/company", label: "Tổng quan", icon: HouseIcon, end: true },
     { to: "/employee/menu", label: "Đặt món", icon: ForkKnifeIcon },
-    { to: "/company/suppliers", label: "Nhà cung cấp", icon: StorefrontIcon },
+    { to: "/company/suppliers", label: "Nhà cung cấp", icon: StorefrontIcon, also: "/company/invitations" },
     { to: "/company/contracts", label: "Hợp đồng và bảng giá", tabLabel: "Hợp đồng", icon: FileTextIcon },
     { to: "/company/orders", label: "Đơn hàng", icon: PackageIcon },
     { to: "/company/statements", label: "Thanh toán", icon: ReceiptIcon },
@@ -27,7 +27,7 @@ export const NAVIGATION: Record<Role, NavItem[]> = {
     { to: "/supplier", label: "Tổng quan", icon: HouseIcon, end: true },
     { to: "/supplier/orders", label: "Đơn hàng", icon: PackageIcon },
     { to: "/supplier/weekly-menus", label: "Thực đơn tuần", icon: CalendarBlankIcon },
-    { to: "/supplier/customers", label: "Khách hàng", icon: BuildingsIcon },
+    { to: "/supplier/invitations", label: "Khách hàng", icon: BuildingsIcon },
     { to: "/supplier/contracts", label: "Hợp đồng và bảng giá", tabLabel: "Hợp đồng", icon: FileTextIcon },
     { to: "/supplier/dishes", label: "Món và gói suất", tabLabel: "Món", icon: CookingPotIcon, also: "/supplier/packages" },
     { to: "/supplier/statements", label: "Thanh toán", icon: ReceiptIcon },
