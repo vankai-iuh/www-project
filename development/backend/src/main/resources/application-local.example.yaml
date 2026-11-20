@@ -1,0 +1,21 @@
+# Chép thành application-local.yaml (không commit) và điền giá trị của máy mình.
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/mealplatform
+    username: postgres
+    password: change-me
+  mail:
+    host: localhost
+    port: 1025
+
+app:
+  admin:
+    email: admin@ecatering.local
+    password: change-me-admin-password
+  jwt:
+    secret: change-me-to-a-random-string-of-at-least-32-chars
+  mail:
+    from: no-reply@ecatering.local
+    link-base-url: http://localhost:5173
+  storage:
+    root: ./storage

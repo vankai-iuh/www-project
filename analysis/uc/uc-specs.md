@@ -99,7 +99,7 @@ Thông báo: người nhận của từng sự kiện theo bảng sự kiện th
 
 #### UC-01 Đăng ký tài khoản doanh nghiệp
 
-> Module `account`. Liên quan: UC-04, UC-18, UC-42; Q-33, Q-44, Q-45, Q-60, Q-62, Q-71; ADR-006.
+> Module `account`. Liên quan: UC-04, UC-18, UC-42; Q-33, Q-44, Q-45, Q-60, Q-62, Q-71, Q-89, Q-90; ADR-006.
 
 **Quy trình đăng ký tài khoản doanh nghiệp**
 
@@ -121,6 +121,7 @@ Thông báo: người nhận của từng sự kiện theo bảng sự kiện th
 - BR-01.8: Bản ghi doanh nghiệp chỉ được tạo khi người đăng ký bấm link kích hoạt, và lúc đó hệ thống kiểm tra lại mã số thuế trong cùng giao dịch. Mã số thuế đang có bản đăng ký chờ kích hoạt thì hệ thống báo và cho gửi lại link tới email đã khai (hiển thị che một phần). Bản đăng ký chưa kích hoạt quá 7 ngày thì tự hủy (Q-60).
 - BR-01.9: Khi kích hoạt, hệ thống tạo hồ sơ nhân viên cho người đăng ký với mã NV tạm `ADMIN-01` và phòng ban "Chưa phân loại"; lần đăng nhập đầu, hệ thống nhắc cập nhật. Mã tạm không chặn việc đặt món (Q-62).
 - BR-01.10: Thông tin đăng ký gồm: tên pháp lý, mã số thuế, địa chỉ công ty (số nhà và đường; Phường/Xã; Tỉnh/Thành phố), quy mô nhân sự; họ tên người liên hệ, email, số điện thoại, mật khẩu.
+- BR-01.11: Mật khẩu từ 8 đến 72 ký tự, có ít nhất một chữ cái và một chữ số (Q-89). Số điện thoại là số Việt Nam 10 chữ số bắt đầu bằng 0, lưu dạng chỉ chữ số (Q-90).
 
 **Đặc tả use case**
 
@@ -882,14 +883,14 @@ Thông báo: người nhận của từng sự kiện theo bảng sự kiện th
 - BR-18.3: Hợp đồng gồm Phần A (dữ liệu có cấu trúc, dùng để vận hành) và Phần B (điều khoản văn bản lấy từ mẫu, sửa được trong hợp đồng này) (Q-02). Giai đoạn 1 chỉ dùng mẫu mặc định của nền tảng; lưu mẫu riêng của NCC thuộc giai đoạn 2 (ADR-006). Phần B là văn bản tĩnh, được chép vào hợp đồng khi tạo và không có trường trộn; số liệu vận hành chỉ nằm ở Phần A, Phần B dẫn chiếu "theo Phần A". Sửa mẫu không làm thay đổi hợp đồng đã tạo (Q-78).
 - BR-18.4: Hợp đồng không ghi đơn giá. Phần A chỉ ghi câu tham chiếu cố định: "Đơn giá áp dụng theo bảng giá đã được hai bên xác nhận trên hệ thống tại ngày phục vụ" (Q-02).
 - BR-18.5: Địa chỉ giao hàng mặc định là địa chỉ công ty, sửa được, gồm tên điểm nhận, số nhà và đường, Phường/Xã, Tỉnh/Thành phố, người nhận hàng và số điện thoại (bắt buộc), ghi chú giao hàng (tùy chọn). Nếu Phường/Xã nằm ngoài khu vực giao của NCC, hệ thống cảnh báo nhưng không chặn. Hợp đồng lưu bản sao địa chỉ tại thời điểm tạo (Q-16).
-- BR-18.6: Thanh toán gồm chu kỳ (Ngày, Tuần, Tháng, Quý), hạn thanh toán (số ngày sau khi kỳ kết thúc; chu kỳ Ngày thì trả khi nhận hàng), phương thức (tiền mặt, chuyển khoản) và tài khoản nhận của NCC (Q-24).
+- BR-18.6: Thanh toán gồm chu kỳ (Ngày, Tuần, Tháng, Quý) và hạn thanh toán (số ngày sau khi kỳ kết thúc; chu kỳ Ngày thì trả khi nhận hàng) (Q-24). Hợp đồng không ghi phương thức và tài khoản nhận tiền; NCC khai các phương thức thanh toán ở UC-22 (BR-22.12), để hai bên đổi cách trả linh động, vd khi ngân hàng bị lỗi (Q-87).
 - BR-18.7: Phạm vi gồm các dòng theo từng loại bữa (chọn từ danh mục), mỗi dòng có các ngày phục vụ trong tuần và số suất dự kiến mỗi ngày (tối thiểu và tối đa), cùng đối tượng phục vụ; vd bữa Trưa từ Thứ Hai đến Thứ Bảy, bữa Tối từ Thứ Hai đến Thứ Sáu (Q-78). Số suất dự kiến chỉ là thông tin tham khảo; hệ thống không chặn, không cảnh báo và không tính tiền theo con số này (Q-35). Ca ăn chỉ được tạo cho loại bữa có trong phạm vi (Q-31).
 - BR-18.8: Ngày kết thúc phải sau ngày bắt đầu. Nên đặt ngày bắt đầu sớm hơn ngày phục vụ đầu tiên khoảng 1 tuần để kịp thiết lập thực đơn.
 - BR-18.9: Số hợp đồng do hệ thống sinh theo dạng HĐ-năm-số thứ tự (vd HĐ-2026-0015), theo dãy riêng của từng NCC và năm lập; số được cấp khi tạo bản nháp và không tái sử dụng, kể cả khi hợp đồng bị hủy (Q-78). File PDF gồm Phần A và Phần B, không in bảng giá.
 - BR-18.10: Bên B ghi bếp phục vụ; giai đoạn 1 là bếp duy nhất của NCC (B01) (Q-63). Hợp đồng kế tiếp có khung thực đơn riêng; chép khung từ hợp đồng cũ thuộc giai đoạn 2 (Q-67).
 - BR-18.11: Nội dung NCC nhập khi lập hợp đồng: phạm vi (BR-18.7), địa chỉ giao hàng (BR-18.5), thời hạn (ngày bắt đầu, ngày kết thúc), thanh toán (BR-18.6), số ngày báo trước khi chấm dứt; sửa điều khoản Phần B nếu cần.
 - BR-18.12: NCC thu hồi được hợp đồng `SENT` về `DRAFT` khi doanh nghiệp chưa phản hồi; hệ thống báo cho doanh nghiệp, file PDF đã gửi không còn giá trị. NCC hủy được hợp đồng `DRAFT` hoặc `REJECTED`, kèm lý do; hợp đồng chuyển `CANCELLED` (Q-78).
-- BR-18.13: Phần A: tên pháp lý, mã số thuế và địa chỉ của hai bên lấy từ hồ sơ. Người đại diện, chức vụ của hai bên và tài khoản nhận tiền của NCC do NCC nhập; hệ thống điền sẵn từ hợp đồng gần nhất (của cặp hai bên với người đại diện, của NCC với tài khoản nhận tiền). NCC sửa được trước khi gửi, và hợp đồng lưu các giá trị này (Q-78).
+- BR-18.13: Phần A: tên pháp lý, mã số thuế và địa chỉ của hai bên lấy từ hồ sơ. Người đại diện, chức vụ của hai bên do NCC nhập; hệ thống điền sẵn từ hợp đồng gần nhất của cặp hai bên. NCC sửa được trước khi gửi, và hợp đồng lưu các giá trị này (Q-78, Q-87).
 - BR-18.14: Khi gửi, ngày bắt đầu không được ở quá khứ. Nếu bảng giá chưa có hiệu lực tại ngày bắt đầu, hệ thống cảnh báo nhưng không chặn; những ngày chưa có giá thì thực đơn phục vụ không xuất hiện (BR-29.12), nên không phát sinh đặt món (Q-78).
 
 **Đặc tả use case**
@@ -1331,7 +1332,7 @@ Thông báo: người nhận của từng sự kiện theo bảng sự kiện th
 - BR-37.4: Chu kỳ Ngày: doanh nghiệp thanh toán sau khi đơn `COMPLETED` và trước khi người giao hàng bàn giao. Chu kỳ Tuần, Tháng, Quý: bàn giao ngay sau khi doanh nghiệp xác nhận số thực nhận (Q-24).
 - BR-37.5: NCC chỉ đánh dấu Hoàn thành được đơn `DELIVERED` khi đã qua 2 giờ kể từ giờ giao thực tế. Số suất chấp nhận khi đó bằng số giao đã ghi khi bấm Đã giao (BR-37.2, Q-81). Doanh nghiệp nhận thông báo (Q-14). Khiếu nại trong 24 giờ (UC-39) thuộc giai đoạn 2.
 - BR-37.6: Màn hình phiếu giao nhận dùng tốt trên điện thoại.
-- BR-37.7: Với hợp đồng chu kỳ Ngày, sau khi doanh nghiệp xác nhận nhận hàng, phiếu giao nhận hiển thị "Chờ doanh nghiệp thanh toán trước khi bàn giao" cho tới khi NCC ghi nhận đã thu (UC-22) (Q-24, G-24).
+- BR-37.7: Với hợp đồng chu kỳ Ngày, sau khi doanh nghiệp xác nhận nhận hàng, phiếu giao nhận hiển thị "Chờ doanh nghiệp thanh toán trước khi bàn giao" cho tới khi doanh nghiệp tạo phiếu thanh toán và NCC xác nhận đã thu (UC-22) (Q-24, G-24, Q-87).
 - BR-37.8: Danh sách phiếu giao nhận hôm nay gồm các đơn `CLOSED`, `DELIVERING` và `DELIVERED` chưa hoàn thành, để người giao hàng mở lại phiếu sau khi Xuất giao.
 - BR-37.9: Hằng ngày, hệ thống nhắc NCC và Admin doanh nghiệp các đơn còn `CLOSED`, `DELIVERING` hoặc `DELIVERED` sau ngày phục vụ (NFR-06). Hệ thống không tự hoàn thành đơn. Thao tác "Giao thất bại" thuộc giai đoạn 2, cùng hủy phục vụ đột xuất (Q-81).
 
@@ -1351,7 +1352,7 @@ Thông báo: người nhận của từng sự kiện theo bảng sự kiện th
 | **Luồng sự kiện thay thế (Alternative Flows)** | |
 | **NCC** | **Hệ thống** |
 | 3a.1 NCC chọn một phiếu `DELIVERED` đã quá 2 giờ kể từ giờ giao thực tế mà doanh nghiệp chưa xác nhận, và bấm "Đánh dấu hoàn thành". | 3a.2 Hệ thống chuyển đơn sang `COMPLETED` với số suất chấp nhận bằng số giao (BR-37.5), và thông báo cho Admin doanh nghiệp: "Đơn <loại bữa> <ngày phục vụ> đã được đánh dấu hoàn thành." Kết thúc use case. |
-| | 6a.1 Nếu hợp đồng dùng chu kỳ Ngày, sau khi doanh nghiệp xác nhận nhận hàng, phiếu giao nhận hiển thị "Chờ doanh nghiệp thanh toán trước khi bàn giao" cho tới khi NCC ghi nhận đã thu (BR-37.7, UC-22). Kết thúc use case. |
+| | 6a.1 Nếu hợp đồng dùng chu kỳ Ngày, sau khi doanh nghiệp xác nhận nhận hàng, phiếu giao nhận hiển thị "Chờ doanh nghiệp thanh toán trước khi bàn giao" cho tới khi doanh nghiệp tạo phiếu thanh toán và NCC xác nhận đã thu (BR-37.7, UC-22). Kết thúc use case. |
 | **Luồng sự kiện ngoại lệ (Exception Flows)** | |
 | | 3a.2.1 Nếu chưa đủ 2 giờ kể từ giờ giao thực tế. Hệ thống thông báo: "Chỉ được đánh dấu hoàn thành sau <giờ giao thực tế + 2 giờ>." và kết thúc use case. |
 | | 6.1 Nếu số giao lớn hơn số suất của đơn, hoặc nhỏ hơn mà chưa ghi lý do. Hệ thống thông báo: "Số giao không được lớn hơn số suất của đơn; giao thiếu thì ghi lý do." và quay lại bước 5. |
@@ -1403,7 +1404,7 @@ Thông báo: người nhận của từng sự kiện theo bảng sự kiện th
 | **Luồng sự kiện thay thế (Alternative Flows)** | |
 | **Admin doanh nghiệp** | **Hệ thống** |
 | 1a.1 Người giao hàng quên bấm Đã giao. Admin mở một đơn `DELIVERING` đã nhận hàng thực tế và bấm "Xác nhận nhận hàng". | 1a.2 Hệ thống ghi giờ giao thực tế bằng thời điểm hiện tại, đánh dấu "Giờ giao do doanh nghiệp ghi", lấy số giao bằng số suất của đơn (BR-38.2), hiển thị ô nhập số suất thực nhận và quay lại bước 3. |
-| | 5a.1 Nếu hợp đồng dùng chu kỳ Ngày, hệ thống tạo bảng kê của đơn (UC-22) và hiển thị số tiền cần thanh toán; người giao hàng bàn giao sau khi NCC ghi nhận đã thu. Kết thúc use case. |
+| | 5a.1 Nếu hợp đồng dùng chu kỳ Ngày, hệ thống tạo bảng kê của đơn (UC-22) và hiển thị số tiền cần thanh toán; người giao hàng bàn giao sau khi doanh nghiệp tạo phiếu thanh toán và NCC xác nhận đã thu. Kết thúc use case. |
 | **Luồng sự kiện ngoại lệ (Exception Flows)** | |
 | | 2.1 Nếu đơn không còn ở `DELIVERED` vì NCC đã đánh dấu hoàn thành. Hệ thống thông báo: "Đơn đã được nhà cung cấp đánh dấu hoàn thành; số suất đã giao được coi là số suất chấp nhận." và kết thúc use case. |
 | | 4.1 Nếu số suất thực nhận lớn hơn số giao. Hệ thống thông báo: "Số suất thực nhận không được lớn hơn số suất đã giao." và quay lại bước 3. |
@@ -1421,15 +1422,16 @@ Thông báo: người nhận của từng sự kiện theo bảng sự kiện th
 
 #### UC-22 Đối soát bảng kê và ghi nhận thanh toán
 
-> Module `payment`. Liên quan: UC-18, UC-21, UC-37, UC-38; Q-03, Q-24, Q-54, Q-70, Q-82; NFR-06, NFR-09, NFR-14.
+> Module `payment`. Liên quan: UC-18, UC-21, UC-37, UC-38; Q-03, Q-24, Q-54, Q-70, Q-82, Q-87, Q-88; NFR-06, NFR-09, NFR-14.
 
 **Quy trình đối soát và thanh toán**
 
-- B1: Khi kỳ thanh toán kết thúc (hoặc khi đơn hoàn thành, với chu kỳ Ngày), hệ thống tạo bảng kê gồm các đơn hoàn thành của kỳ, rồi gửi cho hai bên.
-- B2: Admin doanh nghiệp xem bảng kê, thanh toán ngoài hệ thống và đính kèm chứng từ (không bắt buộc).
-- B3: NCC ghi nhận đã thu: số tiền, ngày, phương thức, mã giao dịch. Một bảng kê có thể thu nhiều lần. Lần thu ghi nhầm thì NCC hủy lần thu kèm lý do.
-- B4: Hệ thống cập nhật trạng thái bảng kê; quá hạn mà chưa thu đủ thì nhắc doanh nghiệp.
-- B5: Hai bên xem sổ đối soát theo khoảng ngày.
+- B1: NCC khai các phương thức thanh toán nhận tiền: Tiền mặt, Chuyển khoản kèm ngân hàng, số tài khoản và chủ tài khoản.
+- B2: Khi kỳ thanh toán kết thúc (hoặc khi đơn hoàn thành, với chu kỳ Ngày), hệ thống tạo bảng kê gồm các đơn hoàn thành của kỳ, rồi gửi cho hai bên. Kỳ đã kết thúc mà chưa có bảng kê (vd tác vụ tự động lỗi) thì NCC lập bảng kê thủ công.
+- B3: Admin doanh nghiệp mở bảng kê, chọn một phương thức thanh toán của NCC và bấm "Thanh toán"; hệ thống tạo phiếu thanh toán chờ xác nhận. Doanh nghiệp trả tiền ngoài hệ thống theo thông tin trên phiếu.
+- B4: NCC nhận tiền và xác nhận phiếu với số tiền thực nhận, ngày nhận, phương thức thực tế, mã giao dịch. Một bảng kê trả được nhiều lần, mỗi lần một phiếu. Lần thu ghi nhầm thì NCC hủy lần thu kèm lý do.
+- B5: Hệ thống cập nhật trạng thái bảng kê; quá hạn mà chưa thu đủ thì nhắc doanh nghiệp.
+- B6: Hai bên xem sổ đối soát theo khoảng ngày.
 
 **Quy tắc nghiệp vụ**
 
@@ -1439,40 +1441,52 @@ Thông báo: người nhận của từng sự kiện theo bảng sự kiện th
 - BR-22.4: Bảng kê chỉ là bản tổng hợp, không cần doanh nghiệp xác nhận lại (Q-03), và đã tạo thì không bị sửa. Khoản điều chỉnh (Q-36) thuộc giai đoạn 2 (ADR-006).
 - BR-22.5: Hạn thanh toán bằng ngày cuối kỳ cộng số ngày theo hợp đồng. Chu kỳ Ngày thì trả khi nhận hàng (Q-24).
 - BR-22.6: Việc trả tiền diễn ra ngoài hệ thống; hệ thống chỉ tính tiền, đối soát và ghi nhận. Hóa đơn điện tử VAT nằm ngoài phạm vi giai đoạn 1.
-- BR-22.7: Một bảng kê thu được nhiều lần. Số tiền mỗi lần phải lớn hơn 0 và không vượt số còn phải thu (G-17). Thu đủ thì `PAID`, còn thiếu thì `PARTIALLY_PAID`.
+- BR-22.7: Một bảng kê trả được nhiều lần, mỗi lần một phần tiền; mỗi lần là một phiếu thanh toán (lần thu) phát sinh từ bảng kê và chỉ thuộc bảng kê đó. Hệ thống không ghi một khoản tiền chung rồi cấn trừ vào nhiều bảng kê (Q-87). Số tiền thực nhận khi NCC xác nhận phải lớn hơn 0 và không vượt số còn phải thu (G-17). Chỉ lần thu `RECORDED` tính vào số đã thu. Thu đủ thì `PAID`, còn thiếu thì `PARTIALLY_PAID`.
 - BR-22.8: Quá hạn mà chưa thu đủ thì bảng kê bị đánh dấu `OVERDUE` và hệ thống gửi email nhắc doanh nghiệp. Ngày hạn vẫn còn trong hạn, nên bảng kê được đánh dấu từ 00:00 ngày kế tiếp. `OVERDUE` là cờ riêng, đi kèm `UNPAID` hoặc `PARTIALLY_PAID`. Hệ thống nhắc vào ngày đầu quá hạn, sau đó cứ 7 ngày nhắc một lần cho tới khi thu đủ (Q-82).
 - BR-22.9: Kỳ không có đơn thì không tạo bảng kê (G-17). Tác vụ tạo bảng kê chạy lại không tạo trùng (NFR-06).
 - BR-22.10: Khi hợp đồng hết hạn hoặc chấm dứt, chu kỳ Tuần, Tháng, Quý tạo bảng kê cuối đúng lịch (00:00 ngày thứ hai sau ngày phục vụ cuối), gồm các đơn đã hoàn thành. Đơn hoàn thành sau thời điểm đó được gom vào một bảng kê bổ sung mang nhãn "Trễ", tạo khi đơn cuối cùng của hợp đồng hoàn thành; hạn thanh toán tính từ ngày tạo cộng số ngày theo hợp đồng. Nhãn "Trễ" không phải trạng thái thanh toán. Chu kỳ Ngày vẫn tạo bảng kê cho từng đơn (Q-70).
-- BR-22.11: Lần thu ghi nhầm không sửa trực tiếp. NCC hủy lần thu kèm lý do; lần thu được giữ lại với trạng thái `VOIDED` và không tính vào số đã thu. Hệ thống tính lại trạng thái bảng kê, thông báo cho Admin doanh nghiệp và ghi nhật ký (NFR-09, Q-82).
+- BR-22.11: Lần thu đã xác nhận (`RECORDED`) mà ghi nhầm thì không sửa trực tiếp. NCC hủy lần thu kèm lý do; lần thu được giữ lại với trạng thái `VOIDED` và không tính vào số đã thu. Hệ thống tính lại trạng thái bảng kê, thông báo cho Admin doanh nghiệp và ghi nhật ký (NFR-09, Q-82).
+- BR-22.12: NCC tự khai các phương thức thanh toán: Tiền mặt, hoặc Chuyển khoản kèm ngân hàng, số tài khoản và chủ tài khoản (bắt buộc với Chuyển khoản); được khai nhiều tài khoản. Phương thức không ghi trong hợp đồng, nên NCC thêm hoặc ngưng dùng một phương thức mà không phải lập lại hợp đồng, vd khi ngân hàng bị lỗi. Phương thức đã dùng cho lần thu thì không xóa được, chỉ ngưng dùng (`INACTIVE`), và không sửa được ngân hàng, số tài khoản, chủ tài khoản; muốn đổi tài khoản thì thêm phương thức mới và ngưng dùng phương thức cũ, để các lần thu cũ giữ đúng tài khoản đã nhận tiền (Q-87).
+- BR-22.13: Bảng kê hiển thị cho doanh nghiệp các phương thức thanh toán đang dùng (`ACTIVE`) của NCC; doanh nghiệp chọn một phương thức khi tạo phiếu. Khi xác nhận, NCC ghi phương thức thực tế đã nhận, được khác phương thức trên phiếu (vd doanh nghiệp trả tiền mặt vì ngân hàng bị lỗi) (Q-87).
+- BR-22.14: Phiếu thanh toán do Admin doanh nghiệp tạo từ bảng kê, ở trạng thái `PENDING`, có số tiền yêu cầu bằng số còn phải thu và một mã phiếu duy nhất; với Chuyển khoản, phiếu hiện ngân hàng, số tài khoản, chủ tài khoản và mã phiếu để ghi vào nội dung chuyển khoản. Mỗi bảng kê có tối đa một phiếu `PENDING`; bảng kê đã `PAID` thì không tạo phiếu. Phiếu giữ `PENDING`, không có thời hạn và không tự hủy, cho tới khi NCC xác nhận đã thu thì chuyển `RECORDED`; phiếu `PENDING` không tính vào số đã thu. Giai đoạn 1 xác nhận thủ công; mã VietQR và tự động xác nhận qua webhook thuộc giai đoạn 2 (Q-86, Q-87).
+- BR-22.15: NCC lập bảng kê thủ công cho một hợp đồng khi kỳ thanh toán đã kết thúc mà các đơn `COMPLETED` của kỳ chưa vào bảng kê nào, vd tác vụ tự động bị lỗi. Không lập được cho kỳ chưa kết thúc. Kỳ, các đơn được gom, tổng tiền và hạn thanh toán tính theo cùng quy tắc với bảng kê tự động (BR-22.1 đến BR-22.3, BR-22.5, BR-22.10); NCC chỉ chọn kỳ, không nhập hay sửa số liệu (BR-22.4). Mỗi kỳ chỉ có một bảng kê dù lập thủ công hay tự động: tác vụ tự động chạy sau đó bỏ qua kỳ đã có bảng kê (NFR-06). Việc lập thủ công được ghi nhật ký (NFR-09) (Q-88).
 
 **Đặc tả use case**
 
 | Use case: UC-22 Đối soát bảng kê và ghi nhận thanh toán | |
 |---|---|
-| **Mô tả:** | Chức năng "Đối soát bảng kê và ghi nhận thanh toán" tự động tổng hợp giá trị các đơn đã hoàn thành theo kỳ thanh toán của hợp đồng thành bảng kê, cho phép NCC ghi nhận các lần thu, và cho phép hai bên theo dõi, đối soát việc thanh toán. |
+| **Mô tả:** | Chức năng "Đối soát bảng kê và ghi nhận thanh toán" tự động tổng hợp giá trị các đơn đã hoàn thành theo kỳ thanh toán của hợp đồng thành bảng kê, cho phép doanh nghiệp tạo phiếu thanh toán, NCC xác nhận các lần thu, và cho phép hai bên theo dõi, đối soát việc thanh toán. |
 | **Actor:** | Bộ hẹn giờ («system»), NCC, Admin doanh nghiệp |
 | **Tiền điều kiện:** | Người dùng thao tác (NCC, Admin doanh nghiệp) đã đăng nhập (UC-03); các bước do Bộ hẹn giờ kích hoạt không cần đăng nhập. |
-| **Hậu điều kiện:** | Luồng chính: bảng kê được tạo ở `UNPAID` và gửi cho hai bên; lần thu được ghi nhận và bảng kê chuyển `PAID` hoặc `PARTIALLY_PAID`. Luồng 4a: chứng từ của doanh nghiệp được lưu và NCC nhận thông báo. Luồng 1d: bảng kê quá hạn được đánh dấu `OVERDUE` và doanh nghiệp nhận email nhắc. Luồng 5a: lần thu bị hủy ở `VOIDED` và trạng thái bảng kê được tính lại. |
+| **Hậu điều kiện:** | Luồng chính: bảng kê được tạo ở `UNPAID` và gửi cho hai bên; phiếu thanh toán được tạo ở `PENDING`, được NCC xác nhận chuyển `RECORDED`, và bảng kê chuyển `PAID` hoặc `PARTIALLY_PAID`. Luồng 1d: bảng kê quá hạn được đánh dấu `OVERDUE` và doanh nghiệp nhận email nhắc. Luồng 1e: bảng kê do NCC lập thủ công được tạo ở `UNPAID` và gửi cho hai bên. Luồng 4b: phương thức thanh toán của NCC được lưu. Luồng 9a: lần thu bị hủy ở `VOIDED` và trạng thái bảng kê được tính lại. |
 | **Luồng sự kiện chính (Basic flows)** | |
 | **Tác nhân** | **Hệ thống** |
 | 1. Bộ hẹn giờ kích hoạt tác vụ lập bảng kê (vd 00:00 ngày 02/11/2026). | 2. Hệ thống xác định các hợp đồng có kỳ thanh toán vừa kết thúc theo chu kỳ (BR-22.1) (vd hợp đồng giữa A và F chu kỳ Tháng, kỳ từ 12/10 đến 31/10). |
 | | 3. Hệ thống gom các đơn `COMPLETED` của kỳ, tính tổng tiền (vd 11.034.000đ), tính hạn thanh toán (vd 10/11/2026), tạo bảng kê `UNPAID`, rồi gửi email và thông báo cho hai bên. |
-| 4. Sau khi nhận tiền ngoài hệ thống, NCC mở bảng kê, bấm "Ghi nhận đã thu", nhập số tiền, ngày, phương thức và mã giao dịch. | 5. Hệ thống kiểm tra số tiền, lưu lần thu, tính lại số còn phải thu, chuyển bảng kê sang `PAID` nếu đã thu đủ (hoặc `PARTIALLY_PAID` nếu còn thiếu) và thông báo cho Admin doanh nghiệp. |
+| 4. Admin doanh nghiệp mở bảng kê. | 5. Hệ thống hiển thị chi tiết theo ngày phục vụ và gói: số suất, đơn giá, giá trị, tổng tiền, hạn thanh toán, đã thu, còn phải thu, các phiếu thanh toán và các phương thức thanh toán đang dùng của NCC (BR-22.13). |
+| 6. Admin doanh nghiệp chọn một phương thức thanh toán và bấm "Thanh toán". | 7. Hệ thống tạo phiếu thanh toán `PENDING` với số tiền yêu cầu bằng số còn phải thu (vd 11.034.000đ) và mã phiếu (BR-22.14), hiển thị thông tin trả tiền theo phương thức đã chọn, rồi thông báo cho NCC. |
+| 8. Sau khi nhận tiền ngoài hệ thống, NCC mở phiếu, bấm "Xác nhận đã thu", nhập số tiền thực nhận, ngày nhận, chọn phương thức thực tế và nhập mã giao dịch (không bắt buộc với Tiền mặt). | 9. Hệ thống kiểm tra số tiền, chuyển phiếu sang `RECORDED`, tính lại số còn phải thu, chuyển bảng kê sang `PAID` nếu đã thu đủ (hoặc `PARTIALLY_PAID` nếu còn thiếu) và thông báo cho Admin doanh nghiệp. |
 | **Luồng sự kiện thay thế (Alternative Flows)** | |
 | **Tác nhân** | **Hệ thống** |
 | 1a.1 Hợp đồng dùng chu kỳ Ngày: một đơn chuyển `COMPLETED`. | 1a.2 Hệ thống tạo ngay bảng kê cho đơn đó và tiếp tục bước 3. |
 | 1b.1 Bộ hẹn giờ kích hoạt lúc 00:00 ngày thứ hai sau ngày phục vụ cuối của một hợp đồng đã hết hạn hoặc chấm dứt (vd 00:00 ngày 02/04/2027 cho hợp đồng có ngày chấm dứt 31/03/2027). | 1b.2 Hệ thống tạo bảng kê cuối gồm các đơn `COMPLETED` của kỳ dở dang và tiếp tục bước 3. |
 | 1c.1 Đơn cuối cùng của hợp đồng đã kết thúc chuyển `COMPLETED` sau khi bảng kê cuối đã tạo (vd đơn 31/03 được đánh dấu hoàn thành ngày 03/04). | 1c.2 Hệ thống tạo bảng kê bổ sung mang nhãn "Trễ" gồm các đơn hoàn thành sau bảng kê cuối, hạn thanh toán tính từ ngày tạo, và tiếp tục bước 3. |
 | 1d.1 Bộ hẹn giờ kích hoạt tác vụ quét hạn thanh toán lúc 00:00 hằng ngày. | 1d.2 Hệ thống đánh dấu `OVERDUE` các bảng kê đã qua ngày hạn mà chưa thu đủ, gửi email nhắc Admin doanh nghiệp vào ngày đầu quá hạn và sau đó cứ 7 ngày một lần (BR-22.8). Kết thúc use case. |
-| 4a.1 Admin doanh nghiệp mở bảng kê. | 4a.2 Hệ thống hiển thị chi tiết theo ngày phục vụ và gói: số suất, đơn giá, giá trị, tổng tiền, hạn thanh toán, đã thu, còn phải thu. |
-| 4a.3 Admin chuyển khoản ngoài hệ thống, đính kèm ảnh chứng từ (tùy chọn) và bấm "Báo đã thanh toán". | 4a.4 Hệ thống lưu chứng từ và thông báo cho NCC kiểm tra và ghi nhận đã thu. Kết thúc use case. |
-| 4b.1 Admin doanh nghiệp hoặc NCC mở "Sổ đối soát" và chọn khoảng ngày. | 4b.2 Hệ thống hiển thị số đặt, số giao, số chấp nhận, đơn giá, giá trị, đã thu, còn nợ theo từng ngày. Kết thúc use case. |
-| 5a.1 NCC phát hiện một lần thu ghi nhầm, chọn lần thu đó, bấm "Hủy lần thu" và nhập lý do. | 5a.2 Hệ thống chuyển lần thu sang `VOIDED`, tính lại số còn phải thu và trạng thái bảng kê (BR-22.11), thông báo cho Admin doanh nghiệp và hiển thị: "Đã hủy lần thu <số tiền> ngày <ngày thu>." Kết thúc use case. |
+| 1e.1 NCC mở hợp đồng và chọn "Lập bảng kê". | 1e.2 Hệ thống liệt kê các kỳ thanh toán đã kết thúc có đơn `COMPLETED` chưa vào bảng kê nào (BR-22.15). |
+| 1e.3 NCC chọn một kỳ và bấm "Lập bảng kê". | 1e.4 Hệ thống lập bảng kê cho kỳ đó theo cùng quy tắc với bảng kê tự động, ghi nhật ký và tiếp tục bước 3. |
+| 4a.1 Admin doanh nghiệp hoặc NCC mở "Sổ đối soát" và chọn khoảng ngày. | 4a.2 Hệ thống hiển thị số đặt, số giao, số chấp nhận, đơn giá, giá trị, đã thu, còn nợ theo từng ngày. Kết thúc use case. |
+| 4b.1 NCC chọn "Phương thức thanh toán", thêm phương thức (Tiền mặt, hoặc Chuyển khoản kèm ngân hàng, số tài khoản, chủ tài khoản), sửa hoặc ngưng dùng một phương thức, rồi bấm "Lưu". | 4b.2 Hệ thống kiểm tra dữ liệu, lưu phương thức (BR-22.12) và hiển thị: "Đã lưu phương thức thanh toán." Kết thúc use case. |
+| 9a.1 NCC phát hiện một lần thu đã xác nhận bị ghi nhầm, chọn lần thu đó, bấm "Hủy lần thu" và nhập lý do. | 9a.2 Hệ thống chuyển lần thu sang `VOIDED`, tính lại số còn phải thu và trạng thái bảng kê (BR-22.11), thông báo cho Admin doanh nghiệp và hiển thị: "Đã hủy lần thu <số tiền> ngày <ngày thu>." Kết thúc use case. |
 | **Luồng sự kiện ngoại lệ (Exception Flows)** | |
 | | 3.1 Nếu kỳ không có đơn hoàn thành. Hệ thống không tạo bảng kê cho hợp đồng đó và quay lại bước 3 với hợp đồng kế tiếp; hết hợp đồng thì kết thúc use case. |
-| | 4a.4.1 Nếu file chứng từ sai loại hoặc quá dung lượng. Hệ thống thông báo: "Chỉ chấp nhận file PDF, JPG, PNG, tối đa 5 MB." và quay lại bước 4a.3. |
-| | 5.1 Nếu số tiền không lớn hơn 0 hoặc vượt số còn phải thu. Hệ thống thông báo: "Số tiền ghi nhận không hợp lệ. Số còn phải thu là <số tiền còn phải thu>." và quay lại bước 4. |
-| | 5a.2.1 Nếu chưa nhập lý do. Hệ thống thông báo: "Vui lòng nhập lý do hủy lần thu." và quay lại bước 5a.1. |
+| | 1e.2.1 Nếu không có kỳ nào cần lập bảng kê. Hệ thống thông báo: "Không có kỳ thanh toán nào cần lập bảng kê." và kết thúc use case. |
+| | 1e.4.1 Nếu kỳ đã có bảng kê trong lúc NCC thao tác (vd tác vụ tự động vừa chạy). Hệ thống thông báo: "Kỳ thanh toán này đã có bảng kê." và kết thúc use case. |
+| | 4b.2.1 Nếu phương thức Chuyển khoản thiếu ngân hàng, số tài khoản hoặc chủ tài khoản. Hệ thống thông báo: "Vui lòng nhập ngân hàng, số tài khoản và chủ tài khoản." và quay lại bước 4b.1. |
+| | 5.1 Nếu NCC chưa có phương thức thanh toán đang dùng. Hệ thống không hiển thị nút "Thanh toán", thông báo: "Nhà cung cấp chưa khai phương thức thanh toán." và kết thúc use case. |
+| | 7.1 Nếu bảng kê đang có phiếu `PENDING`. Hệ thống thông báo: "Bảng kê đang có phiếu thanh toán chờ nhà cung cấp xác nhận." và kết thúc use case. |
+| | 7.2 Nếu bảng kê đã `PAID`. Hệ thống thông báo: "Bảng kê đã được thanh toán đủ." và kết thúc use case. |
+| | 9.1 Nếu số tiền không lớn hơn 0 hoặc vượt số còn phải thu. Hệ thống thông báo: "Số tiền ghi nhận không hợp lệ. Số còn phải thu là <số tiền còn phải thu>." và quay lại bước 8. |
+| | 9a.2.1 Nếu chưa nhập lý do. Hệ thống thông báo: "Vui lòng nhập lý do hủy lần thu." và quay lại bước 9a.1. |
 
 **Các trạng thái** (bảng kê)
 
@@ -1485,11 +1499,12 @@ Thông báo: người nhận của từng sự kiện theo bảng sự kiện th
 
 Nhãn "Trễ" của bảng kê bổ sung (Q-70) không phải trạng thái; bảng kê bổ sung đi qua các trạng thái trên như mọi bảng kê.
 
-**Các trạng thái** (lần thu, Q-82)
+**Các trạng thái** (lần thu, Q-82, Q-87)
 
 | Trạng thái | Ý nghĩa |
 |---|---|
-| `RECORDED` | Đã ghi nhận, tính vào số đã thu |
+| `PENDING` | Phiếu thanh toán doanh nghiệp đã tạo, chờ NCC xác nhận; không tính vào số đã thu |
+| `RECORDED` | NCC đã xác nhận đã thu, tính vào số đã thu |
 | `VOIDED` | NCC đã hủy vì ghi nhầm, kèm lý do; không tính vào số đã thu |
 
 ### 3.8. Kết thúc hợp đồng

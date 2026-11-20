@@ -148,7 +148,7 @@ Những chỗ tài liệu VP không nói rõ hoặc dự án phải chọn. Khô
 2. Các trang VP đã đọc không nêu nét vẽ phân biệt quan hệ identifying và non-identifying, cũng không nêu nơi đặt mandatory hay optional trong VP. Cần tra trong Specification của relationship khi vẽ thử.
 3. Khóa chính thay thế (ER-21) đặt tên gì (`id`?) và kiểu gì? Nguồn dự án chưa nêu.
 4. Cách viết tên bảng và tên cột: giữ đúng tên glossary dạng PascalCase như `design/database/erd.md` đang dùng (`Supplier`), hay chuyển snake_case? Glossary đang dùng cả `selection_quantity` lẫn `deliveredAt`. E8 có các mẫu đặt tên (Primary Key Pattern, Foreign Key Pattern, Many To Many Join Table) cần đặt theo quy ước được chọn.
-5. Cột trạng thái dùng kiểu ENUM của MySQL hay varchar? Phụ thuộc ADR-004.
+5. Cột trạng thái dùng kiểu ENUM hay varchar? ADR-004 đã chọn PostgreSQL (19/11/2026). Đề xuất, chờ duyệt: giữ `varchar(30)` (JPA ánh xạ thẳng bằng `@Enumerated(STRING)`, thêm giá trị không cần đổi kiểu), kèm ràng buộc CHECK liệt kê giá trị khi viết ràng buộc theo EK-05.
 6. Cột tenant (ER-30): đặt ở mọi bảng nghiệp vụ hay chỉ ở bảng gốc của doanh nghiệp và NCC? Bảng có dữ liệu của cả hai bên (ví dụ `Invitation`, `Contract`) gắn tenant nào? ADR-004 đang ở trạng thái Đề xuất.
 7. Có dùng chức năng đồng bộ Class Diagram và ERD của VP (ER-32) không, hay vẽ hai sơ đồ độc lập rồi đối chiếu bằng EK-08?
 8. Ràng buộc "lời mời đang chờ theo (doanh nghiệp, NCC)" (NFR-07) chỉ áp dụng cho lời mời ở trạng thái chờ. Cách làm (cột sinh ra như lượt đặt, hay cách khác) cần chốt khi thiết kế bảng.

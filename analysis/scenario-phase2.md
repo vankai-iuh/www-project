@@ -7,6 +7,7 @@
 > **Đã bỏ hẳn 13/11/2026**: một email có tài khoản ở nhiều tổ chức (Q-45) và đổi email (Q-72) không thuộc giai đoạn 2. Ở mọi giai đoạn, một email chỉ có một tài khoản trên toàn nền tảng và không đổi được (xem `scenario.md` GĐ1).
 > **Bổ sung 13/11/2026 (Q-42, Q-74)**: danh mục nguyên liệu và định lượng của món chuyển khỏi giai đoạn 1 (mục GĐ2 dưới đây, chép từ `scenario.md`). Số lượng chọn dùng chung cho mọi nhóm món (Q-74), nên đặt hộ, phiếu tổng hợp, đơn bổ sung, danh sách phát suất và thống kê món phải ghi cả món phụ đã chọn; xem các ghi chú "Theo Q-74" ở GĐ9, GĐ10, GĐ11, GĐ15.
 > **Bổ sung 15/11/2026**: các mục của bản rà soát điểm mù không cần cho giai đoạn 1 được ghi ở mục cuối "Các mục rà soát điểm mù chuyển giai đoạn 2". Phần giai đoạn 1 của các mục này nằm ở Q-76 đến Q-82 trong `scenario.md`.
+> **Bổ sung 19/11/2026 (Q-86)**: thanh toán bằng mã VietQR và tự động ghi nhận qua webhook của dịch vụ báo biến động số dư, ở GĐ12. Không chép từ `scenario.md`.
 
 ## GĐ1. Tham gia nền tảng
 
@@ -315,6 +316,21 @@ Bảng kê tháng 10/2026 khi có đơn bổ sung và khiếu nại:
 
 ¹ Gồm 47 suất của đơn thường và 5 suất của đơn bổ sung.
 ² Sau khiếu nại ngày 28/10 (GĐ11): giảm từ 11 xuống 9 suất, F đã đồng ý.
+
+**Thanh toán bằng mã VietQR và tự động ghi nhận** (Q-86, bổ sung 19/11/2026). Giai đoạn 1 đã có phương thức thanh toán do NCC khai và phiếu thanh toán (Q-87, BR-22.12 đến BR-22.14): Admin doanh nghiệp mở bảng kê, chọn phương thức, bấm "Thanh toán", hệ thống tạo phiếu ở `PENDING` (số tiền yêu cầu bằng số còn phải thu, mã phiếu); NCC xác nhận thủ công thì phiếu chuyển `RECORDED`. Giai đoạn 2 bổ sung cho phiếu Chuyển khoản:
+
+- **Mã VietQR**: phiếu Chuyển khoản hiện mã VietQR gồm tài khoản của phương thức, số tiền yêu cầu và nội dung chuyển khoản chứa mã phiếu. Số tiền lấy từ bảng kê nên doanh nghiệp không chuyển thừa; doanh nghiệp không cần đính kèm chứng từ. Tiền chuyển thẳng vào tài khoản ngân hàng của NCC, không qua ví hay cổng thanh toán trung gian; đây không phải "thanh toán trực tuyến qua cổng thanh toán" ở danh sách ngoài phạm vi.
+- **Kết nối**: NCC kết nối từng tài khoản ngân hàng (phương thức Chuyển khoản) với một dịch vụ báo biến động số dư (vd SePay, Casso, PayOS) và khai khóa kết nối trên nền tảng. Mỗi tài khoản có kết nối riêng, khóa bí mật được mã hóa khi lưu.
+- **Tự động xác nhận**: khi có tiền vào, dịch vụ gửi webhook. Hệ thống kiểm tra chữ ký, lưu giao dịch, tìm phiếu theo mã phiếu rồi chuyển phiếu sang `RECORDED` với số tiền thực nhận, mã giao dịch ngân hàng và nguồn "Tự động". Bảng kê chuyển `PAID` hoặc `PARTIALLY_PAID` theo BR-22.7, hai bên nhận thông báo. Phiếu vẫn giữ `PENDING` cho tới khi webhook tới hoặc NCC xác nhận thủ công như giai đoạn 1 (nguồn "Thủ công").
+- **Chỉ ghi nhận số tiền thực nhận**: NCC tự đối soát (phục vụ kế toán) và xử lý chênh lệch trực tiếp với doanh nghiệp, ngoài hệ thống. Số tiền thực nhận nhỏ hơn số còn phải thu thì bảng kê chuyển `PARTIALLY_PAID` và doanh nghiệp tạo phiếu mới cho số còn lại. Số tiền bằng hoặc lớn hơn thì bảng kê chuyển `PAID`; lần thu ghi đúng số tiền thực nhận, kể cả phần vượt. Quy tắc này chỉ áp dụng cho xác nhận tự động; xác nhận thủ công vẫn không được vượt số còn phải thu (BR-22.7).
+- **Hướng thanh toán** giữ như giai đoạn 1: mỗi giao dịch ngân hàng ghi vào đúng phiếu của một bảng kê; không phân bổ một giao dịch cho nhiều bảng kê, không cấn trừ phần dư vào bảng kê sau.
+- **Không ghi trùng**: mỗi giao dịch ngân hàng chỉ ghi nhận cho tối đa một phiếu, nên webhook gửi lặp lại, hoặc tới sau khi NCC đã xác nhận thủ công cùng mã giao dịch, không ghi nhận thêm (NFR-06).
+- **Giao dịch chưa khớp** (nội dung không có mã phiếu, mã không tồn tại) được giữ ở danh sách "Giao dịch chưa khớp" để NCC xem và gán vào một bảng kê; khi gán, hệ thống ghi nhận vào phiếu `PENDING` của bảng kê nếu có, không có thì tạo lần thu mới ở `RECORDED`.
+
+Cần chốt khi mở giai đoạn 2:
+
+- Lần thu tự động có được hủy (`VOIDED`) như lần thu thủ công (BR-22.11) không.
+- Thay đổi mô hình dự kiến: `Payment` thêm nguồn (`WEBHOOK`, `MANUAL`) và mã giao dịch ngân hàng duy nhất (`code`, `requestedAmount`, trạng thái `PENDING` và `PaymentMethod` đã có từ giai đoạn 1, Q-87). Lớp mới `PaymentIntegration` (kết nối dịch vụ báo số dư, mỗi `PaymentMethod` chuyển khoản tối đa một) và `BankTransaction` (giao dịch thô từ webhook, thuộc `PaymentIntegration`, nối tối đa một `Payment`).
 
 ## GĐ13. Hỗ trợ & xử lý vi phạm
 

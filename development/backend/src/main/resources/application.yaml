@@ -1,0 +1,38 @@
+spring:
+  application:
+    name: e-catering-platform-api
+  profiles:
+    default: local
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    locations: classpath:db/migration
+  task:
+    scheduling:
+      pool:
+        size: 2
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 11MB # hai file 5 MB của UC-02 và các trường chữ
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+
+app:
+  jwt:
+    access-token-minutes: 15
+    refresh-idle-minutes: 30
+    refresh-max-hours: 12
+    cookie-secure: false

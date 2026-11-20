@@ -3,6 +3,334 @@
 > Mỗi lần thay đổi tài liệu hoặc code thì thêm **một mục ở đầu file**. File này là "ảnh chụp" tiến độ theo thời gian; trạng thái hiện tại xem `docs/STATUS.md`.
 > Mẫu: `## YYYY-MM-DD HH:MM — <người> — <tóm tắt>` · Nội dung · Mã liên quan · File · Tiến độ.
 
+## 2026-11-20, Mai Văn Khai và Claude: handoff, ADR-008
+
+- Nội dung: handoff cuối phiên 19/11 đến 20/11 (bản tham khảo tới hết đợt 2, quy trình agent); ADR-008 ghi quyết định phát triển bằng agent qua `/orchestrate`; `STATUS.md` cập nhật giai đoạn, bước tiếp theo.
+- File: `docs/handoff/2026-11-20-mai-van-khai-orchestrate-dot-2.md` (mới), `docs/decisions/008-quy-trinh-phat-trien-voi-agent.md` (mới), `docs/STATUS.md`, `docs/progress.md`
+
+## 2026-11-20, Mai Văn Khai và Claude: UC-11 Quản lý hồ sơ công khai nhà cung cấp (`/orchestrate`)
+
+- Nội dung: Orchestrator viết thiết kế giao diện `design/ui/UC-11-ho-so-nha-cung-cap.md` (Mai Văn Khai xác nhận 20/11, chốt sáu mục), chốt hợp đồng API, bổ sung mô hình (`Supplier` sáu thuộc tính, quan hệ "serves" với `MealType`, lớp `SupplierMenuPhoto`). backend-developer: 10 endpoint dưới `/api/supplier` (hồ sơ, ảnh đại diện, ảnh thực đơn mẫu, giấy an toàn thực phẩm, gửi xác minh lại), V8, `missingProfileFields()` dùng lại cho UC-12, khóa dòng `supplier` khi ghi, `/api/supplier/**` cho `SUPPLIER_ADMIN`. frontend-developer (làm lại một lần do lỗi mạng): trang hồ sơ, trang pháp lý, trang tổng quan nhà cung cấp, `SupplierProfileView` cho UC-12, chuyển phần dùng chung sang `src/components`, `src/lib`. Orchestrator thêm `ensureMealType` cho E2E vì danh mục loại bữa trống. QA và Security bị dừng giữa chừng do giới hạn sử dụng rồi làm tiếp. Kiểm tra lần 1: QA REJECTED (xem trước thiếu tên pháp lý, mã số thuế, ngày xác minh; tiêu đề nhóm đè mép thẻ), Security PASS; Orchestrator bỏ một lỗi QA báo sai (file mồ côi khi rollback). Vòng sửa 1: hai lỗi trên, nút ở đầu trang, câu 6.1 chỉ khi trống, giới hạn danh sách id, trùng mã số thuế khi gửi lại trả 400. Lần kiểm 2: QA APPROVED. Đồng bộ `domain_model.py`, `schema.sql`, ERD, `design/api.md`. Viết lại hướng dẫn tự code UC-11 (14 bước). Xong đợt 2 của sitemap.
+- Kết quả: backend 89/89; tsc, lint, build đạt; Vitest 59/59; Playwright 51 đạt, 1 bỏ qua có chủ đích; ảnh chụp 1280 và 375 đã xem.
+- Còn mở: câu lỗi chung chỉ hiện cuối trang; ảnh công khai cho UC-12 (thêm `Content-Security-Policy: sandbox`); xem PDF trên trình duyệt có giao diện mới thử tay.
+- Mã: UC-11, BR-11.1 đến BR-11.11, Q-01, Q-26, Q-63, Q-65, Q-76
+- File: `development/backend/` (V8, `controller/supplier`, `service/supplier`, `dto/supplier`, `ResubmitVerificationRequest`, entity và repository supplier, `SupplierVerificationService`, `FileStorage`, `SecurityConfig`, `GlobalExceptionHandler`, mẫu email, `SupplierProfileTests`, `SupplierResubmitTaxCodeRaceTests`), `development/frontend/` (`features/supplier/**`, `app/routes/supplier/**`, `src/components/{text-input,province-ward-fields,file-picker}.tsx`, `src/components/ui/checkbox.tsx`, `src/lib/{open-file,validation}.ts`, `src/lib/api/{locations,meal-types}.ts`, các file account và menu đã chuyển phần dùng chung, `router.tsx`, `schema.d.ts`, `e2e/{supplier-profile.spec.ts,supplier-helpers.ts,responsive.spec.ts}`), `design/ui/{UC-11-ho-so-nha-cung-cap.md,README.md,sitemap-va-phan-quyen.md}`, `design/tools/domain_model.py`, `design/database/{schema.sql,erd-*}`, `design/api.md`, `analysis/use-cases.md`, `docs/dev-guides/uc-11-ho-so-nha-cung-cap.md`, `development/README.md`, `docs/STATUS.md`, `docs/progress.md`
+
+## 2026-11-20, Mai Văn Khai và Claude: UC-06 Xác minh tài khoản nhà cung cấp (`/orchestrate`)
+
+- Nội dung: Orchestrator viết thiết kế giao diện `design/ui/UC-06-xac-minh-nha-cung-cap.md` (Mai Văn Khai xác nhận 20/11, chốt năm mục), chốt hợp đồng API. backend-developer làm trước trong lúc chờ xác nhận: 7 endpoint dưới `/api/admin` (danh sách chờ, chi tiết, hai API tải file, xác minh, từ chối, trang tổng quan), V7 (sửa cột người xử lý mà UC-02 ghi nhầm người đăng ký, thêm `version`, `supplier.verified_at`), `@Version` theo NFR-14, email cho nhà cung cấp, `FileStorage.download`. Orchestrator sinh kiểu API rồi giao frontend-developer: trang danh sách, trang chi tiết, hộp xác nhận, hộp từ chối, mở file qua blob, trang tổng quan dùng dữ liệu thật. Kiểm tra lần 1: QA REJECTED (thiếu test responsive trang chi tiết, thiếu test chắc chắn đi qua `@Version`), Security PASS kèm rủi ro mở file cùng origin. Vòng sửa 1: hai test trên (tạm bỏ `@Version` thì ba test đỏ), email không dư dấu chấm, id sai kiểu trên đường dẫn, hộp thoại giữ khi lỗi, `openFile` chỉ mở PDF, PNG, JPG. Lần kiểm 2: QA APPROVED; vòng sửa 2 đóng hộp thoại sau 409. Orchestrator sửa ba kịch bản E2E viết sai (thanh tab dựa vào dữ liệu minh họa, "Xem file" trên Chromium ẩn, cuộn tới hai nút ở cỡ điện thoại). Đồng bộ `domain_model.py`, `schema.sql`, ERD, `design/api.md`, NFR-14 chuyển "Đang áp dụng", `admin-dashboard.md`. Viết lại hướng dẫn tự code UC-06 (12 bước).
+- Kết quả: backend 69/69; tsc, lint, build đạt; Vitest 40/40; Playwright 41 đạt, 1 bỏ qua có chủ đích; ảnh chụp 1280 và 375 đã xem.
+- Còn mở: xem file của các lần gửi cũ, tiêu đề tab xem file; thông báo trong hệ thống (chỉ có email); giới hạn tần suất API công khai (từ UC-02).
+- Mã: UC-06, BR-06.1 đến BR-06.5, Q-65, Q-85, NFR-09, NFR-14
+- File: `development/backend/` (V7, controller, service, DTO, entity, repository, `FileStorage`, `GlobalExceptionHandler`, mẫu email, `SupplierVerificationTests`, `SupplierVerificationConcurrencyTests`, `SupplierRegistrationTests`), `development/frontend/` (`supplier-verification.ts` và test, `admin-dashboard.ts`, `reject-dialog.tsx`, `verification-detail-view.tsx` và test, `verification-queue.tsx`, `admin-dashboard.test.tsx`, `textarea.tsx`, `routes/admin/*`, `router.tsx`, `schema.d.ts`, `e2e/{supplier-helpers.ts,verify-supplier.spec.ts,register-supplier.spec.ts,responsive.spec.ts,navigation.spec.ts}`), `design/ui/{UC-06-xac-minh-nha-cung-cap.md,README.md,sitemap-va-phan-quyen.md,admin-dashboard.md}`, `design/tools/domain_model.py`, `design/database/{schema.sql,erd-*}`, `design/api.md`, `analysis/nfr.md`, `analysis/use-cases.md`, `docs/dev-guides/uc-06-xac-minh-nha-cung-cap.md`, `development/README.md`, `docs/STATUS.md`, `docs/progress.md`
+
+## 2026-11-20, Mai Văn Khai và Claude: UC-02 Đăng ký tài khoản nhà cung cấp (`/orchestrate`)
+
+- Nội dung: lần chạy đầu của quy trình agent. Orchestrator (phiên chính) viết thiết kế giao diện `design/ui/UC-02-dang-ky-nha-cung-cap.md` (Mai Văn Khai xác nhận 20/11, chốt nhóm giấy an toàn thực phẩm), chốt hợp đồng API, giao song song backend-developer (multipart, lưu file 0.8 tối thiểu, kích hoạt tạo nhà cung cấp `PENDING_VERIFICATION`, bếp B01, 8 nhóm món, lần gửi xác minh `SUBMITTED`, email báo quản trị, migration V6) và frontend-developer (trang `/register/supplier`, tách phần chung với UC-01). Kiểm tra lần 1: QA REJECTED (thiếu kịch bản E2E dù agent báo đã viết; lỗi chuyển kiểu trả câu tiếng Anh), Security PASS kèm rủi ro. Vòng sửa 1: hai lỗi trên, nút "Bỏ", dung lượng KB, câu 4.1 hiện một lần, làm sạch tên file, mật khẩu quá 72 byte gây lỗi 500 (cả UC-01), chỉ mục mã nhóm món, thêm test. Vòng sửa 2: ô chọn file hiện chữ tiếng Anh (ảnh chụp phát hiện). Orchestrator sửa kịch bản E2E chọn Phường/Xã bằng bàn phím (`e2e/address.ts`) vì ở cỡ điện thoại nút cuộn của Select chặn cú bấm. Orchestrator dừng một lệnh nền bị treo của backend-developer trước khi nó chèn dòng gỡ lỗi vào test, gỡ V6 cũ trên cơ sở dữ liệu local. Đồng bộ `domain_model.py`, `schema.sql`, ảnh ERD, `design/api.md`. Viết lại hướng dẫn tự code UC-02 (12 bước) và ghi chú 0.8.
+- Kết quả: backend 53/53; tsc, lint, build đạt; Vitest 28/28; Playwright 33 đạt, 1 bỏ qua có chủ đích; ảnh chụp 1280 và 375 đã xem.
+- Còn mở: giới hạn tần suất API đăng ký công khai và thời gian chờ gửi lại link (chờ Mai Văn Khai quyết); nút "Chọn file" chữ hơi xám, nút "Bỏ" xuống dòng ở 375 px.
+- Mã: UC-02, BR-02.1 đến BR-02.11, BR-25.6, Q-89, Q-90
+- File: `development/backend/` (V6, `file/`, `config/StorageProperties`, entity, repository, DTO, `RegistrationService`, `RegistrationController`, `GlobalExceptionHandler`, mẫu email, `SupplierRegistrationTests`, `RegistrationTests`), `development/frontend/` (`registration-schema.ts`, `registration-fields.tsx`, `supplier-registration-form.tsx` và test, `registration-card.tsx`, `register-supplier-page.tsx`, `register-company-page.tsx`, `company-registration-form.tsx`, `registration.ts`, `router.tsx`, `schema.d.ts`, `e2e/{register-supplier.spec.ts,address.ts,register-company.spec.ts,responsive.spec.ts}`), `design/ui/{UC-02-dang-ky-nha-cung-cap.md,README.md,sitemap-va-phan-quyen.md}`, `design/tools/domain_model.py`, `design/database/{schema.sql,erd-*}`, `design/api.md`, `docs/dev-guides/{uc-02-dang-ky-nha-cung-cap.md,0-8-luu-file.md}`, `development/README.md`, `analysis/use-cases.md`, `.claude/agents/*` (graphify chạy ở thư mục gốc), `docs/STATUS.md`, `docs/progress.md`
+
+## 2026-11-19, Mai Văn Khai và Claude: cập nhật trạng thái sau mỗi tính năng
+
+- Nội dung: `/orchestrate` thêm mục 0: Orchestrator là nơi duy nhất ghi `docs/STATUS.md` (bắt đầu UC, từng mốc phát triển, gộp, kiểm tra, sửa, bị chặn, nghiệm thu) và `docs/progress.md`; hai agent lập trình mở đầu báo cáo bằng dòng "Trạng thái". `STATUS.md` cập nhật theo thực tế: Thiết kế và Develop "Đang làm", thêm dòng bản tham khảo `development/`.
+- File: `.claude/skills/orchestrate/SKILL.md`, `.claude/agents/{backend-developer,frontend-developer}.md`, `docs/STATUS.md`, `docs/progress.md`
+
+## 2026-11-19, Mai Văn Khai và Claude: model và effort cho bốn agent
+
+- Nội dung: thêm `model`, `effort` vào frontmatter: backend-developer opus, high; frontend-developer sonnet, medium; qa-reviewer opus, high; security-reviewer opus, xhigh. Sửa `qa-reviewer.md` có dòng trống trước `---` làm frontmatter không được đọc. Xóa `database-reviewer.md` (file rỗng, ngoài năm vai trò).
+- File: `.claude/agents/{backend-developer,frontend-developer,qa-reviewer,security-reviewer}.md`, `.claude/agents/database-reviewer.md` (xóa), `docs/progress.md`
+
+## 2026-11-19, Mai Văn Khai và Claude: hướng dẫn tự code từng bước sau mỗi UC
+
+- Nội dung: theo yêu cầu có tài liệu để tự code lại, hai agent lập trình thêm "Nhật ký từng bước" vào báo cáo (Mục đích, File, Làm, Vì sao, Kiểm tra); Orchestrator khi nghiệm thu viết lại mục 5 và mục 6 của `docs/dev-guides/uc-xx-*.md` theo mã đã dựng, tự kiểm mỗi file thay đổi có trong một bước. Khung bước ghi ở `docs/dev-guides/README.md` mục 5.
+- File: `.claude/agents/{backend-developer,frontend-developer}.md`, `.claude/skills/orchestrate/SKILL.md`, `docs/dev-guides/README.md`, `docs/progress.md`
+
+## 2026-11-19, Mai Văn Khai và Claude: năm vai trò phát triển bằng agent
+
+- Nội dung: để đẩy nhanh phát triển, thêm bốn agent trong `.claude/agents/`: `backend-developer`, `frontend-developer` (viết mã, chạy test của phần mình, không commit, không chạy E2E), `qa-reviewer` (bản của Mai Văn Khai, thêm mục ngữ cảnh dự án; người duy nhất chạy test khi kiểm tra), `security-reviewer` (chỉ đọc: xác thực, phân quyền, tách dữ liệu tổ chức, IDOR, lộ dữ liệu). Vai trò Orchestrator là skill `/orchestrate UC-xx` chạy ở phiên chính, vì subagent không gọi được subagent khác: chuẩn bị và chốt hợp đồng API, giao backend và frontend song song, gộp và sinh kiểu API, giao QA và Security song song, tối đa hai vòng sửa, nghiệm thu theo `quy-tac-phat-trien.md` mục 4.
+- File: `.claude/agents/{backend-developer,frontend-developer,qa-reviewer,security-reviewer}.md`, `.claude/skills/orchestrate/SKILL.md` (mới), `CLAUDE.md`, `docs/progress.md`
+
+## 2026-11-19, Claude: cập nhật thiết kế giao diện sau đợt 0 và đợt 1
+
+- Nội dung: `admin-dashboard.md` trỏ menu quản trị sang khung điều hướng chung, bỏ ghi chú "chốt khi làm đợt 0"; `UC-03-dang-nhap.md` thêm liên kết "Đăng ký" vào bố cục, ghi kịch bản E2E đăng nhập của Admin doanh nghiệp qua UC-01.
+- File: `design/ui/admin-dashboard.md`, `design/ui/UC-03-dang-nhap.md`, `docs/progress.md`
+
+## 2026-11-19, Mai Văn Khai và Claude: giao diện UC-01 (đợt 1)
+
+- Nội dung: theo `design/ui/UC-01-dang-ky-doanh-nghiep.md` đã xác nhận: trang chọn loại đăng ký, biểu mẫu đăng ký doanh nghiệp (hai nhóm, hai cột trên máy tính; chọn Tỉnh/Thành phố rồi Phường/Xã từ danh mục V5; zod chuẩn hóa mã số thuế, số điện thoại như backend; câu lỗi trùng backend), trang kích hoạt, liên kết "Đăng ký" ở trang đăng nhập, câu "Kích hoạt tài khoản thành công." ở trang đăng nhập. `ApiError` giữ `errors`, `registrationId`; `PublicShell` dùng chung cho trang công khai. Ảnh chụp phát hiện câu mật khẩu trống lệch backend, đã sửa. Kiểm tra: tsc, lint, Vitest 19/19, build, Playwright 25 đạt (thêm `e2e/register-company.spec.ts`, `e2e/db.ts` đọc link từ `notification_outbox`).
+- Mã: UC-01, BR-01.1, BR-01.2, BR-01.11, Q-89, Q-90
+- File: `development/frontend/src/` (lib/api/client.ts, lib/api/schema.d.ts, features/account/api/registration.ts, features/account/components/company-registration-form.tsx và test, app/routes/public/{public-shell,login-page,register-page,register-company-page,activate-page}.tsx, app/router.tsx), `development/frontend/e2e/{db.ts,register-company.spec.ts,responsive.spec.ts}`, `development/README.md`, `docs/dev-guides/uc-01-dang-ky-doanh-nghiep.md`, `analysis/use-cases.md`, `design/ui/sitemap-va-phan-quyen.md`, `design/ui/README.md`, `docs/progress.md`
+
+## 2026-11-19, Mai Văn Khai và Claude: khung điều hướng bốn vai trò (đợt 0)
+
+- Nội dung: `design/ui/khung-dieu-huong.md` (mới): menu theo vai trò chính với biểu tượng Phosphor, hàng tab trên máy tính, thanh tab dưới cùng kiểu iOS trên điện thoại (tối đa 5 ô, mục dư vào trang "Thêm"), nhãn ngắn cho thanh tab, trang giữ chỗ cho mọi đường dẫn. Mã: `navigation.ts` (menu bốn vai trò, `splitTabs`), `primaryRole` (Admin doanh nghiệp chỉ thấy menu Admin), `app-layout.tsx`, `more-page.tsx`, `RequireRole` không truyền vai trò cho `/account`, router đủ đường dẫn của menu. Ảnh chụp phát hiện nhãn "Xác minh nhà cung cấp" làm lệch thanh tab, thêm nhãn ngắn. Kiểm tra: tsc, lint, Vitest 16/16, Playwright 17/17 (thêm `e2e/navigation.spec.ts`).
+- File: `design/ui/khung-dieu-huong.md` (mới), `development/frontend/src/app/` (router.tsx, routes/{app-layout,more-page,navigation,role-home-page,require-role}.tsx/.ts, routes/navigation.test.ts), `src/lib/auth/session.ts`, `e2e/navigation.spec.ts`, `e2e/responsive.spec.ts`, `docs/progress.md`
+
+## 2026-11-19, Mai Văn Khai: xác nhận sitemap và ma trận phân quyền
+
+- Nội dung: xác nhận mục 7 của `design/ui/sitemap-va-phan-quyen.md` (danh sách màn hình, thứ tự 11 đợt, menu theo vai trò và thanh tab dưới cùng trên điện thoại).
+- File: `design/ui/sitemap-va-phan-quyen.md`, `design/ui/README.md`, `docs/progress.md`
+
+## 2026-11-19, Mai Văn Khai và Claude: trang tổng quan quản trị (dữ liệu minh họa)
+
+- Nội dung: theo yêu cầu của Mai Văn Khai, dựng trang tổng quan quản trị giai đoạn 1 ở frontend, truy vấn thật làm sau. `design/ui/admin-dashboard.md` (mới): chỉ dữ liệu của UC-06, UC-42 (bốn ô số liệu, khối nhấn vàng, hàng chờ xác minh theo BR-06.5, khóa và mở khóa gần đây theo BR-42.8), trạng thái, cách thay dữ liệu minh họa bằng API. Mã: `useAdminDashboard` trả dữ liệu minh họa (`shortcut:`), `StatTile` dùng chung, `VerificationQueue`, `LockHistory`, `AdminDashboardPage`, menu quản trị (`navigation.ts`), hai trang giữ chỗ, `formatDate`, `formatDateTime`. Sửa theo ảnh chụp: viền và chiều cao huy hiệu, thanh đầu trang lặp tên. Kiểm tra: tsc, lint, Vitest 13/13, build, Playwright 12/12.
+- Mã: UC-06, UC-42, BR-06.5, BR-42.8, BR-03.9, UC-10 (giai đoạn 2)
+- File: `design/ui/admin-dashboard.md` (mới), `design/ui/README.md`, `design/ui/sitemap-va-phan-quyen.md`, `development/frontend/src/` (components/stat-tile.tsx, components/ui/badge.tsx, index.css, lib/format.ts và test, features/account/api/admin-dashboard.ts, features/account/components/{verification-queue,lock-history}.tsx và test, app/routes/admin/dashboard-page.tsx, app/routes/navigation.ts, app/routes/app-layout.tsx, app/router.tsx), `development/frontend/e2e/login.spec.ts`, `docs/progress.md`
+
+## 2026-11-19, Mai Văn Khai và Claude: sitemap và ma trận phân quyền màn hình
+
+- Nội dung: Mai Văn Khai xác nhận bản thiết kế UC-01; chốt câu "Đã gửi lại email kích hoạt.", giữ câu danh mục trống, Playwright đọc link từ `notification_outbox` (Claude chọn). `design/ui/sitemap-va-phan-quyen.md` (mới, chờ xác nhận): năm vai trò và trang chủ; sitemap khoảng 45 đường dẫn của 26 UC chia năm vùng; ma trận màn hình theo vai trò (Thao tác, Xem); phạm vi dữ liệu theo tổ chức; thứ tự xây dựng 11 đợt theo chuỗi phụ thuộc dữ liệu, kèm lý do không làm dashboard quản trị đầy đủ đầu tiên (UC-10 thuộc giai đoạn 2; làm khung trang chủ bốn vai trò ở đợt 0, xác minh nhà cung cấp UC-06 ở đợt 2); ô "việc cần làm" của từng trang chủ; menu theo vai trò.
+- Mã: UC-01 đến UC-42 (giai đoạn 1), ADR-001, ADR-006, NFR-10, BR-02.4, BR-03.9, BR-32.2
+- File: `design/ui/sitemap-va-phan-quyen.md` (mới), `design/ui/UC-01-dang-ky-doanh-nghiep.md`, `design/ui/README.md`, `docs/progress.md`
+
+## 2026-11-19, Mai Văn Khai và Claude: áp hệ thống giao diện vào frontend, biểu tượng Phosphor
+
+- Nội dung: Mai Văn Khai xác nhận hệ thống giao diện (phần làm việc nền sáng, phông hệ thống, các giá trị Claude chọn) và yêu cầu dùng biểu tượng Phosphor. Frontend tham khảo: `components.json` đặt `iconLibrary: phosphor`, cài `@phosphor-icons/react`, sinh lại dialog, sonner, select (chỉ đổi biểu tượng, đã so sánh); gỡ `lucide-react`, `@fontsource-variable/geist`. `src/index.css` viết lại theo mục 7 (bỏ khối chế độ tối, biến sidebar và biểu đồ chưa dùng; thêm màu thương hiệu, nền tối, trạng thái, bóng thẻ, `prefers-reduced-motion`, tiện ích `status-badge`). Component: nút viên thuốc cao 44 px, biến thể `brand`, `brand-blue`, `destructive` nền đỏ chữ trắng; ô nhập, ô chọn 44 px bo 12 px; thẻ bo 16 px có bóng; `Badge` thêm 5 biến thể trạng thái. Thanh đầu trang đen trong mờ, trang đăng nhập nền đen. Kiểm tra: tsc, lint, Vitest 9/9, build, Playwright 12/12; ảnh chụp thật ở hai cỡ màn hình đúng thiết kế. Cập nhật `he-thong-giao-dien.md` (mục 3a biểu tượng, trạng thái đã xác nhận), `design/ui/README.md`, `UC-03-dang-nhap.md`, ADR-004, `thu-vien.md`.
+- File: `development/frontend/` (components.json, package.json, package-lock.json, src/index.css, src/components/ui/{button,input,select,card,badge,dialog,sonner}.tsx, src/app/routes/app-layout.tsx, src/app/routes/public/login-page.tsx, src/app/routes/role-home-page.tsx, src/features/account/components/login-form.tsx), `design/ui/*`, `docs/decisions/004-tech-stack.md`, `docs/dev-guides/thu-vien.md`, `docs/progress.md`
+
+## 2026-11-19, Mai Văn Khai và Claude: huy hiệu trạng thái nền trắng
+
+- Nội dung: theo Mai Văn Khai, huy hiệu trạng thái dùng nền trắng, viền và chấm cùng màu chữ; `he-thong-giao-dien.md` mục 2.3 viết lại (một màu cho mỗi trạng thái, đều từ 4,8:1 trên trắng), ô thông báo dạng khối giữ nền nhạt; trang xem trước và ảnh chụp cập nhật.
+- File: `design/ui/he-thong-giao-dien.md`, `design/ui/xem-truoc-giao-dien.html`, hai ảnh `xem-truoc-giao-dien-*.png`, `docs/progress.md`
+
+## 2026-11-19, Mai Văn Khai và Claude: chỉnh hệ thống giao diện theo trang Sharebite cho doanh nghiệp
+
+- Nội dung: theo Mai Văn Khai, đọc màu nền thật từng khối của sharebite.com/how-it-works/companies bằng trình duyệt: navbar, hero, testimonial, form, footer đen `#111111`; khối vàng `#FFE86D`; khối xanh dương `#73CAFB` có thẻ trắng; khối bài viết trắng; nút viên thuốc vàng hoặc xanh dương chữ đen trên nền đen, nút đen trên nền màu. Viết lại `design/ui/he-thong-giao-dien.md`: bốn màu chủ đạo đen, trắng, vàng, xanh dương; bỏ vai trò thương hiệu của tomato; nút theo nền (bảng 2.4); thanh đầu trang và trang công khai nền đen; trang làm việc giữ nền sáng, có khối nhấn màu bo 24 px; thêm màu chữ phụ, viền ô, chữ lỗi trên nền đen (đã tính tương phản; trắng trên xanh dương 1,82 nên nút xanh dùng chữ đen). Trang xem trước và hai ảnh chụp làm lại; chụp ở 375 px phát hiện khối đen mất lề hai bên, đã sửa.
+- Mã: quy tắc phát triển mục 3
+- File: `design/ui/he-thong-giao-dien.md`, `design/ui/xem-truoc-giao-dien.html`, `design/ui/xem-truoc-giao-dien-may-tinh.png`, `design/ui/xem-truoc-giao-dien-dien-thoai.png`, `docs/progress.md`
+
+## 2026-11-19, Mai Văn Khai và Claude: hệ thống giao diện kiểu Apple/iOS, màu Sharebite
+
+- Nội dung: theo yêu cầu của Mai Văn Khai, `design/ui/he-thong-giao-dien.md` (mới, chờ xác nhận): màu trung tính, bảy màu thương hiệu và nền nhạt lấy từ biến CSS của sharebite.com (đọc ngày 19/11/2026), màu hành động và trạng thái, thang chữ iOS với phông hệ thống, bo góc (nút dạng viên, ô 12 px, thẻ 16 px, hộp thoại 24 px), đổ bóng nhẹ, bố cục, chuyển động, ánh xạ sang biến của shadcn/ui. Mọi cặp chữ và nền đã tính độ tương phản WCAG AA: không dùng chữ trắng trên màu pastel (tomato 2,44:1), viền ô nhập `#8E8E93` (3,26:1) thay `#D8D8D8` (1,43:1), chữ lỗi `#D70015` (5,38:1). Trang xem trước `xem-truoc-giao-dien.html` và ảnh chụp hai cỡ màn hình; chụp lần đầu phát hiện thanh đầu trang tràn và huy hiệu xuống dòng ở 375 px, đã sửa và ghi quy tắc. Chưa áp vào mã.
+- Mã: NFR, quy tắc phát triển mục 3
+- File: `design/ui/he-thong-giao-dien.md`, `design/ui/xem-truoc-giao-dien.html`, `design/ui/xem-truoc-giao-dien-may-tinh.png`, `design/ui/xem-truoc-giao-dien-dien-thoai.png` (mới), `design/ui/README.md`, `docs/progress.md`
+
+## 2026-11-19, Mai Văn Khai và Claude: danh mục Phường/Xã
+
+- Nội dung: Mai Văn Khai cung cấp `design/database/data/vietnam-sap-nhap-phuong-xa.xlsx` (10.601 dòng đối chiếu Phường/Xã cũ sang mới từ 1/7/2025). `design/database/tools/gen_ward_seed.py` (mới, đọc .xlsx bằng thư viện chuẩn) lấy đơn vị mới: 3.321 Phường/Xã, 34 Tỉnh/Thành phố, không có dòng thiếu hay mã trùng tên; sinh `V5__seed_wards.sql` với `ward.id` là mã của nhà nước. Chạy thử trên cơ sở dữ liệu thật: API trả 34 tỉnh, 168 Phường/Xã của Thành phố Hồ Chí Minh, sắp đúng thứ tự tiếng Việt; backend 33/33 test.
+- Mã: BR-01.2, UC-01, DS-02
+- File: `design/database/data/vietnam-sap-nhap-phuong-xa.xlsx` (mới), `design/database/tools/gen_ward_seed.py` (mới), `development/backend/src/main/resources/db/migration/V5__seed_wards.sql` (mới), `docs/dev-guides/uc-01-dang-ky-doanh-nghiep.md`, `docs/dev-guides/0-2-co-so-du-lieu.md`, `design/ui/UC-01-dang-ky-doanh-nghiep.md`, `development/README.md`, `docs/progress.md`
+
+## 2026-11-19, Mai Văn Khai và Claude: UC-01 backend và thiết kế giao diện
+
+- Nội dung: nhánh `khai/UC-01-dang-ky-doanh-nghiep`. Chốt Q-89 (mật khẩu 8 đến 72 ký tự có chữ và số), Q-90 (số điện thoại 10 chữ số), thêm BR-01.11; danh mục Phường/Xã chờ file của Mai Văn Khai. Mô hình: `TECH_TABLES` thêm `account_token`, `pending_registration`; `NotificationOutbox` thêm 4 thuộc tính; sinh lại Class, ERD (45 bảng), kiểm tra đạt. Backend: migration V4, entity, `RegistrationService` (đăng ký, kích hoạt, gửi lại link, hủy quá 7 ngày), API danh mục, `EmailService` và `OutboxSender` (0.6 phần email), `RegistrationCleanupJob`, tiện ích `SecureTokens` dùng chung với UC-03; 33/33 test; chạy thử trên cơ sở dữ liệu thật. `design/ui/UC-01-dang-ky-doanh-nghiep.md` chờ xác nhận, có 3 điểm cần chốt; chưa viết mã giao diện theo quy tắc 3.1. Ghi 410 và 4 endpoint vào `design/api.md`.
+- Mã: UC-01, BR-01.1 đến BR-01.11, Q-60, Q-75, Q-89, Q-90, NFR-06, NFR-13, DS-02, DS-03
+- File: `analysis/scenario.md`, `analysis/uc/uc-specs.md`, `analysis/use-cases.md`, `design/tools/domain_model.py`, `design/class/*`, `design/vp/class.*`, `design/database/*`, `design/api.md`, `design/ui/UC-01-dang-ky-doanh-nghiep.md` (mới), `design/ui/README.md`, `development/backend/...`, `development/frontend/src/lib/api/schema.d.ts`, `development/README.md`, `docs/dev-guides/uc-01-dang-ky-doanh-nghiep.md`, `docs/progress.md`
+- Tiến độ: 89/90 câu hỏi đã chốt
+
+## 2026-11-19, Mai Văn Khai và Claude: thiết kế giao diện UC-03, Playwright cho End-to-End và Responsive
+
+- Nội dung: `design/ui/UC-03-dang-nhap.md` (mới, viết theo đặc tả và mã tham khảo, chờ xác nhận): các trang và vai trò, luồng chính, luồng thay thế, câu thông báo của năm ngoại lệ, bố cục hai cỡ màn hình, trạng thái. Thêm Playwright 1.65.1 (Chromium) vào frontend tham khảo theo quyết định của Mai Văn Khai: `playwright.config.ts` (hai project 1280 x 800 và 375 x 812, tự khởi động backend và Vite), `e2e/login.spec.ts`, `e2e/responsive.spec.ts`; 12/12 đạt. Kiểm thử phát hiện trang đăng nhập không có tiêu đề (CardTitle là `div`), đã sửa thành `h1`. Ghi Playwright vào ADR-004, `thu-vien.md` Bước 9.6 (lệnh cài, cấu hình, các lỗi đã gặp), quy tắc mục 4 (hiện trạng End-to-End, Responsive), `development/README.md`.
+- Mã: UC-03, ADR-004, NFR-04
+- File: `design/ui/UC-03-dang-nhap.md` (mới), `design/ui/README.md`, `development/frontend/` (playwright.config.ts, e2e/, vite.config.ts, tsconfig.node.json, package.json, .gitignore, login-page.tsx), `docs/decisions/004-tech-stack.md`, `docs/dev-guides/thu-vien.md`, `docs/dev-guides/quy-tac-phat-trien.md`, `development/README.md`, `docs/progress.md`
+
+## 2026-11-19, Mai Văn Khai và Claude: sửa ba chỗ lệch quy tắc, bổ sung quy tắc giao diện và kiểm thử
+
+- Nội dung: (1) cấu hình `app.jwt.*`, `app.admin.*` chuyển sang `record` `JwtProperties`, `AdminProperties` với `@ConfigurationProperties` và `@ConfigurationPropertiesScan`, bỏ hết `@Value`; (2) `AdminBootstrap` không ghi email vào log; (3) đọc người dùng hiện tại bằng một truy vấn `left join fetch treat(...)` thay vì ba câu (đã đếm bằng log SQL). Backend 22/22 test, khởi động và đăng nhập thử đạt. `quy-tac-phat-trien.md`: thêm mục 3 Giao diện (3.1 trước khi lập trình, đầu ra trong `design/ui/`; 3.2 khi lập trình, do Claude bổ sung chờ duyệt) và mục 4 Kiểm thử toàn hệ thống (bảy loại, bảng áp vào dự án và hiện trạng: chưa có công cụ E2E và hiệu năng). `design/ui/README.md` (mới): quy ước giao diện dùng chung.
+- Mã: NFR-04, NFR-10, NFR-14, BR-03.9, BR-03.10, ADR-007
+- File: `development/backend/...` (BackendApplication, config/JwtProperties, config/AdminProperties, SecurityConfig, AdminBootstrap, JwtService, AuthService, AuthController, UserAccountRepository, AccountService), `docs/dev-guides/quy-tac-phat-trien.md`, `design/ui/README.md` (mới), `CLAUDE.md`, `docs/progress.md`
+
+## 2026-11-19, Mai Văn Khai và Claude: quy tắc phát triển phần mềm
+
+- Nội dung: `docs/dev-guides/quy-tac-phat-trien.md` (mới) ghi bộ quy tắc do Mai Văn Khai đưa ra: nguyên tắc chung (Ponytail, tận dụng cái có sẵn, giữ kiến trúc, các bước kiểm tra sau khi làm) và 11 nhóm quy tắc backend Java Spring Boot, kèm ghi chú áp vào dự án (ADR-007, Lombok đã dùng, Flyway, ProblemDetail, chưa có công cụ static analysis). `CLAUDE.md` mục Quy ước và README của `docs/dev-guides/` trỏ tới file này. Đối chiếu mã `development/` với quy tắc: ba chỗ lệch (cấu hình `app.jwt.*` đọc bằng `@Value` rải ở bốn lớp, log email quản trị, ba truy vấn mỗi yêu cầu khi đọc người dùng hiện tại), chưa sửa.
+- Mã: ADR-004, ADR-007
+- File: `docs/dev-guides/quy-tac-phat-trien.md` (mới), `docs/dev-guides/README.md`, `CLAUDE.md`, `docs/progress.md`
+
+## 2026-11-19, Mai Văn Khai và Claude: UC-03 Đăng nhập trong dự án tham khảo
+
+- Nội dung: nhánh `khai/UC-03-dang-nhap`. Mô hình: `UserAccount` thêm `failedLoginCount`, `lockedUntil` (BR-03.5, G-03), sinh lại Class, ERD, kiểm tra đạt. Backend: migration V3, entity tài khoản kế thừa SINGLE_TABLE (`COMPANY`, `SUPPLIER`, `PLATFORM_ADMIN`), `AuthService` (đăng nhập, khóa 15 phút, xoay vòng refresh token, đăng xuất), `CurrentUserConverter` đọc vai trò và trạng thái từ cơ sở dữ liệu mỗi yêu cầu, `AdminBootstrap`; 22/22 test. Frontend: `authFetch` làm mới một lần rồi gửi lại, `AuthProvider` khôi phục phiên, trang đăng nhập, chặn trang theo vai trò, bố cục có nút Đăng xuất; 9/9 test; chạy thử đầu cuối qua proxy đạt. Ghi 429 cho ngoại lệ 4.4 và bốn endpoint vào `design/api.md`.
+- Mã: UC-03, BR-03.1 đến BR-03.10, NFR-01, NFR-10, ADR-004, DS-02, DS-03, DS-04
+- File: `design/tools/domain_model.py`, `design/class/*`, `design/vp/class.*`, `design/database/*`, `design/api.md`, `development/backend/...`, `development/frontend/...`, `development/README.md`, `docs/dev-guides/uc-03-dang-nhap.md`, `analysis/use-cases.md`, `docs/progress.md`
+
+## 2026-11-19, Mai Văn Khai và Claude: sửa theo lần rà ponytail-review dự án development (mục 1, 2)
+
+- Nội dung: (1) bỏ `hibernate.jdbc.time_zone: UTC` (cột `TIME` lưu 14:00 thành 06:00, đã kiểm bằng psql), thêm test đọc giá trị thô bằng `JdbcTemplate`. (2) Migration `V2__meal_type_unique_name.sql` (chỉ mục duy nhất `lower(name)`), `GlobalExceptionHandler` trả 409 cho `DataIntegrityViolationException`, test cơ sở dữ liệu chặn trùng. Khi chạy test phát hiện locale `C` làm `lower('TRƯA')` ra `trƯa`: tạo lại `mealplatform`, `mealplatform_test` với locale ICU `vi`. Backend 11/11 test đạt. Sửa `thu-vien.md` (Bước 0 lệnh `createdb`, Bước 2, Bước 3) và `development/README.md`.
+- Mã: NFR-07, NFR-14, ADR-004
+- File: `development/backend/...` (application.yaml, V2 migration, GlobalExceptionHandler, ApiFoundationTests), `development/README.md`, `docs/dev-guides/thu-vien.md`, `docs/progress.md`
+
+## 2026-11-19, Mai Văn Khai và Claude: dự án tham khảo trong development và chạy thử hướng dẫn thư viện
+
+- Nội dung: dựng `development/backend` (Spring Boot 4.1.2 từ start.spring.io, MVC nhiều tầng, gói `www.n14`, SecurityConfig JWT HS256, SchedulingConfig, ProblemDetail, module mẫu loại bữa, SpaController) và `development/frontend` (Vite, React 19, TypeScript ~6.0, Tailwind 4, shadcn/ui radix nova, React Router, TanStack Query, openapi-fetch, react-hook-form, zod, Vitest, ESLint với import-x) theo Bước 0 đến 9 và 17 của `thu-vien.md`. Kết quả: backend 9/9 test trên PostgreSQL thật, jar chạy một origin; frontend tsc, lint, 3/3 test, build đạt; proxy `/api` và quy tắc chặn import chéo hoạt động. Sửa `thu-vien.md` theo kết quả: cổng PostgreSQL, health `DOWN` khi chưa có Mailpit, cờ `shadcn init -b radix -p nova`, gói `cn`, component `field` thay `form`, `overrides` cho `openapi-typescript` với TypeScript 6, `cleanup` trong setup của Vitest, `eslint-plugin-import-x` kèm bộ phân giải TypeScript, phân quyền `/api/**` cho phép trang tĩnh, mã `SpaController`. Tạo hai cơ sở dữ liệu `mealplatform`, `mealplatform_test` trên PostgreSQL của máy.
+- Mã: ADR-004, ADR-007, NFR-10, NFR-14
+- File: `development/` (mới, chưa commit), `docs/dev-guides/thu-vien.md`, `docs/progress.md`
+
+## 2026-11-19, Mai Văn Khai và Claude: viết lại tài liệu thư viện thành hướng dẫn theo thứ tự
+
+- Nội dung: `docs/dev-guides/thu-vien.md` viết lại thành các bước theo thứ tự triển khai (Bước 0 chuẩn bị máy, Bước 1 đến 9 ứng với 0.1 đến 0.9, Bước 10 đến 17 ứng với giai đoạn 1 đến 9 của kế hoạch); mỗi thư viện kèm lệnh cài hoặc đoạn `<dependency>`, cấu hình `application.yaml`, `application-local.yaml`, `vite.config.ts`, `tsconfig`, `eslint.config.js`, đoạn mã khung (SecurityConfig với Nimbus HS256, SchedulingConfig, client `openapi-fetch`, provider TanStack Query, sinh PDF bằng openhtmltopdf với phông tiếng Việt) và cách kiểm tra.
+- Mã: ADR-004, ADR-007, NFR-04, NFR-06, NFR-07, NFR-10, NFR-13, NFR-14
+- File: `docs/dev-guides/thu-vien.md`, `docs/progress.md`
+
+## 2026-11-19, Mai Văn Khai và Claude: tài liệu thư viện theo giai đoạn và tính năng
+
+- Nội dung: `docs/dev-guides/thu-vien.md` (mới): nguyên tắc thêm thư viện; hiện trạng `pom.xml`, `package.json` của repo mã nguồn; từng mục 0.1 đến 0.9 (thư viện, cách dùng chính, chỗ đặt mã theo ADR-007, đoạn `<dependency>` và lệnh cài); bảng 26 UC (thư viện mới, tính năng dùng sẵn, component shadcn/ui); thư viện của giai đoạn 9 và giai đoạn 2; danh sách không thêm. Tên starter đối chiếu `pom.xml` sinh từ start.spring.io cho Spring Boot 4.1.2 (`spring-boot-starter-webmvc`, `spring-boot-starter-security-oauth2-resource-server`, `spring-boot-starter-flyway`). ADR-004: đổi `oxlint` thành ESLint kèm `eslint-plugin-import`, TypeScript theo repo (~6.0), ghi chú tên starter Spring Boot 4.
+- Mã: ADR-004, ADR-007, NFR-04, NFR-06, NFR-07, NFR-13, NFR-14
+- File: `docs/dev-guides/thu-vien.md` (mới), `docs/dev-guides/README.md`, `docs/decisions/004-tech-stack.md`, `docs/progress.md`
+
+## 2026-11-19, Mai Văn Khai và Claude: repo mã nguồn riêng và cấu trúc code (ADR-007)
+
+- Nội dung: chốt ADR-007: mã nguồn ở repo `enterprise-catering-platform`, repo này giữ đặc tả, ERD, sơ đồ (Mai Văn Khai tự chép sang khi hoàn thiện); backend MVC nhiều tầng, mỗi tầng chia thư mục con theo module, gói gốc `www.n14`, package bổ sung theo giai đoạn; frontend theo `project-structure.md` (bulletproof-react) với feature theo module. Rà khung repo mã nguồn: thiếu `.gitkeep` cho thư mục rỗng, `pom.xml` thiếu thư viện ADR-004 (JWT, Flyway, mail, Thymeleaf, actuator, springdoc, openhtmltopdf), chưa có `db/migration`, chưa chặn `application-local.yaml`, frontend chưa cài thư viện, README rỗng (chưa sửa repo mã nguồn). Bỏ `development/.gitkeep` của repo này.
+- Mã: ADR-007, ADR-004
+- File: `docs/decisions/007-repo-ma-nguon-va-cau-truc-code.md` (mới), `CLAUDE.md`, `docs/decisions/004-tech-stack.md`, `docs/dev-guides/README.md`, `docs/dev-guides/0-1-khung-project.md`, `docs/dev-guides/0-3-khuon-ma-backend.md`, `docs/dev-guides/0-9-khung-frontend.md`, `analysis/report-outline.md`, `docs/STATUS.md`, `docs/progress.md`
+
+## 2026-11-19, Mai Văn Khai và Claude: NCC lập bảng kê thủ công (Q-88)
+
+- Nội dung: UC-22 thêm luồng thay thế 1e (NCC chọn hợp đồng, chọn kỳ đã kết thúc có đơn hoàn thành chưa vào bảng kê, bấm "Lập bảng kê"; hệ thống lập theo cùng quy tắc với bảng kê tự động rồi tiếp tục bước 3), ngoại lệ 1e.2.1, 1e.4.1, BR-22.15. Không lập cho kỳ chưa kết thúc, NCC không nhập số liệu, mỗi kỳ một bảng kê, ghi nhật ký. Luồng thay thế không vẽ trên Activity (AD-22), ảnh UC-22 không đổi. Mô hình không đổi.
+- Mã: Q-88, UC-22, BR-22.15, NFR-06, NFR-09
+- File: `analysis/uc/uc-specs.md`, `analysis/scenario.md`, `design/activity/UC-22-doi-soat-bang-ke-va-ghi-nhan-thanh-toan.md`, `docs/dev-guides/uc-22-bang-ke-thanh-toan.md`, `analysis/report/DacTaHeThong - Nhom 14.docx`, `docs/STATUS.md`, `docs/progress.md`
+- Tiến độ: 87/88 câu hỏi đã chốt
+
+## 2026-11-19, Mai Văn Khai và Claude: phiếu thanh toán PENDING đưa vào giai đoạn 1 (Q-87)
+
+- Nội dung: UC-22 viết lại theo luồng phiếu: Admin doanh nghiệp mở bảng kê, chọn phương thức (Tiền mặt hoặc Chuyển khoản), bấm "Thanh toán"; hệ thống tạo `Payment` `PENDING` (số tiền yêu cầu bằng số còn phải thu, mã phiếu); NCC xác nhận thủ công (số tiền thực nhận, phương thức thực tế) thì `RECORDED`. BR-22.7, BR-22.11, BR-22.13 sửa; BR-22.14 mới; luồng chính 9 bước; luồng thay thế đánh số lại (4a sổ đối soát, 4b phương thức, 9a hủy lần thu); ngoại lệ 5.1, 7.1, 7.2, 9.1 mới hoặc đổi số; bỏ luồng "Báo đã thanh toán" kèm chứng từ và ngoại lệ file chứng từ. UC-37 ngoại lệ 5a.1 sửa theo. Mô hình: `PaymentStatus` thêm `PENDING`; `Payment` thêm `code`, `requestedAmount`. VietQR và webhook (Q-86) giữ ở giai đoạn 2, dựa trên phiếu của giai đoạn 1. Sinh lại Class, ERD, Activity UC-22 (thêm làn Admin doanh nghiệp), báo cáo 3.1, 3.3.2, 3.4.
+- Mã: Q-87, Q-86, UC-22, UC-37, BR-22.7, BR-22.11, BR-22.13, BR-22.14
+- File: `analysis/uc/uc-specs.md`, `analysis/scenario.md`, `analysis/scenario-phase2.md`, `analysis/scenario-narrative.md`, `analysis/glossary.md`, `design/tools/domain_model.py`, `design/class/*`, `design/vp/*`, `design/database/*`, `design/activity/UC-22-*`, `design/review/2026-11-16-kiem-tra-so-do.md`, `docs/dev-guides/uc-22-bang-ke-thanh-toan.md`, `docs/dev-guides/uc-37-giao-hang.md`, `docs/dev-guides/0-8-luu-file.md` (bỏ chứng từ thanh toán), `docs/development-plan.md`, BR-37.7 và UC-37 ngoại lệ 6a.1, `analysis/report/DacTaHeThong - Nhom 14.docx`, `docs/progress.md`
+
+## 2026-11-19, Mai Văn Khai và Claude: doanh nghiệp chọn phương thức và bấm Thanh toán để tạo phiếu (Q-86)
+
+- Nội dung: doanh nghiệp mở bảng kê, chọn phương thức thanh toán của NCC (Tiền mặt hoặc Chuyển khoản), bấm "Thanh toán"; hệ thống tạo `Payment` `PENDING` ghi phương thức đã chọn. Phiếu chuyển khoản có mã chuyển khoản và VietQR, chờ webhook hoặc NCC xác nhận; phiếu tiền mặt không có QR, NCC xác nhận khi nhận tiền.
+- Mã: Q-86, Q-87
+- File: `analysis/scenario-phase2.md`, `analysis/scenario.md`, `docs/progress.md`
+
+## 2026-11-19, Mai Văn Khai và Claude: phiếu giữ PENDING tới khi webhook hoặc NCC xác nhận (Q-86)
+
+- Nội dung: phiếu thanh toán giữ `PENDING`, không có thời hạn, không tự hủy, chỉ chuyển `RECORDED` khi webhook báo tiền về hoặc NCC xác nhận thủ công. Bỏ trạng thái `CANCELLED` và quy tắc đổi tài khoản thì hủy phiếu; doanh nghiệp trả bằng cách khác thì NCC xác nhận phiếu với phương thức thực tế.
+- Mã: Q-86, Q-87
+- File: `analysis/scenario-phase2.md`, `docs/progress.md`
+
+## 2026-11-19, Mai Văn Khai và Claude: phiếu thanh toán là lần thu tạo trước ở PENDING (Q-86)
+
+- Nội dung: giai đoạn 2, phiếu thanh toán là một `Payment` tạo trước ở `PENDING` (số tiền yêu cầu, mã chuyển khoản riêng của phiếu), chuyển `RECORDED` với số tiền thực nhận khi webhook tới hoặc khi NCC xác nhận thủ công; mỗi bảng kê tối đa một phiếu `PENDING`, đổi tài khoản thì phiếu cũ `CANCELLED`; tiền về cho phiếu đã hủy vẫn ghi nhận. Mã chuyển khoản chuyển từ `Statement` sang phiếu. Mô hình giai đoạn 1 không đổi.
+- Mã: Q-86, Q-87, BR-22.7
+- File: `analysis/scenario-phase2.md`, `analysis/scenario.md`, `docs/progress.md`
+
+## 2026-11-19, Mai Văn Khai và Claude: hướng thanh toán đi từ bảng kê (Q-87)
+
+- Nội dung: chốt hướng thanh toán: lần thu phát sinh từ bảng kê, một bảng kê có nhiều lần thu, mỗi lần một phần tiền; không ghi khoản tiền chung rồi cấn trừ vào nhiều bảng kê, không có khoản trả trước. Mô hình giữ nguyên (`Statement` ◆ `Payment` 1 / 0..*). Ghi vào BR-22.7, Q-87, kịch bản giai đoạn 2 (VietQR) và giải thích Class Diagram. Sinh lại mục 3.3.2 của báo cáo.
+- Mã: Q-87, Q-86, BR-22.7, UC-22
+- File: `analysis/uc/uc-specs.md`, `analysis/scenario.md`, `analysis/scenario-phase2.md`, `design/class/giai-thich-class-diagram.md`, `analysis/report/DacTaHeThong - Nhom 14.docx`, `docs/progress.md`
+
+## 2026-11-19, Mai Văn Khai và Claude: sửa theo lần rà ponytail-review (mục 1, 2)
+
+- Nội dung: (1) BR-22.12: phương thức đã dùng cho lần thu không sửa được ngân hàng, số tài khoản, chủ tài khoản; muốn đổi thì thêm phương thức mới và ngưng dùng phương thức cũ, để lần thu cũ giữ đúng tài khoản. (2) `gen_vp_activity.py UC-xx` luôn nhập đủ 26 sơ đồ vào `activity.vpp`, tham số chỉ lọc ảnh cần xuất (trước đây xóa các sơ đồ khác khỏi project); đã chạy thử với UC-22: 26 sơ đồ trong project, chỉ xuất ảnh UC-22. Sinh lại mục 3.3.2 của báo cáo.
+- Mã: Q-87, BR-22.12, UC-22, ADR-005
+- File: `analysis/uc/uc-specs.md`, `analysis/scenario.md`, `analysis/glossary.md`, `docs/dev-guides/uc-22-bang-ke-thanh-toan.md`, `design/activity/tools/gen_vp_activity.py`, `analysis/report/DacTaHeThong - Nhom 14.docx`, `docs/progress.md`
+
+## 2026-11-19, Mai Văn Khai và Claude: lớp PaymentMethod ở giai đoạn 1, bỏ phương thức và tài khoản nhận tiền khỏi hợp đồng (Q-87)
+
+- Nội dung: NCC tự khai phương thức thanh toán (Tiền mặt, Chuyển khoản kèm ngân hàng, số tài khoản, chủ tài khoản) ở UC-22 luồng 4c; hợp đồng không ghi phương thức và tài khoản nhận tiền; bảng kê hiển thị các phương thức đang dùng; mỗi lần thu ghi một phương thức (ngoại lệ 5.1 mới: chưa có phương thức; ngoại lệ số tiền đổi thành 5.2). Mô hình: lớp `PaymentMethod` (`Supplier` ◆ 1 / 0..*, `PaymentMethod` với `Payment` 1 / 0..* "is used in"), enum đổi tên `PaymentMethodType`, bỏ `Contract.paymentMethod`, `Contract.bankAccount`, `Payment.method`. Sinh lại Class Diagram (42 class, 63 quan hệ), ERD (43 bảng, 69 khóa ngoại), Activity UC-22 và các mục 3.1, 3.3.2, 3.4 của báo cáo Word. CK-01 đến CK-13 và Activity đều đạt. `schema.sql` chưa chạy thử lại vì PostgreSQL trên máy đang tắt. Chạy `gen_vp_activity.py UC-22` ghi đè `activity.vpp` chỉ còn một sơ đồ; đã chạy lại cho đủ 26 sơ đồ (chỉ ảnh UC-22 đổi).
+- Mã: Q-87, Q-78, Q-86, UC-18, UC-22, BR-18.6, BR-18.13, BR-22.12, BR-22.13, DS-02, DS-04
+- File: `analysis/scenario.md`, `analysis/scenario-phase2.md`, `analysis/scenario-narrative.md`, `analysis/uc/uc-specs.md`, `analysis/glossary.md`, `design/tools/domain_model.py`, `design/tools/check_diagrams.py`, `design/class/*.png`, `design/class/giai-thich-class-diagram.md`, `design/vp/class.*`, `design/vp/activity.*`, `design/database/erd-*`, `design/database/schema.sql`, `design/database/erd.md`, `design/activity/UC-22-*`, `design/review/2026-11-16-kiem-tra-so-do.md`, `docs/dev-guides/uc-18-tao-hop-dong.md`, `docs/dev-guides/uc-22-bang-ke-thanh-toan.md`, `analysis/report/DacTaHeThong - Nhom 14.docx`, `docs/STATUS.md`, `docs/progress.md`
+- Tiến độ: 86/87 câu hỏi đã chốt
+
+## 2026-11-19, Mai Văn Khai và Claude: phương thức thanh toán không ghi trong hợp đồng (Q-86)
+
+- Nội dung: giai đoạn 2 bỏ liên kết hợp đồng với phương thức thanh toán, để thanh toán linh động khi ngân hàng lỗi; doanh nghiệp chọn tài khoản chuyển khoản đang dùng của NCC khi lập phiếu thanh toán. Bỏ điểm cần chốt "ngưng phương thức hợp đồng đang dùng".
+- Mã: Q-86, BR-18.6
+- File: `analysis/scenario-phase2.md`, `analysis/scenario.md`, `docs/progress.md`
+
+## 2026-11-19, Mai Văn Khai và Claude: phương thức thanh toán do NCC cấu hình, chỉ ghi nhận số tiền (Q-86)
+
+- Nội dung: giai đoạn 2 thêm lớp `PaymentMethod` do NCC cấu hình (Tiền mặt, Chuyển khoản kèm tài khoản), thay enum và hai thuộc tính phương thức, tài khoản của hợp đồng; kết nối webhook gắn theo từng tài khoản. Lần thu tự động ghi đúng số tiền thực nhận kể cả vượt, NCC tự đối soát với doanh nghiệp; ghi nhận thủ công giai đoạn 1 giữ BR-22.7. Mô hình giai đoạn 1 không đổi.
+- Mã: Q-86, BR-18.6, BR-22.7
+- File: `analysis/scenario-phase2.md`, `analysis/scenario.md`, `docs/progress.md`
+
+## 2026-11-19, Mai Văn Khai và Claude: số tiền giao dịch khác phiếu thanh toán (Q-86)
+
+- Nội dung: giao dịch có số tiền khác phiếu vẫn được ghi nhận theo số tiền thực nhận, bảng kê chuyển `PARTIALLY_PAID`, phiếu sau lập theo số còn phải thu. Thêm điểm cần chốt: giao dịch lớn hơn số còn phải thu.
+- Mã: Q-86, BR-22.7
+- File: `analysis/scenario-phase2.md`, `docs/progress.md`
+
+## 2026-11-19, Mai Văn Khai và Claude: phiếu thanh toán cho mã VietQR (Q-86)
+
+- Nội dung: mã VietQR tạo từ phiếu thanh toán có số tiền bằng số còn phải thu của bảng kê, nên không có chuyển thừa; không cần chứng từ đính kèm. Bỏ hai điểm cần chốt tương ứng; giao dịch có số tiền khác phiếu vào "Giao dịch chưa khớp".
+- Mã: Q-86, UC-22
+- File: `analysis/scenario-phase2.md`, `analysis/scenario.md`, `docs/progress.md`
+
+## 2026-11-19, Mai Văn Khai và Claude: thanh toán VietQR tự động ghi nhận đưa vào giai đoạn 2 (Q-86)
+
+- Nội dung: phân tích lại quan hệ của `Statement`, `Payment` với `Contract`, `Order`, `Supplier`, `Company`: giữ nguyên ba quan hệ hiện có, không nối thẳng với tổ chức (đi qua `Contract` và `Partnership`). Chốt Q-86: doanh nghiệp trả bằng mã VietQR, dịch vụ báo biến động số dư gửi webhook để tự ghi nhận lần thu; webhook lỗi thì NCC ghi nhận thủ công. Thuộc giai đoạn 2; giai đoạn 1 giữ BR-22.6, BR-22.7. Ghi nội dung nghiệp vụ, các điểm cần chốt và thay đổi mô hình dự kiến vào `scenario-phase2.md` GĐ12. Chưa sửa `domain_model.py`.
+- Mã: Q-86, UC-22, BR-22.6, BR-22.7, BR-22.11, NFR-06, ADR-006
+- File: `analysis/scenario.md`, `analysis/scenario-phase2.md`, `CLAUDE.md`, `docs/STATUS.md`, `docs/progress.md`
+- Tiến độ: 85/86 câu hỏi đã chốt
+
+## 2026-11-19, Mai Văn Khai và Claude: hướng dẫn triển khai từng mục của kế hoạch phát triển
+
+- Nội dung: thư mục `docs/dev-guides/` gồm mục lục và 36 file hướng dẫn (9 mục nền tảng của giai đoạn 0, 26 UC, giai đoạn 9). Mỗi file theo cùng khung: mục tiêu, tổng quan, các vấn đề cần giải quyết kèm giải thích, cách tiếp cận và lý do, các bước thực hiện (API, dữ liệu, frontend), kiểm thử, tài liệu liên quan. Nội dung lấy từ đặc tả UC (BR, câu thông báo, ngoại lệ), NFR và ADR-004; đoạn code là khung minh họa.
+- Các chỗ mô hình dữ liệu cần bổ sung khi code (ghi trong hướng dẫn tương ứng, chưa sửa `domain_model.py`): bản đăng ký chờ kích hoạt và token (UC-01, UC-02, UC-04, UC-41); cột khóa đăng nhập (UC-03); thông báo trong hệ thống (0.6); bảng nhật ký tác vụ (0.7); cột file ở nhiều bảng (0.8); trường hồ sơ nhà cung cấp và quan hệ ca phục vụ (UC-11); `closeDayOffset` của ca, thời điểm mở, đóng của ngày và ca (UC-26, UC-29); `service_date`, `meal_type_id` của lượt đặt (BR-32.4); yêu cầu chấm dứt hợp đồng (UC-21); giờ xuất giao, người xác nhận nhận hàng (UC-37, UC-38); bộ đếm số hợp đồng (UC-18).
+- Mã: ADR-004, DS-02, DS-03, DS-04, NFR-01, NFR-04, NFR-06, NFR-07, NFR-13, NFR-14
+- File: `docs/dev-guides/*` (mới), `docs/development-plan.md`, `docs/progress.md`
+
+## 2026-11-19, Mai Văn Khai và Claude: kế hoạch phát triển giai đoạn 1
+
+- Nội dung: `docs/development-plan.md` chia việc code 26 UC thành 10 giai đoạn theo vòng đời nghiệp vụ (0 nền tảng kỹ thuật, 1 tài khoản, 2 kết nối, 3 món và gói suất, 4 bảng giá và hợp đồng, 5 khung thực đơn, 6 đặt món và đơn hàng, 7 thanh toán, 8 các UC Should, 9 hoàn thiện). Mỗi mục ghi vấn đề, cách tiếp cận, các bước triển khai và điều kiện hoàn thành; quy trình chung làm một UC ở mục 1.2. Ghi một điểm cần quyết khi làm: nơi lưu thông báo trong hệ thống (UC-41), mô hình hiện chỉ có `NotificationOutbox`.
+- Mã: ADR-003, ADR-004, ADR-006, NFR-06, NFR-07, NFR-10, NFR-13
+- File: `docs/development-plan.md` (mới), `docs/STATUS.md`, `docs/progress.md`
+
+## 2026-11-19, Mai Văn Khai và Claude: chốt phiên bản Spring Boot và React + Vite (ADR-004)
+
+- Nội dung: ADR-004 thêm mục "Phiên bản" (tra 19/11/2026): Spring Boot 4.1.2 (dòng 3.5 đã hết hỗ trợ 30/06/2026), Java 21, Maven Wrapper, springdoc 3.x, PostgreSQL 17; Node 24, Vite 8, React 19, Tailwind 4, React Router 8, TanStack Query 5, TypeScript theo mẫu `create-vite`. Đổi `eslint`, `prettier` thành `oxlint` theo mẫu Vite. Ghi thông số tạo project trên start.spring.io và lệnh tạo frontend. Thành viên tự tạo khung project.
+- Mã: ADR-004
+- File: `docs/decisions/004-tech-stack.md`, `CLAUDE.md`, `docs/progress.md`
+
+## 2026-11-19, Mai Văn Khai và Claude: sửa ERD và xác thực theo lần rà ponytail-review (mục 1 đến 5), chỉ dùng Lombok
+
+- Nội dung:
+  - Cookie refresh token áp cho `/api/account/auth` (làm mới và đăng xuất), để đăng xuất (UC-03) thu hồi được token.
+  - Làm mới token đồng thời: frontend chỉ chạy một yêu cầu làm mới tại một thời điểm (Promise chung trong tab, Web Locks API giữa các tab), tránh bị đăng xuất khi nhiều API cùng nhận 401.
+  - `gen_erd.py` sinh `CREATE INDEX` cho mọi cột khóa ngoại (63 chỉ mục), vì PostgreSQL không tự tạo như MySQL.
+  - Thời điểm dùng `timestamptz` (10 cột); ngày phục vụ, giờ mở ca giữ `date`, `time`.
+  - Quy tắc dữ liệu mẫu: không chèn `id`; nếu chèn id cố định thì `setval` bộ đếm.
+  - Bỏ MapStruct, chỉ dùng Lombok; DTO là `record`, chuyển đổi bằng phương thức `from(entity)` viết tay. Ghi cách thêm MapStruct sau (`lombok-mapstruct-binding`).
+  - Chạy thử `schema.sql` trên PostgreSQL 17: 42 bảng, 63 chỉ mục. CK, EK đều đạt (trừ mục kiểm tay).
+- Mã: ADR-004, DS-02, DS-03, UC-03, NFR-01, NFR-07
+- File: `docs/decisions/004-tech-stack.md`, `design/api.md`, `design/tools/domain_model.py`, `design/database/tools/gen_erd.py`, `design/database/schema.sql`, `design/database/erd-*`, `design/review/2026-11-16-kiem-tra-so-do.md`, `docs/progress.md`
+
+## 2026-11-19, Mai Văn Khai và Claude: ERD chuyển sang PostgreSQL
+
+- Nội dung:
+  - `SQL_TYPE` theo PostgreSQL (`integer`, `numeric(12,0)`, `timestamp`); khóa chính `BIGINT GENERATED BY DEFAULT AS IDENTITY` thay `AUTO_INCREMENT`.
+  - Bảng kỹ thuật `refresh_token` (token_hash, expires_at, last_used_at, revoked_at, user_account_id) khai ở `TECH_TABLES` trong `domain_model.py`, vẽ trên ERD tổng hợp và ERD nhóm 1 ngay bên phải `user_account` (đặt ở hàng cuối thì đường nối cắt qua `kitchen`, `verification_submission`), không có class.
+  - EK-09 kiểm theo từ khóa dành riêng của PostgreSQL. CK-01 đến CK-13, EK đều đạt (trừ mục kiểm tay).
+  - Chạy thử `schema.sql` trên cụm PostgreSQL 17 tạm: tạo đủ 42 bảng, 67 khóa ngoại, cột id tự tăng hoạt động.
+  - Câu hỏi 5 của quy tắc vẽ ERD (kiểu cột trạng thái): đề xuất giữ `varchar(30)` kèm CHECK, chờ duyệt.
+- Mã: ADR-004, DS-02, EK-09, NFR-01, BR-42.4
+- File: `design/tools/domain_model.py`, `design/database/tools/gen_erd.py`, `design/tools/check_diagrams.py`, `design/database/schema.sql`, `design/database/erd-*`, `design/database/erd.md`, `design/database/drawing-rules.md`, `design/review/2026-11-16-kiem-tra-so-do.md`, `docs/decisions/004-tech-stack.md`, `docs/STATUS.md`, `docs/progress.md`
+
+## 2026-11-19, Mai Văn Khai và Claude: ADR-004 không còn câu hỏi mở
+
+- Nội dung: môn học không bắt buộc Jakarta EE. ADR-004 đổi mục "Còn mở" thành "Các câu hỏi đã chốt", ghi kết quả bốn câu hỏi của bản đề xuất 10/11/2026.
+- Mã: ADR-004
+- File: `docs/decisions/004-tech-stack.md`, `docs/STATUS.md`, `docs/progress.md`
+
+## 2026-11-19, Mai Văn Khai và Claude: chạy bằng dịch vụ cục bộ, bảng `meal_order`
+
+- Nội dung:
+  - ADR-004: trước mắt chạy bằng PostgreSQL và Mailpit cài trên máy, Docker làm sau. Bỏ `spring-boot-docker-compose` khỏi danh sách hiện tại; kiểm thử tích hợp chạy trên cơ sở dữ liệu kiểm thử cục bộ (profile `test`), Testcontainers thêm khi có Docker.
+  - Bảng `order` đổi tên thành `meal_order` (EK-09): thêm `TABLE_NAMES` trong `domain_model.py`, `gen_erd.py` dùng tên này; khóa ngoại thành `meal_order_id`. Class vẫn là `Order`. CK-01 đến CK-13 đạt; EK-09 đạt.
+- Mã: ADR-004, DS-02, EK-09
+- File: `docs/decisions/004-tech-stack.md`, `design/tools/domain_model.py`, `design/database/tools/gen_erd.py`, `design/tools/check_diagrams.py`, `design/database/schema.sql`, `design/database/erd-*`, `design/database/erd.md`, `design/review/2026-11-16-kiem-tra-so-do.md`, `analysis/glossary.md`, `CLAUDE.md`, `docs/STATUS.md`, `docs/progress.md`
+
+## 2026-11-19, Mai Văn Khai và Claude: ADR-004 chốt PostgreSQL và xác thực bằng JWT
+
+- Nội dung:
+  - Cơ sở dữ liệu PostgreSQL thay cho đề xuất MySQL 8, để sau này dùng pgvector cho tính năng AI. Thư viện: driver `postgresql`, `flyway-database-postgresql`, Testcontainers `postgresql`; Docker dùng image `pgvector/pgvector`. Chưa thêm `hibernate-vector` hay Spring AI vì giai đoạn 1 không cần.
+  - Xác thực bằng JWT qua `spring-boot-starter-oauth2-resource-server` (bỏ `spring-session-jdbc`). Để vẫn đáp ứng thu hồi ngay (BR-42.4, Q-64) và hết phiên sau 30 phút (NFR-01): access token 15 phút giữ trong bộ nhớ; refresh token trong cookie HttpOnly, lưu bản băm ở bảng `refresh_token`, xoay vòng mỗi lần dùng; mỗi yêu cầu kiểm trạng thái tài khoản và doanh nghiệp.
+  - Việc kéo theo (chưa làm): `gen_erd.py` sinh DDL PostgreSQL, EK-09 theo từ khóa PostgreSQL, bảng `refresh_token`; NFR-07 (3) dùng chỉ mục duy nhất có điều kiện thay cột sinh ra.
+- Mã: ADR-004, NFR-01, NFR-07, BR-42.4, Q-64, DS-02, DS-03
+- File: `docs/decisions/004-tech-stack.md`, `CLAUDE.md`, `design/api.md`, `docs/STATUS.md`, `docs/progress.md`
+
+## 2026-11-19, Mai Văn Khai và Claude: chốt framework ADR-004 (Spring Boot và React với shadcn/ui)
+
+- Nội dung:
+  - Nhóm chọn phương án C: backend Spring Boot cung cấp REST API, frontend React dùng shadcn/ui. ADR-004 ghi danh sách thư viện của từng phần kèm lý do theo NFR, BR và component shadcn/ui.
+  - Sửa các điểm lỗi thời: lọc tenant ở tầng service thay cho `@TenantId` (bảng `contract`, `order`, `price_list_version` thuộc cả hai bên); bỏ Apache POI và ZXing (tính năng giai đoạn 2); thêm chỗ lưu file tải lên; phiên lưu ở server (`spring-session-jdbc`) thay vì JWT để thu hồi phiên ngay khi khóa doanh nghiệp (BR-42.4).
+  - Còn mở: MySQL 8, demo local bằng Docker Compose, đổi tên bảng `order` (EK-09), Jakarta EE có bắt buộc không.
+  - DS-03 ghi quy ước REST (đường dẫn theo module, mã lỗi 400 đến 409); `CLAUDE.md` cập nhật mục Tech stack và thư mục `development/backend`, `development/frontend`.
+- Mã: ADR-004, ADR-001, ADR-006, DS-03, NFR-01, NFR-07, NFR-10, NFR-13, NFR-14, BR-42.4
+- File: `docs/decisions/004-tech-stack.md`, `CLAUDE.md`, `design/api.md`, `docs/STATUS.md`, `docs/progress.md`
+
 ## 2026-11-19, Mai Văn Khai và Claude: bỏ theo dõi các file riêng máy của graphify
 
 - Nội dung: `.gitignore` bỏ qua `graphify-out/cache/` (trừ `cache/semantic/`, tạo lại tốn token LLM), các thư mục ảnh chụp theo ngày `graphify-out/20*/`, `.graphify_python` (đường dẫn trình thông dịch của máy), `.graphify_build_state.json`, `.graphify_labels.pending.json`, `.graphify_detect.json`, `cost.json`. Gỡ 52 file này khỏi git (file vẫn còn trên máy). Vẫn chia sẻ `graph.json`, `GRAPH_REPORT.md`, `graph.html`, `manifest.json`, nhãn và `converted/`.

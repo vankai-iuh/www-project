@@ -1,18 +1,18 @@
 # STATUS — Trạng thái dự án
 
 > File này là "trí nhớ chung" của team. Giữ **ngắn** (≤ 80 dòng): chỉ trạng thái hiện tại.
-> Lịch sử chi tiết nằm trong `docs/handoff/` (mới nhất: `2026-11-18-mai-van-khai-class-diagram-review.md`), quyết định nằm trong `docs/decisions/`.
-> Cập nhật lần cuối: 2026-11-18, bởi: Mai Văn Khai (handoff: rà và sửa Class Diagram, ERD; Q-83, Q-84; PR #13)
+> Lịch sử chi tiết nằm trong `docs/handoff/` (mới nhất: `2026-11-20-mai-van-khai-orchestrate-dot-2.md`), quyết định nằm trong `docs/decisions/`.
+> Cập nhật lần cuối: 2026-11-20, bởi: Mai Văn Khai và Claude (handoff: bản tham khảo tới hết đợt 2, ADR-008 quy trình agent `/orchestrate`)
 
 ## Giai đoạn hiện tại
 
-**Giai đoạn 1 — Đặc tả yêu cầu** (`analysis/`)
+**Giai đoạn 1 — Đặc tả yêu cầu** (`analysis/`, chờ nhóm review) song song **Giai đoạn 3 — Develop** (bản tham khảo `development/` tới hết đợt 2)
 
 | Giai đoạn | Trạng thái |
 |---|---|
 | 1. Đặc tả yêu cầu | Đang làm |
-| 2. Thiết kế | Chưa bắt đầu |
-| 3. Develop | Chưa bắt đầu |
+| 2. Thiết kế | Đang làm (Class, ERD chờ duyệt; thiết kế giao diện theo từng UC) |
+| 3. Develop | Đang làm (bản tham khảo `development/`, cập nhật qua `/orchestrate`) |
 
 ## Thành viên & phân công
 
@@ -31,26 +31,31 @@
 | Báo cáo: Danh mục chữ viết tắt, Chương 1, 3.1, 3.2.1, 3.3.1 (sơ đồ), 3.3.2, 3.4 (26 sơ đồ Activity theo tác nhân) | Mai Văn Khai | `main` (PR #10, #12 đã merge) | Sinh bằng `build_uc_section.py`, `insert_uc_diagram.py`, `insert_activity_diagrams.py`. **Chờ nhóm review bản Word** |
 | Review quyết định điểm mù Q-76 đến Q-82, NFR-14 | Cả nhóm | `main` (PR #6) | Đã đưa vào `scenario.md`, `nfr.md`, `uc-specs.md` và báo cáo (15/11). **Chờ nhóm review** |
 | Duyệt sơ đồ Activity (26), Class và ERD | Mai Văn Khai | Activity: `main` (PR #12); Class, ERD: `khai/class-diagram-review` (PR #13, chờ duyệt) | Activity đã sửa thứ tự kiểm tra, guard true/false. Class: kế thừa tài khoản và tổ chức, tên quan hệ tiếng Anh, Association Class `DefaultDish`, bảng `portion_item`, Q-83, Q-84; giải thích ở `design/class/giai-thich-class-diagram.md`. **Mai Văn Khai review và duyệt ngày 19/11** |
+| Bản tham khảo `development/`: giai đoạn 0, UC-03, UC-01, UC-02, UC-06, UC-11 (xong đợt 2), khung điều hướng, trang tổng quan quản trị và nhà cung cấp | Mai Văn Khai và Claude với agent | `khai/UC-11-ho-so-nha-cung-cap` (tách từ nhánh UC-06, chưa push) | Backend 89/89, Vitest 59/59, Playwright 51 đạt. Tiếp: đợt 3 theo sitemap mục 5.2. Chờ Mai Văn Khai quyết: giới hạn tần suất API đăng ký công khai, thời gian chờ gửi lại link |
 
 ## Tiếp theo
 
 - [ ] Team đọc lại `analysis/scenario.md` (bản chuẩn giai đoạn 1), `analysis/scenario-phase2.md` và bản Word `analysis/report/KichBanNghiepVu - Nhom 14.docx` (xuất lại 13/11, 58 trang)
-- [ ] Họp nhóm: chốt **ADR-004** (đang Đề xuất, có 4 câu hỏi cuối file), rà **26 UC giai đoạn 1**, **phân công** (điền cột "Phụ trách" trong `use-cases.md`)
+- [ ] Họp nhóm: **ADR-004** đã chốt hết (19/11: backend Spring Boot, frontend React với shadcn/ui, PostgreSQL, JWT, chạy dịch vụ cục bộ, bảng `meal_order`); ERD đã chuyển sang PostgreSQL, rà **26 UC giai đoạn 1**, **phân công** (điền cột "Phụ trách" trong `use-cases.md`)
 - [ ] Team xem chênh lệch giữa sơ đồ Use Case Visual Paradigm `analysis/use-case-diagrams/UC-00-tong-quat-vp.png` và 26 UC giai đoạn 1 (`analysis/use-case-diagram.md` mục 6), quyết có sửa sơ đồ không; thêm file `.vpp` vào `design/vp/`
 - [ ] Xuất lại `KichBanNghiepVu - Nhom 14.docx` theo tên UC mới và Q-76 đến Q-82
 - [ ] Review trang sơ đồ Use Case ở báo cáo mục 3.3.1 (trang ngang, sơ đồ Visual Paradigm; sửa sơ đồ thì xuất lại PNG rồi chạy `insert_uc_diagram.py`)
-- [ ] Review Chương 1 (`analysis/overview.md`) và 3.1 rút gọn trong bản Word; bổ sung 1.5 b Phạm vi kỹ thuật khi chốt ADR-004; viết 3.2.2 Yêu cầu phi chức năng từ `analysis/nfr.md`; sửa đề mục 5.3 về Heading 2
+- [ ] Review Chương 1 (`analysis/overview.md`) và 3.1 rút gọn trong bản Word; bổ sung 1.5 b Phạm vi kỹ thuật theo ADR-004 (đã chốt); viết 3.2.2 Yêu cầu phi chức năng từ `analysis/nfr.md`; sửa đề mục 5.3 về Heading 2
 - [ ] Review trang Danh mục chữ viết tắt, mục 3.2.1 (danh sách use case theo tác nhân) và 3.3.2 (đặc tả chi tiết, không mã UC, BR, Q) của `analysis/report/DacTaHeThong - Nhom 14.docx` (chép từ `uc-specs.md`; sửa đặc tả thì chạy lại `analysis/report/tools/build_uc_section.py`). FR, Dữ liệu, bảng thông báo (S-09, S-10) thêm vào phần Bổ sung của từng UC
 - [ ] Duyệt quy tắc vẽ theo Visual Paradigm (agent viết 15/11): `design/class/drawing-rules.md`, `design/database/drawing-rules.md`, `design/sequence/drawing-rules.md`, bổ sung ở `design/activity/drawing-rules.md`; trả lời mục 8 "Câu hỏi còn mở" của từng file trước khi vẽ. Gọi lại agent cho loại sơ đồ khác: "dùng agent vp-rules-researcher cho <loại>"
 - [ ] Quyết ADR-002 cho Class, ERD, Sequence (thành viên vẽ hay Claude vẽ bằng script); vẽ Sequence theo `design/sequence/drawing-rules.md`; đưa sơ đồ đã duyệt vào báo cáo mục 3.4 đến 3.6
 - [ ] Mai Văn Khai review và duyệt PR #13 (Class, ERD): đọc `design/class/giai-thich-class-diagram.md`, 5 ảnh `design/class/class-*.png`; sau đó đưa Class vào báo cáo 3.5, ERD vào 3.6
-- [ ] Bổ sung vào `uc-specs.md` BR-32.4 vế "tính trên lượt chưa hủy" (Q-83); đổi tên bảng `order` (EK-09)
+- [ ] Mai Văn Khai quyết giới hạn tần suất API đăng ký công khai và thời gian chờ gửi lại link; sau đó `/orchestrate` đợt 3 (sitemap mục 5.2) ở phiên mới
+- [ ] Nhóm đọc `docs/development-plan.md`, ADR-008, `docs/dev-guides/` (hướng dẫn tự code từng UC) và phân công UC; bản tham khảo đã có giai đoạn 0, UC-03, UC-01, UC-02, UC-06, UC-11
+- [ ] Bổ sung vào `uc-specs.md` BR-32.4 vế "tính trên lượt chưa hủy" (Q-83)
 
 ## Đã xong
 
+- [x] Đợt 2 (20/11/2026, `/orchestrate`): UC-02 Đăng ký, UC-06 Xác minh, UC-11 Hồ sơ công khai nhà cung cấp; QA APPROVED, Security PASS; hướng dẫn tự code `docs/dev-guides/uc-02-*.md`, `uc-06-*.md`, `uc-11-*.md`
 - [x] Kịch bản nghiệp vụ gốc, kịch bản hoàn chỉnh `analysis/scenario.md` (15 giai đoạn, dữ liệu mẫu, trạng thái) và bản văn xuôi `analysis/scenario-narrative.md`
 - [x] Cấu trúc thư mục 3 giai đoạn, workflow `/start` · `/handoff` · `/elicit`, khung analysis và design
-- [x] ADR-001 (Multi-tenant SaaS), ADR-002 (Visual Paradigm), ADR-003 (MoSCoW cho development), ADR-005 (PlantUML cho Use Case và Activity); nháp ADR-004 tech stack
+- [x] ADR-007 (19/11): repo mã nguồn riêng, MVC nhiều tầng chia module, gói `www.n14`; ADR-008 (20/11): phát triển bằng agent qua `/orchestrate`
+- [x] ADR-001 (Multi-tenant SaaS), ADR-002 (Visual Paradigm), ADR-003 (MoSCoW cho development), ADR-005 (PlantUML cho Use Case và Activity); ADR-004 tech stack (chốt 19/11: Spring Boot, React với shadcn/ui, PostgreSQL, JWT)
 - [x] Gom UC thành 5 nhóm, đánh số lại (bảng đối chiếu mã cũ trong `use-cases.md`)
 - [x] ADR-006 (13/11): giai đoạn 1 gồm 25 UC, cập nhật thành **26 UC** khi thêm UC-42 (Q-61); 16 UC sang giai đoạn 2 (`analysis/scenario-phase2.md`); NCC dùng một tài khoản Admin NCC
 - [x] Q-58, Q-59 (cơ cấu suất theo mô hình CaterSoft); Q-74 (số lượng chọn dùng chung cho mọi nhóm món); Q-42 cập nhật (danh mục nguyên liệu và định lượng sang giai đoạn 2)
@@ -64,12 +69,11 @@
 - [x] Quy tắc viết WR-01 đến WR-53, KT-01 đến KT-07 (`analysis/uc/writing-rules.md`, áp dụng mọi tài liệu); rà `uc-specs.md` theo quy tắc; tên UC bỏ `&` và viết đủ "nhà cung cấp" (14/11)
 - [x] Báo cáo (17/11): Chương 1 Tổng quan đề tài, 3.1 rút gọn, danh sách use case ở 3.2.1, đặc tả chi tiết ở 3.3.2; script tìm đề mục bỏ qua Mục lục
 - [x] Sơ đồ Activity: sửa thứ tự kiểm tra, guard true/false, vòng lặp UC-22, đầu mũi tên; báo cáo 3.4 có 26 sơ đồ theo tác nhân (17/11, PR #12)
-- [x] Merge vào `main`: PR #1 đến #12 (PR #11 merge nhầm vào nhánh của PR #10, đưa lại vào `main` bằng PR #12)
-- [x] Xuất lại `KichBanNghiepVu - Nhom 14.docx` từ `scenario.md` theo định dạng file chuẩn (13/11)
+- [x] Merge vào `main`: PR #1 đến #12; xuất lại `KichBanNghiepVu - Nhom 14.docx` theo định dạng file chuẩn (13/11)
 
 ## Câu hỏi nghiệp vụ còn mở
 
-Theo dõi tại `analysis/scenario.md` mục 5. **Đã chốt** (84/85): từ Q-01 đến Q-56 và từ Q-58 đến Q-85 (Q-85 lần gửi xác minh chuyển `VERIFIED` khi được duyệt, chốt 19/11; Q-83 đặt lại sau khi hủy tạo lượt mới, Q-84 gói trong phiên bản là bản chép riêng, chốt 18/11). **Q-57** (ai vận hành quầy phát suất) chuyển giai đoạn 2 cùng UC-40. Lịch sử rà soát: `analysis/scenario-review.md`, `analysis/review/`.
+Theo dõi tại `analysis/scenario.md` mục 5. **Đã chốt** (89/90): từ Q-01 đến Q-56 và từ Q-58 đến Q-90 (Q-89 độ mạnh mật khẩu, Q-90 định dạng số điện thoại, chốt 19/11; Q-88 NCC lập bảng kê thủ công khi kỳ đã kết thúc mà chưa có bảng kê, chốt 19/11; Q-87 phương thức thanh toán do NCC khai, không ghi trong hợp đồng, chốt 19/11; Q-86 thanh toán VietQR tự động qua webhook thuộc giai đoạn 2, chốt 19/11; Q-85 lần gửi xác minh chuyển `VERIFIED` khi được duyệt, chốt 19/11; Q-83 đặt lại sau khi hủy tạo lượt mới, Q-84 gói trong phiên bản là bản chép riêng, chốt 18/11). **Q-57** (ai vận hành quầy phát suất) chuyển giai đoạn 2 cùng UC-40. Lịch sử rà soát: `analysis/scenario-review.md`, `analysis/review/`.
 
 Nhật ký từng lần thay đổi: `docs/progress.md`.
 

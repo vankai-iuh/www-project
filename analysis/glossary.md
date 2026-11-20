@@ -55,7 +55,7 @@
 | Dòng đơn | `OrderLine` | Một dòng của đơn hàng theo gói, phần, món, lưu bản sao tên và đơn giá tại thời điểm chốt cùng số suất đặt, giao, nhận (BR-34.6, BR-34.8). |
 | Nhân viên NCC | `SupplierStaff` | Tài khoản của NCC với vai trò Quản lý / Bếp / Giao hàng **Giai đoạn 2** (ADR-006). |
 | Giờ giao thực tế | `Order.deliveredAt` | Lúc tài xế bấm Đã giao; dùng tính tỷ lệ đúng giờ và mốc 2 giờ để F đánh dấu hoàn thành |
-| Đơn hàng | `Order` | Gom các lượt đặt món của một doanh nghiệp trong một ca/ngày **theo từng hợp đồng (NCC)** khi chốt; lưu cố định đơn giá. Loại: `REGULAR` / `SUPPLEMENTARY`. Mã đơn dạng <số hợp đồng>-<yyyyMMdd>-<loại bữa>-<số thứ tự>; dòng đơn lưu bản sao tên gói, phần, món (Q-81) |
+| Đơn hàng | `Order` (bảng `meal_order`) | Gom các lượt đặt món của một doanh nghiệp trong một ca/ngày **theo từng hợp đồng (NCC)** khi chốt; lưu cố định đơn giá. Loại: `REGULAR` / `SUPPLEMENTARY`. Mã đơn dạng <số hợp đồng>-<yyyyMMdd>-<loại bữa>-<số thứ tự>; dòng đơn lưu bản sao tên gói, phần, món (Q-81) |
 | Đơn bổ sung | `Order` (type `SUPPLEMENTARY`) | Admin DN lập sau khi ca chốt để thêm suất; NCC phải chấp nhận **Giai đoạn 2** (ADR-006). |
 | Chốt đơn | `OrderClosing` | Khóa đặt món khi đóng ca và chốt số lượng |
 | Phiếu tổng hợp sản xuất | `ProductionSummary` | Số phần từng món và nguyên liệu cần (số phần × định lượng) **Giai đoạn 2** (ADR-006). |
@@ -71,5 +71,6 @@
 | Xử lý vi phạm | `SupplierSanction` | Cảnh báo / tạm khóa / vô hiệu hóa NCC, có lý do và lịch sử |
 | Khoản điều chỉnh | `StatementAdjustment` | Chênh lệch (âm/dương) phát sinh sau khi bảng kê đã tạo, cộng vào bảng kê kỳ sau |
 | Hủy phục vụ đột xuất | `ServiceCancellation` | Hủy ca sau giờ mở đặt món, hai bên xác nhận; có thể kèm số suất vẫn tính tiền |
-| Thanh toán | `Payment` | Một lần thu ghi nhận cho bảng kê (trả ngoài hệ thống); một bảng kê có thể có nhiều lần thu. Trạng thái `RECORDED`; ghi nhầm thì NCC hủy, lần thu chuyển `VOIDED` và không tính vào số đã thu (Q-82) |
+| Thanh toán | `Payment` | Phiếu thanh toán (lần thu) của bảng kê (trả ngoài hệ thống); một bảng kê có thể có nhiều lần thu. Admin doanh nghiệp tạo phiếu ở `PENDING` (chờ NCC xác nhận); NCC xác nhận đã thu thì chuyển `RECORDED` (Q-87); ghi nhầm thì NCC hủy, lần thu chuyển `VOIDED` và không tính vào số đã thu (Q-82). Mỗi lần thu ghi một phương thức thanh toán của NCC (Q-87) |
+| Phương thức thanh toán | `PaymentMethod` | Cách NCC nhận tiền, do NCC khai trong mục thanh toán: Tiền mặt (`CASH`) hoặc Chuyển khoản (`BANK_TRANSFER`) kèm ngân hàng, số tài khoản, chủ tài khoản. Không ghi trong hợp đồng, để hai bên đổi cách trả linh động (vd ngân hàng bị lỗi); ngưng dùng thì chuyển `INACTIVE`; đã dùng cho lần thu thì không sửa thông tin tài khoản (Q-87) |
 | Hàng đợi thông báo | `NotificationOutbox` | Thông báo ghi trong cùng giao dịch nghiệp vụ, khóa chống trùng (sự kiện, đối tượng, người nhận); tác vụ riêng gửi email, thử lại tối đa 5 lần (Q-71, NFR-13) |
