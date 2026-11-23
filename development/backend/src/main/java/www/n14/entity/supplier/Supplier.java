@@ -10,12 +10,14 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.JoinTable;
 import jakarta.persistence.ManyToMany;
 import jakarta.persistence.Table;
+import java.text.Normalizer;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Set;
 import lombok.AccessLevel;
 import lombok.Getter;
@@ -58,6 +60,9 @@ public class Supplier {
     private Integer dailyOutput;
     private Integer preparationLeadTimeHours;
 
+    /** BR-12.7: searchKey(tên hiển thị) và searchKey(tên pháp lý); tính lại mỗi khi đổi tên. */
+    private String searchText;
+
     /** Khu vực giao (BR-11.2). */
     @ManyToMany
     @JoinTable(name = "supplier_ward", joinColumns = @JoinColumn(name = "supplier_id"),
@@ -81,6 +86,7 @@ public class Supplier {
             this.foodSafetyCertFileKey = foodSafetyCert.key();
             this.foodSafetyCertFileName = foodSafetyCert.originalName();
         }
+        refreshSearchText();
     }
 
     /**
@@ -120,6 +126,7 @@ public class Supplier {
         this.deliveryWards.addAll(deliveryWards);
         this.mealTypes.clear();
         this.mealTypes.addAll(mealTypes);
+        refreshSearchText();
     }
 
     /** Thay ảnh đại diện; trả khóa ảnh cũ (null nếu chưa có) để xóa sau commit. */
@@ -144,6 +151,20 @@ public class Supplier {
     public void changeLegalInfo(String legalName, String taxCode) {
         this.legalName = legalName;
         this.taxCode = taxCode;
+        refreshSearchText();
+    }
+
+    /** Điền search_text cho dữ liệu có trước V12 và mọi lần đổi tên. */
+    public void refreshSearchText() {
+        String display = displayName == null ? "" : searchKey(displayName);
+        String legal = legalName == null ? "" : searchKey(legalName);
+        this.searchText = (display + " " + legal).strip();
+    }
+
+    /** Bỏ dấu tiếng Việt, đ thành d, chữ thường, gộp khoảng trắng (BR-12.7); dùng cho cả từ khóa tìm kiếm. */
+    public static String searchKey(String text) {
+        String noMarks = Normalizer.normalize(text, Normalizer.Form.NFD).replaceAll("\\p{M}", "");
+        return noMarks.replace('đ', 'd').replace('Đ', 'D').toLowerCase(Locale.ROOT).strip().replaceAll("\\s+", " ");
     }
 
     /** UC-06 bước 6: hiện trên trang tìm kiếm (BR-06.1); người xác minh ghi ở lần gửi. */

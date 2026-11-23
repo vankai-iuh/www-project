@@ -1,5 +1,7 @@
 # UC-14 Phản hồi lời mời hợp tác
 
+> Ghi chú 20/11/2026: bản tham khảo đợt 4 dùng đường dẫn API theo `design/ui/dot-4-hop-tac-nhan-vien.md` mục 9 (`/api/company/**`, `/api/supplier/**`, `/api/public/**`), khác các đường dẫn bên dưới; hướng dẫn này sẽ viết lại theo mã sau khi xong hết tính năng.
+
 > Giai đoạn 2, module `supplier`, mức Must. Cần có trước: UC-13. Đặc tả: UC-14.
 
 ## 1. Mục tiêu

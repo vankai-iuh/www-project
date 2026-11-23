@@ -19,7 +19,7 @@ export const profileSchema = z
   .object({
     displayName: z.string().trim().min(1, "Vui lòng nhập tên hiển thị.").max(255, "Tên hiển thị tối đa 255 ký tự."),
     deliveryWards: z
-      .array(z.object({ id: z.number(), name: z.string(), province: z.string() }))
+      .array(z.object({ id: z.number(), name: z.string(), provinceId: z.number(), provinceName: z.string() }))
       .min(1, "Vui lòng chọn khu vực giao."),
     minCapacity: capacity,
     maxCapacity: capacity,
@@ -51,7 +51,7 @@ const str = (n: number | undefined) => (n == null ? "" : String(n));
 export function toFormValues(p: SupplierProfile): ProfileFormInput {
   return {
     displayName: p.displayName ?? "",
-    deliveryWards: (p.deliveryWards ?? []).map((w) => ({ id: w.id!, name: w.name ?? "", province: w.province ?? "" })),
+    deliveryWards: (p.deliveryWards ?? []).map((w) => ({ id: w.id!, name: w.name ?? "", provinceId: w.provinceId!, provinceName: w.provinceName ?? "" })),
     minCapacity: str(p.minCapacity),
     maxCapacity: str(p.maxCapacity),
     servesSavory: p.servesSavory ?? false,
@@ -63,7 +63,7 @@ export function toFormValues(p: SupplierProfile): ProfileFormInput {
     kitchen: {
       name: p.kitchen?.name ?? "",
       address: p.kitchen?.address ?? "",
-      province: p.kitchen?.provinceName ?? "",
+      province: str(p.kitchen?.provinceId),
       wardId: str(p.kitchen?.wardId),
     },
   };

@@ -1,9 +1,12 @@
 package www.n14.repository.account;
 
 import jakarta.persistence.LockModeType;
+import java.time.Instant;
 import java.util.Optional;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Lock;
+import org.springframework.data.jpa.repository.Modifying;
+import org.springframework.data.jpa.repository.Query;
 import www.n14.entity.account.RefreshToken;
 
 public interface RefreshTokenRepository extends JpaRepository<RefreshToken, Long> {
@@ -11,4 +14,9 @@ public interface RefreshTokenRepository extends JpaRepository<RefreshToken, Long
     /** Khóa dòng: hai yêu cầu làm mới cùng một token thì yêu cầu sau thấy token đã bị thu hồi. */
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     Optional<RefreshToken> findByTokenHash(String tokenHash);
+
+    /** Vô hiệu hóa tài khoản thu hồi mọi phiên đang mở (UC-04 luồng 3c, BR-04.11). */
+    @Modifying
+    @Query("update RefreshToken t set t.revokedAt = :now where t.userAccount.id = :accountId and t.revokedAt is null")
+    void revokeAll(Long accountId, Instant now);
 }

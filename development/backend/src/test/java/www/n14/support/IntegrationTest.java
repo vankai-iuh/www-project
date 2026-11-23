@@ -53,16 +53,16 @@ public abstract class IntegrationTest {
         mvc = MockMvcBuilders.webAppContextSetup(context).apply(springSecurity()).build();
         clock.reset();
         jdbc.execute("truncate notification_outbox, account_token, pending_registration, refresh_token, user_account, "
-                + "employee, department, company, supplier, ward, meal_type "
+                + "employee, department, company, supplier, address, ward, province, meal_type "
                 + "restart identity cascade");
     }
 
     /** Tài khoản doanh nghiệp: tạo phường, doanh nghiệp, phòng ban, nhân viên, tài khoản. Trả id tài khoản. */
     protected long companyAccount(String email, String role, String status, String companyStatus) {
-        long ward = insert("insert into ward (name, province) values ('Phường Tân Thuận', 'TP. Hồ Chí Minh')");
+        long ward = ward("Phường Tân Thuận", "TP. Hồ Chí Minh");
         String taxCode = "03123456" + String.format("%02d", 78 + taxCodeSeq++);   // lần đầu 0312345678
-        long company = insert("insert into company (legal_name, tax_code, status, ward_id) values "
-                + "('Công ty An Phát', ?, ?, ?)", taxCode, companyStatus, ward);
+        long company = insert("insert into company (legal_name, tax_code, status, address_id) values "
+                + "('Công ty An Phát', ?, ?, ?)", taxCode, companyStatus, address("12 Nguyễn Văn Linh", ward));
         long department = insert("insert into department (name, company_id) values ('Chưa phân loại', ?)", company);
         long employee = insert("insert into employee (employee_code, full_name, company_id, department_id) values "
                 + "('NV001', 'Nguyễn Thị Lan', ?, ?)", company, department);
@@ -71,8 +71,15 @@ public abstract class IntegrationTest {
                 email, passwordEncoder.encode(PASSWORD), status, role, employee);
     }
 
+    /** Phường/Xã thuộc tỉnh theo tên; tỉnh chưa có thì tạo. */
     protected long ward(String name, String province) {
-        return insert("insert into ward (name, province) values (?, ?)", name, province);
+        long provinceId = insert("insert into province (name) values (?) "
+                + "on conflict (name) do update set name = excluded.name", province);
+        return insert("insert into ward (name, province_id) values (?, ?)", name, provinceId);
+    }
+
+    protected long address(String street, long wardId) {
+        return insert("insert into address (street, ward_id) values (?, ?)", street, wardId);
     }
 
     protected long supplierAccount(String email) {

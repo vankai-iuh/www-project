@@ -41,7 +41,7 @@ public record SupplierProfileResponse(
     }
 
     public record KitchenInfo(String code, String name, String address, Long wardId, String wardName,
-            String provinceName) {
+            Long provinceId, String provinceName) {
     }
 
     public record FoodSafetyCert(String fileName, LocalDate issuedOn, LocalDate expiresOn, boolean valid) {

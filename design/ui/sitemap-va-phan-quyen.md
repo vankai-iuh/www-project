@@ -52,7 +52,7 @@ Admin doanh nghiệp (/company)
 Nhà cung cấp (/supplier)
   /supplier                       Trang chủ: việc cần làm                [giữ chỗ]
   /supplier/profile               Hồ sơ công khai, trạng thái xác minh (UC-11, UC-02)  [đã làm]
-  /supplier/dishes                Ngân hàng món, nhóm món (UC-25)
+  /supplier/dishes                Ngân hàng món, nhóm món (UC-25)  [đã làm]
   /supplier/packages              Gói suất mẫu, cơ cấu suất (UC-28)
   /supplier/packages/:id          Sửa gói suất (UC-28)
   /supplier/invitations           Lời mời nhận được (UC-14)
@@ -159,8 +159,8 @@ Theo `docs/development-plan.md` (giai đoạn 1 đến 8) và chuỗi phụ thu�
 | 0 | Khung bốn vùng: bố cục, menu theo vai trò, trang chủ có ô trống; trang tài khoản tối thiểu | Tất cả | Mọi màn hình sau gắn vào khung này; kiểm phân quyền chuyển trang ngay từ đầu | Xong (`khung-dieu-huong.md`) |
 | 1 | Đăng nhập (UC-03); đăng ký doanh nghiệp, kích hoạt (UC-01) | Khách | Tạo ra tài khoản doanh nghiệp, điểm vào của mọi luồng | Xong |
 | 2 | Đăng ký nhà cung cấp (UC-02); xác minh nhà cung cấp (UC-06); hồ sơ nhà cung cấp (UC-11) | Khách, Quản trị, NCC | Tạo ra nhà cung cấp đã xác minh, có hồ sơ đủ để tìm thấy | Xong (20/11/2026) |
-| 3 | Ngân hàng món (UC-25); gói suất mẫu (UC-28) | NCC | Gói suất là đầu vào của bảng giá; làm song song với đợt 4 | Chưa làm |
-| 4 | Tìm nhà cung cấp (UC-12); mời hợp tác (UC-13); phản hồi lời mời (UC-14); nhân viên (UC-04) | Khách, Admin DN, NCC | Tạo quan hệ hợp tác; có nhân viên để đặt món ở đợt 7 | Chưa làm |
+| 3 | Ngân hàng món (UC-25); gói suất mẫu (UC-28) | NCC | Gói suất là đầu vào của bảng giá; làm song song với đợt 4 | Xong (UC-25, UC-28 xong 20/11/2026) |
+| 4 | Tìm nhà cung cấp (UC-12); mời hợp tác (UC-13); phản hồi lời mời (UC-14); nhân viên (UC-04) | Khách, Admin DN, NCC | Tạo quan hệ hợp tác; có nhân viên để đặt món ở đợt 7 | Xong (20/11/2026, `dot-4-hop-tac-nhan-vien.md`) |
 | 5 | Bảng giá (UC-16, UC-17); hợp đồng (UC-18, UC-19) | NCC, Admin DN | Có bảng giá và hợp đồng hiệu lực mới thiết lập được thực đơn | Chưa làm |
 | 6 | Ca ăn (UC-26); thực đơn phục vụ (UC-27); thực đơn tuần (UC-29) | NCC | Thực đơn tuần đã công bố mới mở được ca đặt món | Chưa làm |
 | 7 | Đặt món (UC-32, ưu tiên điện thoại); đơn theo ngày, giao hàng (UC-37); nhận hàng (UC-38) | Nhân viên, NCC, Admin DN | Luồng dùng hằng ngày; kiểm hiệu năng NFR-04 | Chưa làm |

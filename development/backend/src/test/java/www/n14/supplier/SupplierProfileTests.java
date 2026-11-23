@@ -197,6 +197,7 @@ class SupplierProfileTests extends IntegrationTest {
                 .andExpect(jsonPath("$.kitchen.address").value("45 Hậu Giang"))
                 .andExpect(jsonPath("$.kitchen.wardId").value(wardId))
                 .andExpect(jsonPath("$.kitchen.wardName").value("Phường Bình Tây"))
+                .andExpect(jsonPath("$.kitchen.provinceId").value(provinceId()))
                 .andExpect(jsonPath("$.kitchen.provinceName").value("TP. Hồ Chí Minh"))
                 .andExpect(jsonPath("$.foodSafetyCert").doesNotExist())
                 .andExpect(jsonPath("$.menuPhotos.length()").value(0))
@@ -225,7 +226,8 @@ class SupplierProfileTests extends IntegrationTest {
                 .andExpect(jsonPath("$.preparationLeadTimeHours").value(24))
                 .andExpect(jsonPath("$.deliveryWards.length()").value(2))
                 .andExpect(jsonPath("$.deliveryWards[0].name").value("Phường An Đông"))
-                .andExpect(jsonPath("$.deliveryWards[0].province").value("TP. Hồ Chí Minh"))
+                .andExpect(jsonPath("$.deliveryWards[0].provinceId").value(provinceId()))
+                .andExpect(jsonPath("$.deliveryWards[0].provinceName").value("TP. Hồ Chí Minh"))
                 .andExpect(jsonPath("$.deliveryWards[1].id").value(wardId))
                 .andExpect(jsonPath("$.mealTypes[0].id").value(lunch))
                 .andExpect(jsonPath("$.mealTypes[0].name").value("Trưa"))
@@ -234,6 +236,7 @@ class SupplierProfileTests extends IntegrationTest {
                 .andExpect(jsonPath("$.kitchen.name").value("Bếp Bình Tây"))
                 .andExpect(jsonPath("$.kitchen.address").value("12 Tân Hòa Đông"))
                 .andExpect(jsonPath("$.kitchen.wardId").value(otherWardId))
+                .andExpect(jsonPath("$.kitchen.wardName").value("Phường An Đông"))
                 .andExpect(jsonPath("$.missingFields.length()").value(0))
                 // Không đổi thông tin pháp lý (BR-11.7).
                 .andExpect(jsonPath("$.legalName").value("Công ty Suất ăn 0301234567"))
@@ -680,5 +683,9 @@ class SupplierProfileTests extends IntegrationTest {
                 .isNull();
         as(supplier, get(PROFILE)).andExpect(status().isOk()).andExpect(content().contentTypeCompatibleWith(
                 MediaType.APPLICATION_JSON));
+    }
+
+    private long provinceId() {
+        return jdbc.queryForObject("select id from province where name = 'TP. Hồ Chí Minh'", Long.class);
     }
 }
