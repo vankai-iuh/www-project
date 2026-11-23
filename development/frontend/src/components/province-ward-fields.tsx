@@ -11,7 +11,7 @@ export function ProvinceWardFields<T extends FieldValues>({
   const wardName = ward_ as Path<T>;
   const province = useWatch({ control: form.control, name: provinceName }) as string;
   const provinces = useProvinces();
-  const wards = useWards(province || undefined);
+  const wards = useWards(province ? Number(province) : undefined);
   return (
     <>
       <Controller
@@ -32,7 +32,7 @@ export function ProvinceWardFields<T extends FieldValues>({
                 <SelectValue placeholder={provinces.isPending ? "Đang tải…" : "Chọn Tỉnh/Thành phố"} />
               </SelectTrigger>
               <SelectContent>
-                {provinces.data?.map((p) => <SelectItem key={p} value={p}>{p}</SelectItem>)}
+                {provinces.data?.map((p) => <SelectItem key={p.id} value={String(p.id)}>{p.name}</SelectItem>)}
               </SelectContent>
             </Select>
             {provinces.data?.length === 0 && (

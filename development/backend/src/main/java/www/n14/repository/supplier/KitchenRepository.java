@@ -7,6 +7,6 @@ import www.n14.entity.supplier.Kitchen;
 
 public interface KitchenRepository extends JpaRepository<Kitchen, Long> {
 
-    @EntityGraph(attributePaths = "ward")
+    @EntityGraph(attributePaths = "address.ward")
     Optional<Kitchen> findBySupplierIdAndCode(Long supplierId, String code);
 }

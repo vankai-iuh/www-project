@@ -53,4 +53,23 @@ public class DishCategory {
     public static List<DishCategory> defaults(Supplier supplier) {
         return DEFAULTS.stream().map(d -> new DishCategory(d.get(0), d.get(1), supplier)).toList();
     }
+
+    /** UC-25 luồng 3e: nhóm mới ở trạng thái ACTIVE; mã đã chuẩn hóa ở DTO. */
+    public static DishCategory create(String code, String name, Supplier supplier) {
+        return new DishCategory(code, name, supplier);
+    }
+
+    /** Luồng 3e chỉ cho sửa tên; mã giữ nguyên để cơ cấu và thực đơn đang dùng không đổi. */
+    public void rename(String name) {
+        this.name = name;
+    }
+
+    /** BR-25.6: chỉ chặn dùng mới; món, gói, thực đơn đang dùng nhóm giữ nguyên. */
+    public void deactivate() {
+        this.status = RecordStatus.INACTIVE;
+    }
+
+    public void activate() {
+        this.status = RecordStatus.ACTIVE;
+    }
 }

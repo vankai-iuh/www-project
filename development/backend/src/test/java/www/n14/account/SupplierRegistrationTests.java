@@ -165,9 +165,10 @@ class SupplierRegistrationTests extends IntegrationTest {
                 .containsEntry("food_safety_cert_file_name", "attp.pdf");
         assertThat(supplier.get("food_safety_cert_issued_on").toString()).isEqualTo("2026-01-15");
         assertThat(supplier.get("food_safety_cert_expiry").toString()).isEqualTo("2029-01-15");
-        assertThat(jdbc.queryForMap("select code, name, address, ward_id from kitchen"))
+        assertThat(jdbc.queryForMap("select k.code, k.name, a.street, a.ward_id from kitchen k "
+                        + "join address a on a.id = k.address_id"))
                 .containsEntry("code", "B01").containsEntry("name", null)
-                .containsEntry("address", "45 Hậu Giang").containsEntry("ward_id", wardId);
+                .containsEntry("street", "45 Hậu Giang").containsEntry("ward_id", wardId);
         assertThat(jdbc.queryForList("select code from dish_category where status = 'ACTIVE' order by id", String.class))
                 .containsExactly("MM", "MCHAY", "COM", "MCANH", "CANHCHAY", "MX", "XAOCHAY", "TM");
         long accountId = jdbc.queryForObject("select id from user_account where email = 'tam@phucloc.vn'", Long.class);

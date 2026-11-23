@@ -1,5 +1,7 @@
 # UC-04 Quản lý nhân viên doanh nghiệp
 
+> Ghi chú 20/11/2026: bản tham khảo đợt 4 dùng đường dẫn API theo `design/ui/dot-4-hop-tac-nhan-vien.md` mục 9 (`/api/company/**`, `/api/supplier/**`, `/api/public/**`), khác các đường dẫn bên dưới; hướng dẫn này sẽ viết lại theo mã sau khi xong hết tính năng.
+
 > Giai đoạn 1, module `account`, mức Must. Cần có trước: UC-01 (doanh nghiệp, Admin đầu tiên), 0.4 (thu hồi token), 0.6 (email). Đặc tả: UC-04.
 
 ## 1. Mục tiêu

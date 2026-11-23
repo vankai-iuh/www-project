@@ -43,7 +43,9 @@
 | Tài khoản doanh nghiệp | `CompanyUserAccount` | Tài khoản của Admin doanh nghiệp hoặc nhân viên, gắn đúng một hồ sơ `Employee`; vai trò `COMPANY_ADMIN` / `EMPLOYEE` (ADR-006). |
 | Tài khoản quản trị nền tảng | `PlatformAdminAccount` | Tài khoản của Quản trị nền tảng: xác minh NCC, khóa / mở khóa doanh nghiệp (`analysis/actors.md`). |
 | Tổ chức | `Organization` (trừu tượng) | Phần chung của doanh nghiệp và NCC (tenant, ADR-001): tên pháp lý, mã số thuế. ERD không có bảng riêng; cột chép xuống `company` và `supplier`. |
-| Phường/Xã | `Ward` | Danh mục Phường/Xã của hệ thống (dữ liệu khởi tạo sẵn), dùng cho khu vực giao của NCC và địa chỉ giao hàng (BR-11.2, BR-18.5). |
+| Tỉnh/Thành phố | `Province` | Danh mục 34 Tỉnh/Thành phố sau sáp nhập (từ 1/7/2025), nạp sẵn cùng danh mục Phường/Xã (BR-01.2). |
+| Phường/Xã | `Ward` | Danh mục Phường/Xã của hệ thống (dữ liệu khởi tạo sẵn), thuộc một Tỉnh/Thành phố; dùng cho khu vực giao của NCC và trong mỗi địa chỉ (BR-11.2, BR-18.5). |
+| Địa chỉ | `Address` | Số nhà và đường kèm Phường/Xã; mỗi địa chỉ thuộc đúng một chủ: công ty, bếp hoặc điểm giao của hợp đồng (BR-01.2, BR-11.8, BR-18.5). |
 | Loại bữa | `MealType` | Danh mục hệ thống: Sáng, Trưa, Chiều, Tối, kèm giờ mở, đóng, giao mặc định (BR-26.2, BR-26.10). |
 | Phạm vi hợp đồng theo loại bữa | `ContractScope` | Một dòng phạm vi của hợp đồng: loại bữa, các thứ phục vụ, số suất dự kiến tối thiểu và tối đa (BR-18.7, Q-78). |
 | Phiên bản bảng giá | `PriceListVersion` | Một phiên bản của bảng giá giữa một doanh nghiệp và một NCC, có trạng thái và ngày hiệu lực (BR-16.2, Q-77). |

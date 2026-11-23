@@ -37,12 +37,12 @@ Chi tiết các mục chưa đạt:
 
 - Không có.
 
-## 2. Class Diagram (4 sơ đồ, 43 class, 66 quan hệ)
+## 2. Class Diagram (4 sơ đồ, 45 class, 68 quan hệ)
 
 | Mục | Kết quả | Chi tiết |
 |---|---|---|
-| CK-01 | Chưa đạt | 43 class; chưa có trong glossary: SupplierMenuPhoto |
-| CK-02 | Đạt | 170 thuộc tính và 66 quan hệ có nguồn |
+| CK-01 | Chưa đạt | 45 class; chưa có trong glossary: SupplierMenuPhoto |
+| CK-02 | Đạt | 169 thuộc tính và 68 quan hệ có nguồn |
 | CK-03 | Chưa đạt | multiplicity sai cú pháp: ['Supplier-SupplierMenuPhoto'] |
 | CK-04 | Đạt | thoi đặc ở đầu tổng thể, multiplicity đầu tổng thể là 1 ở 25 composition |
 | CK-05 | Đạt | literal trạng thái khớp scenario và uc-specs; CompanyRole, SupplierRole, BillingCycle, PaymentMethodType là mã đề xuất (tiếng Anh của giá trị trong đặc tả) |
@@ -52,17 +52,17 @@ Chi tiết các mục chưa đạt:
 | CK-09 | Kiểm tay | file mô tả design/class-diagram.md cần rà KT-01 đến KT-07 bằng tay |
 | CK-10 | Đạt | không đường nào cắt class, không đoạn trùng, nhãn ngoài khung và không đè đường khác |
 | CK-11 | Đạt | 5 quan hệ kế thừa, 2 class trừu tượng |
-| CK-12 | Đạt | 41 association có tên tiếng Anh, composition không đặt tên |
+| CK-12 | Đạt | 43 association có tên tiếng Anh, composition không đặt tên |
 | CK-13 | Đạt | 1 Association Class, không có class nối rỗng |
 | Style | Đạt | nền trắng, viền và chữ đen trong XML; 5 sơ đồ PNG |
 
-## 3. ERD (4 sơ đồ, 47 bảng)
+## 3. ERD (4 sơ đồ, 49 bảng)
 
 | Mục | Kết quả | Chi tiết |
 |---|---|---|
-| EK-01 | Chưa đạt | 39 bảng thực thể; chưa có trong glossary: SupplierMenuPhoto |
+| EK-01 | Chưa đạt | 41 bảng thực thể; chưa có trong glossary: SupplierMenuPhoto |
 | EK-02 | Đạt | mọi cột có nguồn (thuộc tính class hoặc quan hệ) |
-| EK-03 | Đạt | mỗi bảng có khóa chính; 75 khóa ngoại trỏ tới bảng có thật |
+| EK-03 | Đạt | mỗi bảng có khóa chính; 77 khóa ngoại trỏ tới bảng có thật |
 | EK-04 | Đạt | 5 quan hệ nhiều nhiều đã tách bảng nối: supplier_meal_type, supplier_ward, dish_dish_category, portion_item, meal_registration_dish |
 | EK-05 | Kiểm tay | ràng buộc ER-29 (unique, check) chưa vẽ; ghi trong schema.sql khi chốt |
 | EK-06 | Đạt | literal trạng thái khớp scenario và uc-specs; CompanyRole, SupplierRole, BillingCycle, PaymentMethodType là mã đề xuất (tiếng Anh của giá trị trong đặc tả) |

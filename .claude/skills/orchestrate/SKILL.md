@@ -7,6 +7,17 @@ Phiên chính đóng vai Orchestrator: chia việc, giao việc, gộp kết qu�
 
 Thư mục mã mặc định là `development/` (dự án tham khảo). Người dùng nói làm ở repo `enterprise-catering-platform` thì đổi đường dẫn trong mọi bản giao việc.
 
+## Chế độ theo đợt (mặc định từ 20/11/2026, ADR-008 cập nhật)
+
+Mục tiêu: hoàn thiện đủ tính năng để chạy thử với ít token nhất. Áp dụng khi người dùng gõ `/orchestrate đợt <n>` hoặc `/orchestrate UC-xx`; chỉ dùng quy trình đầy đủ ở các mục 1 đến 7 khi người dùng nói "chế độ đầy đủ". Chế độ này thay các mục bên dưới ở những điểm sau, phần còn lại giữ nguyên:
+
+1. Phạm vi là một đợt của `design/ui/sitemap-va-phan-quyen.md` mục 5.2 (UC-xx lẻ thì làm cả đợt chứa nó nếu người dùng đồng ý). Một bản thiết kế giao diện cho cả đợt `design/ui/dot-<n>-<ten>.md` (mỗi UC một mục, cùng khung UC-01; mục "Cần xác nhận" gom chung), người dùng xác nhận một lần. Hợp đồng API của cả đợt chốt một lần trong file đó.
+2. Phát triển: một backend-developer và một frontend-developer cho cả đợt (UC lớn có thể chia hai lượt theo thứ tự phụ thuộc). Bản giao việc ngắn: trỏ tới file thiết kế, không chép lại nội dung; không yêu cầu nhật ký từng bước.
+3. Kiểm tra: một lần qa-reviewer và một lần security-reviewer cho cả đợt. E2E chạy một lần; chỉ chạy lặp (`--repeat-each`) khi có kịch bản hỏng không rõ nguyên nhân. QA chỉ chụp ảnh các trang mới ở hai cỡ màn hình, không chụp từng hộp thoại.
+4. Sửa: một vòng, chỉ cho lỗi Critical, Major (QA) và lỗi nghiêm trọng, cần sửa (Security). Lỗi nhỏ và rủi ro chưa xác nhận ghi vào `docs/backlog-loi-nho.md` (mỗi lỗi một dòng: đợt, UC, file:dòng, mô tả, đề xuất), làm trong đợt dọn cuối. Kiểm lại sau khi sửa: chỉ gửi cho reviewer đã báo lỗi đó, yêu cầu kiểm đúng các lỗi đã sửa.
+5. Nghiệm thu: chạy các lệnh ở mục 7 một lần. Không viết lại hướng dẫn tự code (`docs/dev-guides/uc-xx-*.md`); ghi vào `docs/STATUS.md` mục "Tiếp theo" là các UC còn nợ hướng dẫn, viết sau khi xong hết tính năng. Vẫn cập nhật `use-cases.md`, sitemap, `progress.md` (một mục cho cả đợt, ngắn), `design/api.md`, mô hình (`domain_model.py`, `schema.sql`) khi đổi schema.
+6. Báo cáo cho người dùng ngắn. Xong đợt thì hỏi commit, rồi đề nghị `/handoff` và mở phiên mới cho đợt sau để không mang theo lịch sử dài.
+
 ## 0. Trạng thái và tiến độ (chỉ Orchestrator ghi)
 
 Agent con không sửa `docs/STATUS.md`, `docs/progress.md` (chạy song song sẽ ghi đè nhau); chúng báo trạng thái trong báo cáo, Orchestrator ghi lại. Cập nhật tại các mốc:

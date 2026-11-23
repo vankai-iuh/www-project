@@ -18,3 +18,8 @@ export function formatDateTime(value: string | Date) {
   const d = new Date(value);
   return `${time.format(d)} ${date.format(d)}`;
 }
+
+/** Hôm nay dạng yyyy-MM-dd theo giờ Việt Nam, để so với ngày của API. */
+export function todayIso() {
+  return new Date().toLocaleDateString("sv-SE", { timeZone: ZONE });
+}
