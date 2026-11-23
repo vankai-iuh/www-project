@@ -99,8 +99,8 @@ class DishBankTests extends IntegrationTest {
         long template = id("insert into contract_template (name) values ('Mẫu chuẩn')");
         long kitchen = id("insert into kitchen (code, name, supplier_id, address_id) values ('B01', 'Bếp 1', ?, ?)",
                 supplierId, address("2 Lê Lợi", ward));
-        long contract = id("insert into contract (contract_no, status, partnership_id, contract_template_id, kitchen_id) "
-                + "values ('HD-01', 'ACTIVE', ?, ?, ?)", partnership, template, kitchen);
+        long contract = id("insert into contract (contract_no, status, partnership_id, contract_template_id, kitchen_id, created_at) "
+                + "values ('HD-01', 'ACTIVE', ?, ?, ?, now())", partnership, template, kitchen);
         long lunch = id("insert into meal_type (name) values ('Trưa')");
         mealShift = id("insert into meal_shift (contract_id, meal_type_id) values (?, ?)", contract, lunch);
         weeklyMenu = id("insert into weekly_menu (status, contract_id) values ('DRAFT', ?)", contract);

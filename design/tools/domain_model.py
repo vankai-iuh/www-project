@@ -121,7 +121,10 @@ CLASSES = {
     "PriceListVersion": ("contract", [
         ("versionNo", "Integer", "BR-16.2, Q-77"), ("proposedEffectiveDate", "Date", "BR-16.11"),
         ("effectiveDate", "Date", "BR-17.2, Q-77"), ("note", "Text", "BR-16.11"), ("adjustmentReason", "Text", "BR-16.5"),
-        ("rejectReason", "Text", "BR-17.6"), ("status", "PriceListStatus", "scenario GĐ4")], "glossary Bảng giá"),
+        ("rejectReason", "Text", "BR-17.6"), ("status", "PriceListStatus", "scenario GĐ4"),
+        ("createdAt", "DateTime", "thiết kế đợt 5 mục 9.1"), ("sentAt", "DateTime", "UC-16 bước 6"),
+        ("respondedAt", "DateTime", "UC-17 bước 4, luồng 3a"),
+        ("structureChanged", "Boolean", "BR-16.4, BR-17.5 cờ đổi cơ cấu lưu khi xác nhận")], "glossary Bảng giá"),
     "PriceListPackage": ("contract", [("unitPrice", "Money", "BR-16.3")], "glossary Gói suất (gói trong phiên bản)"),
     "ContractTemplate": ("contract", [("name", "String", "BR-18.3"), ("partBText", "Text", "BR-18.3")],
                          "glossary Mẫu hợp đồng"),
@@ -130,7 +133,13 @@ CLASSES = {
         ("billingCycle", "BillingCycle", "BR-18.6"), ("paymentDueDays", "Integer", "BR-18.6"),
         ("representativeA", "String", "BR-18.13"), ("representativeB", "String", "BR-18.13"),
         ("noticeDays", "Integer", "BR-18.11"), ("partBText", "Text", "BR-18.3, Q-78"),
-        ("status", "ContractStatus", "scenario GĐ5")], "glossary Hợp đồng"),
+        ("status", "ContractStatus", "scenario GĐ5"),
+        ("representativeATitle", "String", "BR-18.13 chức vụ"), ("representativeBTitle", "String", "BR-18.13 chức vụ"),
+        ("servingTarget", "String", "BR-18.7 đối tượng phục vụ"), ("sentAt", "DateTime", "UC-18 bước 10"),
+        ("sentPdfKey", "String", "thiết kế đợt 5 mục 8, đề xuất 14"), ("confirmedAt", "DateTime", "BR-19.2"),
+        ("scanFileKey", "String", "BR-19.2 bản scan"), ("scanFileName", "String", "BR-19.2 bản scan"),
+        ("rejectReason", "Text", "UC-19 luồng 3a"), ("cancelReason", "Text", "UC-18 luồng 1c"),
+        ("createdAt", "DateTime", "thiết kế đợt 5 mục 9.1")], "glossary Hợp đồng"),
     "ContractScope": ("contract", [("servingWeekdays", "String", "BR-18.7, Q-78"), ("expectedMin", "Integer", "BR-18.7"),
                                    ("expectedMax", "Integer", "BR-18.7")], "BR-18.7 phạm vi theo loại bữa"),
     "DeliveryAddress": ("contract", [
@@ -183,7 +192,9 @@ CLASSES = {
         ("eventType", "String", "NFR-13"), ("recipientEmail", "String", "NFR-13"), ("attempts", "Integer", "NFR-13"),
         ("sentAt", "DateTime", "NFR-13"), ("subject", "String", "0.6 bước 4: tiêu đề email đã dựng"),
         ("body", "Text", "0.6 bước 4: nội dung HTML đã dựng từ mẫu"), ("lastError", "Text", "0.6 bước 5: lỗi gửi gần nhất"),
-        ("dedupeKey", "String", "NFR-13: khóa chống gửi trùng")], "glossary Hàng đợi thông báo"),
+        ("dedupeKey", "String", "NFR-13: khóa chống gửi trùng"),
+        ("attachmentFileKey", "String", "thiết kế đợt 5 mục 8, đề xuất 14: file đính kèm"),
+        ("attachmentName", "String", "thiết kế đợt 5 mục 8, đề xuất 14")], "glossary Hàng đợi thông báo"),
 }
 
 # Quan hệ: (từ, tới, loại, multiplicity đầu "từ", multiplicity đầu "tới", nguồn)

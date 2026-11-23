@@ -11,6 +11,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
+import jakarta.persistence.OneToOne;
 import jakarta.persistence.OrderBy;
 import jakarta.persistence.Table;
 import java.time.Instant;
@@ -20,6 +21,7 @@ import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import org.hibernate.annotations.BatchSize;
+import www.n14.entity.contract.PriceListPackage;
 import www.n14.entity.supplier.Supplier;
 
 /**
@@ -48,6 +50,11 @@ public class MealPackage {
     @JoinColumn(name = "supplier_id")
     private Supplier supplier;
 
+    /** Chỉ bản chép trong phiên bản bảng giá có giá trị (Q-84); gói mẫu để trống. */
+    @OneToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "price_list_package_id")
+    private PriceListPackage priceListPackage;
+
     /** Thứ tự nhập = id tăng dần (thiết kế UC-28 mục 8.7). */
     @OneToMany(mappedBy = "mealPackage", cascade = CascadeType.ALL, orphanRemoval = true)
     @OrderBy("id")
@@ -59,6 +66,19 @@ public class MealPackage {
         this.name = name;
         this.status = RecordStatus.ACTIVE;
         this.supplier = supplier;
+    }
+
+    /** Bản chép sâu của một gói (mã, tên, phần, nhóm, cơ cấu món) gắn vào gói trong phiên bản (BR-16.12). */
+    public static MealPackage copyOf(MealPackage source, PriceListPackage item) {
+        MealPackage copy = new MealPackage(source.code, source.name, null);
+        copy.priceListPackage = item;
+        for (Portion o : source.portions) {
+            Portion portion = copy.addPortion(o.getName());
+            for (PortionDishGroup g : o.getGroups()) {
+                portion.addGroup(g.getDishCategory(), g.getRole(), g.getSelectionQuantity(), g.getItems());
+            }
+        }
+        return copy;
     }
 
     public void rename(String code, String name) {

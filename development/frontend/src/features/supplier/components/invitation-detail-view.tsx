@@ -95,7 +95,7 @@ export function InvitationDetailView({ id }: { id: number }) {
       {d.status === "ACCEPTED" && (
         <div className={card}>
           <p role="status" className="text-[0.9375rem] font-semibold">Hai bên đã có quan hệ hợp tác.</p>
-          <Button asChild><Link to="/supplier/contracts">Gửi bảng giá</Link></Button>
+          <Button asChild><Link to={`/supplier/customers/${d.partnershipId}`}>Gửi bảng giá</Link></Button>
         </div>
       )}
 

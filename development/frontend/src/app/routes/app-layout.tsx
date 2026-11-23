@@ -2,7 +2,7 @@ import { DotsThreeOutlineIcon, ForkKnifeIcon } from "@phosphor-icons/react";
 import { NavLink, Outlet, useLocation, useNavigate } from "react-router";
 import { Button } from "@/components/ui/button";
 import { primaryRole, useSession } from "@/lib/auth/session";
-import { NAVIGATION, splitTabs, type NavItem } from "./navigation";
+import { alsoActive, NAVIGATION, splitTabs, type NavItem } from "./navigation";
 
 /**
  * Bố cục sau khi đăng nhập (design/ui/khung-dieu-huong.md): thanh đầu trang đen có Đăng xuất ở mọi trang (BR-03.10);
@@ -82,7 +82,6 @@ export function AppLayout() {
   );
 }
 
-const alsoActive = (i: NavItem, pathname: string) => !!i.also && pathname.startsWith(i.also);
 
 function Tab({ item }: { item: NavItem }) {
   const TabIcon = item.icon;

@@ -289,7 +289,7 @@ class MealPackageTests extends IntegrationTest {
         long kitchen = jdbc.queryForObject("insert into kitchen (code, name, supplier_id, address_id) "
                 + "values ('B01', 'Bếp 1', ?, ?) returning id", Long.class, supplierId, address("2 Lê Lợi", ward));
         long contract = jdbc.queryForObject("insert into contract (contract_no, status, partnership_id, "
-                + "contract_template_id, kitchen_id) values ('HD-01', 'ACTIVE', ?, ?, ?) returning id",
+                + "contract_template_id, kitchen_id, created_at) values ('HD-01', 'ACTIVE', ?, ?, ?, now()) returning id",
                 Long.class, partnership, template, kitchen);
         long lunch = jdbc.queryForObject("insert into meal_type (name) values ('Trưa') returning id", Long.class);
         long shift = jdbc.queryForObject("insert into meal_shift (contract_id, meal_type_id) values (?, ?) returning id",

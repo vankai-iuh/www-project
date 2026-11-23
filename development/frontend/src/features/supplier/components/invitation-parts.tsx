@@ -27,13 +27,27 @@ export function StatusFilterSelect({ value, onChange }: { value: StatusFilter; o
   );
 }
 
+const pill = (on: boolean) => `rounded-full px-3 py-1.5 text-[0.9375rem] ${on ? "bg-foreground font-semibold text-background" : "bg-muted text-muted-foreground hover:text-foreground"}`;
+
 /** Hàng liên kết đầu trang của Admin doanh nghiệp (cách làm của menu-links.tsx). */
-export function SupplierLinks({ current }: { current: "search" | "invitations" }) {
-  const cls = (on: boolean) => `rounded-full px-3 py-1.5 text-[0.9375rem] ${on ? "bg-foreground font-semibold text-background" : "bg-muted text-muted-foreground hover:text-foreground"}`;
+export function SupplierLinks({ current }: { current: "search" | "invitations" | "partners" }) {
+  const link = (to: string, key: typeof current, label: string) =>
+    <Link to={to} aria-current={current === key ? "page" : undefined} className={pill(current === key)}>{label}</Link>;
   return (
-    <nav aria-label="Nhà cung cấp" className="flex gap-2">
-      <Link to="/company/suppliers" aria-current={current === "search" ? "page" : undefined} className={cls(current === "search")}>Tìm nhà cung cấp</Link>
-      <Link to="/company/invitations" aria-current={current === "invitations" ? "page" : undefined} className={cls(current === "invitations")}>Lời mời đã gửi</Link>
+    <nav aria-label="Nhà cung cấp" className="flex flex-wrap gap-2">
+      {link("/company/suppliers", "search", "Tìm nhà cung cấp")}
+      {link("/company/invitations", "invitations", "Lời mời đã gửi")}
+      {link("/company/partners", "partners", "Đối tác")}
+    </nav>
+  );
+}
+
+/** Hàng liên kết đầu trang "Khách hàng" của nhà cung cấp: Đối tác và Lời mời hợp tác. */
+export function CustomerLinks({ current }: { current: "partners" | "invitations" }) {
+  return (
+    <nav aria-label="Khách hàng" className="flex flex-wrap gap-2">
+      <Link to="/supplier/customers" aria-current={current === "partners" ? "page" : undefined} className={pill(current === "partners")}>Đối tác</Link>
+      <Link to="/supplier/invitations" aria-current={current === "invitations" ? "page" : undefined} className={pill(current === "invitations")}>Lời mời hợp tác</Link>
     </nav>
   );
 }

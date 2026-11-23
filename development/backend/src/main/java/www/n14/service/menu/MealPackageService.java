@@ -1,6 +1,7 @@
 package www.n14.service.menu;
 
 import java.time.Clock;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
@@ -38,7 +39,7 @@ import www.n14.repository.supplier.SupplierRepository;
 @RequiredArgsConstructor
 public class MealPackageService {
 
-    static final String NOT_FOUND = "Không tìm thấy gói suất.";
+    public static final String NOT_FOUND = "Không tìm thấy gói suất.";
     static final String DUPLICATE_CODE = "Mã gói đã tồn tại.";                                                  // 12.4
     static final String CODE_LOCKED = "Mã gói đã được dùng trong bảng giá nên không sửa được.";                 // 3a.2.1
     static final String USED_IN_PRICE_LIST =
@@ -91,6 +92,14 @@ public class MealPackageService {
                 throw duplicateCode();
             }
         }
+        return response(replaceStructure(supplierId, p, r));
+    }
+
+    /**
+     * Kiểm rồi thay cả cây cơ cấu và tên (mã theo r). Dùng chung cho gói mẫu (luồng 3a) và bản chép trong bảng giá
+     * nháp (UC-16, BR-16.8); nhóm, cơ cấu món đã có trong gói được giữ dù đã ngừng dùng.
+     */
+    public MealPackage replaceStructure(long supplierId, MealPackage p, PackageRequest r) {
         Set<Long> keptCategories = new HashSet<>();
         Set<Long> keptItems = new HashSet<>();
         for (Portion o : p.getPortions()) {
@@ -104,7 +113,26 @@ public class MealPackageService {
         p.getPortions().clear();
         packages.flush();   // xóa cây cũ trước khi chèn cây mới
         fill(p, r, built);
-        return response(save(p));
+        return save(p);
+    }
+
+    /** Câu lỗi cơ cấu đầu tiên của gói đã lưu, null khi hợp lệ (UC-16 câu 6.1); nhóm, cơ cấu món của gói coi như giữ. */
+    public static String structureError(MealPackage p) {
+        Map<Long, PackageStructureValidator.Category> categories = new HashMap<>();
+        Map<Long, PackageStructureValidator.Item> items = new HashMap<>();
+        List<PortionRequest> portions = p.getPortions().stream().map(o -> new PortionRequest(o.getName(),
+                o.getGroups().stream().map(g -> {
+                    DishCategory c = g.getDishCategory();
+                    categories.put(c.getId(), new PackageStructureValidator.Category(c.getName(), c.getStatus()));
+                    g.getItems().forEach(i -> items.put(i.getId(), new PackageStructureValidator.Item(
+                            i.getDishCategory().getId(), i.getDisplayName(), i.getStatus())));
+                    return new GroupRequest(c.getId(), g.getRole(), g.getSelectionQuantity(),
+                            g.getItems().stream().map(DishStructureItem::getId).toList());
+                }).toList())).toList();
+        PackageStructureValidator.Result result = PackageStructureValidator.validate(
+                new PackageRequest(p.getCode(), p.getName(), portions),
+                new PackageStructureValidator.Catalog(categories, items, categories.keySet(), items.keySet()));
+        return result == null ? null : result.detail();
     }
 
     /** Luồng 3b: gói đã dùng trong bảng giá thì 409; không thì ghi deletedAt, xóa cây cơ cấu, giữ mã. */

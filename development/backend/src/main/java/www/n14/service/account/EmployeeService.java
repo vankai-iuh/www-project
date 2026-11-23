@@ -25,6 +25,7 @@ import www.n14.entity.account.CompanyUserAccount;
 import www.n14.entity.account.Department;
 import www.n14.entity.account.Employee;
 import www.n14.entity.account.TokenPurpose;
+import www.n14.entity.contract.PriceListStatus;
 import www.n14.entity.supplier.InvitationStatus;
 import www.n14.exception.BusinessException;
 import www.n14.repository.account.AccountTokenRepository;
@@ -33,6 +34,7 @@ import www.n14.repository.account.DepartmentRepository;
 import www.n14.repository.account.EmployeeRepository;
 import www.n14.repository.account.RefreshTokenRepository;
 import www.n14.repository.account.UserAccountRepository;
+import www.n14.repository.contract.PriceListVersionRepository;
 import www.n14.repository.supplier.InvitationRepository;
 import www.n14.security.SecureTokens;
 import www.n14.service.notification.EmailService;
@@ -67,6 +69,7 @@ public class EmployeeService {
     private final AccountTokenRepository tokens;
     private final RefreshTokenRepository refreshTokens;
     private final InvitationRepository invitations;
+    private final PriceListVersionRepository priceLists;
     private final EmailService email;
     private final PasswordEncoder passwordEncoder;
     private final Clock clock;
@@ -209,7 +212,8 @@ public class EmployeeService {
     public CompanyDashboard dashboard(long companyId, long currentAccountId) {
         boolean temp = accounts.findById(currentAccountId).orElseThrow() instanceof CompanyUserAccount a
                 && a.getEmployee() != null && Employee.TEMP_ADMIN_CODE.equals(a.getEmployee().getEmployeeCode());
-        return new CompanyDashboard(temp, invitations.countByCompanyIdAndStatusIn(companyId, InvitationStatus.PENDING));
+        return new CompanyDashboard(temp, invitations.countByCompanyIdAndStatusIn(companyId, InvitationStatus.PENDING),
+                priceLists.countByPartnershipCompanyIdAndStatus(companyId, PriceListStatus.PENDING), 0);
     }
 
     /**

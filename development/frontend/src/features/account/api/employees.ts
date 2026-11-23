@@ -8,7 +8,8 @@ export type EmployeeRow = Req<S["EmployeeRow"]>;
 export type EmployeeRequest = S["EmployeeRequest"];
 export type EmployeeUpdateRequest = S["EmployeeUpdateRequest"];
 export type EmployeeRole = EmployeeRow["role"];
-export type CompanyDashboard = Req<S["CompanyDashboard"]>;
+// TODO gen:api: pendingPriceLists, pendingContracts do đợt 5 (design/ui/dot-5-bang-gia-hop-dong.md mục 9.8) chưa có trong schema.d.ts.
+export type CompanyDashboard = Req<S["CompanyDashboard"]> & { pendingPriceLists?: number; pendingContracts?: number };
 
 const EMPLOYEES = ["employees"];
 const DEPARTMENTS = ["departments"];

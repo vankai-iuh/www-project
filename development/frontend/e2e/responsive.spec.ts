@@ -89,3 +89,22 @@ test("trang nhà cung cấp đợt 4 không tràn ngang", async ({ page }) => {
     await expectNoHorizontalOverflow(page);
   }
 });
+
+test("trang bảng giá đợt 5 không tràn ngang", async ({ page }) => {
+  const supplier = await registerAndActivateSupplier(page, `Bếp Bảng Giá Responsive ${unique()}`);
+  await login(page, supplier, PASSWORD);
+  await expect(page).toHaveURL(/\/supplier$/);
+  for (const path of ["/supplier", "/supplier/template-prices", "/supplier/customers", "/supplier/contracts", "/supplier/contracts?tab=price-lists"]) {
+    await page.goto(path);
+    await expect(page.getByRole("heading").first()).toBeVisible();
+    await expectNoHorizontalOverflow(page);
+  }
+  const company = await registerAndActivateCompany(page);
+  await login(page, company, PASSWORD);
+  await expect(page).toHaveURL(/\/company$/);
+  for (const path of ["/company", "/company/partners", "/company/contracts", "/company/contracts?tab=price-lists"]) {
+    await page.goto(path);
+    await expect(page.getByRole("heading").first()).toBeVisible();
+    await expectNoHorizontalOverflow(page);
+  }
+});
