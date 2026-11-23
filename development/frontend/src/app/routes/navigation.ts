@@ -5,7 +5,8 @@ import {
 import type { Role } from "@/lib/auth/session";
 
 /** tabLabel: nhãn ngắn cho thanh tab điện thoại khi nhãn đầy đủ quá dài cho một ô. */
-export type NavItem = { to: string; label: string; tabLabel?: string; icon: Icon; end?: boolean };
+/** also: đường dẫn tiền tố khác cũng làm mục này sáng (vd "Món và gói suất" sáng cả ở /supplier/packages). */
+export type NavItem = { to: string; label: string; tabLabel?: string; icon: Icon; end?: boolean; also?: string | string[] };
 
 const account: NavItem = { to: "/account", label: "Tài khoản", icon: UserCircleIcon };
 
@@ -15,8 +16,8 @@ export const NAVIGATION: Record<Role, NavItem[]> = {
   COMPANY_ADMIN: [
     { to: "/company", label: "Tổng quan", icon: HouseIcon, end: true },
     { to: "/employee/menu", label: "Đặt món", icon: ForkKnifeIcon },
-    { to: "/company/suppliers", label: "Nhà cung cấp", icon: StorefrontIcon },
-    { to: "/company/contracts", label: "Hợp đồng và bảng giá", tabLabel: "Hợp đồng", icon: FileTextIcon },
+    { to: "/company/suppliers", label: "Nhà cung cấp", icon: StorefrontIcon, also: ["/company/invitations", "/company/partners"] },
+    { to: "/company/contracts", label: "Hợp đồng và bảng giá", tabLabel: "Hợp đồng", icon: FileTextIcon, also: "/company/price-lists" },
     { to: "/company/orders", label: "Đơn hàng", icon: PackageIcon },
     { to: "/company/statements", label: "Thanh toán", icon: ReceiptIcon },
     { to: "/company/employees", label: "Nhân viên", icon: UsersIcon },
@@ -26,9 +27,9 @@ export const NAVIGATION: Record<Role, NavItem[]> = {
     { to: "/supplier", label: "Tổng quan", icon: HouseIcon, end: true },
     { to: "/supplier/orders", label: "Đơn hàng", icon: PackageIcon },
     { to: "/supplier/weekly-menus", label: "Thực đơn tuần", icon: CalendarBlankIcon },
-    { to: "/supplier/customers", label: "Khách hàng", icon: BuildingsIcon },
-    { to: "/supplier/contracts", label: "Hợp đồng và bảng giá", tabLabel: "Hợp đồng", icon: FileTextIcon },
-    { to: "/supplier/dishes", label: "Món và gói suất", tabLabel: "Món", icon: CookingPotIcon },
+    { to: "/supplier/customers", label: "Khách hàng", icon: BuildingsIcon, also: "/supplier/invitations" },
+    { to: "/supplier/contracts", label: "Hợp đồng và bảng giá", tabLabel: "Hợp đồng", icon: FileTextIcon, also: "/supplier/price-lists" },
+    { to: "/supplier/dishes", label: "Món và gói suất", tabLabel: "Món", icon: CookingPotIcon, also: ["/supplier/packages", "/supplier/template-prices"] },
     { to: "/supplier/statements", label: "Thanh toán", icon: ReceiptIcon },
     { to: "/supplier/profile", label: "Hồ sơ", icon: IdentificationCardIcon },
     account,
@@ -40,6 +41,9 @@ export const NAVIGATION: Record<Role, NavItem[]> = {
     account,
   ],
 };
+
+/** Đường dẫn hiện tại thuộc một tiền tố `also` của mục (để mục sáng ở các trang liên quan). */
+export const alsoActive = (i: NavItem, pathname: string) => [i.also ?? []].flat().some((p) => pathname.startsWith(p));
 
 const MAX_TABS = 5;
 

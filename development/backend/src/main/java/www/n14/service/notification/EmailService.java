@@ -39,6 +39,11 @@ public class EmailService {
         outbox.save(new NotificationOutbox(eventType, to, subject, body, dedupeKey));
     }
 
+    /** Link tới một trang của frontend không kèm token, vd page("/supplier/invitations/5"). */
+    public String page(String path) {
+        return mail.linkBaseUrl() + path;
+    }
+
     /** Link tới một trang của frontend, vd link("/activate", token). */
     public String link(String path, String token) {
         return mail.linkBaseUrl() + path + "?token=" + token;

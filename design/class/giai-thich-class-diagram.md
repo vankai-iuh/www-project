@@ -63,11 +63,13 @@ Association có tên tiếng Anh là động từ hoặc cụm động từ, đ�
 | `SupplierUserAccount` | Tài khoản của nhà cung cấp; giai đoạn 1 mỗi nhà cung cấp một tài khoản quản lý | role (`MANAGER`) | ADR-006 |
 | `PlatformAdminAccount` | Tài khoản của Quản trị nền tảng: xét lần gửi xác minh nhà cung cấp (UC-06), khóa và mở khóa doanh nghiệp (UC-42) | (none) | `analysis/actors.md` |
 | `Organization` (trừu tượng) | Phần chung của doanh nghiệp và nhà cung cấp, đơn vị tách dữ liệu (tenant) | legalName, taxCode | ADR-001, Q-60 |
-| `Company` | Doanh nghiệp khách hàng | address, workforceSize, status | glossary Doanh nghiệp, Q-61 |
+| `Company` | Doanh nghiệp khách hàng | workforceSize, status | glossary Doanh nghiệp, Q-61 |
 | `CompanyLockLog` | Một lần quản trị nền tảng khóa hoặc mở khóa doanh nghiệp | newStatus (`DISABLED` khi khóa, `ACTIVE` khi mở khóa), occurredAt, reason | BR-42.3, BR-42.8, G-26 |
 | `Department` | Phòng ban của doanh nghiệp, mặc định "Chưa phân loại" | name | BR-01.9, BR-04.10 |
 | `Employee` | Hồ sơ nhân viên của doanh nghiệp | employeeCode, fullName, phone | glossary Nhân viên, BR-04.1 |
-| `Ward` | Danh mục Phường/Xã của hệ thống | name, province | BR-11.2 |
+| `Province` | Danh mục Tỉnh/Thành phố sau sáp nhập | name | BR-01.2 |
+| `Ward` | Danh mục Phường/Xã của hệ thống, thuộc một Tỉnh/Thành phố | name | BR-11.2 |
+| `Address` | Địa chỉ của công ty, bếp hoặc điểm giao; mỗi địa chỉ thuộc đúng một chủ | street | BR-01.2, BR-11.8, BR-18.5 |
 | `NotificationOutbox` | Hàng đợi thông báo chờ gửi email | eventType, recipientEmail, attempts, sentAt | NFR-13 |
 
 ### 4.2. Nhà cung cấp và kết nối
@@ -76,7 +78,7 @@ Association có tên tiếng Anh là động từ hoặc cụm động từ, đ�
 |---|---|---|---|
 | `Supplier` | Nhà cung cấp suất ăn | displayName, minCapacity, maxCapacity, servesVegetarian, foodSafetyCertExpiry, status | glossary, BR-11.4, BR-11.9 |
 | `VerificationSubmission` | Một lần nhà cung cấp gửi hồ sơ xác minh | submittedAt, status, reason, reviewedAt | Q-65, BR-06.4 |
-| `Kitchen` | Bếp của nhà cung cấp; giai đoạn 1 đúng một bếp | code, name, address | BR-11.8, Q-63 |
+| `Kitchen` | Bếp của nhà cung cấp; giai đoạn 1 đúng một bếp | code, name | BR-11.8, Q-63 |
 | `Invitation` | Lời mời hợp tác doanh nghiệp gửi nhà cung cấp | contactName, contactPhone, contactEmail, requestSampleMenu, requestPriceList, message, status | glossary, BR-13.1, BR-13.8 |
 | `Partnership` | Quan hệ hợp tác giữa một doanh nghiệp và một nhà cung cấp | startedAt, status (`ACTIVE`, `ENDED`) | Q-66 |
 
@@ -101,7 +103,7 @@ Association có tên tiếng Anh là động từ hoặc cụm động từ, đ�
 | `ContractTemplate` | Mẫu hợp đồng mặc định của nền tảng | name, partBText | BR-18.3 |
 | `Contract` | Hợp đồng giữa doanh nghiệp và nhà cung cấp | contractNo, startDate, endDate, billingCycle, paymentDueDays, representativeA, representativeB, noticeDays, partBText, status | glossary, BR-18.x, Q-78, Q-87 |
 | `ContractScope` | Một dòng phạm vi theo loại bữa | servingWeekdays, expectedMin, expectedMax | BR-18.7 |
-| `DeliveryAddress` | Địa chỉ giao hàng của hợp đồng | pointName, street, receiverName, receiverPhone, note | BR-18.5 |
+| `DeliveryAddress` | Địa chỉ giao hàng của hợp đồng | pointName, receiverName, receiverPhone, note | BR-18.5 |
 | `MealType` | Danh mục loại bữa (Sáng, Trưa, Chiều, Tối) | name, defaultOpenTime, defaultCloseTime, defaultDeliveryTime | BR-26.2, BR-26.10 |
 
 ### 4.5. Ca ăn và thực đơn
@@ -146,7 +148,10 @@ Khi chuyển sang ERD (DS-02), bốn loại tài khoản lưu chung bảng `user
 | `Department` với `Employee` | Association, groups | 1 / 0..* | Mỗi nhân viên thuộc một phòng ban; phòng ban có thể chưa có ai. Nhân viên chuyển phòng ban không làm mất hồ sơ, nên không phải composition. | BR-04.10, UC-04 |
 | `Employee` với `CompanyUserAccount` | Association, has | 1 / 0..1 | Tài khoản đăng nhập thuộc đúng một hồ sơ nhân viên; hồ sơ có thể chưa có tài khoản (glossary: tài khoản chỉ có khi nhân viên có email). Giai đoạn 1 mọi nhân viên đều có email. | glossary, ADR-006 |
 | `Supplier` với `SupplierUserAccount` | Association, has | 1 / 1 | Giai đoạn 1 mỗi nhà cung cấp có một tài khoản quản lý duy nhất. | ADR-006 |
-| `Ward` với `Company` | Association, contains | 1 / 0..* | Địa chỉ công ty nằm trong một Phường/Xã của danh mục hệ thống. | scenario giai đoạn 1 |
+| `Province` với `Ward` | Association, contains | 1 / 1..* | Mỗi Phường/Xã thuộc một Tỉnh/Thành phố của danh mục hai cấp sau sáp nhập. | BR-01.2 |
+| `Ward` với `Address` | Association, contains | 1 / 0..* | Mỗi địa chỉ có một Phường/Xã chọn từ danh mục. | BR-01.2 |
+| `Address` với `Company` | Association, locates | 1 / 0..1 | Địa chỉ công ty; khóa ngoại ở công ty, mỗi địa chỉ thuộc đúng một chủ. | scenario giai đoạn 1 |
+| `Address` với `Kitchen` | Association, locates | 1 / 0..1 | Địa chỉ bếp, tạo từ địa chỉ bếp khi đăng ký. | BR-02.6 |
 | `Company` với `CompanyLockLog` | Composition | 1 / 0..* | Lịch sử khóa và mở khóa là của từng doanh nghiệp; doanh nghiệp chưa bị khóa lần nào thì chưa có dòng nào. | BR-42.8, G-26 |
 | `PlatformAdminAccount` với `CompanyLockLog` | Association, performs | 1 / 0..* | Mỗi lần khóa hoặc mở khóa ghi người thực hiện; chỉ quản trị nền tảng khóa, mở khóa doanh nghiệp. Tài khoản quản trị không phải toàn thể của lịch sử, nên là association. | BR-42.1, BR-42.8 |
 | `UserAccount` với `NotificationOutbox` | Association, receives | 1 / 0..* | Mỗi thông báo trong hàng đợi gửi cho một người nhận; một người nhận nhiều thông báo. | NFR-13 |
@@ -192,7 +197,7 @@ Khi chuyển sang ERD (DS-02), bốn loại tài khoản lưu chung bảng `user
 | `Contract` với `ContractScope` | Composition | 1 / 1..* | Phạm vi gồm các dòng theo loại bữa, ít nhất một dòng; dòng không có nghĩa ngoài hợp đồng. | BR-18.7, Q-78 |
 | `MealType` với `ContractScope` | Association, is covered by | 1 / 0..* | Mỗi dòng phạm vi chọn một loại bữa từ danh mục. | BR-18.7 |
 | `Contract` với `DeliveryAddress` | Composition | 1 / 1 | Địa chỉ giao hàng là một phần của hợp đồng (mặc định địa chỉ công ty, sửa được trong hợp đồng). | BR-18.5 |
-| `Ward` với `DeliveryAddress` | Association, contains | 1 / 0..* | Địa chỉ giao hàng có Phường/Xã chọn từ danh mục. | BR-18.5 |
+| `Address` với `DeliveryAddress` | Association, locates | 1 / 0..1 | Địa chỉ điểm giao, mặc định chép từ địa chỉ công ty thành một địa chỉ mới nên đổi địa chỉ công ty không làm đổi hợp đồng đã lập. | BR-18.5 |
 | `Kitchen` với `Contract` | Association, serves | 1 / 0..* | Hợp đồng ghi bếp phục vụ; một bếp phục vụ nhiều hợp đồng. | BR-18.10 |
 
 ### 5.6. Ca ăn và thực đơn

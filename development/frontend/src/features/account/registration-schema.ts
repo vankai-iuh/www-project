@@ -1,7 +1,7 @@
 import type { FieldValues, Path, UseFormReturn } from "react-hook-form";
 import { z } from "zod";
 import { ApiError } from "@/lib/api/client";
-import { digitsOnly, legalNameField, taxCodeField } from "@/lib/validation";
+import { emailField, legalNameField, passwordField, phoneField, taxCodeField } from "@/lib/validation";
 
 /** Phần dùng chung (không phải component) của biểu mẫu đăng ký UC-01, UC-02. */
 
@@ -13,11 +13,9 @@ export const baseShape = {
   province: z.string().min(1, "Vui lòng chọn Tỉnh/Thành phố."),
   wardId: z.string().min(1, "Vui lòng chọn Phường/Xã."),
   contactName: z.string().trim().min(1, "Vui lòng nhập họ tên người liên hệ."),
-  email: z.string().trim().min(1, "Vui lòng nhập email.").pipe(z.email("Email không đúng định dạng.")),
-  phone: z.string().transform(digitsOnly).pipe(
-    z.string().min(1, "Vui lòng nhập số điện thoại.").regex(/^0\d{9}$/, "Số điện thoại gồm 10 chữ số, bắt đầu bằng 0."),
-  ),
-  password: z.string().min(1, "Vui lòng nhập mật khẩu.").regex(/^(?=.*\p{L})(?=.*\d).{8,72}$/u, "Mật khẩu tối thiểu 8 ký tự, gồm cả chữ và số."),
+  email: emailField(),
+  phone: phoneField(),
+  password: passwordField,
 };
 
 export const BASE_EMPTY = {

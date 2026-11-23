@@ -7,7 +7,7 @@ import { Field, FieldError, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { useProvinces, useWards } from "@/lib/api/locations";
 
-export type DeliveryWard = { id: number; name: string; province: string };
+export type DeliveryWard = { id: number; name: string; provinceId: number; provinceName: string };
 
 /** Khu vực giao: nút mở hộp chọn Tỉnh/Thành phố, tìm theo tên, đánh dấu Phường/Xã; mục đã chọn hiện thẻ nhỏ có nút bỏ. */
 export function DeliveryAreaField({ value, onChange, error }: {
@@ -17,11 +17,11 @@ export function DeliveryAreaField({ value, onChange, error }: {
   const [province, setProvince] = useState("");
   const [query, setQuery] = useState("");
   const provinces = useProvinces();
-  const wards = useWards(province || undefined);
+  const wards = useWards(province ? Number(province) : undefined);
   const shown = (wards.data ?? []).filter((w) => (w.name ?? "").toLowerCase().includes(query.trim().toLowerCase()));
   const selected = (id: number) => value.some((w) => w.id === id);
   const toggle = ({ id, name }: { id?: number; name?: string }) =>
-    onChange(selected(id!) ? value.filter((x) => x.id !== id) : [...value, { id: id!, name: name ?? "", province }]);
+    onChange(selected(id!) ? value.filter((x) => x.id !== id) : [...value, { id: id!, name: name ?? "", provinceId: Number(province), provinceName: provinces.data?.find((p) => p.id === Number(province))?.name ?? "" }]);
 
   return (
     <Field data-invalid={!!error}>
@@ -35,7 +35,7 @@ export function DeliveryAreaField({ value, onChange, error }: {
         <ul className="flex flex-wrap gap-2" aria-label="Khu vực giao đã chọn">
           {value.map((w) => (
             <li key={w.id} className="flex items-center gap-1 rounded-full bg-muted py-1 pr-1 pl-3 text-[0.8125rem]">
-              {w.name}, {w.province}
+              {w.name}, {w.provinceName}
               <button
                 type="button"
                 aria-label={`Bỏ ${w.name}`}
@@ -65,7 +65,7 @@ export function DeliveryAreaField({ value, onChange, error }: {
                 onChange={(e) => { setProvince(e.target.value); setQuery(""); }}
               >
                 <option value="">{provinces.isPending ? "Đang tải…" : "Chọn Tỉnh/Thành phố"}</option>
-                {provinces.data?.map((p) => <option key={p} value={p}>{p}</option>)}
+                {provinces.data?.map((p) => <option key={p.id} value={String(p.id)}>{p.name}</option>)}
               </select>
             </label>
             {province && (

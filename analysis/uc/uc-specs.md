@@ -1,7 +1,7 @@
 # Đặc tả Use Case giai đoạn 1
 
 > File chính chứa đặc tả gộp của 26 UC giai đoạn 1 (không tách mỗi UC một file, quyết định 14/11/2026). Đây là nguồn của báo cáo mục 3.3.2 (`analysis/report/DacTaHeThong - Nhom 14.docx`). Thêm UC mới thì chép khung `_template.md` vào đúng mục.
-> Khung: mục "Khung đặc tả Use Case" trong `CLAUDE.md`; quy tắc viết: `analysis/uc/writing-rules.md`. Nguồn nghiệp vụ: `analysis/scenario.md` (đã chốt Q-01 đến Q-56, Q-58 đến Q-82). Mức ưu tiên: ADR-003.
+> Khung: `docs/quy-uoc-tai-lieu.md` mục 3 (Khung đặc tả Use Case); quy tắc viết: `analysis/uc/writing-rules.md`. Nguồn nghiệp vụ: `analysis/scenario.md` (đã chốt Q-01 đến Q-56, Q-58 đến Q-82). Mức ưu tiên: ADR-003.
 > Dòng trích dẫn đầu mỗi UC (module, liên quan) chỉ dùng để tra cứu, không chép vào báo cáo.
 > Lập ngày 11/11/2026, Mai Văn Khai và Claude.
 > Cập nhật 13/11/2026 theo ADR-006: giai đoạn 1 gồm 23 UC Must cộng UC-21 và UC-41 (đã đặc tả ở đợt B3, cùng UC-42). NCC dùng một tài khoản Admin NCC; các phần phụ đã chuyển giai đoạn 2 được ghi "giai đoạn 2" tại chỗ.

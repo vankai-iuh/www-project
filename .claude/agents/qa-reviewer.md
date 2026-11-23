@@ -13,8 +13,8 @@ tools:
 disallowedTools:
   - Edit
   - Write
-model: opus
-effort: high
+model: sonnet
+effort: medium
 ---
 
 # Role

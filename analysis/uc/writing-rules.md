@@ -3,7 +3,7 @@
 > Mục 1 áp dụng riêng cho đặc tả UC: `analysis/uc/uc-specs.md` (đặc tả gộp 26 UC giai đoạn 1) và phần đặc tả UC trong báo cáo mục 3.3.2 (Đặc tả chi tiết Use Case theo Actor).
 > Mục 4 áp dụng riêng cho báo cáo nộp trong `analysis/report/`.
 > Mục 2 và mục 3 áp dụng cho **mọi tài liệu** của dự án: Markdown trong `analysis/`, `design/`, `docs/` và bản `.docx`/`.pdf` nộp trong `analysis/report/`, gồm tiêu đề, nội dung chính, bảng biểu, chú thích, ghi chú và phụ lục. Tài liệu viết trước ngày 14/11/2026 được sửa dần khi có người chỉnh tới.
-> Thứ tự và tên mục của một đặc tả UC: mục **Khung đặc tả Use Case** trong `CLAUDE.md`; bản chép sẵn: `analysis/uc/_template.md`. Định dạng trang, phông chữ, bảng của bản `.docx`: mục **Văn phong và định dạng tài liệu** trong `CLAUDE.md`.
+> Thứ tự và tên mục của một đặc tả UC: `docs/quy-uoc-tai-lieu.md` mục 3 (Khung đặc tả Use Case); bản chép sẵn: `analysis/uc/_template.md`. Định dạng trang, phông chữ, bảng của bản `.docx`: `docs/quy-uoc-tai-lieu.md` mục 2.
 > Lập ngày 14/11/2026, Mai Văn Khai và Claude. Mục 2, mục 3 và mục 4 do Mai Văn Khai đưa ra ngày 14/11/2026.
 
 ## 1. Quy tắc riêng cho đặc tả UC
@@ -20,7 +20,7 @@ Chuyển nguyên văn từ mục "Quy tắc viết" của `CLAUDE.md` (14/11/202
 
 Mỗi quy tắc có mã `WR-xx`. Cột Ghi chú nêu cách áp dụng trong dự án khi cần.
 
-Thứ tự ưu tiên: khi một quy tắc ở mục này mâu thuẫn với **Khung đặc tả Use Case** trong `CLAUDE.md` thì theo khung. Cụ thể, đặc tả UC vẫn dùng bảng đặc tả hai cột, quy tắc nghiệp vụ dạng gạch đầu dòng, và phần Quy trình (B1, B2…) được phép nêu lại ý của luồng sự kiện chính.
+Thứ tự ưu tiên: khi một quy tắc ở mục này mâu thuẫn với Khung đặc tả Use Case (`docs/quy-uoc-tai-lieu.md` mục 3) thì theo khung. Cụ thể, đặc tả UC vẫn dùng bảng đặc tả hai cột, quy tắc nghiệp vụ dạng gạch đầu dòng, và phần Quy trình (B1, B2…) được phép nêu lại ý của luồng sự kiện chính.
 
 ### 2.1. Định dạng và trình bày
 

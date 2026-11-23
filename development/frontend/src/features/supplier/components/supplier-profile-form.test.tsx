@@ -17,7 +17,7 @@ beforeEach(() => {
   vi.stubGlobal("ResizeObserver", class { observe() {} unobserve() {} disconnect() {} }); // Checkbox của Radix cần
   vi.stubGlobal("fetch", vi.fn(async (req: Request) => {
     const path = new URL(req.url).pathname;
-    if (path === "/api/public/provinces") return json(["Thành phố Hồ Chí Minh"]);
+    if (path === "/api/public/provinces") return json([{ id: 79, name: "Thành phố Hồ Chí Minh" }]);
     if (path === "/api/public/wards") return json([{ id: 1, name: "Phường Tân Thuận" }, { id: 2, name: "Phường Bến Nghé" }]);
     if (path === "/api/public/meal-types") return json([{ id: 2, name: "Trưa" }]);
     if (path === "/api/supplier/profile") return new Response(null, { status: 404 });
@@ -36,9 +36,9 @@ const wrap = (ui: React.ReactNode) => (
 const filled: SupplierProfile = {
   legalName: "Công ty Phúc Lộc", taxCode: "0316789012", status: "VERIFIED", displayName: "Bếp Phúc Lộc",
   minCapacity: 50, maxCapacity: 500, servesSavory: true, servesVegetarian: false,
-  deliveryWards: [{ id: 1, name: "Phường Tân Thuận", province: "Thành phố Hồ Chí Minh" }],
+  deliveryWards: [{ id: 1, name: "Phường Tân Thuận", provinceId: 79, provinceName: "Thành phố Hồ Chí Minh" }],
   mealTypes: [{ id: 2, name: "Trưa" }],
-  kitchen: { code: "B01", address: "12 Tân Thuận Đông", wardId: 1, wardName: "Phường Tân Thuận", provinceName: "Thành phố Hồ Chí Minh" },
+  kitchen: { code: "B01", address: "12 Tân Thuận Đông", wardId: 1, wardName: "Phường Tân Thuận", provinceId: 79, provinceName: "Thành phố Hồ Chí Minh" },
   menuPhotos: [], missingFields: [],
 };
 

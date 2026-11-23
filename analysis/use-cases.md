@@ -44,7 +44,7 @@ Trong các UC giai đoạn 1, một số phần phụ cũng chuyển giai đoạ
 | UC-01 | Đăng ký tài khoản doanh nghiệp | Guest | account | M | Must | 1 | Đã chốt | Chưa làm | Bản tham khảo: backend và giao diện xong, có E2E (19/11/2026) |
 | UC-02 | Đăng ký tài khoản nhà cung cấp | Guest | account | S | Must | 1 | Đã chốt | Chưa làm | Bản tham khảo: backend và giao diện xong, có E2E, QA và Security đã duyệt (20/11/2026) |
 | UC-03 | Đăng nhập | Tất cả (trừ Guest) | account | S | Must | 1 | Đã chốt | Chưa làm | Bản tham khảo (`development/`, 19/11/2026) |
-| UC-04 | Quản lý nhân viên doanh nghiệp | Doanh nghiệp | account | L | Must | 1 | Đã chốt | Chưa làm | Chưa làm |
+| UC-04 | Quản lý nhân viên doanh nghiệp | Doanh nghiệp | account | L | Must | 1 | Đã chốt | Chưa làm | Bản tham khảo: backend và giao diện xong, có E2E, QA và Security đã duyệt (20/11/2026, đợt 4); hướng dẫn tự code chưa viết lại theo mã |
 | UC-05 | Quản lý tài khoản nhân viên NCC (Quản lý / Bếp / Giao hàng) | NCC | account | S | — | 2 | — | — | — |
 | UC-06 | Xác minh tài khoản nhà cung cấp | Quản trị nền tảng | account | S | Must | 1 | Đã chốt | Chưa làm | Bản tham khảo: backend và giao diện xong, có E2E, QA và Security đã duyệt (20/11/2026) |
 | UC-07 | Gửi và xử lý yêu cầu hỗ trợ | Doanh nghiệp, NCC, Quản trị | account | M | — | 2 | — | — | — |
@@ -59,9 +59,9 @@ Trong các UC giai đoạn 1, một số phần phụ cũng chuyển giai đoạ
 | Mã | Tên use case | Actor chính | Module | Độ lớn | Ưu tiên (dev) | Giai đoạn | Đặc tả | Thiết kế | Code |
 |---|---|---|---|---|---|---|---|---|---|
 | UC-11 | Quản lý hồ sơ công khai nhà cung cấp | NCC | supplier | M | Must | 1 | Đã chốt | Chưa làm | Bản tham khảo: backend và giao diện xong, có E2E, QA và Security đã duyệt (20/11/2026) |
-| UC-12 | Tìm kiếm và xem hồ sơ nhà cung cấp | Guest, Doanh nghiệp | supplier | M | Must | 1 | Đã chốt | Chưa làm | Chưa làm |
-| UC-13 | Gửi lời mời hợp tác | Doanh nghiệp | supplier | S | Must | 1 | Đã chốt | Chưa làm | Chưa làm |
-| UC-14 | Phản hồi lời mời hợp tác | NCC | supplier | S | Must | 1 | Đã chốt | Chưa làm | Chưa làm |
+| UC-12 | Tìm kiếm và xem hồ sơ nhà cung cấp | Guest, Doanh nghiệp | supplier | M | Must | 1 | Đã chốt | Chưa làm | Bản tham khảo: backend và giao diện xong, có E2E, QA và Security đã duyệt (20/11/2026, đợt 4); hướng dẫn tự code chưa viết lại theo mã |
+| UC-13 | Gửi lời mời hợp tác | Doanh nghiệp | supplier | S | Must | 1 | Đã chốt | Chưa làm | Bản tham khảo: backend và giao diện xong, có E2E, QA và Security đã duyệt (20/11/2026, đợt 4); hướng dẫn tự code chưa viết lại theo mã |
+| UC-14 | Phản hồi lời mời hợp tác | NCC | supplier | S | Must | 1 | Đã chốt | Chưa làm | Bản tham khảo: backend và giao diện xong, có E2E, QA và Security đã duyệt (20/11/2026, đợt 4); hướng dẫn tự code chưa viết lại theo mã |
 | UC-15 | NCC mời doanh nghiệp kết nối (kèm bảng giá, link đăng ký) | NCC, Doanh nghiệp | supplier | M | — | 2 | — | — | — |
 | UC-16 | Lập và gửi bảng giá | NCC | contract | L | Must | 1 | Đã chốt | Chưa làm | Chưa làm |
 | UC-17 | Xác nhận bảng giá | Doanh nghiệp | contract | M | Must | 1 | Đã chốt | Chưa làm | Chưa làm |
@@ -82,10 +82,10 @@ Trong các UC giai đoạn 1, một số phần phụ cũng chuyển giai đoạ
 
 | Mã | Tên use case | Actor chính | Module | Độ lớn | Ưu tiên (dev) | Giai đoạn | Đặc tả | Thiết kế | Code |
 |---|---|---|---|---|---|---|---|---|---|
-| UC-25 | Quản lý ngân hàng món và nhóm món | NCC | menu | M | Must | 1 | Đã chốt | Chưa làm | Chưa làm |
+| UC-25 | Quản lý ngân hàng món và nhóm món | NCC | menu | M | Must | 1 | Đã chốt | Chưa làm | Bản tham khảo: backend và giao diện xong, có E2E, QA và Security đã duyệt (20/11/2026) |
 | UC-26 | Thiết lập ca ăn | NCC | menu | S | Must | 1 | Đã chốt | Chưa làm | Chưa làm |
 | UC-27 | Thiết lập thực đơn phục vụ | NCC | menu | M | Must | 1 | Đã chốt | Chưa làm | Chưa làm |
-| UC-28 | Thiết lập gói suất mẫu và cơ cấu suất | NCC | menu | M | Must | 1 | Đã chốt | Chưa làm | Chưa làm |
+| UC-28 | Thiết lập gói suất mẫu và cơ cấu suất | NCC | menu | M | Must | 1 | Đã chốt | Chưa làm | Bản tham khảo: backend và giao diện xong, có E2E, QA và Security đã duyệt (20/11/2026); hướng dẫn tự code chưa viết lại theo mã |
 | UC-29 | Lập và công bố thực đơn tuần | NCC | menu | L | Must | 1 | Đã chốt | Chưa làm | Chưa làm |
 | UC-30 | Điều chỉnh lịch phục vụ: ngày không phục vụ, ngày đặc biệt (DN đồng ý), đổi món đột xuất | NCC, Doanh nghiệp | menu | M | — | 2 | — | — | — |
 | UC-31 | Hủy phục vụ đột xuất (đề xuất / xác nhận, số suất tính tiền) | Doanh nghiệp, NCC | menu | M | — | 2 | — | — | — |
