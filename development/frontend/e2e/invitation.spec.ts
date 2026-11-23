@@ -95,7 +95,7 @@ test("nhà cung cấp chấp nhận, hồ sơ phía doanh nghiệp hiện Đang 
   await page.getByRole("dialog").getByRole("button", { name: "Chấp nhận" }).click();
   await expect(page.getByText(`Đã chấp nhận lời mời của ${p.companyName}.`)).toBeVisible();
   await expect(page.getByText("Hai bên đã có quan hệ hợp tác.")).toBeVisible();
-  await expect(page.getByRole("link", { name: "Gửi bảng giá" })).toHaveAttribute("href", "/supplier/contracts");
+  await expect(page.getByRole("link", { name: "Gửi bảng giá" })).toHaveAttribute("href", /\/supplier\/customers\/\d+$/);
 
   await logout(page);
   await loginAs(page, p.companyEmail, PASSWORD, /\/company$/);

@@ -59,4 +59,15 @@ public interface MealPackageRepository extends JpaRepository<MealPackage, Long> 
         Long getId();
         BigDecimal getSamplePrice();
     }
+
+    /** UC-16 bảng giá mẫu: gói mẫu chưa xóa theo thứ tự nhập. */
+    List<MealPackage> findBySupplierIdAndDeletedAtIsNullOrderById(Long supplierId);
+
+    /** Bản chép của các gói trong một phiên bản bảng giá, theo thứ tự thêm (Q-84). */
+    @Query("""
+            select p from MealPackage p join fetch p.priceListPackage i
+            where i.priceListVersion.id = :versionId order by i.id""")
+    List<MealPackage> findCopies(Long versionId);
+
+    Optional<MealPackage> findByPriceListPackageId(Long priceListPackageId);
 }

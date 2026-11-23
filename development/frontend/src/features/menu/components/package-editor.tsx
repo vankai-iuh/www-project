@@ -184,8 +184,8 @@ function PortionBlock({ i, control, onRemove, s }: { i: number; control: Control
  * Trình soạn gói suất mẫu (design/ui/UC-28-goi-suat-mau.md mục 2 đến 4). Nhận dữ liệu đầu và hàm gửi qua props để UC-16 dùng lại khi sửa bản chép.
  * Lỗi hiển thị theo khóa phẳng portions[i].groups[j].field, cùng dạng với `errors` của backend.
  */
-export function PackageEditor({ defaultValues, codeLocked, onSubmit }: {
-  defaultValues: PackageFormValues; codeLocked?: boolean; onSubmit: (request: PackageRequest) => Promise<void>;
+export function PackageEditor({ defaultValues, codeLocked, cancelTo = "/supplier/packages", onSubmit }: {
+  defaultValues: PackageFormValues; codeLocked?: boolean; cancelTo?: string; onSubmit: (request: PackageRequest) => Promise<void>;
 }) {
   const navigate = useNavigate();
   const form = useForm<PackageFormValues>({ defaultValues });
@@ -270,7 +270,7 @@ export function PackageEditor({ defaultValues, codeLocked, onSubmit }: {
       </aside>
 
       <div className="fixed inset-x-0 bottom-[calc(3.5rem+env(safe-area-inset-bottom))] z-10 flex gap-2 border-t bg-card p-3 md:static md:col-span-full md:justify-end md:border-0 md:bg-transparent md:p-0">
-        <Button type="button" variant="outline" className="flex-1 md:flex-none" onClick={() => void navigate("/supplier/packages")}>Hủy</Button>
+        <Button type="button" variant="outline" className="flex-1 md:flex-none" onClick={() => void navigate(cancelTo)}>Hủy</Button>
         <Button type="submit" className="flex-1 md:flex-none" disabled={saving}>{saving ? "Đang lưu…" : "Lưu"}</Button>
       </div>
 

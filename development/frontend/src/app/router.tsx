@@ -13,6 +13,14 @@ import MealTypesPage from "./routes/public/meal-types-page";
 import MealTypeCreatePage from "./routes/admin/meal-type-create-page";
 import AdminDashboardPage from "./routes/admin/dashboard-page";
 import SupplierVerificationsPage from "./routes/admin/supplier-verifications-page";
+import TemplatePricesPage from "./routes/supplier/template-prices-page";
+import { SupplierCustomersPage, SupplierCustomerDetailPage } from "./routes/supplier/customers-page";
+import SupplierPriceListPage from "./routes/supplier/price-list-page";
+import PriceListPackagePage from "./routes/supplier/price-list-package-page";
+import SupplierContractsPage from "./routes/supplier/contracts-page";
+import { CompanyPartnersPage, CompanyPartnerDetailPage } from "./routes/company/partners-page";
+import CompanyPriceListPage from "./routes/company/price-list-page";
+import CompanyContractsPage from "./routes/company/contracts-page";
 import SupplierDashboardPage from "./routes/supplier/dashboard-page";
 import SupplierProfilePage from "./routes/supplier/profile-page";
 import SupplierDishesPage from "./routes/supplier/dishes-page";
@@ -72,7 +80,13 @@ export const router = createBrowserRouter([
           todo("/supplier/weekly-menus/*", "Thực đơn tuần", "UC-29"),
           { path: "/supplier/invitations", element: <SupplierInvitationsPage /> },
           { path: "/supplier/invitations/:id", element: <SupplierInvitationDetailPage /> },
-          todo("/supplier/contracts/*", "Hợp đồng và bảng giá", "UC-16, UC-18"),
+          { path: "/supplier/customers", element: <SupplierCustomersPage /> },
+          { path: "/supplier/customers/:partnershipId", element: <SupplierCustomerDetailPage /> },
+          { path: "/supplier/contracts", element: <SupplierContractsPage /> },
+          todo("/supplier/contracts/:id", "Hợp đồng", "UC-18 (lượt 5b)"),
+          { path: "/supplier/price-lists/:id", element: <SupplierPriceListPage /> },
+          { path: "/supplier/price-lists/:id/packages/:itemId", element: <PriceListPackagePage /> },
+          { path: "/supplier/template-prices", element: <TemplatePricesPage /> },
           { path: "/supplier/dishes", element: <SupplierDishesPage /> },
           { path: "/supplier/packages", element: <PackagesPage /> },
           { path: "/supplier/packages/new", element: <PackageEditPage /> },
@@ -89,7 +103,11 @@ export const router = createBrowserRouter([
           { path: "/company/suppliers", element: <CompanySuppliersPage /> },
           { path: "/company/suppliers/:id", element: <CompanySupplierProfilePage /> },
           { path: "/company/invitations", element: <CompanyInvitationsPage /> },
-          todo("/company/contracts/*", "Hợp đồng và bảng giá", "UC-17, UC-19"),
+          { path: "/company/partners", element: <CompanyPartnersPage /> },
+          { path: "/company/partners/:partnershipId", element: <CompanyPartnerDetailPage /> },
+          { path: "/company/contracts", element: <CompanyContractsPage /> },
+          todo("/company/contracts/:id", "Hợp đồng", "UC-19 (lượt 5b)"),
+          { path: "/company/price-lists/:id", element: <CompanyPriceListPage /> },
           todo("/company/orders/*", "Đơn hàng", "UC-38"),
           todo("/company/statements/*", "Thanh toán", "UC-22"),
           { path: "/company/employees", element: <EmployeesPage /> },
