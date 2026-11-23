@@ -1,0 +1,76 @@
+import { useState } from "react";
+import { Link, useNavigate, useSearchParams } from "react-router";
+import { ErrorBox } from "@/components/error-box";
+import { Button } from "@/components/ui/button";
+import { Skeleton } from "@/components/ui/skeleton";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { ApiError } from "@/lib/api/client";
+import { formatDate } from "@/lib/format";
+import { useCreatePriceList, usePartnerDetail, type Side } from "../api/price-lists";
+import { PriceListTable } from "./price-list-table";
+
+const card = "space-y-3 rounded-2xl bg-card p-4 shadow-card md:p-5";
+
+function CreateVersion({ partnershipId }: { partnershipId: number }) {
+  const navigate = useNavigate();
+  const create = useCreatePriceList(partnershipId);
+  const [error, setError] = useState<ApiError>();
+  const run = async () => {
+    setError(undefined);
+    try {
+      const d = await create.mutateAsync();
+      void navigate(`/supplier/price-lists/${d.id}`);
+    } catch (e) {
+      setError(e instanceof ApiError ? e : new ApiError(undefined));
+    }
+  };
+  const pendingId = error?.properties.priceListId as number | undefined;
+  return (
+    <div className="space-y-3">
+      <Button type="button" disabled={create.isPending} onClick={() => void run()}>Tạo phiên bản mới</Button>
+      {error && (
+        <div className="space-y-2">
+          <ErrorBox message={error.message} />
+          {pendingId && <Link to={`/supplier/price-lists/${pendingId}`} className="text-[0.9375rem] text-status-info underline-offset-4 hover:underline">Mở phiên bản {/phiên bản (\d+)/.exec(error.message)?.[1]}</Link>}
+          {error.message.startsWith("Bảng giá mẫu chưa có") && <Link to="/supplier/template-prices" className="text-[0.9375rem] text-status-info underline-offset-4 hover:underline">Bảng giá mẫu</Link>}
+        </div>
+      )}
+    </div>
+  );
+}
+
+/** Chi tiết đối tác với thẻ "Bảng giá" và "Hợp đồng" (mục 3.2). Thẻ "Hợp đồng" làm ở lượt 5b. */
+export function PartnerDetailView({ side, partnershipId }: { side: Side; partnershipId: number }) {
+  const { data, isPending, error, refetch } = usePartnerDetail(side, partnershipId);
+  const [params, setParams] = useSearchParams();
+  const tab = params.get("tab") === "contracts" ? "contracts" : "price-lists";
+  if (isPending) return <Skeleton className="h-64 rounded-2xl" aria-busy="true" />;
+  if (error) return <ErrorBox message={error.message} onRetry={() => void refetch()} />;
+  const supplier = side === "supplier";
+  return (
+    <div className="space-y-4">
+      <Link to={supplier ? "/supplier/customers" : "/company/partners"} className="text-[0.9375rem] text-status-info underline-offset-4 hover:underline">Quay lại danh sách</Link>
+      <section aria-label={supplier ? "Doanh nghiệp" : "Nhà cung cấp"} className={card}>
+        <h2 className="text-[1.0625rem] font-semibold">{data.partner.name}</h2>
+        <dl className="grid gap-3 md:grid-cols-2">
+          <div><dt className="text-[0.8125rem] text-muted-foreground">Mã số thuế</dt><dd className="text-[0.9375rem]">{data.partner.taxCode}</dd></div>
+          <div><dt className="text-[0.8125rem] text-muted-foreground">Bắt đầu hợp tác</dt><dd className="text-[0.9375rem]">{formatDate(data.startedAt)}</dd></div>
+          <div className="md:col-span-2"><dt className="text-[0.8125rem] text-muted-foreground">Địa chỉ</dt><dd className="text-[0.9375rem]">{data.partner.address}</dd></div>
+        </dl>
+      </section>
+      <Tabs value={tab} onValueChange={(v) => setParams(v === "contracts" ? { tab: v } : {})}>
+        <TabsList>
+          <TabsTrigger value="price-lists">Bảng giá</TabsTrigger>
+          <TabsTrigger value="contracts">Hợp đồng</TabsTrigger>
+        </TabsList>
+        <TabsContent value="price-lists" className="space-y-4">
+          {supplier && <CreateVersion partnershipId={partnershipId} />}
+          {data.priceLists.length === 0
+            ? <p className="text-[0.9375rem]">Chưa có phiên bản bảng giá nào.</p>
+            : <PriceListTable rows={data.priceLists} side={side} />}
+        </TabsContent>
+        <TabsContent value="contracts"><p className="text-[0.9375rem] text-muted-foreground">Làm ở lượt 5b</p></TabsContent>
+      </Tabs>
+    </div>
+  );
+}

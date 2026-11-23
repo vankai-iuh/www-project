@@ -7,7 +7,9 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import www.n14.dto.account.ProvinceResponse;
 import www.n14.dto.account.WardResponse;
+import www.n14.repository.account.ProvinceRepository;
 import www.n14.repository.account.WardRepository;
 
 /** Danh mục chỉ đọc (BR-01.2): controller gọi thẳng repository vì không có nghiệp vụ. */
@@ -16,17 +18,18 @@ import www.n14.repository.account.WardRepository;
 @RequiredArgsConstructor
 public class WardController {
 
+    private final ProvinceRepository provinces;
     private final WardRepository wards;
 
     @Operation(summary = "Danh sách Tỉnh/Thành phố")
     @GetMapping("/api/public/provinces")
-    public List<String> provinces() {
-        return wards.findProvinces();
+    public List<ProvinceResponse> provinces() {
+        return provinces.findAllByOrderByName().stream().map(ProvinceResponse::from).toList();
     }
 
     @Operation(summary = "Phường/Xã của một Tỉnh/Thành phố")
     @GetMapping("/api/public/wards")
-    public List<WardResponse> wards(@RequestParam String province) {
-        return wards.findByProvinceOrderByName(province).stream().map(WardResponse::from).toList();
+    public List<WardResponse> wards(@RequestParam Long provinceId) {
+        return wards.findByProvinceIdOrderByName(provinceId).stream().map(WardResponse::from).toList();
     }
 }

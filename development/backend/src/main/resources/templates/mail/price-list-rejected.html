@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="vi">
+<body style="font-family: Arial, sans-serif; line-height: 1.5;">
+<p>Xin chào <span th:text="${fullName}">Trần Văn Tâm</span>,</p>
+<p>Doanh nghiệp <strong th:text="${companyName}">Công ty An Phát</strong> đã từ chối bảng giá phiên bản
+<span th:text="${versionNo}">1</span>.</p>
+<p>Lý do: <span th:text="${reason}">Suất thường đề nghị 33.000đ</span></p>
+<p><a th:href="${link}" th:text="${link}">xem bảng giá</a></p>
+</body>
+</html>

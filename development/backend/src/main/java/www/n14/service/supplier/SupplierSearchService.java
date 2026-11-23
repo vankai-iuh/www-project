@@ -1,0 +1,237 @@
+package www.n14.service.supplier;
+
+import java.math.BigDecimal;
+import java.time.Clock;
+import java.time.LocalDate;
+import java.util.Comparator;
+import java.util.List;
+import java.util.Map;
+import java.util.function.Function;
+import java.util.stream.Collectors;
+import lombok.RequiredArgsConstructor;
+import org.springframework.boot.context.event.ApplicationReadyEvent;
+import org.springframework.context.event.EventListener;
+import org.springframework.core.io.Resource;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import www.n14.dto.account.WardResponse;
+import www.n14.dto.supplier.PublicSupplierProfile;
+import www.n14.dto.supplier.PublicSupplierProfile.PublicKitchen;
+import www.n14.dto.supplier.PublicSupplierProfile.PublicSamplePackage;
+import www.n14.dto.supplier.PublicSupplierProfile.Relation;
+import www.n14.dto.supplier.SupplierCard;
+import www.n14.dto.supplier.SupplierSearchResponse;
+import www.n14.entity.account.Ward;
+import www.n14.entity.menu.MealPackage;
+import www.n14.entity.menu.MealType;
+import www.n14.entity.menu.Portion;
+import www.n14.entity.menu.PortionDishGroup;
+import www.n14.entity.supplier.Invitation;
+import www.n14.entity.supplier.InvitationStatus;
+import www.n14.entity.supplier.Kitchen;
+import www.n14.entity.supplier.PartnershipStatus;
+import www.n14.entity.supplier.Supplier;
+import www.n14.entity.supplier.SupplierMenuPhoto;
+import www.n14.entity.supplier.SupplierStatus;
+import www.n14.exception.BusinessException;
+import www.n14.exception.GlobalExceptionHandler;
+import www.n14.file.FileStorage;
+import www.n14.file.StoredFile;
+import www.n14.repository.account.CompanyRepository;
+import www.n14.repository.menu.MealPackageRepository;
+import www.n14.repository.menu.MealPackageRepository.SamplePriceRow;
+import www.n14.repository.supplier.InvitationRepository;
+import www.n14.repository.supplier.KitchenRepository;
+import www.n14.repository.supplier.PartnershipRepository;
+import www.n14.repository.supplier.SupplierMenuPhotoRepository;
+import www.n14.repository.supplier.SupplierRepository;
+import www.n14.repository.supplier.SupplierRepository.NameRow;
+import www.n14.repository.supplier.SupplierRepository.SearchRow;
+import www.n14.security.CurrentUser;
+
+/**
+ * UC-12 Tìm kiếm và xem hồ sơ nhà cung cấp (API công khai). user là null với khách; với Admin doanh nghiệp,
+ * doanh nghiệp lấy từ tài khoản đang đăng nhập (ADR-001).
+ */
+@Service
+@RequiredArgsConstructor
+public class SupplierSearchService {
+
+    public static final String NOT_PUBLIC = "Nhà cung cấp hiện không công khai.";   // ngoại lệ 6.1
+    static final int PAGE_SIZE = 20;                                               // thiết kế đợt 4, đề xuất 3
+    static final String SORT_ASC = "price_asc";
+    static final int MAX_QUERY = 255;   // tên hiển thị, tên pháp lý tối đa 255
+    static final String SORT_DESC = "price_desc";
+
+    private final SupplierRepository suppliers;
+    private final KitchenRepository kitchens;
+    private final SupplierMenuPhotoRepository menuPhotos;
+    private final MealPackageRepository packages;
+    private final PartnershipRepository partnerships;
+    private final InvitationRepository invitations;
+    private final CompanyRepository companies;
+    private final FileStorage files;
+    private final Clock clock;
+
+    /**
+     * UC-12 bước 4, luồng 3a, 3b. wardId: null là không gửi (Admin doanh nghiệp không có từ khóa thì dùng Phường/Xã
+     * công ty, BR-12.2), chuỗi rỗng là mọi khu vực.
+     */
+    @Transactional(readOnly = true)
+    public SupplierSearchResponse search(CurrentUser user, String q, String wardId, Integer minCapacity,
+            Boolean vegetarian, Long mealTypeId, BigDecimal maxPrice, String sort, int page) {
+        boolean badSort = sort != null && !sort.equals(SORT_ASC) && !sort.equals(SORT_DESC);
+        if (page < 0 || badSort || (q != null && q.length() > MAX_QUERY)) {
+            throw new BusinessException(HttpStatus.BAD_REQUEST, GlobalExceptionHandler.INVALID_VALUE);
+        }
+        String key = q == null || q.isBlank() ? null : likeEscape(Supplier.searchKey(q));
+        WardResponse defaultWard = companyAdmin(user) ? WardResponse.from(companyWard(user.companyId())) : null;
+        Long ward;
+        if (wardId == null) {
+            ward = defaultWard != null && key == null ? defaultWard.id() : null;   // BR-12.7: có từ khóa thì bỏ
+        } else if (wardId.isBlank()) {
+            ward = null;
+        } else {
+            ward = parseId(wardId);
+        }
+        Page<SearchRow> rows = suppliers.search(key, ward, minCapacity, vegetarian, mealTypeId, maxPrice,
+                SORT_DESC.equals(sort), PageRequest.of(page, PAGE_SIZE));
+        List<Long> ids = rows.map(SearchRow::getId).toList();
+        Map<Long, List<String>> wardNames = group(ids.isEmpty() ? List.of() : suppliers.findDeliveryWardNames(ids));
+        Map<Long, List<String>> mealNames = group(ids.isEmpty() ? List.of() : suppliers.findMealTypeNames(ids));
+        List<SupplierCard> cards = rows.map(r -> new SupplierCard(r.getId(), r.getDisplayName(), r.getHasAvatar(),
+                true, wardNames.getOrDefault(r.getId(), List.of()), r.getMinCapacity(), r.getMaxCapacity(),
+                r.getServesVegetarian(), mealNames.getOrDefault(r.getId(), List.of()), r.getMinPrice(),
+                r.getMaxPrice())).toList();
+        return new SupplierSearchResponse(cards, page, rows.getTotalPages(), rows.getTotalElements(), defaultWard);
+    }
+
+    /** UC-12 bước 6 và ngoại lệ 6.1 (BR-12.8). */
+    @Transactional(readOnly = true)
+    public PublicSupplierProfile profile(CurrentUser user, long supplierId) {
+        Supplier s = suppliers.findById(supplierId).orElseThrow(SupplierSearchService::notPublic);
+        Relation relation = requireReadable(user, s);
+        Long pendingId = null;
+        if (relation == Relation.NONE) {
+            pendingId = invitations.findFirstByCompanyIdAndSupplierIdAndStatusIn(user.companyId(), supplierId,
+                    InvitationStatus.PENDING).map(Invitation::getId).orElse(null);
+            relation = pendingId == null ? Relation.NONE : Relation.PENDING_INVITATION;
+        }
+        PublicKitchen kitchen = kitchens.findBySupplierIdAndCode(supplierId, Kitchen.FIRST_CODE)
+                .map(k -> new PublicKitchen(k.getName(), k.getAddress().fullText(), k.getAddress().getWard().getName(),
+                        s.getDailyOutput(), s.getPreparationLeadTimeHours() == null ? null
+                                : s.getPreparationLeadTimeHours() + " giờ"))
+                .orElse(null);
+        List<WardResponse> deliveryWards = s.getDeliveryWards().stream()
+                .sorted(Comparator.comparing((Ward w) -> w.getProvince().getName()).thenComparing(Ward::getName))
+                .map(WardResponse::from).toList();
+        List<String> served = s.getMealTypes().stream().sorted(Comparator.comparing(MealType::getId))
+                .map(MealType::getName).toList();
+        List<Long> photoIds = menuPhotos.findBySupplierIdOrderBySortOrderAscIdAsc(supplierId).stream()
+                .map(SupplierMenuPhoto::getId).toList();
+        boolean certValid = s.getFoodSafetyCertFileKey() != null && s.getFoodSafetyCertExpiry() != null
+                && !s.getFoodSafetyCertExpiry().isBefore(LocalDate.now(clock));   // BR-11.5
+        List<SamplePriceRow> prices = packages.findSamplePrices(supplierId);
+        Map<Long, MealPackage> byId = packages.findAllById(prices.stream().map(SamplePriceRow::getId).toList())
+                .stream().collect(Collectors.toMap(MealPackage::getId, Function.identity()));
+        List<PublicSamplePackage> samples = prices.stream().map(r -> {
+            MealPackage p = byId.get(r.getId());
+            return new PublicSamplePackage(p.getCode(), p.getName(), summary(p), r.getSamplePrice());
+        }).toList();
+        BigDecimal minPrice = prices.stream().map(SamplePriceRow::getSamplePrice).min(Comparator.naturalOrder())
+                .orElse(null);
+        BigDecimal maxPrice = prices.stream().map(SamplePriceRow::getSamplePrice).max(Comparator.naturalOrder())
+                .orElse(null);
+        return new PublicSupplierProfile(s.getId(), s.getDisplayName(), s.getAvatarFileKey() != null,
+                s.getBusinessContact(), deliveryWards, s.getMinCapacity(), s.getMaxCapacity(), s.isServesVegetarian(),
+                served, kitchen, photoIds, s.getVerifiedAt(), certValid, samples, minPrice, maxPrice, relation,
+                pendingId);
+    }
+
+    @Transactional(readOnly = true)
+    public ResponseEntity<Resource> avatar(CurrentUser user, long supplierId) {
+        Supplier s = suppliers.findById(supplierId).orElseThrow(SupplierSearchService::notPublic);
+        requireReadable(user, s);
+        if (s.getAvatarFileKey() == null) {
+            throw new BusinessException(HttpStatus.NOT_FOUND, FileStorage.NOT_FOUND);
+        }
+        return files.inline(new StoredFile(s.getAvatarFileKey(), s.getAvatarFileName()));
+    }
+
+    @Transactional(readOnly = true)
+    public ResponseEntity<Resource> menuPhoto(CurrentUser user, long supplierId, long photoId) {
+        Supplier s = suppliers.findById(supplierId).orElseThrow(SupplierSearchService::notPublic);
+        requireReadable(user, s);
+        SupplierMenuPhoto p = menuPhotos.findByIdAndSupplierId(photoId, supplierId)
+                .orElseThrow(() -> new BusinessException(HttpStatus.NOT_FOUND, FileStorage.NOT_FOUND));
+        return files.inline(new StoredFile(p.getFileKey(), p.getFileName()));
+    }
+
+    /** Nhà cung cấp có trước V12 chưa có search_text (thiết kế đợt 4 mục 9.1). */
+    @EventListener(ApplicationReadyEvent.class)
+    @Transactional
+    public void fillMissingSearchText() {
+        suppliers.findBySearchTextIsNull().forEach(Supplier::refreshSearchText);
+    }
+
+    /** BR-12.1, BR-12.8: hiển thị công khai, hoặc người gọi là Admin doanh nghiệp đang hợp tác. Trả quan hệ. */
+    private Relation requireReadable(CurrentUser user, Supplier s) {
+        boolean partner = companyAdmin(user) && partnerships.existsByCompanyIdAndSupplierIdAndStatus(
+                user.companyId(), s.getId(), PartnershipStatus.ACTIVE);
+        if (!partner && !visible(s)) {
+            throw notPublic();
+        }
+        return partner ? Relation.PARTNER : companyAdmin(user) ? Relation.NONE : Relation.GUEST;
+    }
+
+    /** BR-12.1, cùng điều kiện với SupplierRepository.VISIBLE. */
+    static boolean visible(Supplier s) {
+        return s.getStatus() == SupplierStatus.VERIFIED && s.missingProfileFields().isEmpty();
+    }
+
+    private Ward companyWard(long companyId) {
+        return companies.findById(companyId).orElseThrow().getAddress().getWard();
+    }
+
+    private static boolean companyAdmin(CurrentUser user) {
+        return user != null && user.companyAdmin() && user.companyId() != null;
+    }
+
+    /** Mỗi phần một dòng: "Phần mặn: Món mặn (chọn 1/2), Canh"; nhóm đi kèm cả nhóm thì chỉ ghi tên. */
+    private static List<String> summary(MealPackage p) {
+        return p.getPortions().stream().map((Portion o) -> o.getName() + ": " + o.getGroups().stream()
+                .map((PortionDishGroup g) -> {
+                    int items = g.getItems().size();
+                    String name = g.getDishCategory().getName();
+                    return g.getSelectionQuantity() < items
+                            ? name + " (chọn " + g.getSelectionQuantity() + "/" + items + ")" : name;
+                })
+                .collect(Collectors.joining(", "))).toList();
+    }
+
+    private static Map<Long, List<String>> group(List<NameRow> rows) {
+        return rows.stream().collect(Collectors.groupingBy(NameRow::getSupplierId,
+                Collectors.mapping(NameRow::getName, Collectors.toList())));
+    }
+
+    private static Long parseId(String raw) {
+        try {
+            return Long.valueOf(raw.strip());
+        } catch (NumberFormatException e) {
+            throw new BusinessException(HttpStatus.BAD_REQUEST, GlobalExceptionHandler.INVALID_VALUE);
+        }
+    }
+
+    /** Ký tự đại diện của LIKE trong từ khóa được so như chữ thường (thoát mặc định của PostgreSQL là \). */
+    private static String likeEscape(String key) {
+        return key.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_");
+    }
+
+    private static BusinessException notPublic() {
+        return new BusinessException(HttpStatus.NOT_FOUND, NOT_PUBLIC);
+    }
+}

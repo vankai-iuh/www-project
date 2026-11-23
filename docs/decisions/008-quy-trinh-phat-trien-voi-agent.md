@@ -28,3 +28,15 @@ Nhóm muốn đẩy nhanh việc dựng bản tham khảo `development/` (ADR-00
 - UC-02, UC-06, UC-11 đã dựng theo quy trình này (20/11/2026); mỗi UC tìm ra và sửa lỗi thật (lỗi 500 với mật khẩu dài, test không đi qua khóa lạc quan, xem trước thiếu thông tin).
 - Phát sinh chi phí sử dụng lớn hơn làm tay; agent có thể dừng giữa chừng do giới hạn sử dụng hoặc lỗi mạng, Orchestrator gọi làm tiếp bằng SendMessage.
 - Tài liệu tự code (`docs/dev-guides/uc-xx-*.md`) luôn khớp mã của bản tham khảo.
+
+## Cập nhật 2026-11-20: chế độ theo đợt
+
+- Bối cảnh: UC-25 theo quy trình trên tốn gần 900 nghìn token (phiên chính khoảng 220 nghìn, bốn agent khoảng 640 nghìn) cho một UC; còn 20 UC giai đoạn 1. Mai Văn Khai muốn hoàn thiện đủ tính năng trước để chạy thử giao diện và tính năng.
+- Quyết định (Mai Văn Khai, 20/11/2026), áp dụng từ đợt 3 (UC-28), mô tả ở mục "Chế độ theo đợt" của `.claude/skills/orchestrate/SKILL.md`:
+  1. Gom theo đợt của sitemap mục 5.2: một bản thiết kế giao diện, một lần xác nhận, một lần QA và Security cho cả đợt.
+  2. Một vòng sửa, chỉ cho lỗi nặng; lỗi nhỏ ghi vào `docs/backlog-loi-nho.md`, làm trong đợt dọn cuối.
+  3. Hoãn viết hướng dẫn tự code tới khi xong hết tính năng; agent lập trình không ghi nhật ký từng bước trừ khi được yêu cầu.
+  4. Model: `qa-reviewer` sonnet, medium; `security-reviewer` opus, medium; `backend-developer` opus, medium; `frontend-developer` giữ sonnet, medium.
+  5. Mỗi đợt một phiên mới (`/handoff` cuối đợt); rút gọn `CLAUDE.md` vì file được nạp vào mọi phiên và mọi agent.
+  6. Báo cáo của agent ngắn; E2E chạy một lần, chỉ chạy lặp khi có kịch bản hỏng không rõ nguyên nhân.
+- Hệ quả: kiểm tra từng UC ít kỹ hơn, lỗi nhỏ tồn lại tới đợt dọn; `docs/dev-guides/uc-xx-*.md` của các UC từ UC-28 trở đi tạm chưa khớp mã. Quy trình đầy đủ ở trên vẫn dùng được khi người dùng nói "chế độ đầy đủ".

@@ -38,13 +38,15 @@ Trong thư mục frontend: `npx tsc -b`, `npm run lint`, `npx vitest run`, `npm 
 
 ## Báo cáo khi xong
 
+Viết ngắn: mỗi mục vài dòng, không chép mã, không kể lại quá trình thử.
+
 - Dòng đầu: `Trạng thái: Xong`, `Xong một phần` hoặc `Bị chặn`, kèm lý do nếu không phải Xong. Orchestrator dùng dòng này để cập nhật `docs/STATUS.md`; bạn không tự sửa `docs/`.
 - File đã thêm hoặc sửa, mỗi file một dòng.
 - Trang và đường dẫn đã làm, đối chiếu với bản thiết kế (khớp hoặc lệch chỗ nào).
 - Kết quả bốn lệnh kiểm tra.
 - Kịch bản Playwright đã viết (chưa chạy), endpoint dùng mà `schema.d.ts` chưa có.
 - Việc chưa làm, câu hỏi cho Orchestrator.
-- Nhật ký từng bước, để Orchestrator viết hướng dẫn cho thành viên tự code lại (`docs/dev-guides/README.md` mục 5). Ghi theo thứ tự nên làm (gọi API, biểu mẫu hoặc component, trang và route, Vitest, kịch bản Playwright), không theo thứ tự bạn đã thử; mỗi bước theo khung:
+- Chỉ khi bản giao việc yêu cầu (chế độ theo đợt mặc định không yêu cầu): nhật ký từng bước, để Orchestrator viết hướng dẫn cho thành viên tự code lại (`docs/dev-guides/README.md` mục 5). Ghi theo thứ tự nên làm (gọi API, biểu mẫu hoặc component, trang và route, Vitest, kịch bản Playwright), không theo thứ tự bạn đã thử; mỗi bước theo khung:
   - Bước n. <tên ngắn>
   - Mục đích: một câu.
   - File: đường dẫn tạo mới hoặc sửa.

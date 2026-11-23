@@ -14,13 +14,13 @@ export function useProvinces() {
   });
 }
 
-export function useWards(province: string | undefined) {
+export function useWards(provinceId: number | undefined) {
   return useQuery({
-    queryKey: ["wards", province],
-    enabled: !!province,
+    queryKey: ["wards", provinceId],
+    enabled: !!provinceId,
     staleTime: Infinity,
     queryFn: async () => {
-      const { data, error } = await api.GET("/api/public/wards", { params: { query: { province: province! } } });
+      const { data, error } = await api.GET("/api/public/wards", { params: { query: { provinceId: provinceId! } } });
       if (error) throw toError(error);
       return data;
     },

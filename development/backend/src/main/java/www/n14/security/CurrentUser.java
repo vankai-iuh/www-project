@@ -1,6 +1,7 @@
 package www.n14.security;
 
 import java.util.List;
+import java.util.Optional;
 import org.springframework.security.core.context.SecurityContextHolder;
 
 /**
@@ -15,5 +16,15 @@ public record CurrentUser(long accountId, List<String> roles, Long companyId, Lo
             throw new IllegalStateException("No authenticated user");
         }
         return user;
+    }
+
+    /** API công khai (/api/public/**): người gọi có token hợp lệ, rỗng khi là khách. */
+    public static Optional<CurrentUser> find() {
+        var auth = SecurityContextHolder.getContext().getAuthentication();
+        return auth != null && auth.getPrincipal() instanceof CurrentUser user ? Optional.of(user) : Optional.empty();
+    }
+
+    public boolean companyAdmin() {
+        return roles.contains("COMPANY_ADMIN");
     }
 }

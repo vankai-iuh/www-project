@@ -18,3 +18,6 @@ export function latestActivationToken(email: string) {
   if (!token) throw new Error(`Không thấy email kích hoạt cho ${email}`);
   return token;
 }
+
+/** Email đặt mật khẩu (UC-04) dùng cùng khuôn link `token=` nên đọc bằng cùng hàm. */
+export const latestSetPasswordToken = latestActivationToken;

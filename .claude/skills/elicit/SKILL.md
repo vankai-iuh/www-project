@@ -50,7 +50,7 @@ Câu hỏi riêng của dự án, luôn phải kiểm tra:
 
 ## Bước 4 — Ghi lại ngay
 
-- Thêm hoặc cập nhật mục của UC trong `analysis/uc/uc-specs.md` (UC mới thì chép khung `analysis/uc/_template.md` vào đúng nhóm), theo mục **Khung đặc tả Use Case** trong `CLAUDE.md` và `analysis/uc/writing-rules.md` (thứ tự báo cáo: Quy trình → Quy tắc nghiệp vụ → Đặc tả use case → Các trạng thái; đánh số luồng chính, thay thế `3a.1`, ngoại lệ `4.1`).
+- Thêm hoặc cập nhật mục của UC trong `analysis/uc/uc-specs.md` (UC mới thì chép khung `analysis/uc/_template.md` vào đúng nhóm), theo `docs/quy-uoc-tai-lieu.md` mục 3 (Khung đặc tả Use Case) và `analysis/uc/writing-rules.md` (thứ tự báo cáo: Quy trình → Quy tắc nghiệp vụ → Đặc tả use case → Các trạng thái; đánh số luồng chính, thay thế `3a.1`, ngoại lệ `4.1`).
 - Phân loại yêu cầu thu được (mục 4 của tài liệu):
   - Business → `analysis/overview.md` (Chương 1: mục tiêu, vấn đề cần giải quyết).
   - Stakeholder → `analysis/actors.md`.

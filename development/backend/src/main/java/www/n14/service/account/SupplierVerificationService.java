@@ -85,8 +85,8 @@ public class SupplierVerificationService {
         Supplier s = suppliers.findById(supplierId)
                 .orElseThrow(() -> new BusinessException(HttpStatus.NOT_FOUND, SUPPLIER_NOT_FOUND));
         KitchenInfo kitchen = kitchens.findBySupplierIdAndCode(supplierId, Kitchen.FIRST_CODE)
-                .map(k -> new KitchenInfo(k.getAddress(), k.getWard() == null ? null : k.getWard().getName(),
-                        k.getWard() == null ? null : k.getWard().getProvince()))
+                .map(k -> new KitchenInfo(k.getAddress().getStreet(), k.getAddress().getWard().getName(),
+                        k.getAddress().getWard().getProvince().getName()))
                 .orElse(null);
         Contact contact = accounts.findSupplierAccounts(supplierId).stream().findFirst()
                 .map(a -> new Contact(a.getFullName(), a.getEmail(), a.getPhone())).orElse(null);

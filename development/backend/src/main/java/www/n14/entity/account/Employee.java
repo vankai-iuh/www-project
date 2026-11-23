@@ -45,4 +45,12 @@ public class Employee {
         this.department = department;
         this.company = department.getCompany();
     }
+
+    /** UC-04 luồng 3a: sửa thông tin, kể cả đổi mã tạm sang mã chính thức (BR-04.8). */
+    public void update(String employeeCode, String fullName, String phone, Department department) {
+        this.employeeCode = employeeCode;
+        this.fullName = fullName;
+        this.phone = phone;
+        this.department = department;
+    }
 }

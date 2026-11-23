@@ -7,6 +7,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import www.n14.entity.account.AccountStatus;
+import www.n14.entity.account.CompanyUserAccount;
 import www.n14.entity.account.PlatformAdminAccount;
 import www.n14.entity.account.SupplierUserAccount;
 import www.n14.entity.account.UserAccount;
@@ -51,4 +52,31 @@ public interface UserAccountRepository extends JpaRepository<UserAccount, Long> 
     @Modifying(flushAutomatically = true, clearAutomatically = true)
     @Query("update UserAccount u set u.failedLoginCount = 0, u.lockedUntil = :until where u.id = :id")
     void resetFailedLogins(Long id, Instant until);
+
+    /** UC-04 bước 2: nhân viên của doanh nghiệp kèm tài khoản, sắp theo mã NV; departmentId null là mọi phòng ban. */
+    @Query("""
+            select a from CompanyUserAccount a join fetch a.employee e join fetch e.department
+            where e.company.id = :companyId and (:departmentId is null or e.department.id = :departmentId)
+            order by e.employeeCode, e.id""")
+    List<CompanyUserAccount> findEmployees(Long companyId, Long departmentId);
+
+    /** Tài khoản của một nhân viên, chỉ trong doanh nghiệp của người gọi (chống IDOR). */
+    @Query("""
+            select a from CompanyUserAccount a join fetch a.employee e join fetch e.department
+            where e.id = :employeeId and e.company.id = :companyId""")
+    Optional<CompanyUserAccount> findEmployeeAccount(Long companyId, Long employeeId);
+
+    /** BR-04.4: gọi sau khi đã khóa dòng doanh nghiệp. */
+    @Query("""
+            select count(a) from CompanyUserAccount a where a.employee.company.id = :companyId
+            and a.role = www.n14.entity.account.CompanyRole.COMPANY_ADMIN
+            and a.status = www.n14.entity.account.AccountStatus.ACTIVE""")
+    long countActiveAdmins(Long companyId);
+
+    /** Người nhận thông báo phía doanh nghiệp (UC-14 bước 6, luồng 5a). */
+    @Query("""
+            select a from CompanyUserAccount a where a.employee.company.id = :companyId
+            and a.role = www.n14.entity.account.CompanyRole.COMPANY_ADMIN
+            and a.status = www.n14.entity.account.AccountStatus.ACTIVE order by a.id""")
+    List<CompanyUserAccount> findActiveCompanyAdmins(Long companyId);
 }

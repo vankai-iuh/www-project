@@ -22,6 +22,95 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/menu/structure-items/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** UC-28 Đổi tên cơ cấu món đang dùng */
+        put: operations["rename"];
+        post?: never;
+        /** UC-28 Xóa cơ cấu món chưa dùng */
+        delete: operations["delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/menu/packages/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** UC-28 Xem gói kèm cơ cấu suất */
+        get: operations["get"];
+        /** UC-28 Sửa gói (luồng 3a): thay toàn bộ cơ cấu */
+        put: operations["update_1"];
+        post?: never;
+        /** UC-28 Xóa gói chưa dùng trong bảng giá (luồng 3b), mã giữ lại */
+        delete: operations["delete_1"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/menu/dishes/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** UC-25 Sửa món (bỏ qua mã) */
+        put: operations["update_2"];
+        post?: never;
+        /** UC-25 Xóa món chưa từng dùng trong thực đơn tuần */
+        delete: operations["delete_2"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/menu/dish-categories/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** UC-25 Sửa tên nhóm món (mã không đổi) */
+        put: operations["rename_1"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/company/employees/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** UC-04 luồng 3a Sửa thông tin nhân viên */
+        put: operations["update_3"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/supplier/verification/resubmit": {
         parameters: {
             query?: never;
@@ -86,6 +175,40 @@ export interface paths {
         put?: never;
         /** UC-11 Tải lên ảnh đại diện (JPG, PNG, tối đa 5 MB) */
         post: operations["changeAvatar"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/supplier/invitations/{id}/decline": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** UC-14 luồng 5a Từ chối lời mời kèm lý do */
+        post: operations["decline"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/supplier/invitations/{id}/accept": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** UC-14 Chấp nhận lời mời, tạo quan hệ hợp tác */
+        post: operations["accept"];
         delete?: never;
         options?: never;
         head?: never;
@@ -160,6 +283,370 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/public/password/set": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** UC-04 Đặt mật khẩu bằng token trong email */
+        post: operations["set"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/menu/structure-items": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** UC-28 Danh mục cơ cấu món, sắp theo mã nhóm rồi id, lọc theo nhóm và trạng thái */
+        get: operations["list"];
+        put?: never;
+        /** UC-28 Thêm cơ cấu món (luồng 8a) */
+        post: operations["create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/menu/structure-items/{id}/deactivate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** UC-28 Ngừng dùng cơ cấu món */
+        post: operations["deactivate"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/menu/structure-items/{id}/activate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** UC-28 Dùng lại cơ cấu món */
+        post: operations["activate_1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/menu/packages": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** UC-28 Danh sách gói suất mẫu, sắp theo mã, lọc theo trạng thái */
+        get: operations["list_1"];
+        put?: never;
+        /** UC-28 Thêm gói suất mẫu kèm cơ cấu suất */
+        post: operations["create_1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/menu/packages/{id}/deactivate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** UC-28 Ngừng dùng gói (luồng 3c) */
+        post: operations["deactivate_1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/menu/packages/{id}/activate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** UC-28 Dùng lại gói */
+        post: operations["activate_2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/menu/dishes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** UC-25 Danh sách món, sắp theo mã, lọc theo nhóm món và trạng thái */
+        get: operations["list_2"];
+        put?: never;
+        /** UC-25 Thêm món */
+        post: operations["create_2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/menu/dishes/{id}/image": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** UC-25 Xem ảnh món */
+        get: operations["image"];
+        put?: never;
+        /** UC-25 Tải lên ảnh món (JPG, PNG, tối đa 5 MB) */
+        post: operations["changeImage"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/menu/dishes/{id}/deactivate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** UC-25 Ngừng sử dụng món, trả các chỗ đang dùng món */
+        post: operations["deactivate_2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/menu/dishes/{id}/activate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** UC-25 Dùng lại món */
+        post: operations["activate_3"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/menu/dish-categories": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** UC-25 Danh mục nhóm món, sắp theo mã */
+        get: operations["list_3"];
+        put?: never;
+        /** UC-25 Thêm nhóm món */
+        post: operations["create_3"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/menu/dish-categories/{id}/deactivate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** UC-25 Ngừng dùng nhóm món */
+        post: operations["deactivate_3"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/menu/dish-categories/{id}/activate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** UC-25 Dùng lại nhóm món */
+        post: operations["activate_4"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/company/invitations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** UC-13 Lời mời đã gửi; status: PENDING, ACCEPTED, DECLINED, CANCELLED, trống là tất cả */
+        get: operations["sent"];
+        put?: never;
+        /** UC-13 Gửi lời mời hợp tác */
+        post: operations["send"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/company/invitations/{id}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** UC-13 luồng 1a Hủy lời mời đang chờ */
+        post: operations["cancel"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/company/employees": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** UC-04 Danh sách nhân viên, lọc theo phòng ban */
+        get: operations["list_4"];
+        put?: never;
+        /** UC-04 Thêm nhân viên, gửi email đặt mật khẩu */
+        post: operations["create_4"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/company/employees/{id}/role": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** UC-04 luồng 3b Nâng hoặc hạ quyền Admin */
+        post: operations["changeRole"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/company/employees/{id}/resend-setup": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** UC-04 Gửi lại email đặt mật khẩu (BR-04.9) */
+        post: operations["resendSetup"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/company/employees/{id}/enable": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** UC-04 luồng 3d Kích hoạt lại tài khoản, gửi email đặt mật khẩu mới */
+        post: operations["enable"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/company/employees/{id}/disable": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** UC-04 luồng 3c Vô hiệu hóa tài khoản nhân viên */
+        post: operations["disable"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/admin/supplier-verifications/{supplierId}/submissions/{submissionId}/verify": {
         parameters: {
             query?: never;
@@ -204,7 +691,7 @@ export interface paths {
         get?: never;
         put?: never;
         /** Thêm loại bữa (quản trị nền tảng) */
-        post: operations["create"];
+        post: operations["create_5"];
         delete?: never;
         options?: never;
         head?: never;
@@ -280,6 +767,57 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/supplier/invitations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** UC-14 Lời mời nhận được; status như phía doanh nghiệp */
+        get: operations["received"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/supplier/invitations/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** UC-14 Chi tiết lời mời; lần mở đầu chuyển SENT sang VIEWED */
+        get: operations["detail"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/supplier/invitations/new-count": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Số lời mời mới (SENT) cho trang tổng quan */
+        get: operations["newCount"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/public/wards": {
         parameters: {
             query?: never;
@@ -289,6 +827,74 @@ export interface paths {
         };
         /** Phường/Xã của một Tỉnh/Thành phố */
         get: operations["wards"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/public/suppliers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** UC-12 Tìm nhà cung cấp; wardId rỗng là mọi khu vực, không gửi là khu vực mặc định */
+        get: operations["search"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/public/suppliers/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** UC-12 Hồ sơ công khai của nhà cung cấp */
+        get: operations["profile_1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/public/suppliers/{id}/menu-photos/{photoId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** UC-12 Ảnh thực đơn mẫu */
+        get: operations["menuPhoto_1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/public/suppliers/{id}/avatar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** UC-12 Ảnh đại diện */
+        get: operations["avatar_1"];
         put?: never;
         post?: never;
         delete?: never;
@@ -322,7 +928,58 @@ export interface paths {
             cookie?: never;
         };
         /** Danh mục loại bữa */
-        get: operations["list"];
+        get: operations["list_5"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/company/invitations/prefill": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** UC-13 Kiểm điều kiện gửi và dữ liệu điền sẵn */
+        get: operations["prefill"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/company/departments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** UC-04 Phòng ban của doanh nghiệp */
+        get: operations["departments"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/company/dashboard": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Trang tổng quan Admin doanh nghiệp */
+        get: operations["dashboard"];
         put?: never;
         post?: never;
         delete?: never;
@@ -339,7 +996,7 @@ export interface paths {
             cookie?: never;
         };
         /** UC-06 Danh sách nhà cung cấp chờ xác minh */
-        get: operations["list_1"];
+        get: operations["list_6"];
         put?: never;
         post?: never;
         delete?: never;
@@ -356,7 +1013,7 @@ export interface paths {
             cookie?: never;
         };
         /** UC-06 Hồ sơ và lịch sử xác minh của nhà cung cấp */
-        get: operations["detail"];
+        get: operations["detail_1"];
         put?: never;
         post?: never;
         delete?: never;
@@ -407,7 +1064,7 @@ export interface paths {
             cookie?: never;
         };
         /** Tổng quan quản trị nền tảng */
-        get: operations["dashboard"];
+        get: operations["dashboard_1"];
         put?: never;
         post?: never;
         delete?: never;
@@ -463,6 +1120,129 @@ export interface components {
         MessageResponse: {
             message?: string;
         };
+        StructureItemRequest: {
+            /** Format: int64 */
+            dishCategoryId?: number;
+            displayName: string;
+        };
+        StructureItemResponse: {
+            /** Format: int64 */
+            id?: number;
+            /** Format: int64 */
+            dishCategoryId?: number;
+            categoryName?: string;
+            displayName?: string;
+            /** @enum {string} */
+            status?: "ACTIVE" | "INACTIVE";
+        };
+        GroupRequest: {
+            /** Format: int64 */
+            dishCategoryId: number;
+            /** @enum {string} */
+            role: "MAIN" | "SIDE";
+            /** Format: int32 */
+            selectionQuantity?: number;
+            structureItemIds?: number[];
+        };
+        PackageRequest: {
+            code: string;
+            name: string;
+            portions?: components["schemas"]["PortionRequest"][];
+        };
+        PortionRequest: {
+            name: string;
+            groups?: components["schemas"]["GroupRequest"][];
+        };
+        Group: {
+            /** Format: int64 */
+            id?: number;
+            /** Format: int64 */
+            dishCategoryId?: number;
+            categoryName?: string;
+            /** @enum {string} */
+            categoryStatus?: "ACTIVE" | "INACTIVE";
+            /** @enum {string} */
+            role?: "MAIN" | "SIDE";
+            /** Format: int32 */
+            selectionQuantity?: number;
+            items?: components["schemas"]["Item"][];
+        };
+        Item: {
+            /** Format: int64 */
+            id?: number;
+            displayName?: string;
+            /** @enum {string} */
+            status?: "ACTIVE" | "INACTIVE";
+        };
+        PackageResponse: {
+            /** Format: int64 */
+            id?: number;
+            code?: string;
+            name?: string;
+            /** @enum {string} */
+            status?: "ACTIVE" | "INACTIVE";
+            usedInPriceList?: boolean;
+            samplePrice?: number;
+            portions?: components["schemas"]["Portion"][];
+        };
+        Portion: {
+            /** Format: int64 */
+            id?: number;
+            name?: string;
+            groups?: components["schemas"]["Group"][];
+        };
+        DishRequest: {
+            code?: string;
+            name: string;
+            description?: string;
+            categoryIds?: number[];
+            confirmNoCategory?: boolean;
+        };
+        DishCategoryResponse: {
+            /** Format: int64 */
+            id?: number;
+            code?: string;
+            name?: string;
+            /** @enum {string} */
+            status?: "ACTIVE" | "INACTIVE";
+        };
+        DishResponse: {
+            /** Format: int64 */
+            id?: number;
+            code?: string;
+            name?: string;
+            description?: string;
+            hasImage?: boolean;
+            /** @enum {string} */
+            status?: "ACTIVE" | "INACTIVE";
+            categories?: components["schemas"]["DishCategoryResponse"][];
+        };
+        DishCategoryRequest: {
+            code?: string;
+            name: string;
+        };
+        EmployeeUpdateRequest: {
+            employeeCode: string;
+            fullName: string;
+            departmentName: string;
+            phone: string;
+        };
+        EmployeeRow: {
+            /** Format: int64 */
+            id?: number;
+            employeeCode?: string;
+            fullName?: string;
+            /** Format: int64 */
+            departmentId?: number;
+            departmentName?: string;
+            email?: string;
+            phone?: string;
+            /** @enum {string} */
+            role?: "COMPANY_ADMIN" | "EMPLOYEE";
+            /** @enum {string} */
+            status?: "PENDING_ACTIVATION" | "ACTIVE" | "DISABLED";
+            self?: boolean;
+        };
         ResubmitVerificationRequest: {
             legalName: string;
             taxCode: string;
@@ -481,6 +1261,39 @@ export interface components {
             issuedOn: string;
             /** Format: date */
             expiresOn: string;
+        };
+        DeclineInvitationRequest: {
+            reason?: string;
+        };
+        ContactInfo: {
+            name?: string;
+            phone?: string;
+            email?: string;
+        };
+        DetailCompany: {
+            legalName?: string;
+            taxCode?: string;
+            address?: string;
+            /** Format: int32 */
+            workforceSize?: number;
+        };
+        InvitationDetail: {
+            /** Format: int64 */
+            id?: number;
+            /** @enum {string} */
+            status?: "SENT" | "VIEWED" | "ACCEPTED" | "DECLINED" | "CANCELLED";
+            /** Format: date-time */
+            createdAt?: string;
+            /** Format: date-time */
+            respondedAt?: string;
+            declineReason?: string;
+            company?: components["schemas"]["DetailCompany"];
+            contact?: components["schemas"]["ContactInfo"];
+            requestSampleMenu?: boolean;
+            requestPriceList?: boolean;
+            message?: string;
+            /** Format: int64 */
+            partnershipId?: number;
         };
         SupplierRegistrationRequest: {
             legalName: string;
@@ -523,6 +1336,76 @@ export interface components {
         };
         ActivationRequest: {
             token: string;
+        };
+        SetPasswordRequest: {
+            token: string;
+            password: string;
+        };
+        Cell: {
+            /** Format: date */
+            serviceDate?: string;
+            mealTypeName?: string;
+            packageCode?: string;
+            structureItemName?: string;
+        };
+        DefaultDish: {
+            servingMenuName?: string;
+            packageCode?: string;
+            structureItemName?: string;
+        };
+        DishDeactivationResponse: {
+            dish?: components["schemas"]["DishResponse"];
+            usage?: components["schemas"]["DishUsage"];
+        };
+        DishUsage: {
+            cells?: components["schemas"]["Cell"][];
+            defaults?: components["schemas"]["DefaultDish"][];
+        };
+        InvitationRequest: {
+            /** Format: int64 */
+            supplierId: number;
+            contactName: string;
+            contactPhone: string;
+            /** Format: email */
+            contactEmail: string;
+            requestSampleMenu?: boolean;
+            requestPriceList?: boolean;
+            message?: string;
+        };
+        InvitationCreated: {
+            /** Format: int64 */
+            id?: number;
+            message?: string;
+        };
+        SentInvitation: {
+            /** Format: int64 */
+            id?: number;
+            /** Format: int64 */
+            supplierId?: number;
+            supplierName?: string;
+            /** Format: date-time */
+            createdAt?: string;
+            /** @enum {string} */
+            status?: "SENT" | "VIEWED" | "ACCEPTED" | "DECLINED" | "CANCELLED";
+            /** Format: date-time */
+            respondedAt?: string;
+            declineReason?: string;
+        };
+        EmployeeRequest: {
+            employeeCode: string;
+            fullName: string;
+            departmentName: string;
+            /** Format: email */
+            email: string;
+            phone: string;
+        };
+        EmployeeResult: {
+            employee?: components["schemas"]["EmployeeRow"];
+            message?: string;
+        };
+        RoleRequest: {
+            /** @enum {string} */
+            role: "COMPANY_ADMIN" | "EMPLOYEE";
         };
         RejectVerificationRequest: {
             reason: string;
@@ -569,6 +1452,8 @@ export interface components {
             /** Format: int64 */
             wardId?: number;
             wardName?: string;
+            /** Format: int64 */
+            provinceId?: number;
             provinceName?: string;
         };
         LatestSubmission: {
@@ -619,7 +1504,150 @@ export interface components {
             /** Format: int64 */
             id?: number;
             name?: string;
-            province?: string;
+            /** Format: int64 */
+            provinceId?: number;
+            provinceName?: string;
+        };
+        ReceivedInvitation: {
+            /** Format: int64 */
+            id?: number;
+            companyName?: string;
+            /** Format: date-time */
+            createdAt?: string;
+            /** @enum {string} */
+            status?: "SENT" | "VIEWED" | "ACCEPTED" | "DECLINED" | "CANCELLED";
+        };
+        NewInvitationCount: {
+            /** Format: int64 */
+            count?: number;
+        };
+        SupplierCard: {
+            /** Format: int64 */
+            id?: number;
+            displayName?: string;
+            hasAvatar?: boolean;
+            verified?: boolean;
+            deliveryWards?: string[];
+            /** Format: int32 */
+            minCapacity?: number;
+            /** Format: int32 */
+            maxCapacity?: number;
+            servesVegetarian?: boolean;
+            mealTypes?: string[];
+            minPrice?: number;
+            maxPrice?: number;
+        };
+        SupplierSearchResponse: {
+            items?: components["schemas"]["SupplierCard"][];
+            /** Format: int32 */
+            page?: number;
+            /** Format: int32 */
+            totalPages?: number;
+            /** Format: int64 */
+            totalItems?: number;
+            defaultWard?: components["schemas"]["WardResponse"];
+        };
+        PublicKitchen: {
+            name?: string;
+            address?: string;
+            wardName?: string;
+            /** Format: int32 */
+            dailyOutput?: number;
+            prepTimeNote?: string;
+        };
+        PublicSamplePackage: {
+            code?: string;
+            name?: string;
+            structureSummary?: string[];
+            samplePrice?: number;
+        };
+        PublicSupplierProfile: {
+            /** Format: int64 */
+            id?: number;
+            displayName?: string;
+            hasAvatar?: boolean;
+            businessContact?: string;
+            deliveryWards?: components["schemas"]["WardResponse"][];
+            /** Format: int32 */
+            minCapacity?: number;
+            /** Format: int32 */
+            maxCapacity?: number;
+            servesVegetarian?: boolean;
+            mealTypes?: string[];
+            kitchen?: components["schemas"]["PublicKitchen"];
+            menuPhotoIds?: number[];
+            /** Format: date-time */
+            verifiedAt?: string;
+            foodSafetyCertValid?: boolean;
+            samplePackages?: components["schemas"]["PublicSamplePackage"][];
+            minPrice?: number;
+            maxPrice?: number;
+            /** @enum {string} */
+            relation?: "GUEST" | "NONE" | "PENDING_INVITATION" | "PARTNER";
+            /** Format: int64 */
+            pendingInvitationId?: number;
+        };
+        ProvinceResponse: {
+            /** Format: int64 */
+            id?: number;
+            name?: string;
+        };
+        PackageSummary: {
+            /** Format: int64 */
+            id?: number;
+            code?: string;
+            name?: string;
+            /** @enum {string} */
+            status?: "ACTIVE" | "INACTIVE";
+            usedInPriceList?: boolean;
+            samplePrice?: number;
+            portions?: components["schemas"]["SummaryPortion"][];
+        };
+        SummaryGroup: {
+            /** Format: int64 */
+            id?: number;
+            /** Format: int64 */
+            dishCategoryId?: number;
+            categoryName?: string;
+            /** @enum {string} */
+            categoryStatus?: "ACTIVE" | "INACTIVE";
+            /** @enum {string} */
+            role?: "MAIN" | "SIDE";
+            /** Format: int32 */
+            selectionQuantity?: number;
+            /** Format: int32 */
+            itemCount?: number;
+        };
+        SummaryPortion: {
+            /** Format: int64 */
+            id?: number;
+            name?: string;
+            groups?: components["schemas"]["SummaryGroup"][];
+        };
+        InvitationPrefill: {
+            supplier?: components["schemas"]["PrefillSupplier"];
+            company?: components["schemas"]["PrefillCompany"];
+            contact?: components["schemas"]["ContactInfo"];
+        };
+        PrefillCompany: {
+            legalName?: string;
+            taxCode?: string;
+            address?: string;
+        };
+        PrefillSupplier: {
+            /** Format: int64 */
+            id?: number;
+            displayName?: string;
+        };
+        DepartmentResponse: {
+            /** Format: int64 */
+            id?: number;
+            name?: string;
+        };
+        CompanyDashboard: {
+            tempEmployeeCode?: boolean;
+            /** Format: int64 */
+            pendingInvitations?: number;
         };
         PendingVerificationResponse: {
             /** Format: int64 */
@@ -742,6 +1770,218 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["MessageResponse"];
+                };
+            };
+        };
+    };
+    rename: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StructureItemRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["StructureItemResponse"];
+                };
+            };
+        };
+    };
+    delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PackageResponse"];
+                };
+            };
+        };
+    };
+    update_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PackageRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PackageResponse"];
+                };
+            };
+        };
+    };
+    delete_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    update_2: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DishRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["DishResponse"];
+                };
+            };
+        };
+    };
+    delete_2: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    rename_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DishCategoryRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["DishCategoryResponse"];
+                };
+            };
+        };
+    };
+    update_3: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EmployeeUpdateRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["EmployeeRow"];
                 };
             };
         };
@@ -888,6 +2128,54 @@ export interface operations {
             };
         };
     };
+    decline: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DeclineInvitationRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["InvitationDetail"];
+                };
+            };
+        };
+    };
+    accept: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["InvitationDetail"];
+                };
+            };
+        };
+    };
     resend: {
         parameters: {
             query?: never;
@@ -980,6 +2268,645 @@ export interface operations {
             };
         };
     };
+    set: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetPasswordRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["MessageResponse"];
+                };
+            };
+        };
+    };
+    list: {
+        parameters: {
+            query?: {
+                categoryId?: number;
+                status?: "ACTIVE" | "INACTIVE";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["StructureItemResponse"][];
+                };
+            };
+        };
+    };
+    create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StructureItemRequest"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["StructureItemResponse"];
+                };
+            };
+        };
+    };
+    deactivate: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["StructureItemResponse"];
+                };
+            };
+        };
+    };
+    activate_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["StructureItemResponse"];
+                };
+            };
+        };
+    };
+    list_1: {
+        parameters: {
+            query?: {
+                status?: "ACTIVE" | "INACTIVE";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PackageSummary"][];
+                };
+            };
+        };
+    };
+    create_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PackageRequest"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PackageResponse"];
+                };
+            };
+        };
+    };
+    deactivate_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PackageResponse"];
+                };
+            };
+        };
+    };
+    activate_2: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PackageResponse"];
+                };
+            };
+        };
+    };
+    list_2: {
+        parameters: {
+            query?: {
+                categoryId?: number;
+                status?: "ACTIVE" | "INACTIVE";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["DishResponse"][];
+                };
+            };
+        };
+    };
+    create_2: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DishRequest"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["DishResponse"];
+                };
+            };
+        };
+    };
+    image: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": string;
+                };
+            };
+        };
+    };
+    changeImage: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "multipart/form-data": {
+                    /** Format: binary */
+                    file?: string;
+                };
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["DishResponse"];
+                };
+            };
+        };
+    };
+    deactivate_2: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["DishDeactivationResponse"];
+                };
+            };
+        };
+    };
+    activate_3: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["DishResponse"];
+                };
+            };
+        };
+    };
+    list_3: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["DishCategoryResponse"][];
+                };
+            };
+        };
+    };
+    create_3: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DishCategoryRequest"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["DishCategoryResponse"];
+                };
+            };
+        };
+    };
+    deactivate_3: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["DishCategoryResponse"];
+                };
+            };
+        };
+    };
+    activate_4: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["DishCategoryResponse"];
+                };
+            };
+        };
+    };
+    sent: {
+        parameters: {
+            query?: {
+                status?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["SentInvitation"][];
+                };
+            };
+        };
+    };
+    send: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["InvitationRequest"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["InvitationCreated"];
+                };
+            };
+        };
+    };
+    cancel: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["SentInvitation"];
+                };
+            };
+        };
+    };
+    list_4: {
+        parameters: {
+            query?: {
+                departmentId?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["EmployeeRow"][];
+                };
+            };
+        };
+    };
+    create_4: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EmployeeRequest"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["EmployeeResult"];
+                };
+            };
+        };
+    };
+    changeRole: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RoleRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["EmployeeRow"];
+                };
+            };
+        };
+    };
+    resendSetup: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    enable: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["EmployeeResult"];
+                };
+            };
+        };
+    };
+    disable: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["EmployeeRow"];
+                };
+            };
+        };
+    };
     verify: {
         parameters: {
             query?: never;
@@ -1030,7 +2957,7 @@ export interface operations {
             };
         };
     };
-    create: {
+    create_5: {
         parameters: {
             query?: never;
             header?: never;
@@ -1162,10 +3089,74 @@ export interface operations {
             };
         };
     };
+    received: {
+        parameters: {
+            query?: {
+                status?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ReceivedInvitation"][];
+                };
+            };
+        };
+    };
+    detail: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["InvitationDetail"];
+                };
+            };
+        };
+    };
+    newCount: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["NewInvitationCount"];
+                };
+            };
+        };
+    };
     wards: {
         parameters: {
             query: {
-                province: string;
+                provinceId: number;
             };
             header?: never;
             path?: never;
@@ -1180,6 +3171,102 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["WardResponse"][];
+                };
+            };
+        };
+    };
+    search: {
+        parameters: {
+            query?: {
+                q?: string;
+                wardId?: string;
+                minCapacity?: number;
+                vegetarian?: boolean;
+                mealTypeId?: number;
+                maxPrice?: number;
+                sort?: string;
+                page?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["SupplierSearchResponse"];
+                };
+            };
+        };
+    };
+    profile_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PublicSupplierProfile"];
+                };
+            };
+        };
+    };
+    menuPhoto_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+                photoId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": string;
+                };
+            };
+        };
+    };
+    avatar_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": string;
                 };
             };
         };
@@ -1199,12 +3286,12 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "*/*": string[];
+                    "*/*": components["schemas"]["ProvinceResponse"][];
                 };
             };
         };
     };
-    list: {
+    list_5: {
         parameters: {
             query?: never;
             header?: never;
@@ -1224,7 +3311,69 @@ export interface operations {
             };
         };
     };
-    list_1: {
+    prefill: {
+        parameters: {
+            query: {
+                supplierId: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["InvitationPrefill"];
+                };
+            };
+        };
+    };
+    departments: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["DepartmentResponse"][];
+                };
+            };
+        };
+    };
+    dashboard: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["CompanyDashboard"];
+                };
+            };
+        };
+    };
+    list_6: {
         parameters: {
             query?: never;
             header?: never;
@@ -1244,7 +3393,7 @@ export interface operations {
             };
         };
     };
-    detail: {
+    detail_1: {
         parameters: {
             query?: never;
             header?: never;
@@ -1311,7 +3460,7 @@ export interface operations {
             };
         };
     };
-    dashboard: {
+    dashboard_1: {
         parameters: {
             query?: never;
             header?: never;
