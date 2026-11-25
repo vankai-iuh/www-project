@@ -3,6 +3,12 @@
 > Mỗi lần thay đổi tài liệu hoặc code thì thêm **một mục ở đầu file**. File này là "ảnh chụp" tiến độ theo thời gian; trạng thái hiện tại xem `docs/STATUS.md`.
 > Mẫu: `## YYYY-MM-DD HH:MM — <người> — <tóm tắt>` · Nội dung · Mã liên quan · File · Tiến độ.
 
+## 2026-11-25, Mai Văn Khai và Claude: `/orchestrate` thêm chế độ một phiên, làm mặc định (ADR-008 cập nhật)
+
+- Nội dung: theo yêu cầu của Mai Văn Khai, thêm chế độ một phiên không dùng subagent và đặt làm mặc định; giữ chế độ theo đợt có agent (gọi bằng "dùng agent") và chế độ đầy đủ. Chế độ một phiên thay kiểm tra độc lập bằng ma trận kiểm thử viết trước khi code (mục mới trong file thiết kế đợt), bằng chứng chạy máy và hai lượt tự kiểm QA, Security theo checklist của hai file agent.
+- Mã: ADR-008
+- File: `.claude/skills/orchestrate/SKILL.md`, `docs/decisions/008-quy-trinh-phat-trien-voi-agent.md`, `CLAUDE.md`, `docs/progress.md`
+
 ## 2026-11-25, Mai Văn Khai và Claude: đợt 5 xong, hợp đồng UC-18, UC-19 (lượt 5b), nghiệm thu lượt 5a (`/orchestrate`, chế độ theo đợt)
 
 - Nội dung: lượt 5a (UC-16, UC-17): qa-reviewer APPROVED sau khi frontend-developer sửa M1 (`responsive.spec.ts` thêm năm trang chi tiết, dựng dữ liệu qua API; Orchestrator sửa thêm bước lập bảng giá mẫu), security-reviewer PASS; lỗi nhỏ ghi backlog. Lượt 5b theo thiết kế `design/ui/dot-5-bang-gia-hop-dong.md` mục 5, 6, 9.6 đến 9.8: backend-developer làm entity `Contract`, `ContractScope`, `DeliveryAddress`, `ContractTemplate`, `ContractService`, `ContractRules`, `ContractPdf` (openhtmltopdf-pdfbox, mẫu Thymeleaf, phông Noto Sans), hai controller và `ContractFiles`, sáu mẫu email, email kèm file qua outbox, nối các phần để trống chờ 5b (đối tác, trang tổng quan); frontend-developer làm `/supplier/contracts/:id`, `/company/contracts/:id`, thẻ "Hợp đồng", ô trang tổng quan, `e2e/contract.spec.ts`. Khi gộp, Orchestrator chạy `gen:api` và đổi tên record lồng trùng tên làm springdoc sinh sai kiểu (`TemplatePriceRequest.TemplatePriceEntry`, `ContractRequest.ScopeInput`, `DeliveryInput`). E2E toàn bộ phát hiện lỗi Major: số hợp đồng theo dãy riêng từng nhà cung cấp (BR-18.9) nhưng V13 đặt `UNIQUE (contract_no)` toàn bảng (sai ở thiết kế mục 9.1), và `catch` che lỗi thành câu 2.2; backend-developer sửa bằng V14, chỉ đổi câu khi vi phạm `ux_contract_open`, thêm test. qa-reviewer APPROVED, security-reviewer PASS cho 5b, không cần vòng sửa; lỗi nhỏ ghi backlog. Mai Văn Khai duyệt Phần B mẫu hợp đồng (Phụ lục A), giữ nguyên bản V13. Hướng dẫn tự code UC-16 đến UC-19 chưa viết lại theo mã (chế độ theo đợt).

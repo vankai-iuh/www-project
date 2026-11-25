@@ -87,7 +87,7 @@ docs/           Context dùng chung cho team & Claude
 3. **Cuối phiên** (hoặc khi người dùng gõ "handoff"): cập nhật `docs/STATUS.md` và tạo một file trong `docs/handoff/` ghi: đã làm gì, file nào thay đổi, vấn đề còn mở, bước tiếp theo.
 4. Nếu `docs/STATUS.md` hoặc các thư mục trong `docs/` chưa tồn tại, hãy đề xuất tạo trước khi tiếp tục.
 5. **Sau mỗi lần thay đổi tài liệu/code**: thêm 1 mục vào đầu `docs/progress.md` (thời điểm, nội dung, Q-xx/UC-xx liên quan, file đã sửa, tiến độ Q-xx đã chốt). Đây là "ảnh chụp" tiến độ theo yêu cầu của nhóm.
-6. Lệnh tắt: `/start` (bước 1), `/handoff` (bước 3), `/elicit` (thu thập & làm rõ yêu cầu cho một UC bằng 5W+1H, ghi vào `analysis/uc/uc-specs.md`). Định nghĩa trong `.claude/skills/` `/orchestrate UC-xx` (điều phối bốn agent trong `.claude/agents/`: backend-developer, frontend-developer, qa-reviewer, security-reviewer).
+6. Lệnh tắt: `/start` (bước 1), `/handoff` (bước 3), `/elicit` (thu thập & làm rõ yêu cầu cho một UC bằng 5W+1H, ghi vào `analysis/uc/uc-specs.md`). Định nghĩa trong `.claude/skills/` `/orchestrate đợt <n>` (mặc định làm trong một phiên, không dùng subagent; thêm "dùng agent" để giao cho bốn agent trong `.claude/agents/`, ADR-008).
 
 ## Quy ước
 

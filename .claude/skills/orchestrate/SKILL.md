@@ -1,15 +1,39 @@
 ---
 name: orchestrate
-description: Điều phối phát triển một UC bằng các agent backend-developer, frontend-developer, qa-reviewer, security-reviewer - chia việc, giao hợp đồng API, gộp, cho kiểm tra độc lập, nghiệm thu. Dùng khi người dùng gõ /orchestrate UC-xx, hoặc nói "điều phối", "giao cho các agent làm UC-xx".
+description: Điều phối phát triển một đợt hoặc một UC - mặc định làm trong một phiên không dùng subagent (chế độ một phiên); khi người dùng nói "dùng agent" thì giao cho backend-developer, frontend-developer, qa-reviewer, security-reviewer (chế độ theo đợt). Thiết kế, hợp đồng API, kiểm tra, nghiệm thu. Dùng khi người dùng gõ /orchestrate UC-xx, hoặc nói "điều phối", "giao cho các agent làm UC-xx".
 ---
 
-Phiên chính đóng vai Orchestrator: chia việc, giao việc, gộp kết quả, nghiệm thu. Orchestrator không tự viết mã tính năng; chỉ sửa nhỏ khi gộp (vd chạy `npm run gen:api`) và cập nhật tài liệu. Subagent không gọi được subagent khác, nên mọi lần gọi agent đều từ phiên chính.
+Ở chế độ có agent, phiên chính đóng vai Orchestrator: chia việc, giao việc, gộp kết quả, nghiệm thu. Orchestrator không tự viết mã tính năng; chỉ sửa nhỏ khi gộp (vd chạy `npm run gen:api`) và cập nhật tài liệu. Subagent không gọi được subagent khác, nên mọi lần gọi agent đều từ phiên chính.
 
 Thư mục mã mặc định là `development/` (dự án tham khảo). Người dùng nói làm ở repo `enterprise-catering-platform` thì đổi đường dẫn trong mọi bản giao việc.
 
-## Chế độ theo đợt (mặc định từ 20/11/2026, ADR-008 cập nhật)
+## Chọn chế độ
 
-Mục tiêu: hoàn thiện đủ tính năng để chạy thử với ít token nhất. Áp dụng khi người dùng gõ `/orchestrate đợt <n>` hoặc `/orchestrate UC-xx`; chỉ dùng quy trình đầy đủ ở các mục 1 đến 7 khi người dùng nói "chế độ đầy đủ". Chế độ này thay các mục bên dưới ở những điểm sau, phần còn lại giữ nguyên:
+| Người dùng gõ | Chế độ |
+|---|---|
+| `/orchestrate đợt <n>`, `/orchestrate UC-xx` | Một phiên (mặc định từ 25/11/2026) |
+| Thêm "dùng agent", vd `/orchestrate đợt 7 dùng agent` | Theo đợt, có subagent |
+| Thêm "chế độ đầy đủ" | Quy trình đầy đủ ở các mục 0 đến 7, có subagent |
+
+Ba chế độ dùng chung đầu vào và đầu ra (file thiết kế đợt, `design/api.md`, migration, `STATUS.md`, `progress.md`, backlog), nên đợt sau đổi chế độ được. Mục `progress.md` của mỗi đợt ghi chế độ đã dùng. Mỗi đợt một phiên mới (`/start`).
+
+## Chế độ một phiên (mặc định từ 25/11/2026, ADR-008 cập nhật)
+
+Phiên chính tự viết mã, không gọi subagent. Giữ đủ các đảm bảo của chế độ theo đợt; phần kiểm tra độc lập được thay bằng ma trận kiểm thử viết trước khi code, bằng chứng chạy máy và hai lượt tự kiểm tách khỏi lúc code.
+
+1. Chuẩn bị: như mục 1 (đọc đặc tả bằng grep, `graphify query`, nhánh `<tên>/dot-<n>-<mo-ta>`), ghi dòng "Đang làm" vào `STATUS.md`. Đợt có từ ba UC trở lên hoặc phụ thuộc nối tiếp thì đề xuất chia lượt (vd 6a, 6b), mỗi lượt một phiên, nối bằng `/handoff`.
+2. Thiết kế (dừng chờ người dùng): `design/ui/dot-<n>-<ten>.md` như chế độ theo đợt, thêm mục **Ma trận kiểm thử**: mỗi luồng, ngoại lệ, BR một dòng gồm mã ca (vd `T6-01`), loại (tích hợp backend, Vitest, E2E, responsive), câu thông báo đúng chữ đặc tả; mỗi endpoint có ca 401, 403 sai vai trò, truy cập chéo tổ chức. Người dùng xác nhận thiết kế và ma trận một lần.
+3. Backend: migration, entity, repository, DTO, service, controller, test theo ma trận (ghi mã ca trong tên hoặc `@DisplayName` của test để grep được). Cổng: `./mvnw -q test` đạt và mỗi dòng backend của ma trận grep ra test.
+4. Gộp hợp đồng: khởi động backend, `npm run gen:api`, tắt backend, `npx tsc -b`. Chỗ mã lệch hợp đồng thì ghi vào file thiết kế.
+5. Frontend: theo mục "Cách làm" của `.claude/agents/frontend-developer.md`, dùng kiểu đã sinh. Cổng: `tsc`, lint, Vitest, build đạt và mỗi dòng E2E, responsive của ma trận có kịch bản (mã ca trong tên test).
+6. Tự kiểm QA (lượt riêng, chỉ đọc và chạy, không sửa giữa chừng): đi hết checklist của `.claude/agents/qa-reviewer.md` trên `git diff main...HEAD`; chạy đủ lệnh ở mục 7, kể cả `npm run e2e`; chụp và xem các trang mới ở 375 x 812 và 1280 x 800. Mỗi kết luận phải có bằng chứng (lệnh và dòng tổng kết, grep tên test, file tồn tại); không ghi "đã làm" theo trí nhớ. Kết quả: bảng lỗi Critical, Major, Minor, mỗi lỗi có tình huống tái hiện.
+7. Tự kiểm Security: liệt kê mọi endpoint mới bằng grep annotation mapping; với từng endpoint đối chiếu checklist "Kiểm gì" của `.claude/agents/security-reviewer.md` (nhóm trong `SecurityConfig`, vai trò, lọc tổ chức từ `CurrentUser`, IDOR, DTO, đầu vào, đồng thời). Kết luận PASS hoặc FAIL theo khung báo cáo của file đó.
+8. Sửa một vòng: chỉ Critical, Major và lỗi bảo mật cần sửa; chạy lại đúng test liên quan. Lỗi nhỏ ghi `docs/backlog-loi-nho.md`.
+9. Nghiệm thu và tài liệu: như mục 5 của chế độ theo đợt và mục 7 (bỏ phần đọc báo cáo agent). Báo người dùng kèm hai bảng tự kiểm, nói rõ kiểm tra không độc lập; hỏi trước khi commit.
+
+## Chế độ theo đợt (dùng agent; mặc định từ 20/11 đến 25/11/2026)
+
+Mục tiêu: hoàn thiện đủ tính năng để chạy thử với ít token nhất. Áp dụng khi người dùng gõ `/orchestrate đợt <n> dùng agent`; chỉ dùng quy trình đầy đủ ở các mục 1 đến 7 khi người dùng nói "chế độ đầy đủ". Chế độ này thay các mục bên dưới ở những điểm sau, phần còn lại giữ nguyên:
 
 1. Phạm vi là một đợt của `design/ui/sitemap-va-phan-quyen.md` mục 5.2 (UC-xx lẻ thì làm cả đợt chứa nó nếu người dùng đồng ý). Một bản thiết kế giao diện cho cả đợt `design/ui/dot-<n>-<ten>.md` (mỗi UC một mục, cùng khung UC-01; mục "Cần xác nhận" gom chung), người dùng xác nhận một lần. Hợp đồng API của cả đợt chốt một lần trong file đó.
 2. Phát triển: một backend-developer và một frontend-developer cho cả đợt (UC lớn có thể chia hai lượt theo thứ tự phụ thuộc). Bản giao việc ngắn: trỏ tới file thiết kế, không chép lại nội dung; không yêu cầu nhật ký từng bước.
