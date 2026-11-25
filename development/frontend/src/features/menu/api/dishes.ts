@@ -43,7 +43,7 @@ function useWrite<V, R>(fn: (v: V) => Promise<R>) {
 }
 
 export const useCreateCategory = () =>
-  useWrite((body: { code: string; name: string }) => unwrap<DishCategory>(api.POST("/api/menu/dish-categories", { body })));
+  useWrite((body: { name: string }) => unwrap<DishCategory>(api.POST("/api/menu/dish-categories", { body })));
 export const useRenameCategory = () =>
   useWrite((v: { id: number; name: string }) =>
     unwrap<DishCategory>(api.PUT("/api/menu/dish-categories/{id}", { params: { path: { id: v.id } }, body: { name: v.name } })));

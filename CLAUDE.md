@@ -24,7 +24,7 @@ Bộ hẹn giờ là actor hệ thống (chốt đơn, chuyển trạng thái b�
 
 ### Thuật ngữ cốt lõi (dùng thống nhất trong mọi tài liệu và code)
 
-- **Ngân hàng món ăn**: danh mục món của NCC, mỗi món có mã (vd `M01`) và thuộc một hoặc nhiều **nhóm món**. Danh mục nguyên liệu và **định lượng** của món thuộc giai đoạn 2 (Q-42).
+- **Ngân hàng món ăn**: danh mục món của NCC, mỗi món có mã do hệ thống cấp (vd `M00001`, Q-91) và thuộc một hoặc nhiều **nhóm món**. Danh mục nguyên liệu và **định lượng** của món thuộc giai đoạn 2 (Q-42).
 - **Nhóm món**: danh mục phân loại món do NCC quản lý (vd Món mặn, Món chay, Cơm, Canh, Xào, Tráng miệng), dùng để lọc món khi điền thực đơn tuần (Q-58). **Loại món** là vai trò của một nhóm món trong phần: **Món chính** hoặc **Món phụ**; loại món không quyết định việc chọn món, chỉ dùng để hiển thị, ghi dòng đơn theo món chính và ẩn phần khi không còn món chính (Q-74). Thuật ngữ theo mô hình tham khảo CaterSoft.
 - **Ca ăn**: sáng/trưa/chiều/tối…, có giờ mở–đóng đặt món (khóa = chốt số lượng).
 - **Thực đơn phục vụ**: một gói suất ăn trong ca, có giá/phần (vd Suất thường 35.000đ).
@@ -35,7 +35,7 @@ Bộ hẹn giờ là actor hệ thống (chốt đơn, chuyển trạng thái b�
 
 ### Ngoài phạm vi giai đoạn 1
 
-- **Giai đoạn 2** (ADR-006): 16 UC (UC-05, 07, 08, 09, 10, 15, 20, 23, 24, 30, 31, 33, 35, 36, 39, 40) và các phần phụ: sao chép (chép thực đơn tuần, nhân bản gói suất, mẫu hợp đồng riêng), import Excel nhân viên, đặt nhiều ngày một lần, khoản điều chỉnh bảng kê, danh mục nguyên liệu và định lượng của món, nhiều bếp của một NCC, chép khung từ hợp đồng cũ, khóa doanh nghiệp đang có hợp đồng, thanh toán bằng mã VietQR tự động ghi nhận qua webhook (Q-86). Báo cáo chỉ liệt kê ở Hướng phát triển; nội dung nghiệp vụ lưu ở `analysis/scenario-phase2.md`.
+- **Giai đoạn 2** (ADR-006): 16 UC (UC-05, 07, 08, 09, 10, 15, 20, 23, 24, 30, 31, 33, 35, 36, 39, 40) và các phần phụ: sao chép (chép thực đơn tuần, nhân bản gói suất, mẫu hợp đồng riêng), import Excel nhân viên, đặt nhiều ngày một lần, khoản điều chỉnh bảng kê, danh mục nguyên liệu và định lượng của món, nhiều bếp của một NCC, chép khung từ hợp đồng cũ, khóa doanh nghiệp đang có hợp đồng, tự động ghi nhận thanh toán chuyển khoản qua webhook (Q-86; mã VietQR và nút mô phỏng ở chế độ demo có từ giai đoạn 1, Q-93). Báo cáo chỉ liệt kê ở Hướng phát triển; nội dung nghiệp vụ lưu ở `analysis/scenario-phase2.md`.
 - Không làm: hóa đơn điện tử VAT, thanh toán trực tuyến qua cổng thanh toán, chữ ký số, giao hàng qua bên thứ ba, một email có tài khoản ở nhiều tổ chức (Q-45 bỏ hẳn: một email chỉ có một tài khoản trên toàn nền tảng), đổi email (Q-72).
 
 ## Tech stack

@@ -3,6 +3,29 @@
 > Mỗi lần thay đổi tài liệu hoặc code thì thêm **một mục ở đầu file**. File này là "ảnh chụp" tiến độ theo thời gian; trạng thái hiện tại xem `docs/STATUS.md`.
 > Mẫu: `## YYYY-MM-DD HH:MM — <người> — <tóm tắt>` · Nội dung · Mã liên quan · File · Tiến độ.
 
+## 2026-11-25: Q-93 mã phiếu, thanh toán bằng mã QR và số bảng kê
+
+- Chốt Q-93: mã phiếu PM-<năm>-<5 chữ số>, số bảng kê BK-<năm>-<5 chữ số>, dãy riêng theo nhà cung cấp và năm tạo; nội dung chuyển khoản do hệ thống tạo (`PM-2026-00008 HD20260015`); hộp thoại thanh toán Chuyển khoản có mã VietQR (tạo theo chuẩn NAPAS, không gọi dịch vụ ngoài), ngân hàng chọn từ danh mục; chế độ demo có nút "Xác nhận đã thanh toán" ghi nhận đủ tiền với nguồn "Mô phỏng", môi trường thật ẩn nút; webhook vẫn ở giai đoạn 2.
+- File: `analysis/uc/uc-specs.md` (UC-22: B1, B3, BR-22.12, BR-22.14, thêm BR-22.16, BR-22.17, bước 3, 7, luồng 7a, 4b.1, hậu điều kiện), `analysis/scenario.md` (GĐ12 bước 4, Q-86, Q-93, mục 6), `analysis/scenario-phase2.md` (VietQR, khớp mã), `analysis/glossary.md`, `CLAUDE.md`, `docs/STATUS.md`, handoff Q-91.
+- Còn lại (đợt 8): danh mục ngân hàng kèm mã BIN, bảng đếm theo nhà cung cấp, loại mã và năm, cột số bảng kê, nguồn ghi nhận của lần thu, cấu hình bật chế độ demo; cập nhật Class Diagram, ERD, `design/api.md` khi thiết kế đợt 8; vẽ lại Activity UC-22.
+- Tiến độ Q-xx: 92/93 đã chốt (Q-57 sang giai đoạn 2).
+
+## 2026-11-25: Q-92 mã đơn không chứa loại bữa
+
+- Chốt Q-92: mã đơn dạng `<số hợp đồng>-<yyyyMMdd>-<số thứ tự>` (vd HĐ-2026-0015-20261026-01), số thứ tự đếm theo hợp đồng và ngày phục vụ, cấp lúc tạo đơn; ca không có lượt đặt không giữ số; số không tái sử dụng. Không dùng id của loại bữa (khóa kỹ thuật, khác nhau giữa môi trường).
+- File: `analysis/scenario.md` (GĐ10, Q-81 (2), Q-92), `analysis/uc/uc-specs.md` (BR-34.9), `analysis/glossary.md`, `analysis/scenario-phase2.md` (đơn bổ sung), `docs/STATUS.md`, handoff Q-91.
+- Phát hiện: danh mục loại bữa (BR-26.2, BR-26.10) chưa có migration nạp sẵn; đưa vào đợt 7.
+- Tiến độ Q-xx: 91/92 đã chốt (Q-57 sang giai đoạn 2).
+
+## 2026-11-25: Q-91 mã món và mã gói do hệ thống cấp, bỏ mã nhóm món 
+
+- Chốt Q-91: mã món dạng M00001, mã gói dạng G00001 theo dãy riêng của từng nhà cung cấp, cấp khi lưu, không sửa, không tái sử dụng; nhóm món bỏ mã, tên nhóm duy nhất không phân biệt hoa thường.
+- Tài liệu: `analysis/scenario.md` (Q-91, quy tắc GĐ2, đổi mã dữ liệu mẫu), `analysis/scenario-phase2.md`, `analysis/uc/uc-specs.md` (BR-25.1, BR-25.6, BR-28.7, luồng UC-25, UC-28), `analysis/glossary.md`, `CLAUDE.md`, `design/ui/UC-25`, `UC-28`, `design/activity/UC-28` (.md), `docs/dev-guides/uc-27`, `uc-28`.
+- Mã: V16 `supplier_code_counter`, `CodeSequence`, sửa DTO, service, repository menu, `PriceListService`; frontend form món, nhóm món, gói; `schema.d.ts` sinh lại bằng gen:api; E2E sửa theo mã mới. Thiết kế: `design/api.md`, `design/ui/UC-25`, `UC-28` (ghi chú Q-91), `design/tools/domain_model.py`, ERD 0 và 2, `schema.sql`, ghi chú cần vẽ lại ở `design/activity/UC-25`, `UC-28`.
+- Kiểm tra: backend 228/228; tsc, lint, Vitest 112/112 đạt; Playwright toàn bộ 104 đạt, 2 bỏ qua có chủ đích (chạy với `E2E_DATABASE_URL` cổng 5678).
+- Còn lại: vẽ lại Activity UC-25, UC-28 trong Visual Paradigm, chạy lại `build_uc_section.py` cho báo cáo 3.3.2.
+- Tiến độ Q-xx: 90/91 đã chốt (Q-57 sang giai đoạn 2).
+
 ## 2026-11-25, Mai Văn Khai và Claude: đợt 6 ca ăn, thực đơn phục vụ, thực đơn tuần (`/orchestrate`, chế độ một phiên)
 
 - Nội dung: lần đầu dùng chế độ một phiên (không subagent). Thiết kế `design/ui/dot-6-ca-an-thuc-don.md` kèm ma trận kiểm thử T6-01 đến T6-42, Mai Văn Khai xác nhận, chốt mục 8 như đề xuất. Lượt 6a: V15, entity `MealShift`, `ServingMenu`, `DefaultDish`, `MenuSetupService`, 9 endpoint `/api/supplier/**`; trang `/supplier/contracts/:id/setup`, `/supplier/shifts/:shiftId/serving-menus/new`, `/supplier/serving-menus/:id`, nút "Khung thực đơn", "Thực đơn tuần" trên trang hợp đồng. Lượt 6b: entity `WeeklyMenu`, `ShiftDay`, `MenuCell`, `MenuCellHistory`, `WeeklyMenuService` (khởi tạo theo phiên bản bảng giá từng ngày, điền món, cảnh báo trùng món, công bố kèm email, "Cập nhật cấu hình mới nhất"), 8 endpoint; nối ba hàm chờ của `PriceListService` (BR-16.13, BR-17.3, BR-17.5); trang `/supplier/weekly-menus`, `/supplier/weekly-menus/:id`. Tự kiểm QA tìm ra lỗi Major: `DishBankTests`, `MealPackageTests` có sẵn chèn dữ liệu theo schema cũ, vi phạm ràng buộc V15; đã sửa dữ liệu thử. Tự kiểm Security đối chiếu 17 endpoint: không có lỗi cần sửa; hai rủi ro nhỏ ghi backlog. Kiểm tra không độc lập (cùng một phiên viết và kiểm).

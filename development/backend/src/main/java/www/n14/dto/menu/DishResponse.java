@@ -12,7 +12,7 @@ public record DishResponse(Long id, String code, String name, String description
 
     public static DishResponse from(Dish d) {
         List<DishCategoryResponse> categories = d.getCategories().stream()
-                .sorted(Comparator.comparing(DishCategory::getCode)).map(DishCategoryResponse::from).toList();
+                .sorted(Comparator.comparing(DishCategory::getId)).map(DishCategoryResponse::from).toList();
         return new DishResponse(d.getId(), d.getCode(), d.getName(), d.getDescription(), d.getImageFileKey() != null,
                 d.getStatus(), categories);
     }

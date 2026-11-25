@@ -44,8 +44,7 @@ function EditExisting({ id }: { id: number }) {
       {pkg.error && <p role="alert" className="rounded-lg bg-status-danger-bg px-3.5 py-3 text-[0.9375rem] text-destructive">{pkg.error.message}</p>}
       {pkg.data && (
         <PackageEditor
-          key={pkg.data.id} defaultValues={toFormValues(pkg.data)} codeLocked={pkg.data.usedInPriceList}
-          onSubmit={async (body) => done(await update.mutateAsync({ id, body }))}
+          key={pkg.data.id} defaultValues={toFormValues(pkg.data)}          onSubmit={async (body) => done(await update.mutateAsync({ id, body }))}
         />
       )}
     </Shell>

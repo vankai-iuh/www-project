@@ -8,16 +8,16 @@ const bearer = async (request: APIRequestContext, email: string) => {
   return { Authorization: `Bearer ${((await res.json()) as { accessToken: string }).accessToken}` };
 };
 
-/** Hai gói G01, G02 (mỗi gói một phần, một nhóm Món chính, một cơ cấu món) tạo qua API gói suất mẫu. */
+/** Hai gói G00001, G00002 (mỗi gói một phần, một nhóm Món chính, một cơ cấu món) tạo qua API gói suất mẫu. */
 async function createPackages(request: APIRequestContext, email: string) {
   const headers = await bearer(request, email);
   const categories = (await (await request.get("/api/menu/dish-categories", { headers })).json()) as { id: number; name: string }[];
   const categoryId = categories.find((c) => c.name === "Món mặn")!.id;
-  for (const [code, name] of [["G01", "Suất thường"], ["G02", "Suất đặc biệt"]]) {
+  for (const [code, name] of [["G00001", "Suất thường"], ["G00002", "Suất đặc biệt"]]) {
     const item = await request.post("/api/menu/structure-items", { headers, data: { dishCategoryId: categoryId, displayName: `Món mặn ${code}` } });
     const { id } = (await item.json()) as { id: number };
     const created = await request.post("/api/menu/packages", {
-      headers, data: { code, name, portions: [{ name: "Phần mặn", groups: [{ dishCategoryId: categoryId, role: "MAIN", selectionQuantity: 1, structureItemIds: [id] }] }] },
+      headers, data: { name, portions: [{ name: "Phần mặn", groups: [{ dishCategoryId: categoryId, role: "MAIN", selectionQuantity: 1, structureItemIds: [id] }] }] },
     });
     expect(created.ok(), await created.text()).toBeTruthy();
   }
@@ -37,12 +37,12 @@ test("bảng giá: bảng giá mẫu, phiên bản, từ chối, thu hồi, xác
   await test.step("nhà cung cấp lập bảng giá mẫu, giá 0 bị chặn, hồ sơ công khai hiện khoảng giá", async () => {
     await loginAs(page, supplierEmail, PASSWORD, /\/supplier$/);
     await open(page, "/supplier/template-prices", "Bảng giá mẫu");
-    await page.getByLabel("Đưa gói G01 vào bảng giá mẫu").check();
-    await price(page, "G01").fill("0");
+    await page.getByLabel("Đưa gói G00001 vào bảng giá mẫu").check();
+    await price(page, "G00001").fill("0");
     await page.getByRole("button", { name: "Lưu", exact: true }).click();
     await expect(page.getByText("Giá mẫu phải lớn hơn 0.")).toBeVisible();
-    await price(page, "G01").fill("35000");
-    await expect(price(page, "G01")).toHaveValue("35.000");
+    await price(page, "G00001").fill("35000");
+    await expect(price(page, "G00001")).toHaveValue("35.000");
     await page.getByRole("button", { name: "Lưu", exact: true }).click();
     await expect(page.getByText("Đã lưu bảng giá mẫu.")).toBeVisible();
     await page.goto(`/suppliers/${await supplierIdByName(request, displayName)}`);
@@ -68,14 +68,14 @@ test("bảng giá: bảng giá mẫu, phiên bản, từ chối, thu hồi, xác
     await page.getByRole("button", { name: "Tạo phiên bản mới" }).click();
     await expect(page).toHaveURL(/\/supplier\/price-lists\/\d+$/);
     await page.getByLabel("Ngày áp dụng đề xuất").fill("2030-01-15");
-    await unitPrice(page, "G01").fill("36000");
+    await unitPrice(page, "G00001").fill("36000");
     await page.getByRole("button", { name: "Lưu nháp" }).click();
     await expect(page.getByText("Đã lưu nháp.")).toBeVisible();
-    await page.getByRole("link", { name: "Sửa cơ cấu gói G01" }).click();
+    await page.getByRole("link", { name: "Sửa cơ cấu gói G00001" }).click();
     await expect(page.getByLabel("Mã gói")).toHaveAttribute("readonly", "");
     await page.getByLabel("Tên gói").fill("Suất thường mới");
     await page.getByRole("button", { name: "Lưu", exact: true }).click();
-    await expect(page.getByText("Đã lưu cơ cấu gói G01.")).toBeVisible();
+    await expect(page.getByText("Đã lưu cơ cấu gói G00001.")).toBeVisible();
     await page.getByRole("button", { name: "Gửi", exact: true }).click();
     await expect(page.getByText(/Đã gửi bảng giá phiên bản 1 cho/)).toBeVisible();
     await logout(page);
@@ -104,7 +104,7 @@ test("bảng giá: bảng giá mẫu, phiên bản, từ chối, thu hồi, xác
     await page.getByRole("button", { name: "Gửi", exact: true }).click();
     await expect(page.getByLabel("Lý do điều chỉnh")).toHaveAttribute("aria-invalid", "true");
     await page.getByLabel("Lý do điều chỉnh").fill("Giảm giá theo phản hồi");
-    await unitPrice(page, "G01").fill("33000");
+    await unitPrice(page, "G00001").fill("33000");
     await page.getByRole("button", { name: "Gửi", exact: true }).click();
     await expect(page.getByText(/Đã gửi bảng giá phiên bản 2 cho/)).toBeVisible();
     await page.getByRole("button", { name: "Thu hồi" }).click();
@@ -132,7 +132,7 @@ test("bảng giá: bảng giá mẫu, phiên bản, từ chối, thu hồi, xác
     await open(page, "/supplier/customers", "Đối tác");
     await page.getByRole("link", { name: /Công ty E2E/ }).click();
     await page.getByRole("button", { name: "Tạo phiên bản mới" }).click();
-    await unitPrice(page, "G01").fill("34000");
+    await unitPrice(page, "G00001").fill("34000");
     await page.getByRole("button", { name: "Lưu nháp" }).click();
     await expect(page.getByText("Đã lưu nháp.")).toBeVisible();
     await page.reload();

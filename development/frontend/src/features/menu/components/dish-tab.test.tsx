@@ -6,7 +6,7 @@ import type { Dish } from "../api/dishes";
 import { DishTab } from "./dish-tab";
 
 const user = userEvent.setup();
-const dish: Dish = { id: 5, code: "M01", name: "Gà kho gừng", description: "", hasImage: false, status: "ACTIVE", categories: [] };
+const dish: Dish = { id: 5, code: "M00001", name: "Gà kho gừng", description: "", hasImage: false, status: "ACTIVE", categories: [] };
 const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json" } });
 let handle: (req: Request) => Response;
 

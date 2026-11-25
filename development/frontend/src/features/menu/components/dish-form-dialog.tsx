@@ -35,7 +35,7 @@ export function DishFormDialog({ dish: initial, categories, onClose, onImageChan
   const form = useForm<DishFormValues>({
     resolver: zodResolver(dishSchema),
     defaultValues: {
-      code: dish?.code ?? "", name: dish?.name ?? "", description: dish?.description ?? "",
+      name: dish?.name ?? "", description: dish?.description ?? "",
       categoryIds: dish?.categories.map((c) => c.id) ?? [],
     },
   });
@@ -71,8 +71,7 @@ export function DishFormDialog({ dish: initial, categories, onClose, onImageChan
     } catch (e) {
       const err = e instanceof ApiError ? e : new ApiError(undefined);
       Object.entries(err.errors).forEach(([k, message]) => form.setError(k as keyof DishFormValues, { message }, { shouldFocus: true }));
-      if (err.message === "Mã món đã tồn tại.") form.setError("code", { message: err.message }, { shouldFocus: true });
-      else if (Object.keys(err.errors).length === 0) setProblem(err.message);
+      if (Object.keys(err.errors).length === 0) setProblem(err.message);
       const u = err.properties.usage;
       if (u) setUsage(u as DishUsage);
     } finally {
@@ -93,16 +92,12 @@ export function DishFormDialog({ dish: initial, categories, onClose, onImageChan
           {usage && <DishUsageList usage={usage} />}
           <form onSubmit={submit} noValidate className="space-y-4">
             <FieldGroup>
-              <Controller name="code" control={form.control} render={({ field, fieldState }) => (
-                <Field data-invalid={fieldState.invalid}>
-                  <FieldLabel htmlFor="dish-code">Mã món</FieldLabel>
-                  <Input
-                    id="dish-code" maxLength={20} readOnly={!!dish} aria-invalid={fieldState.invalid} {...field}
-                    onChange={(e) => field.onChange(e.target.value.toUpperCase())}
-                  />
-                  {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
-                </Field>
-              )} />
+              <Field>
+                <FieldLabel htmlFor="dish-code">Mã món</FieldLabel>
+                {dish
+                  ? <Input id="dish-code" readOnly value={dish.code} />
+                  : <p id="dish-code" className="text-[0.9375rem] text-muted-foreground">Mã món được cấp khi lưu.</p>}
+              </Field>
               <Controller name="name" control={form.control} render={({ field, fieldState }) => (
                 <Field data-invalid={fieldState.invalid}>
                   <FieldLabel htmlFor="dish-name">Tên món</FieldLabel>

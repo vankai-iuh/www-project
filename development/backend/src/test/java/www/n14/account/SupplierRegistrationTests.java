@@ -169,8 +169,8 @@ class SupplierRegistrationTests extends IntegrationTest {
                         + "join address a on a.id = k.address_id"))
                 .containsEntry("code", "B01").containsEntry("name", null)
                 .containsEntry("street", "45 Hậu Giang").containsEntry("ward_id", wardId);
-        assertThat(jdbc.queryForList("select code from dish_category where status = 'ACTIVE' order by id", String.class))
-                .containsExactly("MM", "MCHAY", "COM", "MCANH", "CANHCHAY", "MX", "XAOCHAY", "TM");
+        assertThat(jdbc.queryForList("select name from dish_category where status = 'ACTIVE' order by id", String.class))
+                .containsExactly("Món mặn", "Món chay", "Cơm", "Canh", "Canh chay", "Xào", "Xào chay", "Tráng miệng");
         long accountId = jdbc.queryForObject("select id from user_account where email = 'tam@phucloc.vn'", Long.class);
         assertThat(jdbc.queryForMap("select status, business_license_file_key, business_license_file_name, "
                         + "user_account_id, submitted_at is not null as submitted from verification_submission"))

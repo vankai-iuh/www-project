@@ -161,7 +161,7 @@ Vì Admin đồng thời là nhân viên, khi kích hoạt hệ thống tạo lu
 |---|---|
 | Thông tin doanh nghiệp | Tên pháp lý, mã số thuế, địa chỉ bếp, liên hệ công việc |
 | Năng lực phục vụ | Sản lượng, khu vực giao, các ca, thời gian cần để chuẩn bị đơn (giai đoạn 1 mỗi NCC một bếp, Q-63) |
-| **Gói mẫu kèm giá tham khảo** | Các gói trong bảng giá mẫu (G01 – G03), gồm cơ cấu suất chi tiết (phần, nhóm món kèm loại Món chính hoặc Món phụ và số lượng chọn, từng cơ cấu món) và giá mẫu. Doanh nghiệp so sánh được suất của các NCC gồm những gì. Có ghi chú: *"Giá tham khảo. Giá chính thức theo bảng giá hai bên xác nhận."* |
+| **Gói mẫu kèm giá tham khảo** | Các gói trong bảng giá mẫu (G00001 – G00003), gồm cơ cấu suất chi tiết (phần, nhóm món kèm loại Món chính hoặc Món phụ và số lượng chọn, từng cơ cấu món) và giá mẫu. Doanh nghiệp so sánh được suất của các NCC gồm những gì. Có ghi chú: *"Giá tham khảo. Giá chính thức theo bảng giá hai bên xác nhận."* |
 | Thực đơn mẫu | Ảnh suất ăn, ví dụ thực đơn một tuần |
 | Chất lượng & tuân thủ | Trạng thái và ngày xác minh. Giấy chứng nhận ATTP nếu NCC có đính kèm (ngày cấp / hết hạn), hiện thành nhãn uy tín |
 
@@ -171,24 +171,24 @@ Guest xem được thẻ kết quả và hồ sơ chi tiết. Muốn gửi lời
 
 | Mã | Món | Nhóm món |
 |---|---|---|
-| M01 | Thịt kho tàu | Món mặn |
-| M02 | Cá basa sốt cà | Món mặn |
-| M03 | Gà chiên nước mắm | Món mặn |
-| C01 | Đậu hũ sốt nấm đông cô | Món chay |
-| P01 | Cơm trắng | Cơm |
-| P02 | Canh chua cá lóc | Canh |
-| P03 | Rau muống xào tỏi | Xào; Xào chay |
-| P04 | Chuối chín | Tráng miệng |
-| P05 | Sữa chua | Tráng miệng |
-| P06 | Canh rau củ chay | Canh; Canh chay |
+| M00001 | Thịt kho tàu | Món mặn |
+| M00002 | Cá basa sốt cà | Món mặn |
+| M00003 | Gà chiên nước mắm | Món mặn |
+| M00004 | Đậu hũ sốt nấm đông cô | Món chay |
+| M00005 | Cơm trắng | Cơm |
+| M00006 | Canh chua cá lóc | Canh |
+| M00007 | Rau muống xào tỏi | Xào; Xào chay |
+| M00008 | Chuối chín | Tráng miệng |
+| M00009 | Sữa chua | Tráng miệng |
+| M00010 | Canh rau củ chay | Canh; Canh chay |
 
 Quy tắc:
 
-- Mã món là duy nhất trong phạm vi một NCC.
-- **Danh mục nhóm món** (Q-58): NCC tự quản lý danh mục nhóm món, gồm mã và tên. Khi NCC được tạo, hệ thống khởi tạo sẵn bộ mặc định: MM Món mặn, MCHAY Món chay, COM Cơm, MCANH Canh, CANHCHAY Canh chay, MX Xào, XAOCHAY Xào chay, TM Tráng miệng; NCC thêm, sửa tên hoặc ngừng dùng được. Ngừng dùng một nhóm chỉ có nghĩa là nhóm đó không chọn được cho cơ cấu suất mới và không gắn được cho món mới; các gói, bảng giá và thực đơn đang dùng nhóm giữ nguyên (Q-59).
+- Mã món do hệ thống cấp khi lưu, gồm chữ M và số thứ tự 5 chữ số theo dãy riêng của từng NCC (vd M00001); mã không sửa được và không tái sử dụng, kể cả khi món bị xóa (Q-91).
+- **Danh mục nhóm món** (Q-58): NCC tự quản lý danh mục nhóm món, chỉ có tên, không có mã; tên nhóm là duy nhất trong một NCC (Q-91). Khi NCC được tạo, hệ thống khởi tạo sẵn bộ mặc định: Món mặn, Món chay, Cơm, Canh, Canh chay, Xào, Xào chay, Tráng miệng; NCC thêm, sửa tên hoặc ngừng dùng được. Ngừng dùng một nhóm chỉ có nghĩa là nhóm đó không chọn được cho cơ cấu suất mới và không gắn được cho món mới; các gói, bảng giá và thực đơn đang dùng nhóm giữ nguyên (Q-59).
 - Mỗi món thuộc **một hoặc nhiều** nhóm món. Nhóm món dùng để lọc món khi điền thực đơn tuần: một dòng chỉ nhận món thuộc nhóm món của dòng đó. Món chưa được gắn nhóm nào thì không chọn được khi điền thực đơn.
-- **Sửa nhóm món của một món** (Q-59). Thêm nhóm cho món luôn được. Bỏ một nhóm khỏi món thì bị **chặn** nếu món đang nằm ở ô thực đơn tuần có ngày phục vụ từ hôm nay trở đi thuộc nhóm đó, hoặc đang là món mặc định của cơ cấu món thuộc nhóm đó; hệ thống liệt kê các chỗ đang dùng để Bếp đổi món trước. Ô của các ngày đã qua là lịch sử, không bị ảnh hưởng. Ví dụ: P05 Sữa chua đang ở dòng Tráng miệng 3 các ngày 02/11 → 07/11 và là món mặc định của Tráng miệng 3, Tráng miệng 4, nên chị Mai không bỏ được nhóm Tráng miệng khỏi P05 cho tới khi đổi món ở các chỗ đó.
-- Nhóm món chay riêng (Món chay, Canh chay, Xào chay) dùng cho phần chay, để không lọt món mặn vào suất chay. Món dùng được cho cả hai thì gắn cả hai nhóm, vd P03 thuộc Xào và Xào chay.
+- **Sửa nhóm món của một món** (Q-59). Thêm nhóm cho món luôn được. Bỏ một nhóm khỏi món thì bị **chặn** nếu món đang nằm ở ô thực đơn tuần có ngày phục vụ từ hôm nay trở đi thuộc nhóm đó, hoặc đang là món mặc định của cơ cấu món thuộc nhóm đó; hệ thống liệt kê các chỗ đang dùng để Bếp đổi món trước. Ô của các ngày đã qua là lịch sử, không bị ảnh hưởng. Ví dụ: M00009 Sữa chua đang ở dòng Tráng miệng 3 các ngày 02/11 → 07/11 và là món mặc định của Tráng miệng 3, Tráng miệng 4, nên chị Mai không bỏ được nhóm Tráng miệng khỏi M00009 cho tới khi đổi món ở các chỗ đó.
+- Nhóm món chay riêng (Món chay, Canh chay, Xào chay) dùng cho phần chay, để không lọt món mặn vào suất chay. Món dùng được cho cả hai thì gắn cả hai nhóm, vd M00007 thuộc Xào và Xào chay.
 - Món đã được dùng trong thực đơn tuần thì **không xóa được**, chỉ *ngừng sử dụng* được. Ngừng sử dụng thì món không chọn được cho thực đơn mới, nhưng lịch sử vẫn giữ. Món ngừng sử dụng không bị gỡ khỏi các ô đã điền; hệ thống liệt kê các ô từ hôm nay trở đi và các thực đơn phục vụ đang dùng món làm món mặc định để NCC tự đổi (Q-80).
 
 **Gói suất mẫu & cơ cấu suất** (UC-28) **và bảng giá mẫu** (UC-16). Trong suất ăn công nghiệp, giá được tính **theo suất (gói)**, không tính theo từng món (Q-06). Mỗi gói gồm hai thành phần:
@@ -217,7 +217,7 @@ Cấu thành của cơ cấu suất (Q-58, theo mô hình tham khảo CaterSoft)
 **Nhận diện "cùng một dòng"** (Q-58). Cơ cấu suất được chép từ gói mẫu sang bảng giá của từng doanh nghiệp và sang từng phiên bản (GĐ4). Để các bản chép vẫn nhận ra nhau, mỗi dòng được nhận diện bằng cặp **(mã gói, cơ cấu món)**:
 
 - Một cơ cấu món chỉ xuất hiện **một lần** trong một gói.
-- Mã gói cố định sau khi gói đã được chép vào bảng giá, và không được tái sử dụng.
+- Mã gói do hệ thống cấp khi lưu gói mẫu, gồm chữ G và số thứ tự 5 chữ số theo dãy riêng của từng NCC (vd G00001); mã không sửa được và không tái sử dụng. Gói chép vào bảng giá giữ mã của gói mẫu (Q-91).
 - Gói mẫu đã có trong bảng giá mẫu hoặc đã được chép vào bảng giá riêng thì không xóa được, chỉ ngừng dùng (`INACTIVE`); gói ngừng dùng không hiện trên hồ sơ và không được chép vào bảng giá mới. Gói chưa từng được dùng thì xóa được (Q-76).
 - Tự cập nhật cơ cấu khi có phiên bản bảng giá mới (Q-53, GĐ8), chép thực đơn tuần sang khách hàng khác (Q-38, giai đoạn 2) và so sánh hai phiên bản bảng giá (UC-17) đều khớp dòng theo cặp này.
 - Đổi tên hiển thị của cơ cấu món không ảnh hưởng việc khớp. Muốn đổi nhóm món của một dòng thì bỏ cơ cấu món cũ và thêm một cơ cấu món khác.
@@ -231,13 +231,13 @@ F lập sẵn **bảng giá mẫu**:
 
 | Mã gói | Gói suất | Cơ cấu suất (tóm tắt) | Giá mẫu |
 |---|---|---|---|
-| G01 | Suất thường | Mặn: món chính chọn tối đa 1 trong 2 + cơm, canh, tráng miệng · Chay: 1 chính + cơm, xào, tráng miệng | 35.000đ |
-| G02 | Suất tăng cường | Như G01, mỗi phần thêm 1 tráng miệng | 40.000đ |
-| G03 | Suất cải thiện | Mặn: 2 chính (đi kèm cả 2) + cơm, canh, xào, tráng miệng · Chay: 1 chính + cơm, canh, xào, tráng miệng | 45.000đ |
+| G00001 | Suất thường | Mặn: món chính chọn tối đa 1 trong 2 + cơm, canh, tráng miệng · Chay: 1 chính + cơm, xào, tráng miệng | 35.000đ |
+| G00002 | Suất tăng cường | Như G00001, mỗi phần thêm 1 tráng miệng | 40.000đ |
+| G00003 | Suất cải thiện | Mặn: 2 chính (đi kèm cả 2) + cơm, canh, xào, tráng miệng · Chay: 1 chính + cơm, canh, xào, tráng miệng | 45.000đ |
 
 Danh mục cơ cấu món của F dùng cho ba gói mẫu: Món mặn 1, Món mặn 2 (nhóm Món mặn); Món chay 1 (Món chay); Cơm 1, Cơm 2 (Cơm); Canh 1 (Canh); Canh chay 1 (Canh chay); Xào 1 (Xào); Xào chay 1 (Xào chay); Tráng miệng 1 → Tráng miệng 4 (Tráng miệng).
 
-*Cơ cấu suất G01 – Suất thường:*
+*Cơ cấu suất G00001 – Suất thường:*
 
 | Cơ cấu phần | Nhóm món | Loại món | Cơ cấu món | Số lượng chọn |
 |---|---|---|---|---|
@@ -250,9 +250,9 @@ Danh mục cơ cấu món của F dùng cho ba gói mẫu: Món mặn 1, Món m�
 | | Xào chay | Món phụ | Xào chay 1 | 1: đi kèm |
 | | Tráng miệng | Món phụ | Tráng miệng 2 | 1: đi kèm |
 
-*Cơ cấu suất G02 – Suất tăng cường:* như G01. Riêng nhóm Tráng miệng của **cả hai phần** có thêm một cơ cấu món (Tráng miệng 3 ở phần mặn, Tráng miệng 4 ở phần chay), nên mỗi phần có 2 món tráng miệng đi kèm: số lượng chọn của nhóm Tráng miệng là **2: đi kèm cả 2**. Nếu anh Tâm để giá trị mặc định 1 thì G02 thành "chọn 1 trong 2 tráng miệng", không còn là suất thêm món; vì vậy hệ thống hỏi lại số lượng chọn khi anh thêm Tráng miệng 3 và Tráng miệng 4 (Q-74).
+*Cơ cấu suất G00002 – Suất tăng cường:* như G00001. Riêng nhóm Tráng miệng của **cả hai phần** có thêm một cơ cấu món (Tráng miệng 3 ở phần mặn, Tráng miệng 4 ở phần chay), nên mỗi phần có 2 món tráng miệng đi kèm: số lượng chọn của nhóm Tráng miệng là **2: đi kèm cả 2**. Nếu anh Tâm để giá trị mặc định 1 thì G00002 thành "chọn 1 trong 2 tráng miệng", không còn là suất thêm món; vì vậy hệ thống hỏi lại số lượng chọn khi anh thêm Tráng miệng 3 và Tráng miệng 4 (Q-74).
 
-*Cơ cấu suất G03 – Suất cải thiện:*
+*Cơ cấu suất G00003 – Suất cải thiện:*
 
 | Cơ cấu phần | Nhóm món | Loại món | Cơ cấu món | Số lượng chọn |
 |---|---|---|---|---|
@@ -261,7 +261,7 @@ Danh mục cơ cấu món của F dùng cho ba gói mẫu: Món mặn 1, Món m�
 | Phần chay | Món chay | Món chính | Món chay 1 | 1: đi kèm |
 | | Cơm · Canh chay · Xào chay · Tráng miệng | Món phụ | Cơm 2 · Canh chay 1 · Xào chay 1 · Tráng miệng 2 | 1: đi kèm |
 
-Ở bảng G03, dòng "Cơm · Canh · Xào · Tráng miệng" là bốn yêu cầu nhóm món loại Món phụ, mỗi nhóm có một cơ cấu món và số lượng chọn 1 (đi kèm), được gộp lại cho gọn.
+Ở bảng G00003, dòng "Cơm · Canh · Xào · Tráng miệng" là bốn yêu cầu nhóm món loại Món phụ, mỗi nhóm có một cơ cấu món và số lượng chọn 1 (đi kèm), được gộp lại cho gọn.
 
 ### GĐ3. Tìm kiếm & kết nối hợp tác
 
@@ -493,9 +493,9 @@ Giờ mở và đóng đặt món **không nằm trong hợp đồng**, để F 
 
 | Thực đơn phục vụ | Gói | Giá (bảng giá v2) | Ngày áp dụng |
 |---|---|---|---|
-| Suất thường | G01 | 33.000đ | T2, T3, T4, T5 |
-| Suất tăng cường | G02 | 38.000đ | T2, T3, T4, T5 |
-| Suất cải thiện | G03 | 43.000đ | T6 |
+| Suất thường | G00001 | 33.000đ | T2, T3, T4, T5 |
+| Suất tăng cường | G00002 | 38.000đ | T2, T3, T4, T5 |
+| Suất cải thiện | G00003 | 43.000đ | T6 |
 
 Như vậy, Thứ Sáu nhân viên chỉ thấy Suất cải thiện; từ Thứ Hai đến Thứ Năm thấy Suất thường và Suất tăng cường.
 
@@ -510,18 +510,18 @@ Thuật ngữ "điểm dự trù" trong CaterSoft tương ứng với thực đ�
 
 **Món mặc định** (UC-27). Với từng cơ cấu món trong cơ cấu suất của gói (GĐ2), chị Mai có thể chọn sẵn một **món mặc định** thuộc nhóm món của dòng đó. Món mặc định là tùy chọn; nếu có, món được điền sẵn vào ô khi khởi tạo thực đơn tuần.
 
-*Suất thường (G01, 33.000đ):*
+*Suất thường (G00001, 33.000đ):*
 
 | Cơ cấu phần | Cơ cấu món | Món mặc định |
 |---|---|---|
-| Phần mặn | Món mặn 1 · Món mặn 2 | Thịt kho tàu (M01) · Cá basa sốt cà (M02) |
-| | Cơm 1 · Canh 1 · Tráng miệng 1 | Cơm trắng (P01) · Canh chua cá lóc (P02) · Chuối chín (P04) |
-| Phần chay | Món chay 1 | Đậu hũ sốt nấm (C01) |
-| | Cơm 2 · Xào chay 1 · Tráng miệng 2 | Cơm trắng (P01) · Rau muống xào tỏi (P03) · Chuối chín (P04) |
+| Phần mặn | Món mặn 1 · Món mặn 2 | Thịt kho tàu (M00001) · Cá basa sốt cà (M00002) |
+| | Cơm 1 · Canh 1 · Tráng miệng 1 | Cơm trắng (M00005) · Canh chua cá lóc (M00006) · Chuối chín (M00008) |
+| Phần chay | Món chay 1 | Đậu hũ sốt nấm (M00004) |
+| | Cơm 2 · Xào chay 1 · Tráng miệng 2 | Cơm trắng (M00005) · Rau muống xào tỏi (M00007) · Chuối chín (M00008) |
 
-*Suất tăng cường (G02, 38.000đ):* như Suất thường; Tráng miệng 3 và Tráng miệng 4 mặc định Sữa chua (P05).
+*Suất tăng cường (G00002, 38.000đ):* như Suất thường; Tráng miệng 3 và Tráng miệng 4 mặc định Sữa chua (M00009).
 
-*Suất cải thiện (G03, 43.000đ, Thứ Sáu):* phần mặn M01 · M02, cơm P01, canh P02, xào P03, tráng miệng P04; phần chay C01, cơm P01, canh P06, xào P03, tráng miệng P04.
+*Suất cải thiện (G00003, 43.000đ, Thứ Sáu):* phần mặn M00001 · M00002, cơm M00005, canh M00006, xào M00007, tráng miệng M00008; phần chay M00004, cơm M00005, canh M00010, xào M00007, tráng miệng M00008.
 
 ### GĐ8. Lập và công bố thực đơn tuần
 
@@ -596,7 +596,7 @@ Quy tắc:
 
 - Gom tất cả lượt đặt món của A trong ca **thuộc hợp đồng A–F** thành **1 đơn hàng**. Nếu A có nhiều NCC, mỗi NCC có đơn riêng.
 - Lưu cố định đơn giá của từng gói tại thời điểm chốt, kèm bản sao mã gói, tên gói, tên phần, mã món và tên món (Q-81).
-- Cấp mã đơn dạng `<số hợp đồng>-<ngày phục vụ yyyyMMdd>-<loại bữa>-<số thứ tự>`, vd HĐ-2026-0015-20261026-TRUA-01 (Q-81).
+- Cấp mã đơn dạng `<số hợp đồng>-<ngày phục vụ yyyyMMdd>-<số thứ tự>`, vd HĐ-2026-0015-20261026-01; số thứ tự đếm theo hợp đồng và ngày phục vụ, theo thứ tự chốt (Q-81, Q-92).
 - Gửi thông báo cho F và chị Lan.
 - Ca **không có ai đặt** thì không tạo đơn, chỉ gửi thông báo "Ca Trưa 26/10: 0 suất" cho F và A (Q-47).
 
@@ -709,7 +709,7 @@ Với chu kỳ Tuần/Tháng/Quý, bảng kê được tạo **trễ 1 ngày** s
 - Khiếu nại từng đơn để tách đơn khỏi bảng kê thuộc giai đoạn 2 (UC-39).
 - Kỳ đã kết thúc mà chưa có bảng kê (vd tác vụ tự động lỗi), F **lập bảng kê thủ công**: chọn hợp đồng, chọn kỳ, bấm **Lập bảng kê**. Hệ thống tính kỳ, gom đơn, tổng tiền và hạn theo đúng quy tắc của bảng kê tự động; F không nhập số liệu. Mỗi kỳ chỉ có một bảng kê, nên tác vụ tự động chạy sau đó bỏ qua kỳ đã lập (Q-88).
 
-**Bước 4 – Ghi nhận thanh toán.** F đã khai các **phương thức thanh toán**: Tiền mặt, và Chuyển khoản kèm ngân hàng, số tài khoản, chủ tài khoản (vd một tài khoản Vietcombank); F thêm hoặc ngưng dùng phương thức bất cứ lúc nào, phương thức đã dùng cho lần thu thì chỉ ngưng dùng, không xóa (Q-87). A mở bảng kê, chọn phương thức Chuyển khoản của F và bấm **Thanh toán**: hệ thống tạo một **phiếu thanh toán** ở trạng thái `PENDING` (chờ xác nhận) với số tiền yêu cầu bằng số còn phải thu (11.034.000đ) và một mã phiếu, hiện ngân hàng, số tài khoản, chủ tài khoản của F để A ghi mã phiếu vào nội dung chuyển khoản, rồi báo cho F. A chuyển khoản ngoài hệ thống. F kiểm tra tài khoản ngân hàng, mở phiếu và bấm **Xác nhận đã thu**, ghi số tiền thực nhận, ngày nhận, phương thức thực tế và mã giao dịch; phiếu chuyển `RECORDED`. Phiếu giữ `PENDING`, không có thời hạn, cho tới khi F xác nhận; mỗi bảng kê có tối đa một phiếu chờ. Nếu A trả bằng cách khác với phiếu (vd tiền mặt vì ngân hàng lỗi), F chọn phương thức thực tế khi xác nhận. Một bảng kê có thể trả **nhiều lần**, mỗi lần một phiếu; còn thiếu thì là *Thanh toán một phần* và A tạo phiếu mới cho số còn lại (Q-87). Giai đoạn 1 xác nhận thủ công; mã VietQR và tự động xác nhận qua webhook thuộc giai đoạn 2 (Q-86). Lần thu ghi nhầm không sửa trực tiếp: F **hủy lần thu** kèm lý do, lần thu được giữ lại với trạng thái `VOIDED` và không tính vào số đã thu; hệ thống tính lại trạng thái bảng kê và báo cho A (Q-82).
+**Bước 4 – Ghi nhận thanh toán.** F đã khai các **phương thức thanh toán**: Tiền mặt, và Chuyển khoản kèm ngân hàng (chọn từ danh mục), số tài khoản, chủ tài khoản (vd một tài khoản Vietcombank); F thêm hoặc ngưng dùng phương thức bất cứ lúc nào, phương thức đã dùng cho lần thu thì chỉ ngưng dùng, không xóa (Q-87). A mở bảng kê, chọn phương thức Chuyển khoản của F và bấm **Thanh toán**: hệ thống tạo một **phiếu thanh toán** ở trạng thái `PENDING` (chờ xác nhận) với số tiền yêu cầu bằng số còn phải thu (11.034.000đ) và mã phiếu `PM-2026-00008`, rồi mở **hộp thoại thanh toán** gồm ngân hàng, số tài khoản, chủ tài khoản của F, số tiền, nội dung chuyển khoản do hệ thống tạo (`PM-2026-00008 HD20260015`) và **mã VietQR** chứa sẵn các thông tin này, rồi báo cho F. A quét mã QR bằng ứng dụng ngân hàng để chuyển khoản, không phải tự ghi nội dung (Q-93). F kiểm tra tài khoản ngân hàng, mở phiếu và bấm **Xác nhận đã thu**, ghi số tiền thực nhận, ngày nhận, phương thức thực tế và mã giao dịch; phiếu chuyển `RECORDED`. Phiếu giữ `PENDING`, không có thời hạn, cho tới khi F xác nhận; mỗi bảng kê có tối đa một phiếu chờ. Nếu A trả bằng cách khác với phiếu (vd tiền mặt vì ngân hàng lỗi), F chọn phương thức thực tế khi xác nhận. Một bảng kê có thể trả **nhiều lần**, mỗi lần một phiếu; còn thiếu thì là *Thanh toán một phần* và A tạo phiếu mới cho số còn lại (Q-87). Giai đoạn 1 F xác nhận thủ công; tự động xác nhận qua webhook thuộc giai đoạn 2 (Q-86). Ở **chế độ demo**, hộp thoại có thêm nút **Xác nhận đã thanh toán** để mô phỏng tiền đã về: phiếu chuyển `RECORDED` với số tiền yêu cầu, nguồn "Mô phỏng"; ở môi trường thật nút này bị ẩn (Q-93). Lần thu ghi nhầm không sửa trực tiếp: F **hủy lần thu** kèm lý do, lần thu được giữ lại với trạng thái `VOIDED` và không tính vào số đã thu; hệ thống tính lại trạng thái bảng kê và báo cho A (Q-82).
 
 **Bước 5 – Theo dõi.**
 
@@ -904,23 +904,26 @@ Cột **Trạng thái**: *Đã chốt* (đợt đầu chốt 24–25/10/2026) ho
 | Q-78 | Đã chốt | **Hợp đồng** (chốt 15/11/2026; giải R-43, R-45, R-46, R-47, R-48, R-95; sửa Q-52 về phạm vi):<br>(1) NCC thu hồi được hợp đồng `SENT` về `DRAFT` khi doanh nghiệp chưa phản hồi; hệ thống báo cho doanh nghiệp, file PDF đã gửi không còn giá trị. NCC hủy được hợp đồng `DRAFT` hoặc `REJECTED`, kèm lý do; hợp đồng chuyển `CANCELLED`. Giới hạn một hợp đồng đang soạn hoặc chờ xác nhận (G-12) chỉ tính các hợp đồng `DRAFT`, `SENT`, `REJECTED`.<br>(2) Phạm vi ghi theo từng loại bữa: mỗi dòng gồm loại bữa, các ngày phục vụ trong tuần và số suất dự kiến mỗi ngày (tối thiểu, tối đa). Ngày áp dụng của thực đơn phục vụ được kiểm tra theo dòng phạm vi của loại bữa của ca. Ví dụ bữa Trưa từ Thứ Hai đến Thứ Bảy, bữa Tối từ Thứ Hai đến Thứ Sáu.<br>(3) Phần A: hệ thống điền tên pháp lý, mã số thuế và địa chỉ từ hồ sơ hai bên. Người đại diện, chức vụ của hai bên và tài khoản nhận tiền của NCC do NCC nhập; hệ thống điền sẵn từ hợp đồng gần nhất (của cặp hai bên với người đại diện, của NCC với tài khoản nhận tiền). Tài khoản nhận tiền bỏ khỏi hợp đồng theo Q-87. NCC sửa được trước khi gửi, và hợp đồng lưu các giá trị này.<br>(4) Khi gửi, ngày bắt đầu không được ở quá khứ. Nếu bảng giá chưa có hiệu lực tại ngày bắt đầu, hệ thống cảnh báo nhưng không chặn; những ngày chưa có giá thì thực đơn phục vụ không xuất hiện (Q-80), nên không phát sinh đặt món.<br>(5) Số hợp đồng đánh theo dãy riêng của từng NCC và năm lập (vd HĐ-2026-0015 là duy nhất trong các hợp đồng của Phúc Lộc), được cấp khi tạo bản nháp và không tái sử dụng, kể cả khi hợp đồng bị hủy.<br>(6) Phần B là văn bản tĩnh, được chép từ mẫu vào hợp đồng khi tạo, không có trường trộn. Số liệu vận hành chỉ nằm ở Phần A; Phần B dẫn chiếu "theo Phần A". Sửa mẫu không làm thay đổi hợp đồng đã tạo | UC-18, UC-19, UC-26, UC-27 |
 | Q-79 | Đã chốt | **Kích hoạt lại tài khoản nhân viên** (chốt 15/11/2026; giải R-55): mã nhân viên là duy nhất trong một doanh nghiệp, tính cả nhân viên đã bị vô hiệu hóa. Admin doanh nghiệp bấm "Kích hoạt lại" một tài khoản `DISABLED` thì tài khoản chuyển `ACTIVE` và hệ thống gửi email đặt mật khẩu mới (link có hiệu lực 24 giờ, G-02); lịch sử đặt món giữ nguyên. Ví dụ anh Minh nghỉ việc tháng 12/2026 rồi quay lại tháng 06/2027 thì chị Lan kích hoạt lại tài khoản cũ của anh | UC-04 |
 | Q-80 | Đã chốt | **Khung và thực đơn tuần** (chốt 15/11/2026; giải R-22, R-57, R-58, R-61, R-62, R-63, R-66, R-69, R-94):<br>(1) Món ngừng sử dụng không bị gỡ khỏi các ô đã điền. Hệ thống liệt kê các ô từ hôm nay trở đi và các thực đơn phục vụ đang dùng món đó làm món mặc định, để NCC tự đổi. Món mặc định đã ngừng sử dụng bị bỏ qua khi khởi tạo thực đơn tuần và khi lấp ô trống lúc mở đặt món (Q-55).<br>(2) Ca chưa có trong thực đơn tuần nào đã khởi tạo thì xóa được; ca đã có thì không xóa được. Ngừng một ca từ một ngày nhất định đi cùng phụ lục thu hẹp phạm vi (giai đoạn 2).<br>(3) Giờ giao dự kiến nằm trong ngày phục vụ D. Giờ mở và giờ đóng đặt món nằm trong khoảng từ 00:00 ngày D-1 tới trước giờ giao. Bữa giao sau nửa đêm được khai là bữa của ngày hôm sau.<br>(4) Giờ mở, giờ đóng và giờ giao mẫu của từng loại bữa nằm trong dữ liệu khởi tạo của danh mục loại bữa (vd Trưa: mở 14:00 ngày D-1, đóng 09:00 ngày D, giao 11:15). Quản trị sửa các giá trị này qua UC-09 ở giai đoạn 2.<br>(5) Thực đơn phục vụ chỉ xuất hiện ở những ngày mà phiên bản bảng giá áp dụng vào ngày đó có gói của nó. Những ngày khác bị bỏ qua khi khởi tạo hay cập nhật thực đơn tuần, và hệ thống báo cho NCC. Khi NCC chọn một gói chưa có hiệu lực, màn hình thực đơn phục vụ ghi "Gói có hiệu lực từ <ngày>".<br>(6) "Cập nhật cấu hình mới nhất" đồng bộ cho các ngày chưa mở đặt món theo cả hai chiều: thực đơn phục vụ mới hoặc ngày áp dụng mới thì được thêm và điền món mặc định; thực đơn phục vụ bị xóa hoặc bị bớt ngày thì bị gỡ khỏi các ngày đó; món ở các dòng còn lại giữ nguyên. Hệ thống hiện bản xem trước (phần được thêm, phần bị gỡ, số ô mất món) và chỉ áp dụng khi NCC xác nhận.<br>(7) Ca chỉ mở đặt món cho ngày thuộc thực đơn tuần đã công bố. Tới giờ mở mà tuần chưa công bố thì ca chưa mở, và hệ thống báo ngay cho NCC và Admin doanh nghiệp. NCC công bố muộn thì các ca chưa tới giờ đóng được mở ngay, giờ đóng giữ nguyên. Đơn vị công bố vẫn là cả tuần.<br>(8) Tuần được đánh số theo ISO 8601 và luôn hiển thị kèm khoảng ngày (vd Tuần 53/2026, từ 28/12/2026 đến 03/01/2027). Mỗi thực đơn tuần được xác định bằng hợp đồng và ngày Thứ Hai của tuần.<br>(9) Màn hình thực đơn của nhân viên mặc định hiện các ngày có ca đang mở hoặc sắp mở trong 7 ngày tới, không giới hạn trong một tuần, và có nút chuyển tuần. Không có ca nào thì hệ thống báo "Không có ca nào đang mở hoặc sắp mở." | UC-25, UC-26, UC-27, UC-29, UC-32 |
-| Q-81 | Đã chốt | **Đơn hàng và giao nhận** (chốt 15/11/2026; giải R-71, R-72, R-75, R-76, R-79; làm rõ G-16, Q-14):<br>(1) Dòng đơn lưu bản sao tại thời điểm chốt: mã gói, tên gói, tên phần, mã món, tên món và đơn giá. Phiếu giao nhận và bảng kê đọc từ bản sao, nên đổi tên gói hay tên món sau đó không làm đổi chứng từ cũ.<br>(2) Mỗi đơn có mã dạng `<số hợp đồng>-<ngày phục vụ yyyyMMdd>-<loại bữa>-<số thứ tự>` (vd HĐ-2026-0015-20261026-TRUA-01). Giai đoạn 1 số thứ tự luôn là 01; ở giai đoạn 2, đơn bổ sung tăng số thứ tự. Mã đơn hiện trên phiếu giao nhận và bảng kê.<br>(3) Khi bấm Đã giao, người giao hàng ghi số giao theo từng gói và phần, mặc định bằng số suất của đơn, chỉ được giảm và phải ghi lý do khi giảm. Số thực nhận mặc định khi doanh nghiệp xác nhận nhận hàng, và số chấp nhận khi NCC đánh dấu Hoàn thành, đều lấy theo số giao.<br>(4) Admin doanh nghiệp xác nhận nhận hàng được cả khi đơn còn `DELIVERING` (người giao hàng quên bấm Đã giao): hệ thống ghi giờ giao thực tế bằng thời điểm xác nhận, đánh dấu "Giờ giao do doanh nghiệp ghi", lấy số giao bằng số suất của đơn, rồi chuyển đơn sang `COMPLETED`.<br>(5) Hằng ngày, hệ thống nhắc NCC và Admin doanh nghiệp các đơn còn `CLOSED`, `DELIVERING` hoặc `DELIVERED` sau ngày phục vụ. Hệ thống không tự hoàn thành đơn; NCC đánh dấu Hoàn thành theo Q-14. Thao tác "Giao thất bại" thuộc giai đoạn 2, cùng hủy phục vụ đột xuất | UC-22, UC-34, UC-37, UC-38 |
+| Q-81 | Đã chốt | **Đơn hàng và giao nhận** (chốt 15/11/2026; giải R-71, R-72, R-75, R-76, R-79; làm rõ G-16, Q-14):<br>(1) Dòng đơn lưu bản sao tại thời điểm chốt: mã gói, tên gói, tên phần, mã món, tên món và đơn giá. Phiếu giao nhận và bảng kê đọc từ bản sao, nên đổi tên gói hay tên món sau đó không làm đổi chứng từ cũ.<br>(2) Mỗi đơn có mã dạng `<số hợp đồng>-<ngày phục vụ yyyyMMdd>-<số thứ tự>` (vd HĐ-2026-0015-20261026-01); số thứ tự đếm theo hợp đồng và ngày phục vụ; đơn bổ sung (giai đoạn 2) lấy số kế tiếp (sửa bởi Q-92). Mã đơn hiện trên phiếu giao nhận và bảng kê.<br>(3) Khi bấm Đã giao, người giao hàng ghi số giao theo từng gói và phần, mặc định bằng số suất của đơn, chỉ được giảm và phải ghi lý do khi giảm. Số thực nhận mặc định khi doanh nghiệp xác nhận nhận hàng, và số chấp nhận khi NCC đánh dấu Hoàn thành, đều lấy theo số giao.<br>(4) Admin doanh nghiệp xác nhận nhận hàng được cả khi đơn còn `DELIVERING` (người giao hàng quên bấm Đã giao): hệ thống ghi giờ giao thực tế bằng thời điểm xác nhận, đánh dấu "Giờ giao do doanh nghiệp ghi", lấy số giao bằng số suất của đơn, rồi chuyển đơn sang `COMPLETED`.<br>(5) Hằng ngày, hệ thống nhắc NCC và Admin doanh nghiệp các đơn còn `CLOSED`, `DELIVERING` hoặc `DELIVERED` sau ngày phục vụ. Hệ thống không tự hoàn thành đơn; NCC đánh dấu Hoàn thành theo Q-14. Thao tác "Giao thất bại" thuộc giai đoạn 2, cùng hủy phục vụ đột xuất | UC-22, UC-34, UC-37, UC-38 |
 | Q-82 | Đã chốt | **Ghi nhận thanh toán và quá hạn** (chốt 15/11/2026; giải R-81, R-82):<br>(1) Lần thu ghi nhầm không sửa trực tiếp. Lần thu mới ghi ở trạng thái `RECORDED`. NCC bấm "Hủy lần thu" kèm lý do; lần thu được giữ lại với trạng thái `VOIDED` và không tính vào số đã thu. Hệ thống tính lại trạng thái bảng kê, thông báo cho Admin doanh nghiệp và ghi nhật ký (NFR-09).<br>(2) Ngày hạn thanh toán vẫn còn trong hạn; bảng kê chưa thu đủ được đánh dấu `OVERDUE` từ 00:00 ngày kế tiếp. `OVERDUE` là cờ riêng, đi kèm `UNPAID` hoặc `PARTIALLY_PAID`. Hệ thống nhắc vào ngày đầu quá hạn, sau đó cứ 7 ngày nhắc một lần cho tới khi thu đủ | UC-22 |
 | Q-83 | Đã chốt | **Đặt lại sau khi hủy** (chốt 18/11/2026, khi rà Class Diagram): nhân viên hủy rồi đặt lại trong cùng ngày và ca thì hệ thống tạo lượt đặt mới; lượt đã hủy giữ ở `CANCELLED`. Giới hạn một suất cho mỗi loại bữa mỗi ngày (Q-23) tính trên các lượt chưa hủy. Đề nghị bổ sung vế này vào BR-32.4 khi cập nhật đặc tả | UC-32 |
 | Q-84 | Đã chốt | **Gói trong phiên bản bảng giá** (chốt 18/11/2026, khi rà Class Diagram): gói trong mỗi phiên bản là bản chép riêng của gói kèm cơ cấu suất (khớp BR-16.12: phiên bản chép gói từ bảng giá mẫu hoặc phiên bản trước). Phiên bản đổi cơ cấu chỉ sửa bản chép của mình | UC-16, UC-17 |
 | Q-85 | Đã chốt | **Kết quả của lần gửi xác minh khi được duyệt** (chốt 19/11/2026, khi rà Class Diagram): quản trị bấm "Xác minh" thì lần gửi xác minh chuyển sang `VERIFIED`, cùng lúc NCC chuyển `VERIFIED` (UC-06 bước 6). Lịch sử xác minh (BR-06.4) ghi kết quả bằng trạng thái này. Đề nghị bổ sung vào UC-06 bước 6 và bảng Các trạng thái khi cập nhật đặc tả | UC-06 |
-| Q-86 | Đã chốt | **Giai đoạn 2.** **Thanh toán bằng mã VietQR và tự động ghi nhận** (chốt 19/11/2026): phiếu thanh toán `PENDING` của giai đoạn 1 (Q-87) với phương thức Chuyển khoản có thêm mã VietQR (tài khoản, số tiền yêu cầu, mã phiếu trong nội dung); dịch vụ báo biến động số dư gửi webhook, hệ thống khớp giao dịch với phiếu theo mã và tự chuyển phiếu sang `RECORDED`. Hệ thống chỉ ghi nhận số tiền thực nhận (thiếu thì `PARTIALLY_PAID`), NCC tự đối soát và xử lý chênh lệch với doanh nghiệp. Webhook lỗi thì NCC kiểm tra tài khoản ngân hàng và ghi nhận thủ công. Doanh nghiệp chọn một tài khoản trong các phương thức thanh toán của NCC (Q-87) khi thanh toán. Giai đoạn 1 giữ ghi nhận thủ công (BR-22.6, BR-22.7). Chi tiết: `scenario-phase2.md` GĐ12 | UC-22 |
+| Q-86 | Đã chốt | **Giai đoạn 2.** **Thanh toán bằng mã VietQR và tự động ghi nhận** (chốt 19/11/2026): phiếu thanh toán `PENDING` của giai đoạn 1 (Q-87) với phương thức Chuyển khoản đã có mã VietQR từ giai đoạn 1 (Q-93); dịch vụ báo biến động số dư gửi webhook, hệ thống khớp giao dịch với phiếu theo mã (bỏ ký tự không phải chữ hoặc số trước khi so, vì ngân hàng có thể bỏ dấu gạch; chỉ tìm trong phiếu của NCC sở hữu tài khoản) và tự chuyển phiếu sang `RECORDED`. Hệ thống chỉ ghi nhận số tiền thực nhận (thiếu thì `PARTIALLY_PAID`), NCC tự đối soát và xử lý chênh lệch với doanh nghiệp. Webhook lỗi thì NCC kiểm tra tài khoản ngân hàng và ghi nhận thủ công. Doanh nghiệp chọn một tài khoản trong các phương thức thanh toán của NCC (Q-87) khi thanh toán. Giai đoạn 1 giữ ghi nhận thủ công (BR-22.6, BR-22.7). Chi tiết: `scenario-phase2.md` GĐ12 | UC-22 |
 | Q-87 | Đã chốt | **Phương thức thanh toán của NCC** (chốt 19/11/2026): NCC tự khai các phương thức thanh toán: Tiền mặt, hoặc Chuyển khoản kèm ngân hàng, số tài khoản và chủ tài khoản; được khai nhiều tài khoản. Hợp đồng **không ghi** phương thức và tài khoản nhận tiền, để hai bên đổi cách trả linh động mà không phải lập lại hợp đồng, vd khi ngân hàng bị lỗi. Bảng kê hiển thị các phương thức đang dùng; mỗi lần thu ghi một phương thức đang dùng. Phương thức đã dùng cho lần thu chỉ ngưng dùng, không xóa và không sửa thông tin tài khoản (muốn đổi thì thêm phương thức mới). Hướng thanh toán đi từ bảng kê: mỗi bảng kê phát sinh các lần thu của mình, trả nhiều lần, mỗi lần một phần tiền; không ghi một khoản tiền chung rồi cấn trừ vào nhiều bảng kê, không có khoản trả trước. <br>**Phiếu thanh toán**: Admin doanh nghiệp mở bảng kê, chọn phương thức và bấm "Thanh toán"; hệ thống tạo một lần thu ở `PENDING` với số tiền yêu cầu bằng số còn phải thu và một mã phiếu. Phiếu giữ `PENDING`, không có thời hạn, cho tới khi NCC xác nhận đã thu (số tiền thực nhận, phương thức thực tế) thì chuyển `RECORDED`. Mỗi bảng kê tối đa một phiếu `PENDING`. Giai đoạn 1 có Tiền mặt và Chuyển khoản, xác nhận thủ công; thay luồng "Báo đã thanh toán" kèm chứng từ. Khai phương thức trong UC-22 (luồng 4b); sửa BR-18.6, BR-18.13 và Q-78 (3) | UC-18, UC-22, UC-37 |
 | Q-88 | Đã chốt | **Lập bảng kê thủ công** (chốt 19/11/2026): NCC lập bảng kê cho một hợp đồng khi kỳ thanh toán đã kết thúc mà các đơn `COMPLETED` của kỳ chưa vào bảng kê nào, vd tác vụ tự động bị lỗi. Không lập cho kỳ chưa kết thúc. Kỳ, đơn, tổng tiền và hạn tính theo cùng quy tắc với bảng kê tự động; NCC chỉ chọn kỳ, không nhập hay sửa số liệu. Mỗi kỳ chỉ một bảng kê; tác vụ tự động bỏ qua kỳ đã có bảng kê. Ghi nhật ký. UC-22 luồng 1e, BR-22.15 | UC-22 |
 | Q-89 | Đã chốt | **Độ mạnh mật khẩu** (chốt 19/11/2026, khi làm UC-01): mật khẩu từ 8 đến 72 ký tự (72 là giới hạn của BCrypt), có ít nhất một chữ cái và một chữ số. Câu lỗi: "Mật khẩu tối thiểu 8 ký tự, gồm cả chữ và số." Áp cho mọi nơi đặt mật khẩu | UC-01, UC-02, UC-04, UC-41 |
 | Q-90 | Đã chốt | **Định dạng số điện thoại** (chốt 19/11/2026, khi làm UC-01): số Việt Nam 10 chữ số, bắt đầu bằng 0; được nhập kèm khoảng trắng, dấu chấm, dấu gạch; lưu dạng chỉ chữ số (vd 0909123456) | UC-01, UC-02, UC-04, UC-41 |
+| Q-91 | Đã chốt | **Mã món, mã gói và nhóm món** (chốt 25/11/2026, khi rà các trường định danh):<br>(1) Mã món và mã gói do hệ thống cấp khi lưu thành công, không do NCC nhập. Mã món gồm chữ M và số thứ tự 5 chữ số (vd M00001), mã gói gồm chữ G và số thứ tự 5 chữ số (vd G00001); vượt 99999 thì mã dài thêm. Mỗi NCC có dãy số riêng cho từng loại.<br>(2) Mã không sửa được sau khi tạo và không được tái sử dụng, kể cả khi món hoặc gói bị xóa. Gói chép vào bảng giá giữ mã của gói mẫu (Q-84).<br>(3) Nhóm món không có mã; tên nhóm là duy nhất trong một NCC, không phân biệt chữ hoa và chữ thường.<br>(4) Mã luôn hiển thị kèm tên; danh sách sắp theo số thứ tự. Sửa BR-25.1, BR-25.6, BR-28.7 |
+| Q-92 | Đã chốt | **Mã đơn không chứa loại bữa** (chốt 25/11/2026, khi rà các trường định danh):<br>(1) Mã đơn dạng `<số hợp đồng>-<ngày phục vụ yyyyMMdd>-<số thứ tự>`, số thứ tự 2 chữ số, đếm riêng theo hợp đồng và ngày phục vụ, bắt đầu từ 01 (vd HĐ-2026-0015-20261026-01).<br>(2) Mã cấp khi đơn được tạo: giai đoạn 1 lúc chốt ca (UC-34); giai đoạn 2 lúc lập đơn bổ sung (UC-36). Số đi theo thứ tự tạo đơn trong ngày nên không cho biết bữa nào; loại bữa luôn hiển thị cạnh mã trên màn hình đơn, phiếu giao nhận và bảng kê.<br>(3) Ca không có lượt đặt không tạo đơn và không giữ số (BR-34.4). Số không tái sử dụng, kể cả khi đơn bị hủy.<br>(4) Giữ ngày trong mã để đối chiếu khiếu nại theo ngày (R-72). Không dùng id của loại bữa vì là khóa kỹ thuật, khác nhau giữa các môi trường. Sửa BR-34.9, Q-81 (2) |
+| Q-93 | Đã chốt | **Mã phiếu, thanh toán bằng mã QR và số bảng kê** (chốt 25/11/2026, khi rà các trường định danh):<br>(1) Mã phiếu thanh toán dạng `PM-<năm>-<5 chữ số>` (vd PM-2026-00008), số bảng kê dạng `BK-<năm>-<5 chữ số>` (vd BK-2026-00003). Mỗi loại có dãy riêng theo NCC (tenant) và năm tạo; số không tái sử dụng; vượt 99999 thì số dài thêm. Mã chỉ duy nhất trong một NCC.<br>(2) Nội dung chuyển khoản do hệ thống tạo dạng `<mã phiếu> <số hợp đồng không dấu và không có dấu gạch>` (vd PM-2026-00008 HD20260015); doanh nghiệp không tự ghi.<br>(3) Chọn Chuyển khoản và bấm "Thanh toán" thì hệ thống mở hộp thoại gồm thông tin tài khoản, số tiền, nội dung chuyển khoản và mã VietQR do hệ thống tạo theo chuẩn của NAPAS (không gửi dữ liệu ra dịch vụ ngoài). Ngân hàng của phương thức Chuyển khoản chọn từ danh mục có mã ngân hàng. Tiền mặt giữ luồng hiện tại.<br>(4) Chế độ demo: hộp thoại có nút "Xác nhận đã thanh toán"; bấm thì phiếu chuyển `RECORDED` với số tiền thực nhận bằng số tiền yêu cầu, phương thức Chuyển khoản, ngày nhận hôm nay, nguồn "Mô phỏng"; bảng kê tính lại, NCC nhận thông báo và vẫn hủy được lần thu. Môi trường thật ẩn nút này, NCC xác nhận thủ công.<br>(5) Giai đoạn 2 thay xác nhận thủ công bằng webhook (Q-86); mã VietQR có từ giai đoạn 1. Sửa BR-22.12, BR-22.14, thêm BR-22.16, BR-22.17 | UC-22 |
 
 ## 6. Ngoài phạm vi giai đoạn 1
 
 - Hóa đơn điện tử VAT.
 - Chữ ký số.
 - Giao hàng qua bên thứ ba (Grab, Be…).
-- Thanh toán trực tuyến qua cổng thanh toán (VNPay, MoMo…). Thanh toán bằng mã VietQR tự động ghi nhận qua webhook thuộc giai đoạn 2 (Q-86).
+- Thanh toán trực tuyến qua cổng thanh toán (VNPay, MoMo…). Mã VietQR chuyển khoản có từ giai đoạn 1 (Q-93); tự động ghi nhận qua webhook thuộc giai đoạn 2 (Q-86).
 - **Các UC và tính năng giai đoạn 2** theo ADR-006: 16 UC (UC-05, 07, 08, 09, 10, 15, 20, 23, 24, 30, 31, 33, 35, 36, 39, 40) và các phần phụ (sao chép thực đơn tuần, nhân bản gói suất mẫu, mẫu hợp đồng riêng, import Excel nhân viên, đặt nhiều ngày một lần, khoản điều chỉnh bảng kê, nhiều bếp của một NCC, chép khung từ hợp đồng cũ, khóa doanh nghiệp đang có hợp đồng, danh mục nguyên liệu và định lượng của món). Nội dung chi tiết ở `analysis/scenario-phase2.md`.
 - **Đã bỏ hẳn, không làm ở giai đoạn nào** (13/11/2026): một email có tài khoản ở nhiều tổ chức và chọn tổ chức khi đăng nhập (Q-45); đổi email (Q-72).
 - Tên riêng của cơ cấu món theo từng thực đơn phục vụ (CaterSoft gọi là "tên riêng dự trù"). Giai đoạn 1 chỉ dùng tên hiển thị trong danh mục cơ cấu món (Q-58).

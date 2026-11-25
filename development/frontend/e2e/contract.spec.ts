@@ -23,15 +23,15 @@ async function partner(request: APIRequestContext, supplierEmail: string, compan
   return ((await (await request.get("/api/supplier/partners", { headers: sup })).json()) as { partnershipId: number }[])[0].partnershipId;
 }
 
-/** Một gói G01 có giá mẫu, phiên bản bảng giá 1 được gửi rồi doanh nghiệp xác nhận (hiệu lực 2030-01-15). */
+/** Một gói G00001 có giá mẫu, phiên bản bảng giá 1 được gửi rồi doanh nghiệp xác nhận (hiệu lực 2030-01-15). */
 async function confirmedPriceList(request: APIRequestContext, supplierEmail: string, companyEmail: string, partnershipId: number) {
   const sup = await bearer(request, supplierEmail);
   const categories = (await (await request.get("/api/menu/dish-categories", { headers: sup })).json()) as { id: number; name: string }[];
   const categoryId = categories.find((c) => c.name === "Món mặn")!.id;
-  const item = await request.post("/api/menu/structure-items", { headers: sup, data: { dishCategoryId: categoryId, displayName: "Món mặn G01" } });
+  const item = await request.post("/api/menu/structure-items", { headers: sup, data: { dishCategoryId: categoryId, displayName: "Món mặn G00001" } });
   const { id } = (await item.json()) as { id: number };
   const created = await request.post("/api/menu/packages", {
-    headers: sup, data: { code: "G01", name: "Suất thường", portions: [{ name: "Phần mặn", groups: [{ dishCategoryId: categoryId, role: "MAIN", selectionQuantity: 1, structureItemIds: [id] }] }] },
+    headers: sup, data: { name: "Suất thường", portions: [{ name: "Phần mặn", groups: [{ dishCategoryId: categoryId, role: "MAIN", selectionQuantity: 1, structureItemIds: [id] }] }] },
   });
   expect(created.ok(), await created.text()).toBeTruthy();
   const templates = (await (await request.get("/api/supplier/template-prices", { headers: sup })).json()) as { packageId: number }[];

@@ -49,14 +49,14 @@ test("khung thực đơn: thêm, sửa, xóa ca; thêm, sửa, xóa thực đơn
   await test.step("T6-13 thêm thực đơn phục vụ có món mặc định", async () => {
     await page.getByRole("link", { name: "Thêm thực đơn phục vụ" }).click();
     await page.getByRole("combobox", { name: "Gói" }).click();
-    await page.getByRole("option", { name: /G01 Suất thường · Gói có hiệu lực từ 15\/01\/2030/ }).click();
+    await page.getByRole("option", { name: /G00001 Suất thường · Gói có hiệu lực từ 15\/01\/2030/ }).click();
     await expect(page.getByLabel("Tên thực đơn phục vụ")).toHaveValue("Suất thường");
     await expect(page.getByLabel("Thứ Tư")).toBeDisabled();
     await page.getByRole("button", { name: "Lưu" }).click();
     await expect(page.getByText("Vui lòng chọn ít nhất một ngày áp dụng.")).toBeVisible();
     await page.getByLabel("Thứ Hai").check();
-    await page.getByRole("combobox", { name: "Món mặn G01" }).click();
-    await page.getByRole("option", { name: "M01 Gà kho gừng" }).click();
+    await page.getByRole("combobox", { name: "Món mặn G00001" }).click();
+    await page.getByRole("option", { name: "M00001 Gà kho gừng" }).click();
     await page.getByRole("button", { name: "Lưu" }).click();
     await toast(page, "Đã lưu thực đơn phục vụ Suất thường.");
     await expect(page.getByRole("heading", { name: "Khung thực đơn" })).toBeVisible();

@@ -16,7 +16,7 @@ public interface DishStructureItemRepository extends JpaRepository<DishStructure
             where c.supplier.id = :supplierId
               and (:categoryId is null or c.id = :categoryId)
               and (:status is null or i.status = :status)
-            order by c.code, i.id""")
+            order by c.id, i.id""")
     List<DishStructureItem> findForList(Long supplierId, Long categoryId, RecordStatus status);
 
     Optional<DishStructureItem> findByIdAndDishCategorySupplierId(Long id, Long supplierId);

@@ -3,7 +3,7 @@ import { emptyPackage, MSG, quantityMeaning, validatePackage, type PackageFormVa
 
 const group = (over = {}) => ({ dishCategoryId: 1, role: "MAIN" as const, selectionQuantity: 1, structureItemIds: [10, 11], ...over });
 const pkg = (groups: ReturnType<typeof group>[], extra: Partial<PackageFormValues> = {}): PackageFormValues =>
-  ({ code: "g01", name: "Suất thường", portions: [{ name: "Phần mặn", groups }], ...extra });
+  ({ code: "", name: "Suất thường", portions: [{ name: "Phần mặn", groups }], ...extra });
 
 test("quantityMeaning", () => {
   expect(quantityMeaning(1, 2)).toBe("Chọn 1 trong 2");
@@ -12,10 +12,10 @@ test("quantityMeaning", () => {
   expect(quantityMeaning(3, 2)).toBe("");
 });
 
-test("gói hợp lệ ra request, mã đổi sang chữ hoa, bỏ trường chỉ dùng cho giao diện", () => {
+test("gói hợp lệ ra request, bỏ mã và trường chỉ dùng cho giao diện", () => {
   const r = validatePackage(pkg([group({ savedItemCount: 2 } as object)]));
   expect(r.errors).toEqual({});
-  expect(r.request?.code).toBe("G01");
+  expect(r.request).not.toHaveProperty("code");
   expect(r.request?.portions[0].groups[0]).toEqual({ dishCategoryId: 1, role: "MAIN", selectionQuantity: 1, structureItemIds: [10, 11] });
 });
 
@@ -39,7 +39,7 @@ test("12.3 số lượng chọn ngoài 1 tới k", () => {
 test("thiếu phần, thiếu ô bắt buộc", () => {
   expect(validatePackage(pkg([], { portions: [] })).errors.portions).toBe(MSG.noPortion);
   const e = validatePackage(emptyPackage()).errors;
-  expect(e.code).toBe("Vui lòng nhập mã gói.");
+  expect(e.code).toBeUndefined();
   expect(e.name).toBe("Vui lòng nhập tên gói.");
   expect(e["portions[0].name"]).toBe("Vui lòng nhập tên phần.");
   expect(e["portions[0].groups[0].dishCategoryId"]).toBe("Vui lòng chọn nhóm món.");

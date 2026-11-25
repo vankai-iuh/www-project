@@ -1,8 +1,8 @@
 # STATUS — Trạng thái dự án
 
 > File này là "trí nhớ chung" của team. Giữ **ngắn** (≤ 80 dòng): chỉ trạng thái hiện tại.
-> Lịch sử chi tiết nằm trong `docs/handoff/` (mới nhất: `2026-11-25-mai-van-khai-dot-6-thuc-don.md`), quyết định nằm trong `docs/decisions/`.
-> Cập nhật lần cuối: 2026-11-25, bởi: Mai Văn Khai và Claude (đợt 6 xong, chế độ một phiên)
+> Lịch sử chi tiết nằm trong `docs/handoff/` (mới nhất: `2026-11-25-mai-van-khai-ma-he-thong-cap.md`), quyết định nằm trong `docs/decisions/`.
+> Cập nhật lần cuối: 2026-11-25, bởi: Mai Văn Khai và Claude (Q-91 mã món, mã gói do hệ thống cấp)
 
 ## Giai đoạn hiện tại
 
@@ -31,10 +31,13 @@
 | Báo cáo: Danh mục chữ viết tắt, Chương 1, 3.1, 3.2.1, 3.3.1 (sơ đồ), 3.3.2, 3.4 (26 sơ đồ Activity theo tác nhân) | Mai Văn Khai | `main` (PR #10, #12 đã merge) | Sinh bằng `build_uc_section.py`, `insert_uc_diagram.py`, `insert_activity_diagrams.py`. **Chờ nhóm review bản Word** |
 | Review quyết định điểm mù Q-76 đến Q-82, NFR-14 | Cả nhóm | `main` (PR #6) | Đã đưa vào `scenario.md`, `nfr.md`, `uc-specs.md` và báo cáo (15/11). **Chờ nhóm review** |
 | Duyệt sơ đồ Activity (26), Class và ERD | Mai Văn Khai | Activity: `main` (PR #12); Class, ERD: `khai/class-diagram-review` (PR #13, chờ duyệt) | Activity đã sửa thứ tự kiểm tra, guard true/false. Class: kế thừa tài khoản và tổ chức, tên quan hệ tiếng Anh, Association Class `DefaultDish`, bảng `portion_item`, Q-83, Q-84; giải thích ở `design/class/giai-thich-class-diagram.md`. **Mai Văn Khai review và duyệt ngày 19/11** |
-| Bản tham khảo `development/`: giai đoạn 0, đợt 1 đến 6 (19/26 UC: thêm UC-26, 27, 29), refactor địa chỉ V11 | Mai Văn Khai và Claude | `khai/dot-6-thuc-don` (đợt 6, đã commit, chưa push) | Backend 230/230, Vitest 112/112, Playwright 104 đạt. Tiếp theo đợt 7 |
+| Bản tham khảo `development/`: giai đoạn 0, đợt 1 đến 6 (19/26 UC: thêm UC-26, 27, 29), refactor địa chỉ V11 | Mai Văn Khai và Claude | `main` (đợt 6, PR #19 đã merge); Q-91 trên `review-identity-fields` (chưa commit) | Q-91: backend 228/228, Vitest 112/112, Playwright 104 đạt. Tiếp theo đợt 7 |
 
 ## Tiếp theo
 
+- [ ] Đợt 7: thêm migration nạp sẵn bốn loại bữa kèm giờ mẫu (BR-26.2, BR-26.10); cấp mã đơn theo Q-92 (đếm đơn của hợp đồng trong ngày rồi cộng 1, chỉ mục duy nhất)
+- [ ] Đợt 8 theo Q-93: danh mục ngân hàng kèm mã BIN, sinh VietQR, mã phiếu PM, số bảng kê BK, chế độ demo; vẽ lại Activity UC-22; cập nhật Class Diagram, ERD
+- [ ] Q-91: vẽ lại Activity UC-25, UC-28 trong Visual Paradigm; chạy lại `build_uc_section.py` cho báo cáo 3.3.2; xuất lại bản Word kịch bản (mã mẫu M00001, G00001); commit và mở pull request nhánh `review-identity-fields`
 - [ ] Team đọc lại `analysis/scenario.md` (bản chuẩn giai đoạn 1), `analysis/scenario-phase2.md` và bản Word `analysis/report/KichBanNghiepVu - Nhom 14.docx` (xuất lại 13/11, 58 trang)
 - [ ] Họp nhóm: **ADR-004** đã chốt hết (19/11: backend Spring Boot, frontend React với shadcn/ui, PostgreSQL, JWT, chạy dịch vụ cục bộ, bảng `meal_order`); ERD đã chuyển sang PostgreSQL, rà **26 UC giai đoạn 1**, **phân công** (điền cột "Phụ trách" trong `use-cases.md`)
 - [ ] Team xem chênh lệch giữa sơ đồ Use Case Visual Paradigm `analysis/use-case-diagrams/UC-00-tong-quat-vp.png` và 26 UC giai đoạn 1 (`analysis/use-case-diagram.md` mục 6), quyết có sửa sơ đồ không; thêm file `.vpp` vào `design/vp/`
@@ -51,6 +54,7 @@
 
 ## Đã xong
 
+- [x] Q-91 (25/11/2026, nhánh `review-identity-fields`): rà các trường định danh; mã món M00001, mã gói G00001 do hệ thống cấp theo dãy của từng nhà cung cấp, không sửa, không tái sử dụng; bỏ mã nhóm món. Sửa đặc tả, kịch bản, thiết kế, V16, backend, frontend, test
 - [x] `/orchestrate` đợt 6 (25/11/2026, chế độ một phiên lần đầu, `design/ui/dot-6-ca-an-thuc-don.md`, V15, nhánh `khai/dot-6-thuc-don`): UC-26, UC-27 (lượt 6a), UC-29 và nối BR-16.13, BR-17.3, BR-17.5 (lượt 6b); ma trận kiểm thử T6-01 đến T6-42 đủ; tự kiểm QA không còn lỗi nặng, Security không có lỗi cần sửa; backend 230/230, Vitest 112/112, build đạt, Playwright 104 đạt, 2 bỏ qua có chủ đích
 - [x] `/orchestrate` đợt 5 (25/11/2026, `design/ui/dot-5-bang-gia-hop-dong.md`, V13, V14, nhánh `khai/bang-gia-hop-dong`): UC-16, UC-17 (lượt 5a), UC-18, UC-19 (lượt 5b, PDF, email kèm file); QA APPROVED, Security PASS cả hai lượt; sửa QA M1 (responsive trang chi tiết) và lỗi số hợp đồng trùng giữa nhà cung cấp (V14); Phần B mẫu hợp đồng Mai Văn Khai duyệt 25/11; backend 197/197, Vitest 105/105, Playwright đạt
 - [x] `/orchestrate` đợt 4 (20/11/2026, `design/ui/dot-4-hop-tac-nhan-vien.md`, V12, nhánh `khai/dot-4-hop-tac-nhan-vien`): UC-12, UC-13, UC-14, UC-04; QA APPROVED, Security PASS, một vòng sửa nhỏ; backend 158/158, Vitest 90/90, Playwright 92 đạt. Còn nợ hướng dẫn tự code từ UC-28 trở đi (UC-28, UC-04, UC-12, UC-13, UC-14)
@@ -73,7 +77,7 @@
 
 ## Câu hỏi nghiệp vụ còn mở
 
-Theo dõi tại `analysis/scenario.md` mục 5. **Đã chốt** (89/90): từ Q-01 đến Q-56 và từ Q-58 đến Q-90 (Q-89 độ mạnh mật khẩu, Q-90 định dạng số điện thoại, chốt 19/11; Q-88 NCC lập bảng kê thủ công khi kỳ đã kết thúc mà chưa có bảng kê, chốt 19/11; Q-87 phương thức thanh toán do NCC khai, không ghi trong hợp đồng, chốt 19/11; Q-86 thanh toán VietQR tự động qua webhook thuộc giai đoạn 2, chốt 19/11; Q-85 lần gửi xác minh chuyển `VERIFIED` khi được duyệt, chốt 19/11; Q-83 đặt lại sau khi hủy tạo lượt mới, Q-84 gói trong phiên bản là bản chép riêng, chốt 18/11). **Q-57** (ai vận hành quầy phát suất) chuyển giai đoạn 2 cùng UC-40. Lịch sử rà soát: `analysis/scenario-review.md`, `analysis/review/`.
+Theo dõi tại `analysis/scenario.md` mục 5. **Đã chốt** (92/93): từ Q-01 đến Q-56 và từ Q-58 đến Q-93 (Q-93 mã phiếu PM, số bảng kê BK theo nhà cung cấp và năm, thanh toán bằng mã VietQR, nút mô phỏng ở chế độ demo, chốt 25/11; Q-92 mã đơn bỏ loại bữa, dùng số thứ tự trong ngày, chốt 25/11; Q-91 mã món, mã gói do hệ thống cấp, bỏ mã nhóm món, chốt 25/11; Q-89 độ mạnh mật khẩu, Q-90 định dạng số điện thoại, chốt 19/11; Q-88 NCC lập bảng kê thủ công khi kỳ đã kết thúc mà chưa có bảng kê, chốt 19/11; Q-87 phương thức thanh toán do NCC khai, không ghi trong hợp đồng, chốt 19/11; Q-86 thanh toán VietQR tự động qua webhook thuộc giai đoạn 2, chốt 19/11; Q-85 lần gửi xác minh chuyển `VERIFIED` khi được duyệt, chốt 19/11; Q-83 đặt lại sau khi hủy tạo lượt mới, Q-84 gói trong phiên bản là bản chép riêng, chốt 18/11). **Q-57** (ai vận hành quầy phát suất) chuyển giai đoạn 2 cùng UC-40. Lịch sử rà soát: `analysis/scenario-review.md`, `analysis/review/`.
 
 Nhật ký từng lần thay đổi: `docs/progress.md`.
 

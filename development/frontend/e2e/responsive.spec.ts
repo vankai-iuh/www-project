@@ -108,11 +108,11 @@ test("trang bảng giá đợt 5 không tràn ngang", async ({ page, request }) 
   expect((await request.post(`/api/supplier/invitations/${invitations[0].id}/accept`, { headers: sup })).ok()).toBeTruthy();
   const categories = (await (await request.get("/api/menu/dish-categories", { headers: sup })).json()) as { id: number; name: string }[];
   const categoryId = categories.find((c) => c.name === "Món mặn")!.id;
-  for (const [code, name] of [["G01", "Suất thường"], ["G02", "Suất đặc biệt"]]) {
+  for (const [code, name] of [["G00001", "Suất thường"], ["G00002", "Suất đặc biệt"]]) {
     const item = await request.post("/api/menu/structure-items", { headers: sup, data: { dishCategoryId: categoryId, displayName: `Món mặn ${code}` } });
     const { id } = (await item.json()) as { id: number };
     const created = await request.post("/api/menu/packages", {
-      headers: sup, data: { code, name, portions: [{ name: "Phần mặn", groups: [{ dishCategoryId: categoryId, role: "MAIN", selectionQuantity: 1, structureItemIds: [id] }] }] },
+      headers: sup, data: { name, portions: [{ name: "Phần mặn", groups: [{ dishCategoryId: categoryId, role: "MAIN", selectionQuantity: 1, structureItemIds: [id] }] }] },
     });
     expect(created.ok(), await created.text()).toBeTruthy();
   }
@@ -180,7 +180,7 @@ test("T6-42 trang khung thực đơn và thực đơn tuần đợt 6 không tr�
   });
   expect(shift.ok(), await shift.text()).toBeTruthy();
   const shiftId = ((await shift.json()) as { shift: { id: number } }).shift.id;
-  const menu = await request.post(`/api/supplier/shifts/${shiftId}/serving-menus`, { headers: sup, data: { packageCode: "G01", name: "Suất thường", weekdays: ["MON"], defaults: [] } });
+  const menu = await request.post(`/api/supplier/shifts/${shiftId}/serving-menus`, { headers: sup, data: { packageCode: "G00001", name: "Suất thường", weekdays: ["MON"], defaults: [] } });
   expect(menu.ok(), await menu.text()).toBeTruthy();
   const menuId = ((await menu.json()) as { servingMenu: { id: number } }).servingMenu.id;
   const week = await request.post(`/api/supplier/contracts/${contractId}/weekly-menus`, { headers: sup, data: { weekStart: "2030-02-04" } });
