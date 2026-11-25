@@ -72,3 +72,6 @@
 | 8b | UC-22 | `ledger-view.tsx` trên điện thoại | Bảng sổ đối soát 7 cột phải cuộn ngang | Hiện dạng thẻ theo ngày dưới 640 px | Chưa sửa |
 | 8b | UC-22 | `StatementService.remindOverdue` | Quét mỗi phút đọc mọi bảng kê quá hạn và kiểm khóa chống trùng từng người nhận (như nhắc đơn tồn của 7c) | Ghi mốc đã nhắc theo tuần để bỏ qua lần quét sau | Chưa sửa |
 | 8b | UC-22 | E2E | Chưa có kịch bản giao diện cho câu 6.1 (nhà cung cấp chưa khai phương thức) và phiếu Tiền mặt; backend đã có test T8-31, T8-34 | Bổ sung ở đợt dọn cuối | Chưa sửa |
+| 9 | UC-41 | `ProfileService.forgot` | Chưa giới hạn số lần gửi email quên mật khẩu cho một địa chỉ (có thể bị lợi dụng gửi thư rác) | Giới hạn theo email và IP, vd 3 lần mỗi giờ | Chưa sửa |
+| 9 | UC-41 | `e2e/meal-package.spec.ts` (mobile) | Một lần chạy toàn bộ bị hết 30 giây ở thẻ Cơ cấu món; chạy lại 3 lần đều đạt. Nghi chuông thông báo gọi API song song lúc tải trang làm lỗi xoay vòng refresh token (dòng UC-03 ở trên) dễ xảy ra hơn | Theo dõi; nếu lặp lại thì cho chuông chờ phiên ổn định hoặc sửa dòng UC-03 | Chưa sửa |
+| 9 | UC-41 | Chuông thông báo | Thông báo tạo trước V22 không hiện; danh sách chỉ 30 mục, chưa có trang xem tất cả | Thêm trang danh sách có phân trang nếu cần | Chưa sửa |

@@ -3,6 +3,14 @@
 > Mỗi lần thay đổi tài liệu hoặc code thì thêm **một mục ở đầu file**. File này là "ảnh chụp" tiến độ theo thời gian; trạng thái hiện tại xem `docs/STATUS.md`.
 > Mẫu: `## YYYY-MM-DD HH:MM — <người> — <tóm tắt>` · Nội dung · Mã liên quan · File · Tiến độ.
 
+## 2026-11-25, Mai Văn Khai và Claude: đợt 9 phần UC-41, tài khoản cá nhân và thông báo (`/orchestrate`, chế độ một phiên, làm trước theo yêu cầu)
+
+- Thiết kế `design/ui/dot-9-tai-khoan-thong-bao.md` (chờ xác nhận; mục 6 là đề xuất đã áp dụng). UC-41, BR-41.1 đến BR-41.6, Q-71 đến Q-73, Q-89, Q-90, NFR-13.
+- Backend: V22 (`notification_outbox` thêm `in_app`, `link_path`, `read_at`, `created_at`); `EmailService` tự tạo thông báo trong hệ thống cho email có liên kết trang; `NotificationService`, `NotificationController`; `ProfileService` (sửa thông tin, đổi mật khẩu giữ phiên hiện tại, quên và đặt lại mật khẩu bằng token `RESET_PASSWORD` 24 giờ); `MeResponse` thêm `phone`; mẫu email `password-reset.html`.
+- Frontend: trang `/account`, `/forgot-password`, `/reset-password`; chuông thông báo trên thanh đầu trang; `features/account/api/profile.ts`, `profile-schema.ts`, các component; phiên có `setUser`.
+- Kiểm tra: backend 340/340 (thêm `ProfileTests`); `tsc`, lint, Vitest 132/132, build đạt; Playwright 113 đạt, 1 chập chờn (`meal-package.spec.ts` mobile, chạy lại đạt), 2 bỏ qua có chủ đích; đã xem ảnh trang mới. Tự kiểm QA không lỗi Critical, Major; Security PASS. Kiểm tra không độc lập.
+- File: `development/backend` (V22, `NotificationOutbox`, `EmailService`, `NotificationService`, `ProfileService`, DTO, controller, `RefreshTokenRepository`, mẫu email, test), `development/frontend` (`features/account/**`, `account-page.tsx`, `password-reset-pages.tsx`, `app-layout.tsx`, `router.tsx`, `lib/auth`, `schema.d.ts`, E2E `account.spec.ts`, `db.ts`), `design/api.md`, `design/tools/domain_model.py`, ERD, `analysis/glossary.md`, `analysis/use-cases.md`, `design/ui/sitemap-va-phan-quyen.md`, `docs/development-plan.md` (mục 0.6), `docs/backlog-loi-nho.md`, `docs/STATUS.md`.
+
 ## 2026-11-25, Mai Văn Khai và Claude: đợt 8 lượt 8b, UC-22 phiếu thanh toán, VietQR, xác nhận và hủy lần thu, quá hạn, sổ đối soát (`/orchestrate`, chế độ một phiên)
 
 - Theo thiết kế `design/ui/dot-8-bang-ke-thanh-toan.md` mục 5 đến 7, 11; ghi chú ở mục 12.2. BR-22.7, BR-22.8, BR-22.11, BR-22.13, BR-22.14, BR-22.17, Q-82, Q-87, Q-93, Q-94.

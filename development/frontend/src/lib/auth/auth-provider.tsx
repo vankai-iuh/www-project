@@ -58,6 +58,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     endSession("Bạn đã đăng xuất.");
   }, [endSession]);
 
-  const value = useMemo(() => ({ status, user, notice, login, logout }), [status, user, notice, login, logout]);
+  const value = useMemo(() => ({ status, user, notice, login, logout, setUser }), [status, user, notice, login, logout]);
   return <SessionContext.Provider value={value}>{children}</SessionContext.Provider>;
 }
