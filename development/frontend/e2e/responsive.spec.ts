@@ -2,6 +2,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { admin } from "./accounts.ts";
 import { createPublicSupplier, loginAs, logout, open, openFilters, registerAndActivateCompany, sendInvitationApi, supplierIdByName } from "./partner-helpers.ts";
 import { login, PASSWORD, registerAndActivateSupplier, unique } from "./supplier-helpers.ts";
+import { confirmedContract } from "./menu-helpers.ts";
 
 // Responsive: chạy ở cả hai project (desktop 1280 x 800, mobile 375 x 812). Không trang nào tràn ngang.
 
@@ -168,4 +169,28 @@ test("trang bảng giá đợt 5 không tràn ngang", async ({ page, request }) 
   await logout(page);
   await loginAs(page, companyEmail, PASSWORD, /\/company$/);
   await visit(["/company", "/company/partners", "/company/contracts", "/company/contracts?tab=price-lists", `/company/partners/${partnershipId}`, `/company/price-lists/${created.id}`, `/company/partners/${partnershipId}?tab=contracts`, `/company/contracts/${contract.id}`, "/company/contracts?status=SENT"]);
+});
+
+test("T6-42 trang khung thực đơn và thực đơn tuần đợt 6 không tràn ngang", async ({ page, request }) => {
+  test.setTimeout(300_000);
+  const { supplierEmail, contractId, sup } = await confirmedContract(page, request, "Bếp Khung Responsive");
+  const shift = await request.post(`/api/supplier/contracts/${contractId}/shifts`, {
+    headers: sup, data: { mealTypeId: (await (await request.get(`/api/supplier/contracts/${contractId}/setup`, { headers: sup })).json()).mealTypeOptions[0].id,
+      openDayOffset: -1, openTime: "14:00", closeDayOffset: 0, closeTime: "09:00", deliveryTime: "11:15" },
+  });
+  expect(shift.ok(), await shift.text()).toBeTruthy();
+  const shiftId = ((await shift.json()) as { shift: { id: number } }).shift.id;
+  const menu = await request.post(`/api/supplier/shifts/${shiftId}/serving-menus`, { headers: sup, data: { packageCode: "G01", name: "Suất thường", weekdays: ["MON"], defaults: [] } });
+  expect(menu.ok(), await menu.text()).toBeTruthy();
+  const menuId = ((await menu.json()) as { servingMenu: { id: number } }).servingMenu.id;
+  const week = await request.post(`/api/supplier/contracts/${contractId}/weekly-menus`, { headers: sup, data: { weekStart: "2030-02-04" } });
+  expect(week.ok(), await week.text()).toBeTruthy();
+  const weekId = ((await week.json()) as { weeklyMenu: { id: number } }).weeklyMenu.id;
+  await loginAs(page, supplierEmail, PASSWORD, /\/supplier$/);
+  for (const path of [`/supplier/contracts/${contractId}/setup`, `/supplier/shifts/${shiftId}/serving-menus/new`, `/supplier/serving-menus/${menuId}`,
+    `/supplier/weekly-menus?contractId=${contractId}`, `/supplier/weekly-menus/${weekId}`]) {
+    await page.goto(path);
+    await expect(page.getByRole("heading").first()).toBeVisible();
+    await expectNoHorizontalOverflow(page);
+  }
 });

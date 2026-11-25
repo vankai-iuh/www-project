@@ -19,6 +19,8 @@ import SupplierPriceListPage from "./routes/supplier/price-list-page";
 import PriceListPackagePage from "./routes/supplier/price-list-package-page";
 import SupplierContractsPage from "./routes/supplier/contracts-page";
 import SupplierContractPage from "./routes/supplier/contract-page";
+import MenuSetupPage, { ServingMenuEditPage, ServingMenuNewPage } from "./routes/supplier/menu-setup-page";
+import WeeklyMenusPage, { WeeklyMenuPage } from "./routes/supplier/weekly-menus-page";
 import { CompanyPartnersPage, CompanyPartnerDetailPage } from "./routes/company/partners-page";
 import CompanyPriceListPage from "./routes/company/price-list-page";
 import CompanyContractsPage from "./routes/company/contracts-page";
@@ -79,13 +81,17 @@ export const router = createBrowserRouter([
         children: [
           { path: "/supplier", element: <SupplierDashboardPage /> },
           todo("/supplier/orders/*", "Đơn hàng", "UC-37"),
-          todo("/supplier/weekly-menus/*", "Thực đơn tuần", "UC-29"),
+          { path: "/supplier/weekly-menus", element: <WeeklyMenusPage /> },
+          { path: "/supplier/weekly-menus/:id", element: <WeeklyMenuPage /> },
           { path: "/supplier/invitations", element: <SupplierInvitationsPage /> },
           { path: "/supplier/invitations/:id", element: <SupplierInvitationDetailPage /> },
           { path: "/supplier/customers", element: <SupplierCustomersPage /> },
           { path: "/supplier/customers/:partnershipId", element: <SupplierCustomerDetailPage /> },
           { path: "/supplier/contracts", element: <SupplierContractsPage /> },
           { path: "/supplier/contracts/:id", element: <SupplierContractPage /> },
+          { path: "/supplier/contracts/:id/setup", element: <MenuSetupPage /> },
+          { path: "/supplier/shifts/:shiftId/serving-menus/new", element: <ServingMenuNewPage /> },
+          { path: "/supplier/serving-menus/:id", element: <ServingMenuEditPage /> },
           { path: "/supplier/price-lists/:id", element: <SupplierPriceListPage /> },
           { path: "/supplier/price-lists/:id/packages/:itemId", element: <PriceListPackagePage /> },
           { path: "/supplier/template-prices", element: <TemplatePricesPage /> },
