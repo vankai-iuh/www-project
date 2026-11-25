@@ -16,7 +16,7 @@ export type PortionLine = Omit<Req<S["PortionLine"]>, "deliveredQty" | "accepted
 };
 type Nullable = "deliveryAddress" | "expectedDeliveryAt" | "receiverName" | "receiverPhone" | "deliveryInstruction"
   | "dispatchedAt" | "deliveredAt" | "completedAt" | "completedBy" | "confirmedByName" | "deliveryNote" | "receiptNote"
-  | "billingCycle" | "totalAmount" | "completeAfter";
+  | "billingCycle" | "totalAmount" | "completeAfter" | "statementId";
 export type OrderDetail = Omit<Req<S["OrderDetail"]>, Nullable | "status" | "portions"> & {
   [K in Nullable]: Req<S["OrderDetail"]>[K] | null } & { status: OrderStatus; portions: PortionLine[] };
 type Result = { order: OrderDetail; message: string };

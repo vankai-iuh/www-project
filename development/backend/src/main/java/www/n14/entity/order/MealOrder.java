@@ -27,6 +27,7 @@ import www.n14.entity.account.UserAccount;
 import www.n14.entity.contract.Contract;
 import www.n14.entity.contract.DeliveryAddress;
 import www.n14.entity.menu.ShiftDay;
+import www.n14.entity.payment.Statement;
 
 /**
  * Đơn hàng của một ngày của ca (UC-34): mã &lt;số hợp đồng&gt;-&lt;yyyyMMdd&gt;-&lt;nn&gt; (BR-34.9, Q-92), bản sao giao hàng lúc
@@ -83,6 +84,11 @@ public class MealOrder {
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "shift_day_id")
     private ShiftDay shiftDay;
+
+    /** UC-22: bảng kê chứa đơn; mỗi đơn chỉ thuộc một bảng kê (BR-22.9). */
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "statement_id")
+    private Statement statement;
 
     @OneToMany(mappedBy = "mealOrder", cascade = CascadeType.ALL, orphanRemoval = true)
     @OrderBy("id")
@@ -144,6 +150,10 @@ public class MealOrder {
         this.receiptNote = note;
         this.completedAt = now;
         this.status = OrderStatus.COMPLETED;
+    }
+
+    public void assignTo(Statement statement) {
+        this.statement = statement;
     }
 
     public int acceptedPortions() {

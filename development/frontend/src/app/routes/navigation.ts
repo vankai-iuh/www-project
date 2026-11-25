@@ -30,7 +30,7 @@ export const NAVIGATION: Record<Role, NavItem[]> = {
     { to: "/supplier/customers", label: "Khách hàng", icon: BuildingsIcon, also: "/supplier/invitations" },
     { to: "/supplier/contracts", label: "Hợp đồng và bảng giá", tabLabel: "Hợp đồng", icon: FileTextIcon, also: "/supplier/price-lists" },
     { to: "/supplier/dishes", label: "Món và gói suất", tabLabel: "Món", icon: CookingPotIcon, also: ["/supplier/packages", "/supplier/template-prices"] },
-    { to: "/supplier/statements", label: "Thanh toán", icon: ReceiptIcon },
+    { to: "/supplier/statements", label: "Thanh toán", icon: ReceiptIcon, also: "/supplier/payment-methods" },
     { to: "/supplier/profile", label: "Hồ sơ", icon: IdentificationCardIcon },
     account,
   ],
