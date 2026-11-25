@@ -102,22 +102,36 @@ class DishBankTests extends IntegrationTest {
         long contract = id("insert into contract (contract_no, status, partnership_id, contract_template_id, kitchen_id, created_at) "
                 + "values ('HD-01', 'ACTIVE', ?, ?, ?, now())", partnership, template, kitchen);
         long lunch = id("insert into meal_type (name) values ('Trưa')");
-        mealShift = id("insert into meal_shift (contract_id, meal_type_id) values (?, ?)", contract, lunch);
-        weeklyMenu = id("insert into weekly_menu (status, contract_id) values ('DRAFT', ?)", contract);
+        mealShift = id("insert into meal_shift (contract_id, meal_type_id, open_day_offset, open_time, close_day_offset, "
+                + "close_time, delivery_time) values (?, ?, -1, '14:00', 0, '09:00', '11:15')", contract, lunch);
+        weeklyMenu = id("insert into weekly_menu (week_start_date, status, contract_id, created_at) "
+                + "values (current_date, 'DRAFT', ?, now())", contract);
     }
 
     /** Ô thực đơn tuần ngày date, dòng "Món mặn 1" thuộc nhóm categoryId, chứa món dishId. */
     private long cell(long dishId, long categoryId, LocalDate date) {
-        long shiftDay = id("insert into shift_day (service_date, weekly_menu_id, meal_shift_id) values (?, ?, ?)",
-                date, weeklyMenu, mealShift);
+        long shiftDay = shiftDay(date);
         long item = structureItem(categoryId);
-        return id("insert into menu_cell (package_code, hidden, shift_day_id, dish_structure_item_id, dish_id) "
-                + "values ('STD', false, ?, ?, ?)", shiftDay, item, dishId);
+        return id("insert into menu_cell (package_code, hidden, shift_day_id, serving_menu_id, dish_structure_item_id, dish_id) "
+                + "values ('STD', false, ?, ?, ?, ?)", shiftDay, servingMenu(), item, dishId);
+    }
+
+    /** Ngày của ca (V15: một dòng cho mỗi ca và ngày, ba mốc giờ bắt buộc); dùng chung khi đã có. */
+    private long shiftDay(LocalDate date) {
+        return id("insert into shift_day (service_date, weekly_menu_id, meal_shift_id, open_at, close_at, delivery_at) "
+                + "values (?, ?, ?, now(), now(), now()) on conflict (meal_shift_id, service_date) "
+                + "do update set service_date = excluded.service_date", date, weeklyMenu, mealShift);
+    }
+
+    /** Thực đơn phục vụ STD của ca (V15: mỗi gói một thực đơn phục vụ trong ca); dùng chung khi đã có. */
+    private long servingMenu() {
+        return id("insert into serving_menu (name, package_code, applicable_weekdays, meal_shift_id) "
+                + "values ('Suất thường', 'STD', 'MON', ?) on conflict (meal_shift_id, package_code) where deleted_at is null "
+                + "do update set name = excluded.name", mealShift);
     }
 
     private void defaultDish(long dishId, long categoryId) {
-        long menu = id("insert into serving_menu (name, package_code, meal_shift_id) values ('Suất thường', 'STD', ?)",
-                mealShift);
+        long menu = servingMenu();
         long item = structureItem(categoryId);
         id("insert into default_dish (serving_menu_id, dish_structure_item_id, dish_id) values (?, ?, ?)",
                 menu, item, dishId);
@@ -134,10 +148,8 @@ class DishBankTests extends IntegrationTest {
         long department = id("insert into department (name, company_id) values ('Chưa phân loại', ?)", company);
         long employee = id("insert into employee (employee_code, full_name, company_id, department_id) values "
                 + "('NV009', 'Lê Văn Bình', ?, ?)", company, department);
-        long shiftDay = id("insert into shift_day (service_date, weekly_menu_id, meal_shift_id) values (?, ?, ?)",
-                today().minusDays(7), weeklyMenu, mealShift);
-        long menu = id("insert into serving_menu (name, package_code, meal_shift_id) values ('Suất thường', 'STD', ?)",
-                mealShift);
+        long shiftDay = shiftDay(today().minusDays(7));
+        long menu = servingMenu();
         long mealPackage = id("insert into meal_package (code, name, status, supplier_id) values "
                 + "('STD', 'Suất thường', 'ACTIVE', ?)", supplierId);
         long portion = id("insert into portion (name, meal_package_id) values ('Phần mặn', ?)", mealPackage);
