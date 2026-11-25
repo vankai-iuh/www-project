@@ -79,4 +79,10 @@ public interface UserAccountRepository extends JpaRepository<UserAccount, Long> 
             and a.role = www.n14.entity.account.CompanyRole.COMPANY_ADMIN
             and a.status = www.n14.entity.account.AccountStatus.ACTIVE order by a.id""")
     List<CompanyUserAccount> findActiveCompanyAdmins(Long companyId);
+
+    /** UC-29 bước 7: Admin doanh nghiệp và nhân viên đang hoạt động của doanh nghiệp. */
+    @Query("""
+            select a from CompanyUserAccount a where a.employee.company.id = :companyId
+            and a.status = www.n14.entity.account.AccountStatus.ACTIVE order by a.id""")
+    List<CompanyUserAccount> findActiveCompanyAccounts(Long companyId);
 }

@@ -4,6 +4,23 @@
  */
 
 export interface paths {
+    "/api/supplier/weekly-menus/{id}/cells/{cellId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** UC-29 bước 4, 5, luồng 4a Điền hoặc đổi món của một ô */
+        put: operations["updateCell"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/supplier/template-prices": {
         parameters: {
             query?: never;
@@ -17,6 +34,43 @@ export interface paths {
         put: operations["save"];
         post?: never;
         delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/supplier/shifts/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** UC-26 luồng 3a Sửa giờ ca */
+        put: operations["updateShift"];
+        post?: never;
+        /** UC-26 luồng 3b Xóa ca cùng các thực đơn phục vụ */
+        delete: operations["deleteShift"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/supplier/serving-menus/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** UC-27 luồng 3a Xem thực đơn phục vụ */
+        get: operations["getServingMenu"];
+        /** UC-27 luồng 3a Sửa thực đơn phục vụ */
+        put: operations["updateServingMenu"];
+        post?: never;
+        /** UC-27 luồng 3a Xóa thực đơn phục vụ (xóa mềm) */
+        delete: operations["deleteServingMenu"];
         options?: never;
         head?: never;
         patch?: never;
@@ -184,6 +238,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/supplier/weekly-menus/{id}/sync": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** UC-29 luồng 4b Áp dụng Cập nhật cấu hình mới nhất */
+        post: operations["sync"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/supplier/weekly-menus/{id}/publish": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** UC-29 bước 6, 7 Công bố thực đơn tuần */
+        post: operations["publish"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/supplier/verification/resubmit": {
         parameters: {
             query?: never;
@@ -195,6 +283,23 @@ export interface paths {
         put?: never;
         /** UC-11 Sửa thông tin pháp lý và gửi xác minh lại sau khi bị yêu cầu bổ sung */
         post: operations["resubmit"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/supplier/shifts/{shiftId}/serving-menus": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** UC-27 bước 3 đến 6 Thêm thực đơn phục vụ */
+        post: operations["createServingMenu"];
         delete?: never;
         options?: never;
         head?: never;
@@ -424,6 +529,41 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/supplier/contracts/{contractId}/weekly-menus": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** UC-29 luồng 1a Các tuần đã khởi tạo của hợp đồng */
+        get: operations["list_1"];
+        put?: never;
+        /** UC-29 bước 1, 2 Khởi tạo thực đơn tuần */
+        post: operations["create_2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/supplier/contracts/{contractId}/shifts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** UC-26 bước 3 đến 6 Thêm ca */
+        post: operations["createShift"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/public/registrations/{id}/resend": {
         parameters: {
             query?: never;
@@ -517,10 +657,10 @@ export interface paths {
             cookie?: never;
         };
         /** UC-28 Danh mục cơ cấu món, sắp theo mã nhóm rồi id, lọc theo nhóm và trạng thái */
-        get: operations["list_1"];
+        get: operations["list_2"];
         put?: never;
         /** UC-28 Thêm cơ cấu món (luồng 8a) */
-        post: operations["create_2"];
+        post: operations["create_3"];
         delete?: never;
         options?: never;
         head?: never;
@@ -569,10 +709,10 @@ export interface paths {
             cookie?: never;
         };
         /** UC-28 Danh sách gói suất mẫu, sắp theo mã, lọc theo trạng thái */
-        get: operations["list_2"];
+        get: operations["list_3"];
         put?: never;
         /** UC-28 Thêm gói suất mẫu kèm cơ cấu suất */
-        post: operations["create_3"];
+        post: operations["create_4"];
         delete?: never;
         options?: never;
         head?: never;
@@ -621,10 +761,10 @@ export interface paths {
             cookie?: never;
         };
         /** UC-25 Danh sách món, sắp theo mã, lọc theo nhóm món và trạng thái */
-        get: operations["list_3"];
+        get: operations["list_4"];
         put?: never;
         /** UC-25 Thêm món */
-        post: operations["create_4"];
+        post: operations["create_5"];
         delete?: never;
         options?: never;
         head?: never;
@@ -691,10 +831,10 @@ export interface paths {
             cookie?: never;
         };
         /** UC-25 Danh mục nhóm món, sắp theo mã */
-        get: operations["list_4"];
+        get: operations["list_5"];
         put?: never;
         /** UC-25 Thêm nhóm món */
-        post: operations["create_5"];
+        post: operations["create_6"];
         delete?: never;
         options?: never;
         head?: never;
@@ -829,10 +969,10 @@ export interface paths {
             cookie?: never;
         };
         /** UC-04 Danh sách nhân viên, lọc theo phòng ban */
-        get: operations["list_5"];
+        get: operations["list_6"];
         put?: never;
         /** UC-04 Thêm nhân viên, gửi email đặt mật khẩu */
-        post: operations["create_6"];
+        post: operations["create_7"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1002,7 +1142,7 @@ export interface paths {
         get?: never;
         put?: never;
         /** Thêm loại bữa (quản trị nền tảng) */
-        post: operations["create_7"];
+        post: operations["create_8"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1060,6 +1200,74 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/supplier/weekly-menus/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** UC-29 bước 3 Lưới thực đơn tuần */
+        get: operations["get_3"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/supplier/weekly-menus/{id}/sync-preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** UC-29 luồng 4b Bản xem trước Cập nhật cấu hình mới nhất */
+        get: operations["syncPreview"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/supplier/weekly-menus/contracts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** UC-29 bước 1 Hợp đồng lập được thực đơn tuần */
+        get: operations["contracts"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/supplier/shifts/{shiftId}/package-options": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** UC-27 bước 2 Gói chọn được cho ca */
+        get: operations["packageOptions"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/supplier/profile/menu-photos/{photoId}": {
         parameters: {
             query?: never;
@@ -1086,7 +1294,7 @@ export interface paths {
             cookie?: never;
         };
         /** Phiên bản bảng giá mọi đối tác; status theo PriceListStatus, trống là tất cả */
-        get: operations["list_6"];
+        get: operations["list_7"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1222,7 +1430,7 @@ export interface paths {
             cookie?: never;
         };
         /** Hợp đồng mọi đối tác; status theo ContractStatus, trống là tất cả */
-        get: operations["list_7"];
+        get: operations["list_8"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1274,6 +1482,23 @@ export interface paths {
         };
         /** UC-18 bước 7, 8 Xem trước PDF, sinh tại chỗ */
         get: operations["pdf"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/supplier/contracts/{contractId}/setup": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** UC-26 bước 2 Khung thực đơn của hợp đồng: phạm vi, ca, thực đơn phục vụ */
+        get: operations["setup"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1392,7 +1617,7 @@ export interface paths {
             cookie?: never;
         };
         /** Danh mục loại bữa */
-        get: operations["list_8"];
+        get: operations["list_9"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1409,7 +1634,7 @@ export interface paths {
             cookie?: never;
         };
         /** Phiên bản bảng giá mọi đối tác, không gồm bản nháp */
-        get: operations["list_9"];
+        get: operations["list_10"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1426,7 +1651,7 @@ export interface paths {
             cookie?: never;
         };
         /** UC-17 bước 2 Xem phiên bản kèm so sánh */
-        get: operations["get_3"];
+        get: operations["get_4"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1528,7 +1753,7 @@ export interface paths {
             cookie?: never;
         };
         /** Hợp đồng mọi đối tác đã từng gửi */
-        get: operations["list_10"];
+        get: operations["list_11"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1545,7 +1770,7 @@ export interface paths {
             cookie?: never;
         };
         /** UC-19 bước 2 Xem hợp đồng */
-        get: operations["get_4"];
+        get: operations["get_5"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1596,7 +1821,7 @@ export interface paths {
             cookie?: never;
         };
         /** UC-06 Danh sách nhà cung cấp chờ xác minh */
-        get: operations["list_11"];
+        get: operations["list_12"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1694,6 +1919,26 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        CellRequest: {
+            /** Format: int64 */
+            dishId?: number;
+        };
+        CellResult: {
+            cell?: components["schemas"]["CellView"];
+            /** Format: int32 */
+            emptyCount?: number;
+            warning?: string;
+        };
+        CellView: {
+            /** Format: int64 */
+            id?: number;
+            /** Format: int64 */
+            structureItemId?: number;
+            displayName?: string;
+            /** Format: int64 */
+            dishId?: number;
+            dishName?: string;
+        };
         TemplatePriceEntry: {
             /** Format: int64 */
             packageId: number;
@@ -1737,6 +1982,121 @@ export interface components {
         TemplatePriceSaved: {
             rows?: components["schemas"]["TemplatePriceRow"][];
             message?: string;
+        };
+        ShiftRequest: {
+            /** Format: int64 */
+            mealTypeId?: number;
+            /** Format: int32 */
+            openDayOffset: number;
+            /** Format: time-local */
+            openTime: string;
+            /** Format: int32 */
+            closeDayOffset: number;
+            /** Format: time-local */
+            closeTime: string;
+            /** Format: time-local */
+            deliveryTime: string;
+        };
+        ServingMenuRow: {
+            /** Format: int64 */
+            id?: number;
+            name?: string;
+            packageCode?: string;
+            packageName?: string;
+            currentPrice?: number;
+            /** Format: date */
+            effectiveFrom?: string;
+            weekdays?: string[];
+            /** Format: int32 */
+            defaultCount?: number;
+            /** Format: int32 */
+            itemCount?: number;
+        };
+        ShiftResult: {
+            shift?: components["schemas"]["ShiftView"];
+            message?: string;
+        };
+        ShiftView: {
+            /** Format: int64 */
+            id?: number;
+            /** Format: int64 */
+            mealTypeId?: number;
+            mealTypeName?: string;
+            /** Format: int32 */
+            openDayOffset?: number;
+            /** Format: time-local */
+            openTime?: string;
+            /** Format: int32 */
+            closeDayOffset?: number;
+            /** Format: time-local */
+            closeTime?: string;
+            /** Format: time-local */
+            deliveryTime?: string;
+            servingWeekdays?: string[];
+            servingMenus?: components["schemas"]["ServingMenuRow"][];
+        };
+        DefaultInput: {
+            /** Format: int64 */
+            structureItemId?: number;
+            /** Format: int64 */
+            dishId?: number;
+        };
+        ServingMenuRequest: {
+            packageCode?: string;
+            name?: string;
+            weekdays?: string[];
+            defaults?: components["schemas"]["DefaultInput"][];
+        };
+        DishOption: {
+            /** Format: int64 */
+            id?: number;
+            code?: string;
+            name?: string;
+        };
+        ServingMenuDetail: {
+            /** Format: int64 */
+            id?: number;
+            /** Format: int64 */
+            shiftId?: number;
+            /** Format: int64 */
+            contractId?: number;
+            contractNo?: string;
+            mealTypeName?: string;
+            name?: string;
+            packageCode?: string;
+            packageName?: string;
+            currentPrice?: number;
+            /** Format: date */
+            effectiveFrom?: string;
+            weekdays?: string[];
+            allowedWeekdays?: string[];
+            portions?: components["schemas"]["StructurePortion"][];
+        };
+        ServingMenuResult: {
+            servingMenu?: components["schemas"]["ServingMenuDetail"];
+            message?: string;
+        };
+        StructureGroup: {
+            /** Format: int64 */
+            categoryId?: number;
+            categoryName?: string;
+            /** @enum {string} */
+            role?: "MAIN" | "SIDE";
+            /** Format: int32 */
+            selectionQuantity?: number;
+            items?: components["schemas"]["StructureLine"][];
+        };
+        StructureLine: {
+            /** Format: int64 */
+            structureItemId?: number;
+            displayName?: string;
+            /** Format: int64 */
+            defaultDishId?: number;
+            dishOptions?: components["schemas"]["DishOption"][];
+        };
+        StructurePortion: {
+            name?: string;
+            groups?: components["schemas"]["StructureGroup"][];
         };
         KitchenInput: {
             name?: string;
@@ -2100,6 +2460,76 @@ export interface components {
             status?: "PENDING_ACTIVATION" | "ACTIVE" | "DISABLED";
             self?: boolean;
         };
+        DayGroup: {
+            /** Format: int64 */
+            categoryId?: number;
+            categoryName?: string;
+            /** @enum {string} */
+            role?: "MAIN" | "SIDE";
+            /** Format: int32 */
+            selectionQuantity?: number;
+            cells?: components["schemas"]["CellView"][];
+        };
+        DayMenu: {
+            /** Format: int64 */
+            servingMenuId?: number;
+            servingMenuName?: string;
+            packageCode?: string;
+            portions?: components["schemas"]["DayPortion"][];
+        };
+        DayPortion: {
+            name?: string;
+            groups?: components["schemas"]["DayGroup"][];
+        };
+        DayShift: {
+            /** Format: int64 */
+            shiftDayId?: number;
+            mealTypeName?: string;
+            /** Format: date-time */
+            openAt?: string;
+            /** Format: date-time */
+            closeAt?: string;
+            /** Format: date-time */
+            deliveryAt?: string;
+            locked?: boolean;
+            menus?: components["schemas"]["DayMenu"][];
+        };
+        WeekDay: {
+            /** Format: date */
+            date?: string;
+            weekday?: string;
+            /** Format: int32 */
+            emptyCount?: number;
+            shifts?: components["schemas"]["DayShift"][];
+        };
+        WeeklyMenuDetail: {
+            /** Format: int64 */
+            id?: number;
+            /** Format: int64 */
+            contractId?: number;
+            contractNo?: string;
+            companyName?: string;
+            /** Format: date */
+            weekStart?: string;
+            /** Format: int32 */
+            weekNo?: number;
+            /** Format: int32 */
+            weekYear?: number;
+            /** @enum {string} */
+            status?: "DRAFT" | "PUBLISHED";
+            /** Format: date-time */
+            publishedAt?: string;
+            /** Format: int32 */
+            emptyCount?: number;
+            days?: components["schemas"]["WeekDay"][];
+            dishOptions?: {
+                [key: string]: components["schemas"]["DishOption"][];
+            };
+        };
+        WeeklyMenuResult: {
+            weeklyMenu?: components["schemas"]["WeeklyMenuDetail"];
+            message?: string;
+        };
         ResubmitVerificationRequest: {
             legalName: string;
             taxCode: string;
@@ -2166,6 +2596,20 @@ export interface components {
             message?: string;
             /** Format: int64 */
             partnershipId?: number;
+        };
+        CreateWeeklyMenuRequest: {
+            /** Format: date */
+            weekStart?: string;
+        };
+        SkippedMenu: {
+            /** Format: date */
+            date?: string;
+            servingMenuName?: string;
+        };
+        WeeklyMenuCreated: {
+            weeklyMenu?: components["schemas"]["WeeklyMenuDetail"];
+            skipped?: components["schemas"]["SkippedMenu"][];
+            message?: string;
         };
         SupplierRegistrationRequest: {
             legalName: string;
@@ -2308,6 +2752,50 @@ export interface components {
         LoginRequest: {
             email: string;
             password: string;
+        };
+        SyncEntry: {
+            /** Format: date */
+            date?: string;
+            name?: string;
+        };
+        SyncPreview: {
+            added?: components["schemas"]["SyncEntry"][];
+            removed?: components["schemas"]["SyncEntry"][];
+            timeChanged?: components["schemas"]["SyncEntry"][];
+            /** Format: int32 */
+            lostCells?: number;
+            unchanged?: boolean;
+        };
+        WeeklyContract: {
+            /** Format: int64 */
+            id?: number;
+            contractNo?: string;
+            companyName?: string;
+            /** Format: date */
+            startDate?: string;
+            /** Format: date */
+            endDate?: string;
+        };
+        OptionShift: {
+            /** Format: int64 */
+            id?: number;
+            mealTypeName?: string;
+            /** Format: int64 */
+            contractId?: number;
+            contractNo?: string;
+            allowedWeekdays?: string[];
+        };
+        PackageOption: {
+            code?: string;
+            name?: string;
+            currentPrice?: number;
+            /** Format: date */
+            effectiveFrom?: string;
+            portions?: components["schemas"]["StructurePortion"][];
+        };
+        PackageOptions: {
+            shift?: components["schemas"]["OptionShift"];
+            packages?: components["schemas"]["PackageOption"][];
         };
         FoodSafetyCert: {
             fileName?: string;
@@ -2480,6 +2968,53 @@ export interface components {
             rejectedPriceLists?: number;
             /** Format: int64 */
             sentContracts?: number;
+        };
+        WeeklyMenuRow: {
+            /** Format: int64 */
+            id?: number;
+            /** Format: date */
+            weekStart?: string;
+            /** Format: int32 */
+            weekNo?: number;
+            /** Format: int32 */
+            weekYear?: number;
+            /** @enum {string} */
+            status?: "DRAFT" | "PUBLISHED";
+            /** Format: int32 */
+            emptyCount?: number;
+        };
+        MenuSetup: {
+            /** Format: int64 */
+            contractId?: number;
+            contractNo?: string;
+            companyName?: string;
+            /** @enum {string} */
+            status?: "DRAFT" | "SENT" | "REJECTED" | "CONFIRMED" | "ACTIVE" | "TERMINATING" | "EXPIRED" | "TERMINATED" | "CANCELLED";
+            /** Format: date */
+            startDate?: string;
+            /** Format: date */
+            endDate?: string;
+            editable?: boolean;
+            scopes?: components["schemas"]["SetupScope"][];
+            mealTypeOptions?: components["schemas"]["SetupMealType"][];
+            shifts?: components["schemas"]["ShiftView"][];
+        };
+        SetupMealType: {
+            /** Format: int64 */
+            id?: number;
+            name?: string;
+            /** Format: time-local */
+            defaultOpenTime?: string;
+            /** Format: time-local */
+            defaultCloseTime?: string;
+            /** Format: time-local */
+            defaultDeliveryTime?: string;
+        };
+        SetupScope: {
+            /** Format: int64 */
+            mealTypeId?: number;
+            mealTypeName?: string;
+            weekdays?: string[];
         };
         SupplierCard: {
             /** Format: int64 */
@@ -2673,6 +3208,33 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    updateCell: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+                cellId: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CellRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["CellResult"];
+                };
+            };
+        };
+    };
     list: {
         parameters: {
             query?: never;
@@ -2714,6 +3276,120 @@ export interface operations {
                 content: {
                     "*/*": components["schemas"]["TemplatePriceSaved"];
                 };
+            };
+        };
+    };
+    updateShift: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ShiftRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ShiftResult"];
+                };
+            };
+        };
+    };
+    deleteShift: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    getServingMenu: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ServingMenuDetail"];
+                };
+            };
+        };
+    };
+    updateServingMenu: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ServingMenuRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ServingMenuResult"];
+                };
+            };
+        };
+    };
+    deleteServingMenu: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
         };
     };
@@ -3142,6 +3818,50 @@ export interface operations {
             };
         };
     };
+    sync: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["WeeklyMenuResult"];
+                };
+            };
+        };
+    };
+    publish: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["WeeklyMenuResult"];
+                };
+            };
+        };
+    };
     resubmit: {
         parameters: {
             query?: never;
@@ -3162,6 +3882,32 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["MessageResponse"];
+                };
+            };
+        };
+    };
+    createServingMenu: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                shiftId: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ServingMenuRequest"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ServingMenuResult"];
                 };
             };
         };
@@ -3524,6 +4270,80 @@ export interface operations {
             };
         };
     };
+    list_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                contractId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["WeeklyMenuRow"][];
+                };
+            };
+        };
+    };
+    create_2: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                contractId: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateWeeklyMenuRequest"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["WeeklyMenuCreated"];
+                };
+            };
+        };
+    };
+    createShift: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                contractId: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ShiftRequest"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ShiftResult"];
+                };
+            };
+        };
+    };
     resend: {
         parameters: {
             query?: never;
@@ -3640,7 +4460,7 @@ export interface operations {
             };
         };
     };
-    list_1: {
+    list_2: {
         parameters: {
             query?: {
                 categoryId?: number;
@@ -3663,7 +4483,7 @@ export interface operations {
             };
         };
     };
-    create_2: {
+    create_3: {
         parameters: {
             query?: never;
             header?: never;
@@ -3731,7 +4551,7 @@ export interface operations {
             };
         };
     };
-    list_2: {
+    list_3: {
         parameters: {
             query?: {
                 status?: "ACTIVE" | "INACTIVE";
@@ -3753,7 +4573,7 @@ export interface operations {
             };
         };
     };
-    create_3: {
+    create_4: {
         parameters: {
             query?: never;
             header?: never;
@@ -3821,7 +4641,7 @@ export interface operations {
             };
         };
     };
-    list_3: {
+    list_4: {
         parameters: {
             query?: {
                 categoryId?: number;
@@ -3844,7 +4664,7 @@ export interface operations {
             };
         };
     };
-    create_4: {
+    create_5: {
         parameters: {
             query?: never;
             header?: never;
@@ -3963,7 +4783,7 @@ export interface operations {
             };
         };
     };
-    list_4: {
+    list_5: {
         parameters: {
             query?: never;
             header?: never;
@@ -3983,7 +4803,7 @@ export interface operations {
             };
         };
     };
-    create_5: {
+    create_6: {
         parameters: {
             query?: never;
             header?: never;
@@ -4189,7 +5009,7 @@ export interface operations {
             };
         };
     };
-    list_5: {
+    list_6: {
         parameters: {
             query?: {
                 departmentId?: number;
@@ -4211,7 +5031,7 @@ export interface operations {
             };
         };
     };
-    create_6: {
+    create_7: {
         parameters: {
             query?: never;
             header?: never;
@@ -4452,7 +5272,7 @@ export interface operations {
             };
         };
     };
-    create_7: {
+    create_8: {
         parameters: {
             query?: never;
             header?: never;
@@ -4542,6 +5362,92 @@ export interface operations {
             };
         };
     };
+    get_3: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["WeeklyMenuDetail"];
+                };
+            };
+        };
+    };
+    syncPreview: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["SyncPreview"];
+                };
+            };
+        };
+    };
+    contracts: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["WeeklyContract"][];
+                };
+            };
+        };
+    };
+    packageOptions: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                shiftId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PackageOptions"];
+                };
+            };
+        };
+    };
     menuPhoto: {
         parameters: {
             query?: never;
@@ -4584,7 +5490,7 @@ export interface operations {
             };
         };
     };
-    list_6: {
+    list_7: {
         parameters: {
             query?: {
                 status?: string;
@@ -4754,7 +5660,7 @@ export interface operations {
             };
         };
     };
-    list_7: {
+    list_8: {
         parameters: {
             query?: {
                 status?: string;
@@ -4838,6 +5744,28 @@ export interface operations {
                 };
                 content: {
                     "*/*": string;
+                };
+            };
+        };
+    };
+    setup: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                contractId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["MenuSetup"];
                 };
             };
         };
@@ -4980,7 +5908,7 @@ export interface operations {
             };
         };
     };
-    list_8: {
+    list_9: {
         parameters: {
             query?: never;
             header?: never;
@@ -5000,7 +5928,7 @@ export interface operations {
             };
         };
     };
-    list_9: {
+    list_10: {
         parameters: {
             query?: {
                 status?: string;
@@ -5022,7 +5950,7 @@ export interface operations {
             };
         };
     };
-    get_3: {
+    get_4: {
         parameters: {
             query?: never;
             header?: never;
@@ -5148,7 +6076,7 @@ export interface operations {
             };
         };
     };
-    list_10: {
+    list_11: {
         parameters: {
             query?: {
                 status?: string;
@@ -5170,7 +6098,7 @@ export interface operations {
             };
         };
     };
-    get_4: {
+    get_5: {
         parameters: {
             query?: never;
             header?: never;
@@ -5236,7 +6164,7 @@ export interface operations {
             };
         };
     };
-    list_11: {
+    list_12: {
         parameters: {
             query?: never;
             header?: never;

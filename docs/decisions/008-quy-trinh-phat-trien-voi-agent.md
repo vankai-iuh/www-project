@@ -40,3 +40,12 @@ Nhóm muốn đẩy nhanh việc dựng bản tham khảo `development/` (ADR-00
   5. Mỗi đợt một phiên mới (`/handoff` cuối đợt); rút gọn `CLAUDE.md` vì file được nạp vào mọi phiên và mọi agent.
   6. Báo cáo của agent ngắn; E2E chạy một lần, chỉ chạy lặp khi có kịch bản hỏng không rõ nguyên nhân.
 - Hệ quả: kiểm tra từng UC ít kỹ hơn, lỗi nhỏ tồn lại tới đợt dọn; `docs/dev-guides/uc-xx-*.md` của các UC từ UC-28 trở đi tạm chưa khớp mã. Quy trình đầy đủ ở trên vẫn dùng được khi người dùng nói "chế độ đầy đủ".
+
+## Cập nhật 2026-11-25: chế độ một phiên làm mặc định
+
+- Bối cảnh: Mai Văn Khai không muốn dùng subagent cho các đợt tới, nhưng vẫn cần giữ chất lượng như khi làm với agent.
+- Quyết định (Mai Văn Khai, 25/11/2026): giữ hai chế độ, mặc định là chế độ một phiên; mô tả ở mục "Chọn chế độ" và "Chế độ một phiên" của `.claude/skills/orchestrate/SKILL.md`.
+  1. Phiên chính tự làm thiết kế, backend, frontend, kiểm tra và nghiệm thu, không gọi subagent. Backend làm trước, sinh kiểu API rồi mới làm frontend.
+  2. Thay kiểm tra độc lập bằng: ma trận kiểm thử viết từ đặc tả trong file thiết kế đợt, được người dùng xác nhận trước khi code; mỗi kết luận có bằng chứng chạy máy; hai lượt tự kiểm QA và Security tách khỏi lúc code, theo checklist của `qa-reviewer.md` và `security-reviewer.md`.
+  3. Chế độ theo đợt có agent vẫn dùng được khi người dùng nói "dùng agent"; bốn file agent giữ nguyên. Các đợt đổi chế độ qua lại được vì dùng chung file thiết kế, hợp đồng API và tài liệu trạng thái.
+- Hệ quả: tốn ít token hơn, không có bản giao việc; chậm hơn vì không chạy song song; kiểm tra không còn độc lập thật, người dùng nên tự xem diff trước khi merge. Đợt lớn chia lượt, mỗi lượt một phiên để ngữ cảnh không quá dài.
