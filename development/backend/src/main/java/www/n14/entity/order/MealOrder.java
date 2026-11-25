@@ -22,13 +22,15 @@ import java.util.List;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+import java.util.Map;
+import www.n14.entity.account.UserAccount;
 import www.n14.entity.contract.Contract;
 import www.n14.entity.contract.DeliveryAddress;
 import www.n14.entity.menu.ShiftDay;
 
 /**
  * Đơn hàng của một ngày của ca (UC-34): mã &lt;số hợp đồng&gt;-&lt;yyyyMMdd&gt;-&lt;nn&gt; (BR-34.9, Q-92), bản sao giao hàng lúc
- * chốt (BR-34.6). Các cột giao nhận của UC-37, UC-38 có trong V18, ánh xạ ở lượt 7c.
+ * chốt (BR-34.6). Giao nhận theo UC-37, UC-38: service kiểm trạng thái và số liệu, entity chỉ ghi.
  */
 @Entity
 @Table(name = "meal_order")
@@ -56,6 +58,20 @@ public class MealOrder {
     private String deliveryInstruction;
     private Instant expectedDeliveryAt;
     private BigDecimal totalAmount;
+    private Instant dispatchedAt;
+    private Instant deliveredAt;
+    private Boolean deliveredTimeByCompany;
+    private Instant completedAt;
+    private String deliveryNote;
+    private String receiptNote;
+
+    @Enumerated(EnumType.STRING)
+    @jakarta.persistence.Column(name = "completed_by_type")
+    private OrderCompletedBy completedBy;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "confirmed_by_id")
+    private UserAccount confirmedBy;
 
     @Version
     private long version;
@@ -88,6 +104,50 @@ public class MealOrder {
         this.receiverPhone = d == null ? null : d.getReceiverPhone();
         this.deliveryInstruction = d == null ? null : d.getNote();
         this.expectedDeliveryAt = day.getDeliveryAt();
+    }
+
+    /** Dòng suất (theo gói và phần) mang đơn giá, số giao, số nhận. */
+    public List<OrderLine> portionLines() {
+        return lines.stream().filter(l -> l.getLineType() == OrderLineType.PORTION).toList();
+    }
+
+    public int totalPortions() {
+        return portionLines().stream().mapToInt(OrderLine::getOrderedQty).sum();
+    }
+
+    /** UC-37 bước 4. */
+    public void dispatch(Instant now) {
+        this.status = OrderStatus.DELIVERING;
+        this.dispatchedAt = now;
+    }
+
+    /** UC-37 bước 6: số giao theo id dòng suất, đủ mọi dòng. */
+    public void deliver(Map<Long, Integer> delivered, String note, Instant now, boolean byCompany) {
+        portionLines().forEach(l -> l.setDeliveredQty(delivered.get(l.getId())));
+        this.deliveryNote = note;
+        this.deliveredAt = now;
+        this.deliveredTimeByCompany = byCompany;
+        this.status = OrderStatus.DELIVERED;
+    }
+
+    /** UC-37 luồng 3a, UC-38 bước 4, 5: số nhận theo id dòng suất; giá trị đơn bằng số nhận nhân đơn giá (BR-38.4). */
+    public void complete(OrderCompletedBy by, UserAccount confirmedBy, Map<Long, Integer> accepted, String note,
+            Instant now) {
+        BigDecimal total = BigDecimal.ZERO;
+        for (OrderLine l : portionLines()) {
+            l.setAcceptedQty(accepted.get(l.getId()));
+            total = total.add(l.getUnitPrice().multiply(BigDecimal.valueOf(l.getAcceptedQty())));
+        }
+        this.totalAmount = total;
+        this.completedBy = by;
+        this.confirmedBy = confirmedBy;
+        this.receiptNote = note;
+        this.completedAt = now;
+        this.status = OrderStatus.COMPLETED;
+    }
+
+    public int acceptedPortions() {
+        return portionLines().stream().mapToInt(l -> l.getAcceptedQty() == null ? 0 : l.getAcceptedQty()).sum();
     }
 
     public OrderLine addLine(OrderLineType type, String packageCode, String packageName, String portionName,

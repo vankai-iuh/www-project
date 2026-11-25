@@ -21,6 +21,9 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.DisplayName;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.transaction.support.TransactionTemplate;
+import www.n14.service.account.EmployeeService;
 
 /** Đợt 7 lượt 7b: UC-32 Đặt món (ma trận mục 9.2, T7-13, T7-70, T7-71). */
 class BookingTests extends OrderFixture {
@@ -297,6 +300,36 @@ class BookingTests extends OrderFixture {
     void adminBooks() throws Exception {
         openFor(monday);
         book(company, monday, dishM01).andExpect(status().isCreated());
+    }
+
+    @Test
+    @DisplayName("Backlog 7b số 1: vô hiệu hóa nhân viên đúng lúc đang đặt: lượt đặt chờ khóa rồi bị từ chối, không còn PLACED")
+    void disableDuringBooking(@Autowired EmployeeService employees, @Autowired TransactionTemplate tx) throws Exception {
+        openFor(monday);
+        long admin = jdbc.queryForObject("select id from user_account where email = 'lan@anphat.vn'", Long.class);
+        long emp = jdbc.queryForObject("select employee_id from user_account where id = ?", Long.class, employeeAccount);
+        ExecutorService pool = Executors.newSingleThreadExecutor();
+        CountDownLatch started = new CountDownLatch(1);
+        try {
+            Future<Integer> late = tx.execute(s -> {
+                employees.disable(companyId, admin, emp);    // giữ khóa dòng nhân viên tới khi giao dịch kết thúc
+                Future<Integer> f = pool.submit(() -> {
+                    started.countDown();
+                    return book(employee, monday, dishM03).andReturn().getResponse().getStatus();
+                });
+                try {
+                    started.await();
+                    Thread.sleep(300);
+                } catch (InterruptedException e) {
+                    Thread.currentThread().interrupt();
+                }
+                return f;
+            });
+            assertThat(late.get()).isEqualTo(401);
+        } finally {
+            pool.shutdown();
+        }
+        assertThat(jdbc.queryForObject("select count(*) from meal_registration where status = 'PLACED'", Integer.class)).isZero();
     }
 
     @Test

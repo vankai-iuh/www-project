@@ -55,4 +55,12 @@ public class OrderLine {
         this.unitPrice = unitPrice;
         this.orderedQty = orderedQty;
     }
+
+    void setDeliveredQty(Integer deliveredQty) {
+        this.deliveredQty = deliveredQty;
+    }
+
+    void setAcceptedQty(Integer acceptedQty) {
+        this.acceptedQty = acceptedQty;
+    }
 }

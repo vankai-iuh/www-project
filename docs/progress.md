@@ -3,6 +3,17 @@
 > Mỗi lần thay đổi tài liệu hoặc code thì thêm **một mục ở đầu file**. File này là "ảnh chụp" tiến độ theo thời gian; trạng thái hiện tại xem `docs/STATUS.md`.
 > Mẫu: `## YYYY-MM-DD HH:MM — <người> — <tóm tắt>` · Nội dung · Mã liên quan · File · Tiến độ.
 
+## 2026-11-25, Mai Văn Khai và Claude: đợt 7 lượt 7c, UC-37 giao hàng và UC-38 xác nhận nhận hàng (`/orchestrate`, chế độ một phiên)
+
+- Theo thiết kế đã xác nhận `design/ui/dot-7-dat-mon-giao-nhan.md` mục 5, 6, 10.3, 10.4; ghi chú lượt 7c ở mục 11.3.
+- Backend: `DeliveryService` (xuất giao, đã giao có số giao và lý do, đánh dấu hoàn thành sau 2 giờ, xác nhận nhận hàng kể cả đơn `DELIVERING`, giá trị đơn theo số nhận, BR-37.1 đến BR-37.9, BR-38.1 đến BR-38.4, Q-81), `SupplierOrderController`, `CompanyOrderController`, tác vụ `ScheduledJobs.remindOverdueOrders` (BR-37.9); `MealOrder` ánh xạ các cột giao nhận, `OrderCompletedBy`. Mọi thao tác khóa dòng đơn.
+- Sửa lỗi của lượt 7b do E2E tìm ra: V19 bỏ chỉ mục duy nhất toàn hệ thống trên mã đơn, vì số hợp đồng chỉ duy nhất trong một nhà cung cấp (V14) nên hai nhà cung cấp cùng số hợp đồng làm tác vụ chốt đơn lỗi mãi; thêm test trong `OrderCloseTests` (BR-34.9, Q-92).
+- Sửa ba mục backlog của 7b: hủy lượt đặt khi vô hiệu hóa nhân viên khóa dòng nhân viên và `BookingService` kiểm lại tài khoản sau khi khóa (BR-04.7); `dishIds` tối đa 50; thẻ ngày dùng nút `aria-pressed`.
+- Frontend: trang `/supplier/orders`, `/supplier/orders/:id` (phiếu giao nhận ưu tiên điện thoại), `/company/orders`, `/company/orders/:id` (xác nhận nhận hàng); `features/order/api/orders.ts`, `order-rules.ts`, `order-list.tsx`, `order-detail.tsx`, `app/routes/orders-page.tsx`; `formatTime`; kiểu sinh lại bằng `gen:api`. E2E `delivery.spec.ts`, `responsive.spec.ts` thêm hai trang danh sách; `publishedWeek` chuyển vào `menu-helpers.ts`; `db.ts` thêm `closeShiftNow`, `setBillingCycle`.
+- Tài liệu: `design/ui/dot-7-dat-mon-giao-nhan.md` (11.3), `design/api.md`, `analysis/use-cases.md`, `design/ui/sitemap-va-phan-quyen.md` (sửa đường dẫn phiếu giao nhận), `docs/backlog-loi-nho.md` (3 mục 7b đã sửa, 3 mục mới của 7c), `docs/STATUS.md`.
+- Kiểm tra: backend 281/281 (thêm `DeliveryTests` 14 test, test V19, test backlog số 1); `tsc`, lint, Vitest 127/127, build đạt; Playwright toàn bộ 110 đạt, 2 bỏ qua có chủ đích; đã xem ảnh bốn trang mới ở 375 x 812 và 1280 x 800. Mọi mã ca T7-50 đến T7-62, T7-70 đến T7-73 có test. Tự kiểm QA: không còn lỗi Critical, Major (lỗi V19 đã sửa); 3 lỗi Minor ghi backlog. Tự kiểm Security: PASS. Kiểm tra không độc lập; chưa chạy `qa-reviewer`, `security-reviewer`.
+- Tiến độ Q-xx: 92/93 đã chốt (không đổi).
+
 ## 2026-11-25, Mai Văn Khai và Claude: đợt 7 lượt 7b, UC-32 đặt món và UC-34 chốt đơn (`/orchestrate`, chế độ một phiên)
 
 - Theo thiết kế đã xác nhận `design/ui/dot-7-dat-mon-giao-nhan.md` mục 3, 4, 10.1, 10.2; ghi chú lượt 7b ở mục 11.2.

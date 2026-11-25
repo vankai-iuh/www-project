@@ -99,8 +99,8 @@ Trong các UC giai đoạn 1, một số phần phụ cũng chuyển giai đoạ
 | UC-34 | Chốt đơn | Hệ thống | order | M | Must | 1 | Đã chốt | Chưa làm | Bản tham khảo: tác vụ chốt đơn xong, có test tích hợp, tự kiểm theo chế độ một phiên (đợt 7b, 25/11/2026); hướng dẫn tự code chưa viết |
 | UC-35 | Xem phiếu tổng hợp sản xuất và dự trù nguyên liệu | NCC | order | S | — | 2 | — | — | — |
 | UC-36 | Lập đơn bổ sung suất ăn (NCC chấp nhận / từ chối) | Doanh nghiệp, NCC | order | M | — | 2 | — | — | — |
-| UC-37 | Giao hàng | NCC | order | M | Must | 1 | Đã chốt | Chưa làm | Chưa làm |
-| UC-38 | Xác nhận nhận hàng | Doanh nghiệp | order | S | Must | 1 | Đã chốt | Chưa làm | Chưa làm |
+| UC-37 | Giao hàng | NCC | order | M | Must | 1 | Đã chốt | Chưa làm | Bản tham khảo: backend và giao diện xong, có E2E, tự kiểm QA và Security theo chế độ một phiên (đợt 7c, 25/11/2026); hướng dẫn tự code chưa viết |
+| UC-38 | Xác nhận nhận hàng | Doanh nghiệp | order | S | Must | 1 | Đã chốt | Chưa làm | Bản tham khảo: backend và giao diện xong, có E2E, tự kiểm QA và Security theo chế độ một phiên (đợt 7c, 25/11/2026); bảng kê chu kỳ Ngày làm ở đợt 8; hướng dẫn tự code chưa viết |
 | UC-39 | Khiếu nại đơn (doanh nghiệp đề nghị, NCC đồng ý / đề xuất lại) | Doanh nghiệp, NCC | order | M | — | 2 | — | — | — |
 | UC-40 | Danh sách phát suất và nhận suất (quầy quét QR / tra cứu và tick; NCC xem để dán nhãn) | Doanh nghiệp, Nhân viên, NCC | order | M | — | 2 | — | — | — |
 

@@ -1,5 +1,5 @@
-import { expect, test, type APIRequestContext, type Page } from "@playwright/test";
-import { bearer, confirmedContract } from "./menu-helpers.ts";
+import { expect, test, type Page } from "@playwright/test";
+import { bearer, confirmedContract, publishedWeek } from "./menu-helpers.ts";
 import { loginAs, PASSWORD, registerAndActivateCompany } from "./partner-helpers.ts";
 
 // UC-32 theo design/ui/dot-7-dat-mon-giao-nhan.md mục 9.2 (lượt 7b). Hợp đồng bắt đầu hôm nay, ca mở từ 00:00 ngày hôm trước
@@ -18,27 +18,6 @@ async function ok(res: Promise<{ ok(): boolean; text(): Promise<string>; json():
   return r.json() as Promise<any>; // eslint-disable-line @typescript-eslint/no-explicit-any
 }
 
-/** Ca của mọi ngày trong tuần chứa ngày mai, đã điền món, đã công bố. */
-async function publishedWeek(request: APIRequestContext, sup: { Authorization: string }, contractId: number, tomorrow: string) {
-  const setup = await ok(request.get(`/api/supplier/contracts/${contractId}/setup`, { headers: sup }));
-  const mealType = setup.mealTypeOptions[0] as { id: number; name: string };
-  const { shift } = await ok(request.post(`/api/supplier/contracts/${contractId}/shifts`, {
-    headers: sup, data: { mealTypeId: mealType.id, openDayOffset: -1, openTime: "00:00", closeDayOffset: 0, closeTime: "23:00", deliveryTime: "23:30" },
-  }));
-  // Ngày đã tới giờ mở thì ô không sửa được (BR-29.6), nên món đi vào ô qua món mặc định lúc khởi tạo.
-  const dish = ((await ok(request.get("/api/menu/dishes", { headers: sup }))) as { id: number }[])[0];
-  const item = ((await ok(request.get("/api/menu/structure-items", { headers: sup }))) as { id: number; displayName: string }[])
-    .find((i) => i.displayName === "Món mặn G00001")!;
-  await ok(request.post(`/api/supplier/shifts/${shift.id}/serving-menus`, {
-    headers: sup, data: { packageCode: "G00001", name: "Suất thường", weekdays: ["MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"],
-      defaults: [{ structureItemId: item.id, dishId: dish.id }] },
-  }));
-  const monday = plus(tomorrow, -((new Date(`${tomorrow}T00:00:00Z`).getUTCDay() + 6) % 7));
-  const { weeklyMenu } = await ok(request.post(`/api/supplier/contracts/${contractId}/weekly-menus`, { headers: sup, data: { weekStart: monday } }));
-  await ok(request.post(`/api/supplier/weekly-menus/${weeklyMenu.id}/publish`, { headers: sup }));
-  return mealType.name;
-}
-
 test("T7-20 T7-23 T7-29 T7-30 T7-26 xem thực đơn, đặt, đổi, hủy, đặt trùng loại bữa", async ({ page, request }) => {
   test.setTimeout(300_000);
   const today = new Date().toLocaleDateString("sv-SE", { timeZone: ZONE });
@@ -52,7 +31,7 @@ test("T7-20 T7-23 T7-29 T7-30 T7-26 xem thực đơn, đặt, đổi, hủy, đ�
   await loginAs(page, companyEmail, PASSWORD, /\/company$/);
   await page.goto("/employee/menu");
   await expect(page.getByRole("heading", { name: "Thực đơn", exact: true })).toBeVisible();
-  await page.getByRole("tab", { name: new RegExp(ddmmyyyy(tomorrow).slice(0, 5)) }).click();
+  await page.getByRole("button", { name: new RegExp(ddmmyyyy(tomorrow).slice(0, 5)) }).click();
   const card = page.getByRole("region", { name: `Ca ${meal} ${displayName}` });
 
   await test.step("T7-20 ca đang mở, giao tại, không có giá", async () => {

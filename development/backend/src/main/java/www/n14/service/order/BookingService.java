@@ -30,6 +30,7 @@ import www.n14.dto.order.EmployeeMenu.MenuGroup;
 import www.n14.dto.order.EmployeeMenu.MenuPackage;
 import www.n14.dto.order.EmployeeMenu.MenuPortion;
 import www.n14.dto.order.EmployeeMenu.MenuShift;
+import www.n14.entity.account.AccountStatus;
 import www.n14.entity.account.CompanyUserAccount;
 import www.n14.entity.account.Employee;
 import www.n14.entity.contract.Contract;
@@ -72,6 +73,7 @@ public class BookingService {
     static final String DUPLICATE = "Bạn đã có suất bữa %s ngày %s của %s.";                               // 6.2
     static final String CHOICE = "Vui lòng chọn ít nhất 1 và tối đa %d món ở nhóm %s của %s.";              // 6.3
     static final String INVALID = "Gói hoặc phần đã chọn không còn trong thực đơn của ca.";                 // đề xuất
+    static final String DISABLED = "Tài khoản đã bị vô hiệu hóa. Vui lòng liên hệ quản trị của tổ chức.";      // như UC-03
     static final String SHIFT_NOT_FOUND = "Không tìm thấy ca đặt món.";
     static final String BOOKING_NOT_FOUND = "Không tìm thấy lượt đặt món.";
     static final String PLACED = "Đã đặt %s, %s, %s cho bữa %s %s.";                                        // bước 7
@@ -334,8 +336,13 @@ public class BookingService {
         return ((CompanyUserAccount) accounts.findById(accountId).orElseThrow()).getEmployee();
     }
 
+    /** Khóa dòng nhân viên rồi kiểm lại tài khoản: Admin vừa vô hiệu hóa trong lúc yêu cầu chờ khóa thì từ chối (BR-04.7). */
     private Employee lockEmployee(long accountId) {
-        return employees.findForUpdate(employee(accountId).getId()).orElseThrow();
+        Employee e = employees.findForUpdate(employee(accountId).getId()).orElseThrow();
+        if (accounts.statusOf(accountId) != AccountStatus.ACTIVE) {
+            throw new BusinessException(HttpStatus.UNAUTHORIZED, DISABLED);
+        }
+        return e;
     }
 
     private static MenuPackage view(DayMenu m) {

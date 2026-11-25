@@ -43,7 +43,7 @@ export function EmployeeMenuView() {
 
       {days.length > 0 && day && (
         <>
-          <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1" role="tablist" aria-label="Ngày">
+          <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1" role="group" aria-label="Ngày">
             {days.map((d) => <DayChip key={d.date} day={d} selected={d.date === day.date} onClick={() => setPicked(d.date)} />)}
           </div>
           <div className="space-y-3">
@@ -63,7 +63,7 @@ export function EmployeeMenuView() {
 function DayChip({ day, selected, onClick }: { day: MenuDay; selected: boolean; onClick: () => void }) {
   const openCount = day.shifts.filter((s) => s.state === "OPEN").length;
   return (
-    <button type="button" role="tab" aria-selected={selected} onClick={onClick}
+    <button type="button" aria-pressed={selected} onClick={onClick}
       className={cn("min-w-[7.5rem] shrink-0 rounded-xl border px-3 py-2 text-left",
         selected ? "border-primary bg-primary text-primary-foreground" : "border-input bg-card hover:bg-muted")}>
       <span className="block text-[0.9375rem] font-semibold">{day.weekday}</span>
