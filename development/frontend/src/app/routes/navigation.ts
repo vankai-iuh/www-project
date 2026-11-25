@@ -26,7 +26,7 @@ export const NAVIGATION: Record<Role, NavItem[]> = {
   SUPPLIER_ADMIN: [
     { to: "/supplier", label: "Tổng quan", icon: HouseIcon, end: true },
     { to: "/supplier/orders", label: "Đơn hàng", icon: PackageIcon },
-    { to: "/supplier/weekly-menus", label: "Thực đơn tuần", icon: CalendarBlankIcon },
+    { to: "/supplier/weekly-menus", label: "Thực đơn tuần", icon: CalendarBlankIcon, also: ["/supplier/shifts", "/supplier/serving-menus"] },
     { to: "/supplier/customers", label: "Khách hàng", icon: BuildingsIcon, also: "/supplier/invitations" },
     { to: "/supplier/contracts", label: "Hợp đồng và bảng giá", tabLabel: "Hợp đồng", icon: FileTextIcon, also: "/supplier/price-lists" },
     { to: "/supplier/dishes", label: "Món và gói suất", tabLabel: "Món", icon: CookingPotIcon, also: ["/supplier/packages", "/supplier/template-prices"] },

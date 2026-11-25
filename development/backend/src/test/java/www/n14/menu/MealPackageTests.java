@@ -292,14 +292,17 @@ class MealPackageTests extends IntegrationTest {
                 + "contract_template_id, kitchen_id, created_at) values ('HD-01', 'ACTIVE', ?, ?, ?, now()) returning id",
                 Long.class, partnership, template, kitchen);
         long lunch = jdbc.queryForObject("insert into meal_type (name) values ('Trưa') returning id", Long.class);
-        long shift = jdbc.queryForObject("insert into meal_shift (contract_id, meal_type_id) values (?, ?) returning id",
+        long shift = jdbc.queryForObject("insert into meal_shift (contract_id, meal_type_id, open_day_offset, open_time, "
+                + "close_day_offset, close_time, delivery_time) values (?, ?, -1, '14:00', 0, '09:00', '11:15') returning id",
                 Long.class, contract, lunch);
-        long menu = jdbc.queryForObject("insert into weekly_menu (status, contract_id) values ('DRAFT', ?) returning id",
-                Long.class, contract);
-        long day = jdbc.queryForObject("insert into shift_day (service_date, weekly_menu_id, meal_shift_id) values "
-                + "(current_date, ?, ?) returning id", Long.class, menu, shift);
-        jdbc.update("insert into menu_cell (package_code, hidden, shift_day_id, dish_structure_item_id) values "
-                + "('G01', false, ?, ?)", day, savory2);
+        long menu = jdbc.queryForObject("insert into weekly_menu (week_start_date, status, contract_id, created_at) "
+                + "values (current_date, 'DRAFT', ?, now()) returning id", Long.class, contract);
+        long day = jdbc.queryForObject("insert into shift_day (service_date, weekly_menu_id, meal_shift_id, open_at, close_at, "
+                + "delivery_at) values (current_date, ?, ?, now(), now(), now()) returning id", Long.class, menu, shift);
+        long servingMenu = jdbc.queryForObject("insert into serving_menu (name, package_code, applicable_weekdays, "
+                + "meal_shift_id) values ('Suất thường', 'G01', 'MON', ?) returning id", Long.class, shift);
+        jdbc.update("insert into menu_cell (package_code, hidden, shift_day_id, serving_menu_id, dish_structure_item_id) "
+                + "values ('G01', false, ?, ?, ?)", day, servingMenu, savory2);
         as(supplier, delete(ITEMS + "/{id}", savory2)).andExpect(status().isConflict())
                 .andExpect(jsonPath("$.detail").value(ITEM_IN_USE));
     }

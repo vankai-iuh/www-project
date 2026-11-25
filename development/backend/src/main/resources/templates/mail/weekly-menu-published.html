@@ -1,0 +1,9 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="vi">
+<body style="font-family: Arial, sans-serif; line-height: 1.5;">
+<p>Xin chào <span th:text="${fullName}">Nguyễn Thị Lan</span>,</p>
+<p>Nhà cung cấp <strong th:text="${supplierName}">Phúc Lộc</strong> đã công bố thực đơn
+<span th:text="${weekLabel}">Tuần 44/2026 (26/10/2026 đến 01/11/2026)</span>. Bạn có thể xem thực đơn và đặt món khi ca mở.</p>
+<p><a th:href="${link}" th:text="${link}">xem thực đơn</a></p>
+</body>
+</html>

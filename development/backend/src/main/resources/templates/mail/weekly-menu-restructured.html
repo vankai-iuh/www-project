@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="vi">
+<body style="font-family: Arial, sans-serif; line-height: 1.5;">
+<p>Xin chào <span th:text="${fullName}">Trần Văn Tâm</span>,</p>
+<p>Doanh nghiệp <strong th:text="${companyName}">Công ty An Phát</strong> đã xác nhận bảng giá phiên bản
+<span th:text="${versionNo}">2</span> có đổi cơ cấu suất. Thực đơn tuần đã được cập nhật theo cơ cấu mới và còn
+<span th:text="${emptyCells}">3</span> ô cần điền món ở:</p>
+<ul><li th:each="w : ${weeks}" th:text="${w}">Tuần 45/2026 (02/11/2026 đến 08/11/2026)</li></ul>
+<p><a th:href="${link}" th:text="${link}">mở thực đơn tuần</a></p>
+</body>
+</html>

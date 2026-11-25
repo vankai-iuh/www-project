@@ -10,6 +10,8 @@ import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
+import java.util.stream.Collectors;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
@@ -40,8 +42,11 @@ import www.n14.repository.contract.PriceListPackageRepository;
 import www.n14.repository.contract.PriceListVersionRepository;
 import www.n14.repository.contract.TemplatePriceItemRepository;
 import www.n14.repository.menu.MealPackageRepository;
+import www.n14.repository.menu.ServingMenuRepository;
+import www.n14.repository.menu.ShiftDayRepository;
 import www.n14.repository.supplier.PartnershipRepository;
 import www.n14.service.menu.MealPackageService;
+import www.n14.service.menu.WeeklyMenuService;
 import www.n14.service.notification.EmailService;
 
 /**
@@ -85,6 +90,8 @@ public class PriceListService {
     static final int MAX_REASON = 1000;
     static final DateTimeFormatter DATE = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 
+    static final String RESTRUCTURED_EVENT = "WEEKLY_MENU_RESTRUCTURED";
+    static final String RESTRUCTURED_SUBJECT = "Bảng giá phiên bản %d đổi cơ cấu: %d ô thực đơn tuần cần điền";
     static final String SENT_EVENT = "PRICE_LIST_SENT";
     static final String WITHDRAWN_EVENT = "PRICE_LIST_WITHDRAWN";
     static final String CONFIRMED_EVENT = "PRICE_LIST_CONFIRMED";
@@ -107,6 +114,9 @@ public class PriceListService {
     private final PartnershipRepository partnerships;
     private final UserAccountRepository accounts;
     private final MealPackageService packageService;
+    private final ServingMenuRepository servingMenus;
+    private final ShiftDayRepository shiftDays;
+    private final WeeklyMenuService weeklyMenus;
     private final EmailService email;
     private final Clock clock;
 
@@ -328,10 +338,11 @@ public class PriceListService {
     @Transactional
     public PriceListResult confirm(long companyId, long accountId, long id) {
         PriceListVersion v = pendingForCompany(companyId, id);
-        LocalDate effective = afterOpenShifts(v, PriceListRules.effectiveDate(v.getProposedEffectiveDate(),
-                LocalDate.now(clock)));
         PriceListDiff diff = diff(v, versions.findByPartnershipId(v.getPartnership().getId()));
         boolean structureChanged = diff == null || diff.structureChanged();
+        LocalDate proposed = PriceListRules.effectiveDate(v.getProposedEffectiveDate(), LocalDate.now(clock));
+        // BR-17.3: chỉ phiên bản đổi cơ cấu bị lùi ngày; phiên bản chỉ đổi giá thì không (Q-53).
+        LocalDate effective = structureChanged ? afterOpenShifts(v, proposed) : proposed;
         Instant now = clock.instant();
         v.confirm(effective, structureChanged, accounts.getReferenceById(accountId), now);
         if (structureChanged) {
@@ -388,27 +399,28 @@ public class PriceListService {
 
     // ---- quy tắc chờ module thực đơn ----
 
-    /**
-     * BR-16.13, câu 5b.2: gói bị bỏ đang gắn với thực đơn phục vụ.
-     * shortcut: chưa có thực đơn phục vụ (UC-27) nên luôn rỗng; nối ở UC-27 (thiết kế đợt 5 mục 8, đề xuất 7).
-     */
+    /** BR-16.13, câu 5b.2: thực đơn phục vụ chưa xóa của hợp đồng đang thiết lập được mà gói không còn trong phiên bản. */
     List<Dropped> droppedPackages(PriceListVersion v, List<MealPackage> copies) {
-        return List.of();
+        Set<String> codes = copies.stream().map(MealPackage::getCode).collect(Collectors.toSet());
+        return servingMenus.findActiveForPartnership(v.getPartnership().getId(), ContractRules.CONFIRMED_UNFINISHED).stream()
+                .filter(m -> !codes.contains(m.getPackageCode()))
+                .map(m -> new Dropped(m.getPackageCode(), m.getName())).distinct().toList();
     }
 
-    /**
-     * BR-17.3: phiên bản đổi cơ cấu lùi ngày hiệu lực qua các ngày đã có ca mở đặt món.
-     * shortcut: chưa có ca (UC-26) nên trả nguyên ngày; nối ở UC-26 (thiết kế đợt 5 mục 8, đề xuất 7).
-     */
+    /** BR-17.3: có ca đã mở đặt món từ ngày hiệu lực trở đi thì ngày hiệu lực lùi sang ngày sau ngày mở muộn nhất. */
     LocalDate afterOpenShifts(PriceListVersion v, LocalDate effectiveDate) {
-        return effectiveDate;
+        LocalDate last = shiftDays.lastOpenedDate(v.getPartnership().getId(), effectiveDate, clock.instant());
+        return last == null ? effectiveDate : last.plusDays(1);
     }
 
-    /**
-     * BR-17.5: cập nhật cơ cấu thực đơn tuần đã khởi tạo từ ngày hiệu lực.
-     * shortcut: chưa có thực đơn tuần (UC-29) nên để trống; nối ở UC-29 (thiết kế đợt 5 mục 8, đề xuất 7).
-     */
+    /** BR-17.5, BR-29.8: cập nhật cơ cấu thực đơn tuần từ ngày hiệu lực; còn ô mới cần điền thì báo nhà cung cấp. */
     void updateWeeklyMenus(PriceListVersion v) {
+        WeeklyMenuService.Restructured r = weeklyMenus.restructure(v.getPartnership().getId(), v.getEffectiveDate());
+        if (r.emptyCells() > 0) {
+            notifySupplier(v, RESTRUCTURED_EVENT, "weekly-menu-restructured",
+                    Map.of("emptyCells", r.emptyCells(), "weeks", r.weeks(), "link", email.page("/supplier/weekly-menus")),
+                    RESTRUCTURED_SUBJECT.formatted(v.getVersionNo(), r.emptyCells()));
+        }
     }
 
     // ---- dùng chung ----
@@ -514,15 +526,20 @@ public class PriceListService {
 
     private void notifySupplier(PriceListVersion v, String event, String subjectMiddle, String template,
             Map<String, Object> extra) {
-        String companyName = v.getPartnership().getCompany().getLegalName();
+        notifySupplier(v, event, template, extra,
+                v.getPartnership().getCompany().getLegalName() + subjectMiddle + v.getVersionNo());
+    }
+
+    /** extra có "link" thì giữ link đó, không thì link tới trang phiên bản bảng giá. */
+    private void notifySupplier(PriceListVersion v, String event, String template, Map<String, Object> extra,
+            String subject) {
         Map<String, Object> variables = new HashMap<>(extra);
-        variables.put("companyName", companyName);
+        variables.put("companyName", v.getPartnership().getCompany().getLegalName());
         variables.put("versionNo", v.getVersionNo());
-        variables.put("link", email.page("/supplier/price-lists/" + v.getId()));
+        variables.putIfAbsent("link", email.page("/supplier/price-lists/" + v.getId()));
         for (UserAccount to : accounts.findSupplierAccounts(v.getPartnership().getSupplier().getId())) {
             if (to.getStatus() == AccountStatus.ACTIVE) {
-                email.enqueue(event, to, companyName + subjectMiddle + v.getVersionNo(), template, variables,
-                        dedupe(event, v, to));
+                email.enqueue(event, to, subject, template, variables, dedupe(event, v, to));
             }
         }
     }

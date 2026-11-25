@@ -18,6 +18,9 @@ import { MSG } from "../contract-schema";
 import { ContractBody, Info } from "./contract-body";
 import { ContractBadge } from "./status-badge";
 
+/** BR-19.4: khung thực đơn và thực đơn tuần thiết lập được từ khi doanh nghiệp xác nhận (đợt 6). */
+const SETUP_OPEN: string[] = ["CONFIRMED", "ACTIVE", "TERMINATING"];
+
 /**
  * Xem hợp đồng chỉ đọc. Nhà cung cấp (từ SENT): "Tải PDF đã gửi", "Thu hồi". Doanh nghiệp: "Tải PDF", bản scan, "Xác nhận hợp đồng",
  * "Từ chối", "Chuyển hiệu lực" (design/ui/dot-5-bang-gia-hop-dong.md mục 5.3, 6).
@@ -80,6 +83,12 @@ export function ContractView({ side, detail: d }: { side: Side; detail: Contract
         {d.hasSentPdf && <Button type="button" variant="outline" onClick={() => download("sent-pdf", `${d.contractNo}.pdf`)}>{supplier ? "Tải PDF đã gửi" : "Tải PDF"}</Button>}
         {d.hasScan && <Button type="button" variant="outline" onClick={() => download("scan", d.scanFileName ?? "ban-scan")}>Tải bản scan</Button>}
         {supplier && sent && <Button type="button" variant="outline" onClick={() => setDialog("withdraw")}>Thu hồi</Button>}
+        {supplier && SETUP_OPEN.includes(d.status) && (
+          <>
+            <Button asChild variant="outline"><Link to={`/supplier/contracts/${d.id}/setup`}>Khung thực đơn</Link></Button>
+            <Button asChild variant="outline"><Link to={`/supplier/weekly-menus?contractId=${d.id}`}>Thực đơn tuần</Link></Button>
+          </>
+        )}
         {!supplier && sent && (
           <>
             <Button type="button" variant="outline" onClick={() => setDialog("reject")}>Từ chối</Button>
