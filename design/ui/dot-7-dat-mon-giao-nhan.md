@@ -307,3 +307,15 @@ Cập nhật `design/tools/domain_model.py`, `design/database/schema.sql`, ảnh
 - Email báo lấp ô ghi cả dòng "lấy món mặc định" ngoài dòng "thiếu n món", để nhà cung cấp biết ô nào được điền tự động.
 - Giao diện không đổi: hai nút dự phòng đã chỉ hiện khi tới ngày mà trạng thái vẫn `CONFIRMED`.
 - T7-13 (số lượng chọn trong ngày) kiểm qua API thực đơn của nhân viên ở lượt 7b.
+
+### 11.2. Lượt 7b (25/11/2026)
+
+- V18 `V18__meal_registration_and_order.sql` theo mục 10.1; thêm ba cột bản sao giao hàng của đơn `receiver_name`, `receiver_phone`, `delivery_instruction` (mục 10.4 `OrderDetail` cần, mục 10.1 chưa ghi). Cột của lượt 7c có sẵn trong V18, entity `MealOrder` mới ánh xạ phần dùng ở 7b.
+- Module `order`: `BookingService` (UC-32), `OrderCloseService` (UC-34), `EmployeeMenuController` `/api/employee/**`; `SecurityConfig` thêm nhóm `/api/employee/**` cho vai trò `EMPLOYEE`. Tác vụ chốt là `ScheduledJobs.closeShifts`, quét mỗi phút như mục 8 đề xuất 3.
+- Khóa khi đặt, đổi, hủy: khóa dòng `employee` rồi dòng `shift_day`, đọc giờ server sau khi có khóa. Khóa dòng nhân viên để hai yêu cầu ở hai nhà cung cấp khác nhau (khác dòng `shift_day`) vẫn chạy lần lượt, nên luôn trả câu 6.2 có tên nhà cung cấp; chỉ mục `ux_meal_registration_one_per_meal` là chốt chặn cuối.
+- Tình trạng ca: "Chưa mở" khi `opened = false` và chưa tới giờ đóng (mục 3.2 ghi "trước `open_at`"), để trong khoảng tác vụ mở ca chưa chạy tới (tối đa một phút) ca không hiện "Đã đóng".
+- Số lượng chọn trong ngày như mục 2.3; hai dòng cùng một món trong nhóm được gộp thành một món. Gói, phần không có trong thực đơn của ca hoặc phần không chọn được: 400 "Gói hoặc phần đã chọn không còn trong thực đơn của ca." (đề xuất). Món không thuộc nhóm có lựa chọn nào: 400 câu 6.3 của nhóm có lựa chọn đầu tiên.
+- Lượt đặt lưu cả món đã chọn và món của nhóm đi kèm, nên dòng món của đơn đếm thẳng từ lượt đặt; dòng món sắp theo mã món. Đơn giá lấy từ bản chép gói mà lượt đặt trỏ tới (phiên bản áp dụng ngày phục vụ).
+- Câu 6.1 ghi giờ đóng dạng HH:mm. Email chốt ca dùng mẫu `menu-notice.html`, khóa chống trùng theo ngày của ca; `MenuScheduleService.notifyParties` chuyển thành public để dùng chung.
+- Giao diện: trang con trên điện thoại làm bằng hộp thoại gần trọn màn hình; ca chưa mở hoặc đã đóng mở được ở chế độ chỉ xem. Kịch bản E2E dùng hợp đồng bắt đầu hôm nay (tham số mới `terms` của `confirmedContract`) và ca mở từ 00:00 ngày hôm trước tới 23:00 ngày phục vụ; món vào ô qua món mặc định vì ngày đã tới giờ mở không sửa ô được (BR-29.6).
+- Ma trận: T7-13, T7-20 đến T7-34, T7-40 đến T7-47, T7-70, T7-71 ở `BookingTests`, `OrderCloseTests`; T7-28, T7-35 ở `booking-rules.test.ts`; E2E `employee-menu.spec.ts` (T7-20, T7-21, T7-23, T7-26, T7-29, T7-30, kiểm không tràn ngang ở hai cỡ màn hình); `responsive.spec.ts` thêm `/employee/menu`. T7-45 kiểm bằng cách giữ giao dịch chốt mở trong lúc yêu cầu đặt chờ khóa.

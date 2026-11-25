@@ -32,7 +32,7 @@ Công khai (Khách)
   /suppliers/:id                  Hồ sơ công khai nhà cung cấp (UC-12)
 
 Nhân viên (/employee), Admin doanh nghiệp cũng vào được
-  /employee/menu                  Thực đơn và đặt món (UC-32)            [giữ chỗ]
+  /employee/menu                  Thực đơn và đặt món (UC-32)            [đã làm]
 
 Admin doanh nghiệp (/company)
   /company                        Trang chủ: việc cần làm                [giữ chỗ]
@@ -163,7 +163,7 @@ Theo `docs/development-plan.md` (giai đoạn 1 đến 8) và chuỗi phụ thu�
 | 4 | Tìm nhà cung cấp (UC-12); mời hợp tác (UC-13); phản hồi lời mời (UC-14); nhân viên (UC-04) | Khách, Admin DN, NCC | Tạo quan hệ hợp tác; có nhân viên để đặt món ở đợt 7 | Xong (20/11/2026, `dot-4-hop-tac-nhan-vien.md`) |
 | 5 | Bảng giá (UC-16, UC-17); hợp đồng (UC-18, UC-19) | NCC, Admin DN | Có bảng giá và hợp đồng hiệu lực mới thiết lập được thực đơn | Xong (25/11/2026, `dot-5-bang-gia-hop-dong.md`) |
 | 6 | Ca ăn (UC-26); thực đơn phục vụ (UC-27); thực đơn tuần (UC-29) | NCC | Thực đơn tuần đã công bố mới mở được ca đặt món | Xong (25/11/2026, `dot-6-ca-an-thuc-don.md`) |
-| 7 | Đặt món (UC-32, ưu tiên điện thoại); đơn theo ngày, giao hàng (UC-37); nhận hàng (UC-38) | Nhân viên, NCC, Admin DN | Luồng dùng hằng ngày; kiểm hiệu năng NFR-04 | Chưa làm |
+| 7 | Đặt món (UC-32, ưu tiên điện thoại); đơn theo ngày, giao hàng (UC-37); nhận hàng (UC-38) | Nhân viên, NCC, Admin DN | Luồng dùng hằng ngày; kiểm hiệu năng NFR-04 (bỏ qua trong đợt 7 theo yêu cầu) | Đang làm: 7a, 7b xong (25/11/2026, `dot-7-dat-mon-giao-nhan.md`), còn 7c |
 | 8 | Bảng kê, phiếu thanh toán, phương thức thanh toán (UC-22) | Admin DN, NCC | Cần đơn đã hoàn thành ở đợt 7 | Backend tham khảo chưa có |
 | 9 | Tài khoản cá nhân và thông báo (UC-41); kết thúc hợp đồng, hợp tác (UC-21); khóa doanh nghiệp (UC-42) | Tất cả, Admin DN, NCC, Quản trị | Mức Should; làm khi các luồng Must đã chạy | Chưa làm |
 | 10 | Hoàn thiện trang chủ bốn vai trò: đủ ô "việc cần làm" từ các UC đã có | Tất cả | Gom dữ liệu thật của các đợt trước | Chưa làm |

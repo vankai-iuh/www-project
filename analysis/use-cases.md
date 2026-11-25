@@ -94,9 +94,9 @@ Trong các UC giai đoạn 1, một số phần phụ cũng chuyển giai đoạ
 
 | Mã | Tên use case | Actor chính | Module | Độ lớn | Ưu tiên (dev) | Giai đoạn | Đặc tả | Thiết kế | Code |
 |---|---|---|---|---|---|---|---|---|---|
-| UC-32 | Đặt món | Nhân viên | order | M | Must | 1 | Đã chốt | Chưa làm | Chưa làm |
+| UC-32 | Đặt món | Nhân viên | order | M | Must | 1 | Đã chốt | Chưa làm | Bản tham khảo: backend và giao diện xong, có E2E, tự kiểm QA và Security theo chế độ một phiên (đợt 7b, 25/11/2026); chưa kiểm hiệu năng NFR-04; hướng dẫn tự code chưa viết |
 | UC-33 | Đặt hộ nhân viên (màn hình / import Excel, tạo nhanh hồ sơ) | Doanh nghiệp (Admin) | order | M | — | 2 | — | — | — |
-| UC-34 | Chốt đơn | Hệ thống | order | M | Must | 1 | Đã chốt | Chưa làm | Chưa làm |
+| UC-34 | Chốt đơn | Hệ thống | order | M | Must | 1 | Đã chốt | Chưa làm | Bản tham khảo: tác vụ chốt đơn xong, có test tích hợp, tự kiểm theo chế độ một phiên (đợt 7b, 25/11/2026); hướng dẫn tự code chưa viết |
 | UC-35 | Xem phiếu tổng hợp sản xuất và dự trù nguyên liệu | NCC | order | S | — | 2 | — | — | — |
 | UC-36 | Lập đơn bổ sung suất ăn (NCC chấp nhận / từ chối) | Doanh nghiệp, NCC | order | M | — | 2 | — | — | — |
 | UC-37 | Giao hàng | NCC | order | M | Must | 1 | Đã chốt | Chưa làm | Chưa làm |

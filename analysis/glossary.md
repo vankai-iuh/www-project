@@ -54,7 +54,7 @@
 | Món mặc định | `DefaultDish` (Association Class của `ServingMenu` với `DishStructureItem`) | Món NCC chọn sẵn cho một cơ cấu món của thực đơn phục vụ, dùng khi khởi tạo thực đơn tuần (BR-27.5). |
 | Ngày và ca | `ShiftDay` | Một ca ăn trong một ngày phục vụ cụ thể của thực đơn tuần; giữ cờ đã mở ca, đã chốt đơn (NFR-06, NFR-07). |
 | Ô thực đơn tuần | `MenuCell` | Một dòng (cơ cấu món) của một gói trong một ngày và ca của thực đơn tuần, nhận một món (BR-29.2, BR-29.12). |
-| Dòng đơn | `OrderLine` | Một dòng của đơn hàng theo gói, phần, món, lưu bản sao tên và đơn giá tại thời điểm chốt cùng số suất đặt, giao, nhận (BR-34.6, BR-34.8). |
+| Dòng đơn | `OrderLine` | Một dòng của đơn hàng theo gói, phần, món, lưu bản sao tên và đơn giá tại thời điểm chốt cùng số suất đặt, giao, nhận (BR-34.6, BR-34.8). Hai loại dòng: dòng suất `PORTION` theo gói và phần, mang đơn giá, số giao, số nhận; dòng món `DISH` chỉ có số phần của từng món. Đơn hoàn thành ghi bên hoàn thành: doanh nghiệp xác nhận (`COMPANY`) hoặc nhà cung cấp hoàn thành khi quá hạn (`SUPPLIER`). |
 | Nhân viên NCC | `SupplierStaff` | Tài khoản của NCC với vai trò Quản lý / Bếp / Giao hàng **Giai đoạn 2** (ADR-006). |
 | Giờ giao thực tế | `Order.deliveredAt` | Lúc tài xế bấm Đã giao; dùng tính tỷ lệ đúng giờ và mốc 2 giờ để F đánh dấu hoàn thành |
 | Đơn hàng | `Order` (bảng `meal_order`) | Gom các lượt đặt món của một doanh nghiệp trong một ca/ngày **theo từng hợp đồng (NCC)** khi chốt; lưu cố định đơn giá. Loại: `REGULAR` / `SUPPLEMENTARY`. Mã đơn dạng <số hợp đồng>-<yyyyMMdd>-<số thứ tự trong ngày> (Q-92); dòng đơn lưu bản sao tên gói, phần, món (Q-81) |
