@@ -2,7 +2,7 @@
 
 > File này là "trí nhớ chung" của team. Giữ **ngắn** (≤ 80 dòng): chỉ trạng thái hiện tại.
 > Lịch sử chi tiết nằm trong `docs/handoff/` (mới nhất: `2026-11-25-mai-van-khai-dot-7c-giao-nhan.md`), quyết định nằm trong `docs/decisions/`.
-> Cập nhật lần cuối: 2026-11-25, bởi: Mai Văn Khai và Claude (handoff đợt 7 lượt 7c; PR #21 đã merge)
+> Cập nhật lần cuối: 2026-11-25, bởi: Mai Văn Khai và Claude (đợt 8 xong, Q-94; đang làm UC-41)
 
 ## Giai đoạn hiện tại
 
@@ -31,8 +31,7 @@
 | Báo cáo: Danh mục chữ viết tắt, Chương 1, 3.1, 3.2.1, 3.3.1 (sơ đồ), 3.3.2, 3.4 (26 sơ đồ Activity theo tác nhân) | Mai Văn Khai | `main` (PR #10, #12 đã merge) | Sinh bằng `build_uc_section.py`, `insert_uc_diagram.py`, `insert_activity_diagrams.py`. **Chờ nhóm review bản Word** |
 | Review quyết định điểm mù Q-76 đến Q-82, NFR-14 | Cả nhóm | `main` (PR #6) | Đã đưa vào `scenario.md`, `nfr.md`, `uc-specs.md` và báo cáo (15/11). **Chờ nhóm review** |
 | Duyệt sơ đồ Activity (26), Class và ERD | Mai Văn Khai | Activity: `main` (PR #12); Class, ERD: `khai/class-diagram-review` (PR #13, chờ duyệt) | Activity đã sửa thứ tự kiểm tra, guard true/false. Class: kế thừa tài khoản và tổ chức, tên quan hệ tiếng Anh, Association Class `DefaultDish`, bảng `portion_item`, Q-83, Q-84; giải thích ở `design/class/giai-thich-class-diagram.md`. **Mai Văn Khai review và duyệt ngày 19/11** |
-| Bản tham khảo `development/`: giai đoạn 0, đợt 1 đến 7 (23/26 UC: thêm UC-32, 34, 37, 38), refactor địa chỉ V11 | Mai Văn Khai và Claude | `main` (đợt 7 PR #21 đã merge) | |
-| UC-22 Đối soát bảng kê và ghi nhận thanh toán (`/orchestrate` đợt 8, chế độ một phiên) | Mai Văn Khai và Claude | `khai/dot-8-thanh-toan` | Thiết kế `design/ui/dot-8-bang-ke-thanh-toan.md` đã xác nhận 25/11 (theo Q-94); lượt 8a xong (backend 308/308, E2E đạt, tự kiểm QA, Security PASS); đang làm lượt 8b |
+| Bản tham khảo `development/`: giai đoạn 0, đợt 1 đến 8 (24/26 UC: thêm UC-22), refactor địa chỉ V11 | Mai Văn Khai và Claude | `khai/dot-8-thanh-toan` (đợt 8 đã commit, chưa push) | Đang làm đợt 9 phần UC-41 theo yêu cầu (làm trước, chờ Mai Văn Khai review 26/11) |
 
 ## Tiếp theo
 
@@ -55,6 +54,7 @@
 
 ## Đã xong
 
+- [x] Đợt 8 (25/11/2026, nhánh `khai/dot-8-thanh-toan`, chế độ một phiên): Q-94 bảng kê do nhà cung cấp lập ở Nháp rồi gửi, chu kỳ Ngày tự lập; lượt 8a phương thức thanh toán, lập và gửi bảng kê (V20); lượt 8b phiếu thanh toán kèm VietQR, chế độ demo, xác nhận và hủy lần thu, quá hạn, sổ đối soát (V21); backend 330/330, Vitest 130/130, Playwright 112 đạt; tự kiểm QA, Security PASS, chưa kiểm tra độc lập
 - [x] Đợt 7 lượt 7a (25/11/2026, `19dfee4`): loại bữa nạp sẵn V17, tác vụ chuyển trạng thái, mở ca, lấp ô trống, nhắc công bố; T7-01 đến T7-12. Lượt 7b (25/11/2026): UC-32 đặt món (`/employee/menu`), UC-34 chốt đơn (tác vụ mỗi phút, mã đơn Q-92), hủy lượt đặt khi vô hiệu hóa nhân viên; T7-13, T7-20 đến T7-47, T7-70, T7-71; backend 268/268, Vitest 117/117, Playwright 108 đạt. Lượt 7c (25/11/2026): UC-37 giao hàng (`/supplier/orders`), UC-38 xác nhận nhận hàng (`/company/orders`), nhắc đơn tồn 08:00; V19 sửa lỗi mã đơn trùng giữa nhà cung cấp; T7-50 đến T7-73; backend 281/281, Vitest 127/127, Playwright 110 đạt; `qa-reviewer` APPROVED, `security-reviewer` PASS; PR #21 đã merge
 - [x] Q-91 (25/11/2026, nhánh `review-identity-fields`): rà các trường định danh; mã món M00001, mã gói G00001 do hệ thống cấp theo dãy của từng nhà cung cấp, không sửa, không tái sử dụng; bỏ mã nhóm món. Sửa đặc tả, kịch bản, thiết kế, V16, backend, frontend, test
 - [x] `/orchestrate` đợt 6 (25/11/2026, chế độ một phiên lần đầu, `design/ui/dot-6-ca-an-thuc-don.md`, V15, nhánh `khai/dot-6-thuc-don`): UC-26, UC-27 (lượt 6a), UC-29 và nối BR-16.13, BR-17.3, BR-17.5 (lượt 6b); ma trận kiểm thử T6-01 đến T6-42 đủ; tự kiểm QA không còn lỗi nặng, Security không có lỗi cần sửa; backend 230/230, Vitest 112/112, build đạt, Playwright 104 đạt, 2 bỏ qua có chủ đích

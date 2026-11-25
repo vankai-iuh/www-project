@@ -334,3 +334,15 @@ Câu đề xuất: T8-04 "Nhà cung cấp đã có phương thức Tiền mặt.
 - Mô hình miền (`domain_model.py`, `schema.sql`, ERD) cập nhật một lần ở cuối lượt 8b cùng bảng `payment`.
 - Kiểm tra: backend 308/308; `tsc`, lint, Vitest 129/129, build đạt; Playwright `statements.spec.ts`, `delivery.spec.ts` (thêm T8-22), `responsive.spec.ts` đạt ở hai cỡ màn hình; đã xem ảnh bốn trang mới ở 375 x 812 và 1280 x 800.
 - Tự kiểm QA: không có lỗi Critical, Major; 5 mục Minor ghi backlog. Tự kiểm Security: PASS (mọi endpoint mới nằm trong `/api/supplier/**` hoặc `/api/company/**`, lọc theo `supplierId`, `companyId` của `CurrentUser`, bản ghi tổ chức khác 404, có test T8-70 đến T8-72; lập bảng kê khóa dòng hợp đồng, sửa và gửi khóa dòng bảng kê; tài khoản trùng chặn bằng chỉ mục duy nhất). Kiểm tra không độc lập.
+
+### 12.2. Lượt 8b (25/11/2026)
+
+- V21: cột mới của `payment` (phương thức thực tế, nguồn, người và thời điểm tạo, ghi nhận, hủy, `version`), chỉ mục duy nhất một phiếu `PENDING` mỗi bảng kê, chỉ mục bảng kê chưa thu đủ theo hạn. Cấu hình `app.payment.demo-mode` (mặc định `false`, bật trong `application-local.yaml`).
+- `VietQr` tạo chuỗi EMVCo (CRC16-CCITT tự viết, test đối chiếu với giá trị chuẩn 29B1); frontend vẽ bằng `qrcode.react` (mục 9 đề xuất 5).
+- Bảng kê có tổng 0đ (đơn chu kỳ Ngày nhận 0 suất) chuyển thẳng `PAID` khi gửi, để không bị nhắc nợ 0đ. Kịch bản `delivery.spec.ts` đổi bước cuối sang nhận đủ 1 suất để vẫn kiểm câu chờ thanh toán (T7-61, T8-22).
+- Phiếu đã ghi nhận do mô phỏng lưu người ghi nhận là Admin doanh nghiệp đã bấm nút.
+- Sổ đối soát: ngày đến mặc định là hôm nay (thiết kế ghi "tháng hiện tại"); hợp đồng chọn trong danh sách hợp đồng đã từng gửi của tổ chức.
+- `StatementFixture` gom dữ liệu dùng chung của `StatementTests`, `PaymentTests`; hợp đồng trong fixture có `sent_at` vì sổ đối soát phía doanh nghiệp chỉ đọc hợp đồng đã gửi.
+- Mô hình miền: `domain_model.py` thêm `Bank`, `PaymentSource`, `DRAFT`, các trường mới; sinh lại `schema.sql` và ảnh ERD (`gen_erd.py`).
+- Kiểm tra: backend 330/330; `tsc`, lint, Vitest 130/130, build đạt; Playwright toàn bộ 112 đạt, 2 bỏ qua có chủ đích; đã xem ảnh hộp thoại VietQR, bảng kê đã thu, sổ đối soát ở 375 x 812 và 1280 x 800.
+- Tự kiểm QA: không có lỗi Critical, Major; 4 mục Minor ghi backlog. Tự kiểm Security: PASS (endpoint mới trong `/api/supplier/**`, `/api/company/**`; phiếu lọc theo nhà cung cấp hoặc doanh nghiệp của bảng kê, tổ chức khác 404, có test T8-70 đến T8-72; mô phỏng chỉ khi bật chế độ demo; số tiền kiểm lớn hơn 0, nguyên, không vượt còn phải thu; tạo phiếu, ghi nhận, hủy khóa dòng bảng kê, phiếu có `@Version`, chỉ mục duy nhất phiếu chờ). Kiểm tra không độc lập.

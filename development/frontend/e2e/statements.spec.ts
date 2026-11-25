@@ -13,7 +13,7 @@ async function noOverflow(page: Page) {
   expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
 }
 
-test("T8-02 T8-12 T8-13 T8-14 T8-17 T8-24 T8-25 phương thức thanh toán, lập nháp, gửi, doanh nghiệp xem", async ({ page, request }, info) => {
+test("T8-02 T8-12 T8-13 T8-14 T8-17 T8-24 T8-25 T8-30 T8-38 T8-43 T8-45 T8-53 lập, gửi, thanh toán, xác nhận, hủy, mô phỏng, sổ đối soát", async ({ page, request }, info) => {
   // T8-73: ảnh các trang mới ở hai cỡ màn hình để người kiểm tra xem lại
   const shot = (name: string) => page.screenshot({ path: `test-results/shots/${info.project.name}-${name}.png`, fullPage: true });
   test.setTimeout(400_000);
@@ -101,5 +101,67 @@ test("T8-02 T8-12 T8-13 T8-14 T8-17 T8-24 T8-25 phương thức thanh toán, l�
     await expect(page.getByText("Tổng tiền")).toBeVisible();
     await noOverflow(page);
     await shot("company-statement");
+  });
+  let statementUrl = "";
+  await test.step("T8-30 doanh nghiệp tạo phiếu Chuyển khoản, hộp thoại có mã VietQR", async () => {
+    statementUrl = page.url();
+    await page.getByRole("button", { name: "Thanh toán", exact: true }).click();
+    await expect(page.getByText(/^Đã tạo phiếu thanh toán PM-\d{4}-\d{5}\.$/)).toBeVisible();
+    const dialog = page.getByRole("dialog");
+    await expect(dialog.getByRole("img", { name: "Mã VietQR" })).toBeVisible();
+    await expect(dialog.getByText(/^PM-\d{4}-\d{5} HD\d+$/)).toBeVisible();
+    await expect(dialog.getByText("0123456789")).toBeVisible();
+    await noOverflow(page);
+    await shot("company-payment-dialog");
+    await dialog.getByRole("button", { name: "Đóng" }).first().click();
+    await expect(page.getByRole("button", { name: "Xem thông tin thanh toán" })).toBeVisible();
+  });
+  await logout(page);
+
+  await loginAs(page, supplierEmail, PASSWORD, /\/supplier$/);
+  await test.step("T8-38 nhà cung cấp xác nhận đã thu", async () => {
+    await page.goto(statementUrl.replace("/company/", "/supplier/"));
+    await page.getByRole("button", { name: "Xác nhận đã thu" }).click();
+    const dialog = page.getByRole("dialog");
+    await dialog.getByRole("button", { name: "Xác nhận đã thu" }).click();
+    await expect(dialog.getByRole("alert")).toHaveText("Vui lòng nhập mã giao dịch.");
+    await dialog.getByLabel(/^Mã giao dịch/).fill("FT26001");
+    await dialog.getByRole("button", { name: "Xác nhận đã thu" }).click();
+    await expect(page.getByText(/^Đã ghi nhận 35\.000đ cho bảng kê BK-\d{4}-\d{5}\.$/)).toBeVisible();
+    await expect(page.getByText("Đã thanh toán", { exact: true })).toBeVisible();
+    await noOverflow(page);
+    await shot("supplier-paid");
+  });
+  await test.step("T8-43 hủy lần thu", async () => {
+    await page.getByRole("button", { name: "Hủy lần thu" }).click();
+    const dialog = page.getByRole("dialog");
+    await dialog.getByRole("button", { name: "Hủy lần thu" }).click();
+    await expect(dialog.getByText("Vui lòng nhập lý do hủy lần thu.")).toBeVisible();
+    await dialog.getByLabel("Lý do hủy").fill("Ghi nhầm số tiền");
+    await dialog.getByRole("button", { name: "Hủy lần thu" }).click();
+    await expect(page.getByText(/^Đã hủy lần thu 35\.000đ ngày \d\d\/\d\d\/\d{4}\.$/)).toBeVisible();
+    await expect(page.getByText("Chờ thanh toán", { exact: true })).toBeVisible();
+    await expect(page.getByText("Ghi nhầm số tiền")).toBeVisible();
+  });
+  await test.step("T8-53 sổ đối soát", async () => {
+    await page.goto("/supplier/statements?tab=ledger");
+    await page.getByLabel("Từ ngày").fill(`${lastMonth.slice(0, 7)}-01`);
+    const table = page.getByRole("region", { name: "Sổ đối soát" });
+    await expect(table.getByRole("row").nth(1)).toContainText("35.000đ");
+    await expect(table.getByRole("row", { name: /^Cộng/ })).toContainText("35.000đ");
+    await noOverflow(page);
+    await shot("supplier-ledger");
+  });
+  await logout(page);
+
+  await loginAs(page, companyEmail, PASSWORD, /\/company$/);
+  await test.step("T8-45 chế độ demo: xác nhận đã thanh toán", async () => {
+    await page.goto(statementUrl);
+    await page.getByRole("button", { name: "Thanh toán", exact: true }).click();
+    const dialog = page.getByRole("dialog");
+    await dialog.getByRole("button", { name: "Xác nhận đã thanh toán" }).click();
+    await expect(page.getByText("Đã ghi nhận thanh toán mô phỏng.")).toBeVisible();
+    await expect(page.getByText("Đã thanh toán", { exact: true })).toBeVisible();
+    await expect(page.getByText("Mô phỏng", { exact: true })).toBeVisible();
   });
 });

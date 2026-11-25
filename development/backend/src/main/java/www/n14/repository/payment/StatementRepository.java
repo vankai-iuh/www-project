@@ -27,4 +27,10 @@ public interface StatementRepository extends JpaRepository<Statement, Long> {
     Optional<Statement> lockById(Long id);
 
     boolean existsByContractIdAndPeriodStart(Long contractId, java.time.LocalDate periodStart);
+
+    /** BR-22.8: bảng kê đã gửi chưa thu đủ, qua hạn (hạn trước hôm nay). */
+    @Query("""
+            select s from Statement s where s.dueDate < :today and s.status in
+              (www.n14.entity.payment.StatementStatus.UNPAID, www.n14.entity.payment.StatementStatus.PARTIALLY_PAID)""")
+    List<Statement> findOverdue(java.time.LocalDate today);
 }

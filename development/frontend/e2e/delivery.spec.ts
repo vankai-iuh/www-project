@@ -71,12 +71,14 @@ test("T7-50 T7-51 T7-53 T7-56 T7-57 T7-59 T7-61 T8-22 xuất giao, đã giao, x�
     await page.getByRole("button", { name: "Xác nhận nhận hàng" }).click();
     await expect(page.getByRole("alert")).toHaveText("Vui lòng ghi lý do chênh lệch.");
     await page.getByLabel("Lý do chênh lệch").fill("1 suất bị đổ vỡ");
+    // Đợt 8: bảng kê 0đ coi như đã thu đủ, nên nhận đủ 1 suất để còn bước chờ thanh toán (T7-61, T8-22).
+    await qty.fill("1");
     await page.getByRole("button", { name: "Xác nhận nhận hàng" }).click();
-    await expect(page.getByText(/^Đã xác nhận nhận 0 suất của đơn .+\.$/)).toBeVisible();
+    await expect(page.getByText(/^Đã xác nhận nhận 1 suất của đơn .+\.$/)).toBeVisible();
     await expect(page.getByText("Hoàn thành", { exact: true })).toBeVisible();
   });
   await test.step("T7-61 chu kỳ Ngày: chờ thanh toán", async () => {
-    await expect(page.getByText(/^Chờ doanh nghiệp thanh toán trước khi bàn giao\. Số tiền cần thanh toán: 0đ$/)).toBeVisible();
+    await expect(page.getByText(/^Chờ doanh nghiệp thanh toán trước khi bàn giao\. Số tiền cần thanh toán: 35\.000đ$/)).toBeVisible();
     await noOverflow(page);
   });
   await test.step("T8-22 chu kỳ Ngày tự lập bảng kê khi đơn hoàn thành", async () => {

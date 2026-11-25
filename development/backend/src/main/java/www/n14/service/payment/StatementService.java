@@ -33,7 +33,14 @@ import www.n14.exception.BusinessException;
 import www.n14.repository.account.UserAccountRepository;
 import www.n14.repository.contract.ContractRepository;
 import www.n14.repository.order.MealOrderRepository;
+import www.n14.repository.payment.PaymentMethodRepository;
+import www.n14.repository.payment.PaymentRepository;
 import www.n14.repository.payment.StatementRepository;
+import www.n14.dto.payment.PaymentMethodViews.PaymentMethodView;
+import www.n14.dto.payment.PaymentViews.PaymentView;
+import www.n14.entity.payment.Payment;
+import www.n14.entity.payment.PaymentMethodStatus;
+import www.n14.entity.payment.PaymentStatus;
 import www.n14.service.notification.EmailService;
 import www.n14.service.payment.BillingPeriods.Period;
 
@@ -60,9 +67,14 @@ public class StatementService {
     static final String SENT = "Đã gửi bảng kê %s cho doanh nghiệp.";                                            // đề xuất
     static final String MAIL_SUBJECT = "Bảng kê %s của hợp đồng %s";                                             // thiết kế 3.6
     static final String EVENT = "STATEMENT_SENT";
+    static final String OVERDUE_EVENT = "STATEMENT_OVERDUE";
+    static final String MAIL_OVERDUE = "Bảng kê %s đã quá hạn thanh toán (hạn %s). Còn phải thu %s.";             // BR-22.8, đề xuất
     private static final DateTimeFormatter DATE = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 
     private final StatementRepository statements;
+    private final PaymentRepository payments;
+    private final PaymentMethodRepository methods;
+    private final PaymentMethodService methodViews;
     private final MealOrderRepository orders;
     private final ContractRepository contracts;
     private final UserAccountRepository accounts;
@@ -183,6 +195,30 @@ public class StatementService {
                 .orElseThrow(StatementService::notFound), false);
     }
 
+    // ---- quá hạn (luồng 1d) ----
+
+    /**
+     * BR-22.8: bảng kê đã gửi chưa thu đủ mà hạn trước hôm nay thì bật cờ quá hạn và nhắc Admin doanh nghiệp vào ngày đầu
+     * quá hạn, sau đó cứ 7 ngày một lần; khóa chống trùng theo số tuần (EmailService) nên quét mỗi phút không gửi lặp.
+     */
+    @Transactional
+    public int remindOverdue() {
+        LocalDate today = today();
+        int sent = 0;
+        for (Statement s : statements.findOverdue(today)) {
+            s.markOverdue();
+            long week = java.time.temporal.ChronoUnit.DAYS.between(s.getDueDate().plusDays(1), today) / 7;
+            String text = MAIL_OVERDUE.formatted(s.getStatementNo(), DATE.format(s.getDueDate()), money(s.remaining()));
+            for (UserAccount a : accounts.findActiveCompanyAdmins(s.getContract().getPartnership().getCompany().getId())) {
+                email.enqueue(OVERDUE_EVENT, a, text, "menu-notice", Map.of("message", text, "lines", List.of(),
+                        "link", email.page("/company/statements/" + s.getId())),
+                        OVERDUE_EVENT + ":" + s.getId() + ":" + week + ":" + a.getId());
+                sent++;
+            }
+        }
+        return sent;
+    }
+
     // ---- dùng chung ----
 
     private Contract contract(long supplierId, long contractId) {
@@ -296,7 +332,7 @@ public class StatementService {
                 s.isOverdue());
     }
 
-    private StatementDetail detail(Statement s, boolean forSupplier) {
+    StatementDetail detail(Statement s, boolean forSupplier) {
         List<StatementLine> lines = new ArrayList<>();
         for (MealOrder o : orders.findByStatement(s.getId())) {
             Map<String, List<OrderLine>> byPackage = new LinkedHashMap<>();
@@ -311,11 +347,27 @@ public class StatementService {
             });
         }
         boolean draft = s.getStatus() == StatementStatus.DRAFT;
+        List<Payment> list = payments.findForStatement(s.getId());
         LocalDate created = createdOn(s);
         Contract c = s.getContract();
         return new StatementDetail(row(s, forSupplier), c.getBillingCycle(), s.getCreatedAt(),
                 s.getCreatedBy() == null ? null : s.getCreatedBy().getFullName(), s.getSentAt(),
                 s.getSentBy() == null ? null : s.getSentBy().getFullName(), draft ? created : null,
-                draft ? BillingPeriods.maxDue(lastDay(c), dueDays(c), created) : null, lines);
+                draft ? BillingPeriods.maxDue(lastDay(c), dueDays(c), created) : null, lines, list.stream().map(this::view).toList(),
+                forSupplier ? List.of() : methods.findForSupplier(s.getSupplier().getId()).stream()
+                        .filter(m -> m.getStatus() == PaymentMethodStatus.ACTIVE).map(methodViews::view).toList(),
+                list.stream().filter(p -> p.getStatus() == PaymentStatus.PENDING).map(Payment::getId).findFirst().orElse(null));
+    }
+
+    PaymentView view(Payment p) {
+        return new PaymentView(p.getId(), p.getCode(), p.getStatus(), p.getSource(), p.late(), p.getRequestedAmount(),
+                methodViews.view(p.getMethod()), p.getAmount(), p.getPaidDate(),
+                p.getReceivedMethod() == null ? null : methodViews.view(p.getReceivedMethod()), p.getTransactionRef(),
+                p.getVoidReason(), p.getCreatedAt(), name(p.getCreatedBy()), p.getRecordedAt(), name(p.getRecordedBy()),
+                p.getVoidedAt(), name(p.getVoidedBy()));
+    }
+
+    private static String name(UserAccount a) {
+        return a == null ? null : a.getFullName();
     }
 }

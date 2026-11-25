@@ -8,6 +8,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { formatDate, formatDateTime, formatMoney, todayIso } from "@/lib/format";
 import { useChangeDueDate, useSendStatement, type Side, type StatementDetail } from "../api/statements";
 import { checkDue, DRAFT_NOTE, periodLabel } from "../payment-rules";
+import { PaymentsSection } from "./payments-section";
 import { StatusBadges } from "./statement-list";
 
 const card = "rounded-2xl bg-card p-4 shadow-card md:p-5";
@@ -37,6 +38,7 @@ export function StatementDetailView({ side, detail }: { side: Side; detail: Stat
         <Amount label="Còn phải thu" value={s.remainingAmount} />
       </div>
       {side === "supplier" && s.status === "DRAFT" && <DraftActions key={s.dueDate} detail={detail} />}
+      {s.status !== "DRAFT" && <PaymentsSection side={side} detail={detail} />}
       <section className={card} aria-label="Đơn trong bảng kê">
         <div className="overflow-x-auto">
           <Table>
