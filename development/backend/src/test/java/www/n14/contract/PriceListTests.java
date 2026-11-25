@@ -58,8 +58,8 @@ class PriceListTests extends IntegrationTest {
         company = bearer(companyAccount);
         companyId = companyOf(companyAccount);
         partnershipId = partnership(companyId, supplierId);
-        savory = category("MM", "Món mặn");
-        rice = category("COM", "Cơm");
+        savory = category("Món mặn");
+        rice = category("Cơm");
         savory1 = item(savory, "Món mặn 1");
         savory2 = item(savory, "Món mặn 2");
         rice1 = item(rice, "Cơm 1");
@@ -79,9 +79,9 @@ class PriceListTests extends IntegrationTest {
                 + "values (now(), 'ACTIVE', ?, ?) returning id", Long.class, company, supplier);
     }
 
-    private long category(String code, String name) {
-        return jdbc.queryForObject("insert into dish_category (code, name, status, supplier_id) values "
-                + "(?, ?, 'ACTIVE', ?) returning id", Long.class, code, name, supplierId);
+    private long category(String name) {
+        return jdbc.queryForObject("insert into dish_category (name, status, supplier_id) values "
+                + "(?, 'ACTIVE', ?) returning id", Long.class, name, supplierId);
     }
 
     private long item(long categoryId, String name) throws Exception {
@@ -90,7 +90,7 @@ class PriceListTests extends IntegrationTest {
     }
 
     /** Một phần: Món mặn (Món chính, chọn n trong các cơ cấu món đưa vào), Cơm (Món phụ). */
-    private Map<String, Object> pkg(String code, int n, Long... savoryItems) {
+    private Map<String, Object> pkg(String name, int n, Long... savoryItems) {
         Map<String, Object> main = new LinkedHashMap<>();
         main.put("dishCategoryId", savory);
         main.put("role", "MAIN");
@@ -98,7 +98,7 @@ class PriceListTests extends IntegrationTest {
         main.put("structureItemIds", List.of(savoryItems));
         Map<String, Object> side = Map.of("dishCategoryId", rice, "role", "SIDE", "selectionQuantity", 1,
                 "structureItemIds", List.of(rice1));
-        return Map.of("code", code, "name", "Suất " + code, "portions",
+        return Map.of("name", "Suất " + name, "portions",
                 List.of(Map.of("name", "Phần mặn", "groups", List.of(main, side))));
     }
 
@@ -160,7 +160,7 @@ class PriceListTests extends IntegrationTest {
     @Test
     void supplierSavesTemplatePricesAndRejectsInvalidPrice() throws Exception {
         as(supplier, get("/api/supplier/template-prices")).andExpect(status().isOk())
-                .andExpect(jsonPath("$[0].code").value("G01")).andExpect(jsonPath("$[0].included").value(false))
+                .andExpect(jsonPath("$[0].code").value("G00001")).andExpect(jsonPath("$[0].included").value(false))
                 .andExpect(jsonPath("$[0].portions[0].groups[0].itemCount").value(2));
         for (Object bad : new Object[] {0, -1, 10_000_001}) {
             send(supplier, put("/api/supplier/template-prices"),
@@ -185,7 +185,7 @@ class PriceListTests extends IntegrationTest {
         as(supplier, post("/api/menu/packages/{id}/deactivate", g01)).andExpect(status().isOk());
         send(supplier, put("/api/supplier/template-prices"),
                 Map.of("items", List.of(Map.of("packageId", g01, "samplePrice", 35000))))
-                .andExpect(status().isBadRequest()).andExpect(jsonPath("$.detail").value("Gói G01 đang ngừng dùng."));
+                .andExpect(status().isBadRequest()).andExpect(jsonPath("$.detail").value("Gói G00001 đang ngừng dùng."));
         String other = bearer(supplierAccount("khac@bep.vn"));
         send(other, put("/api/supplier/template-prices"),
                 Map.of("items", List.of(Map.of("packageId", g01, "samplePrice", 35000))))
@@ -206,7 +206,7 @@ class PriceListTests extends IntegrationTest {
         long id = createVersion();
         as(supplier, get("/api/supplier/price-lists/{id}", id)).andExpect(status().isOk())
                 .andExpect(jsonPath("$.status").value("DRAFT")).andExpect(jsonPath("$.versionNo").isEmpty())
-                .andExpect(jsonPath("$.packages[0].code").value("G01"))
+                .andExpect(jsonPath("$.packages[0].code").value("G00001"))
                 .andExpect(jsonPath("$.packages[0].unitPrice").value(35000))
                 .andExpect(jsonPath("$.requiresReason").value(false)).andExpect(jsonPath("$.diff").isEmpty());
         // luồng 3b: đã có bản nháp thì mở lại
@@ -352,9 +352,6 @@ class PriceListTests extends IntegrationTest {
 
         as(supplier, get("/api/supplier/price-lists/{id}/packages/{item}", v2, itemId)).andExpect(status().isOk())
                 .andExpect(jsonPath("$.usedInPriceList").value(true));
-        send(supplier, put("/api/supplier/price-lists/{id}/packages/{item}", v2, itemId), pkg("G09", 1, savory1))
-                .andExpect(status().isBadRequest())
-                .andExpect(jsonPath("$.errors.code").value("Không đổi được mã gói trong bảng giá."));
         send(supplier, put("/api/supplier/price-lists/{id}/packages/{item}", v2, itemId), pkg("G01", 3, savory1, savory2))
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.detail").value("Số lượng chọn phải từ 1 tới số cơ cấu món của nhóm."));
@@ -365,11 +362,11 @@ class PriceListTests extends IntegrationTest {
                 .andExpect(jsonPath("$.portions[0].groups[0].items.length()").value(2));
 
         send(supplier, post("/api/supplier/price-lists/{id}/packages", v2), Map.of("templatePackageId", g02))
-                .andExpect(status().isCreated()).andExpect(jsonPath("$.packages[*].code").value(contains("G01", "G02")))
+                .andExpect(status().isCreated()).andExpect(jsonPath("$.packages[*].code").value(contains("G00001", "G00002")))
                 .andExpect(jsonPath("$.packages[1].unitPrice").isEmpty())
                 .andExpect(jsonPath("$.diff.structureChanged").value(true));
         send(supplier, post("/api/supplier/price-lists/{id}/packages", v2), Map.of("templatePackageId", g02))
-                .andExpect(status().isConflict()).andExpect(jsonPath("$.detail").value("Gói G02 đã có trong phiên bản."));
+                .andExpect(status().isConflict()).andExpect(jsonPath("$.detail").value("Gói G00002 đã có trong phiên bản."));
         long g02Item = id(as(supplier, get("/api/supplier/price-lists/{id}", v2)), "$.packages[1].itemId");
         as(supplier, delete("/api/supplier/price-lists/{id}/packages/{item}", v2, g02Item)).andExpect(status().isOk())
                 .andExpect(jsonPath("$.packages.length()").value(1));

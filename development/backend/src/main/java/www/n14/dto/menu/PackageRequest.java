@@ -3,7 +3,6 @@ package www.n14.dto.menu;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 import java.util.List;
 import www.n14.entity.menu.DishGroupRole;
@@ -13,15 +12,12 @@ import www.n14.entity.menu.DishGroupRole;
  * ràng buộc cơ cấu (12.1 đến 12.3, BR-28.3) kiểm ở PackageStructureValidator.
  */
 public record PackageRequest(
-        @NotBlank(message = "Vui lòng nhập mã gói.")
-        @Pattern(regexp = DishRequest.CODE_PATTERN, message = DishRequest.CODE_INVALID) String code,
         @NotBlank(message = "Vui lòng nhập tên gói.") @Size(max = 255, message = DishRequest.INVALID) String name,
         @Size(max = MAX_CHILDREN, message = DishRequest.INVALID) List<@NotNull @Valid PortionRequest> portions) {
 
     static final int MAX_CHILDREN = 50;
 
     public PackageRequest {
-        code = DishRequest.normalizeCode(code);
         name = name == null ? null : name.strip();
         portions = portions == null ? List.of() : portions;
     }

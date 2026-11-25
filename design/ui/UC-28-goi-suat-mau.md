@@ -1,5 +1,7 @@
 # Thiết kế giao diện: UC-28 Thiết lập gói suất mẫu và cơ cấu suất
 
+> **Cập nhật 25/11/2026 (Q-91).** Mã gói do hệ thống cấp khi lưu (G00001), không nhập và không sửa được; không còn luồng 3a.2.1 và 12.4. Hộp thoại và trình soạn hiện "Mã gói được cấp khi lưu." khi thêm mới và ô mã chỉ đọc khi sửa. Danh sách sắp theo thứ tự tạo. Các mục nói về nhập mã, định dạng mã, mã trùng bên dưới không còn áp dụng.
+
 > Đầu ra của bước "Trước khi lập trình giao diện" (`docs/dev-guides/quy-tac-phat-trien.md` mục 3.1), phần còn lại của đợt 3 (UC-25 đã xong, thiết kế ở `UC-25-ngan-hang-mon.md`). Viết ngày 20/11/2026 theo đặc tả UC-28 (BR-28.1 đến BR-28.11), `docs/dev-guides/uc-28-goi-suat-co-cau.md` và hợp đồng API ở mục 9. Trạng thái: Đã xác nhận, Mai Văn Khai xác nhận ngày 20/11/2026, chốt mục 8 như đề xuất, riêng mục 4 chọn quản lý đầy đủ danh mục cơ cấu món.
 
 ## 1. Các trang
@@ -69,10 +71,10 @@ Máy tính (1280), trình soạn
 +--------------------------------------------------------------------------+
 | [Ngân hàng món] [Gói suất mẫu]                                           |
 | Thêm gói suất mẫu                                                        |
-| Mã gói [G01      ]  Tên gói [Suất thường            ]                    |
+| Mã gói [G00001      ]  Tên gói [Suất thường            ]                    |
 | +--------------------------------------------+  +----------------------+ |
 | | Phần [Phần mặn          ]       [Xóa phần] |  | Cơ cấu suất          | |
-| | +----------------------------------------+ |  | G01 Suất thường      | |
+| | +----------------------------------------+ |  | G00001 Suất thường      | |
 | | | Nhóm [Món mặn v] Loại [Món chính v] [x]| |  |  Phần mặn            | |
 | | | [x] Món mặn 1  [x] Món mặn 2           | |  |   Món mặn, chính,    | |
 | | | [ ] Món mặn 3  + Thêm cơ cấu món       | |  |   Chọn 1 trong 2     | |
@@ -126,7 +128,7 @@ Không thêm ô (sitemap mục 5.3 không có ô của UC-28).
 ## 7. Kiểm thử giao diện
 
 - Vitest: `quantityMeaning` (n = 1, k = 2 ra "Chọn 1 trong 2"; n = 2, k = 2 ra "Đi kèm cả 2"; n = 1, k = 1 ra "Đi kèm"); schema Zod của trình soạn ra đúng câu 12.1, 12.2, 12.3, câu thiếu phần; lỗi 400 có `errors` theo đường dẫn gắn đúng vào phần, nhóm; khung 9a hiện khi sửa gói đã lưu và thêm cơ cấu món.
-- Playwright (hai cỡ màn hình): nhà cung cấp mới tạo gói G01 hai phần (Phần mặn: Món mặn chính chọn 1 trong 2, Cơm, Canh; Phần chay: Món chay chính), thêm cơ cấu món mới bằng 8a, lưu và thấy cơ cấu tóm tắt trên danh sách; tạo gói trùng mã ra câu 12.4; phần không có Món chính ra câu 12.1; sửa tên gói; ngừng dùng rồi dùng lại; xóa gói rồi tạo gói mới cùng mã ra câu 12.4. Thẻ "Cơ cấu món": thêm, đổi tên, ngừng dùng rồi dùng lại; xóa cơ cấu món đang dùng trong gói ra câu chặn, xóa mục chưa dùng được. Thêm `/supplier/packages` và `/supplier/packages/new` vào `responsive.spec.ts`.
+- Playwright (hai cỡ màn hình): nhà cung cấp mới tạo gói G00001 hai phần (Phần mặn: Món mặn chính chọn 1 trong 2, Cơm, Canh; Phần chay: Món chay chính), thêm cơ cấu món mới bằng 8a, lưu và thấy cơ cấu tóm tắt trên danh sách; tạo gói trùng mã ra câu 12.4; phần không có Món chính ra câu 12.1; sửa tên gói; ngừng dùng rồi dùng lại; xóa gói rồi tạo gói mới cùng mã ra câu 12.4. Thẻ "Cơ cấu món": thêm, đổi tên, ngừng dùng rồi dùng lại; xóa cơ cấu món đang dùng trong gói ra câu chặn, xóa mục chưa dùng được. Thêm `/supplier/packages` và `/supplier/packages/new` vào `responsive.spec.ts`.
 
 ## 8. Đã chốt (20/11/2026)
 

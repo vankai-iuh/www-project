@@ -9,7 +9,7 @@ import type { PackageFormValues } from "../package-schema";
 
 const user = userEvent.setup();
 const json = (body: unknown) => new Response(JSON.stringify(body), { status: 200, headers: { "Content-Type": "application/json" } });
-const category = { id: 1, code: "MAN", name: "Món mặn", status: "ACTIVE" };
+const category = { id: 1, name: "Món mặn", status: "ACTIVE" };
 const item = (id: number, displayName: string, status = "ACTIVE") => ({ id, dishCategoryId: 1, categoryName: "Món mặn", displayName, status });
 
 beforeEach(() => {
@@ -24,7 +24,7 @@ beforeEach(() => {
 afterEach(() => vi.unstubAllGlobals());
 
 const saved: PackageFormValues = {
-  code: "G01", name: "Suất thường",
+  code: "G00001", name: "Suất thường",
   portions: [
     { name: "Phần mặn", groups: [{ dishCategoryId: 1, role: "MAIN", selectionQuantity: 1, structureItemIds: [10, 11], savedItemCount: 2 }] },
     { name: "Phần chay", groups: [{ dishCategoryId: 1, role: "MAIN", selectionQuantity: 1, structureItemIds: [] }] },
@@ -70,11 +70,11 @@ test("lưu thiếu Món chính: câu 12.1 dưới phần, không gọi onSubmit"
 test("lỗi 400 theo đường dẫn gắn đúng ô của phần, nhóm", async () => {
   const onSubmit = vi.fn().mockRejectedValue(new ApiError({
     status: 400, detail: "x",
-    errors: { "portions[0].groups[0].selectionQuantity": "Số lượng chọn phải từ 1 tới số cơ cấu món của nhóm.", code: "Mã gói đã tồn tại." },
+    errors: { "portions[0].groups[0].selectionQuantity": "Số lượng chọn phải từ 1 tới số cơ cấu món của nhóm.", name: "Vui lòng nhập tên gói." },
   }));
   renderEditor(onSubmit, { ...saved, portions: [saved.portions[0]] });
   await user.click(await screen.findByRole("button", { name: "Lưu" }));
   const group = await screen.findByRole("group", { name: "Phần 1, nhóm 1" });
   expect(await vi.waitFor(() => group.textContent)).toContain("Số lượng chọn phải từ 1 tới số cơ cấu món của nhóm.");
-  expect(screen.getByText("Mã gói đã tồn tại.")).toBeTruthy();
+  expect(screen.getByText("Vui lòng nhập tên gói.")).toBeTruthy();
 });

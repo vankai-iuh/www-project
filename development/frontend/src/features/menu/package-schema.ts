@@ -8,7 +8,6 @@ export const MSG = {
   mainGroup: "Mỗi phần cần đúng một nhóm Món chính.",
   groupItems: "Mỗi nhóm món cần ít nhất một cơ cấu món; nhóm món và cơ cấu món không được lặp lại.",
   quantity: "Số lượng chọn phải từ 1 tới số cơ cấu món của nhóm.",
-  codeLocked: "Mã gói đã được dùng trong bảng giá nên không sửa được.",
   leave: "Bạn có thay đổi chưa lưu. Rời trang?",
 };
 
@@ -22,6 +21,7 @@ export type GroupValues = {
   savedItemCount?: number; // số cơ cấu món khi mở gói đã lưu, để báo khung 9a
 };
 export type PortionValues = { name: string; groups: GroupValues[] };
+/** code chỉ để hiển thị: mã gói do hệ thống cấp và không đổi (BR-28.7, Q-91); gói mới có code rỗng. */
 export type PackageFormValues = { code: string; name: string; portions: PortionValues[] };
 
 export const emptyGroup = (first: boolean): GroupValues =>
@@ -47,8 +47,6 @@ const group = z.object({
 });
 
 export const packageSchema = z.object({
-  code: z.string().trim().toUpperCase().min(1, "Vui lòng nhập mã gói.")
-    .regex(/^[A-Z0-9_]{1,20}$/, "Mã chỉ gồm chữ cái không dấu, chữ số, dấu gạch dưới, tối đa 20 ký tự."),
   name: z.string().trim().min(1, "Vui lòng nhập tên gói.").max(255),
   portions: z.array(z.object({ name: z.string().trim().min(1, "Vui lòng nhập tên phần.").max(100), groups: z.array(group) })).min(1, MSG.noPortion),
 }).superRefine((v, ctx) => {
