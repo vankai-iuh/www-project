@@ -20,7 +20,7 @@ Nền tảng kết nối **Doanh nghiệp** với **Nhà cung cấp suất ăn c
 | Nhà cung cấp (NCC) | **Một tài khoản Admin NCC** làm mọi chức năng: hồ sơ, ngân hàng món, gói suất, bảng giá, hợp đồng (PDF + email), ca, thực đơn tuần, giao món, ghi nhận thanh toán |
 | Quản trị nền tảng (Admin hệ thống) | Xác minh NCC, khóa / mở khóa doanh nghiệp (UC-42) |
 
-Bộ hẹn giờ là actor hệ thống (chốt đơn, chuyển trạng thái bảng giá và hợp đồng, tạo bảng kê). Vai trò giai đoạn 2: Trưởng bộ phận, nhân viên NCC có phân quyền (Bếp, Giao hàng), nhân viên quầy phát suất.
+Bộ hẹn giờ là actor hệ thống (chốt đơn, chuyển trạng thái bảng giá và hợp đồng, đánh dấu bảng kê quá hạn); bảng kê do NCC lập (Q-94). Vai trò giai đoạn 2: Trưởng bộ phận, nhân viên NCC có phân quyền (Bếp, Giao hàng), nhân viên quầy phát suất.
 
 ### Thuật ngữ cốt lõi (dùng thống nhất trong mọi tài liệu và code)
 
