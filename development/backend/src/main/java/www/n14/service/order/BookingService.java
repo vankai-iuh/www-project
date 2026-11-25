@@ -360,7 +360,7 @@ public class BookingService {
                 r.getDishes().stream().map(d -> new DishRef(d.getId(), d.getName())).toList());
     }
 
-    static String supplierName(Contract c) {
+    public static String supplierName(Contract c) {
         Supplier s = c.getPartnership().getSupplier();
         return s.getDisplayName() == null || s.getDisplayName().isBlank() ? s.getLegalName() : s.getDisplayName();
     }

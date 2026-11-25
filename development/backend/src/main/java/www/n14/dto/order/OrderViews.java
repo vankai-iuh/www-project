@@ -28,14 +28,14 @@ public final class OrderViews {
     public record PortionLine(Long lineId, String packageCode, String packageName, String portionName, int orderedQty,
             Integer deliveredQty, Integer acceptedQty, BigDecimal unitPrice, List<DishCount> dishes) {}
 
-    /** completeAfter: thời điểm nhà cung cấp được đánh dấu hoàn thành (BR-37.5); awaitingPayment: BR-37.7. */
+    /** completeAfter: thời điểm nhà cung cấp được đánh dấu hoàn thành (BR-37.5); awaitingPayment: BR-37.7; statementId: UC-22. */
     public record OrderDetail(Long id, String orderCode, LocalDate serviceDate, String mealTypeName, String companyName,
             String supplierName, String deliveryAddress, Instant expectedDeliveryAt, int totalPortions,
             OrderStatus status, String receiverName, String receiverPhone, String deliveryInstruction,
             Instant dispatchedAt, Instant deliveredAt, boolean deliveredTimeByCompany, Instant completedAt,
             OrderCompletedBy completedBy, String confirmedByName, String deliveryNote, String receiptNote,
             BillingCycle billingCycle, boolean awaitingPayment, BigDecimal totalAmount, Instant completeAfter,
-            List<PortionLine> portions) {}
+            List<PortionLine> portions, Long statementId) {}
 
     public record OrderResult(OrderDetail order, String message) {}
 

@@ -13,7 +13,7 @@ async function noOverflow(page: Page) {
   expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
 }
 
-test("T7-50 T7-51 T7-53 T7-56 T7-57 T7-59 T7-61 xuất giao, đã giao, xác nhận nhận hàng, chờ thanh toán", async ({ page, request }) => {
+test("T7-50 T7-51 T7-53 T7-56 T7-57 T7-59 T7-61 T8-22 xuất giao, đã giao, xác nhận nhận hàng, chờ thanh toán", async ({ page, request }) => {
   test.setTimeout(400_000);
   const today = new Date().toLocaleDateString("sv-SE", { timeZone: ZONE });
   const tomorrow = plus(today, 1);
@@ -78,6 +78,13 @@ test("T7-50 T7-51 T7-53 T7-56 T7-57 T7-59 T7-61 xuất giao, đã giao, xác nh�
   await test.step("T7-61 chu kỳ Ngày: chờ thanh toán", async () => {
     await expect(page.getByText(/^Chờ doanh nghiệp thanh toán trước khi bàn giao\. Số tiền cần thanh toán: 0đ$/)).toBeVisible();
     await noOverflow(page);
+  });
+  await test.step("T8-22 chu kỳ Ngày tự lập bảng kê khi đơn hoàn thành", async () => {
+    const back = page.url();
+    await page.getByRole("link", { name: "Xem bảng kê" }).click();
+    await expect(page.getByRole("heading", { name: /^Bảng kê BK-\d{4}-\d{5}$/ })).toBeVisible();
+    await expect(page.getByText("Chờ thanh toán", { exact: true })).toBeVisible();
+    await page.goto(back);
   });
   await logout(page);
   await loginAs(page, supplierEmail, PASSWORD, /\/supplier$/);
