@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import { admin } from "./accounts.ts";
-import { open, openFilters, registerAndActivateCompany } from "./partner-helpers.ts";
+import { logout, open, openFilters, registerAndActivateCompany } from "./partner-helpers.ts";
 import { login, PASSWORD, registerAndActivateSupplier, unique } from "./supplier-helpers.ts";
 
 // Responsive: chạy ở cả hai project (desktop 1280 x 800, mobile 375 x 812). Không trang nào tràn ngang.
@@ -99,6 +99,7 @@ test("trang bảng giá đợt 5 không tràn ngang", async ({ page }) => {
     await expect(page.getByRole("heading").first()).toBeVisible();
     await expectNoHorizontalOverflow(page);
   }
+  await logout(page);
   const company = await registerAndActivateCompany(page);
   await login(page, company, PASSWORD);
   await expect(page).toHaveURL(/\/company$/);
