@@ -41,7 +41,6 @@ public class DishService {
 
     public static final String IMAGE_INVALID = "Chỉ chấp nhận ảnh JPG, PNG, tối đa 5 MB.";
     static final String NOT_FOUND = "Không tìm thấy món.";
-    static final String DUPLICATE_CODE = "Mã món đã tồn tại.";                                          // ngoại lệ 4.1
     static final String NO_CATEGORY = "Món chưa thuộc nhóm món nào nên sẽ không chọn được khi điền thực đơn.";   // 4a.1
     static final String USED_IN_WEEKLY_MENU =
             "Món đã được dùng trong thực đơn tuần nên không xóa được. Bạn có thể chọn Ngừng sử dụng.";    // 3d.2.1
@@ -50,40 +49,29 @@ public class DishService {
     static final long MAX_IMAGE_BYTES = 5L * 1024 * 1024;
     private static final Set<FileType> IMAGE_TYPES = EnumSet.of(FileType.JPG, FileType.PNG);
     private static final String FILE_CATEGORY = "dish";
-    private static final String UNIQUE_CODE = "ux_dish_supplier_code";
 
     private final DishRepository dishes;
     private final DishCategoryRepository categories;
     private final SupplierRepository suppliers;
+    private final CodeSequence codes;
     private final FileStorage files;
     private final Clock clock;
 
-    /** Bước 2: sắp theo mã; categoryId, status null là không lọc. */
+    /** Bước 2: sắp theo thứ tự tạo (cũng là thứ tự mã); categoryId, status null là không lọc. */
     @Transactional(readOnly = true)
     public List<DishResponse> list(long supplierId, Long categoryId, RecordStatus status) {
         return dishes.findForList(supplierId, categoryId, status).stream().map(DishResponse::from).toList();
     }
 
-    /** Bước 3 đến 5: kiểm mã (4.1), rồi nhóm (4a.1, nhóm ngừng dùng, nhóm lạ), lưu ACTIVE. */
+    /** Bước 3 đến 5: kiểm nhóm (4a.1, nhóm ngừng dùng, nhóm lạ), cấp mã (BR-25.1), lưu ACTIVE. */
     @Transactional
     public DishResponse create(long supplierId, DishRequest r) {
-        if (dishes.existsBySupplierIdAndCode(supplierId, r.code())) {
-            throw duplicateCode();
-        }
         List<DishCategory> chosen = resolveCategories(supplierId, r, Set.of());
-        try {
-            return DishResponse.from(dishes.saveAndFlush(new Dish(r.code(), r.name(), r.description(), chosen,
-                    suppliers.getReferenceById(supplierId))));
-        } catch (DataIntegrityViolationException e) {
-            // Hai yêu cầu cùng mã đến cùng lúc: chỉ mục chặn; lỗi ràng buộc khác ném tiếp.
-            if (DishCategoryService.violates(e, UNIQUE_CODE)) {
-                throw duplicateCode();
-            }
-            throw e;
-        }
+        return DishResponse.from(dishes.saveAndFlush(new Dish(codes.next(supplierId, CodeSequence.DISH), r.name(),
+                r.description(), chosen, suppliers.getReferenceById(supplierId))));
     }
 
-    /** Luồng 3a: bỏ qua mã; bỏ nhóm khi món đang được dùng thuộc nhóm đó thì 409 (3a.2.1, BR-25.7). */
+    /** Luồng 3a: mã không đổi; bỏ nhóm khi món đang được dùng thuộc nhóm đó thì 409 (3a.2.1, BR-25.7). */
     @Transactional
     public DishResponse update(long supplierId, long id, DishRequest r) {
         Dish dish = own(supplierId, id);
@@ -92,7 +80,7 @@ public class DishService {
         Set<Long> kept = ids(chosen);
         LocalDate today = LocalDate.now(clock);
         List<DishCategory> removed = dish.getCategories().stream().filter(c -> !kept.contains(c.getId()))
-                .sorted(Comparator.comparing(DishCategory::getCode)).toList();
+                .sorted(Comparator.comparing(DishCategory::getId)).toList();
         for (DishCategory c : removed) {
             DishUsage usage = usageFrom(supplierId, dish.getId(), c.getId(), today);
             if (!usage.cells().isEmpty() || !usage.defaults().isEmpty()) {
@@ -215,7 +203,4 @@ public class DishService {
         return ids;
     }
 
-    private static BusinessException duplicateCode() {
-        return new BusinessException(HttpStatus.CONFLICT, DUPLICATE_CODE, Map.of("errors", Map.of("code", DUPLICATE_CODE)));
-    }
 }

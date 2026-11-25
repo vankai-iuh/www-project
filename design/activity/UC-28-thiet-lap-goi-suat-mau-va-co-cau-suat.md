@@ -1,5 +1,7 @@
 # Activity: UC-28 Thiết lập gói suất mẫu và cơ cấu suất
 
+> **Cần vẽ lại (Q-91, 25/11/2026).** Mã do hệ thống cấp nên sơ đồ phải bỏ nhánh ngoại lệ 12.4 và 3a.2.1; bước 12 "kiểm tra các ràng buộc của cơ cấu, cấp mã gói". Bảng truy vết dưới đây còn theo bản trước Q-91.
+
 > Sinh tự động bằng `design/activity/tools/gen_trace_from_specs.py` từ UC-28 trong `analysis/uc/uc-specs.md` (ngày 17/11/2026). Chờ người dùng rà theo mẫu chuẩn UC-13. Sửa đặc tả thì chạy lại script; sửa tay file này thì xóa dòng "Sinh tự động" để script không ghi đè.
 
 | | |
@@ -91,7 +93,7 @@ Vẽ lại: `python3 design/activity/tools/gen_vp_activity.py UC-28`.
 | 3c.2 | Hệ thống chuyển gói sang `INACTIVE`, gỡ gói khỏi hồ sơ công khai, không cho chép gói vào bảng giá mới (BR-28.11) và quay lại bước 2. | Không vẽ |
 | 8a.1 | Cơ cấu món cần dùng chưa có trong danh mục. NCC bấm "Thêm cơ cấu món" và nhập tên hiển thị (vd "Món mặn 3"). | Không vẽ |
 | 8a.2 | Hệ thống tạo mục mới trong danh mục cơ cấu món, thuộc nhóm món đang chọn, rồi quay lại bước 9. | Không vẽ |
-| 9a.1 | NCC thêm một cơ cấu món vào nhóm món đã có số lượng chọn (vd thêm Tráng miệng 3 vào nhóm Tráng miệng của G02). | Không vẽ |
+| 9a.1 | NCC thêm một cơ cấu món vào nhóm món đã có số lượng chọn (vd thêm Tráng miệng 3 vào nhóm Tráng miệng của G00002). | Không vẽ |
 | 9a.2 | Hệ thống hiển thị nghĩa mới của số lượng chọn hiện tại (vd "Số lượng chọn 1: đổi từ Đi kèm thành Chọn 1 trong 2") và hỏi NCC giữ hay đổi số lượng chọn. NCC chọn xong thì hệ thống quay lại bước 10. | Không vẽ |
 | 3a.2.1 | Nếu NCC sửa mã của một gói đã được chép vào bảng giá. Hệ thống thông báo: "Mã gói đã được dùng trong bảng giá nên không sửa được.", không lưu mã mới và quay lại bước 3a.1. | Không vẽ |
 | 3b.2.1 | Nếu gói đã có trong bảng giá mẫu hoặc bảng giá riêng. Hệ thống thông báo: "Gói đã được dùng trong bảng giá nên không xóa được. Bạn có thể chọn Ngừng dùng." và kết thúc use case. | Không vẽ |

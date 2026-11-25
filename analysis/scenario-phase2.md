@@ -37,16 +37,16 @@
 
 | Mã | Món | Định lượng / 1 phần |
 |---|---|---|
-| M01 | Thịt kho tàu | Thịt heo 150 g, trứng cút 3 quả |
-| M02 | Cá basa sốt cà | Cá basa phi lê 150 g, cà chua 50 g |
-| M03 | Gà chiên nước mắm | Đùi gà 200 g, nước mắm 10 ml |
-| C01 | Đậu hũ sốt nấm đông cô | Đậu hũ non 120 g, nấm đông cô 40 g |
-| P01 | Cơm trắng | Gạo tẻ 180 g |
-| P02 | Canh chua cá lóc | Cá lóc 50 g, dọc mùng 30 g, me 10 g |
-| P03 | Rau muống xào tỏi | Rau muống 100 g, tỏi 5 g, dầu ăn 10 ml |
-| P04 | Chuối chín | Chuối 1 quả |
-| P05 | Sữa chua | Sữa chua 1 hộp |
-| P06 | Canh rau củ chay | Rau củ 80 g, nấm rơm 20 g |
+| M00001 | Thịt kho tàu | Thịt heo 150 g, trứng cút 3 quả |
+| M00002 | Cá basa sốt cà | Cá basa phi lê 150 g, cà chua 50 g |
+| M00003 | Gà chiên nước mắm | Đùi gà 200 g, nước mắm 10 ml |
+| M00004 | Đậu hũ sốt nấm đông cô | Đậu hũ non 120 g, nấm đông cô 40 g |
+| M00005 | Cơm trắng | Gạo tẻ 180 g |
+| M00006 | Canh chua cá lóc | Cá lóc 50 g, dọc mùng 30 g, me 10 g |
+| M00007 | Rau muống xào tỏi | Rau muống 100 g, tỏi 5 g, dầu ăn 10 ml |
+| M00008 | Chuối chín | Chuối 1 quả |
+| M00009 | Sữa chua | Sữa chua 1 hộp |
+| M00010 | Canh rau củ chay | Rau củ 80 g, nấm rơm 20 g |
 
 - **Danh mục nguyên liệu** (Q-42): NCC tự quản lý danh mục, gồm tên nguyên liệu và đơn vị tính (g, ml, quả, hộp…). Định lượng chọn nguyên liệu từ danh mục này. Phiếu tổng hợp tự **quy đổi đơn vị** khi cộng dồn (g → kg, ml → l).
 - Khi mở giai đoạn 2, NCC phải nhập định lượng cho các món đã có trong ngân hàng món trước khi dùng phiếu tổng hợp.
@@ -143,7 +143,7 @@ Khi import, hệ thống kiểm tra từng dòng và báo lỗi theo dòng, ví 
 
 ## GĐ8. Lập và công bố thực đơn tuần
 
-   **Ngày đặc biệt** (UC-30, Q-22). Với lễ hay sự kiện của A, F **đề xuất** đổi thực đơn phục vụ của riêng ngày đó sang một gói khác **đã có trong bảng giá đã xác nhận**, kể cả gói chưa gắn thực đơn phục vụ nào (vd Suất lễ Tết). Ngày đó dùng cơ cấu suất của gói mới, và F điền món vào các dòng của cơ cấu này. Ví dụ: Thứ Tư 18/11 là ngày kỷ niệm thành lập An Phát, nên dùng G03 Suất cải thiện 43k thay cho G01 Suất thường 33k.
+   **Ngày đặc biệt** (UC-30, Q-22). Với lễ hay sự kiện của A, F **đề xuất** đổi thực đơn phục vụ của riêng ngày đó sang một gói khác **đã có trong bảng giá đã xác nhận**, kể cả gói chưa gắn thực đơn phục vụ nào (vd Suất lễ Tết). Ngày đó dùng cơ cấu suất của gói mới, và F điền món vào các dòng của cơ cấu này. Ví dụ: Thứ Tư 18/11 là ngày kỷ niệm thành lập An Phát, nên dùng G00003 Suất cải thiện 43k thay cho G00001 Suất thường 33k.
    - A phải bấm **Đồng ý** trên hệ thống thì việc đổi gói mới có hiệu lực, vì giá thay đổi. Nếu A từ chối hoặc chưa trả lời, ngày đó giữ gói theo khung.
    - Việc đề xuất và đồng ý phải xong **trước giờ mở đặt món** của ngày đó.
 
@@ -222,7 +222,7 @@ Quy tắc (Q-49):
   - phiếu tổng hợp sản xuất được cộng thêm;
   - đơn có **phiếu giao nhận riêng** (thường giao cùng chuyến với đơn chính);
   - A xác nhận số thực nhận; đơn được gom vào bảng kê cùng kỳ.
-- Một ca có thể có nhiều đơn bổ sung.
+- Một ca có thể có nhiều đơn bổ sung. Mỗi đơn bổ sung được cấp mã khi lập, lấy số thứ tự kế tiếp trong ngày của hợp đồng (Q-92).
 
 **Hủy phục vụ đột xuất** (UC-31, Q-37). Dùng khi có sự cố sau giờ mở đặt món: bão, mất điện hoặc cúp nước ở tòa nhà, doanh nghiệp cho nhân viên nghỉ hoặc làm việc tại nhà đột xuất, bếp gặp sự cố. Trước giờ mở đặt món thì dùng "ngày không phục vụ" (GĐ8).
 
@@ -319,9 +319,9 @@ Bảng kê tháng 10/2026 khi có đơn bổ sung và khiếu nại:
 
 **Thanh toán bằng mã VietQR và tự động ghi nhận** (Q-86, bổ sung 19/11/2026). Giai đoạn 1 đã có phương thức thanh toán do NCC khai và phiếu thanh toán (Q-87, BR-22.12 đến BR-22.14): Admin doanh nghiệp mở bảng kê, chọn phương thức, bấm "Thanh toán", hệ thống tạo phiếu ở `PENDING` (số tiền yêu cầu bằng số còn phải thu, mã phiếu); NCC xác nhận thủ công thì phiếu chuyển `RECORDED`. Giai đoạn 2 bổ sung cho phiếu Chuyển khoản:
 
-- **Mã VietQR**: phiếu Chuyển khoản hiện mã VietQR gồm tài khoản của phương thức, số tiền yêu cầu và nội dung chuyển khoản chứa mã phiếu. Số tiền lấy từ bảng kê nên doanh nghiệp không chuyển thừa; doanh nghiệp không cần đính kèm chứng từ. Tiền chuyển thẳng vào tài khoản ngân hàng của NCC, không qua ví hay cổng thanh toán trung gian; đây không phải "thanh toán trực tuyến qua cổng thanh toán" ở danh sách ngoài phạm vi.
+- **Mã VietQR**: đã có từ giai đoạn 1 (Q-93): hộp thoại thanh toán Chuyển khoản hiện mã VietQR gồm tài khoản của phương thức, số tiền yêu cầu và nội dung chuyển khoản `<mã phiếu> <số hợp đồng không dấu>` (vd PM-2026-00008 HD20260015). Giai đoạn 2 bỏ nút mô phỏng của chế độ demo, thay bằng webhook. Số tiền lấy từ bảng kê nên doanh nghiệp không chuyển thừa; doanh nghiệp không cần đính kèm chứng từ. Tiền chuyển thẳng vào tài khoản ngân hàng của NCC, không qua ví hay cổng thanh toán trung gian; đây không phải "thanh toán trực tuyến qua cổng thanh toán" ở danh sách ngoài phạm vi.
 - **Kết nối**: NCC kết nối từng tài khoản ngân hàng (phương thức Chuyển khoản) với một dịch vụ báo biến động số dư (vd SePay, Casso, PayOS) và khai khóa kết nối trên nền tảng. Mỗi tài khoản có kết nối riêng, khóa bí mật được mã hóa khi lưu.
-- **Tự động xác nhận**: khi có tiền vào, dịch vụ gửi webhook. Hệ thống kiểm tra chữ ký, lưu giao dịch, tìm phiếu theo mã phiếu rồi chuyển phiếu sang `RECORDED` với số tiền thực nhận, mã giao dịch ngân hàng và nguồn "Tự động". Bảng kê chuyển `PAID` hoặc `PARTIALLY_PAID` theo BR-22.7, hai bên nhận thông báo. Phiếu vẫn giữ `PENDING` cho tới khi webhook tới hoặc NCC xác nhận thủ công như giai đoạn 1 (nguồn "Thủ công").
+- **Tự động xác nhận**: khi có tiền vào, dịch vụ gửi webhook. Hệ thống kiểm tra chữ ký, lưu giao dịch, tìm phiếu theo mã phiếu trong phạm vi NCC sở hữu tài khoản (mã phiếu chỉ duy nhất trong một NCC; bỏ ký tự không phải chữ hoặc số trước khi so, vì ngân hàng có thể bỏ dấu gạch) rồi chuyển phiếu sang `RECORDED` với số tiền thực nhận, mã giao dịch ngân hàng và nguồn "Tự động". Bảng kê chuyển `PAID` hoặc `PARTIALLY_PAID` theo BR-22.7, hai bên nhận thông báo. Phiếu vẫn giữ `PENDING` cho tới khi webhook tới hoặc NCC xác nhận thủ công như giai đoạn 1 (nguồn "Thủ công").
 - **Chỉ ghi nhận số tiền thực nhận**: NCC tự đối soát (phục vụ kế toán) và xử lý chênh lệch trực tiếp với doanh nghiệp, ngoài hệ thống. Số tiền thực nhận nhỏ hơn số còn phải thu thì bảng kê chuyển `PARTIALLY_PAID` và doanh nghiệp tạo phiếu mới cho số còn lại. Số tiền bằng hoặc lớn hơn thì bảng kê chuyển `PAID`; lần thu ghi đúng số tiền thực nhận, kể cả phần vượt. Quy tắc này chỉ áp dụng cho xác nhận tự động; xác nhận thủ công vẫn không được vượt số còn phải thu (BR-22.7).
 - **Hướng thanh toán** giữ như giai đoạn 1: mỗi giao dịch ngân hàng ghi vào đúng phiếu của một bảng kê; không phân bổ một giao dịch cho nhiều bảng kê, không cấn trừ phần dư vào bảng kê sau.
 - **Không ghi trùng**: mỗi giao dịch ngân hàng chỉ ghi nhận cho tối đa một phiếu, nên webhook gửi lặp lại, hoặc tới sau khi NCC đã xác nhận thủ công cùng mã giao dịch, không ghi nhận thêm (NFR-06).

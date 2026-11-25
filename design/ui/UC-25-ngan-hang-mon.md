@@ -1,5 +1,7 @@
 # Thiết kế giao diện: UC-25 Quản lý ngân hàng món và nhóm món
 
+> **Cập nhật 25/11/2026 (Q-91).** Mã món do hệ thống cấp khi lưu (M00001), không nhập và không sửa được; nhóm món bỏ mã, tên nhóm duy nhất không phân biệt hoa thường ("Tên nhóm món đã tồn tại."). Hộp thoại hiện "Mã món được cấp khi lưu." khi thêm mới và ô mã chỉ đọc khi sửa. Danh sách sắp theo thứ tự tạo. Các mục nói về nhập mã, định dạng mã, mã trùng bên dưới không còn áp dụng.
+
 > Đầu ra của bước "Trước khi lập trình giao diện" (`docs/dev-guides/quy-tac-phat-trien.md` mục 3.1). Viết ngày 20/11/2026 theo đặc tả UC-25 (BR-25.1 đến BR-25.7), `docs/dev-guides/uc-25-ngan-hang-mon.md` và hợp đồng API ở mục 9. Trạng thái: Đã xác nhận, Mai Văn Khai xác nhận ngày 20/11/2026, chốt cả sáu mục ở mục 8 như đề xuất.
 
 ## 1. Các trang
@@ -56,9 +58,9 @@ Máy tính (1280)
 | Nhóm món [Tất cả v]  Trạng thái [Tất cả v]          [Thêm món]   |
 | +--------------------------------------------------------------+ |
 | | Ảnh | Mã  | Tên món          | Nhóm món        | Trạng thái  | |
-| | [ ] | M01 | Gà kho gừng      | [Món mặn]       | Đang dùng   | |
+| | [ ] | M00001 | Gà kho gừng      | [Món mặn]       | Đang dùng   | |
 | |     |     |                  |    [Sửa] [Ngừng sử dụng] [Xóa]| |
-| | [ ] | M07 | Đậu hũ sốt cà    | [Món chay][Xào] | Ngừng s.dụng| |
+| | [ ] | M00007 | Đậu hũ sốt cà    | [Món chay][Xào] | Ngừng s.dụng| |
 | |     |     |                  |         [Sửa] [Dùng lại] [Xóa]| |
 | +--------------------------------------------------------------+ |
 +------------------------------------------------------------------+

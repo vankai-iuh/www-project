@@ -8,10 +8,10 @@ Nhà cung cấp định nghĩa gói suất mẫu (mã, tên) kèm cơ cấu su�
 
 ## 2. Tổng quan
 
-Cấu trúc một gói (ví dụ G01 Suất thường):
+Cấu trúc một gói (ví dụ G00001 Suất thường):
 
 ```
-Gói G01 Suất thường
+Gói G00001 Suất thường
   Phần mặn
     Nhóm Món mặn  (Món chính, chọn 1)  : Món mặn 1, Món mặn 2       (nghĩa: Chọn 1 trong 2)
     Nhóm Cơm      (Món phụ, chọn 1)    : Cơm 1                     (nghĩa: Đi kèm)
@@ -113,7 +113,7 @@ Kiểm thử đơn vị cho `validateStructure` và `quantityMeaning`:
 | Cơ cấu món "Canh 1" đặt trong nhóm Món mặn | Lỗi BR-28.3 |
 | n = 1, k = 2; n = 2, k = 2; n = 1, k = 1 | "Chọn 1 trong 2"; "Đi kèm cả 2"; "Đi kèm" |
 
-Kiểm thử tích hợp: lưu gói G01 theo ví dụ trên; sửa gói đã chép vào bảng giá giữ được cơ cấu bản chép (sau UC-16); xóa gói đã dùng bị chặn; tạo gói mới với mã của gói đã xóa bị chặn.
+Kiểm thử tích hợp: lưu gói G00001 theo ví dụ trên; sửa gói đã chép vào bảng giá giữ được cơ cấu bản chép (sau UC-16); xóa gói đã dùng bị chặn; tạo gói mới với mã của gói đã xóa bị chặn.
 
 ## 7. Tài liệu liên quan
 

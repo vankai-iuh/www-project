@@ -28,7 +28,7 @@ test("thực đơn tuần: khởi tạo, điền món, công bố thiếu món, 
   });
 
   await test.step("T6-20 khởi tạo, lưới có ô trống", async () => {
-    const menu = await request.post(`/api/supplier/shifts/${shiftId}/serving-menus`, { headers: sup, data: { packageCode: "G01", name: "Suất thường", weekdays: ["MON", "TUE"], defaults: [] } });
+    const menu = await request.post(`/api/supplier/shifts/${shiftId}/serving-menus`, { headers: sup, data: { packageCode: "G00001", name: "Suất thường", weekdays: ["MON", "TUE"], defaults: [] } });
     expect(menu.ok(), await menu.text()).toBeTruthy();
     await page.getByRole("button", { name: "Khởi tạo thực đơn tuần" }).click();
     await expect(page).toHaveURL(/\/supplier\/weekly-menus\/\d+$/);
@@ -43,12 +43,12 @@ test("thực đơn tuần: khởi tạo, điền món, công bố thiếu món, 
   });
 
   await test.step("T6-27 điền món từng ngày", async () => {
-    await page.getByRole("combobox", { name: "Món mặn G01" }).click();
-    await page.getByRole("option", { name: "M01 Gà kho gừng" }).click();
+    await page.getByRole("combobox", { name: "Món mặn G00001" }).click();
+    await page.getByRole("option", { name: "M00001 Gà kho gừng" }).click();
     await expect(page.getByText("Còn 1 ô chưa có món")).toBeVisible();
     await page.getByRole("button", { name: /Thứ Ba/ }).click();
-    await page.getByRole("combobox", { name: "Món mặn G01" }).click();
-    await page.getByRole("option", { name: "M01 Gà kho gừng" }).click();
+    await page.getByRole("combobox", { name: "Món mặn G00001" }).click();
+    await page.getByRole("option", { name: "M00001 Gà kho gừng" }).click();
     await expect(page.getByText("Mọi ô đã có món")).toBeVisible();
   });
 

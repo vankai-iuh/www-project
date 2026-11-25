@@ -21,39 +21,33 @@ import www.n14.repository.supplier.SupplierRepository;
 public class DishCategoryService {
 
     static final String NOT_FOUND = "Không tìm thấy nhóm món.";
-    static final String DUPLICATE_CODE = "Mã nhóm món đã tồn tại.";   // ngoại lệ 3e.2.1
-    private static final String UNIQUE_CODE = "ux_dish_category_supplier_code";
+    static final String DUPLICATE_NAME = "Tên nhóm món đã tồn tại.";   // ngoại lệ 3e.2.1
+    private static final String UNIQUE_NAME = "ux_dish_category_supplier_name";
 
     private final DishCategoryRepository categories;
     private final SupplierRepository suppliers;
 
     @Transactional(readOnly = true)
     public List<DishCategoryResponse> list(long supplierId) {
-        return categories.findBySupplierIdOrderByCode(supplierId).stream().map(DishCategoryResponse::from).toList();
+        return categories.findBySupplierIdOrderById(supplierId).stream().map(DishCategoryResponse::from).toList();
     }
 
     @Transactional
     public DishCategoryResponse create(long supplierId, DishCategoryRequest r) {
-        if (categories.existsBySupplierIdAndCode(supplierId, r.code())) {
-            throw duplicateCode();
+        if (categories.nameTaken(supplierId, r.name(), null)) {
+            throw duplicateName();
         }
-        try {
-            return DishCategoryResponse.from(categories.saveAndFlush(
-                    DishCategory.create(r.code(), r.name(), suppliers.getReferenceById(supplierId))));
-        } catch (DataIntegrityViolationException e) {
-            // Hai yêu cầu cùng mã đến cùng lúc: chỉ mục chặn; lỗi ràng buộc khác ném tiếp.
-            if (violates(e, UNIQUE_CODE)) {
-                throw duplicateCode();
-            }
-            throw e;
-        }
+        return DishCategoryResponse.from(save(DishCategory.create(r.name(), suppliers.getReferenceById(supplierId))));
     }
 
     @Transactional
     public DishCategoryResponse rename(long supplierId, long id, DishCategoryRequest r) {
         DishCategory c = own(supplierId, id);
+        if (categories.nameTaken(supplierId, r.name(), id)) {
+            throw duplicateName();
+        }
         c.rename(r.name());
-        return DishCategoryResponse.from(c);
+        return DishCategoryResponse.from(save(c));
     }
 
     @Transactional
@@ -80,7 +74,19 @@ public class DishCategoryService {
         return e.getCause() instanceof ConstraintViolationException c && constraint.equals(c.getConstraintName());
     }
 
-    private static BusinessException duplicateCode() {
-        return new BusinessException(HttpStatus.CONFLICT, DUPLICATE_CODE, Map.of("errors", Map.of("code", DUPLICATE_CODE)));
+    private DishCategory save(DishCategory c) {
+        try {
+            return categories.saveAndFlush(c);
+        } catch (DataIntegrityViolationException e) {
+            // Hai yêu cầu cùng tên đến cùng lúc: chỉ mục chặn; lỗi ràng buộc khác ném tiếp.
+            if (violates(e, UNIQUE_NAME)) {
+                throw duplicateName();
+            }
+            throw e;
+        }
+    }
+
+    private static BusinessException duplicateName() {
+        return new BusinessException(HttpStatus.CONFLICT, DUPLICATE_NAME, Map.of("errors", Map.of("name", DUPLICATE_NAME)));
     }
 }

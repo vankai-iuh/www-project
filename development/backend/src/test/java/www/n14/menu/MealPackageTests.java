@@ -32,7 +32,6 @@ class MealPackageTests extends IntegrationTest {
     private static final String ITEMS_REQUIRED =
             "Mỗi nhóm món cần ít nhất một cơ cấu món; nhóm món và cơ cấu món không được lặp lại.";
     private static final String QUANTITY_RANGE = "Số lượng chọn phải từ 1 tới số cơ cấu món của nhóm.";
-    private static final String DUPLICATE_CODE = "Mã gói đã tồn tại.";
     private static final String ITEM_IN_USE =
             "Cơ cấu món đã được dùng trong gói suất nên không xóa được. Bạn có thể chọn Ngừng dùng.";
 
@@ -48,10 +47,10 @@ class MealPackageTests extends IntegrationTest {
         long account = supplierAccount("tam@phucloc.vn");
         supplier = bearer(account);
         supplierId = jdbc.queryForObject("select supplier_id from user_account where id = ?", Long.class, account);
-        savory = category(supplierId, "MM", "Món mặn");
-        rice = category(supplierId, "COM", "Cơm");
-        soup = category(supplierId, "MCANH", "Canh");
-        veg = category(supplierId, "MCHAY", "Món chay");
+        savory = category(supplierId, "Món mặn");
+        rice = category(supplierId, "Cơm");
+        soup = category(supplierId, "Canh");
+        veg = category(supplierId, "Món chay");
         savory1 = item(savory, "Món mặn 1");
         savory2 = item(savory, "Món mặn 2");
         rice1 = item(rice, "Cơm 1");
@@ -59,9 +58,9 @@ class MealPackageTests extends IntegrationTest {
         veg1 = item(veg, "Món chay 1");
     }
 
-    private long category(long supplier, String code, String name) {
-        return jdbc.queryForObject("insert into dish_category (code, name, status, supplier_id) values "
-                + "(?, ?, 'ACTIVE', ?) returning id", Long.class, code, name, supplier);
+    private long category(long supplier, String name) {
+        return jdbc.queryForObject("insert into dish_category (name, status, supplier_id) values "
+                + "(?, 'ACTIVE', ?) returning id", Long.class, name, supplier);
     }
 
     private long item(long categoryId, String name) throws Exception {
@@ -95,13 +94,13 @@ class MealPackageTests extends IntegrationTest {
         return Map.of("name", name, "groups", List.of(groups));
     }
 
-    private static Map<String, Object> pkg(String code, String name, Object... portions) {
-        return Map.of("code", code, "name", name, "portions", List.of(portions));
+    private static Map<String, Object> pkg(String name, Object... portions) {
+        return Map.of("name", name, "portions", List.of(portions));
     }
 
     /** G01 theo ví dụ hướng dẫn: Phần mặn (Món mặn chính chọn 1 trong 2, Cơm, Canh), Phần chay (Món chay chính). */
     private Map<String, Object> g01() {
-        return pkg("g01", "Suất thường",
+        return pkg("Suất thường",
                 portion("Phần mặn", group(savory, "MAIN", 1, savory2, savory1), group(rice, "SIDE", 1, rice1),
                         group(soup, "SIDE", 1, soup1)),
                 portion("Phần chay", group(veg, "MAIN", 1, veg1)));
@@ -112,7 +111,7 @@ class MealPackageTests extends IntegrationTest {
     @Test
     void supplierSavesG01WithTwoPortionsAndReadsItBack() throws Exception {
         long id = id(send(supplier, post(PACKAGES), g01()).andExpect(status().isCreated())
-                .andExpect(jsonPath("$.code").value("G01")).andExpect(jsonPath("$.status").value("ACTIVE"))
+                .andExpect(jsonPath("$.code").value("G00001")).andExpect(jsonPath("$.status").value("ACTIVE"))
                 .andExpect(jsonPath("$.usedInPriceList").value(false))
                 .andExpect(jsonPath("$.samplePrice").isEmpty())
                 .andExpect(jsonPath("$.portions[*].name").value(contains("Phần mặn", "Phần chay")))
@@ -125,7 +124,7 @@ class MealPackageTests extends IntegrationTest {
                 .andExpect(jsonPath("$.portions[0].groups[0].items[*].displayName").value(contains("Món mặn 1", "Món mặn 2")))
                 .andExpect(jsonPath("$.portions[1].groups[0].categoryStatus").value("ACTIVE"));
         as(supplier, get(PACKAGES)).andExpect(status().isOk())
-                .andExpect(jsonPath("$[0].code").value("G01"))
+                .andExpect(jsonPath("$[0].code").value("G00001"))
                 .andExpect(jsonPath("$[0].portions[0].groups[0].itemCount").value(2))
                 .andExpect(jsonPath("$[0].portions[0].groups[0].items").doesNotExist());
         assertThat(jdbc.queryForObject("select count(*) from portion_item", Integer.class)).isEqualTo(5);
@@ -134,20 +133,15 @@ class MealPackageTests extends IntegrationTest {
     @Test
     void editingReplacesTheWholeStructure() throws Exception {
         long id = id(send(supplier, post(PACKAGES), g01()).andExpect(status().isCreated()));
-        send(supplier, put(PACKAGES + "/{id}", id), pkg("G01B", "Suất thường mới",
+        send(supplier, put(PACKAGES + "/{id}", id), pkg("Suất thường mới",
                 portion("Phần mặn", group(savory, "MAIN", 2, savory1, savory2))))
-                .andExpect(status().isOk()).andExpect(jsonPath("$.code").value("G01B"))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.code").value("G00001"))
                 .andExpect(jsonPath("$.name").value("Suất thường mới"))
                 .andExpect(jsonPath("$.portions.length()").value(1))
                 .andExpect(jsonPath("$.portions[0].groups[0].selectionQuantity").value(2));
         assertThat(jdbc.queryForObject("select count(*) from portion", Integer.class)).isEqualTo(1);
         assertThat(jdbc.queryForObject("select count(*) from portion_dish_group", Integer.class)).isEqualTo(1);
         assertThat(jdbc.queryForObject("select count(*) from portion_item", Integer.class)).isEqualTo(2);
-        // Đổi sang mã của gói khác: 12.4.
-        send(supplier, post(PACKAGES), pkg("G02", "Suất chay", portion("Phần chay", group(veg, "MAIN", 1, veg1))))
-                .andExpect(status().isCreated());
-        send(supplier, put(PACKAGES + "/{id}", id), pkg("G02", "Trùng", portion("P", group(savory, "MAIN", 1, savory1))))
-                .andExpect(status().isConflict()).andExpect(jsonPath("$.errors.code").value(DUPLICATE_CODE));
     }
 
     // ---- ngoại lệ ----
@@ -155,32 +149,31 @@ class MealPackageTests extends IntegrationTest {
     @Test
     void structureErrorsComeWithSpecMessagesAndPaths() throws Exception {
         // 12.1
-        send(supplier, post(PACKAGES), pkg("G01", "S", portion("Phần mặn", group(rice, "SIDE", 1, rice1))))
+        send(supplier, post(PACKAGES), pkg("S", portion("Phần mặn", group(rice, "SIDE", 1, rice1))))
                 .andExpect(status().isBadRequest()).andExpect(jsonPath("$.detail").value(ONE_MAIN))
                 .andExpect(jsonPath("$.errors['portions[0]']").value(ONE_MAIN));
         // 12.2: nhóm không có cơ cấu món; cơ cấu món lặp ở hai phần.
-        send(supplier, post(PACKAGES), pkg("G01", "S", portion("Phần mặn", group(savory, "MAIN", 1))))
+        send(supplier, post(PACKAGES), pkg("S", portion("Phần mặn", group(savory, "MAIN", 1))))
                 .andExpect(status().isBadRequest()).andExpect(jsonPath("$.detail").value(ITEMS_REQUIRED))
                 .andExpect(jsonPath("$.errors['portions[0].groups[0]']").value(ITEMS_REQUIRED));
-        send(supplier, post(PACKAGES), pkg("G01", "S", portion("A", group(savory, "MAIN", 1, savory1)),
+        send(supplier, post(PACKAGES), pkg("S", portion("A", group(savory, "MAIN", 1, savory1)),
                 portion("B", group(savory, "MAIN", 1, savory1))))
                 .andExpect(status().isBadRequest()).andExpect(jsonPath("$.errors['portions[1].groups[0]']").value(ITEMS_REQUIRED));
         // 12.3
-        send(supplier, post(PACKAGES), pkg("G01", "S", portion("Phần mặn", group(savory, "MAIN", 3, savory1, savory2))))
+        send(supplier, post(PACKAGES), pkg("S", portion("Phần mặn", group(savory, "MAIN", 3, savory1, savory2))))
                 .andExpect(status().isBadRequest()).andExpect(jsonPath("$.detail").value(QUANTITY_RANGE))
                 .andExpect(jsonPath("$.errors['portions[0].groups[0].selectionQuantity']").value(QUANTITY_RANGE));
         // BR-28.3
-        send(supplier, post(PACKAGES), pkg("G01", "S", portion("Phần mặn", group(savory, "MAIN", 1, soup1))))
+        send(supplier, post(PACKAGES), pkg("S", portion("Phần mặn", group(savory, "MAIN", 1, soup1))))
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.detail").value("Cơ cấu món Canh 1 không thuộc nhóm món Món mặn."));
         // Thiếu phần; ô bắt buộc.
-        send(supplier, post(PACKAGES), pkg("G01", "S")).andExpect(status().isBadRequest())
+        send(supplier, post(PACKAGES), pkg("S")).andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.detail").value("Gói cần ít nhất một phần."))
                 .andExpect(jsonPath("$.errors.portions").value("Gói cần ít nhất một phần."));
         Map<String, Object> noCategory = group(savory, "MAIN", 1, savory1);
         noCategory.remove("dishCategoryId");
-        send(supplier, post(PACKAGES), pkg("", "", portion("", noCategory))).andExpect(status().isBadRequest())
-                .andExpect(jsonPath("$.errors.code").value("Vui lòng nhập mã gói."))
+        send(supplier, post(PACKAGES), pkg("", portion("", noCategory))).andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.errors.name").value("Vui lòng nhập tên gói."))
                 .andExpect(jsonPath("$.errors['portions[0].name']").value("Vui lòng nhập tên phần."))
                 .andExpect(jsonPath("$.errors['portions[0].groups[0].dishCategoryId']").value("Vui lòng chọn nhóm món."));
@@ -188,10 +181,11 @@ class MealPackageTests extends IntegrationTest {
     }
 
     @Test
-    void duplicateCodeIsRejectedEvenAfterDeletion() throws Exception {
-        long id = id(send(supplier, post(PACKAGES), g01()).andExpect(status().isCreated()));
-        send(supplier, post(PACKAGES), g01()).andExpect(status().isConflict())
-                .andExpect(jsonPath("$.detail").value(DUPLICATE_CODE)).andExpect(jsonPath("$.errors.code").value(DUPLICATE_CODE));
+    void codeIsIssuedInSequenceAndNotReusedAfterDeletion() throws Exception {
+        Map<String, Object> withCode = new LinkedHashMap<>(g01());
+        withCode.put("code", "ZZ");   // mã gửi kèm bị bỏ qua (BR-28.7, Q-91)
+        long id = id(send(supplier, post(PACKAGES), withCode).andExpect(status().isCreated())
+                .andExpect(jsonPath("$.code").value("G00001")));
 
         as(supplier, delete(PACKAGES + "/{id}", id)).andExpect(status().isNoContent());
         as(supplier, get(PACKAGES + "/{id}", id)).andExpect(status().isNotFound())
@@ -199,14 +193,15 @@ class MealPackageTests extends IntegrationTest {
         as(supplier, get(PACKAGES)).andExpect(jsonPath("$.length()").value(0));
         assertThat(jdbc.queryForObject("select count(*) from portion", Integer.class)).isZero();
         assertThat(jdbc.queryForObject("select count(*) from portion_item", Integer.class)).isZero();
-        send(supplier, post(PACKAGES), g01()).andExpect(status().isConflict())
-                .andExpect(jsonPath("$.errors.code").value(DUPLICATE_CODE));
         // Cơ cấu món chỉ dùng trong gói đã xóa thì xóa được.
         as(supplier, delete(ITEMS + "/{id}", veg1)).andExpect(status().isNoContent());
+        // Gói đã xóa giữ số của nó.
+        send(supplier, post(PACKAGES), pkg("Suất mặn", portion("Phần mặn", group(savory, "MAIN", 1, savory1))))
+                .andExpect(status().isCreated()).andExpect(jsonPath("$.code").value("G00002"));
     }
 
     @Test
-    void packageInPriceListCannotBeDeletedNorRecoded() throws Exception {
+    void packageInPriceListCannotBeDeletedAndKeepsItsCode() throws Exception {
         long id = id(send(supplier, post(PACKAGES), g01()).andExpect(status().isCreated()));
         jdbc.update("insert into template_price_item (sample_price, supplier_id, meal_package_id) values (35000, ?, ?)",
                 supplierId, id);
@@ -216,11 +211,9 @@ class MealPackageTests extends IntegrationTest {
                 .value("Gói đã được dùng trong bảng giá nên không xóa được. Bạn có thể chọn Ngừng dùng."));
         Map<String, Object> recoded = new LinkedHashMap<>(g01());
         recoded.put("code", "G09");
-        send(supplier, put(PACKAGES + "/{id}", id), recoded).andExpect(status().isConflict())
-                .andExpect(jsonPath("$.errors.code").value("Mã gói đã được dùng trong bảng giá nên không sửa được."));
-        recoded.put("code", "G01");
         recoded.put("name", "Suất thường 2");
-        send(supplier, put(PACKAGES + "/{id}", id), recoded).andExpect(status().isOk());
+        send(supplier, put(PACKAGES + "/{id}", id), recoded).andExpect(status().isOk())
+                .andExpect(jsonPath("$.code").value("G00001")).andExpect(jsonPath("$.name").value("Suất thường 2"));
     }
 
     @Test
@@ -238,10 +231,10 @@ class MealPackageTests extends IntegrationTest {
         send(supplier, put(PACKAGES + "/{id}", id), g01()).andExpect(status().isOk())
                 .andExpect(jsonPath("$.portions[1].groups[0].categoryStatus").value("INACTIVE"))
                 .andExpect(jsonPath("$.portions[0].groups[0].items[0].status").value("INACTIVE"));
-        send(supplier, post(PACKAGES), pkg("G02", "S", portion("Phần chay", group(veg, "MAIN", 1, veg1))))
+        send(supplier, post(PACKAGES), pkg("S", portion("Phần chay", group(veg, "MAIN", 1, veg1))))
                 .andExpect(status().isBadRequest()).andExpect(jsonPath("$.detail").value("Nhóm món Món chay đã ngừng dùng."))
                 .andExpect(jsonPath("$.errors['portions[0].groups[0]']").value("Nhóm món Món chay đã ngừng dùng."));
-        send(supplier, post(PACKAGES), pkg("G02", "S", portion("Phần mặn", group(savory, "MAIN", 1, savory1))))
+        send(supplier, post(PACKAGES), pkg("S", portion("Phần mặn", group(savory, "MAIN", 1, savory1))))
                 .andExpect(status().isBadRequest()).andExpect(jsonPath("$.detail").value("Cơ cấu món Món mặn 1 đã ngừng dùng."));
     }
 
@@ -250,7 +243,7 @@ class MealPackageTests extends IntegrationTest {
     @Test
     void structureItemCatalog() throws Exception {
         as(supplier, get(ITEMS)).andExpect(status().isOk()).andExpect(jsonPath("$[*].displayName")
-                .value(contains("Cơm 1", "Canh 1", "Món chay 1", "Món mặn 1", "Món mặn 2")));   // COM, MCANH, MCHAY, MM
+                .value(contains("Món mặn 1", "Món mặn 2", "Cơm 1", "Canh 1", "Món chay 1")));   // theo thứ tự tạo nhóm
         as(supplier, get(ITEMS).param("categoryId", String.valueOf(savory))).andExpect(jsonPath("$.length()").value(2));
         send(supplier, post(ITEMS), Map.of("dishCategoryId", savory, "displayName", " món mặn 1 "))
                 .andExpect(status().isConflict()).andExpect(jsonPath("$.errors.displayName")
@@ -274,7 +267,7 @@ class MealPackageTests extends IntegrationTest {
                 .andExpect(status().isBadRequest()).andExpect(jsonPath("$.detail").value("Nhóm món Cơm đã ngừng dùng."));
 
         // Đang dùng trong gói: chặn xóa.
-        send(supplier, post(PACKAGES), pkg("G01", "S", portion("P", group(savory, "MAIN", 1, savory1))))
+        send(supplier, post(PACKAGES), pkg("S", portion("P", group(savory, "MAIN", 1, savory1))))
                 .andExpect(status().isCreated());
         as(supplier, delete(ITEMS + "/{id}", savory1)).andExpect(status().isConflict())
                 .andExpect(jsonPath("$.detail").value(ITEM_IN_USE));
@@ -315,7 +308,7 @@ class MealPackageTests extends IntegrationTest {
         String other = bearer(supplierAccount("lan@anlanh.vn"));
         long otherSupplier = jdbc.queryForObject("select supplier_id from user_account where email = 'lan@anlanh.vn'",
                 Long.class);
-        long otherCategory = category(otherSupplier, "MM", "Món mặn");
+        long otherCategory = category(otherSupplier, "Món mặn");
 
         as(other, get(PACKAGES)).andExpect(status().isOk()).andExpect(jsonPath("$.length()").value(0));
         as(other, get(PACKAGES + "/{id}", id)).andExpect(status().isNotFound())
@@ -326,7 +319,7 @@ class MealPackageTests extends IntegrationTest {
         // Dùng nhóm, cơ cấu món của nhà cung cấp khác.
         send(other, post(PACKAGES), g01()).andExpect(status().isNotFound())
                 .andExpect(jsonPath("$.detail").value("Không tìm thấy nhóm món."));
-        send(other, post(PACKAGES), pkg("G01", "S", portion("P", group(otherCategory, "MAIN", 1, savory1))))
+        send(other, post(PACKAGES), pkg("S", portion("P", group(otherCategory, "MAIN", 1, savory1))))
                 .andExpect(status().isNotFound()).andExpect(jsonPath("$.detail").value("Không tìm thấy cơ cấu món."));
         as(other, get(ITEMS)).andExpect(jsonPath("$.length()").value(0));
         as(other, get(ITEMS).param("categoryId", String.valueOf(savory))).andExpect(status().isNotFound())

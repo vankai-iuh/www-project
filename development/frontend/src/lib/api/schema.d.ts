@@ -2218,7 +2218,6 @@ export interface components {
             structureItemIds?: number[];
         };
         PackageRequest: {
-            code: string;
             name: string;
             portions?: components["schemas"]["PortionRequest"][];
         };
@@ -2409,7 +2408,6 @@ export interface components {
             status?: "ACTIVE" | "INACTIVE";
         };
         DishRequest: {
-            code?: string;
             name: string;
             description?: string;
             categoryIds?: number[];
@@ -2418,7 +2416,6 @@ export interface components {
         DishCategoryResponse: {
             /** Format: int64 */
             id?: number;
-            code?: string;
             name?: string;
             /** @enum {string} */
             status?: "ACTIVE" | "INACTIVE";
@@ -2435,7 +2432,6 @@ export interface components {
             categories?: components["schemas"]["DishCategoryResponse"][];
         };
         DishCategoryRequest: {
-            code?: string;
             name: string;
         };
         EmployeeUpdateRequest: {

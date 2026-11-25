@@ -7,10 +7,10 @@ import { DishFormDialog } from "./dish-form-dialog";
 
 const user = userEvent.setup();
 const cats: DishCategory[] = [
-  { id: 1, code: "MAN", name: "Món mặn", status: "ACTIVE" },
-  { id: 2, code: "CHAY", name: "Món chay", status: "INACTIVE" },
+  { id: 1, name: "Món mặn", status: "ACTIVE" },
+  { id: 2, name: "Món chay", status: "INACTIVE" },
 ];
-const dish: Dish = { id: 5, code: "M01", name: "Gà kho gừng", description: "", hasImage: false, status: "ACTIVE", categories: [cats[0], cats[1]] };
+const dish: Dish = { id: 5, code: "M00001", name: "Gà kho gừng", description: "", hasImage: false, status: "ACTIVE", categories: [cats[0], cats[1]] };
 const requests: Request[] = [];
 let reply: () => Response;
 
@@ -29,33 +29,37 @@ const open = (d?: Dish) => render(
 );
 const save = () => user.click(screen.getByRole("button", { name: "Lưu" }));
 
-test("thiếu mã, tên hiện đúng câu và không gửi", async () => {
+test("món mới: không có ô nhập mã; thiếu tên hiện đúng câu và không gửi", async () => {
   open();
+  expect(screen.getByText("Mã món được cấp khi lưu.")).toBeTruthy();
+  expect(screen.queryByRole("textbox", { name: "Mã món" })).toBeNull();
   await save();
-  expect(await screen.findByText("Vui lòng nhập mã món.")).toBeTruthy();
-  expect(screen.getByText("Vui lòng nhập tên món.")).toBeTruthy();
+  expect(await screen.findByText("Vui lòng nhập tên món.")).toBeTruthy();
   expect(requests).toHaveLength(0);
 });
 
-test("mã sai định dạng hiện câu định dạng; chữ thường tự đổi sang hoa", async () => {
-  open();
+test("sửa món: mã hiện chỉ đọc và không gửi lên (Q-91)", async () => {
+  reply = () => new Response(JSON.stringify(dish), { status: 200, headers: { "Content-Type": "application/json" } });
+  open(dish);
   const code = screen.getByLabelText("Mã món") as HTMLInputElement;
-  await user.type(code, "m 01");
-  expect(code.value).toBe("M 01");
+  expect(code.readOnly).toBe(true);
+  expect(code.value).toBe("M00001");
   await save();
-  expect(await screen.findByText("Mã chỉ gồm chữ cái không dấu, chữ số, dấu gạch dưới, tối đa 20 ký tự.")).toBeTruthy();
+  await vi.waitFor(() => expect(requests).toHaveLength(1));
+  expect(await requests[0].json()).not.toHaveProperty("code");
 });
 
 test("không chọn nhóm: hiện hộp xác nhận, Vẫn lưu mới gửi kèm confirmNoCategory", async () => {
   open();
-  await user.type(screen.getByLabelText("Mã món"), "M02");
   await user.type(screen.getByLabelText("Tên món"), "Canh chua");
   await save();
   expect(await screen.findByText("Món chưa thuộc nhóm món nào nên sẽ không chọn được khi điền thực đơn.")).toBeTruthy();
   expect(requests).toHaveLength(0);
   await user.click(screen.getByRole("button", { name: "Vẫn lưu" }));
   await vi.waitFor(() => expect(requests).toHaveLength(1));
-  expect(await requests[0].json()).toMatchObject({ code: "M02", categoryIds: [], confirmNoCategory: true });
+  const body = await requests[0].json();
+  expect(body).toMatchObject({ categoryIds: [], confirmNoCategory: true });
+  expect(body).not.toHaveProperty("code");
 });
 
 test("lỗi 409 khi bỏ nhóm: hiện câu 3a.2.1 và danh sách chỗ đang dùng, giữ dữ liệu", async () => {
@@ -99,7 +103,6 @@ test("thêm món, ảnh lỗi: chuyển sang sửa, câu lỗi dưới ô Ảnh;
     return ++imagePosts === 1 ? json({ status: 400, detail: imageError }, 400) : json({ ...dish, id: 9, hasImage: true }, 200);
   };
   open();
-  await user.type(screen.getByLabelText("Mã món"), "M09");
   await user.type(screen.getByLabelText("Tên món"), "Cá kho");
   await user.click(screen.getByRole("checkbox", { name: "Món mặn" }));
   await user.upload(screen.getByLabelText("Chọn ảnh"), new File(["x"], "a.png", { type: "image/png" }));

@@ -477,23 +477,23 @@ Thông báo: người nhận của từng sự kiện theo bảng sự kiện th
 
 #### UC-25 Quản lý ngân hàng món và nhóm món
 
-> Module `menu`. Liên quan: UC-27, UC-28, UC-29; Q-42, Q-53, Q-58, Q-59, Q-80; Cập nhật 13/11/2026: danh mục nguyên liệu và định lượng chuyển giai đoạn 2 (Q-42).
+> Module `menu`. Liên quan: UC-27, UC-28, UC-29; Q-42, Q-53, Q-58, Q-59, Q-80, Q-91; Cập nhật 13/11/2026: danh mục nguyên liệu và định lượng chuyển giai đoạn 2 (Q-42).
 
 **Quy trình quản lý ngân hàng món**
 
 - B1: NCC rà danh mục nhóm món (có sẵn bộ mặc định), thêm hoặc sửa nhóm khi cần.
-- B2: NCC thêm món: mã món, tên món, các nhóm món của món, mô tả và ảnh (tùy chọn).
-- B3: Hệ thống kiểm tra và lưu món ở trạng thái đang dùng.
+- B2: NCC thêm món: tên món, các nhóm món của món, mô tả và ảnh (tùy chọn).
+- B3: Hệ thống kiểm tra, cấp mã món và lưu món ở trạng thái đang dùng.
 - B4: Khi cần, NCC sửa món, ngừng sử dụng món, hoặc xóa món chưa từng được dùng.
 
 **Quy tắc nghiệp vụ**
 
-- BR-25.1: Mã món là duy nhất trong phạm vi một NCC. Ngân hàng món dùng chung cho mọi hợp đồng của NCC.
+- BR-25.1: Mã món do hệ thống cấp khi lưu món, gồm chữ M và số thứ tự 5 chữ số theo dãy riêng của từng NCC (vd M00001); vượt 99999 thì mã dài thêm. Mã món không sửa được và không được tái sử dụng, kể cả khi món bị xóa (Q-91). Ngân hàng món dùng chung cho mọi hợp đồng của NCC.
 - BR-25.2: Mỗi món thuộc một hoặc nhiều nhóm món, chọn từ danh mục nhóm món của NCC. Một dòng thực đơn tuần chỉ nhận món thuộc nhóm món của dòng đó; món chưa được gắn nhóm nào thì không chọn được khi điền thực đơn (Q-58).
 - BR-25.3: Giai đoạn 1 chỉ quản lý món: mỗi món gồm mã, tên, các nhóm món, mô tả, ảnh và trạng thái; món không có định lượng (Q-42, cập nhật 13/11/2026).
 - BR-25.4: Danh mục nguyên liệu và định lượng của món (lượng nguyên liệu cho 1 phần, dùng cho phiếu tổng hợp UC-35) thuộc giai đoạn 2 (Q-42; xem `analysis/scenario-phase2.md` GĐ2).
 - BR-25.5: Món đã được dùng trong thực đơn tuần thì không xóa được, chỉ ngừng sử dụng được. Món ngừng sử dụng không chọn được cho thực đơn mới, nhưng lịch sử vẫn giữ. Món ngừng sử dụng không bị gỡ khỏi các ô đã điền; hệ thống liệt kê các ô từ hôm nay trở đi và các thực đơn phục vụ đang dùng món làm món mặc định để NCC tự đổi. Món mặc định đã ngừng sử dụng bị bỏ qua khi khởi tạo thực đơn tuần và khi lấp ô trống (Q-80).
-- BR-25.6: NCC tự quản lý danh mục nhóm món, gồm mã và tên. Khi NCC được tạo, hệ thống khởi tạo sẵn bộ mặc định: MM Món mặn, MCHAY Món chay, COM Cơm, MCANH Canh, CANHCHAY Canh chay, MX Xào, XAOCHAY Xào chay, TM Tráng miệng. NCC thêm, sửa tên hoặc ngừng dùng được; mã nhóm là duy nhất trong một NCC. Ngừng dùng một nhóm chỉ chặn dùng mới (không chọn được cho cơ cấu suất mới, không gắn được cho món mới); gói, bảng giá và thực đơn đang dùng nhóm giữ nguyên (Q-59). Nhóm món chay riêng dùng cho phần chay để không lọt món mặn (Q-58).
+- BR-25.6: NCC tự quản lý danh mục nhóm món. Nhóm món chỉ có tên, không có mã; tên nhóm là duy nhất trong một NCC, không phân biệt chữ hoa và chữ thường (Q-91). Khi NCC được tạo, hệ thống khởi tạo sẵn bộ mặc định: Món mặn, Món chay, Cơm, Canh, Canh chay, Xào, Xào chay, Tráng miệng. NCC thêm, sửa tên hoặc ngừng dùng được. Ngừng dùng một nhóm chỉ chặn dùng mới (không chọn được cho cơ cấu suất mới, không gắn được cho món mới); gói, bảng giá và thực đơn đang dùng nhóm giữ nguyên (Q-59). Nhóm món chay riêng dùng cho phần chay để không lọt món mặn (Q-58).
 - BR-25.7: Thêm nhóm cho món luôn được. Bỏ một nhóm khỏi món bị chặn nếu món đang nằm ở ô thực đơn tuần có ngày phục vụ từ hôm nay trở đi thuộc nhóm đó, hoặc đang là món mặc định của cơ cấu món thuộc nhóm đó; hệ thống liệt kê các chỗ đang dùng để NCC đổi món trước. Ô của các ngày đã qua là lịch sử, không bị ảnh hưởng. Giúp giữ quy tắc mỗi dòng chỉ chứa món thuộc nhóm món của dòng (Q-58, Q-59).
 
 **Đặc tả use case**
@@ -507,21 +507,20 @@ Thông báo: người nhận của từng sự kiện theo bảng sự kiện th
 | **Luồng sự kiện chính (Basic flows)** | |
 | **NCC** | **Hệ thống** |
 | 1. NCC chọn "Ngân hàng món". | 2. Hệ thống hiển thị danh sách món (mã, tên, các nhóm món, trạng thái), lọc được theo nhóm món. |
-| 3. NCC bấm "Thêm món", nhập mã món, tên món, chọn một hoặc nhiều nhóm món, nhập mô tả và ảnh (tùy chọn), rồi bấm "Lưu". | 4. Hệ thống kiểm tra mã món chưa trùng. |
-| | 5. Hệ thống lưu món ở trạng thái `ACTIVE` và thông báo: "Đã thêm món <tên món> (<mã món>)." |
+| 3. NCC bấm "Thêm món", nhập tên món, chọn một hoặc nhiều nhóm món, nhập mô tả và ảnh (tùy chọn), rồi bấm "Lưu". | 4. Hệ thống kiểm tra các trường bắt buộc và các nhóm món đã chọn. |
+| | 5. Hệ thống cấp mã món (BR-25.1), lưu món ở trạng thái `ACTIVE` và thông báo: "Đã thêm món <tên món> (<mã món>)." |
 | **Luồng sự kiện thay thế (Alternative Flows)** | |
 | **NCC** | **Hệ thống** |
-| 3a.1 NCC chọn một món có sẵn, sửa thông tin hoặc nhóm món, rồi bấm "Lưu". | 3a.2 Hệ thống kiểm tra như bước 4 và lưu thay đổi, rồi quay lại bước 2. |
+| 3a.1 NCC chọn một món có sẵn, sửa tên, mô tả, ảnh hoặc nhóm món (mã món không sửa được), rồi bấm "Lưu". | 3a.2 Hệ thống kiểm tra như bước 4 và lưu thay đổi, rồi quay lại bước 2. |
 | 3b.1 NCC chọn một món và bấm "Ngừng sử dụng". | 3b.2 Hệ thống chuyển món sang `INACTIVE`. Món không còn trong danh sách chọn món của thực đơn tuần mới; các ô đã điền vẫn giữ món. Hệ thống liệt kê các ô từ hôm nay trở đi và các thực đơn phục vụ đang dùng món làm món mặc định (BR-25.5), rồi quay lại bước 2. |
 | 3c.1 NCC chọn một món `INACTIVE` và bấm "Dùng lại". | 3c.2 Hệ thống chuyển món về `ACTIVE` và quay lại bước 2. |
 | 3d.1 NCC chọn một món và bấm "Xóa". | 3d.2 Hệ thống kiểm tra món chưa từng được dùng trong thực đơn tuần, rồi xóa món và quay lại bước 2. |
-| 3e.1 NCC mở "Danh mục nhóm món", thêm nhóm (mã, tên), sửa tên hoặc ngừng dùng một nhóm. | 3e.2 Hệ thống kiểm tra mã nhóm chưa trùng và lưu thay đổi. Nhóm ngừng dùng không còn chọn được cho cơ cấu mới và món mới; các gói đang dùng nhóm giữ nguyên. Hệ thống quay lại bước 2. |
+| 3e.1 NCC mở "Danh mục nhóm món", thêm nhóm (tên nhóm), sửa tên hoặc ngừng dùng một nhóm. | 3e.2 Hệ thống kiểm tra tên nhóm chưa trùng và lưu thay đổi. Nhóm ngừng dùng không còn chọn được cho cơ cấu mới và món mới; các gói đang dùng nhóm giữ nguyên. Hệ thống quay lại bước 2. |
 | | 4a.1 Nếu món chưa được gắn nhóm món nào, hệ thống cảnh báo: "Món chưa thuộc nhóm món nào nên sẽ không chọn được khi điền thực đơn." NCC xác nhận thì hệ thống tiếp tục bước 5; nếu không thì quay lại bước 3. |
 | **Luồng sự kiện ngoại lệ (Exception Flows)** | |
 | | 3a.2.1 Nếu NCC bỏ một nhóm món mà món đang được dùng ở ô thực đơn tuần từ hôm nay trở đi hoặc là món mặc định thuộc nhóm đó. Hệ thống thông báo: "Món đang được dùng ở <số ô> ô và <số món mặc định> món mặc định thuộc nhóm <tên nhóm món>. Vui lòng đổi món ở các chỗ này trước." kèm danh sách các chỗ đang dùng, và quay lại bước 3a.1. |
 | | 3d.2.1 Nếu món đã được dùng trong thực đơn tuần. Hệ thống thông báo: "Món đã được dùng trong thực đơn tuần nên không xóa được. Bạn có thể chọn Ngừng sử dụng." và kết thúc use case. |
-| | 3e.2.1 Nếu mã nhóm món đã tồn tại. Hệ thống thông báo: "Mã nhóm món đã tồn tại." và quay lại bước 3e.1. |
-| | 4.1 Nếu mã món đã tồn tại. Hệ thống thông báo: "Mã món đã tồn tại." và quay lại bước 3. |
+| | 3e.2.1 Nếu tên nhóm món đã tồn tại. Hệ thống thông báo: "Tên nhóm món đã tồn tại." và quay lại bước 3e.1. |
 
 **Các trạng thái** (món, G-09)
 
@@ -536,7 +535,7 @@ Thông báo: người nhận của từng sự kiện theo bảng sự kiện th
 
 **Quy trình thiết lập gói suất mẫu**
 
-- B1: NCC tạo gói suất mẫu: mã gói, tên gói.
+- B1: NCC tạo gói suất mẫu: tên gói. Hệ thống cấp mã gói khi lưu.
 - B2: NCC khai các cơ cấu phần của gói, vd Phần mặn, Phần chay.
 - B3: Với mỗi phần, NCC thêm các yêu cầu nhóm món: chọn nhóm món (vd Món mặn, Canh) và loại món (Món chính hoặc Món phụ).
 - B4: Với mỗi yêu cầu nhóm món, NCC chọn các cơ cấu món từ danh mục cơ cấu món của nhóm đó (tạo mới nếu chưa có), và nhập số lượng chọn (mặc định 1).
@@ -550,7 +549,7 @@ Thông báo: người nhận của từng sự kiện theo bảng sự kiện th
 - BR-28.4: Mọi yêu cầu nhóm món, cả Món chính lẫn Món phụ, có số lượng chọn n, mặc định 1, với 1 ≤ n ≤ k (k là số cơ cấu món của nhóm). n nhỏ hơn k thì nhân viên chọn từ 1 tới n món, bắt buộc ít nhất 1; n bằng k thì mọi món của nhóm đi kèm (Q-11, Q-74).
 - BR-28.5: Cơ cấu suất chỉ khai một lần, trong gói. Thực đơn phục vụ và thực đơn tuần dùng lại cơ cấu này, không khai lại (Q-53).
 - BR-28.6: Gói mẫu là nguồn của bảng giá mẫu, và qua bảng giá mẫu là nguồn để chép vào bảng giá riêng của từng doanh nghiệp (UC-16). Sửa gói mẫu không làm thay đổi các bảng giá đã tạo.
-- BR-28.7: Mã gói là duy nhất trong một NCC, cố định sau khi gói đã được chép vào bảng giá, và không được tái sử dụng. Mỗi dòng của cơ cấu được nhận diện bằng cặp (mã gói, cơ cấu món); một cơ cấu món chỉ xuất hiện một lần trong một gói. Cặp này dùng để khớp dòng khi tự cập nhật cơ cấu (Q-53), chép thực đơn tuần sang khách hàng khác (Q-38, giai đoạn 2) và so sánh phiên bản bảng giá (UC-17) (Q-58).
+- BR-28.7: Mã gói do hệ thống cấp khi lưu gói mẫu, gồm chữ G và số thứ tự 5 chữ số theo dãy riêng của từng NCC (vd G00001); vượt 99999 thì mã dài thêm. Mã gói không sửa được và không được tái sử dụng; gói chép vào bảng giá giữ mã của gói mẫu (Q-84, Q-91). Mỗi dòng của cơ cấu được nhận diện bằng cặp (mã gói, cơ cấu món); một cơ cấu món chỉ xuất hiện một lần trong một gói. Cặp này dùng để khớp dòng khi tự cập nhật cơ cấu (Q-53), chép thực đơn tuần sang khách hàng khác (Q-38, giai đoạn 2) và so sánh phiên bản bảng giá (UC-17) (Q-58).
 - BR-28.8: Gói suất mẫu chỉ gồm mã gói, tên gói và cơ cấu suất. Giá mẫu nhập ở bảng giá mẫu (UC-16), tách việc kỹ thuật (cơ cấu) khỏi việc thương mại (giá) như kịch bản GĐ2.
 - BR-28.9: Danh mục cơ cấu món do NCC quản lý. Mỗi mục có tên hiển thị (vd "Món mặn 1", "Canh 1") và thuộc đúng một nhóm món. Mục đã được dùng trong một gói thì không xóa, chỉ ngừng dùng; mục đã ngừng không được dùng lại cho nghĩa khác. Đổi tên hiển thị không ảnh hưởng việc khớp dòng. Giai đoạn 1 không có tên riêng theo từng thực đơn phục vụ (Q-58).
 - BR-28.10: Hệ thống hiển thị nghĩa của số lượng chọn ở từng nhóm (vd "Chọn 1 trong 2", "Đi kèm cả 2"). Khi thêm cơ cấu món vào một nhóm đã có, hệ thống hỏi NCC giữ hay đổi số lượng chọn. Giúp tránh đổi nghĩa gói vì giá trị mặc định: cùng n = 1, nhóm một cơ cấu món là đi kèm, nhóm hai cơ cấu món là chọn 1 trong 2 (Q-74).
@@ -567,25 +566,23 @@ Thông báo: người nhận của từng sự kiện theo bảng sự kiện th
 | **Luồng sự kiện chính (Basic flows)** | |
 | **NCC** | **Hệ thống** |
 | 1. NCC chọn "Gói suất mẫu". | 2. Hệ thống hiển thị danh sách gói mẫu (mã gói, tên, cơ cấu tóm tắt, giá mẫu nếu đã có trong bảng giá mẫu). |
-| 3. NCC bấm "Thêm gói", nhập mã gói và tên gói. | 4. Hệ thống hiển thị trình soạn cơ cấu suất. |
+| 3. NCC bấm "Thêm gói" và nhập tên gói. | 4. Hệ thống hiển thị trình soạn cơ cấu suất. |
 | 5. NCC bấm "Thêm phần" và nhập tên phần (vd Phần mặn). | 6. Hệ thống tạo phần trống. |
 | 7. NCC bấm "Thêm nhóm món", chọn nhóm món (vd Món mặn) và loại món (vd Món chính). | 8. Hệ thống hiển thị các cơ cấu món đang dùng thuộc nhóm món đã chọn trong danh mục. |
 | 9. NCC chọn các cơ cấu món (vd Món mặn 1, Món mặn 2) và nhập số lượng chọn (mặc định 1); lặp lại từ bước 7 đến bước 9 cho các nhóm món khác của phần (Cơm, Canh, Tráng miệng). | 10. Hệ thống hiển thị cơ cấu dạng cây gồm phần, nhóm món và cơ cấu món, kèm nghĩa của số lượng chọn ở từng nhóm (vd "Chọn 1 trong 2", "Đi kèm"). |
-| 11. NCC lặp lại từ bước 5 đến bước 9 cho các phần khác, rồi bấm "Lưu". | 12. Hệ thống kiểm tra các ràng buộc của cơ cấu và mã gói, lưu gói và thông báo: "Đã lưu gói <tên gói> (<mã gói>)." |
+| 11. NCC lặp lại từ bước 5 đến bước 9 cho các phần khác, rồi bấm "Lưu". | 12. Hệ thống kiểm tra các ràng buộc của cơ cấu, cấp mã gói (BR-28.7), lưu gói và thông báo: "Đã lưu gói <tên gói> (<mã gói>)." |
 | **Luồng sự kiện thay thế (Alternative Flows)** | |
 | **NCC** | **Hệ thống** |
-| 3a.1 NCC chọn một gói có sẵn, sửa mã gói, tên gói hoặc cơ cấu, rồi bấm "Lưu". | 3a.2 Hệ thống kiểm tra như bước 12 và lưu. Các bảng giá đã tạo từ gói này không thay đổi. Hệ thống quay lại bước 2. |
+| 3a.1 NCC chọn một gói có sẵn, sửa tên gói hoặc cơ cấu (mã gói không sửa được), rồi bấm "Lưu". | 3a.2 Hệ thống kiểm tra các ràng buộc của cơ cấu như bước 12 và lưu. Các bảng giá đã tạo từ gói này không thay đổi. Hệ thống quay lại bước 2. |
 | 3b.1 NCC chọn một gói và bấm "Xóa". | 3b.2 Hệ thống kiểm tra gói chưa từng có trong bảng giá mẫu hay bảng giá riêng, xóa gói và quay lại bước 2. |
 | 3c.1 NCC chọn một gói và bấm "Ngừng dùng". | 3c.2 Hệ thống chuyển gói sang `INACTIVE`, gỡ gói khỏi hồ sơ công khai, không cho chép gói vào bảng giá mới (BR-28.11) và quay lại bước 2. |
 | 8a.1 Cơ cấu món cần dùng chưa có trong danh mục. NCC bấm "Thêm cơ cấu món" và nhập tên hiển thị (vd "Món mặn 3"). | 8a.2 Hệ thống tạo mục mới trong danh mục cơ cấu món, thuộc nhóm món đang chọn, rồi quay lại bước 9. |
-| 9a.1 NCC thêm một cơ cấu món vào nhóm món đã có số lượng chọn (vd thêm Tráng miệng 3 vào nhóm Tráng miệng của G02). | 9a.2 Hệ thống hiển thị nghĩa mới của số lượng chọn hiện tại (vd "Số lượng chọn 1: đổi từ Đi kèm thành Chọn 1 trong 2") và hỏi NCC giữ hay đổi số lượng chọn. NCC chọn xong thì hệ thống quay lại bước 10. |
+| 9a.1 NCC thêm một cơ cấu món vào nhóm món đã có số lượng chọn (vd thêm Tráng miệng 3 vào nhóm Tráng miệng của G00002). | 9a.2 Hệ thống hiển thị nghĩa mới của số lượng chọn hiện tại (vd "Số lượng chọn 1: đổi từ Đi kèm thành Chọn 1 trong 2") và hỏi NCC giữ hay đổi số lượng chọn. NCC chọn xong thì hệ thống quay lại bước 10. |
 | **Luồng sự kiện ngoại lệ (Exception Flows)** | |
-| | 3a.2.1 Nếu NCC sửa mã của một gói đã được chép vào bảng giá. Hệ thống thông báo: "Mã gói đã được dùng trong bảng giá nên không sửa được.", không lưu mã mới và quay lại bước 3a.1. |
 | | 3b.2.1 Nếu gói đã có trong bảng giá mẫu hoặc bảng giá riêng. Hệ thống thông báo: "Gói đã được dùng trong bảng giá nên không xóa được. Bạn có thể chọn Ngừng dùng." và kết thúc use case. |
 | | 12.1 Nếu có phần không có nhóm món loại Món chính, hoặc có hơn một nhóm Món chính. Hệ thống thông báo: "Mỗi phần cần đúng một nhóm Món chính." và quay lại bước 7. |
 | | 12.2 Nếu có nhóm món chưa có cơ cấu món nào, một nhóm món xuất hiện hai lần trong cùng phần, hoặc một cơ cấu món xuất hiện hai lần trong gói. Hệ thống thông báo: "Mỗi nhóm món cần ít nhất một cơ cấu món; nhóm món và cơ cấu món không được lặp lại." và quay lại bước 7. |
 | | 12.3 Nếu số lượng chọn của một nhóm nhỏ hơn 1 hoặc lớn hơn số cơ cấu món của nhóm. Hệ thống thông báo: "Số lượng chọn phải từ 1 tới số cơ cấu món của nhóm." và quay lại bước 9. |
-| | 12.4 Nếu mã gói đã tồn tại. Hệ thống thông báo: "Mã gói đã tồn tại." và quay lại bước 3. |
 
 **Các trạng thái** (gói suất mẫu, Q-76)
 
@@ -1281,7 +1278,7 @@ Thông báo: người nhận của từng sự kiện theo bảng sự kiện th
 - BR-34.6: Đơn ghi số suất theo gói và phần, kèm số phần theo từng món thuộc nhóm có lựa chọn, kể cả món phụ (một suất chọn nhiều món được tính một phần cho mỗi món; món thuộc nhóm đi kèm có số phần bằng số suất của phần; Q-58, Q-74), bản sao địa chỉ giao hàng và giờ giao dự kiến. Đơn là đầu vào của phiếu giao nhận (UC-37); phiếu tổng hợp (UC-35) và danh sách phát suất (UC-40) thuộc giai đoạn 2.
 - BR-34.7: Lỗi khi tạo đơn của một ca thì hệ thống hủy toàn bộ thao tác của ca đó (không để đơn dở dang), giữ khóa đặt món, ghi nhật ký lỗi và chạy lại ở lần quét kế tiếp (G-23).
 - BR-34.8: Dòng đơn lưu bản sao tại thời điểm chốt: mã gói, tên gói, tên phần, mã món, tên món và đơn giá. Phiếu giao nhận và bảng kê đọc từ bản sao, nên đổi tên gói hay tên món sau đó không làm đổi chứng từ cũ (Q-81).
-- BR-34.9: Mỗi đơn có mã dạng <số hợp đồng>-<ngày phục vụ yyyyMMdd>-<loại bữa>-<số thứ tự> (vd HĐ-2026-0015-20261026-TRUA-01). Giai đoạn 1 số thứ tự luôn là 01; ở giai đoạn 2, đơn bổ sung tăng số thứ tự (Q-81).
+- BR-34.9: Mỗi đơn có mã dạng <số hợp đồng>-<ngày phục vụ yyyyMMdd>-<số thứ tự> (vd HĐ-2026-0015-20261026-01). Số thứ tự 2 chữ số, đếm riêng theo hợp đồng và ngày phục vụ, cấp lúc chốt theo thứ tự chốt; ca không có lượt đặt không giữ số; số không tái sử dụng, kể cả khi đơn bị hủy. Loại bữa hiển thị cạnh mã đơn. Ở giai đoạn 2, đơn bổ sung lấy số kế tiếp trong ngày (Q-81, Q-92).
 - BR-34.10: Tác vụ chốt đơn và giao dịch đặt món cùng khóa bản ghi ngày và ca: tác vụ đặt cờ đã chốt rồi mới đọc lượt đặt, nên lượt đặt đang ghi dở đúng lúc chốt hoặc nằm trong đơn, hoặc bị từ chối (NFR-07).
 
 **Đặc tả use case**
@@ -1422,13 +1419,13 @@ Thông báo: người nhận của từng sự kiện theo bảng sự kiện th
 
 #### UC-22 Đối soát bảng kê và ghi nhận thanh toán
 
-> Module `payment`. Liên quan: UC-18, UC-21, UC-37, UC-38; Q-03, Q-24, Q-54, Q-70, Q-82, Q-87, Q-88; NFR-06, NFR-09, NFR-14.
+> Module `payment`. Liên quan: UC-18, UC-21, UC-37, UC-38; Q-03, Q-24, Q-54, Q-70, Q-82, Q-87, Q-88, Q-93; NFR-06, NFR-09, NFR-14.
 
 **Quy trình đối soát và thanh toán**
 
-- B1: NCC khai các phương thức thanh toán nhận tiền: Tiền mặt, Chuyển khoản kèm ngân hàng, số tài khoản và chủ tài khoản.
+- B1: NCC khai các phương thức thanh toán nhận tiền: Tiền mặt, Chuyển khoản kèm ngân hàng (chọn từ danh mục), số tài khoản và chủ tài khoản.
 - B2: Khi kỳ thanh toán kết thúc (hoặc khi đơn hoàn thành, với chu kỳ Ngày), hệ thống tạo bảng kê gồm các đơn hoàn thành của kỳ, rồi gửi cho hai bên. Kỳ đã kết thúc mà chưa có bảng kê (vd tác vụ tự động lỗi) thì NCC lập bảng kê thủ công.
-- B3: Admin doanh nghiệp mở bảng kê, chọn một phương thức thanh toán của NCC và bấm "Thanh toán"; hệ thống tạo phiếu thanh toán chờ xác nhận. Doanh nghiệp trả tiền ngoài hệ thống theo thông tin trên phiếu.
+- B3: Admin doanh nghiệp mở bảng kê, chọn một phương thức thanh toán của NCC và bấm "Thanh toán"; hệ thống tạo phiếu thanh toán chờ xác nhận và hiển thị thông tin trả tiền, với Chuyển khoản kèm mã QR. Doanh nghiệp trả tiền ngoài hệ thống, với Chuyển khoản thì quét mã QR.
 - B4: NCC nhận tiền và xác nhận phiếu với số tiền thực nhận, ngày nhận, phương thức thực tế, mã giao dịch. Một bảng kê trả được nhiều lần, mỗi lần một phiếu. Lần thu ghi nhầm thì NCC hủy lần thu kèm lý do.
 - B5: Hệ thống cập nhật trạng thái bảng kê; quá hạn mà chưa thu đủ thì nhắc doanh nghiệp.
 - B6: Hai bên xem sổ đối soát theo khoảng ngày.
@@ -1446,10 +1443,12 @@ Thông báo: người nhận của từng sự kiện theo bảng sự kiện th
 - BR-22.9: Kỳ không có đơn thì không tạo bảng kê (G-17). Tác vụ tạo bảng kê chạy lại không tạo trùng (NFR-06).
 - BR-22.10: Khi hợp đồng hết hạn hoặc chấm dứt, chu kỳ Tuần, Tháng, Quý tạo bảng kê cuối đúng lịch (00:00 ngày thứ hai sau ngày phục vụ cuối), gồm các đơn đã hoàn thành. Đơn hoàn thành sau thời điểm đó được gom vào một bảng kê bổ sung mang nhãn "Trễ", tạo khi đơn cuối cùng của hợp đồng hoàn thành; hạn thanh toán tính từ ngày tạo cộng số ngày theo hợp đồng. Nhãn "Trễ" không phải trạng thái thanh toán. Chu kỳ Ngày vẫn tạo bảng kê cho từng đơn (Q-70).
 - BR-22.11: Lần thu đã xác nhận (`RECORDED`) mà ghi nhầm thì không sửa trực tiếp. NCC hủy lần thu kèm lý do; lần thu được giữ lại với trạng thái `VOIDED` và không tính vào số đã thu. Hệ thống tính lại trạng thái bảng kê, thông báo cho Admin doanh nghiệp và ghi nhật ký (NFR-09, Q-82).
-- BR-22.12: NCC tự khai các phương thức thanh toán: Tiền mặt, hoặc Chuyển khoản kèm ngân hàng, số tài khoản và chủ tài khoản (bắt buộc với Chuyển khoản); được khai nhiều tài khoản. Phương thức không ghi trong hợp đồng, nên NCC thêm hoặc ngưng dùng một phương thức mà không phải lập lại hợp đồng, vd khi ngân hàng bị lỗi. Phương thức đã dùng cho lần thu thì không xóa được, chỉ ngưng dùng (`INACTIVE`), và không sửa được ngân hàng, số tài khoản, chủ tài khoản; muốn đổi tài khoản thì thêm phương thức mới và ngưng dùng phương thức cũ, để các lần thu cũ giữ đúng tài khoản đã nhận tiền (Q-87).
+- BR-22.12: NCC tự khai các phương thức thanh toán: Tiền mặt, hoặc Chuyển khoản kèm ngân hàng, số tài khoản và chủ tài khoản (bắt buộc với Chuyển khoản); ngân hàng chọn từ danh mục ngân hàng của hệ thống (kèm mã ngân hàng theo NAPAS, dùng để tạo mã VietQR, Q-93); được khai nhiều tài khoản. Phương thức không ghi trong hợp đồng, nên NCC thêm hoặc ngưng dùng một phương thức mà không phải lập lại hợp đồng, vd khi ngân hàng bị lỗi. Phương thức đã dùng cho lần thu thì không xóa được, chỉ ngưng dùng (`INACTIVE`), và không sửa được ngân hàng, số tài khoản, chủ tài khoản; muốn đổi tài khoản thì thêm phương thức mới và ngưng dùng phương thức cũ, để các lần thu cũ giữ đúng tài khoản đã nhận tiền (Q-87).
 - BR-22.13: Bảng kê hiển thị cho doanh nghiệp các phương thức thanh toán đang dùng (`ACTIVE`) của NCC; doanh nghiệp chọn một phương thức khi tạo phiếu. Khi xác nhận, NCC ghi phương thức thực tế đã nhận, được khác phương thức trên phiếu (vd doanh nghiệp trả tiền mặt vì ngân hàng bị lỗi) (Q-87).
-- BR-22.14: Phiếu thanh toán do Admin doanh nghiệp tạo từ bảng kê, ở trạng thái `PENDING`, có số tiền yêu cầu bằng số còn phải thu và một mã phiếu duy nhất; với Chuyển khoản, phiếu hiện ngân hàng, số tài khoản, chủ tài khoản và mã phiếu để ghi vào nội dung chuyển khoản. Mỗi bảng kê có tối đa một phiếu `PENDING`; bảng kê đã `PAID` thì không tạo phiếu. Phiếu giữ `PENDING`, không có thời hạn và không tự hủy, cho tới khi NCC xác nhận đã thu thì chuyển `RECORDED`; phiếu `PENDING` không tính vào số đã thu. Giai đoạn 1 xác nhận thủ công; mã VietQR và tự động xác nhận qua webhook thuộc giai đoạn 2 (Q-86, Q-87).
+- BR-22.14: Phiếu thanh toán do Admin doanh nghiệp tạo từ bảng kê, ở trạng thái `PENDING`, có số tiền yêu cầu bằng số còn phải thu và một mã phiếu dạng PM-<năm>-<5 chữ số>, theo dãy riêng của NCC và năm tạo phiếu (vd PM-2026-00008); mã phiếu không tái sử dụng, kể cả khi lần thu bị hủy. Với Chuyển khoản, hệ thống hiển thị hộp thoại thanh toán gồm ngân hàng, số tài khoản, chủ tài khoản, số tiền, nội dung chuyển khoản do hệ thống tạo dạng <mã phiếu> <số hợp đồng không dấu và không có dấu gạch> (vd PM-2026-00008 HD20260015) và mã VietQR chứa các thông tin này; doanh nghiệp quét mã để chuyển, không tự ghi nội dung. Mã VietQR do hệ thống tạo theo chuẩn của NAPAS, không gửi dữ liệu ra dịch vụ bên ngoài. Với Tiền mặt, hộp thoại hiển thị số tiền và mã phiếu. Mỗi bảng kê có tối đa một phiếu `PENDING`; bảng kê đã `PAID` thì không tạo phiếu. Phiếu giữ `PENDING`, không có thời hạn và không tự hủy, cho tới khi NCC xác nhận đã thu thì chuyển `RECORDED`; phiếu `PENDING` không tính vào số đã thu. Giai đoạn 1 NCC xác nhận thủ công (trừ chế độ demo, BR-22.17); tự động xác nhận qua webhook thuộc giai đoạn 2 (Q-86, Q-87, Q-93).
 - BR-22.15: NCC lập bảng kê thủ công cho một hợp đồng khi kỳ thanh toán đã kết thúc mà các đơn `COMPLETED` của kỳ chưa vào bảng kê nào, vd tác vụ tự động bị lỗi. Không lập được cho kỳ chưa kết thúc. Kỳ, các đơn được gom, tổng tiền và hạn thanh toán tính theo cùng quy tắc với bảng kê tự động (BR-22.1 đến BR-22.3, BR-22.5, BR-22.10); NCC chỉ chọn kỳ, không nhập hay sửa số liệu (BR-22.4). Mỗi kỳ chỉ có một bảng kê dù lập thủ công hay tự động: tác vụ tự động chạy sau đó bỏ qua kỳ đã có bảng kê (NFR-06). Việc lập thủ công được ghi nhật ký (NFR-09) (Q-88).
+- BR-22.16: Mỗi bảng kê có số dạng BK-<năm>-<5 chữ số>, theo dãy riêng của NCC và năm tạo bảng kê (vd BK-2026-00003); bảng kê tự động và bảng kê lập thủ công dùng chung một dãy. Năm lấy theo ngày tạo, không theo kỳ (vd bảng kê kỳ tháng 12/2026 tạo ngày 02/01/2027 mang số BK-2027-...). Số không tái sử dụng. Số bảng kê dùng để hai bên đối chiếu và hiển thị trên bảng kê, email và sổ đối soát (Q-93).
+- BR-22.17: Ở chế độ demo, hộp thoại thanh toán Chuyển khoản có nút "Xác nhận đã thanh toán" để mô phỏng việc tiền đã về. Bấm nút thì phiếu chuyển `RECORDED` với số tiền thực nhận bằng số tiền yêu cầu, phương thức Chuyển khoản, ngày nhận là hôm nay, nguồn "Mô phỏng"; bảng kê được tính lại trạng thái như bước 9, NCC nhận thông báo và vẫn hủy được lần thu (BR-22.11). Ở môi trường thật, nút này bị ẩn; NCC xác nhận thủ công cho tới khi có webhook ở giai đoạn 2 (Q-86, Q-93).
 
 **Đặc tả use case**
 
@@ -1458,13 +1457,13 @@ Thông báo: người nhận của từng sự kiện theo bảng sự kiện th
 | **Mô tả:** | Chức năng "Đối soát bảng kê và ghi nhận thanh toán" tự động tổng hợp giá trị các đơn đã hoàn thành theo kỳ thanh toán của hợp đồng thành bảng kê, cho phép doanh nghiệp tạo phiếu thanh toán, NCC xác nhận các lần thu, và cho phép hai bên theo dõi, đối soát việc thanh toán. |
 | **Actor:** | Bộ hẹn giờ («system»), NCC, Admin doanh nghiệp |
 | **Tiền điều kiện:** | Người dùng thao tác (NCC, Admin doanh nghiệp) đã đăng nhập (UC-03); các bước do Bộ hẹn giờ kích hoạt không cần đăng nhập. |
-| **Hậu điều kiện:** | Luồng chính: bảng kê được tạo ở `UNPAID` và gửi cho hai bên; phiếu thanh toán được tạo ở `PENDING`, được NCC xác nhận chuyển `RECORDED`, và bảng kê chuyển `PAID` hoặc `PARTIALLY_PAID`. Luồng 1d: bảng kê quá hạn được đánh dấu `OVERDUE` và doanh nghiệp nhận email nhắc. Luồng 1e: bảng kê do NCC lập thủ công được tạo ở `UNPAID` và gửi cho hai bên. Luồng 4b: phương thức thanh toán của NCC được lưu. Luồng 9a: lần thu bị hủy ở `VOIDED` và trạng thái bảng kê được tính lại. |
+| **Hậu điều kiện:** | Luồng chính: bảng kê được tạo ở `UNPAID` và gửi cho hai bên; phiếu thanh toán được tạo ở `PENDING`, được NCC xác nhận chuyển `RECORDED`, và bảng kê chuyển `PAID` hoặc `PARTIALLY_PAID`. Luồng 1d: bảng kê quá hạn được đánh dấu `OVERDUE` và doanh nghiệp nhận email nhắc. Luồng 1e: bảng kê do NCC lập thủ công được tạo ở `UNPAID` và gửi cho hai bên. Luồng 4b: phương thức thanh toán của NCC được lưu. Luồng 7a (chế độ demo): phiếu chuyển `RECORDED` với nguồn "Mô phỏng" và bảng kê được tính lại. Luồng 9a: lần thu bị hủy ở `VOIDED` và trạng thái bảng kê được tính lại. |
 | **Luồng sự kiện chính (Basic flows)** | |
 | **Tác nhân** | **Hệ thống** |
 | 1. Bộ hẹn giờ kích hoạt tác vụ lập bảng kê (vd 00:00 ngày 02/11/2026). | 2. Hệ thống xác định các hợp đồng có kỳ thanh toán vừa kết thúc theo chu kỳ (BR-22.1) (vd hợp đồng giữa A và F chu kỳ Tháng, kỳ từ 12/10 đến 31/10). |
-| | 3. Hệ thống gom các đơn `COMPLETED` của kỳ, tính tổng tiền (vd 11.034.000đ), tính hạn thanh toán (vd 10/11/2026), tạo bảng kê `UNPAID`, rồi gửi email và thông báo cho hai bên. |
+| | 3. Hệ thống gom các đơn `COMPLETED` của kỳ, tính tổng tiền (vd 11.034.000đ), tính hạn thanh toán (vd 10/11/2026), cấp số bảng kê (BR-22.16, vd BK-2026-00003), tạo bảng kê `UNPAID`, rồi gửi email và thông báo cho hai bên. |
 | 4. Admin doanh nghiệp mở bảng kê. | 5. Hệ thống hiển thị chi tiết theo ngày phục vụ và gói: số suất, đơn giá, giá trị, tổng tiền, hạn thanh toán, đã thu, còn phải thu, các phiếu thanh toán và các phương thức thanh toán đang dùng của NCC (BR-22.13). |
-| 6. Admin doanh nghiệp chọn một phương thức thanh toán và bấm "Thanh toán". | 7. Hệ thống tạo phiếu thanh toán `PENDING` với số tiền yêu cầu bằng số còn phải thu (vd 11.034.000đ) và mã phiếu (BR-22.14), hiển thị thông tin trả tiền theo phương thức đã chọn, rồi thông báo cho NCC. |
+| 6. Admin doanh nghiệp chọn một phương thức thanh toán và bấm "Thanh toán". | 7. Hệ thống tạo phiếu thanh toán `PENDING` với số tiền yêu cầu bằng số còn phải thu (vd 11.034.000đ) và mã phiếu (vd PM-2026-00008), hiển thị hộp thoại thanh toán theo phương thức đã chọn: với Chuyển khoản gồm thông tin tài khoản, nội dung chuyển khoản và mã VietQR (BR-22.14), rồi thông báo cho NCC. |
 | 8. Sau khi nhận tiền ngoài hệ thống, NCC mở phiếu, bấm "Xác nhận đã thu", nhập số tiền thực nhận, ngày nhận, chọn phương thức thực tế và nhập mã giao dịch (không bắt buộc với Tiền mặt). | 9. Hệ thống kiểm tra số tiền, chuyển phiếu sang `RECORDED`, tính lại số còn phải thu, chuyển bảng kê sang `PAID` nếu đã thu đủ (hoặc `PARTIALLY_PAID` nếu còn thiếu) và thông báo cho Admin doanh nghiệp. |
 | **Luồng sự kiện thay thế (Alternative Flows)** | |
 | **Tác nhân** | **Hệ thống** |
@@ -1475,7 +1474,8 @@ Thông báo: người nhận của từng sự kiện theo bảng sự kiện th
 | 1e.1 NCC mở hợp đồng và chọn "Lập bảng kê". | 1e.2 Hệ thống liệt kê các kỳ thanh toán đã kết thúc có đơn `COMPLETED` chưa vào bảng kê nào (BR-22.15). |
 | 1e.3 NCC chọn một kỳ và bấm "Lập bảng kê". | 1e.4 Hệ thống lập bảng kê cho kỳ đó theo cùng quy tắc với bảng kê tự động, ghi nhật ký và tiếp tục bước 3. |
 | 4a.1 Admin doanh nghiệp hoặc NCC mở "Sổ đối soát" và chọn khoảng ngày. | 4a.2 Hệ thống hiển thị số đặt, số giao, số chấp nhận, đơn giá, giá trị, đã thu, còn nợ theo từng ngày. Kết thúc use case. |
-| 4b.1 NCC chọn "Phương thức thanh toán", thêm phương thức (Tiền mặt, hoặc Chuyển khoản kèm ngân hàng, số tài khoản, chủ tài khoản), sửa hoặc ngưng dùng một phương thức, rồi bấm "Lưu". | 4b.2 Hệ thống kiểm tra dữ liệu, lưu phương thức (BR-22.12) và hiển thị: "Đã lưu phương thức thanh toán." Kết thúc use case. |
+| 4b.1 NCC chọn "Phương thức thanh toán", thêm phương thức (Tiền mặt, hoặc Chuyển khoản kèm ngân hàng chọn từ danh mục, số tài khoản, chủ tài khoản), sửa hoặc ngưng dùng một phương thức, rồi bấm "Lưu". | 4b.2 Hệ thống kiểm tra dữ liệu, lưu phương thức (BR-22.12) và hiển thị: "Đã lưu phương thức thanh toán." Kết thúc use case. |
+| 7a.1 Ở chế độ demo, Admin doanh nghiệp bấm "Xác nhận đã thanh toán" trong hộp thoại thanh toán Chuyển khoản. | 7a.2 Hệ thống ghi nhận phiếu với số tiền thực nhận bằng số tiền yêu cầu, nguồn "Mô phỏng" (BR-22.17), tính lại trạng thái bảng kê như bước 9 và thông báo cho NCC. Kết thúc use case. |
 | 9a.1 NCC phát hiện một lần thu đã xác nhận bị ghi nhầm, chọn lần thu đó, bấm "Hủy lần thu" và nhập lý do. | 9a.2 Hệ thống chuyển lần thu sang `VOIDED`, tính lại số còn phải thu và trạng thái bảng kê (BR-22.11), thông báo cho Admin doanh nghiệp và hiển thị: "Đã hủy lần thu <số tiền> ngày <ngày thu>." Kết thúc use case. |
 | **Luồng sự kiện ngoại lệ (Exception Flows)** | |
 | | 3.1 Nếu kỳ không có đơn hoàn thành. Hệ thống không tạo bảng kê cho hợp đồng đó và quay lại bước 3 với hợp đồng kế tiếp; hết hợp đồng thì kết thúc use case. |

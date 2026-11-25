@@ -60,7 +60,7 @@ Trong trang ca: danh sách thực đơn phục vụ (tên, mã gói, ngày áp d
 |---|---|
 | Ca Trưa, phạm vi Thứ Hai đến Thứ Bảy, chọn Chủ Nhật | Bị từ chối |
 | Không chọn ngày | Câu 6.1 |
-| Gắn G01 lần hai vào cùng ca | Bị chặn; G01 không còn trong danh sách chọn |
+| Gắn G00001 lần hai vào cùng ca | Bị chặn; G00001 không còn trong danh sách chọn |
 | Gói chỉ có ở phiên bản `CONFIRMED` chưa hiệu lực | Có nhãn "Gói có hiệu lực từ <ngày>" |
 | Món mặc định thuộc nhóm khác hoặc `INACTIVE` | Bị từ chối |
 | Mọi gói đã gắn | Câu 2.1 |

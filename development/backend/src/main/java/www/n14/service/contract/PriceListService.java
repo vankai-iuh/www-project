@@ -79,7 +79,6 @@ public class PriceListService {
     static final String SENT = "Đã gửi bảng giá phiên bản %d cho %s.";                                      // UC-16 bước 6
     static final String WITHDRAWN = "Đã thu hồi phiên bản %d về nháp.";
     static final String PACKAGE_EXISTS = "Gói %s đã có trong phiên bản.";
-    static final String CODE_FIXED = "Không đổi được mã gói trong bảng giá.";                              // BR-16.8
     static final String NOT_PENDING = "Bảng giá không còn chờ xác nhận.";                                  // UC-17 3.1
     static final String REJECT_REASON_REQUIRED = "Vui lòng nhập lý do từ chối.";                           // UC-17 3a.2.1
     static final String REJECT_REASON_TOO_LONG = "Lý do từ chối tối đa 1000 ký tự.";
@@ -220,14 +219,11 @@ public class PriceListService {
         return PackageResponse.from(copy(line(v, itemId)), true, null);
     }
 
-    /** BR-16.8: kiểm như UC-28, giữ mã gói; thay cả cây của bản chép (bản nháp chưa gắn lượt đặt nào). */
+    /** BR-16.8: kiểm như UC-28, mã gói giữ nguyên; thay cả cây của bản chép (bản nháp chưa gắn lượt đặt nào). */
     @Transactional
     public PackageResponse updatePackage(long supplierId, long id, long itemId, PackageRequest r) {
         PriceListVersion v = lockedDraft(supplierId, id);
         MealPackage copy = copy(line(v, itemId));
-        if (!copy.getCode().equals(r.code())) {
-            throw new BusinessException(HttpStatus.BAD_REQUEST, CODE_FIXED, Map.of("errors", Map.of("code", CODE_FIXED)));
-        }
         return PackageResponse.from(packageService.replaceStructure(supplierId, copy, r), true, null);
     }
 
