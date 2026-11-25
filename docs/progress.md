@@ -3,6 +3,14 @@
 > Mỗi lần thay đổi tài liệu hoặc code thì thêm **một mục ở đầu file**. File này là "ảnh chụp" tiến độ theo thời gian; trạng thái hiện tại xem `docs/STATUS.md`.
 > Mẫu: `## YYYY-MM-DD HH:MM — <người> — <tóm tắt>` · Nội dung · Mã liên quan · File · Tiến độ.
 
+## 2026-11-25, Mai Văn Khai và Claude: đợt 7 lượt 7a, loại bữa nạp sẵn và tác vụ theo lịch (`/orchestrate`, chế độ một phiên)
+
+- Thiết kế `design/ui/dot-7-dat-mon-giao-nhan.md` cho cả đợt 7 (ba lượt 7a, 7b, 7c, ma trận T7-01 đến T7-73), Mai Văn Khai xác nhận; giữ hai nút "Chuyển hiệu lực", "Áp dụng bảng giá" làm đường dự phòng; bỏ qua kiểm NFR-04.
+- Lượt 7a: V17 nạp Sáng, Trưa, Chiều, Tối kèm giờ mẫu (BR-26.2, BR-26.10); `ScheduledJobs` quét mỗi phút: chuyển hợp đồng `CONFIRMED` sang `ACTIVE`, `ACTIVE` sang `EXPIRED`, bảng giá `CONFIRMED` sang `ACTIVE` (BR-17.4, BR-19.3, BR-21.2); mở ca, lấp ô trống bằng món mặc định hoặc ẩn dòng, ghi lịch sử, báo hai bên (BR-29.9, Q-55, Q-80 (1)); báo tới giờ mở mà tuần chưa công bố, mở ngay khi công bố muộn (BR-29.5); nhắc công bố 17:00 Thứ Sáu (BR-29.4, Q-12).
+- File: `V17__meal_types_and_jobs.sql`, `scheduler/ScheduledJobs.java`, `service/menu/MenuScheduleService.java`, `WeeklyMenuService`, `ContractService`, `PriceListService`, `ContractRepository`, `PriceListVersionRepository`, `ShiftDayRepository`, entity `Contract`, `MenuCell`, `ShiftDay`, `MenuCellHistory`, mẫu `mail/menu-notice.html`, `application-test.example.yaml`, test `menu/ScheduledJobsTests` (T7-01 đến T7-12); tài liệu `design/ui/dot-7-dat-mon-giao-nhan.md`, `analysis/use-cases.md`, `docs/backlog-loi-nho.md`, `docs/STATUS.md`.
+- Kiểm tra: backend 241/241; Playwright toàn bộ 104 đạt, 2 bỏ qua có chủ đích. Frontend không đổi nên không chạy lại tsc, lint, Vitest, build. Tự kiểm, chưa có kiểm tra độc lập (qa-reviewer, security-reviewer chạy sau lượt 7b).
+- Tiến độ Q-xx: 92/93 đã chốt (không đổi).
+
 ## 2026-11-25: Q-93 mã phiếu, thanh toán bằng mã QR và số bảng kê
 
 - Chốt Q-93: mã phiếu PM-<năm>-<5 chữ số>, số bảng kê BK-<năm>-<5 chữ số>, dãy riêng theo nhà cung cấp và năm tạo; nội dung chuyển khoản do hệ thống tạo (`PM-2026-00008 HD20260015`); hộp thoại thanh toán Chuyển khoản có mã VietQR (tạo theo chuẩn NAPAS, không gọi dịch vụ ngoài), ngân hàng chọn từ danh mục; chế độ demo có nút "Xác nhận đã thanh toán" ghi nhận đủ tiền với nguồn "Mô phỏng", môi trường thật ẩn nút; webhook vẫn ở giai đoạn 2.

@@ -37,7 +37,8 @@ public class MenuCellHistory {
     @JoinColumn(name = "new_dish_id")
     private Dish newDish;
 
-    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    /** Để trống khi hệ thống tự lấp ô lúc mở ca (BR-29.9). */
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "changed_by_id")
     private UserAccount changedBy;
 

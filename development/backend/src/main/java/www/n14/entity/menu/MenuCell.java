@@ -54,4 +54,9 @@ public class MenuCell {
     public void setDish(Dish dish) {
         this.dish = dish;
     }
+
+    /** BR-29.9: ô còn trống lúc mở ca mà không có món mặc định thì dòng bị ẩn trong ngày đó. */
+    public void hide() {
+        this.hidden = true;
+    }
 }
