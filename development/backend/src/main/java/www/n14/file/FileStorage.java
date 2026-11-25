@@ -98,6 +98,20 @@ public class FileStorage {
         return new StoredFile(key, displayName(file));
     }
 
+    /** Lưu nội dung do hệ thống sinh (vd PDF hợp đồng); như save(MultipartFile, String): rollback thì xóa file. */
+    public String save(byte[] content, FileType type, String category) {
+        String key = category + "/" + UUID.randomUUID() + type.extension;
+        Path target = resolve(key);
+        try {
+            Files.createDirectories(target.getParent());
+            Files.write(target, content);
+        } catch (IOException e) {
+            throw new UncheckedIOException(e);
+        }
+        afterCompletion(status -> status == TransactionSynchronization.STATUS_ROLLED_BACK, List.of(key));
+        return key;
+    }
+
     /**
      * Trả file đã lưu để tải về: Content-Type theo loại đã nhận diện lúc lưu (đuôi của khóa), tên gốc đặt qua
      * ContentDisposition (không ghép chuỗi vào header). File không còn trên đĩa: 404. Quyền xem do UC kiểm trước.
@@ -133,7 +147,7 @@ public class FileStorage {
         afterCompletion(status -> status == TransactionSynchronization.STATUS_COMMITTED, keys);
     }
 
-    Path resolve(String key) {
+    public Path resolve(String key) {
         Path path = root.resolve(key).normalize();
         if (!path.startsWith(root)) {
             throw new IllegalArgumentException("Storage key outside root");   // chặn path traversal

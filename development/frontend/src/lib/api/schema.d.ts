@@ -4,6 +4,24 @@
  */
 
 export interface paths {
+    "/api/supplier/template-prices": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** UC-16 1a.2 Bảng giá mẫu: gói mẫu chưa xóa kèm giá mẫu */
+        get: operations["list"];
+        /** UC-16 1a.3 Lưu bảng giá mẫu (thay cả tập) */
+        put: operations["save"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/supplier/profile": {
         parameters: {
             query?: never;
@@ -15,6 +33,61 @@ export interface paths {
         get: operations["profile"];
         /** UC-11 Lưu hồ sơ công khai */
         put: operations["update"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/supplier/price-lists/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** UC-16 bước 5 Xem phiên bản */
+        get: operations["get"];
+        /** UC-16 luồng 5a Lưu nháp */
+        put: operations["update_1"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/supplier/price-lists/{id}/packages/{itemId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** UC-16 Cơ cấu một gói trong phiên bản */
+        get: operations["getPackage"];
+        /** UC-16 BR-16.8 Sửa cơ cấu một gói trong bản nháp (giữ mã gói) */
+        put: operations["updatePackage"];
+        post?: never;
+        /** UC-16 bước 5 Bỏ gói khỏi bản nháp */
+        delete: operations["removePackage"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/supplier/contracts/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** UC-18 bước 5 Xem hợp đồng */
+        get: operations["get_1"];
+        /** UC-18 bước 5, 6 Lưu hợp đồng (DRAFT, REJECTED), trả cảnh báo không chặn */
+        put: operations["update_2"];
         post?: never;
         delete?: never;
         options?: never;
@@ -48,9 +121,9 @@ export interface paths {
             cookie?: never;
         };
         /** UC-28 Xem gói kèm cơ cấu suất */
-        get: operations["get"];
+        get: operations["get_2"];
         /** UC-28 Sửa gói (luồng 3a): thay toàn bộ cơ cấu */
-        put: operations["update_1"];
+        put: operations["update_3"];
         post?: never;
         /** UC-28 Xóa gói chưa dùng trong bảng giá (luồng 3b), mã giữ lại */
         delete: operations["delete_1"];
@@ -68,7 +141,7 @@ export interface paths {
         };
         get?: never;
         /** UC-25 Sửa món (bỏ qua mã) */
-        put: operations["update_2"];
+        put: operations["update_4"];
         post?: never;
         /** UC-25 Xóa món chưa từng dùng trong thực đơn tuần */
         delete: operations["delete_2"];
@@ -103,7 +176,7 @@ export interface paths {
         };
         get?: never;
         /** UC-04 luồng 3a Sửa thông tin nhân viên */
-        put: operations["update_3"];
+        put: operations["update_5"];
         post?: never;
         delete?: never;
         options?: never;
@@ -181,6 +254,91 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/supplier/price-lists/{id}/withdraw": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** UC-16 luồng 3a Thu hồi phiên bản chờ xác nhận về nháp */
+        post: operations["withdraw"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/supplier/price-lists/{id}/send": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** UC-16 bước 6 Gửi bảng giá */
+        post: operations["send"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/supplier/price-lists/{id}/packages": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** UC-16 bước 5 Thêm gói chép từ gói mẫu */
+        post: operations["addPackage"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/supplier/partners/{partnershipId}/price-lists": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** UC-16 bước 3, 4, luồng 3b Tạo phiên bản mới (201) hoặc mở bản nháp sẵn có (200) */
+        post: operations["create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/supplier/partners/{partnershipId}/contracts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** UC-18 bước 3, 4 Tạo hợp đồng nháp từ mẫu */
+        post: operations["create_1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/supplier/invitations/{id}/decline": {
         parameters: {
             query?: never;
@@ -209,6 +367,57 @@ export interface paths {
         put?: never;
         /** UC-14 Chấp nhận lời mời, tạo quan hệ hợp tác */
         post: operations["accept"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/supplier/contracts/{id}/withdraw": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** UC-18 luồng 1b Thu hồi hợp đồng chờ xác nhận về nháp */
+        post: operations["withdraw_1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/supplier/contracts/{id}/send": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** UC-18 bước 9, 10 Gửi hợp đồng kèm PDF qua email */
+        post: operations["send_1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/supplier/contracts/{id}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** UC-18 luồng 1c Hủy hợp đồng nháp hoặc bị từ chối, kèm lý do */
+        post: operations["cancel"];
         delete?: never;
         options?: never;
         head?: never;
@@ -308,10 +517,10 @@ export interface paths {
             cookie?: never;
         };
         /** UC-28 Danh mục cơ cấu món, sắp theo mã nhóm rồi id, lọc theo nhóm và trạng thái */
-        get: operations["list"];
+        get: operations["list_1"];
         put?: never;
         /** UC-28 Thêm cơ cấu món (luồng 8a) */
-        post: operations["create"];
+        post: operations["create_2"];
         delete?: never;
         options?: never;
         head?: never;
@@ -360,10 +569,10 @@ export interface paths {
             cookie?: never;
         };
         /** UC-28 Danh sách gói suất mẫu, sắp theo mã, lọc theo trạng thái */
-        get: operations["list_1"];
+        get: operations["list_2"];
         put?: never;
         /** UC-28 Thêm gói suất mẫu kèm cơ cấu suất */
-        post: operations["create_1"];
+        post: operations["create_3"];
         delete?: never;
         options?: never;
         head?: never;
@@ -412,10 +621,10 @@ export interface paths {
             cookie?: never;
         };
         /** UC-25 Danh sách món, sắp theo mã, lọc theo nhóm món và trạng thái */
-        get: operations["list_2"];
+        get: operations["list_3"];
         put?: never;
         /** UC-25 Thêm món */
-        post: operations["create_2"];
+        post: operations["create_4"];
         delete?: never;
         options?: never;
         head?: never;
@@ -482,10 +691,10 @@ export interface paths {
             cookie?: never;
         };
         /** UC-25 Danh mục nhóm món, sắp theo mã */
-        get: operations["list_3"];
+        get: operations["list_4"];
         put?: never;
         /** UC-25 Thêm nhóm món */
-        post: operations["create_3"];
+        post: operations["create_5"];
         delete?: never;
         options?: never;
         head?: never;
@@ -526,6 +735,57 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/company/price-lists/{id}/reject": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** UC-17 luồng 3a Từ chối kèm lý do */
+        post: operations["reject"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/company/price-lists/{id}/confirm": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** UC-17 bước 3, 4 Xác nhận bảng giá */
+        post: operations["confirm"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/company/price-lists/{id}/activate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** BR-17.4 Áp dụng bảng giá đã tới ngày hiệu lực (thay tác vụ 00:00) */
+        post: operations["activate_5"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/company/invitations": {
         parameters: {
             query?: never;
@@ -537,7 +797,7 @@ export interface paths {
         get: operations["sent"];
         put?: never;
         /** UC-13 Gửi lời mời hợp tác */
-        post: operations["send"];
+        post: operations["send_2"];
         delete?: never;
         options?: never;
         head?: never;
@@ -554,7 +814,7 @@ export interface paths {
         get?: never;
         put?: never;
         /** UC-13 luồng 1a Hủy lời mời đang chờ */
-        post: operations["cancel"];
+        post: operations["cancel_1"];
         delete?: never;
         options?: never;
         head?: never;
@@ -569,10 +829,10 @@ export interface paths {
             cookie?: never;
         };
         /** UC-04 Danh sách nhân viên, lọc theo phòng ban */
-        get: operations["list_4"];
+        get: operations["list_5"];
         put?: never;
         /** UC-04 Thêm nhân viên, gửi email đặt mật khẩu */
-        post: operations["create_4"];
+        post: operations["create_6"];
         delete?: never;
         options?: never;
         head?: never;
@@ -647,6 +907,57 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/company/contracts/{id}/reject": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** UC-19 luồng 3a Từ chối kèm lý do */
+        post: operations["reject_1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/company/contracts/{id}/confirm": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** UC-19 bước 3 đến 5 Xác nhận hợp đồng, kèm bản scan (multipart, phần scan tùy chọn) */
+        post: operations["confirm_1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/company/contracts/{id}/activate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** BR-19.3 Chuyển hiệu lực hợp đồng đã tới ngày bắt đầu (thay tác vụ 00:00) */
+        post: operations["activate_6"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/admin/supplier-verifications/{supplierId}/submissions/{submissionId}/verify": {
         parameters: {
             query?: never;
@@ -674,7 +985,7 @@ export interface paths {
         get?: never;
         put?: never;
         /** UC-06 Từ chối, yêu cầu nhà cung cấp bổ sung hồ sơ */
-        post: operations["reject"];
+        post: operations["reject_2"];
         delete?: never;
         options?: never;
         head?: never;
@@ -691,7 +1002,7 @@ export interface paths {
         get?: never;
         put?: never;
         /** Thêm loại bữa (quản trị nền tảng) */
-        post: operations["create_5"];
+        post: operations["create_7"];
         delete?: never;
         options?: never;
         head?: never;
@@ -767,6 +1078,74 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/supplier/price-lists": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Phiên bản bảng giá mọi đối tác; status theo PriceListStatus, trống là tất cả */
+        get: operations["list_6"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/supplier/partners": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** UC-16 bước 1 Doanh nghiệp đang hợp tác */
+        get: operations["partners"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/supplier/partners/{partnershipId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** UC-16 bước 2 Chi tiết đối tác kèm các phiên bản bảng giá */
+        get: operations["partner"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/supplier/partners/{partnershipId}/contract-eligibility": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** UC-18 bước 2 Kiểm điều kiện lập hợp đồng, danh sách mẫu */
+        get: operations["eligibility"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/supplier/invitations": {
         parameters: {
             query?: never;
@@ -810,6 +1189,91 @@ export interface paths {
         };
         /** Số lời mời mới (SENT) cho trang tổng quan */
         get: operations["newCount"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/supplier/dashboard": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Trang tổng quan nhà cung cấp: bảng giá bị từ chối, hợp đồng chờ doanh nghiệp xác nhận */
+        get: operations["dashboard"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/supplier/contracts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Hợp đồng mọi đối tác; status theo ContractStatus, trống là tất cả */
+        get: operations["list_7"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/supplier/contracts/{id}/sent-pdf": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Tải file PDF đã gửi */
+        get: operations["sentPdf"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/supplier/contracts/{id}/scan": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Xem bản scan đã ký */
+        get: operations["scan"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/supplier/contracts/{id}/pdf": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** UC-18 bước 7, 8 Xem trước PDF, sinh tại chỗ */
+        get: operations["pdf"];
         put?: never;
         post?: never;
         delete?: never;
@@ -928,7 +1392,75 @@ export interface paths {
             cookie?: never;
         };
         /** Danh mục loại bữa */
-        get: operations["list_5"];
+        get: operations["list_8"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/company/price-lists": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Phiên bản bảng giá mọi đối tác, không gồm bản nháp */
+        get: operations["list_9"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/company/price-lists/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** UC-17 bước 2 Xem phiên bản kèm so sánh */
+        get: operations["get_3"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/company/partners": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** UC-17 bước 1 Nhà cung cấp đang hợp tác */
+        get: operations["partners_1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/company/partners/{partnershipId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Chi tiết đối tác kèm các phiên bản bảng giá đã gửi */
+        get: operations["partner_1"];
         put?: never;
         post?: never;
         delete?: never;
@@ -979,7 +1511,75 @@ export interface paths {
             cookie?: never;
         };
         /** Trang tổng quan Admin doanh nghiệp */
-        get: operations["dashboard"];
+        get: operations["dashboard_1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/company/contracts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Hợp đồng mọi đối tác đã từng gửi */
+        get: operations["list_10"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/company/contracts/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** UC-19 bước 2 Xem hợp đồng */
+        get: operations["get_4"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/company/contracts/{id}/sent-pdf": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Tải file PDF đã gửi */
+        get: operations["sentPdf_1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/company/contracts/{id}/scan": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Xem bản scan đã ký */
+        get: operations["scan_1"];
         put?: never;
         post?: never;
         delete?: never;
@@ -996,7 +1596,7 @@ export interface paths {
             cookie?: never;
         };
         /** UC-06 Danh sách nhà cung cấp chờ xác minh */
-        get: operations["list_6"];
+        get: operations["list_11"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1064,7 +1664,7 @@ export interface paths {
             cookie?: never;
         };
         /** Tổng quan quản trị nền tảng */
-        get: operations["dashboard_1"];
+        get: operations["dashboard_2"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1094,6 +1694,50 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        TemplatePriceEntry: {
+            /** Format: int64 */
+            packageId: number;
+            samplePrice?: number;
+        };
+        TemplatePriceRequest: {
+            items: components["schemas"]["TemplatePriceEntry"][];
+        };
+        SummaryGroup: {
+            /** Format: int64 */
+            id?: number;
+            /** Format: int64 */
+            dishCategoryId?: number;
+            categoryName?: string;
+            /** @enum {string} */
+            categoryStatus?: "ACTIVE" | "INACTIVE";
+            /** @enum {string} */
+            role?: "MAIN" | "SIDE";
+            /** Format: int32 */
+            selectionQuantity?: number;
+            /** Format: int32 */
+            itemCount?: number;
+        };
+        SummaryPortion: {
+            /** Format: int64 */
+            id?: number;
+            name?: string;
+            groups?: components["schemas"]["SummaryGroup"][];
+        };
+        TemplatePriceRow: {
+            /** Format: int64 */
+            packageId?: number;
+            code?: string;
+            name?: string;
+            /** @enum {string} */
+            status?: "ACTIVE" | "INACTIVE";
+            portions?: components["schemas"]["SummaryPortion"][];
+            samplePrice?: number;
+            included?: boolean;
+        };
+        TemplatePriceSaved: {
+            rows?: components["schemas"]["TemplatePriceRow"][];
+            message?: string;
+        };
         KitchenInput: {
             name?: string;
             address: string;
@@ -1120,20 +1764,89 @@ export interface components {
         MessageResponse: {
             message?: string;
         };
-        StructureItemRequest: {
+        Price: {
             /** Format: int64 */
-            dishCategoryId?: number;
-            displayName: string;
+            itemId: number;
+            unitPrice?: number;
         };
-        StructureItemResponse: {
+        PriceListRequest: {
+            /** Format: date */
+            proposedEffectiveDate?: string;
+            note?: string;
+            adjustmentReason?: string;
+            prices?: components["schemas"]["Price"][];
+        };
+        GroupDiff: {
+            portionName?: string;
+            categoryName?: string;
+            /** @enum {string} */
+            change?: "ADDED" | "REMOVED" | "CHANGED" | "UNCHANGED";
+            /** @enum {string} */
+            oldRole?: "MAIN" | "SIDE";
+            /** @enum {string} */
+            newRole?: "MAIN" | "SIDE";
+            /** Format: int32 */
+            oldQuantity?: number;
+            /** Format: int32 */
+            oldItemCount?: number;
+            /** Format: int32 */
+            newQuantity?: number;
+            /** Format: int32 */
+            newItemCount?: number;
+            addedItems?: string[];
+            removedItems?: string[];
+        };
+        PackageDiff: {
+            code?: string;
+            name?: string;
+            /** @enum {string} */
+            change?: "ADDED" | "REMOVED" | "CHANGED" | "UNCHANGED";
+            oldPrice?: number;
+            newPrice?: number;
+            groups?: components["schemas"]["GroupDiff"][];
+        };
+        PackageLine: {
+            /** Format: int64 */
+            itemId?: number;
+            /** Format: int64 */
+            packageId?: number;
+            code?: string;
+            name?: string;
+            unitPrice?: number;
+            portions?: components["schemas"]["SummaryPortion"][];
+        };
+        PriceListDetail: {
             /** Format: int64 */
             id?: number;
             /** Format: int64 */
-            dishCategoryId?: number;
-            categoryName?: string;
-            displayName?: string;
+            partnershipId?: number;
+            partnerName?: string;
+            /** Format: int32 */
+            versionNo?: number;
             /** @enum {string} */
-            status?: "ACTIVE" | "INACTIVE";
+            status?: "DRAFT" | "PENDING" | "REJECTED" | "CONFIRMED" | "ACTIVE" | "SUPERSEDED" | "CANCELLED";
+            /** Format: date */
+            proposedEffectiveDate?: string;
+            /** Format: date */
+            effectiveDate?: string;
+            note?: string;
+            adjustmentReason?: string;
+            rejectReason?: string;
+            previousRejectReason?: string;
+            requiresReason?: boolean;
+            /** Format: date-time */
+            sentAt?: string;
+            /** Format: date-time */
+            respondedAt?: string;
+            confirmedByName?: string;
+            packages?: components["schemas"]["PackageLine"][];
+            diff?: components["schemas"]["PriceListDiff"];
+        };
+        PriceListDiff: {
+            /** Format: int32 */
+            baseVersionNo?: number;
+            structureChanged?: boolean;
+            packages?: components["schemas"]["PackageDiff"][];
         };
         GroupRequest: {
             /** Format: int64 */
@@ -1190,6 +1903,150 @@ export interface components {
             id?: number;
             name?: string;
             groups?: components["schemas"]["Group"][];
+        };
+        ContractRequest: {
+            representativeA?: string;
+            representativeATitle?: string;
+            representativeB?: string;
+            representativeBTitle?: string;
+            servingTarget?: string;
+            scopes?: components["schemas"]["ScopeInput"][];
+            delivery?: components["schemas"]["DeliveryInput"];
+            /** Format: date */
+            startDate?: string;
+            /** Format: date */
+            endDate?: string;
+            /** @enum {string} */
+            billingCycle?: "DAY" | "WEEK" | "MONTH" | "QUARTER";
+            /** Format: int32 */
+            paymentDueDays?: number;
+            /** Format: int32 */
+            noticeDays?: number;
+            partBText?: string;
+        };
+        DeliveryInput: {
+            pointName?: string;
+            street?: string;
+            /** Format: int64 */
+            wardId?: number;
+            receiverName?: string;
+            receiverPhone?: string;
+            note?: string;
+        };
+        ScopeInput: {
+            /** Format: int64 */
+            mealTypeId?: number;
+            weekdays?: string[];
+            /** Format: int32 */
+            expectedMin?: number;
+            /** Format: int32 */
+            expectedMax?: number;
+        };
+        ContractDetail: {
+            /** Format: int64 */
+            id?: number;
+            contractNo?: string;
+            /** @enum {string} */
+            status?: "DRAFT" | "SENT" | "REJECTED" | "CONFIRMED" | "ACTIVE" | "TERMINATING" | "EXPIRED" | "TERMINATED" | "CANCELLED";
+            /** Format: int64 */
+            partnershipId?: number;
+            templateName?: string;
+            partyA?: components["schemas"]["PartyA"];
+            partyB?: components["schemas"]["PartyB"];
+            servingTarget?: string;
+            scopes?: components["schemas"]["Scope"][];
+            delivery?: components["schemas"]["Delivery"];
+            /** Format: date */
+            startDate?: string;
+            /** Format: date */
+            endDate?: string;
+            /** @enum {string} */
+            billingCycle?: "DAY" | "WEEK" | "MONTH" | "QUARTER";
+            /** Format: int32 */
+            paymentDueDays?: number;
+            /** Format: int32 */
+            noticeDays?: number;
+            priceClause?: string;
+            partBText?: string;
+            /** Format: date-time */
+            sentAt?: string;
+            hasSentPdf?: boolean;
+            /** Format: date-time */
+            confirmedAt?: string;
+            confirmedByName?: string;
+            hasScan?: boolean;
+            scanFileName?: string;
+            rejectReason?: string;
+            cancelReason?: string;
+            supplierMealTypes?: components["schemas"]["MealTypeOption"][];
+        };
+        ContractResult: {
+            contract?: components["schemas"]["ContractDetail"];
+            message?: string;
+            warnings?: string[];
+        };
+        Delivery: {
+            pointName?: string;
+            street?: string;
+            /** Format: int64 */
+            wardId?: number;
+            wardName?: string;
+            /** Format: int64 */
+            provinceId?: number;
+            provinceName?: string;
+            receiverName?: string;
+            receiverPhone?: string;
+            note?: string;
+        };
+        Kitchen: {
+            code?: string;
+            name?: string;
+            address?: string;
+        };
+        MealTypeOption: {
+            /** Format: int64 */
+            id?: number;
+            name?: string;
+        };
+        PartyA: {
+            legalName?: string;
+            taxCode?: string;
+            address?: string;
+            representative?: string;
+            representativeTitle?: string;
+        };
+        PartyB: {
+            legalName?: string;
+            taxCode?: string;
+            address?: string;
+            representative?: string;
+            representativeTitle?: string;
+            kitchen?: components["schemas"]["Kitchen"];
+        };
+        Scope: {
+            /** Format: int64 */
+            mealTypeId?: number;
+            mealTypeName?: string;
+            weekdays?: string[];
+            /** Format: int32 */
+            expectedMin?: number;
+            /** Format: int32 */
+            expectedMax?: number;
+        };
+        StructureItemRequest: {
+            /** Format: int64 */
+            dishCategoryId?: number;
+            displayName: string;
+        };
+        StructureItemResponse: {
+            /** Format: int64 */
+            id?: number;
+            /** Format: int64 */
+            dishCategoryId?: number;
+            categoryName?: string;
+            displayName?: string;
+            /** @enum {string} */
+            status?: "ACTIVE" | "INACTIVE";
         };
         DishRequest: {
             code?: string;
@@ -1261,6 +2118,21 @@ export interface components {
             issuedOn: string;
             /** Format: date */
             expiresOn: string;
+        };
+        PriceListResult: {
+            priceList?: components["schemas"]["PriceListDetail"];
+            message?: string;
+        };
+        SendPriceListRequest: {
+            confirmDroppedPackages?: boolean;
+        };
+        AddPackageRequest: {
+            /** Format: int64 */
+            templatePackageId: number;
+        };
+        CreateContractRequest: {
+            /** Format: int64 */
+            templateId: number;
         };
         DeclineInvitationRequest: {
             reason?: string;
@@ -1508,6 +2380,88 @@ export interface components {
             provinceId?: number;
             provinceName?: string;
         };
+        PriceListRow: {
+            /** Format: int64 */
+            id?: number;
+            /** Format: int32 */
+            versionNo?: number;
+            /** @enum {string} */
+            status?: "DRAFT" | "PENDING" | "REJECTED" | "CONFIRMED" | "ACTIVE" | "SUPERSEDED" | "CANCELLED";
+            /** Format: date */
+            proposedEffectiveDate?: string;
+            /** Format: date */
+            effectiveDate?: string;
+            /** Format: int64 */
+            partnershipId?: number;
+            partnerName?: string;
+        };
+        ContractRef: {
+            /** Format: int64 */
+            id?: number;
+            contractNo?: string;
+            /** @enum {string} */
+            status?: "DRAFT" | "SENT" | "REJECTED" | "CONFIRMED" | "ACTIVE" | "TERMINATING" | "EXPIRED" | "TERMINATED" | "CANCELLED";
+        };
+        PartnerRow: {
+            /** Format: int64 */
+            partnershipId?: number;
+            /** Format: int64 */
+            partnerId?: number;
+            partnerName?: string;
+            /** Format: date-time */
+            startedAt?: string;
+            latestPriceList?: components["schemas"]["PriceListRef"];
+            latestContract?: components["schemas"]["ContractRef"];
+        };
+        PriceListRef: {
+            /** Format: int64 */
+            id?: number;
+            /** Format: int32 */
+            versionNo?: number;
+            /** @enum {string} */
+            status?: "DRAFT" | "PENDING" | "REJECTED" | "CONFIRMED" | "ACTIVE" | "SUPERSEDED" | "CANCELLED";
+        };
+        ContractRow: {
+            /** Format: int64 */
+            id?: number;
+            contractNo?: string;
+            /** @enum {string} */
+            status?: "DRAFT" | "SENT" | "REJECTED" | "CONFIRMED" | "ACTIVE" | "TERMINATING" | "EXPIRED" | "TERMINATED" | "CANCELLED";
+            /** Format: date */
+            startDate?: string;
+            /** Format: date */
+            endDate?: string;
+            /** Format: int64 */
+            partnershipId?: number;
+            partnerName?: string;
+            sentEver?: boolean;
+        };
+        Partner: {
+            /** Format: int64 */
+            id?: number;
+            name?: string;
+            taxCode?: string;
+            address?: string;
+        };
+        PartnerDetail: {
+            /** Format: int64 */
+            partnershipId?: number;
+            /** @enum {string} */
+            status?: "ACTIVE" | "ENDED";
+            /** Format: date-time */
+            startedAt?: string;
+            partner?: components["schemas"]["Partner"];
+            priceLists?: components["schemas"]["PriceListRow"][];
+            contracts?: components["schemas"]["ContractRow"][];
+        };
+        ContractEligibility: {
+            templates?: components["schemas"]["Template"][];
+        };
+        Template: {
+            /** Format: int64 */
+            id?: number;
+            name?: string;
+        };
         ReceivedInvitation: {
             /** Format: int64 */
             id?: number;
@@ -1520,6 +2474,12 @@ export interface components {
         NewInvitationCount: {
             /** Format: int64 */
             count?: number;
+        };
+        SupplierDashboard: {
+            /** Format: int64 */
+            rejectedPriceLists?: number;
+            /** Format: int64 */
+            sentContracts?: number;
         };
         SupplierCard: {
             /** Format: int64 */
@@ -1603,27 +2563,6 @@ export interface components {
             samplePrice?: number;
             portions?: components["schemas"]["SummaryPortion"][];
         };
-        SummaryGroup: {
-            /** Format: int64 */
-            id?: number;
-            /** Format: int64 */
-            dishCategoryId?: number;
-            categoryName?: string;
-            /** @enum {string} */
-            categoryStatus?: "ACTIVE" | "INACTIVE";
-            /** @enum {string} */
-            role?: "MAIN" | "SIDE";
-            /** Format: int32 */
-            selectionQuantity?: number;
-            /** Format: int32 */
-            itemCount?: number;
-        };
-        SummaryPortion: {
-            /** Format: int64 */
-            id?: number;
-            name?: string;
-            groups?: components["schemas"]["SummaryGroup"][];
-        };
         InvitationPrefill: {
             supplier?: components["schemas"]["PrefillSupplier"];
             company?: components["schemas"]["PrefillCompany"];
@@ -1648,6 +2587,10 @@ export interface components {
             tempEmployeeCode?: boolean;
             /** Format: int64 */
             pendingInvitations?: number;
+            /** Format: int64 */
+            pendingPriceLists?: number;
+            /** Format: int64 */
+            pendingContracts?: number;
         };
         PendingVerificationResponse: {
             /** Format: int64 */
@@ -1730,6 +2673,50 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["TemplatePriceRow"][];
+                };
+            };
+        };
+    };
+    save: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TemplatePriceRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["TemplatePriceSaved"];
+                };
+            };
+        };
+    };
     profile: {
         parameters: {
             query?: never;
@@ -1770,6 +2757,175 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["MessageResponse"];
+                };
+            };
+        };
+    };
+    get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PriceListDetail"];
+                };
+            };
+        };
+    };
+    update_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PriceListRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PriceListDetail"];
+                };
+            };
+        };
+    };
+    getPackage: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+                itemId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PackageResponse"];
+                };
+            };
+        };
+    };
+    updatePackage: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+                itemId: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PackageRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PackageResponse"];
+                };
+            };
+        };
+    };
+    removePackage: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+                itemId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PriceListDetail"];
+                };
+            };
+        };
+    };
+    get_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ContractDetail"];
+                };
+            };
+        };
+    };
+    update_2: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ContractRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ContractResult"];
                 };
             };
         };
@@ -1820,7 +2976,7 @@ export interface operations {
             };
         };
     };
-    get: {
+    get_2: {
         parameters: {
             query?: never;
             header?: never;
@@ -1842,7 +2998,7 @@ export interface operations {
             };
         };
     };
-    update_1: {
+    update_3: {
         parameters: {
             query?: never;
             header?: never;
@@ -1888,7 +3044,7 @@ export interface operations {
             };
         };
     };
-    update_2: {
+    update_4: {
         parameters: {
             query?: never;
             header?: never;
@@ -1960,7 +3116,7 @@ export interface operations {
             };
         };
     };
-    update_3: {
+    update_5: {
         parameters: {
             query?: never;
             header?: never;
@@ -2128,6 +3284,128 @@ export interface operations {
             };
         };
     };
+    withdraw: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PriceListResult"];
+                };
+            };
+        };
+    };
+    send: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["SendPriceListRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PriceListResult"];
+                };
+            };
+        };
+    };
+    addPackage: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AddPackageRequest"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PriceListDetail"];
+                };
+            };
+        };
+    };
+    create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                partnershipId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PriceListDetail"];
+                };
+            };
+        };
+    };
+    create_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                partnershipId: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateContractRequest"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ContractResult"];
+                };
+            };
+        };
+    };
     decline: {
         parameters: {
             query?: never;
@@ -2172,6 +3450,76 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["InvitationDetail"];
+                };
+            };
+        };
+    };
+    withdraw_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ContractResult"];
+                };
+            };
+        };
+    };
+    send_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ContractResult"];
+                };
+            };
+        };
+    };
+    cancel: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["DeclineInvitationRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ContractResult"];
                 };
             };
         };
@@ -2292,7 +3640,7 @@ export interface operations {
             };
         };
     };
-    list: {
+    list_1: {
         parameters: {
             query?: {
                 categoryId?: number;
@@ -2315,7 +3663,7 @@ export interface operations {
             };
         };
     };
-    create: {
+    create_2: {
         parameters: {
             query?: never;
             header?: never;
@@ -2383,7 +3731,7 @@ export interface operations {
             };
         };
     };
-    list_1: {
+    list_2: {
         parameters: {
             query?: {
                 status?: "ACTIVE" | "INACTIVE";
@@ -2405,7 +3753,7 @@ export interface operations {
             };
         };
     };
-    create_1: {
+    create_3: {
         parameters: {
             query?: never;
             header?: never;
@@ -2473,7 +3821,7 @@ export interface operations {
             };
         };
     };
-    list_2: {
+    list_3: {
         parameters: {
             query?: {
                 categoryId?: number;
@@ -2496,7 +3844,7 @@ export interface operations {
             };
         };
     };
-    create_2: {
+    create_4: {
         parameters: {
             query?: never;
             header?: never;
@@ -2615,7 +3963,7 @@ export interface operations {
             };
         };
     };
-    list_3: {
+    list_4: {
         parameters: {
             query?: never;
             header?: never;
@@ -2635,7 +3983,7 @@ export interface operations {
             };
         };
     };
-    create_3: {
+    create_5: {
         parameters: {
             query?: never;
             header?: never;
@@ -2703,6 +4051,76 @@ export interface operations {
             };
         };
     };
+    reject: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["DeclineInvitationRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PriceListResult"];
+                };
+            };
+        };
+    };
+    confirm: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PriceListResult"];
+                };
+            };
+        };
+    };
+    activate_5: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PriceListResult"];
+                };
+            };
+        };
+    };
     sent: {
         parameters: {
             query?: {
@@ -2725,7 +4143,7 @@ export interface operations {
             };
         };
     };
-    send: {
+    send_2: {
         parameters: {
             query?: never;
             header?: never;
@@ -2749,7 +4167,7 @@ export interface operations {
             };
         };
     };
-    cancel: {
+    cancel_1: {
         parameters: {
             query?: never;
             header?: never;
@@ -2771,7 +4189,7 @@ export interface operations {
             };
         };
     };
-    list_4: {
+    list_5: {
         parameters: {
             query?: {
                 departmentId?: number;
@@ -2793,7 +4211,7 @@ export interface operations {
             };
         };
     };
-    create_4: {
+    create_6: {
         parameters: {
             query?: never;
             header?: never;
@@ -2907,6 +4325,83 @@ export interface operations {
             };
         };
     };
+    reject_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["DeclineInvitationRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ContractResult"];
+                };
+            };
+        };
+    };
+    confirm_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": {
+                    /** Format: binary */
+                    scan?: string;
+                };
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ContractResult"];
+                };
+            };
+        };
+    };
+    activate_6: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ContractResult"];
+                };
+            };
+        };
+    };
     verify: {
         parameters: {
             query?: never;
@@ -2930,7 +4425,7 @@ export interface operations {
             };
         };
     };
-    reject: {
+    reject_2: {
         parameters: {
             query?: never;
             header?: never;
@@ -2957,7 +4452,7 @@ export interface operations {
             };
         };
     };
-    create_5: {
+    create_7: {
         parameters: {
             query?: never;
             header?: never;
@@ -3089,6 +4584,92 @@ export interface operations {
             };
         };
     };
+    list_6: {
+        parameters: {
+            query?: {
+                status?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PriceListRow"][];
+                };
+            };
+        };
+    };
+    partners: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PartnerRow"][];
+                };
+            };
+        };
+    };
+    partner: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                partnershipId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PartnerDetail"];
+                };
+            };
+        };
+    };
+    eligibility: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                partnershipId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ContractEligibility"];
+                };
+            };
+        };
+    };
     received: {
         parameters: {
             query?: {
@@ -3149,6 +4730,114 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["NewInvitationCount"];
+                };
+            };
+        };
+    };
+    dashboard: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["SupplierDashboard"];
+                };
+            };
+        };
+    };
+    list_7: {
+        parameters: {
+            query?: {
+                status?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ContractRow"][];
+                };
+            };
+        };
+    };
+    sentPdf: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": string;
+                };
+            };
+        };
+    };
+    scan: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": string;
+                };
+            };
+        };
+    };
+    pdf: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": string;
                 };
             };
         };
@@ -3291,7 +4980,7 @@ export interface operations {
             };
         };
     };
-    list_5: {
+    list_8: {
         parameters: {
             query?: never;
             header?: never;
@@ -3307,6 +4996,92 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["MealTypeResponse"][];
+                };
+            };
+        };
+    };
+    list_9: {
+        parameters: {
+            query?: {
+                status?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PriceListRow"][];
+                };
+            };
+        };
+    };
+    get_3: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PriceListDetail"];
+                };
+            };
+        };
+    };
+    partners_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PartnerRow"][];
+                };
+            };
+        };
+    };
+    partner_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                partnershipId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PartnerDetail"];
                 };
             };
         };
@@ -3353,7 +5128,7 @@ export interface operations {
             };
         };
     };
-    dashboard: {
+    dashboard_1: {
         parameters: {
             query?: never;
             header?: never;
@@ -3373,7 +5148,95 @@ export interface operations {
             };
         };
     };
-    list_6: {
+    list_10: {
+        parameters: {
+            query?: {
+                status?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ContractRow"][];
+                };
+            };
+        };
+    };
+    get_4: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ContractDetail"];
+                };
+            };
+        };
+    };
+    sentPdf_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": string;
+                };
+            };
+        };
+    };
+    scan_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": string;
+                };
+            };
+        };
+    };
+    list_11: {
         parameters: {
             query?: never;
             header?: never;
@@ -3460,7 +5323,7 @@ export interface operations {
             };
         };
     };
-    dashboard_1: {
+    dashboard_2: {
         parameters: {
             query?: never;
             header?: never;

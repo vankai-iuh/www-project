@@ -33,6 +33,9 @@ public class NotificationOutbox {
     private int attempts;
     private Instant sentAt;
     private String lastError;
+    /** File đính kèm đọc khi gửi (thiết kế đợt 5 mục 8, đề xuất 14). */
+    private String attachmentFileKey;
+    private String attachmentName;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "user_account_id")
@@ -45,6 +48,12 @@ public class NotificationOutbox {
         this.subject = subject;
         this.body = body;
         this.dedupeKey = dedupeKey;
+    }
+
+    public NotificationOutbox attach(String fileKey, String name) {
+        this.attachmentFileKey = fileKey;
+        this.attachmentName = name;
+        return this;
     }
 
     public void markSent(Instant now) {

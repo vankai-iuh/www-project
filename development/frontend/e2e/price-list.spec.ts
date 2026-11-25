@@ -47,6 +47,7 @@ test("bảng giá: bảng giá mẫu, phiên bản, từ chối, thu hồi, xác
     await expect(page.getByText("Đã lưu bảng giá mẫu.")).toBeVisible();
     await page.goto(`/suppliers/${await supplierIdByName(request, displayName)}`);
     await expect(page.getByText(/35\.000/).first()).toBeVisible();
+    await page.goto("/supplier"); // trang công khai dùng bố cục khách, không có nút Đăng xuất
     await logout(page);
   });
 
