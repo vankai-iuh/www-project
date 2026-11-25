@@ -2,7 +2,7 @@
 
 > File này là "trí nhớ chung" của team. Giữ **ngắn** (≤ 80 dòng): chỉ trạng thái hiện tại.
 > Lịch sử chi tiết nằm trong `docs/handoff/` (mới nhất: `2026-11-25-mai-van-khai-ma-he-thong-cap.md`), quyết định nằm trong `docs/decisions/`.
-> Cập nhật lần cuối: 2026-11-25, bởi: Mai Văn Khai và Claude (Q-91 mã món, mã gói do hệ thống cấp)
+> Cập nhật lần cuối: 2026-11-25, bởi: Mai Văn Khai và Claude (đợt 7 lượt 7a: loại bữa nạp sẵn, tác vụ theo lịch)
 
 ## Giai đoạn hiện tại
 
@@ -31,6 +31,7 @@
 | Báo cáo: Danh mục chữ viết tắt, Chương 1, 3.1, 3.2.1, 3.3.1 (sơ đồ), 3.3.2, 3.4 (26 sơ đồ Activity theo tác nhân) | Mai Văn Khai | `main` (PR #10, #12 đã merge) | Sinh bằng `build_uc_section.py`, `insert_uc_diagram.py`, `insert_activity_diagrams.py`. **Chờ nhóm review bản Word** |
 | Review quyết định điểm mù Q-76 đến Q-82, NFR-14 | Cả nhóm | `main` (PR #6) | Đã đưa vào `scenario.md`, `nfr.md`, `uc-specs.md` và báo cáo (15/11). **Chờ nhóm review** |
 | Duyệt sơ đồ Activity (26), Class và ERD | Mai Văn Khai | Activity: `main` (PR #12); Class, ERD: `khai/class-diagram-review` (PR #13, chờ duyệt) | Activity đã sửa thứ tự kiểm tra, guard true/false. Class: kế thừa tài khoản và tổ chức, tên quan hệ tiếng Anh, Association Class `DefaultDish`, bảng `portion_item`, Q-83, Q-84; giải thích ở `design/class/giai-thich-class-diagram.md`. **Mai Văn Khai review và duyệt ngày 19/11** |
+| Đợt 7 (UC-32, UC-34, UC-37, UC-38, phần UC-29 hoãn), chia lượt 7a, 7b, 7c | Mai Văn Khai và Claude | `khai/dot-7-dat-mon` | Thiết kế `design/ui/dot-7-dat-mon-giao-nhan.md` đã xác nhận. Lượt 7a xong (V17, `ScheduledJobs`, `MenuScheduleService`): backend 241/241, Playwright 104 đạt; chưa commit. Tiếp theo lượt 7b (UC-32, UC-34) ở phiên mới |
 | Bản tham khảo `development/`: giai đoạn 0, đợt 1 đến 6 (19/26 UC: thêm UC-26, 27, 29), refactor địa chỉ V11 | Mai Văn Khai và Claude | `main` (đợt 6, PR #19 đã merge); Q-91 trên `review-identity-fields` (chưa commit) | Q-91: backend 228/228, Vitest 112/112, Playwright 104 đạt. Tiếp theo đợt 7 |
 
 ## Tiếp theo

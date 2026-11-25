@@ -1,6 +1,7 @@
 package www.n14.repository.contract;
 
 import jakarta.persistence.LockModeType;
+import java.time.LocalDate;
 import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
@@ -37,6 +38,20 @@ public interface ContractRepository extends JpaRepository<Contract, Long> {
     Optional<Contract> lockById(Long id);
 
     List<Contract> findByPartnershipIdOrderByIdDesc(Long partnershipId);
+
+    /** BR-19.3, BR-21.2 (tác vụ, thiết kế đợt 7 mục 2.2): hợp đồng tới ngày bắt đầu hoặc đã quá ngày kết thúc. */
+    @Query("""
+            select c.id from Contract c
+            where (c.status = www.n14.entity.contract.ContractStatus.CONFIRMED and c.startDate <= :today)
+               or (c.status = www.n14.entity.contract.ContractStatus.ACTIVE and c.endDate < :today)
+            order by c.id""")
+    List<Long> findDueTransitions(LocalDate today);
+
+    /** BR-29.4: hợp đồng đã xác nhận, chưa kết thúc, có thời hạn giao với khoảng [from, to]. */
+    @Query("""
+            select c from Contract c where c.status in :statuses and c.startDate <= :to and c.endDate >= :from
+            order by c.id""")
+    List<Contract> findOverlapping(Collection<ContractStatus> statuses, LocalDate from, LocalDate to);
 
     List<Contract> findByPartnershipIdIn(Collection<Long> partnershipIds);
 
