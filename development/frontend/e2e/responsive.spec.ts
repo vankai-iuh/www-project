@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import { admin } from "./accounts.ts";
-import { logout, open, openFilters, registerAndActivateCompany } from "./partner-helpers.ts";
+import { createPublicSupplier, loginAs, logout, open, openFilters, registerAndActivateCompany, sendInvitationApi, supplierIdByName } from "./partner-helpers.ts";
 import { login, PASSWORD, registerAndActivateSupplier, unique } from "./supplier-helpers.ts";
 
 // Responsive: chạy ở cả hai project (desktop 1280 x 800, mobile 375 x 812). Không trang nào tràn ngang.
@@ -90,22 +90,62 @@ test("trang nhà cung cấp đợt 4 không tràn ngang", async ({ page }) => {
   }
 });
 
-test("trang bảng giá đợt 5 không tràn ngang", async ({ page }) => {
-  const supplier = await registerAndActivateSupplier(page, `Bếp Bảng Giá Responsive ${unique()}`);
-  await login(page, supplier, PASSWORD);
-  await expect(page).toHaveURL(/\/supplier$/);
-  for (const path of ["/supplier", "/supplier/template-prices", "/supplier/customers", "/supplier/contracts", "/supplier/contracts?tab=price-lists"]) {
-    await page.goto(path);
-    await expect(page.getByRole("heading").first()).toBeVisible();
-    await expectNoHorizontalOverflow(page);
+test("trang bảng giá đợt 5 không tràn ngang", async ({ page, request }) => {
+  test.setTimeout(240_000);
+  const displayName = `Bếp Bảng Giá Responsive ${unique()}`;
+  const supplierEmail = await createPublicSupplier(page, request, displayName);
+  const companyEmail = await registerAndActivateCompany(page);
+
+  // Dựng dữ liệu qua API: lời mời được chấp nhận, hai gói, một phiên bản bảng giá đã gửi (PENDING).
+  const login = async (email: string) => {
+    const res = await request.post("/api/account/auth/login", { data: { email, password: PASSWORD } });
+    return { Authorization: `Bearer ${((await res.json()) as { accessToken: string }).accessToken}` };
+  };
+  await sendInvitationApi(request, companyEmail, await supplierIdByName(request, displayName));
+  const sup = await login(supplierEmail);
+  const invitations = (await (await request.get("/api/supplier/invitations", { headers: sup })).json()) as { id: number }[];
+  expect((await request.post(`/api/supplier/invitations/${invitations[0].id}/accept`, { headers: sup })).ok()).toBeTruthy();
+  const categories = (await (await request.get("/api/menu/dish-categories", { headers: sup })).json()) as { id: number; name: string }[];
+  const categoryId = categories.find((c) => c.name === "Món mặn")!.id;
+  for (const [code, name] of [["G01", "Suất thường"], ["G02", "Suất đặc biệt"]]) {
+    const item = await request.post("/api/menu/structure-items", { headers: sup, data: { dishCategoryId: categoryId, displayName: `Món mặn ${code}` } });
+    const { id } = (await item.json()) as { id: number };
+    const created = await request.post("/api/menu/packages", {
+      headers: sup, data: { code, name, portions: [{ name: "Phần mặn", groups: [{ dishCategoryId: categoryId, role: "MAIN", selectionQuantity: 1, structureItemIds: [id] }] }] },
+    });
+    expect(created.ok(), await created.text()).toBeTruthy();
   }
+  // Phiên bản đầu chép từ bảng giá mẫu (BR-16.12), nên lập bảng giá mẫu trước.
+  const templates = (await (await request.get("/api/supplier/template-prices", { headers: sup })).json()) as { packageId: number }[];
+  const tp = await request.put("/api/supplier/template-prices", { headers: sup, data: { items: templates.map((t) => ({ packageId: t.packageId, samplePrice: 35000 })) } });
+  expect(tp.ok(), await tp.text()).toBeTruthy();
+  const partners = (await (await request.get("/api/supplier/partners", { headers: sup })).json()) as { partnershipId: number }[];
+  const partnershipId = partners[0].partnershipId;
+  const draft = await request.post(`/api/supplier/partners/${partnershipId}/price-lists`, { headers: sup });
+  expect(draft.ok(), await draft.text()).toBeTruthy();
+  const created = (await draft.json()) as { id: number };
+  const lines = ((await (await request.get(`/api/supplier/price-lists/${created.id}`, { headers: sup })).json()) as { packages: { itemId: number }[] }).packages;
+  expect(lines.length).toBe(2);
+  const saved = await request.put(`/api/supplier/price-lists/${created.id}`, {
+    headers: sup, data: { proposedEffectiveDate: "2030-01-15", note: "", adjustmentReason: "", prices: lines.map((l) => ({ itemId: l.itemId, unitPrice: 35000 })) },
+  });
+  expect(saved.ok(), await saved.text()).toBeTruthy();
+  const sent = await request.post(`/api/supplier/price-lists/${created.id}/send`, { headers: sup, data: { confirmDroppedPackages: false } });
+  expect(sent.ok(), await sent.text()).toBeTruthy();
+
+  const visit = async (paths: string[]) => {
+    for (const path of paths) {
+      await page.goto(path);
+      await expect(page.getByRole("heading").first()).toBeVisible();
+      await expectNoHorizontalOverflow(page);
+    }
+  };
+  await loginAs(page, supplierEmail, PASSWORD, /\/supplier$/);
+  await visit([
+    "/supplier", "/supplier/template-prices", "/supplier/customers", "/supplier/contracts", "/supplier/contracts?tab=price-lists",
+    `/supplier/customers/${partnershipId}`, `/supplier/price-lists/${created.id}`, `/supplier/price-lists/${created.id}/packages/${lines[0].itemId}`,
+  ]);
   await logout(page);
-  const company = await registerAndActivateCompany(page);
-  await login(page, company, PASSWORD);
-  await expect(page).toHaveURL(/\/company$/);
-  for (const path of ["/company", "/company/partners", "/company/contracts", "/company/contracts?tab=price-lists"]) {
-    await page.goto(path);
-    await expect(page.getByRole("heading").first()).toBeVisible();
-    await expectNoHorizontalOverflow(page);
-  }
+  await loginAs(page, companyEmail, PASSWORD, /\/company$/);
+  await visit(["/company", "/company/partners", "/company/contracts", "/company/contracts?tab=price-lists", `/company/partners/${partnershipId}`, `/company/price-lists/${created.id}`]);
 });
