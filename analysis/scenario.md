@@ -672,28 +672,24 @@ Doanh nghiệp là bên trả toàn bộ chi phí. Chu kỳ thanh toán lấy th
 
 **Bước 2 – Kỳ thanh toán.**
 
-| Chu kỳ | Một kỳ là | Bảng kê được tạo lúc |
+| Chu kỳ | Một kỳ là | F lập bảng kê từ |
 |---|---|---|
-| Ngày | Một đơn | Khi đơn chuyển `COMPLETED`, **bất kể ai làm** (A xác nhận số thực nhận, hoặc F đánh dấu Hoàn thành). A trả ngay khi nhận hàng |
-| Tuần | Thứ Hai → Chủ Nhật | 00:00 **thứ Ba** tuần sau |
-| Tháng | Tháng dương lịch | 00:00 **ngày 2** tháng sau |
-| Quý | Q1–Q4 dương lịch | 00:00 **ngày 2** của quý sau |
+| Ngày | Một đơn | Hệ thống **tự lập và gửi** khi đơn chuyển `COMPLETED`, **bất kể ai làm** (A xác nhận số thực nhận, hoặc F đánh dấu Hoàn thành). A trả ngay khi nhận hàng |
+| Tuần | Thứ Hai đến Chủ Nhật | Ngày sau ngày cuối kỳ (Thứ Hai tuần sau) |
+| Tháng | Tháng dương lịch | Ngày 1 tháng sau |
+| Quý | Q1 đến Q4 dương lịch | Ngày 1 của quý sau |
 
-Với chu kỳ Tuần/Tháng/Quý, bảng kê được tạo **trễ 1 ngày** sau khi kỳ kết thúc. Lý do: đơn ngày cuối kỳ cần qua hết **24 giờ khiếu nại** (Q-30) trước khi vào bảng kê (Q-36). Giai đoạn 1 chưa có khiếu nại nhưng vẫn giữ mốc này, để giai đoạn 2 không phải đổi lịch tạo bảng kê.
+Với chu kỳ Tuần, Tháng, Quý, hệ thống **không tự lập bảng kê**; F lập khi kỳ đã kết thúc (Q-94). Bảng kê lập ra ở trạng thái **Nháp**, chỉ F thấy; F kiểm tra, giữ hoặc sửa hạn thanh toán rồi **gửi** cho A. F nên lập sau khi các đơn ngày cuối kỳ đã hoàn thành.
 
 - Kỳ đầu và kỳ cuối được cắt theo ngày bắt đầu và ngày kết thúc (hoặc ngày chấm dứt) hợp đồng.
-- Bảng kê gom các đơn `COMPLETED` của kỳ. Đơn `CANCELLED` có số suất tính tiền (Q-54) thuộc giai đoạn 2.
-- Đơn chưa hoàn thành (A chưa xác nhận, F chưa đánh dấu), thì **không vào bảng kê**. Khi xong, đơn được đưa vào bảng kê kỳ sau và ghi chú "đơn chuyển kỳ".
+- Bảng kê gom các đơn `COMPLETED` có ngày phục vụ trong kỳ. Đơn `CANCELLED` có số suất tính tiền (Q-54) thuộc giai đoạn 2.
+- Đơn chưa hoàn thành (A chưa xác nhận, F chưa đánh dấu), thì **không vào bảng kê**. Khi xong, F lập thêm một bảng kê cho chính kỳ đó; một kỳ có thể có nhiều bảng kê (Q-94).
 
-**Bảng kê cuối** (Q-70). Áp dụng cho chu kỳ Tuần, Tháng, Quý khi hợp đồng hết hạn hoặc chấm dứt (chu kỳ Ngày vẫn tạo bảng kê cho từng đơn):
-
-- Bảng kê của kỳ cuối được tạo **đúng lịch**: 00:00 **ngày thứ hai sau ngày phục vụ cuối**, cùng độ trễ 1 ngày như lịch thường, gồm các đơn đã `COMPLETED`.
-- Đơn hoàn thành sau thời điểm đó không còn kỳ sau để chuyển vào. Hệ thống gom các đơn này vào một **bảng kê bổ sung** mang nhãn **Trễ**, tạo khi đơn cuối cùng của hợp đồng hoàn thành. Hạn thanh toán của bảng kê bổ sung tính từ ngày tạo cộng số ngày theo hợp đồng.
-- Ví dụ: hợp đồng chu kỳ Tháng chấm dứt, ngày phục vụ cuối là 31/03/2027. Lúc 00:00 ngày 02/04, hệ thống tạo bảng kê cuối gồm các đơn đã hoàn thành. Đơn ngày 31/03 tới 03/04 F mới đánh dấu hoàn thành, nên đơn này nằm trong bảng kê bổ sung "Trễ" tạo ngày 03/04.
+**Kỳ cuối** (Q-94). Khi hợp đồng hết hạn hoặc chấm dứt, F lập bảng kê cho kỳ cuối (cắt tới ngày phục vụ cuối) như mọi kỳ; đơn hoàn thành muộn thì F lập thêm một bảng kê cho kỳ cuối. Ví dụ: hợp đồng chu kỳ Tháng chấm dứt, ngày phục vụ cuối là 31/03/2027. Ngày 01/04, F lập bảng kê kỳ tháng 3 gồm các đơn đã hoàn thành. Đơn ngày 31/03 tới 03/04 F mới đánh dấu hoàn thành, nên ngày 03/04 F lập thêm một bảng kê kỳ tháng 3 gồm đơn này.
 
 **Khoản điều chỉnh** (Q-36) thuộc giai đoạn 2 (xem `scenario-phase2.md`). Ở giai đoạn 1, bảng kê đã tạo thì không sửa, và không phát sinh chênh lệch sau đó vì chưa có khiếu nại hay hủy đột xuất.
 
-**Bước 3 – Bảng kê** (UC-22, Q-03). 00:00 ngày 02/11, hệ thống tạo **Bảng kê tháng 10/2026** của hợp đồng A–F, kỳ 12/10 – 31/10, rồi gửi email cho cả hai bên. Thực tế phục vụ từ 26/10:
+**Bước 3 – Bảng kê** (UC-22, Q-03, Q-94). Ngày 02/11, F mở hợp đồng A–F, chọn **Lập bảng kê**, chọn kỳ 12/10 đến 31/10 và bấm **Lập bảng kê**. Hệ thống gom các đơn đã hoàn thành của kỳ thành **Bảng kê tháng 10/2026** ở trạng thái Nháp. F giữ hạn thanh toán hệ thống đề xuất và bấm **Gửi bảng kê**; hệ thống cấp số BK-2026-00003, chuyển bảng kê sang *Chờ thanh toán* và gửi email cho A. Thực tế phục vụ từ 26/10:
 
 | Ngày phục vụ | Suất thường (33k) | Suất tăng cường (38k) | Suất cải thiện (43k) | Giá trị |
 |---|---|---|---|---|
@@ -704,28 +700,30 @@ Với chu kỳ Tuần/Tháng/Quý, bảng kê được tạo **trễ 1 ngày** s
 | T6 30/10 | | | 64 | 2.752.000 |
 | **Cộng** | **198** | **46** | **64** | **11.034.000đ** |
 
-- Hạn thanh toán: 31/10 + 10 ngày = **10/11/2026**.
+- Hạn thanh toán ghi trên bảng kê: hệ thống đề xuất ngày cuối kỳ cộng số ngày theo hợp đồng, 31/10 + 10 ngày = **10/11/2026** (lập muộn, khi ngày này đã qua, thì tính từ ngày lập). F sửa được khi bảng kê còn là Nháp: không trước ngày lập, không sau ngày kết thúc hợp đồng cộng số ngày thanh toán, và khi gửi thì không trước ngày gửi. Đã gửi thì không sửa.
 - Bảng kê **chỉ là bản tổng hợp** và **không cần A xác nhận lại**, vì số suất của từng đơn đã được xác nhận khi nhận hàng (hoặc F đã đánh dấu hoàn thành). Bảng kê sẵn sàng thanh toán ngay khi được tạo.
 - Khiếu nại từng đơn để tách đơn khỏi bảng kê thuộc giai đoạn 2 (UC-39).
-- Kỳ đã kết thúc mà chưa có bảng kê (vd tác vụ tự động lỗi), F **lập bảng kê thủ công**: chọn hợp đồng, chọn kỳ, bấm **Lập bảng kê**. Hệ thống tính kỳ, gom đơn, tổng tiền và hạn theo đúng quy tắc của bảng kê tự động; F không nhập số liệu. Mỗi kỳ chỉ có một bảng kê, nên tác vụ tự động chạy sau đó bỏ qua kỳ đã lập (Q-88).
+- F chỉ chọn kỳ và hạn thanh toán, không nhập hay sửa số liệu; kỳ không còn đơn hoàn thành chưa vào bảng kê thì không lập được. Bảng kê ghi người lập và thời điểm lập.
 
 **Bước 4 – Ghi nhận thanh toán.** F đã khai các **phương thức thanh toán**: Tiền mặt, và Chuyển khoản kèm ngân hàng (chọn từ danh mục), số tài khoản, chủ tài khoản (vd một tài khoản Vietcombank); F thêm hoặc ngưng dùng phương thức bất cứ lúc nào, phương thức đã dùng cho lần thu thì chỉ ngưng dùng, không xóa (Q-87). A mở bảng kê, chọn phương thức Chuyển khoản của F và bấm **Thanh toán**: hệ thống tạo một **phiếu thanh toán** ở trạng thái `PENDING` (chờ xác nhận) với số tiền yêu cầu bằng số còn phải thu (11.034.000đ) và mã phiếu `PM-2026-00008`, rồi mở **hộp thoại thanh toán** gồm ngân hàng, số tài khoản, chủ tài khoản của F, số tiền, nội dung chuyển khoản do hệ thống tạo (`PM-2026-00008 HD20260015`) và **mã VietQR** chứa sẵn các thông tin này, rồi báo cho F. A quét mã QR bằng ứng dụng ngân hàng để chuyển khoản, không phải tự ghi nội dung (Q-93). F kiểm tra tài khoản ngân hàng, mở phiếu và bấm **Xác nhận đã thu**, ghi số tiền thực nhận, ngày nhận, phương thức thực tế và mã giao dịch; phiếu chuyển `RECORDED`. Phiếu giữ `PENDING`, không có thời hạn, cho tới khi F xác nhận; mỗi bảng kê có tối đa một phiếu chờ. Nếu A trả bằng cách khác với phiếu (vd tiền mặt vì ngân hàng lỗi), F chọn phương thức thực tế khi xác nhận. Một bảng kê có thể trả **nhiều lần**, mỗi lần một phiếu; còn thiếu thì là *Thanh toán một phần* và A tạo phiếu mới cho số còn lại (Q-87). Giai đoạn 1 F xác nhận thủ công; tự động xác nhận qua webhook thuộc giai đoạn 2 (Q-86). Ở **chế độ demo**, hộp thoại có thêm nút **Xác nhận đã thanh toán** để mô phỏng tiền đã về: phiếu chuyển `RECORDED` với số tiền yêu cầu, nguồn "Mô phỏng"; ở môi trường thật nút này bị ẩn (Q-93). Lần thu ghi nhầm không sửa trực tiếp: F **hủy lần thu** kèm lý do, lần thu được giữ lại với trạng thái `VOIDED` và không tính vào số đã thu; hệ thống tính lại trạng thái bảng kê và báo cho A (Q-82).
 
 **Bước 5 – Theo dõi.**
 
 - Quá hạn mà chưa thu đủ: bảng kê bị đánh dấu **Quá hạn** và hệ thống gửi email nhắc A. Ngày hạn vẫn còn trong hạn, nên bảng kê tháng 10 có hạn 10/11/2026 bị đánh dấu từ 00:00 ngày 11/11. Hệ thống nhắc vào ngày đầu quá hạn, sau đó cứ 7 ngày nhắc một lần cho tới khi thu đủ (Q-82).
+- Lần thu có ngày nhận sau hạn thanh toán của bảng kê được gắn nhãn **Trễ hạn** (Q-94).
 - Cả hai bên xem được **sổ đối soát** theo khoảng ngày, gồm: số đặt, số giao, số chấp nhận, đơn giá, giá trị, đã thu, còn nợ.
 
 Hóa đơn điện tử VAT **nằm ngoài phạm vi**. Hệ thống chỉ lưu đơn hàng và bảng kê, để sau này tích hợp với nhà cung cấp hóa đơn điện tử.
 
 | Trạng thái bảng kê | Ý nghĩa |
 |---|---|
-| `UNPAID` | Đã tạo, chưa thu |
+| `DRAFT` | Nháp F đã lập, chỉ F thấy, sửa được hạn thanh toán |
+| `UNPAID` | Đã gửi, chờ thanh toán |
 | `PARTIALLY_PAID` | Đã thu một phần |
 | `PAID` | Đã thu đủ |
 | `OVERDUE` | Quá hạn thanh toán, chưa thu đủ (gắn kèm `UNPAID` / `PARTIALLY_PAID`) |
 
-Nhãn **Trễ** của bảng kê bổ sung (Q-70) không phải trạng thái thanh toán; bảng kê bổ sung đi qua các trạng thái như mọi bảng kê.
+Nhãn **Trễ hạn** của lần thu (Q-94) không phải trạng thái; lần thu trễ hạn vẫn đi qua các trạng thái như mọi lần thu.
 
 | Trạng thái lần thu | Ý nghĩa |
 |---|---|
@@ -747,7 +745,7 @@ Yêu cầu hỗ trợ (UC-07, Q-29) và xử lý vi phạm NCC (UC-08, Q-15) thu
 
 - Không khởi tạo được thực đơn tuần, không mở được ca, không đặt được món cho các ngày ngoài thời hạn.
 - Các đơn đã chốt trước đó vẫn được giao nhận và thanh toán bình thường.
-- Hệ thống tạo **bảng kê cuối** cho kỳ dở dang, tính đến ngày kết thúc; đơn hoàn thành trễ vào bảng kê bổ sung "Trễ" (GĐ12, Q-70).
+- F lập bảng kê cho kỳ cuối, tính đến ngày kết thúc; đơn hoàn thành sau đó thì F lập thêm một bảng kê cho kỳ cuối (GĐ12, Q-94).
 - **Quan hệ hợp tác vẫn còn**, kèm lịch sử bảng giá, cho tới khi một bên kết thúc quan hệ (GĐ3, Q-66). Hai bên muốn hợp tác tiếp thì lập **hợp đồng mới**, không cần kết nối lại. Hợp đồng mới lập và xác nhận được ngay khi hợp đồng cũ còn hiệu lực, miễn thời hạn không giao nhau (GĐ5, Q-67).
 
 **Chấm dứt trước hạn.** Có hai cách. Cách nào cũng phải ghi **lý do** và **ngày chấm dứt**.
@@ -807,7 +805,7 @@ Tổng hợp từ GĐ1 → GĐ14 theo quy ước thông báo ở đầu mục 4 
 | Đã giao, mời xác nhận nhận hàng | UC-37 | A |
 | F đánh dấu hoàn thành đơn | UC-37 | A |
 | A xác nhận số suất thực nhận | UC-38 | F |
-| Bảng kê được tạo (kể cả bảng kê bổ sung "Trễ") | UC-22 | A, F |
+| F gửi bảng kê; hệ thống lập bảng kê chu kỳ Ngày | UC-22 | A |
 | A báo đã thanh toán | UC-22 | F |
 | F ghi nhận đã thu | UC-22 | A |
 | Bảng kê quá hạn | UC-22 | A |
@@ -861,7 +859,7 @@ Cột **Trạng thái**: *Đã chốt* (đợt đầu chốt 24–25/10/2026) ho
 | Q-50 | Đã chốt | **Giai đoạn 2.** Vai trò **Trưởng bộ phận** phía doanh nghiệp: chỉ đặt hộ và xem danh sách phát suất cho phòng ban mình phụ trách | UC-04, UC-33, UC-40 |
 | Q-51 | Đã chốt | **Giai đoạn 2.** Chống nhận hộ: mã QR là mã ngẫu nhiên có ký số; chỉ hợp lệ đúng ngày, ca và khung giờ phát; quét một lần; đổi hoặc hủy lượt đặt thì sinh mã mới; ghi người tick, và bắt chọn lý do khi tick cho người có tài khoản. | UC-40 |
 | Q-35 | Đã chốt | Số suất dự kiến min–max trong hợp đồng **chỉ là thông tin**, không ràng buộc, không cảnh báo | UC-18 |
-| Q-36 | Đã chốt | Bảng kê đã tạo không sửa; chênh lệch ghi thành **khoản điều chỉnh** (âm/dương) vào bảng kê kỳ sau (hợp đồng đã kết thúc thì tạo bảng kê điều chỉnh riêng). Chu kỳ Tuần/Tháng/Quý tạo bảng kê trễ 1 ngày, chỉ gom đơn đã qua hạn khiếu nại *(Phần khoản điều chỉnh thuộc giai đoạn 2, ADR-006.)* | UC-22 |
+| Q-36 | Đã chốt | Bảng kê đã tạo không sửa; chênh lệch ghi thành **khoản điều chỉnh** (âm/dương) vào bảng kê kỳ sau (hợp đồng đã kết thúc thì tạo bảng kê điều chỉnh riêng). Chu kỳ Tuần/Tháng/Quý tạo bảng kê trễ 1 ngày, chỉ gom đơn đã qua hạn khiếu nại *(Phần khoản điều chỉnh thuộc giai đoạn 2, ADR-006.)* *(Lịch tạo bảng kê thay bởi Q-94.)* | UC-22 |
 | Q-37 | Đã chốt | **Giai đoạn 2.** **Hủy phục vụ đột xuất**: một bên đề xuất, bên kia xác nhận. Chưa chốt: hủy lượt đặt. Đã chốt (đơn `CLOSED`, chưa Xuất giao): đơn `CANCELLED`, hai bên ghi số suất vẫn tính tiền (Q-56) | UC-31 |
 | Q-38 | Đã chốt | **Giai đoạn 2.** **Chép thực đơn tuần** sang hợp đồng khác, chỉ chép vào các dòng khớp cơ cấu. Không làm phiếu tổng hợp theo bếp | UC-29 |
 | Q-39 | Đã chốt | **Giai đoạn 2.** **Báo cáo**: NCC có doanh thu, công nợ, thống kê món; doanh nghiệp có chi phí, chi phí theo phòng ban / nhân viên, công nợ với NCC; quản trị có dashboard tổng quan. Xem trên màn hình và xuất Excel. Số liệu khớp với bảng kê | UC-23, UC-24, UC-10 |
@@ -893,7 +891,7 @@ Cột **Trạng thái**: *Đã chốt* (đợt đầu chốt 24–25/10/2026) ho
 | Q-67 | Đã chốt | **Hợp đồng kế tiếp** (chốt 13/11/2026; giải R-44): thời hạn các hợp đồng chưa kết thúc của cùng cặp không giao nhau; lập và xác nhận được hợp đồng mới khi hợp đồng cũ còn `ACTIVE`. Hợp đồng `CONFIRMED` được thiết lập khung và thực đơn tuần; đặt món chỉ cho ngày trong thời hạn. Chép khung từ hợp đồng cũ thuộc giai đoạn 2. Sửa Q-09, bổ sung Q-10 | UC-18, UC-19, UC-26, UC-27, UC-29, UC-32 |
 | Q-68 | Đã chốt | **Hủy hợp đồng chưa có hiệu lực** (chốt 13/11/2026; giải R-49): hợp đồng `CONFIRMED` hủy theo thỏa thuận (một bên đề xuất kèm lý do, bên kia xác nhận) sang `CANCELLED`; lượt đặt chưa chốt bị hủy | UC-19, UC-21 |
 | Q-69 | Đã chốt | **Ngày chấm dứt và yêu cầu chấm dứt** (chốt 13/11/2026; giải R-106, R-107): ngày chấm dứt là ngày phục vụ cuối; `TERMINATED` từ 00:00 hôm sau; ngày chấm dứt từ ngày mai trở đi và trước ngày kết thúc. Mỗi hợp đồng tối đa một yêu cầu chấm dứt đang mở (thông báo đơn phương hoặc đề xuất thỏa thuận) | UC-21 |
-| Q-70 | Đã chốt | **Bảng kê cuối** (chốt 13/11/2026; giải R-105): chu kỳ Tuần, Tháng, Quý tạo bảng kê cuối đúng lịch (00:00 ngày thứ hai sau ngày phục vụ cuối) gồm đơn đã hoàn thành; đơn hoàn thành sau đó vào **bảng kê bổ sung** mang nhãn **Trễ**, hạn thanh toán tính từ ngày tạo | UC-21, UC-22 |
+| Q-70 | Đã chốt | **Bảng kê cuối** (chốt 13/11/2026; giải R-105): chu kỳ Tuần, Tháng, Quý tạo bảng kê cuối đúng lịch (00:00 ngày thứ hai sau ngày phục vụ cuối) gồm đơn đã hoàn thành; đơn hoàn thành sau đó vào **bảng kê bổ sung** mang nhãn **Trễ**, hạn thanh toán tính từ ngày tạo *(Thay bởi Q-94: không còn bảng kê cuối tự động và bảng kê bổ sung "Trễ"; F lập thêm bảng kê cho kỳ cuối.)* | UC-21, UC-22 |
 | Q-71 | Đã chốt | **Người nhận và cách gửi thông báo** (chốt 13/11/2026; giải R-131, R-132): bảng sự kiện thông báo ở cuối mục 4; sự kiện của doanh nghiệp gửi mọi Admin, của NCC gửi tài khoản NCC; thông báo cho nhân viên không chứa giá; không tắt được email. Thông báo qua hàng đợi ghi trong cùng giao dịch, có khóa chống trùng, thử lại tối đa 5 lần; lỗi email không làm hỏng nghiệp vụ. Bổ sung Q-43 | UC-41, mọi UC có thông báo |
 | Q-72 | Đã chốt | **Email không đổi được** (chốt 13/11/2026, áp dụng mọi giai đoạn; giải R-134): không có chức năng đổi email; nhân viên muốn dùng email khác thì Admin vô hiệu hóa tài khoản cũ và tạo tài khoản mới với email mới | UC-04, UC-41 |
 | Q-73 | Đã chốt | **Chi tiết bổ sung khi ghi Q-60 → Q-72** (đề xuất và người dùng xác nhận 13/11/2026):<br>(1) Trang tài khoản cá nhân (UC-41): sửa họ tên, số điện thoại; đổi mật khẩu phải nhập mật khẩu hiện tại; quên mật khẩu luôn báo "Nếu email có tài khoản, chúng tôi đã gửi hướng dẫn đặt lại mật khẩu.", link 24 giờ dùng một lần; danh sách thông báo có đánh dấu đã đọc, bấm vào mở đúng đối tượng.<br>(2) Khóa doanh nghiệp thì lời mời hợp tác đang chờ của doanh nghiệp chuyển `CANCELLED`; mở khóa thì tài khoản trở lại trạng thái trước khi khóa.<br>(3) Hủy hợp đồng `CONFIRMED` thì khung và thực đơn tuần đã lập không còn dùng.<br>(4) Ví dụ "năm 2028 A kết thúc quan hệ với F" và ví dụ bảng kê bổ sung ngày 03/04/2027.<br>(5) Cảnh báo (không chặn) khi điền cùng một món vào hai dòng của một nhóm có lựa chọn trong cùng ngày, vì nhân viên sẽ phải chọn giữa hai món giống nhau (Q-74) | UC-21, UC-29, UC-41, UC-42 |
@@ -911,12 +909,13 @@ Cột **Trạng thái**: *Đã chốt* (đợt đầu chốt 24–25/10/2026) ho
 | Q-85 | Đã chốt | **Kết quả của lần gửi xác minh khi được duyệt** (chốt 19/11/2026, khi rà Class Diagram): quản trị bấm "Xác minh" thì lần gửi xác minh chuyển sang `VERIFIED`, cùng lúc NCC chuyển `VERIFIED` (UC-06 bước 6). Lịch sử xác minh (BR-06.4) ghi kết quả bằng trạng thái này. Đề nghị bổ sung vào UC-06 bước 6 và bảng Các trạng thái khi cập nhật đặc tả | UC-06 |
 | Q-86 | Đã chốt | **Giai đoạn 2.** **Thanh toán bằng mã VietQR và tự động ghi nhận** (chốt 19/11/2026): phiếu thanh toán `PENDING` của giai đoạn 1 (Q-87) với phương thức Chuyển khoản đã có mã VietQR từ giai đoạn 1 (Q-93); dịch vụ báo biến động số dư gửi webhook, hệ thống khớp giao dịch với phiếu theo mã (bỏ ký tự không phải chữ hoặc số trước khi so, vì ngân hàng có thể bỏ dấu gạch; chỉ tìm trong phiếu của NCC sở hữu tài khoản) và tự chuyển phiếu sang `RECORDED`. Hệ thống chỉ ghi nhận số tiền thực nhận (thiếu thì `PARTIALLY_PAID`), NCC tự đối soát và xử lý chênh lệch với doanh nghiệp. Webhook lỗi thì NCC kiểm tra tài khoản ngân hàng và ghi nhận thủ công. Doanh nghiệp chọn một tài khoản trong các phương thức thanh toán của NCC (Q-87) khi thanh toán. Giai đoạn 1 giữ ghi nhận thủ công (BR-22.6, BR-22.7). Chi tiết: `scenario-phase2.md` GĐ12 | UC-22 |
 | Q-87 | Đã chốt | **Phương thức thanh toán của NCC** (chốt 19/11/2026): NCC tự khai các phương thức thanh toán: Tiền mặt, hoặc Chuyển khoản kèm ngân hàng, số tài khoản và chủ tài khoản; được khai nhiều tài khoản. Hợp đồng **không ghi** phương thức và tài khoản nhận tiền, để hai bên đổi cách trả linh động mà không phải lập lại hợp đồng, vd khi ngân hàng bị lỗi. Bảng kê hiển thị các phương thức đang dùng; mỗi lần thu ghi một phương thức đang dùng. Phương thức đã dùng cho lần thu chỉ ngưng dùng, không xóa và không sửa thông tin tài khoản (muốn đổi thì thêm phương thức mới). Hướng thanh toán đi từ bảng kê: mỗi bảng kê phát sinh các lần thu của mình, trả nhiều lần, mỗi lần một phần tiền; không ghi một khoản tiền chung rồi cấn trừ vào nhiều bảng kê, không có khoản trả trước. <br>**Phiếu thanh toán**: Admin doanh nghiệp mở bảng kê, chọn phương thức và bấm "Thanh toán"; hệ thống tạo một lần thu ở `PENDING` với số tiền yêu cầu bằng số còn phải thu và một mã phiếu. Phiếu giữ `PENDING`, không có thời hạn, cho tới khi NCC xác nhận đã thu (số tiền thực nhận, phương thức thực tế) thì chuyển `RECORDED`. Mỗi bảng kê tối đa một phiếu `PENDING`. Giai đoạn 1 có Tiền mặt và Chuyển khoản, xác nhận thủ công; thay luồng "Báo đã thanh toán" kèm chứng từ. Khai phương thức trong UC-22 (luồng 4b); sửa BR-18.6, BR-18.13 và Q-78 (3) | UC-18, UC-22, UC-37 |
-| Q-88 | Đã chốt | **Lập bảng kê thủ công** (chốt 19/11/2026): NCC lập bảng kê cho một hợp đồng khi kỳ thanh toán đã kết thúc mà các đơn `COMPLETED` của kỳ chưa vào bảng kê nào, vd tác vụ tự động bị lỗi. Không lập cho kỳ chưa kết thúc. Kỳ, đơn, tổng tiền và hạn tính theo cùng quy tắc với bảng kê tự động; NCC chỉ chọn kỳ, không nhập hay sửa số liệu. Mỗi kỳ chỉ một bảng kê; tác vụ tự động bỏ qua kỳ đã có bảng kê. Ghi nhật ký. UC-22 luồng 1e, BR-22.15 | UC-22 |
+| Q-88 | Đã chốt | **Lập bảng kê thủ công** (chốt 19/11/2026): NCC lập bảng kê cho một hợp đồng khi kỳ thanh toán đã kết thúc mà các đơn `COMPLETED` của kỳ chưa vào bảng kê nào, vd tác vụ tự động bị lỗi. Không lập cho kỳ chưa kết thúc. Kỳ, đơn, tổng tiền và hạn tính theo cùng quy tắc với bảng kê tự động; NCC chỉ chọn kỳ, không nhập hay sửa số liệu. Mỗi kỳ chỉ một bảng kê; tác vụ tự động bỏ qua kỳ đã có bảng kê. Ghi nhật ký. UC-22 luồng 1e, BR-22.15 *(Thay bởi Q-94: lập bảng kê là luồng chính của F, không còn tác vụ tự động.)* | UC-22 |
 | Q-89 | Đã chốt | **Độ mạnh mật khẩu** (chốt 19/11/2026, khi làm UC-01): mật khẩu từ 8 đến 72 ký tự (72 là giới hạn của BCrypt), có ít nhất một chữ cái và một chữ số. Câu lỗi: "Mật khẩu tối thiểu 8 ký tự, gồm cả chữ và số." Áp cho mọi nơi đặt mật khẩu | UC-01, UC-02, UC-04, UC-41 |
 | Q-90 | Đã chốt | **Định dạng số điện thoại** (chốt 19/11/2026, khi làm UC-01): số Việt Nam 10 chữ số, bắt đầu bằng 0; được nhập kèm khoảng trắng, dấu chấm, dấu gạch; lưu dạng chỉ chữ số (vd 0909123456) | UC-01, UC-02, UC-04, UC-41 |
 | Q-91 | Đã chốt | **Mã món, mã gói và nhóm món** (chốt 25/11/2026, khi rà các trường định danh):<br>(1) Mã món và mã gói do hệ thống cấp khi lưu thành công, không do NCC nhập. Mã món gồm chữ M và số thứ tự 5 chữ số (vd M00001), mã gói gồm chữ G và số thứ tự 5 chữ số (vd G00001); vượt 99999 thì mã dài thêm. Mỗi NCC có dãy số riêng cho từng loại.<br>(2) Mã không sửa được sau khi tạo và không được tái sử dụng, kể cả khi món hoặc gói bị xóa. Gói chép vào bảng giá giữ mã của gói mẫu (Q-84).<br>(3) Nhóm món không có mã; tên nhóm là duy nhất trong một NCC, không phân biệt chữ hoa và chữ thường.<br>(4) Mã luôn hiển thị kèm tên; danh sách sắp theo số thứ tự. Sửa BR-25.1, BR-25.6, BR-28.7 |
 | Q-92 | Đã chốt | **Mã đơn không chứa loại bữa** (chốt 25/11/2026, khi rà các trường định danh):<br>(1) Mã đơn dạng `<số hợp đồng>-<ngày phục vụ yyyyMMdd>-<số thứ tự>`, số thứ tự 2 chữ số, đếm riêng theo hợp đồng và ngày phục vụ, bắt đầu từ 01 (vd HĐ-2026-0015-20261026-01).<br>(2) Mã cấp khi đơn được tạo: giai đoạn 1 lúc chốt ca (UC-34); giai đoạn 2 lúc lập đơn bổ sung (UC-36). Số đi theo thứ tự tạo đơn trong ngày nên không cho biết bữa nào; loại bữa luôn hiển thị cạnh mã trên màn hình đơn, phiếu giao nhận và bảng kê.<br>(3) Ca không có lượt đặt không tạo đơn và không giữ số (BR-34.4). Số không tái sử dụng, kể cả khi đơn bị hủy.<br>(4) Giữ ngày trong mã để đối chiếu khiếu nại theo ngày (R-72). Không dùng id của loại bữa vì là khóa kỹ thuật, khác nhau giữa các môi trường. Sửa BR-34.9, Q-81 (2) |
 | Q-93 | Đã chốt | **Mã phiếu, thanh toán bằng mã QR và số bảng kê** (chốt 25/11/2026, khi rà các trường định danh):<br>(1) Mã phiếu thanh toán dạng `PM-<năm>-<5 chữ số>` (vd PM-2026-00008), số bảng kê dạng `BK-<năm>-<5 chữ số>` (vd BK-2026-00003). Mỗi loại có dãy riêng theo NCC (tenant) và năm tạo; số không tái sử dụng; vượt 99999 thì số dài thêm. Mã chỉ duy nhất trong một NCC.<br>(2) Nội dung chuyển khoản do hệ thống tạo dạng `<mã phiếu> <số hợp đồng không dấu và không có dấu gạch>` (vd PM-2026-00008 HD20260015); doanh nghiệp không tự ghi.<br>(3) Chọn Chuyển khoản và bấm "Thanh toán" thì hệ thống mở hộp thoại gồm thông tin tài khoản, số tiền, nội dung chuyển khoản và mã VietQR do hệ thống tạo theo chuẩn của NAPAS (không gửi dữ liệu ra dịch vụ ngoài). Ngân hàng của phương thức Chuyển khoản chọn từ danh mục có mã ngân hàng. Tiền mặt giữ luồng hiện tại.<br>(4) Chế độ demo: hộp thoại có nút "Xác nhận đã thanh toán"; bấm thì phiếu chuyển `RECORDED` với số tiền thực nhận bằng số tiền yêu cầu, phương thức Chuyển khoản, ngày nhận hôm nay, nguồn "Mô phỏng"; bảng kê tính lại, NCC nhận thông báo và vẫn hủy được lần thu. Môi trường thật ẩn nút này, NCC xác nhận thủ công.<br>(5) Giai đoạn 2 thay xác nhận thủ công bằng webhook (Q-86); mã VietQR có từ giai đoạn 1. Sửa BR-22.12, BR-22.14, thêm BR-22.16, BR-22.17 | UC-22 |
+| Q-94 | Đã chốt | **Bảng kê do nhà cung cấp lập** (chốt 25/11/2026, khi thiết kế đợt 8; bổ sung sau review cùng ngày):<br>(1) Với chu kỳ Tuần, Tháng, Quý, hệ thống không tự lập bảng kê. F chọn một kỳ đã kết thúc (kỳ đầu, kỳ cuối cắt theo thời hạn hợp đồng); hệ thống gom các đơn `COMPLETED` có ngày phục vụ trong kỳ và chưa vào bảng kê, tính tổng tiền; F không nhập hay sửa số liệu. Đơn hoàn thành sau khi kỳ đã có bảng kê thì F lập thêm một bảng kê cho chính kỳ đó (một kỳ có thể có nhiều bảng kê).<br>(2) Bảng kê lập ra ở trạng thái **Nháp** (`DRAFT`), chỉ F thấy, sửa được hạn thanh toán. F bấm "Gửi bảng kê" thì hệ thống cấp số BK, chuyển sang *Chờ thanh toán* (`UNPAID`), khóa hạn thanh toán và gửi email cho A.<br>(3) **Hạn thanh toán ghi trên bảng kê**: hệ thống đề xuất ngày cuối kỳ cộng số ngày thanh toán theo hợp đồng; ngày đó đã qua lúc lập (lập muộn) thì đề xuất ngày lập cộng số ngày thanh toán. Khi thiết lập hay thay đổi: không trước ngày lập, không sau ngày kết thúc hợp đồng cộng số ngày thanh toán; khi gửi: không trước ngày gửi.<br>(4) Chu kỳ Ngày giữ tự động: hệ thống tự lập và gửi bảng kê cho đơn ngay khi đơn `COMPLETED`, hạn bằng ngày hoàn thành (Q-54).<br>(5) **Trễ hạn** tính theo hạn trên bảng kê: lần thu có ngày nhận sau hạn được gắn nhãn "Trễ hạn"; bảng kê đã gửi, qua hạn mà chưa thu đủ vẫn bị đánh dấu Quá hạn và nhắc A như Q-82.<br>(6) Bỏ tác vụ tạo bảng kê theo kỳ, bảng kê cuối tự động, bảng kê bổ sung "Trễ" và ghi chú "đơn chuyển kỳ". Thay Q-70, Q-88 và lịch tạo bảng kê của Q-36. Sửa BR-22.1, BR-22.2, BR-22.4, BR-22.5, BR-22.8 đến BR-22.10, BR-22.15, BR-22.16, BR-21.8; UC-22 thêm bước gửi bảng kê nên các bước sau lùi 2 số | UC-21, UC-22 |
 
 ## 6. Ngoài phạm vi giai đoạn 1
 

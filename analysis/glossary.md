@@ -67,7 +67,7 @@
 | Phụ lục hợp đồng | `ContractAppendix` | Thay đổi địa chỉ giao, chu kỳ thanh toán, gia hạn khi HĐ đang hiệu lực; A phải xác nhận |
 | Địa chỉ giao hàng | `DeliveryAddress` | Thuộc hợp đồng; Tỉnh/TP → Phường/Xã (2 cấp), người nhận, ghi chú |
 | Kỳ thanh toán | `BillingPeriod` | Ngày / Tuần / Tháng / Quý theo hợp đồng |
-| Bảng kê thanh toán | `Statement` | Số bảng kê dạng BK-<năm>-<5 chữ số> theo dãy của NCC (Q-93). Tổng hợp giá trị các đơn `COMPLETED` trong kỳ (không cần A xác nhận lại); F ghi nhận đã thu Khi hợp đồng kết thúc có **bảng kê cuối**; đơn hoàn thành sau đó vào **bảng kê bổ sung** mang nhãn "Trễ" (Q-70). |
+| Bảng kê thanh toán | `Statement` | Số bảng kê dạng BK-<năm>-<5 chữ số> theo dãy của NCC, cấp khi gửi (Q-93). F lập cho một kỳ đã kết thúc, ở trạng thái Nháp rồi gửi cho A; chu kỳ Ngày do hệ thống tự lập cho từng đơn. Tổng hợp giá trị các đơn `COMPLETED` có ngày phục vụ trong kỳ (không cần A xác nhận lại); hạn thanh toán ghi trên bảng kê, sửa được khi còn Nháp; F ghi nhận đã thu; lần thu sau hạn gắn nhãn "Trễ hạn" (Q-94). |
 | Khiếu nại đơn | `OrderDispute` | A đề nghị số suất chấp nhận khác; hai bên tự thống nhất |
 | Yêu cầu hỗ trợ | `SupportTicket` | Doanh nghiệp/NCC gửi lên nền tảng; trao đổi theo luồng tin nhắn; căn cứ xử lý vi phạm |
 | Xử lý vi phạm | `SupplierSanction` | Cảnh báo / tạm khóa / vô hiệu hóa NCC, có lý do và lịch sử |
