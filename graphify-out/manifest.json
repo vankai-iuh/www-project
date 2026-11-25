@@ -456,9 +456,9 @@
     "semantic_hash": "1ad44fdd86721231b3d0414dd06b1623"
   },
   "docs/STATUS.md": {
-    "mtime": 1795578729.2540016,
-    "seen": 1795578737.821185,
-    "ast_hash": "e9495c744a1e101b4fb352b5be2e7548",
+    "mtime": 1795579135.6895313,
+    "seen": 1795579480.885707,
+    "ast_hash": "b47793e1e23035e7bca3daf20ca56cec",
     "semantic_hash": ""
   },
   "docs/decisions/000-template.md": {
@@ -4665,6 +4665,12 @@
     "mtime": 1795577081.2765067,
     "seen": 1795578737.8211808,
     "ast_hash": "2cecfb74351fda0c8ff702f707b7a6ea",
+    "semantic_hash": ""
+  },
+  "docs/handoff/2026-11-25-mai-van-khai-dot-6-thuc-don.md": {
+    "mtime": 1795579135.5372715,
+    "seen": 1795579480.885761,
+    "ast_hash": "441802288e85a15611ba92640a10152d",
     "semantic_hash": ""
   },
   "development/frontend/package-lock.json": {
