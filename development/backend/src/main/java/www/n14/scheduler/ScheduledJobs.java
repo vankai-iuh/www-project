@@ -9,6 +9,7 @@ import org.springframework.stereotype.Component;
 import www.n14.service.contract.ContractService;
 import www.n14.service.contract.PriceListService;
 import www.n14.service.menu.MenuScheduleService;
+import www.n14.service.order.OrderCloseService;
 
 /**
  * Tác vụ theo lịch của đợt 7 (design/ui/dot-7-dat-mon-giao-nhan.md mục 2, mục 8 đề xuất 3): quét mỗi phút theo mốc đã
@@ -24,6 +25,7 @@ public class ScheduledJobs {
     private final ContractService contracts;
     private final PriceListService priceLists;
     private final MenuScheduleService menus;
+    private final OrderCloseService orders;
 
     /** BR-17.4, BR-19.3, BR-21.2: chuyển trạng thái hợp đồng và bảng giá theo ngày. */
     @Scheduled(fixedDelayString = "${app.jobs.scan-delay:PT1M}", initialDelayString = "${app.jobs.initial-delay:PT20S}")
@@ -36,6 +38,12 @@ public class ScheduledJobs {
     @Scheduled(fixedDelayString = "${app.jobs.scan-delay:PT1M}", initialDelayString = "${app.jobs.initial-delay:PT20S}")
     public void openShifts() {
         each("shift day", menus.dueToOpen(), menus::open);
+    }
+
+    /** BR-34.1, BR-34.7: chốt đơn các ca tới giờ đóng, chạy bù ca đã quá giờ; ca lỗi chạy lại ở lần quét sau. */
+    @Scheduled(fixedDelayString = "${app.jobs.scan-delay:PT1M}", initialDelayString = "${app.jobs.initial-delay:PT20S}")
+    public void closeShifts() {
+        each("shift day close", orders.dueToClose(), orders::close);
     }
 
     /** BR-29.4: nhắc công bố thực đơn tuần từ 17:00 Thứ Sáu. */

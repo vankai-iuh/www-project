@@ -14,7 +14,7 @@
 | 3 | UC-28 | `package-editor.tsx` | Hộp thoại rời trang chỉ chặn điều hướng trong ứng dụng, chưa có `beforeunload` khi đóng tab | Thêm `beforeunload` khi biểu mẫu có thay đổi | Chưa sửa |
 | Refactor địa chỉ | UC-01, UC-02, UC-11 | `SupplierProfileTests`, `RegistrationTests`, `SupplierRegistrationTests` | Chưa có test chặn hồi quy: sửa hồ sơ bếp không tạo thêm dòng `address`; kích hoạt tạo đúng một dòng `address` | Thêm assert đếm bảng `address` trước và sau | Chưa sửa |
 | Refactor địa chỉ | UC-18 | `AddressMigrationTests` | Test V11 chưa phủ `delivery_address` (bảng chưa có dữ liệu ở giai đoạn này) | Thêm khi làm UC-18, cùng entity `DeliveryAddress` với `@OneToOne Address` | Chưa sửa |
-| Refactor địa chỉ | UC-34 | `Address.fullText()` | Hàm dựng địa chỉ đầy đủ chưa có test, chưa nơi nào gọi | Thêm test khi UC-34 dùng cho `delivery_address_snapshot` | Chưa sửa |
+| Refactor địa chỉ | UC-34 | `Address.fullText()` | Hàm dựng địa chỉ đầy đủ chưa có test, chưa nơi nào gọi | Thêm test khi UC-34 dùng cho `delivery_address_snapshot` | Đã sửa 25/11/2026 (T7-20, T7-40 kiểm chuỗi địa chỉ) |
 | 4 | UC-04 | `EmployeeService.java:227-229` | Hai Admin cùng thêm nhân viên với cùng một tên phòng ban mới: chỉ mục `ux_department_company_name` chặn yêu cầu sau, câu lỗi chưa kiểm (có thể 500) | Bắt vi phạm chỉ mục rồi đọc lại phòng ban vừa tạo | Chưa sửa |
 | 4 | UC-04 | `src/features/account/**` (trang nhân viên, điện thoại) | Email dài bị ngắt giữa từ | `break-all` hoặc `truncate` kèm `title` | Chưa sửa |
 | 4 | UC-13 | `sent-invitation-list` (điện thoại) | Tên nhà cung cấp dài sát nhãn trạng thái | Cho tên xuống dòng, nhãn và nút xuống hàng riêng | Chưa sửa |
@@ -49,3 +49,8 @@
 | 6 | UC-25, UC-27 | `DishService` | Q-80 (1): ngừng một món chưa liệt kê thực đơn phục vụ, ô từ hôm nay dùng món đó theo tên thực đơn phục vụ (đã có truy vấn `findDefaults`, `findCells`) | Kiểm lại màn hình ngừng món với dữ liệu thật của đợt 6 | Chưa sửa |
 | 7 | UC-32 | Kiểm thử hiệu năng | NFR-04, BR-32.11 (100 người đồng thời, phản hồi dưới 2 giây) bỏ qua theo yêu cầu ngày 25/11/2026 | Đo bằng k6 hoặc Gatling trước khi demo | Chưa làm |
 | 7 | UC-29 | `MenuScheduleService.open` | Báo tới giờ mở mà tuần chưa công bố gửi một lần cho cả tuần, câu ghi ngày của ca đầu tiên tới giờ mở; tuần chưa khởi tạo thì không báo (chỉ có nhắc 17:00 Thứ Sáu) | Nhóm xác nhận cách báo này là đủ | Chưa sửa |
+| 7b | UC-32, UC-04 | `BookingService.place`, `EmployeeService.cancelOpenBookings` | Yêu cầu đặt món đã qua bước xác thực đúng lúc Admin vô hiệu hóa nhân viên có thể ghi một lượt `PLACED` sau khi lệnh hủy hàng loạt đã chạy | Trong `cancelOpenBookings` khóa dòng `employee` trước khi hủy, và trong `lockEmployee` kiểm lại trạng thái tài khoản sau khi có khóa | Chưa sửa |
+| 7b | UC-32 | `BookingResults.BookingRequest` | `dishIds` không giới hạn số phần tử | Thêm `@Size(max = 50)` | Chưa sửa |
+| 7b | UC-32 | `employee-menu-view.tsx` | Hàng thẻ ngày dùng `role="tab"` nhưng không có `tabpanel` tương ứng | Thêm `role="tabpanel"` cho danh sách ca hoặc đổi sang nút `aria-pressed` | Chưa sửa |
+| 7b | UC-32 | `BookingService.menu` | Đọc ô, gói của từng ngày theo từng truy vấn (N+1); chưa đo NFR-04 | Gom truy vấn ô theo danh sách ngày khi làm kiểm hiệu năng | Chưa sửa |
+| 7b | UC-34 | Class Diagram (Visual Paradigm) | `domain_model.py`, ERD đã thêm cột, quan hệ của đợt 7b; ảnh Class Diagram chưa sinh lại | Chạy lại `gen_vp_class.py` cùng nợ của đợt 6 | Chưa sửa |

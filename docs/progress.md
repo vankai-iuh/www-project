@@ -3,6 +3,16 @@
 > Mỗi lần thay đổi tài liệu hoặc code thì thêm **một mục ở đầu file**. File này là "ảnh chụp" tiến độ theo thời gian; trạng thái hiện tại xem `docs/STATUS.md`.
 > Mẫu: `## YYYY-MM-DD HH:MM — <người> — <tóm tắt>` · Nội dung · Mã liên quan · File · Tiến độ.
 
+## 2026-11-25, Mai Văn Khai và Claude: đợt 7 lượt 7b, UC-32 đặt món và UC-34 chốt đơn (`/orchestrate`, chế độ một phiên)
+
+- Theo thiết kế đã xác nhận `design/ui/dot-7-dat-mon-giao-nhan.md` mục 3, 4, 10.1, 10.2; ghi chú lượt 7b ở mục 11.2.
+- Backend: V18 (`meal_registration` thêm `service_date`, `meal_type_id`, `updated_at`, chỉ mục duy nhất một suất mỗi loại bữa mỗi ngày trên lượt chưa hủy, BR-32.4, Q-83; `meal_order` thêm số thứ tự, bản sao giao hàng, các cột của UC-37, UC-38, chỉ mục duy nhất theo hợp đồng và ngày, theo ngày của ca, theo mã đơn, BR-34.2, BR-34.9, Q-92; `order_line.line_type`). Module `order`: `BookingService` (thực đơn 7 ngày không có giá, số lượng chọn trong ngày, đặt, đổi, hủy có khóa dòng nhân viên và ngày của ca, BR-32.1 đến BR-32.5, BR-32.13), `OrderCloseService` và tác vụ `ScheduledJobs.closeShifts` (mỗi ngày của ca một giao dịch, cờ chốt trước khi đọc lượt đặt, mã đơn, dòng suất và dòng món lưu bản sao, đơn giá theo phiên bản ngày phục vụ, email chốt và email 0 suất, BR-34.1 đến BR-34.10); `EmployeeService.cancelOpenBookings` hủy lượt `PLACED` khi vô hiệu hóa nhân viên (BR-04.7); `SecurityConfig` thêm `/api/employee/**` cho vai trò `EMPLOYEE`.
+- Frontend: trang `/employee/menu` (thẻ ngày, thẻ ca, hộp thoại chọn gói, phần, món, đổi, hủy), `src/features/order`, kiểu sinh lại bằng `gen:api`; E2E `employee-menu.spec.ts`, `responsive.spec.ts` thêm trang mới; `menu-helpers.confirmedContract` nhận thêm thời hạn hợp đồng.
+- Tài liệu: `design/api.md`, `design/tools/domain_model.py`, `design/database/schema.sql`, ảnh ERD 0 và 4, `design/review/2026-11-16-kiem-tra-so-do.md` (sinh lại), `analysis/glossary.md` (loại dòng đơn, bên hoàn thành), `analysis/use-cases.md`, `design/ui/sitemap-va-phan-quyen.md`, `docs/backlog-loi-nho.md` (5 mục mới của 7b, 1 mục cũ đã sửa), `docs/STATUS.md`.
+- Kiểm tra: backend 268/268 (thêm `BookingTests`, `OrderCloseTests`, sửa dữ liệu thử của `DishBankTests` theo V18); `tsc`, lint, Vitest 117/117, build đạt; Playwright toàn bộ 108 đạt, 2 bỏ qua có chủ đích; đã xem ảnh `/employee/menu` ở 375 x 812 và 1280 x 800. Mọi mã ca T7-13, T7-20 đến T7-35, T7-40 đến T7-47, T7-70, T7-71 có test. Tự kiểm QA: không có lỗi Critical, Major; 4 lỗi Minor ghi backlog. Tự kiểm Security: PASS. Kiểm tra không độc lập; chưa chạy `qa-reviewer`, `security-reviewer`.
+- Môi trường: sandbox chặn kết nối tới localhost nên `gen:api` và Playwright chạy ngoài sandbox.
+- Tiến độ Q-xx: 92/93 đã chốt (không đổi).
+
 ## 2026-11-25, Mai Văn Khai và Claude: đợt 7 lượt 7a, loại bữa nạp sẵn và tác vụ theo lịch (`/orchestrate`, chế độ một phiên)
 
 - Thiết kế `design/ui/dot-7-dat-mon-giao-nhan.md` cho cả đợt 7 (ba lượt 7a, 7b, 7c, ma trận T7-01 đến T7-73), Mai Văn Khai xác nhận; giữ hai nút "Chuyển hiệu lực", "Áp dụng bảng giá" làm đường dự phòng; bỏ qua kiểm NFR-04.

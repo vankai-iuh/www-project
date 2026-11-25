@@ -39,6 +39,7 @@ import { SupplierInvitationsPage, SupplierInvitationDetailPage } from "./routes/
 import { SuppliersPage, SupplierProfilePublicPage } from "./routes/public/suppliers-page";
 import SetPasswordPage from "./routes/public/set-password-page";
 import SupplierVerificationDetailPage from "./routes/admin/supplier-verification-detail-page";
+import EmployeeMenuPage from "./routes/employee/menu-page";
 
 /** Trang chưa làm: tiêu đề và UC sẽ làm (design/ui/khung-dieu-huong.md mục 3, sitemap mục 2). */
 const todo = (path: string, title: string, uc: string) => ({
@@ -121,7 +122,7 @@ export const router = createBrowserRouter([
           { path: "/company/employees", element: <EmployeesPage /> },
         ],
       },
-      { element: <RequireRole role="EMPLOYEE" />, children: [todo("/employee/menu", "Thực đơn", "UC-32")] },
+      { element: <RequireRole role="EMPLOYEE" />, children: [{ path: "/employee/menu", element: <EmployeeMenuPage /> }] },
     ],
   },
 ]);
