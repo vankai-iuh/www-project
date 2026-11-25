@@ -102,6 +102,7 @@ public class WeeklyMenuService {
     private final MenuSetupService setup;
     private final PriceLookup priceLookup;
     private final EmailService email;
+    private final MenuScheduleService schedule;
     private final Clock clock;
 
     /** Kết quả cập nhật cơ cấu khi bảng giá đổi cơ cấu (BR-17.5): số ô mới cần điền và các tuần bị ảnh hưởng. */
@@ -203,7 +204,10 @@ public class WeeklyMenuService {
         return new CellResult(view(cell), emptyCells(w, now).size(), duplicateWarning(cell, st));
     }
 
-    /** Bước 6, 7 (BR-29.4): đủ món ở các ngày chưa mở (mục 8, đề xuất 6) thì công bố và báo doanh nghiệp. */
+    /**
+     * Bước 6, 7 (BR-29.4): đủ món ở các ngày chưa mở (đợt 6 mục 8, đề xuất 6) thì công bố và báo doanh nghiệp; ngày đã
+     * qua giờ mở mà chưa tới giờ đóng được mở ngay (BR-29.5, đợt 7 mục 2.4).
+     */
     @Transactional
     public WeeklyMenuResult publish(long supplierId, long id) {
         MenuSetupService.open(own(supplierId, id).getContract());
@@ -220,6 +224,7 @@ public class WeeklyMenuService {
             throw new BusinessException(HttpStatus.BAD_REQUEST, MISSING.formatted(missing.size()), Map.of("missing", missing));
         }
         w.publish(now);
+        schedule.openLate(w, now);   // BR-29.5: công bố muộn thì mở ngay ca chưa tới giờ đóng
         int weekNo = weekNo(w.getWeekStartDate());
         String supplierName = w.getContract().getPartnership().getSupplier().getDisplayName();
         String subject = PUBLISHED_SUBJECT.formatted(weekNo, supplierName);
@@ -407,7 +412,7 @@ public class WeeklyMenuService {
     }
 
     /** BR-27.5, BR-29.3: món ACTIVE thuộc nhóm món của dòng. */
-    private static boolean fits(Dish dish, DishStructureItem item) {
+    static boolean fits(Dish dish, DishStructureItem item) {
         return dish.getStatus() == RecordStatus.ACTIVE
                 && dish.getCategories().stream().anyMatch(c -> c.getId().equals(item.getDishCategory().getId()));
     }

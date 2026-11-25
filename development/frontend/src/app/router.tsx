@@ -39,6 +39,8 @@ import { SupplierInvitationsPage, SupplierInvitationDetailPage } from "./routes/
 import { SuppliersPage, SupplierProfilePublicPage } from "./routes/public/suppliers-page";
 import SetPasswordPage from "./routes/public/set-password-page";
 import SupplierVerificationDetailPage from "./routes/admin/supplier-verification-detail-page";
+import EmployeeMenuPage from "./routes/employee/menu-page";
+import { OrderPage, OrdersPage } from "./routes/orders-page";
 
 /** Trang chưa làm: tiêu đề và UC sẽ làm (design/ui/khung-dieu-huong.md mục 3, sitemap mục 2). */
 const todo = (path: string, title: string, uc: string) => ({
@@ -80,7 +82,8 @@ export const router = createBrowserRouter([
         element: <RequireRole role="SUPPLIER_ADMIN" />,
         children: [
           { path: "/supplier", element: <SupplierDashboardPage /> },
-          todo("/supplier/orders/*", "Đơn hàng", "UC-37"),
+          { path: "/supplier/orders", element: <OrdersPage side="supplier" /> },
+          { path: "/supplier/orders/:id", element: <OrderPage key="supplier" side="supplier" /> },
           { path: "/supplier/weekly-menus", element: <WeeklyMenusPage /> },
           { path: "/supplier/weekly-menus/:id", element: <WeeklyMenuPage /> },
           { path: "/supplier/invitations", element: <SupplierInvitationsPage /> },
@@ -116,12 +119,13 @@ export const router = createBrowserRouter([
           { path: "/company/contracts", element: <CompanyContractsPage /> },
           { path: "/company/contracts/:id", element: <CompanyContractPage /> },
           { path: "/company/price-lists/:id", element: <CompanyPriceListPage /> },
-          todo("/company/orders/*", "Đơn hàng", "UC-38"),
+          { path: "/company/orders", element: <OrdersPage side="company" /> },
+          { path: "/company/orders/:id", element: <OrderPage key="company" side="company" /> },
           todo("/company/statements/*", "Thanh toán", "UC-22"),
           { path: "/company/employees", element: <EmployeesPage /> },
         ],
       },
-      { element: <RequireRole role="EMPLOYEE" />, children: [todo("/employee/menu", "Thực đơn", "UC-32")] },
+      { element: <RequireRole role="EMPLOYEE" />, children: [{ path: "/employee/menu", element: <EmployeeMenuPage /> }] },
     ],
   },
 ]);

@@ -64,6 +64,16 @@ public class ShiftDay {
         this.deliveryAt = deliveryAt;
     }
 
+    /** BR-29.5, BR-29.9: tác vụ mở ca (hoặc công bố muộn) đã lấp ô trống và mở đặt món. */
+    public void markOpened() {
+        this.opened = true;
+    }
+
+    /** BR-34.10: tác vụ chốt đơn đặt cờ trước khi đọc lượt đặt. */
+    public void markClosed() {
+        this.closed = true;
+    }
+
     /** Đã tới giờ mở đặt món thì món của ngày không đổi được (BR-29.6). */
     public boolean lockedAt(Instant now) {
         return !openAt.isAfter(now);

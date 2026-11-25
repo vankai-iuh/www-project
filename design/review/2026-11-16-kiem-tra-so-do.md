@@ -20,11 +20,11 @@
 | UC-18 | Đạt | Đạt | Đạt | Đạt | Đạt | Đạt | Đạt | Đạt | Đạt | Đạt |
 | UC-19 | Đạt | Đạt | Đạt | Đạt | Đạt | Đạt | Đạt | Đạt | Đạt | Đạt |
 | UC-21 | Đạt | Đạt | Đạt | Đạt | Đạt | Đạt | Đạt | Đạt | Đạt | Đạt |
-| UC-22 | Đạt | Đạt | Đạt | Đạt | Đạt | Đạt | Đạt | Đạt | Đạt | Đạt |
-| UC-25 | Đạt | Đạt | Đạt | Đạt | Đạt | Đạt | Đạt | Đạt | Đạt | Đạt |
+| UC-22 | Đạt | Đạt | Chưa đạt | Đạt | Đạt | Đạt | Đạt | Đạt | Đạt | Đạt |
+| UC-25 | Đạt | Đạt | Đạt | Chưa đạt | Đạt | Đạt | Đạt | Đạt | Đạt | Đạt |
 | UC-26 | Đạt | Đạt | Đạt | Đạt | Đạt | Đạt | Đạt | Đạt | Đạt | Đạt |
 | UC-27 | Đạt | Đạt | Đạt | Đạt | Đạt | Đạt | Đạt | Đạt | Đạt | Đạt |
-| UC-28 | Đạt | Đạt | Đạt | Đạt | Đạt | Đạt | Đạt | Đạt | Đạt | Đạt |
+| UC-28 | Đạt | Đạt | Đạt | Chưa đạt | Đạt | Đạt | Đạt | Đạt | Đạt | Đạt |
 | UC-29 | Đạt | Đạt | Đạt | Đạt | Đạt | Đạt | Đạt | Đạt | Đạt | Đạt |
 | UC-32 | Đạt | Đạt | Đạt | Đạt | Đạt | Đạt | Đạt | Đạt | Đạt | Đạt |
 | UC-34 | Đạt | Đạt | Đạt | Đạt | Đạt | Đạt | Đạt | Đạt | Đạt | Đạt |
@@ -35,14 +35,16 @@
 
 Chi tiết các mục chưa đạt:
 
-- Không có.
+- UC-22 AK-03: luồng chưa liệt kê ['7a.1', '7a.2']
+- UC-25 AK-04: 4 câu thông báo; lệch: [', nhập mã món, tên món, chọn một hoặc nhiều nhóm món, nhập mô tả và ảnh (tùy chọn), rồi bấm ', 'Mã món đã tồn tại.']
+- UC-28 AK-04: 7 câu thông báo; lệch: ['Mã gói đã tồn tại.']
 
-## 2. Class Diagram (4 sơ đồ, 45 class, 69 quan hệ)
+## 2. Class Diagram (4 sơ đồ, 45 class, 71 quan hệ)
 
 | Mục | Kết quả | Chi tiết |
 |---|---|---|
 | CK-01 | Chưa đạt | 45 class; chưa có trong glossary: SupplierMenuPhoto |
-| CK-02 | Đạt | 195 thuộc tính và 69 quan hệ có nguồn |
+| CK-02 | Đạt | 208 thuộc tính và 71 quan hệ có nguồn |
 | CK-03 | Chưa đạt | multiplicity sai cú pháp: ['Supplier-SupplierMenuPhoto'] |
 | CK-04 | Đạt | thoi đặc ở đầu tổng thể, multiplicity đầu tổng thể là 1 ở 25 composition |
 | CK-05 | Đạt | literal trạng thái khớp scenario và uc-specs; CompanyRole, SupplierRole, BillingCycle, PaymentMethodType là mã đề xuất (tiếng Anh của giá trị trong đặc tả) |
@@ -52,7 +54,7 @@ Chi tiết các mục chưa đạt:
 | CK-09 | Kiểm tay | file mô tả design/class-diagram.md cần rà KT-01 đến KT-07 bằng tay |
 | CK-10 | Đạt | không đường nào cắt class, không đoạn trùng, nhãn ngoài khung và không đè đường khác |
 | CK-11 | Đạt | 5 quan hệ kế thừa, 2 class trừu tượng |
-| CK-12 | Đạt | 44 association có tên tiếng Anh, composition không đặt tên |
+| CK-12 | Đạt | 46 association có tên tiếng Anh, composition không đặt tên |
 | CK-13 | Đạt | 1 Association Class, không có class nối rỗng |
 | Style | Đạt | nền trắng, viền và chữ đen trong XML; 5 sơ đồ PNG |
 
@@ -62,7 +64,7 @@ Chi tiết các mục chưa đạt:
 |---|---|---|
 | EK-01 | Chưa đạt | 41 bảng thực thể; chưa có trong glossary: SupplierMenuPhoto |
 | EK-02 | Đạt | mọi cột có nguồn (thuộc tính class hoặc quan hệ) |
-| EK-03 | Đạt | mỗi bảng có khóa chính; 78 khóa ngoại trỏ tới bảng có thật |
+| EK-03 | Đạt | mỗi bảng có khóa chính; 80 khóa ngoại trỏ tới bảng có thật |
 | EK-04 | Đạt | 5 quan hệ nhiều nhiều đã tách bảng nối: supplier_meal_type, supplier_ward, dish_dish_category, portion_item, meal_registration_dish |
 | EK-05 | Kiểm tay | ràng buộc ER-29 (unique, check) chưa vẽ; ghi trong schema.sql khi chốt |
 | EK-06 | Đạt | literal trạng thái khớp scenario và uc-specs; CompanyRole, SupplierRole, BillingCycle, PaymentMethodType là mã đề xuất (tiếng Anh của giá trị trong đặc tả) |

@@ -39,6 +39,11 @@ public class DeliveryAddress {
     @JoinColumn(name = "address_id")
     private Address address;
 
+    /** "Giao tại: ..." của thực đơn nhân viên (BR-32.1) và bản sao địa chỉ của đơn (BR-34.6). */
+    public String fullText() {
+        return pointName == null || pointName.isBlank() ? address.fullText() : pointName + ", " + address.fullText();
+    }
+
     /** Mục 8, đề xuất 13: chép số nhà, đường, Phường/Xã của công ty; người nhận, số điện thoại để trống. */
     DeliveryAddress(Contract contract, String pointName, Address companyAddress) {
         this.contract = contract;

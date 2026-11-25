@@ -52,7 +52,7 @@ test("trang hồ sơ nhà cung cấp không tràn ngang, nút Lưu bấm đượ
   const email = await registerAndActivateSupplier(page, `Bếp Hồ Sơ Responsive ${unique()}`);
   await login(page, email, PASSWORD);
   await expect(page).toHaveURL(/\/supplier$/);
-  for (const path of ["/supplier", "/supplier/profile", "/supplier/profile/legal", "/supplier/dishes", "/supplier/dishes?tab=categories", "/supplier/dishes?tab=structure-items", "/supplier/packages", "/supplier/packages/new"]) {
+  for (const path of ["/supplier", "/supplier/profile", "/supplier/profile/legal", "/supplier/dishes", "/supplier/dishes?tab=categories", "/supplier/dishes?tab=structure-items", "/supplier/packages", "/supplier/packages/new", "/supplier/orders"]) {
     await page.goto(path);
     await expect(page.getByRole("button", { name: "Đăng xuất" })).toBeInViewport();
     await expectNoHorizontalOverflow(page);
@@ -67,7 +67,7 @@ test("trang doanh nghiệp đợt 4 không tràn ngang; bộ lọc tìm nhà cun
   const email = await registerAndActivateCompany(page);
   await login(page, email, PASSWORD);
   await expect(page).toHaveURL(/\/company$/);
-  for (const path of ["/company", "/company/suppliers", "/company/invitations", "/company/employees"]) {
+  for (const path of ["/company", "/company/suppliers", "/company/invitations", "/company/employees", "/employee/menu", "/company/orders"]) {
     await page.goto(path);
     await expect(page.getByRole("heading").first()).toBeVisible();
     await expect(page.getByRole("button", { name: "Đăng xuất" })).toBeInViewport();

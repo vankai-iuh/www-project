@@ -1,0 +1,9 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="vi">
+<body style="font-family: Arial, sans-serif; line-height: 1.5;">
+<p>Xin chào <span th:text="${fullName}">Trần Văn Tâm</span>,</p>
+<p th:text="${message}">Ca Trưa ngày 02/11/2026 đã mở đặt món với ô thực đơn được lấp tự động</p>
+<ul th:if="${!lines.isEmpty()}"><li th:each="l : ${lines}" th:text="${l}">Suất thường 02/11 thiếu 1 món: Tráng miệng 3</li></ul>
+<p><a th:href="${link}" th:text="${link}">mở trang</a></p>
+</body>
+</html>

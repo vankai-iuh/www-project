@@ -64,6 +64,7 @@ public class SecurityConfig {
                         .requestMatchers("/api/admin/**").hasRole("PLATFORM_ADMIN")
                         .requestMatchers("/api/supplier/**").hasRole("SUPPLIER_ADMIN")
                         .requestMatchers("/api/company/**").hasRole("COMPANY_ADMIN")
+                        .requestMatchers("/api/employee/**").hasRole("EMPLOYEE")
                         .requestMatchers("/api/menu/dishes/**", "/api/menu/dish-categories/**",
                                 "/api/menu/packages/**", "/api/menu/structure-items/**").hasRole("SUPPLIER_ADMIN")
                         .requestMatchers("/api/**").authenticated()
