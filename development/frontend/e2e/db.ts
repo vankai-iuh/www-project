@@ -25,5 +25,15 @@ export function latestAttachmentName(email: string) {
   return query(`select attachment_name from notification_outbox where recipient_email = '${safe}' and attachment_file_key is not null order by id desc limit 1`);
 }
 
+/** Đợt 7 lượt 7c: đưa giờ đóng của ngày của ca về quá khứ để tác vụ chốt đơn (quét mỗi phút) tạo đơn ngay. */
+export function closeShiftNow(shiftDayId: number) {
+  query(`update shift_day set close_at = now() - interval '1 minute' where id = ${Number(shiftDayId)}`);
+}
+
+/** Chu kỳ thanh toán của hợp đồng (BR-37.7: chu kỳ Ngày thì chờ thanh toán). */
+export function setBillingCycle(contractId: number, cycle: "DAY" | "WEEK" | "MONTH" | "QUARTER") {
+  query(`update contract set billing_cycle = '${cycle}' where id = ${Number(contractId)}`);
+}
+
 /** Email đặt mật khẩu (UC-04) dùng cùng khuôn link `token=` nên đọc bằng cùng hàm. */
 export const latestSetPasswordToken = latestActivationToken;

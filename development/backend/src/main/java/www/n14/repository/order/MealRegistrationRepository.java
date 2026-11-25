@@ -1,0 +1,37 @@
+package www.n14.repository.order;
+
+import java.time.Instant;
+import java.time.LocalDate;
+import java.util.List;
+import java.util.Optional;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Modifying;
+import org.springframework.data.jpa.repository.Query;
+import www.n14.entity.order.MealRegistration;
+import www.n14.entity.order.RegistrationStatus;
+
+public interface MealRegistrationRepository extends JpaRepository<MealRegistration, Long> {
+
+    /** BR-32.4: lượt chưa hủy của nhân viên cho một loại bữa trong ngày (mọi nhà cung cấp). */
+    @Query("""
+            select r from MealRegistration r where r.employee.id = :employeeId and r.serviceDate = :date
+            and r.mealType.id = :mealTypeId and r.status <> www.n14.entity.order.RegistrationStatus.CANCELLED""")
+    Optional<MealRegistration> findActive(Long employeeId, LocalDate date, Long mealTypeId);
+
+    /** Bước 2: lượt chưa hủy của nhân viên trong khoảng ngày đang xem. */
+    @Query("""
+            select r from MealRegistration r where r.employee.id = :employeeId and r.serviceDate between :from and :to
+            and r.status <> www.n14.entity.order.RegistrationStatus.CANCELLED""")
+    List<MealRegistration> findActiveBetween(Long employeeId, LocalDate from, LocalDate to);
+
+    Optional<MealRegistration> findByIdAndEmployeeId(Long id, Long employeeId);
+
+    List<MealRegistration> findByShiftDayIdAndStatusOrderById(Long shiftDayId, RegistrationStatus status);
+
+    /** BR-04.7: vô hiệu hóa nhân viên thì hủy các lượt PLACED (ca chưa chốt); lượt LOCKED giữ nguyên. */
+    @Modifying
+    @Query("""
+            update MealRegistration r set r.status = www.n14.entity.order.RegistrationStatus.CANCELLED, r.updatedAt = :now
+            where r.employee.id = :employeeId and r.status = www.n14.entity.order.RegistrationStatus.PLACED""")
+    int cancelPlaced(Long employeeId, Instant now);
+}

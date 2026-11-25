@@ -38,6 +38,7 @@ import www.n14.repository.account.UserAccountRepository;
 import www.n14.repository.contract.ContractRepository;
 import www.n14.repository.contract.PriceListVersionRepository;
 import www.n14.repository.supplier.InvitationRepository;
+import www.n14.repository.order.MealRegistrationRepository;
 import www.n14.security.SecureTokens;
 import www.n14.service.notification.EmailService;
 
@@ -73,6 +74,7 @@ public class EmployeeService {
     private final InvitationRepository invitations;
     private final PriceListVersionRepository priceLists;
     private final ContractRepository contracts;
+    private final MealRegistrationRepository registrations;
     private final EmailService email;
     private final PasswordEncoder passwordEncoder;
     private final Clock clock;
@@ -220,11 +222,11 @@ public class EmployeeService {
                 contracts.countByPartnershipCompanyIdAndStatus(companyId, ContractStatus.SENT));
     }
 
-    /**
-     * BR-04.7: hủy các lượt đặt PLACED của những ca chưa đóng.
-     * shortcut: chưa có module đặt món, hàm để trống; nối vào ở UC-32 đợt 7 (thiết kế đợt 4, đề xuất 8).
-     */
+    /** BR-04.7: hủy các lượt đặt PLACED (ca chưa chốt) trong cùng giao dịch vô hiệu hóa (thiết kế đợt 7 mục 3.2). */
     void cancelOpenBookings(long employeeId) {
+        // Chờ lượt đặt đang ghi (BookingService khóa cùng dòng) xong rồi mới hủy; lượt đặt tới sau thấy tài khoản DISABLED.
+        employees.findForUpdate(employeeId).orElseThrow();
+        registrations.cancelPlaced(employeeId, clock.instant());
     }
 
     private CompanyUserAccount own(long companyId, long employeeId) {

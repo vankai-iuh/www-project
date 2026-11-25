@@ -180,4 +180,9 @@ public class Contract {
     public void activate() {
         this.status = ContractStatus.ACTIVE;
     }
+
+    /** BR-21.2: quá ngày kết thúc. */
+    public void expire() {
+        this.status = ContractStatus.EXPIRED;
+    }
 }

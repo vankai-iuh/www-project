@@ -86,7 +86,7 @@ Trong các UC giai đoạn 1, một số phần phụ cũng chuyển giai đoạ
 | UC-26 | Thiết lập ca ăn | NCC | menu | S | Must | 1 | Đã chốt | Chưa làm | Bản tham khảo: backend và giao diện xong, có E2E, tự kiểm QA và Security theo chế độ một phiên (25/11/2026); hướng dẫn tự code chưa viết lại theo mã |
 | UC-27 | Thiết lập thực đơn phục vụ | NCC | menu | M | Must | 1 | Đã chốt | Chưa làm | Bản tham khảo: backend và giao diện xong, có E2E, tự kiểm QA và Security theo chế độ một phiên (25/11/2026); hướng dẫn tự code chưa viết lại theo mã |
 | UC-28 | Thiết lập gói suất mẫu và cơ cấu suất | NCC | menu | M | Must | 1 | Đã chốt | Chưa làm | Bản tham khảo: backend và giao diện xong, có E2E, QA và Security đã duyệt (20/11/2026); hướng dẫn tự code chưa viết lại theo mã |
-| UC-29 | Lập và công bố thực đơn tuần | NCC | menu | L | Must | 1 | Đã chốt | Chưa làm | Bản tham khảo: backend và giao diện xong, có E2E, tự kiểm QA và Security theo chế độ một phiên (25/11/2026); tác vụ mở ca, lấp ô trống, nhắc công bố làm ở đợt 7; hướng dẫn tự code chưa viết lại theo mã |
+| UC-29 | Lập và công bố thực đơn tuần | NCC | menu | L | Must | 1 | Đã chốt | Chưa làm | Bản tham khảo: backend và giao diện xong, có E2E, tự kiểm QA và Security theo chế độ một phiên (25/11/2026); tác vụ mở ca, lấp ô trống, báo chưa công bố, mở khi công bố muộn, nhắc 17:00 Thứ Sáu xong ở đợt 7a (25/11/2026); hướng dẫn tự code chưa viết lại theo mã |
 | UC-30 | Điều chỉnh lịch phục vụ: ngày không phục vụ, ngày đặc biệt (DN đồng ý), đổi món đột xuất | NCC, Doanh nghiệp | menu | M | — | 2 | — | — | — |
 | UC-31 | Hủy phục vụ đột xuất (đề xuất / xác nhận, số suất tính tiền) | Doanh nghiệp, NCC | menu | M | — | 2 | — | — | — |
 
@@ -94,13 +94,13 @@ Trong các UC giai đoạn 1, một số phần phụ cũng chuyển giai đoạ
 
 | Mã | Tên use case | Actor chính | Module | Độ lớn | Ưu tiên (dev) | Giai đoạn | Đặc tả | Thiết kế | Code |
 |---|---|---|---|---|---|---|---|---|---|
-| UC-32 | Đặt món | Nhân viên | order | M | Must | 1 | Đã chốt | Chưa làm | Chưa làm |
+| UC-32 | Đặt món | Nhân viên | order | M | Must | 1 | Đã chốt | Chưa làm | Bản tham khảo: backend và giao diện xong, có E2E, tự kiểm QA và Security theo chế độ một phiên (đợt 7b, 25/11/2026); chưa kiểm hiệu năng NFR-04; hướng dẫn tự code chưa viết |
 | UC-33 | Đặt hộ nhân viên (màn hình / import Excel, tạo nhanh hồ sơ) | Doanh nghiệp (Admin) | order | M | — | 2 | — | — | — |
-| UC-34 | Chốt đơn | Hệ thống | order | M | Must | 1 | Đã chốt | Chưa làm | Chưa làm |
+| UC-34 | Chốt đơn | Hệ thống | order | M | Must | 1 | Đã chốt | Chưa làm | Bản tham khảo: tác vụ chốt đơn xong, có test tích hợp, tự kiểm theo chế độ một phiên (đợt 7b, 25/11/2026); hướng dẫn tự code chưa viết |
 | UC-35 | Xem phiếu tổng hợp sản xuất và dự trù nguyên liệu | NCC | order | S | — | 2 | — | — | — |
 | UC-36 | Lập đơn bổ sung suất ăn (NCC chấp nhận / từ chối) | Doanh nghiệp, NCC | order | M | — | 2 | — | — | — |
-| UC-37 | Giao hàng | NCC | order | M | Must | 1 | Đã chốt | Chưa làm | Chưa làm |
-| UC-38 | Xác nhận nhận hàng | Doanh nghiệp | order | S | Must | 1 | Đã chốt | Chưa làm | Chưa làm |
+| UC-37 | Giao hàng | NCC | order | M | Must | 1 | Đã chốt | Chưa làm | Bản tham khảo: backend và giao diện xong, có E2E, tự kiểm QA và Security theo chế độ một phiên (đợt 7c, 25/11/2026); hướng dẫn tự code chưa viết |
+| UC-38 | Xác nhận nhận hàng | Doanh nghiệp | order | S | Must | 1 | Đã chốt | Chưa làm | Bản tham khảo: backend và giao diện xong, có E2E, tự kiểm QA và Security theo chế độ một phiên (đợt 7c, 25/11/2026); bảng kê chu kỳ Ngày làm ở đợt 8; hướng dẫn tự code chưa viết |
 | UC-39 | Khiếu nại đơn (doanh nghiệp đề nghị, NCC đồng ý / đề xuất lại) | Doanh nghiệp, NCC | order | M | — | 2 | — | — | — |
 | UC-40 | Danh sách phát suất và nhận suất (quầy quét QR / tra cứu và tick; NCC xem để dán nhãn) | Doanh nghiệp, Nhân viên, NCC | order | M | — | 2 | — | — | — |
 
