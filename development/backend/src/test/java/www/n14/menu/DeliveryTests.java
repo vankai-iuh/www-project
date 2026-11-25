@@ -274,6 +274,8 @@ class DeliveryTests extends OrderFixture {
 
         as(otherSupplier, get("/api/supplier/orders/{id}", order)).andExpect(status().isNotFound());
         send(otherSupplier, post("/api/supplier/orders/{id}/dispatch", order), Map.of()).andExpect(status().isNotFound());
+        send(otherSupplier, post("/api/supplier/orders/{id}/deliver", order), Map.of()).andExpect(status().isNotFound());
+        send(otherSupplier, post("/api/supplier/orders/{id}/complete", order), Map.of()).andExpect(status().isNotFound());
         as(otherSupplier, get("/api/supplier/orders")).andExpect(jsonPath("$.orders.length()").value(0));
         String otherCompany = bearer(companyAccount("mai@hoaphat.vn", "COMPANY_ADMIN", "ACTIVE", "ACTIVE"));
         as(otherCompany, get("/api/company/orders/{id}", order)).andExpect(status().isNotFound());
