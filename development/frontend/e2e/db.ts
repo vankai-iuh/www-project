@@ -49,5 +49,12 @@ export function completeOrderOn(orderId: number, date: string, contractStart: st
   query(`update contract set start_date = '${isoDate(contractStart)}' where id = (select contract_id from meal_order where id = ${id})`);
 }
 
+/** Đợt 9 UC-41: thêm một thông báo trong hệ thống cho tài khoản có email này. */
+export function addNotification(email: string, title: string, link: string) {
+  const esc = (s: string) => s.replace(/'/g, "''");
+  query(`insert into notification_outbox (event_type, recipient_email, subject, body, dedupe_key, attempts, user_account_id, in_app, link_path) `
+    + `select 'E2E', email, '${esc(title)}', '', 'E2E:' || gen_random_uuid(), 5, id, true, '${esc(link)}' from user_account where lower(email) = lower('${esc(email)}')`);
+}
+
 /** Email đặt mật khẩu (UC-04) dùng cùng khuôn link `token=` nên đọc bằng cùng hàm. */
 export const latestSetPasswordToken = latestActivationToken;

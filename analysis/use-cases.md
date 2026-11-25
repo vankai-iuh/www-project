@@ -51,7 +51,7 @@ Trong các UC giai đoạn 1, một số phần phụ cũng chuyển giai đoạ
 | UC-08 | Xử lý vi phạm NCC (cảnh báo / tạm khóa / vô hiệu hóa) | Quản trị nền tảng | account | S | — | 2 | — | — | — |
 | UC-09 | Quản lý danh mục hệ thống (Phường/Xã, loại bữa, mẫu hợp đồng mặc định) | Quản trị nền tảng | account | S | — | 2 | — | — | — |
 | UC-10 | Dashboard tổng quan nền tảng | Quản trị nền tảng | report | S | — | 2 | — | — | — |
-| UC-41 | Quản lý tài khoản cá nhân và thông báo | Tất cả (trừ Guest) | account | S | Should | 1 | Đã chốt | Chưa làm | Chưa làm |
+| UC-41 | Quản lý tài khoản cá nhân và thông báo | Tất cả (trừ Guest) | account | S | Should | 1 | Đã chốt | Chưa làm | Bản tham khảo: backend và giao diện xong (đợt 9, làm trước theo yêu cầu 25/11/2026, `design/ui/dot-9-tai-khoan-thong-bao.md` chờ xác nhận), có E2E, tự kiểm theo chế độ một phiên; hướng dẫn tự code chưa viết |
 | UC-42 | Khóa / mở khóa doanh nghiệp | Quản trị nền tảng | account | S | Should | 1 | Đã chốt | Chưa làm | Chưa làm |
 
 ## Nhóm 2 – Kết nối & bảng giá
