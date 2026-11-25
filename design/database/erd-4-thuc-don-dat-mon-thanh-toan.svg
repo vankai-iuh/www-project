@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="2079" height="1944" viewBox="0 0 2079 1944" font-family="Helvetica, Arial, sans-serif" font-size="12"><rect width="100%" height="100%" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="2396" height="1944" viewBox="0 0 2396 1944" font-family="Helvetica, Arial, sans-serif" font-size="12"><rect width="100%" height="100%" fill="#ffffff"/>
 <g stroke="#000000" fill="none" stroke-width="1">
 <line x1="601.6" y1="169.4" x2="691.6" y2="207.5" stroke-dasharray="6,4"/>
 <line x1="688.8" y1="198.7" x2="683.3" y2="211.6"/>
@@ -28,13 +28,13 @@
 <line x1="165.4" y1="1194.0" x2="165.2" y2="1206.0"/>
 <line x1="165.4" y1="1194.0" x2="173.2" y2="1206.1"/>
 <circle cx="165.6" cy="1186.0" r="5" fill="#ffffff"/>
-<line x1="253.6" y1="1314.0" x2="660.7" y2="1560.0" stroke-dasharray="6,4"/>
-<line x1="659.2" y1="1550.9" x2="651.9" y2="1562.9"/>
-<line x1="654.0" y1="1547.8" x2="646.8" y2="1559.8"/>
-<line x1="263.8" y1="1320.2" x2="257.7" y2="1307.2"/>
-<line x1="263.8" y1="1320.2" x2="253.6" y2="1314.0"/>
-<line x1="263.8" y1="1320.2" x2="249.4" y2="1320.8"/>
-<circle cx="270.7" cy="1324.3" r="5" fill="#ffffff"/>
+<line x1="269.7" y1="1314.0" x2="750.2" y2="1560.0" stroke-dasharray="6,4"/>
+<line x1="748.1" y1="1551.0" x2="741.7" y2="1563.5"/>
+<line x1="742.7" y1="1548.3" x2="736.3" y2="1560.8"/>
+<line x1="280.4" y1="1319.5" x2="273.3" y2="1306.9"/>
+<line x1="280.4" y1="1319.5" x2="269.7" y2="1314.0"/>
+<line x1="280.4" y1="1319.5" x2="266.0" y2="1321.1"/>
+<circle cx="287.5" cy="1323.1" r="5" fill="#ffffff"/>
 <line x1="163.2" y1="1314.0" x2="158.8" y2="1560.0" stroke-dasharray="6,4"/>
 <line x1="165.9" y1="1554.1" x2="151.9" y2="1553.9"/>
 <line x1="166.0" y1="1548.1" x2="152.0" y2="1547.9"/>
@@ -42,158 +42,165 @@
 <line x1="163.0" y1="1326.0" x2="163.2" y2="1314.0"/>
 <line x1="163.0" y1="1326.0" x2="155.2" y2="1313.9"/>
 <circle cx="162.9" cy="1334.0" r="5" fill="#ffffff"/>
-<line x1="769.2" y1="636.0" x2="794.8" y2="516.0" stroke-dasharray="6,4"/>
-<line x1="786.7" y1="520.4" x2="800.3" y2="523.3"/>
-<line x1="785.4" y1="526.3" x2="799.1" y2="529.2"/>
-<line x1="771.7" y1="624.3" x2="761.4" y2="634.3"/>
-<line x1="771.7" y1="624.3" x2="769.2" y2="636.0"/>
-<line x1="771.7" y1="624.3" x2="777.0" y2="637.7"/>
-<circle cx="773.4" cy="616.4" r="5" fill="#ffffff"/>
-<line x1="762.5" y1="1206.0" x2="756.6" y2="762.0" stroke-dasharray="6,4"/>
-<line x1="749.7" y1="768.1" x2="763.7" y2="767.9"/>
-<line x1="749.8" y1="774.1" x2="763.8" y2="773.9"/>
-<line x1="762.4" y1="1194.0" x2="754.5" y2="1206.1"/>
-<line x1="762.4" y1="1194.0" x2="762.5" y2="1206.0"/>
-<line x1="762.4" y1="1194.0" x2="770.5" y2="1205.9"/>
-<circle cx="762.3" cy="1186.0" r="5" fill="#ffffff"/>
-<line x1="740.5" y1="1206.0" x2="505.9" y2="210.0" stroke-dasharray="6,4"/>
-<line x1="500.4" y1="217.4" x2="514.0" y2="214.2"/>
-<line x1="501.8" y1="223.3" x2="515.4" y2="220.1"/>
-<line x1="737.8" y1="1194.3" x2="732.7" y2="1207.8"/>
-<line x1="737.8" y1="1194.3" x2="740.5" y2="1206.0"/>
-<line x1="737.8" y1="1194.3" x2="748.3" y2="1204.2"/>
-<circle cx="735.9" cy="1186.5" r="5" fill="#ffffff"/>
-<line x1="1215.5" y1="1564.0" x2="877.3" y2="1370.1" stroke-dasharray="6,4"/>
-<line x1="879.1" y1="1379.2" x2="886.0" y2="1367.0"/>
-<line x1="884.3" y1="1382.1" x2="891.2" y2="1370.0"/>
-<line x1="1205.1" y1="1558.1" x2="1211.5" y2="1571.0"/>
-<line x1="1205.1" y1="1558.1" x2="1215.5" y2="1564.0"/>
-<line x1="1205.1" y1="1558.1" x2="1219.4" y2="1557.1"/>
-<circle cx="1198.1" cy="1554.1" r="5" fill="#ffffff"/>
-<line x1="1247.6" y1="1560.0" x2="265.2" y2="780.0" stroke-dasharray="6,4"/>
-<line x1="265.6" y1="789.2" x2="274.3" y2="778.2"/>
-<line x1="270.3" y1="792.9" x2="279.0" y2="782.0"/>
-<line x1="1238.2" y1="1552.5" x2="1242.7" y2="1566.3"/>
-<line x1="1238.2" y1="1552.5" x2="1247.6" y2="1560.0"/>
-<line x1="1238.2" y1="1552.5" x2="1252.6" y2="1553.7"/>
-<circle cx="1232.0" cy="1547.6" r="5" fill="#ffffff"/>
-<line x1="1215.5" y1="1635.0" x2="870.4" y2="1619.4" stroke-dasharray="6,4"/>
-<line x1="876.1" y1="1626.7" x2="876.7" y2="1612.7"/>
-<line x1="882.1" y1="1627.0" x2="882.7" y2="1613.0"/>
-<line x1="1203.5" y1="1634.4" x2="1215.1" y2="1642.9"/>
-<line x1="1203.5" y1="1634.4" x2="1215.5" y2="1635.0"/>
-<line x1="1203.5" y1="1634.4" x2="1215.8" y2="1627.0"/>
-<circle cx="1195.5" cy="1634.1" r="5" fill="#ffffff"/>
-<line x1="1215.5" y1="1641.0" x2="284.6" y2="1641.0" stroke-dasharray="6,4"/>
+<line x1="859.2" y1="636.0" x2="855.0" y2="516.0" stroke-dasharray="6,4"/>
+<line x1="848.2" y1="522.2" x2="862.2" y2="521.8"/>
+<line x1="848.5" y1="528.2" x2="862.4" y2="527.7"/>
+<line x1="858.8" y1="624.0" x2="851.2" y2="636.3"/>
+<line x1="858.8" y1="624.0" x2="859.2" y2="636.0"/>
+<line x1="858.8" y1="624.0" x2="867.2" y2="635.7"/>
+<circle cx="858.5" cy="616.0" r="5" fill="#ffffff"/>
+<line x1="868.2" y1="1206.0" x2="862.3" y2="762.0" stroke-dasharray="6,4"/>
+<line x1="855.4" y1="768.1" x2="869.4" y2="767.9"/>
+<line x1="855.4" y1="774.1" x2="869.4" y2="773.9"/>
+<line x1="868.0" y1="1194.0" x2="860.2" y2="1206.1"/>
+<line x1="868.0" y1="1194.0" x2="868.2" y2="1206.0"/>
+<line x1="868.0" y1="1194.0" x2="876.2" y2="1205.9"/>
+<circle cx="867.9" cy="1186.0" r="5" fill="#ffffff"/>
+<line x1="837.3" y1="1206.0" x2="513.9" y2="210.0" stroke-dasharray="6,4"/>
+<line x1="509.1" y1="217.9" x2="522.4" y2="213.5"/>
+<line x1="510.9" y1="223.6" x2="524.2" y2="219.3"/>
+<line x1="833.6" y1="1194.6" x2="829.7" y2="1208.5"/>
+<line x1="833.6" y1="1194.6" x2="837.3" y2="1206.0"/>
+<line x1="833.6" y1="1194.6" x2="845.0" y2="1203.5"/>
+<circle cx="831.2" cy="1187.0" r="5" fill="#ffffff"/>
+<line x1="1426.8" y1="1575.8" x2="983.0" y2="1360.1" stroke-dasharray="6,4"/>
+<line x1="985.3" y1="1369.1" x2="991.5" y2="1356.5"/>
+<line x1="990.7" y1="1371.7" x2="996.9" y2="1359.1"/>
+<line x1="1416.0" y1="1570.5" x2="1423.3" y2="1583.0"/>
+<line x1="1416.0" y1="1570.5" x2="1426.8" y2="1575.8"/>
+<line x1="1416.0" y1="1570.5" x2="1430.3" y2="1568.6"/>
+<circle cx="1408.8" cy="1567.1" r="5" fill="#ffffff"/>
+<line x1="1440.6" y1="1560.0" x2="281.5" y2="780.0" stroke-dasharray="6,4"/>
+<line x1="282.6" y1="789.2" x2="290.4" y2="777.5"/>
+<line x1="287.6" y1="792.5" x2="295.4" y2="780.9"/>
+<line x1="1430.7" y1="1553.3" x2="1436.2" y2="1566.6"/>
+<line x1="1430.7" y1="1553.3" x2="1440.6" y2="1560.0"/>
+<line x1="1430.7" y1="1553.3" x2="1445.1" y2="1553.4"/>
+<circle cx="1424.0" cy="1548.8" r="5" fill="#ffffff"/>
+<line x1="1426.8" y1="1635.9" x2="976.1" y2="1618.6" stroke-dasharray="6,4"/>
+<line x1="981.8" y1="1625.8" x2="982.4" y2="1611.8"/>
+<line x1="987.8" y1="1626.1" x2="988.4" y2="1612.1"/>
+<line x1="1414.8" y1="1635.4" x2="1426.5" y2="1643.9"/>
+<line x1="1414.8" y1="1635.4" x2="1426.8" y2="1635.9"/>
+<line x1="1414.8" y1="1635.4" x2="1427.1" y2="1627.9"/>
+<circle cx="1406.8" cy="1635.1" r="5" fill="#ffffff"/>
+<line x1="1426.8" y1="1641.0" x2="284.6" y2="1641.0" stroke-dasharray="6,4"/>
 <line x1="290.6" y1="1648.0" x2="290.6" y2="1634.0"/>
 <circle cx="299.6" cy="1641.0" r="5" fill="#ffffff"/>
-<line x1="1203.5" y1="1641.0" x2="1215.5" y2="1649.0"/>
-<line x1="1203.5" y1="1641.0" x2="1215.5" y2="1641.0"/>
-<line x1="1203.5" y1="1641.0" x2="1215.5" y2="1633.0"/>
-<circle cx="1195.5" cy="1641.0" r="5" fill="#ffffff"/>
-<line x1="1449.4" y1="1314.5" x2="1801.3" y2="1287.5" stroke-dasharray="6,4"/>
-<line x1="1794.8" y1="1281.0" x2="1795.9" y2="1295.0"/>
-<line x1="1788.8" y1="1281.5" x2="1789.9" y2="1295.4"/>
-<line x1="1461.3" y1="1313.6" x2="1448.8" y2="1306.6"/>
-<line x1="1461.3" y1="1313.6" x2="1449.4" y2="1314.5"/>
-<line x1="1461.3" y1="1313.6" x2="1450.0" y2="1322.5"/>
-<circle cx="1469.3" cy="1313.0" r="5" fill="#ffffff"/>
-<line x1="1229.3" y1="1319.6" x2="877.3" y2="1308.6" stroke-dasharray="6,4"/>
-<line x1="883.1" y1="1315.7" x2="883.5" y2="1301.7"/>
-<line x1="889.1" y1="1315.9" x2="889.5" y2="1301.9"/>
-<line x1="1217.3" y1="1319.2" x2="1229.0" y2="1327.6"/>
-<line x1="1217.3" y1="1319.2" x2="1229.3" y2="1319.6"/>
-<line x1="1217.3" y1="1319.2" x2="1229.5" y2="1311.6"/>
-<circle cx="1209.3" cy="1318.9" r="5" fill="#ffffff"/>
-<line x1="1058.9" y1="1842.0" x2="1276.1" y2="1440.0" stroke-dasharray="6,4"/>
-<line x1="1267.1" y1="1442.0" x2="1279.4" y2="1448.6"/>
-<line x1="1264.2" y1="1447.2" x2="1276.6" y2="1453.9"/>
-<line x1="1064.7" y1="1831.4" x2="1051.9" y2="1838.2"/>
-<line x1="1064.7" y1="1831.4" x2="1058.9" y2="1842.0"/>
-<line x1="1064.7" y1="1831.4" x2="1066.0" y2="1845.8"/>
-<circle cx="1068.5" cy="1824.4" r="5" fill="#ffffff"/>
-<line x1="912.2" y1="1843.8" x2="284.6" y2="1675.2" stroke-dasharray="6,4"/>
-<line x1="288.6" y1="1683.5" x2="292.2" y2="1670.0"/>
-<line x1="294.4" y1="1685.1" x2="298.0" y2="1671.6"/>
-<line x1="900.6" y1="1840.7" x2="910.1" y2="1851.5"/>
-<line x1="900.6" y1="1840.7" x2="912.2" y2="1843.8"/>
-<line x1="900.6" y1="1840.7" x2="914.3" y2="1836.1"/>
-<circle cx="892.9" cy="1838.6" r="5" fill="#ffffff"/>
-<line x1="1229.3" y1="1264.9" x2="310.9" y2="780.0" stroke-dasharray="6,4"/>
-<line x1="313.0" y1="789.0" x2="319.5" y2="776.6"/>
-<line x1="318.3" y1="791.8" x2="324.8" y2="779.4"/>
-<line x1="1218.7" y1="1259.3" x2="1225.5" y2="1272.0"/>
-<line x1="1218.7" y1="1259.3" x2="1229.3" y2="1264.9"/>
-<line x1="1218.7" y1="1259.3" x2="1233.0" y2="1257.8"/>
-<circle cx="1211.6" cy="1255.6" r="5" fill="#ffffff"/>
-<line x1="1449.4" y1="1374.8" x2="1843.3" y2="1560.0" stroke-dasharray="6,4"/>
-<line x1="1840.8" y1="1551.1" x2="1834.9" y2="1563.8"/>
-<line x1="1835.4" y1="1548.6" x2="1829.4" y2="1561.2"/>
-<line x1="1460.2" y1="1379.9" x2="1452.8" y2="1367.5"/>
-<line x1="1460.2" y1="1379.9" x2="1449.4" y2="1374.8"/>
-<line x1="1460.2" y1="1379.9" x2="1446.0" y2="1382.0"/>
-<circle cx="1467.5" cy="1383.3" r="5" fill="#ffffff"/>
-<line x1="1192.5" y1="684.8" x2="1001.4" y2="457.4" stroke-dasharray="6,4"/>
-<line x1="999.9" y1="466.5" x2="1010.6" y2="457.5"/>
-<line x1="1003.8" y1="471.1" x2="1014.5" y2="462.1"/>
-<line x1="1184.7" y1="675.6" x2="1186.3" y2="690.0"/>
-<line x1="1184.7" y1="675.6" x2="1192.5" y2="684.8"/>
-<line x1="1184.7" y1="675.6" x2="1198.6" y2="679.7"/>
-<circle cx="1179.6" cy="669.5" r="5" fill="#ffffff"/>
-<line x1="1192.5" y1="975.0" x2="877.3" y2="1217.6" stroke-dasharray="6,4"/>
-<line x1="886.4" y1="1219.5" x2="877.8" y2="1208.4"/>
-<line x1="891.1" y1="1215.8" x2="882.6" y2="1204.7"/>
-<line x1="1183.4" y1="973.1" x2="1192.0" y2="984.2"/>
-<circle cx="1180.6" cy="984.1" r="5" fill="#ffffff"/>
-<line x1="1808.2" y1="789.4" x2="1488.5" y2="838.4" stroke-dasharray="6,4"/>
-<line x1="1495.5" y1="844.4" x2="1493.3" y2="830.5"/>
-<line x1="1501.4" y1="843.5" x2="1499.3" y2="829.6"/>
-<line x1="1796.3" y1="791.2" x2="1809.4" y2="797.3"/>
-<line x1="1796.3" y1="791.2" x2="1808.2" y2="789.4"/>
-<line x1="1796.3" y1="791.2" x2="1807.0" y2="781.5"/>
-<line x1="1789.3" y1="785.2" x2="1791.5" y2="799.1"/>
-<line x1="1339.6" y1="1206.0" x2="1339.9" y2="1086.0" stroke-dasharray="6,4"/>
-<line x1="1332.9" y1="1092.0" x2="1346.9" y2="1092.0"/>
-<circle cx="1339.9" cy="1101.0" r="5" fill="#ffffff"/>
-<line x1="1339.6" y1="1194.0" x2="1331.6" y2="1206.0"/>
-<line x1="1339.6" y1="1194.0" x2="1339.6" y2="1206.0"/>
-<line x1="1339.6" y1="1194.0" x2="1347.6" y2="1206.0"/>
-<circle cx="1339.7" cy="1186.0" r="5" fill="#ffffff"/>
-<line x1="1229.3" y1="1208.8" x2="214.6" y2="156.0" stroke-dasharray="6,4"/>
-<line x1="213.7" y1="165.2" x2="223.8" y2="155.5"/>
-<line x1="217.9" y1="169.5" x2="227.9" y2="159.8"/>
-<line x1="1220.9" y1="1200.2" x2="1223.5" y2="1214.4"/>
-<line x1="1220.9" y1="1200.2" x2="1229.3" y2="1208.8"/>
-<line x1="1220.9" y1="1200.2" x2="1235.0" y2="1203.3"/>
-<circle cx="1215.4" cy="1194.4" r="5" fill="#ffffff"/>
-<line x1="1091.4" y1="177.4" x2="1001.4" y2="212.5" stroke-dasharray="6,4"/>
-<line x1="1009.5" y1="216.8" x2="1004.4" y2="203.8"/>
-<line x1="1015.1" y1="214.7" x2="1010.0" y2="201.6"/>
-<line x1="1080.2" y1="181.7" x2="1094.3" y2="184.8"/>
-<line x1="1080.2" y1="181.7" x2="1091.4" y2="177.4"/>
-<line x1="1080.2" y1="181.7" x2="1088.5" y2="169.9"/>
-<circle cx="1072.8" cy="184.6" r="5" fill="#ffffff"/>
-<line x1="1302.0" y1="636.0" x2="1232.2" y2="228.0" stroke-dasharray="6,4"/>
-<line x1="1226.3" y1="235.1" x2="1240.1" y2="232.7"/>
-<circle cx="1234.7" cy="242.8" r="5" fill="#ffffff"/>
-<line x1="1300.0" y1="624.2" x2="1294.1" y2="637.3"/>
-<line x1="1300.0" y1="624.2" x2="1302.0" y2="636.0"/>
-<line x1="1300.0" y1="624.2" x2="1309.9" y2="634.7"/>
-<line x1="1305.8" y1="617.1" x2="1292.0" y2="619.4"/>
-<line x1="1429.1" y1="134.5" x2="1339.1" y2="132.2" stroke-dasharray="6,4"/>
-<line x1="1344.9" y1="139.3" x2="1345.3" y2="125.3"/>
-<line x1="1350.9" y1="139.5" x2="1351.3" y2="125.5"/>
-<line x1="1417.1" y1="134.2" x2="1428.9" y2="142.5"/>
-<line x1="1417.1" y1="134.2" x2="1429.1" y2="134.5"/>
-<line x1="1417.1" y1="134.2" x2="1429.3" y2="126.5"/>
-<circle cx="1409.1" cy="134.0" r="5" fill="#ffffff"/>
-<line x1="1704.4" y1="127.5" x2="1794.4" y2="120.7" stroke-dasharray="6,4"/>
-<line x1="1787.9" y1="114.2" x2="1788.9" y2="128.1"/>
-<line x1="1781.9" y1="114.6" x2="1783.0" y2="128.6"/>
-<line x1="1716.4" y1="126.6" x2="1703.8" y2="119.6"/>
-<line x1="1716.4" y1="126.6" x2="1704.4" y2="127.5"/>
-<line x1="1716.4" y1="126.6" x2="1705.0" y2="135.5"/>
-<circle cx="1724.3" cy="126.0" r="5" fill="#ffffff"/>
+<line x1="1414.8" y1="1641.0" x2="1426.8" y2="1649.0"/>
+<line x1="1414.8" y1="1641.0" x2="1426.8" y2="1641.0"/>
+<line x1="1414.8" y1="1641.0" x2="1426.8" y2="1633.0"/>
+<circle cx="1406.8" cy="1641.0" r="5" fill="#ffffff"/>
+<line x1="1660.7" y1="1315.8" x2="2118.3" y2="1286.1" stroke-dasharray="6,4"/>
+<line x1="2111.9" y1="1279.5" x2="2112.8" y2="1293.4"/>
+<line x1="2105.9" y1="1279.9" x2="2106.8" y2="1293.8"/>
+<line x1="1672.7" y1="1315.1" x2="1660.2" y2="1307.9"/>
+<line x1="1672.7" y1="1315.1" x2="1660.7" y2="1315.8"/>
+<line x1="1672.7" y1="1315.1" x2="1661.2" y2="1323.8"/>
+<circle cx="1680.7" cy="1314.5" r="5" fill="#ffffff"/>
+<line x1="1440.6" y1="1320.1" x2="983.0" y2="1308.0" stroke-dasharray="6,4"/>
+<line x1="988.8" y1="1315.2" x2="989.2" y2="1301.2"/>
+<line x1="994.8" y1="1315.3" x2="995.2" y2="1301.3"/>
+<line x1="1428.6" y1="1319.8" x2="1440.4" y2="1328.1"/>
+<line x1="1428.6" y1="1319.8" x2="1440.6" y2="1320.1"/>
+<line x1="1428.6" y1="1319.8" x2="1440.8" y2="1312.1"/>
+<circle cx="1420.6" cy="1319.6" r="5" fill="#ffffff"/>
+<line x1="1220.9" y1="1842.0" x2="1476.3" y2="1440.0" stroke-dasharray="6,4"/>
+<line x1="1467.2" y1="1441.3" x2="1479.0" y2="1448.8"/>
+<line x1="1464.0" y1="1446.4" x2="1475.8" y2="1453.9"/>
+<line x1="1227.3" y1="1831.9" x2="1214.1" y2="1837.7"/>
+<line x1="1227.3" y1="1831.9" x2="1220.9" y2="1842.0"/>
+<line x1="1227.3" y1="1831.9" x2="1227.6" y2="1846.3"/>
+<circle cx="1231.6" cy="1825.1" r="5" fill="#ffffff"/>
+<line x1="1070.7" y1="1849.0" x2="284.6" y2="1670.0" stroke-dasharray="6,4"/>
+<line x1="288.9" y1="1678.1" x2="292.0" y2="1664.5"/>
+<line x1="294.7" y1="1679.5" x2="297.9" y2="1665.8"/>
+<line x1="1059.0" y1="1846.3" x2="1068.9" y2="1856.8"/>
+<line x1="1059.0" y1="1846.3" x2="1070.7" y2="1849.0"/>
+<line x1="1059.0" y1="1846.3" x2="1072.5" y2="1841.2"/>
+<circle cx="1051.2" cy="1844.6" r="5" fill="#ffffff"/>
+<line x1="1440.6" y1="1273.8" x2="319.1" y2="772.6" stroke-dasharray="6,4"/>
+<line x1="321.7" y1="781.4" x2="327.4" y2="768.7"/>
+<line x1="327.2" y1="783.9" x2="332.9" y2="771.1"/>
+<line x1="1429.6" y1="1268.9" x2="1437.3" y2="1281.1"/>
+<line x1="1429.6" y1="1268.9" x2="1440.6" y2="1273.8"/>
+<line x1="1429.6" y1="1268.9" x2="1443.9" y2="1266.5"/>
+<circle cx="1422.3" cy="1265.7" r="5" fill="#ffffff"/>
+<line x1="1660.7" y1="1367.0" x2="2145.9" y2="1561.0" stroke-dasharray="6,4"/>
+<line x1="2142.9" y1="1552.3" x2="2137.7" y2="1565.3"/>
+<line x1="2137.4" y1="1550.0" x2="2132.2" y2="1563.0"/>
+<line x1="1671.8" y1="1371.5" x2="1663.7" y2="1359.6"/>
+<line x1="1671.8" y1="1371.5" x2="1660.7" y2="1367.0"/>
+<line x1="1671.8" y1="1371.5" x2="1657.7" y2="1374.4"/>
+<circle cx="1679.3" cy="1374.4" r="5" fill="#ffffff"/>
+<line x1="1403.8" y1="737.6" x2="1001.4" y2="402.1" stroke-dasharray="6,4"/>
+<line x1="1001.5" y1="411.4" x2="1010.5" y2="400.6"/>
+<line x1="1006.1" y1="415.2" x2="1015.1" y2="404.4"/>
+<line x1="1394.6" y1="729.9" x2="1398.7" y2="743.8"/>
+<line x1="1394.6" y1="729.9" x2="1403.8" y2="737.6"/>
+<line x1="1394.6" y1="729.9" x2="1408.9" y2="731.5"/>
+<circle cx="1388.4" cy="724.8" r="5" fill="#ffffff"/>
+<line x1="1403.8" y1="957.3" x2="983.0" y2="1231.1" stroke-dasharray="6,4"/>
+<line x1="991.8" y1="1233.7" x2="984.2" y2="1222.0"/>
+<line x1="996.9" y1="1230.5" x2="989.2" y2="1218.7"/>
+<line x1="1395.0" y1="954.7" x2="1402.6" y2="966.4"/>
+<circle cx="1391.2" cy="965.5" r="5" fill="#ffffff"/>
+<line x1="2125.2" y1="786.6" x2="1699.8" y2="841.8" stroke-dasharray="6,4"/>
+<line x1="1706.7" y1="848.0" x2="1704.8" y2="834.1"/>
+<line x1="1712.6" y1="847.2" x2="1710.8" y2="833.3"/>
+<line x1="2113.3" y1="788.2" x2="2126.2" y2="794.6"/>
+<line x1="2113.3" y1="788.2" x2="2125.2" y2="786.6"/>
+<line x1="2113.3" y1="788.2" x2="2124.2" y2="778.7"/>
+<line x1="2106.4" y1="782.0" x2="2108.3" y2="795.9"/>
+<line x1="1550.9" y1="1206.0" x2="1551.2" y2="1086.0" stroke-dasharray="6,4"/>
+<line x1="1544.2" y1="1092.0" x2="1558.2" y2="1092.0"/>
+<circle cx="1551.2" cy="1101.0" r="5" fill="#ffffff"/>
+<line x1="1551.0" y1="1194.0" x2="1542.9" y2="1206.0"/>
+<line x1="1551.0" y1="1194.0" x2="1550.9" y2="1206.0"/>
+<line x1="1551.0" y1="1194.0" x2="1558.9" y2="1206.0"/>
+<circle cx="1551.0" cy="1186.0" r="5" fill="#ffffff"/>
+<line x1="1440.6" y1="1226.1" x2="225.4" y2="156.0" stroke-dasharray="6,4"/>
+<line x1="225.3" y1="165.2" x2="234.5" y2="154.7"/>
+<line x1="229.8" y1="169.2" x2="239.0" y2="158.7"/>
+<line x1="1431.6" y1="1218.2" x2="1435.3" y2="1232.1"/>
+<line x1="1431.6" y1="1218.2" x2="1440.6" y2="1226.1"/>
+<line x1="1431.6" y1="1218.2" x2="1445.9" y2="1220.1"/>
+<circle cx="1425.6" cy="1212.9" r="5" fill="#ffffff"/>
+<line x1="1091.4" y1="195.3" x2="1001.4" y2="223.9" stroke-dasharray="6,4"/>
+<line x1="1009.2" y1="228.7" x2="1005.0" y2="215.4"/>
+<line x1="1015.0" y1="226.9" x2="1010.7" y2="213.6"/>
+<line x1="1080.0" y1="198.9" x2="1093.8" y2="202.9"/>
+<line x1="1080.0" y1="198.9" x2="1091.4" y2="195.3"/>
+<line x1="1080.0" y1="198.9" x2="1089.0" y2="187.7"/>
+<circle cx="1072.3" cy="201.3" r="5" fill="#ffffff"/>
+<line x1="1444.4" y1="636.0" x2="1275.4" y2="282.0" stroke-dasharray="6,4"/>
+<line x1="1271.7" y1="290.4" x2="1284.3" y2="284.4"/>
+<circle cx="1281.9" cy="295.5" r="5" fill="#ffffff"/>
+<line x1="1439.2" y1="625.2" x2="1437.2" y2="639.4"/>
+<line x1="1439.2" y1="625.2" x2="1444.4" y2="636.0"/>
+<line x1="1439.2" y1="625.2" x2="1451.6" y2="632.6"/>
+<line x1="1443.0" y1="616.7" x2="1430.3" y2="622.8"/>
+<line x1="1429.1" y1="167.0" x2="1339.1" y2="162.3" stroke-dasharray="6,4"/>
+<line x1="1344.7" y1="169.6" x2="1345.5" y2="155.7"/>
+<line x1="1350.7" y1="169.9" x2="1351.4" y2="156.0"/>
+<line x1="1417.1" y1="166.3" x2="1428.7" y2="174.9"/>
+<line x1="1417.1" y1="166.3" x2="1429.1" y2="167.0"/>
+<line x1="1417.1" y1="166.3" x2="1429.5" y2="159.0"/>
+<circle cx="1409.1" cy="165.9" r="5" fill="#ffffff"/>
+<line x1="1704.4" y1="149.6" x2="1794.4" y2="133.6" stroke-dasharray="6,4"/>
+<line x1="1787.3" y1="127.8" x2="1789.7" y2="141.5"/>
+<line x1="1781.4" y1="128.8" x2="1783.8" y2="142.6"/>
+<line x1="1716.2" y1="147.5" x2="1703.0" y2="141.7"/>
+<line x1="1716.2" y1="147.5" x2="1704.4" y2="149.6"/>
+<line x1="1716.2" y1="147.5" x2="1705.8" y2="157.4"/>
+<circle cx="1724.1" cy="146.1" r="5" fill="#ffffff"/>
+<line x1="2049.0" y1="100.6" x2="2139.0" y2="93.3" stroke-dasharray="6,4"/>
+<line x1="2132.5" y1="86.8" x2="2133.6" y2="100.7"/>
+<circle cx="2124.0" cy="94.5" r="5" fill="#ffffff"/>
+<line x1="2061.0" y1="99.6" x2="2048.3" y2="92.6"/>
+<line x1="2061.0" y1="99.6" x2="2049.0" y2="100.6"/>
+<line x1="2061.0" y1="99.6" x2="2049.7" y2="108.6"/>
+<circle cx="2068.9" cy="99.0" r="5" fill="#ffffff"/>
 </g>
 <rect x="30.0" y="30.0" width="247.7" height="126.0" rx="6" fill="#ffffff" stroke="#000000"/>
 <line x1="30.0" y1="56.0" x2="277.7" y2="56.0" stroke="#000000"/>
@@ -318,7 +325,7 @@
 <text x="699.6" y="503.0" fill="#000000" font-weight="normal">FK</text>
 <text x="725.6" y="503.0" fill="#000000">kitchen_id</text>
 <text x="993.4" y="503.0" text-anchor="end" fill="#000000">bigint (N)</text>
-<rect x="1091.4" y="30.0" width="247.7" height="198.0" rx="6" fill="#ffffff" stroke="#000000"/>
+<rect x="1091.4" y="30.0" width="247.7" height="252.0" rx="6" fill="#ffffff" stroke="#000000"/>
 <line x1="1091.4" y1="56.0" x2="1339.1" y2="56.0" stroke="#000000"/>
 <text x="1215.2" y="47.0" text-anchor="middle" font-weight="bold" fill="#000000">statement</text>
 <text x="1099.4" y="71.0" fill="#000000" font-weight="bold">PK</text>
@@ -343,12 +350,21 @@
 <text x="1125.4" y="179.0" fill="#000000">overdue</text>
 <text x="1331.1" y="179.0" text-anchor="end" fill="#000000">boolean</text>
 <text x="1099.4" y="197.0" fill="#000000" font-weight="normal"></text>
-<text x="1125.4" y="197.0" fill="#000000">late_supplement</text>
-<text x="1331.1" y="197.0" text-anchor="end" fill="#000000">boolean</text>
-<text x="1099.4" y="215.0" fill="#000000" font-weight="normal">FK</text>
-<text x="1125.4" y="215.0" fill="#000000">contract_id</text>
-<text x="1331.1" y="215.0" text-anchor="end" fill="#000000">bigint (N)</text>
-<rect x="1429.1" y="30.0" width="275.3" height="216.0" rx="6" fill="#ffffff" stroke="#000000"/>
+<text x="1125.4" y="197.0" fill="#000000">statement_no</text>
+<text x="1331.1" y="197.0" text-anchor="end" fill="#000000">varchar(255)</text>
+<text x="1099.4" y="215.0" fill="#000000" font-weight="normal"></text>
+<text x="1125.4" y="215.0" fill="#000000">paid_amount</text>
+<text x="1331.1" y="215.0" text-anchor="end" fill="#000000">numeric(12,0)</text>
+<text x="1099.4" y="233.0" fill="#000000" font-weight="normal"></text>
+<text x="1125.4" y="233.0" fill="#000000">created_at</text>
+<text x="1331.1" y="233.0" text-anchor="end" fill="#000000">timestamptz</text>
+<text x="1099.4" y="251.0" fill="#000000" font-weight="normal"></text>
+<text x="1125.4" y="251.0" fill="#000000">sent_at</text>
+<text x="1331.1" y="251.0" text-anchor="end" fill="#000000">timestamptz</text>
+<text x="1099.4" y="269.0" fill="#000000" font-weight="normal">FK</text>
+<text x="1125.4" y="269.0" fill="#000000">contract_id</text>
+<text x="1331.1" y="269.0" text-anchor="end" fill="#000000">bigint (N)</text>
+<rect x="1429.1" y="30.0" width="275.3" height="288.0" rx="6" fill="#ffffff" stroke="#000000"/>
 <line x1="1429.1" y1="56.0" x2="1704.4" y2="56.0" stroke="#000000"/>
 <text x="1566.8" y="47.0" text-anchor="middle" font-weight="bold" fill="#000000">payment</text>
 <text x="1437.1" y="71.0" fill="#000000" font-weight="bold">PK</text>
@@ -375,12 +391,24 @@
 <text x="1437.1" y="197.0" fill="#000000" font-weight="normal"></text>
 <text x="1463.1" y="197.0" fill="#000000">void_reason</text>
 <text x="1696.4" y="197.0" text-anchor="end" fill="#000000">text</text>
-<text x="1437.1" y="215.0" fill="#000000" font-weight="normal">FK</text>
-<text x="1463.1" y="215.0" fill="#000000">statement_id</text>
-<text x="1696.4" y="215.0" text-anchor="end" fill="#000000">bigint (N)</text>
-<text x="1437.1" y="233.0" fill="#000000" font-weight="normal">FK</text>
-<text x="1463.1" y="233.0" fill="#000000">payment_method_id</text>
-<text x="1696.4" y="233.0" text-anchor="end" fill="#000000">bigint (N)</text>
+<text x="1437.1" y="215.0" fill="#000000" font-weight="normal"></text>
+<text x="1463.1" y="215.0" fill="#000000">source</text>
+<text x="1696.4" y="215.0" text-anchor="end" fill="#000000">varchar(30)</text>
+<text x="1437.1" y="233.0" fill="#000000" font-weight="normal"></text>
+<text x="1463.1" y="233.0" fill="#000000">created_at</text>
+<text x="1696.4" y="233.0" text-anchor="end" fill="#000000">timestamptz</text>
+<text x="1437.1" y="251.0" fill="#000000" font-weight="normal"></text>
+<text x="1463.1" y="251.0" fill="#000000">recorded_at</text>
+<text x="1696.4" y="251.0" text-anchor="end" fill="#000000">timestamptz</text>
+<text x="1437.1" y="269.0" fill="#000000" font-weight="normal"></text>
+<text x="1463.1" y="269.0" fill="#000000">voided_at</text>
+<text x="1696.4" y="269.0" text-anchor="end" fill="#000000">timestamptz</text>
+<text x="1437.1" y="287.0" fill="#000000" font-weight="normal">FK</text>
+<text x="1463.1" y="287.0" fill="#000000">statement_id</text>
+<text x="1696.4" y="287.0" text-anchor="end" fill="#000000">bigint (N)</text>
+<text x="1437.1" y="305.0" fill="#000000" font-weight="normal">FK</text>
+<text x="1463.1" y="305.0" fill="#000000">payment_method_id</text>
+<text x="1696.4" y="305.0" text-anchor="end" fill="#000000">bigint (N)</text>
 <rect x="1794.4" y="30.0" width="254.6" height="162.0" rx="6" fill="#ffffff" stroke="#000000"/>
 <line x1="1794.4" y1="56.0" x2="2049.0" y2="56.0" stroke="#000000"/>
 <text x="1921.7" y="47.0" text-anchor="middle" font-weight="bold" fill="#000000">payment_method</text>
@@ -391,20 +419,35 @@
 <text x="1828.4" y="89.0" fill="#000000">type</text>
 <text x="2041.0" y="89.0" text-anchor="end" fill="#000000">varchar(30)</text>
 <text x="1802.4" y="107.0" fill="#000000" font-weight="normal"></text>
-<text x="1828.4" y="107.0" fill="#000000">bank_name</text>
+<text x="1828.4" y="107.0" fill="#000000">account_no</text>
 <text x="2041.0" y="107.0" text-anchor="end" fill="#000000">varchar(255)</text>
 <text x="1802.4" y="125.0" fill="#000000" font-weight="normal"></text>
-<text x="1828.4" y="125.0" fill="#000000">account_no</text>
+<text x="1828.4" y="125.0" fill="#000000">account_holder</text>
 <text x="2041.0" y="125.0" text-anchor="end" fill="#000000">varchar(255)</text>
 <text x="1802.4" y="143.0" fill="#000000" font-weight="normal"></text>
-<text x="1828.4" y="143.0" fill="#000000">account_holder</text>
-<text x="2041.0" y="143.0" text-anchor="end" fill="#000000">varchar(255)</text>
-<text x="1802.4" y="161.0" fill="#000000" font-weight="normal"></text>
-<text x="1828.4" y="161.0" fill="#000000">status</text>
-<text x="2041.0" y="161.0" text-anchor="end" fill="#000000">varchar(30)</text>
+<text x="1828.4" y="143.0" fill="#000000">status</text>
+<text x="2041.0" y="143.0" text-anchor="end" fill="#000000">varchar(30)</text>
+<text x="1802.4" y="161.0" fill="#000000" font-weight="normal">FK</text>
+<text x="1828.4" y="161.0" fill="#000000">supplier_id</text>
+<text x="2041.0" y="161.0" text-anchor="end" fill="#000000">bigint (N)</text>
 <text x="1802.4" y="179.0" fill="#000000" font-weight="normal">FK</text>
-<text x="1828.4" y="179.0" fill="#000000">supplier_id</text>
-<text x="2041.0" y="179.0" text-anchor="end" fill="#000000">bigint (N)</text>
+<text x="1828.4" y="179.0" fill="#000000">bank_id</text>
+<text x="2041.0" y="179.0" text-anchor="end" fill="#000000">bigint</text>
+<rect x="2139.0" y="30.0" width="227.0" height="108.0" rx="6" fill="#ffffff" stroke="#000000"/>
+<line x1="2139.0" y1="56.0" x2="2366.0" y2="56.0" stroke="#000000"/>
+<text x="2252.5" y="47.0" text-anchor="middle" font-weight="bold" fill="#000000">bank</text>
+<text x="2147.0" y="71.0" fill="#000000" font-weight="bold">PK</text>
+<text x="2173.0" y="71.0" fill="#000000" text-decoration="underline">id</text>
+<text x="2358.0" y="71.0" text-anchor="end" fill="#000000">bigint (N)</text>
+<text x="2147.0" y="89.0" fill="#000000" font-weight="normal"></text>
+<text x="2173.0" y="89.0" fill="#000000">bin</text>
+<text x="2358.0" y="89.0" text-anchor="end" fill="#000000">varchar(255)</text>
+<text x="2147.0" y="107.0" fill="#000000" font-weight="normal"></text>
+<text x="2173.0" y="107.0" fill="#000000">short_name</text>
+<text x="2358.0" y="107.0" text-anchor="end" fill="#000000">varchar(255)</text>
+<text x="2147.0" y="125.0" fill="#000000" font-weight="normal"></text>
+<text x="2173.0" y="125.0" fill="#000000">name</text>
+<text x="2358.0" y="125.0" text-anchor="end" fill="#000000">varchar(255)</text>
 <rect x="30.0" y="636.0" width="289.1" height="144.0" rx="6" fill="#ffffff" stroke="#000000"/>
 <line x1="30.0" y1="662.0" x2="319.1" y2="662.0" stroke="#000000"/>
 <text x="174.6" y="653.0" text-anchor="middle" font-weight="bold" fill="#000000">serving_menu</text>
@@ -426,138 +469,138 @@
 <text x="38.0" y="767.0" fill="#000000" font-weight="normal">FK</text>
 <text x="64.0" y="767.0" fill="#000000">meal_shift_id</text>
 <text x="311.1" y="767.0" text-anchor="end" fill="#000000">bigint (N)</text>
-<rect x="638.8" y="636.0" width="233.9" height="126.0" rx="6" fill="#ffffff" stroke="#000000"/>
-<line x1="638.8" y1="662.0" x2="872.7" y2="662.0" stroke="#000000"/>
-<text x="755.8" y="653.0" text-anchor="middle" font-weight="bold" fill="#000000">weekly_menu</text>
-<text x="646.8" y="677.0" fill="#000000" font-weight="bold">PK</text>
-<text x="672.8" y="677.0" fill="#000000" text-decoration="underline">id</text>
-<text x="864.7" y="677.0" text-anchor="end" fill="#000000">bigint (N)</text>
-<text x="646.8" y="695.0" fill="#000000" font-weight="normal"></text>
-<text x="672.8" y="695.0" fill="#000000">week_start_date</text>
-<text x="864.7" y="695.0" text-anchor="end" fill="#000000">date</text>
-<text x="646.8" y="713.0" fill="#000000" font-weight="normal"></text>
-<text x="672.8" y="713.0" fill="#000000">status</text>
-<text x="864.7" y="713.0" text-anchor="end" fill="#000000">varchar(30)</text>
-<text x="646.8" y="731.0" fill="#000000" font-weight="normal"></text>
-<text x="672.8" y="731.0" fill="#000000">published_at</text>
-<text x="864.7" y="731.0" text-anchor="end" fill="#000000">timestamptz</text>
-<text x="646.8" y="749.0" fill="#000000" font-weight="normal">FK</text>
-<text x="672.8" y="749.0" fill="#000000">contract_id</text>
-<text x="864.7" y="749.0" text-anchor="end" fill="#000000">bigint (N)</text>
-<rect x="1192.5" y="636.0" width="296.0" height="450.0" rx="6" fill="#ffffff" stroke="#000000"/>
-<line x1="1192.5" y1="662.0" x2="1488.5" y2="662.0" stroke="#000000"/>
-<text x="1340.5" y="653.0" text-anchor="middle" font-weight="bold" fill="#000000">meal_order</text>
-<text x="1200.5" y="677.0" fill="#000000" font-weight="bold">PK</text>
-<text x="1226.5" y="677.0" fill="#000000" text-decoration="underline">id</text>
-<text x="1480.5" y="677.0" text-anchor="end" fill="#000000">bigint (N)</text>
-<text x="1200.5" y="695.0" fill="#000000" font-weight="normal"></text>
-<text x="1226.5" y="695.0" fill="#000000">order_code</text>
-<text x="1480.5" y="695.0" text-anchor="end" fill="#000000">varchar(255)</text>
-<text x="1200.5" y="713.0" fill="#000000" font-weight="normal"></text>
-<text x="1226.5" y="713.0" fill="#000000">service_date</text>
-<text x="1480.5" y="713.0" text-anchor="end" fill="#000000">date</text>
-<text x="1200.5" y="731.0" fill="#000000" font-weight="normal"></text>
-<text x="1226.5" y="731.0" fill="#000000">type</text>
-<text x="1480.5" y="731.0" text-anchor="end" fill="#000000">varchar(30)</text>
-<text x="1200.5" y="749.0" fill="#000000" font-weight="normal"></text>
-<text x="1226.5" y="749.0" fill="#000000">status</text>
-<text x="1480.5" y="749.0" text-anchor="end" fill="#000000">varchar(30)</text>
-<text x="1200.5" y="767.0" fill="#000000" font-weight="normal"></text>
-<text x="1226.5" y="767.0" fill="#000000">delivery_address_snapshot</text>
-<text x="1480.5" y="767.0" text-anchor="end" fill="#000000">text</text>
-<text x="1200.5" y="785.0" fill="#000000" font-weight="normal"></text>
-<text x="1226.5" y="785.0" fill="#000000">delivered_at</text>
-<text x="1480.5" y="785.0" text-anchor="end" fill="#000000">timestamptz</text>
-<text x="1200.5" y="803.0" fill="#000000" font-weight="normal"></text>
-<text x="1226.5" y="803.0" fill="#000000">delivered_time_by_company</text>
-<text x="1480.5" y="803.0" text-anchor="end" fill="#000000">boolean</text>
-<text x="1200.5" y="821.0" fill="#000000" font-weight="normal"></text>
-<text x="1226.5" y="821.0" fill="#000000">seq_no</text>
-<text x="1480.5" y="821.0" text-anchor="end" fill="#000000">integer</text>
-<text x="1200.5" y="839.0" fill="#000000" font-weight="normal"></text>
-<text x="1226.5" y="839.0" fill="#000000">receiver_name</text>
-<text x="1480.5" y="839.0" text-anchor="end" fill="#000000">varchar(255)</text>
-<text x="1200.5" y="857.0" fill="#000000" font-weight="normal"></text>
-<text x="1226.5" y="857.0" fill="#000000">receiver_phone</text>
-<text x="1480.5" y="857.0" text-anchor="end" fill="#000000">varchar(255)</text>
-<text x="1200.5" y="875.0" fill="#000000" font-weight="normal"></text>
-<text x="1226.5" y="875.0" fill="#000000">delivery_instruction</text>
-<text x="1480.5" y="875.0" text-anchor="end" fill="#000000">text</text>
-<text x="1200.5" y="893.0" fill="#000000" font-weight="normal"></text>
-<text x="1226.5" y="893.0" fill="#000000">expected_delivery_at</text>
-<text x="1480.5" y="893.0" text-anchor="end" fill="#000000">timestamptz</text>
-<text x="1200.5" y="911.0" fill="#000000" font-weight="normal"></text>
-<text x="1226.5" y="911.0" fill="#000000">dispatched_at</text>
-<text x="1480.5" y="911.0" text-anchor="end" fill="#000000">timestamptz</text>
-<text x="1200.5" y="929.0" fill="#000000" font-weight="normal"></text>
-<text x="1226.5" y="929.0" fill="#000000">completed_at</text>
-<text x="1480.5" y="929.0" text-anchor="end" fill="#000000">timestamptz</text>
-<text x="1200.5" y="947.0" fill="#000000" font-weight="normal"></text>
-<text x="1226.5" y="947.0" fill="#000000">completed_by_type</text>
-<text x="1480.5" y="947.0" text-anchor="end" fill="#000000">varchar(30)</text>
-<text x="1200.5" y="965.0" fill="#000000" font-weight="normal"></text>
-<text x="1226.5" y="965.0" fill="#000000">delivery_note</text>
-<text x="1480.5" y="965.0" text-anchor="end" fill="#000000">text</text>
-<text x="1200.5" y="983.0" fill="#000000" font-weight="normal"></text>
-<text x="1226.5" y="983.0" fill="#000000">receipt_note</text>
-<text x="1480.5" y="983.0" text-anchor="end" fill="#000000">text</text>
-<text x="1200.5" y="1001.0" fill="#000000" font-weight="normal"></text>
-<text x="1226.5" y="1001.0" fill="#000000">total_amount</text>
-<text x="1480.5" y="1001.0" text-anchor="end" fill="#000000">numeric(12,0)</text>
-<text x="1200.5" y="1019.0" fill="#000000" font-weight="normal">FK</text>
-<text x="1226.5" y="1019.0" fill="#000000">contract_id</text>
-<text x="1480.5" y="1019.0" text-anchor="end" fill="#000000">bigint (N)</text>
-<text x="1200.5" y="1037.0" fill="#000000" font-weight="normal">FK</text>
-<text x="1226.5" y="1037.0" fill="#000000">shift_day_id</text>
-<text x="1480.5" y="1037.0" text-anchor="end" fill="#000000">bigint (N)</text>
-<text x="1200.5" y="1055.0" fill="#000000" font-weight="normal">FK</text>
-<text x="1226.5" y="1055.0" fill="#000000">user_account_id</text>
-<text x="1480.5" y="1055.0" text-anchor="end" fill="#000000">bigint</text>
-<text x="1200.5" y="1073.0" fill="#000000" font-weight="normal">FK</text>
-<text x="1226.5" y="1073.0" fill="#000000">statement_id</text>
-<text x="1480.5" y="1073.0" text-anchor="end" fill="#000000">bigint</text>
-<rect x="1808.2" y="636.0" width="240.8" height="270.0" rx="6" fill="#ffffff" stroke="#000000"/>
-<line x1="1808.2" y1="662.0" x2="2049.0" y2="662.0" stroke="#000000"/>
-<text x="1928.6" y="653.0" text-anchor="middle" font-weight="bold" fill="#000000">order_line</text>
-<text x="1816.2" y="677.0" fill="#000000" font-weight="bold">PK</text>
-<text x="1842.2" y="677.0" fill="#000000" text-decoration="underline">id</text>
-<text x="2041.0" y="677.0" text-anchor="end" fill="#000000">bigint (N)</text>
-<text x="1816.2" y="695.0" fill="#000000" font-weight="normal"></text>
-<text x="1842.2" y="695.0" fill="#000000">line_type</text>
-<text x="2041.0" y="695.0" text-anchor="end" fill="#000000">varchar(30)</text>
-<text x="1816.2" y="713.0" fill="#000000" font-weight="normal"></text>
-<text x="1842.2" y="713.0" fill="#000000">package_code</text>
-<text x="2041.0" y="713.0" text-anchor="end" fill="#000000">varchar(255)</text>
-<text x="1816.2" y="731.0" fill="#000000" font-weight="normal"></text>
-<text x="1842.2" y="731.0" fill="#000000">package_name</text>
-<text x="2041.0" y="731.0" text-anchor="end" fill="#000000">varchar(255)</text>
-<text x="1816.2" y="749.0" fill="#000000" font-weight="normal"></text>
-<text x="1842.2" y="749.0" fill="#000000">portion_name</text>
-<text x="2041.0" y="749.0" text-anchor="end" fill="#000000">varchar(255)</text>
-<text x="1816.2" y="767.0" fill="#000000" font-weight="normal"></text>
-<text x="1842.2" y="767.0" fill="#000000">dish_code</text>
-<text x="2041.0" y="767.0" text-anchor="end" fill="#000000">varchar(255)</text>
-<text x="1816.2" y="785.0" fill="#000000" font-weight="normal"></text>
-<text x="1842.2" y="785.0" fill="#000000">dish_name</text>
-<text x="2041.0" y="785.0" text-anchor="end" fill="#000000">varchar(255)</text>
-<text x="1816.2" y="803.0" fill="#000000" font-weight="normal"></text>
-<text x="1842.2" y="803.0" fill="#000000">unit_price</text>
-<text x="2041.0" y="803.0" text-anchor="end" fill="#000000">numeric(12,0)</text>
-<text x="1816.2" y="821.0" fill="#000000" font-weight="normal"></text>
-<text x="1842.2" y="821.0" fill="#000000">ordered_qty</text>
-<text x="2041.0" y="821.0" text-anchor="end" fill="#000000">integer</text>
-<text x="1816.2" y="839.0" fill="#000000" font-weight="normal"></text>
-<text x="1842.2" y="839.0" fill="#000000">delivered_qty</text>
-<text x="2041.0" y="839.0" text-anchor="end" fill="#000000">integer</text>
-<text x="1816.2" y="857.0" fill="#000000" font-weight="normal"></text>
-<text x="1842.2" y="857.0" fill="#000000">accepted_qty</text>
-<text x="2041.0" y="857.0" text-anchor="end" fill="#000000">integer</text>
-<text x="1816.2" y="875.0" fill="#000000" font-weight="normal"></text>
-<text x="1842.2" y="875.0" fill="#000000">shortage_reason</text>
-<text x="2041.0" y="875.0" text-anchor="end" fill="#000000">text</text>
-<text x="1816.2" y="893.0" fill="#000000" font-weight="normal">FK</text>
-<text x="1842.2" y="893.0" fill="#000000">meal_order_id</text>
-<text x="2041.0" y="893.0" text-anchor="end" fill="#000000">bigint (N)</text>
+<rect x="744.5" y="636.0" width="233.9" height="126.0" rx="6" fill="#ffffff" stroke="#000000"/>
+<line x1="744.5" y1="662.0" x2="978.4" y2="662.0" stroke="#000000"/>
+<text x="861.5" y="653.0" text-anchor="middle" font-weight="bold" fill="#000000">weekly_menu</text>
+<text x="752.5" y="677.0" fill="#000000" font-weight="bold">PK</text>
+<text x="778.5" y="677.0" fill="#000000" text-decoration="underline">id</text>
+<text x="970.4" y="677.0" text-anchor="end" fill="#000000">bigint (N)</text>
+<text x="752.5" y="695.0" fill="#000000" font-weight="normal"></text>
+<text x="778.5" y="695.0" fill="#000000">week_start_date</text>
+<text x="970.4" y="695.0" text-anchor="end" fill="#000000">date</text>
+<text x="752.5" y="713.0" fill="#000000" font-weight="normal"></text>
+<text x="778.5" y="713.0" fill="#000000">status</text>
+<text x="970.4" y="713.0" text-anchor="end" fill="#000000">varchar(30)</text>
+<text x="752.5" y="731.0" fill="#000000" font-weight="normal"></text>
+<text x="778.5" y="731.0" fill="#000000">published_at</text>
+<text x="970.4" y="731.0" text-anchor="end" fill="#000000">timestamptz</text>
+<text x="752.5" y="749.0" fill="#000000" font-weight="normal">FK</text>
+<text x="778.5" y="749.0" fill="#000000">contract_id</text>
+<text x="970.4" y="749.0" text-anchor="end" fill="#000000">bigint (N)</text>
+<rect x="1403.8" y="636.0" width="296.0" height="450.0" rx="6" fill="#ffffff" stroke="#000000"/>
+<line x1="1403.8" y1="662.0" x2="1699.8" y2="662.0" stroke="#000000"/>
+<text x="1551.8" y="653.0" text-anchor="middle" font-weight="bold" fill="#000000">meal_order</text>
+<text x="1411.8" y="677.0" fill="#000000" font-weight="bold">PK</text>
+<text x="1437.8" y="677.0" fill="#000000" text-decoration="underline">id</text>
+<text x="1691.8" y="677.0" text-anchor="end" fill="#000000">bigint (N)</text>
+<text x="1411.8" y="695.0" fill="#000000" font-weight="normal"></text>
+<text x="1437.8" y="695.0" fill="#000000">order_code</text>
+<text x="1691.8" y="695.0" text-anchor="end" fill="#000000">varchar(255)</text>
+<text x="1411.8" y="713.0" fill="#000000" font-weight="normal"></text>
+<text x="1437.8" y="713.0" fill="#000000">service_date</text>
+<text x="1691.8" y="713.0" text-anchor="end" fill="#000000">date</text>
+<text x="1411.8" y="731.0" fill="#000000" font-weight="normal"></text>
+<text x="1437.8" y="731.0" fill="#000000">type</text>
+<text x="1691.8" y="731.0" text-anchor="end" fill="#000000">varchar(30)</text>
+<text x="1411.8" y="749.0" fill="#000000" font-weight="normal"></text>
+<text x="1437.8" y="749.0" fill="#000000">status</text>
+<text x="1691.8" y="749.0" text-anchor="end" fill="#000000">varchar(30)</text>
+<text x="1411.8" y="767.0" fill="#000000" font-weight="normal"></text>
+<text x="1437.8" y="767.0" fill="#000000">delivery_address_snapshot</text>
+<text x="1691.8" y="767.0" text-anchor="end" fill="#000000">text</text>
+<text x="1411.8" y="785.0" fill="#000000" font-weight="normal"></text>
+<text x="1437.8" y="785.0" fill="#000000">delivered_at</text>
+<text x="1691.8" y="785.0" text-anchor="end" fill="#000000">timestamptz</text>
+<text x="1411.8" y="803.0" fill="#000000" font-weight="normal"></text>
+<text x="1437.8" y="803.0" fill="#000000">delivered_time_by_company</text>
+<text x="1691.8" y="803.0" text-anchor="end" fill="#000000">boolean</text>
+<text x="1411.8" y="821.0" fill="#000000" font-weight="normal"></text>
+<text x="1437.8" y="821.0" fill="#000000">seq_no</text>
+<text x="1691.8" y="821.0" text-anchor="end" fill="#000000">integer</text>
+<text x="1411.8" y="839.0" fill="#000000" font-weight="normal"></text>
+<text x="1437.8" y="839.0" fill="#000000">receiver_name</text>
+<text x="1691.8" y="839.0" text-anchor="end" fill="#000000">varchar(255)</text>
+<text x="1411.8" y="857.0" fill="#000000" font-weight="normal"></text>
+<text x="1437.8" y="857.0" fill="#000000">receiver_phone</text>
+<text x="1691.8" y="857.0" text-anchor="end" fill="#000000">varchar(255)</text>
+<text x="1411.8" y="875.0" fill="#000000" font-weight="normal"></text>
+<text x="1437.8" y="875.0" fill="#000000">delivery_instruction</text>
+<text x="1691.8" y="875.0" text-anchor="end" fill="#000000">text</text>
+<text x="1411.8" y="893.0" fill="#000000" font-weight="normal"></text>
+<text x="1437.8" y="893.0" fill="#000000">expected_delivery_at</text>
+<text x="1691.8" y="893.0" text-anchor="end" fill="#000000">timestamptz</text>
+<text x="1411.8" y="911.0" fill="#000000" font-weight="normal"></text>
+<text x="1437.8" y="911.0" fill="#000000">dispatched_at</text>
+<text x="1691.8" y="911.0" text-anchor="end" fill="#000000">timestamptz</text>
+<text x="1411.8" y="929.0" fill="#000000" font-weight="normal"></text>
+<text x="1437.8" y="929.0" fill="#000000">completed_at</text>
+<text x="1691.8" y="929.0" text-anchor="end" fill="#000000">timestamptz</text>
+<text x="1411.8" y="947.0" fill="#000000" font-weight="normal"></text>
+<text x="1437.8" y="947.0" fill="#000000">completed_by_type</text>
+<text x="1691.8" y="947.0" text-anchor="end" fill="#000000">varchar(30)</text>
+<text x="1411.8" y="965.0" fill="#000000" font-weight="normal"></text>
+<text x="1437.8" y="965.0" fill="#000000">delivery_note</text>
+<text x="1691.8" y="965.0" text-anchor="end" fill="#000000">text</text>
+<text x="1411.8" y="983.0" fill="#000000" font-weight="normal"></text>
+<text x="1437.8" y="983.0" fill="#000000">receipt_note</text>
+<text x="1691.8" y="983.0" text-anchor="end" fill="#000000">text</text>
+<text x="1411.8" y="1001.0" fill="#000000" font-weight="normal"></text>
+<text x="1437.8" y="1001.0" fill="#000000">total_amount</text>
+<text x="1691.8" y="1001.0" text-anchor="end" fill="#000000">numeric(12,0)</text>
+<text x="1411.8" y="1019.0" fill="#000000" font-weight="normal">FK</text>
+<text x="1437.8" y="1019.0" fill="#000000">contract_id</text>
+<text x="1691.8" y="1019.0" text-anchor="end" fill="#000000">bigint (N)</text>
+<text x="1411.8" y="1037.0" fill="#000000" font-weight="normal">FK</text>
+<text x="1437.8" y="1037.0" fill="#000000">shift_day_id</text>
+<text x="1691.8" y="1037.0" text-anchor="end" fill="#000000">bigint (N)</text>
+<text x="1411.8" y="1055.0" fill="#000000" font-weight="normal">FK</text>
+<text x="1437.8" y="1055.0" fill="#000000">user_account_id</text>
+<text x="1691.8" y="1055.0" text-anchor="end" fill="#000000">bigint</text>
+<text x="1411.8" y="1073.0" fill="#000000" font-weight="normal">FK</text>
+<text x="1437.8" y="1073.0" fill="#000000">statement_id</text>
+<text x="1691.8" y="1073.0" text-anchor="end" fill="#000000">bigint</text>
+<rect x="2125.2" y="636.0" width="240.8" height="270.0" rx="6" fill="#ffffff" stroke="#000000"/>
+<line x1="2125.2" y1="662.0" x2="2366.0" y2="662.0" stroke="#000000"/>
+<text x="2245.6" y="653.0" text-anchor="middle" font-weight="bold" fill="#000000">order_line</text>
+<text x="2133.2" y="677.0" fill="#000000" font-weight="bold">PK</text>
+<text x="2159.2" y="677.0" fill="#000000" text-decoration="underline">id</text>
+<text x="2358.0" y="677.0" text-anchor="end" fill="#000000">bigint (N)</text>
+<text x="2133.2" y="695.0" fill="#000000" font-weight="normal"></text>
+<text x="2159.2" y="695.0" fill="#000000">line_type</text>
+<text x="2358.0" y="695.0" text-anchor="end" fill="#000000">varchar(30)</text>
+<text x="2133.2" y="713.0" fill="#000000" font-weight="normal"></text>
+<text x="2159.2" y="713.0" fill="#000000">package_code</text>
+<text x="2358.0" y="713.0" text-anchor="end" fill="#000000">varchar(255)</text>
+<text x="2133.2" y="731.0" fill="#000000" font-weight="normal"></text>
+<text x="2159.2" y="731.0" fill="#000000">package_name</text>
+<text x="2358.0" y="731.0" text-anchor="end" fill="#000000">varchar(255)</text>
+<text x="2133.2" y="749.0" fill="#000000" font-weight="normal"></text>
+<text x="2159.2" y="749.0" fill="#000000">portion_name</text>
+<text x="2358.0" y="749.0" text-anchor="end" fill="#000000">varchar(255)</text>
+<text x="2133.2" y="767.0" fill="#000000" font-weight="normal"></text>
+<text x="2159.2" y="767.0" fill="#000000">dish_code</text>
+<text x="2358.0" y="767.0" text-anchor="end" fill="#000000">varchar(255)</text>
+<text x="2133.2" y="785.0" fill="#000000" font-weight="normal"></text>
+<text x="2159.2" y="785.0" fill="#000000">dish_name</text>
+<text x="2358.0" y="785.0" text-anchor="end" fill="#000000">varchar(255)</text>
+<text x="2133.2" y="803.0" fill="#000000" font-weight="normal"></text>
+<text x="2159.2" y="803.0" fill="#000000">unit_price</text>
+<text x="2358.0" y="803.0" text-anchor="end" fill="#000000">numeric(12,0)</text>
+<text x="2133.2" y="821.0" fill="#000000" font-weight="normal"></text>
+<text x="2159.2" y="821.0" fill="#000000">ordered_qty</text>
+<text x="2358.0" y="821.0" text-anchor="end" fill="#000000">integer</text>
+<text x="2133.2" y="839.0" fill="#000000" font-weight="normal"></text>
+<text x="2159.2" y="839.0" fill="#000000">delivered_qty</text>
+<text x="2358.0" y="839.0" text-anchor="end" fill="#000000">integer</text>
+<text x="2133.2" y="857.0" fill="#000000" font-weight="normal"></text>
+<text x="2159.2" y="857.0" fill="#000000">accepted_qty</text>
+<text x="2358.0" y="857.0" text-anchor="end" fill="#000000">integer</text>
+<text x="2133.2" y="875.0" fill="#000000" font-weight="normal"></text>
+<text x="2159.2" y="875.0" fill="#000000">shortage_reason</text>
+<text x="2358.0" y="875.0" text-anchor="end" fill="#000000">text</text>
+<text x="2133.2" y="893.0" fill="#000000" font-weight="normal">FK</text>
+<text x="2159.2" y="893.0" fill="#000000">meal_order_id</text>
+<text x="2358.0" y="893.0" text-anchor="end" fill="#000000">bigint (N)</text>
 <rect x="30.0" y="1206.0" width="268.4" height="108.0" rx="6" fill="#ffffff" stroke="#000000"/>
 <line x1="30.0" y1="1232.0" x2="298.4" y2="1232.0" stroke="#000000"/>
 <text x="164.2" y="1223.0" text-anchor="middle" font-weight="bold" fill="#000000">default_dish</text>
@@ -573,93 +616,93 @@
 <text x="38.0" y="1301.0" fill="#000000" font-weight="normal">FK</text>
 <text x="64.0" y="1301.0" fill="#000000">dish_id</text>
 <text x="290.4" y="1301.0" text-anchor="end" fill="#000000">bigint (N)</text>
-<rect x="650.3" y="1206.0" width="227.0" height="198.0" rx="6" fill="#ffffff" stroke="#000000"/>
-<line x1="650.3" y1="1232.0" x2="877.3" y2="1232.0" stroke="#000000"/>
-<text x="763.8" y="1223.0" text-anchor="middle" font-weight="bold" fill="#000000">shift_day</text>
-<text x="658.3" y="1247.0" fill="#000000" font-weight="bold">PK</text>
-<text x="684.3" y="1247.0" fill="#000000" text-decoration="underline">id</text>
-<text x="869.3" y="1247.0" text-anchor="end" fill="#000000">bigint (N)</text>
-<text x="658.3" y="1265.0" fill="#000000" font-weight="normal"></text>
-<text x="684.3" y="1265.0" fill="#000000">service_date</text>
-<text x="869.3" y="1265.0" text-anchor="end" fill="#000000">date</text>
-<text x="658.3" y="1283.0" fill="#000000" font-weight="normal"></text>
-<text x="684.3" y="1283.0" fill="#000000">opened</text>
-<text x="869.3" y="1283.0" text-anchor="end" fill="#000000">boolean</text>
-<text x="658.3" y="1301.0" fill="#000000" font-weight="normal"></text>
-<text x="684.3" y="1301.0" fill="#000000">closed</text>
-<text x="869.3" y="1301.0" text-anchor="end" fill="#000000">boolean</text>
-<text x="658.3" y="1319.0" fill="#000000" font-weight="normal"></text>
-<text x="684.3" y="1319.0" fill="#000000">open_at</text>
-<text x="869.3" y="1319.0" text-anchor="end" fill="#000000">timestamptz</text>
-<text x="658.3" y="1337.0" fill="#000000" font-weight="normal"></text>
-<text x="684.3" y="1337.0" fill="#000000">close_at</text>
-<text x="869.3" y="1337.0" text-anchor="end" fill="#000000">timestamptz</text>
-<text x="658.3" y="1355.0" fill="#000000" font-weight="normal"></text>
-<text x="684.3" y="1355.0" fill="#000000">delivery_at</text>
-<text x="869.3" y="1355.0" text-anchor="end" fill="#000000">timestamptz</text>
-<text x="658.3" y="1373.0" fill="#000000" font-weight="normal">FK</text>
-<text x="684.3" y="1373.0" fill="#000000">weekly_menu_id</text>
-<text x="869.3" y="1373.0" text-anchor="end" fill="#000000">bigint (N)</text>
-<text x="658.3" y="1391.0" fill="#000000" font-weight="normal">FK</text>
-<text x="684.3" y="1391.0" fill="#000000">meal_shift_id</text>
-<text x="869.3" y="1391.0" text-anchor="end" fill="#000000">bigint (N)</text>
-<rect x="1229.3" y="1206.0" width="220.1" height="234.0" rx="6" fill="#ffffff" stroke="#000000"/>
-<line x1="1229.3" y1="1232.0" x2="1449.4" y2="1232.0" stroke="#000000"/>
-<text x="1339.3" y="1223.0" text-anchor="middle" font-weight="bold" fill="#000000">meal_registration</text>
-<text x="1237.3" y="1247.0" fill="#000000" font-weight="bold">PK</text>
-<text x="1263.3" y="1247.0" fill="#000000" text-decoration="underline">id</text>
-<text x="1441.4" y="1247.0" text-anchor="end" fill="#000000">bigint (N)</text>
-<text x="1237.3" y="1265.0" fill="#000000" font-weight="normal"></text>
-<text x="1263.3" y="1265.0" fill="#000000">placed_at</text>
-<text x="1441.4" y="1265.0" text-anchor="end" fill="#000000">timestamptz</text>
-<text x="1237.3" y="1283.0" fill="#000000" font-weight="normal"></text>
-<text x="1263.3" y="1283.0" fill="#000000">status</text>
-<text x="1441.4" y="1283.0" text-anchor="end" fill="#000000">varchar(30)</text>
-<text x="1237.3" y="1301.0" fill="#000000" font-weight="normal"></text>
-<text x="1263.3" y="1301.0" fill="#000000">service_date</text>
-<text x="1441.4" y="1301.0" text-anchor="end" fill="#000000">date</text>
-<text x="1237.3" y="1319.0" fill="#000000" font-weight="normal"></text>
-<text x="1263.3" y="1319.0" fill="#000000">updated_at</text>
-<text x="1441.4" y="1319.0" text-anchor="end" fill="#000000">timestamptz</text>
-<text x="1237.3" y="1337.0" fill="#000000" font-weight="normal">FK</text>
-<text x="1263.3" y="1337.0" fill="#000000">employee_id</text>
-<text x="1441.4" y="1337.0" text-anchor="end" fill="#000000">bigint (N)</text>
-<text x="1237.3" y="1355.0" fill="#000000" font-weight="normal">FK</text>
-<text x="1263.3" y="1355.0" fill="#000000">shift_day_id</text>
-<text x="1441.4" y="1355.0" text-anchor="end" fill="#000000">bigint (N)</text>
-<text x="1237.3" y="1373.0" fill="#000000" font-weight="normal">FK</text>
-<text x="1263.3" y="1373.0" fill="#000000">serving_menu_id</text>
-<text x="1441.4" y="1373.0" text-anchor="end" fill="#000000">bigint (N)</text>
-<text x="1237.3" y="1391.0" fill="#000000" font-weight="normal">FK</text>
-<text x="1263.3" y="1391.0" fill="#000000">portion_id</text>
-<text x="1441.4" y="1391.0" text-anchor="end" fill="#000000">bigint (N)</text>
-<text x="1237.3" y="1409.0" fill="#000000" font-weight="normal">FK</text>
-<text x="1263.3" y="1409.0" fill="#000000">meal_order_id</text>
-<text x="1441.4" y="1409.0" text-anchor="end" fill="#000000">bigint</text>
-<text x="1237.3" y="1427.0" fill="#000000" font-weight="normal">FK</text>
-<text x="1263.3" y="1427.0" fill="#000000">meal_type_id</text>
-<text x="1441.4" y="1427.0" text-anchor="end" fill="#000000">bigint (N)</text>
-<rect x="1801.3" y="1206.0" width="247.7" height="144.0" rx="6" fill="#ffffff" stroke="#000000"/>
-<line x1="1801.3" y1="1232.0" x2="2049.0" y2="1232.0" stroke="#000000"/>
-<text x="1925.1" y="1223.0" text-anchor="middle" font-weight="bold" fill="#000000">employee</text>
-<text x="1809.3" y="1247.0" fill="#000000" font-weight="bold">PK</text>
-<text x="1835.3" y="1247.0" fill="#000000" text-decoration="underline">id</text>
-<text x="2041.0" y="1247.0" text-anchor="end" fill="#000000">bigint (N)</text>
-<text x="1809.3" y="1265.0" fill="#000000" font-weight="normal"></text>
-<text x="1835.3" y="1265.0" fill="#000000">employee_code</text>
-<text x="2041.0" y="1265.0" text-anchor="end" fill="#000000">varchar(255)</text>
-<text x="1809.3" y="1283.0" fill="#000000" font-weight="normal"></text>
-<text x="1835.3" y="1283.0" fill="#000000">full_name</text>
-<text x="2041.0" y="1283.0" text-anchor="end" fill="#000000">varchar(255)</text>
-<text x="1809.3" y="1301.0" fill="#000000" font-weight="normal"></text>
-<text x="1835.3" y="1301.0" fill="#000000">phone</text>
-<text x="2041.0" y="1301.0" text-anchor="end" fill="#000000">varchar(255)</text>
-<text x="1809.3" y="1319.0" fill="#000000" font-weight="normal">FK</text>
-<text x="1835.3" y="1319.0" fill="#000000">company_id</text>
-<text x="2041.0" y="1319.0" text-anchor="end" fill="#000000">bigint (N)</text>
-<text x="1809.3" y="1337.0" fill="#000000" font-weight="normal">FK</text>
-<text x="1835.3" y="1337.0" fill="#000000">department_id</text>
-<text x="2041.0" y="1337.0" text-anchor="end" fill="#000000">bigint (N)</text>
+<rect x="756.0" y="1206.0" width="227.0" height="198.0" rx="6" fill="#ffffff" stroke="#000000"/>
+<line x1="756.0" y1="1232.0" x2="983.0" y2="1232.0" stroke="#000000"/>
+<text x="869.5" y="1223.0" text-anchor="middle" font-weight="bold" fill="#000000">shift_day</text>
+<text x="764.0" y="1247.0" fill="#000000" font-weight="bold">PK</text>
+<text x="790.0" y="1247.0" fill="#000000" text-decoration="underline">id</text>
+<text x="975.0" y="1247.0" text-anchor="end" fill="#000000">bigint (N)</text>
+<text x="764.0" y="1265.0" fill="#000000" font-weight="normal"></text>
+<text x="790.0" y="1265.0" fill="#000000">service_date</text>
+<text x="975.0" y="1265.0" text-anchor="end" fill="#000000">date</text>
+<text x="764.0" y="1283.0" fill="#000000" font-weight="normal"></text>
+<text x="790.0" y="1283.0" fill="#000000">opened</text>
+<text x="975.0" y="1283.0" text-anchor="end" fill="#000000">boolean</text>
+<text x="764.0" y="1301.0" fill="#000000" font-weight="normal"></text>
+<text x="790.0" y="1301.0" fill="#000000">closed</text>
+<text x="975.0" y="1301.0" text-anchor="end" fill="#000000">boolean</text>
+<text x="764.0" y="1319.0" fill="#000000" font-weight="normal"></text>
+<text x="790.0" y="1319.0" fill="#000000">open_at</text>
+<text x="975.0" y="1319.0" text-anchor="end" fill="#000000">timestamptz</text>
+<text x="764.0" y="1337.0" fill="#000000" font-weight="normal"></text>
+<text x="790.0" y="1337.0" fill="#000000">close_at</text>
+<text x="975.0" y="1337.0" text-anchor="end" fill="#000000">timestamptz</text>
+<text x="764.0" y="1355.0" fill="#000000" font-weight="normal"></text>
+<text x="790.0" y="1355.0" fill="#000000">delivery_at</text>
+<text x="975.0" y="1355.0" text-anchor="end" fill="#000000">timestamptz</text>
+<text x="764.0" y="1373.0" fill="#000000" font-weight="normal">FK</text>
+<text x="790.0" y="1373.0" fill="#000000">weekly_menu_id</text>
+<text x="975.0" y="1373.0" text-anchor="end" fill="#000000">bigint (N)</text>
+<text x="764.0" y="1391.0" fill="#000000" font-weight="normal">FK</text>
+<text x="790.0" y="1391.0" fill="#000000">meal_shift_id</text>
+<text x="975.0" y="1391.0" text-anchor="end" fill="#000000">bigint (N)</text>
+<rect x="1440.6" y="1206.0" width="220.1" height="234.0" rx="6" fill="#ffffff" stroke="#000000"/>
+<line x1="1440.6" y1="1232.0" x2="1660.7" y2="1232.0" stroke="#000000"/>
+<text x="1550.6" y="1223.0" text-anchor="middle" font-weight="bold" fill="#000000">meal_registration</text>
+<text x="1448.6" y="1247.0" fill="#000000" font-weight="bold">PK</text>
+<text x="1474.6" y="1247.0" fill="#000000" text-decoration="underline">id</text>
+<text x="1652.7" y="1247.0" text-anchor="end" fill="#000000">bigint (N)</text>
+<text x="1448.6" y="1265.0" fill="#000000" font-weight="normal"></text>
+<text x="1474.6" y="1265.0" fill="#000000">placed_at</text>
+<text x="1652.7" y="1265.0" text-anchor="end" fill="#000000">timestamptz</text>
+<text x="1448.6" y="1283.0" fill="#000000" font-weight="normal"></text>
+<text x="1474.6" y="1283.0" fill="#000000">status</text>
+<text x="1652.7" y="1283.0" text-anchor="end" fill="#000000">varchar(30)</text>
+<text x="1448.6" y="1301.0" fill="#000000" font-weight="normal"></text>
+<text x="1474.6" y="1301.0" fill="#000000">service_date</text>
+<text x="1652.7" y="1301.0" text-anchor="end" fill="#000000">date</text>
+<text x="1448.6" y="1319.0" fill="#000000" font-weight="normal"></text>
+<text x="1474.6" y="1319.0" fill="#000000">updated_at</text>
+<text x="1652.7" y="1319.0" text-anchor="end" fill="#000000">timestamptz</text>
+<text x="1448.6" y="1337.0" fill="#000000" font-weight="normal">FK</text>
+<text x="1474.6" y="1337.0" fill="#000000">employee_id</text>
+<text x="1652.7" y="1337.0" text-anchor="end" fill="#000000">bigint (N)</text>
+<text x="1448.6" y="1355.0" fill="#000000" font-weight="normal">FK</text>
+<text x="1474.6" y="1355.0" fill="#000000">shift_day_id</text>
+<text x="1652.7" y="1355.0" text-anchor="end" fill="#000000">bigint (N)</text>
+<text x="1448.6" y="1373.0" fill="#000000" font-weight="normal">FK</text>
+<text x="1474.6" y="1373.0" fill="#000000">serving_menu_id</text>
+<text x="1652.7" y="1373.0" text-anchor="end" fill="#000000">bigint (N)</text>
+<text x="1448.6" y="1391.0" fill="#000000" font-weight="normal">FK</text>
+<text x="1474.6" y="1391.0" fill="#000000">portion_id</text>
+<text x="1652.7" y="1391.0" text-anchor="end" fill="#000000">bigint (N)</text>
+<text x="1448.6" y="1409.0" fill="#000000" font-weight="normal">FK</text>
+<text x="1474.6" y="1409.0" fill="#000000">meal_order_id</text>
+<text x="1652.7" y="1409.0" text-anchor="end" fill="#000000">bigint</text>
+<text x="1448.6" y="1427.0" fill="#000000" font-weight="normal">FK</text>
+<text x="1474.6" y="1427.0" fill="#000000">meal_type_id</text>
+<text x="1652.7" y="1427.0" text-anchor="end" fill="#000000">bigint (N)</text>
+<rect x="2118.3" y="1206.0" width="247.7" height="144.0" rx="6" fill="#ffffff" stroke="#000000"/>
+<line x1="2118.3" y1="1232.0" x2="2366.0" y2="1232.0" stroke="#000000"/>
+<text x="2242.2" y="1223.0" text-anchor="middle" font-weight="bold" fill="#000000">employee</text>
+<text x="2126.3" y="1247.0" fill="#000000" font-weight="bold">PK</text>
+<text x="2152.3" y="1247.0" fill="#000000" text-decoration="underline">id</text>
+<text x="2358.0" y="1247.0" text-anchor="end" fill="#000000">bigint (N)</text>
+<text x="2126.3" y="1265.0" fill="#000000" font-weight="normal"></text>
+<text x="2152.3" y="1265.0" fill="#000000">employee_code</text>
+<text x="2358.0" y="1265.0" text-anchor="end" fill="#000000">varchar(255)</text>
+<text x="2126.3" y="1283.0" fill="#000000" font-weight="normal"></text>
+<text x="2152.3" y="1283.0" fill="#000000">full_name</text>
+<text x="2358.0" y="1283.0" text-anchor="end" fill="#000000">varchar(255)</text>
+<text x="2126.3" y="1301.0" fill="#000000" font-weight="normal"></text>
+<text x="2152.3" y="1301.0" fill="#000000">phone</text>
+<text x="2358.0" y="1301.0" text-anchor="end" fill="#000000">varchar(255)</text>
+<text x="2126.3" y="1319.0" fill="#000000" font-weight="normal">FK</text>
+<text x="2152.3" y="1319.0" fill="#000000">company_id</text>
+<text x="2358.0" y="1319.0" text-anchor="end" fill="#000000">bigint (N)</text>
+<text x="2126.3" y="1337.0" fill="#000000" font-weight="normal">FK</text>
+<text x="2152.3" y="1337.0" fill="#000000">department_id</text>
+<text x="2358.0" y="1337.0" text-anchor="end" fill="#000000">bigint (N)</text>
 <rect x="30.0" y="1560.0" width="254.6" height="162.0" rx="6" fill="#ffffff" stroke="#000000"/>
 <line x1="30.0" y1="1586.0" x2="284.6" y2="1586.0" stroke="#000000"/>
 <text x="157.3" y="1577.0" text-anchor="middle" font-weight="bold" fill="#000000">dish</text>
@@ -684,64 +727,64 @@
 <text x="38.0" y="1709.0" fill="#000000" font-weight="normal">FK</text>
 <text x="64.0" y="1709.0" fill="#000000">supplier_id</text>
 <text x="276.6" y="1709.0" text-anchor="end" fill="#000000">bigint (N)</text>
-<rect x="629.6" y="1560.0" width="240.8" height="108.0" rx="6" fill="#ffffff" stroke="#000000"/>
-<line x1="629.6" y1="1586.0" x2="870.4" y2="1586.0" stroke="#000000"/>
-<text x="750.0" y="1577.0" text-anchor="middle" font-weight="bold" fill="#000000">dish_structure_item</text>
-<text x="637.6" y="1601.0" fill="#000000" font-weight="bold">PK</text>
-<text x="663.6" y="1601.0" fill="#000000" text-decoration="underline">id</text>
-<text x="862.4" y="1601.0" text-anchor="end" fill="#000000">bigint (N)</text>
-<text x="637.6" y="1619.0" fill="#000000" font-weight="normal"></text>
-<text x="663.6" y="1619.0" fill="#000000">display_name</text>
-<text x="862.4" y="1619.0" text-anchor="end" fill="#000000">varchar(255)</text>
-<text x="637.6" y="1637.0" fill="#000000" font-weight="normal"></text>
-<text x="663.6" y="1637.0" fill="#000000">status</text>
-<text x="862.4" y="1637.0" text-anchor="end" fill="#000000">varchar(30)</text>
-<text x="637.6" y="1655.0" fill="#000000" font-weight="normal">FK</text>
-<text x="663.6" y="1655.0" fill="#000000">dish_category_id</text>
-<text x="862.4" y="1655.0" text-anchor="end" fill="#000000">bigint (N)</text>
-<rect x="1215.5" y="1560.0" width="268.4" height="162.0" rx="6" fill="#ffffff" stroke="#000000"/>
-<line x1="1215.5" y1="1586.0" x2="1483.9" y2="1586.0" stroke="#000000"/>
-<text x="1349.7" y="1577.0" text-anchor="middle" font-weight="bold" fill="#000000">menu_cell</text>
-<text x="1223.5" y="1601.0" fill="#000000" font-weight="bold">PK</text>
-<text x="1249.5" y="1601.0" fill="#000000" text-decoration="underline">id</text>
-<text x="1475.9" y="1601.0" text-anchor="end" fill="#000000">bigint (N)</text>
-<text x="1223.5" y="1619.0" fill="#000000" font-weight="normal"></text>
-<text x="1249.5" y="1619.0" fill="#000000">package_code</text>
-<text x="1475.9" y="1619.0" text-anchor="end" fill="#000000">varchar(255)</text>
-<text x="1223.5" y="1637.0" fill="#000000" font-weight="normal"></text>
-<text x="1249.5" y="1637.0" fill="#000000">hidden</text>
-<text x="1475.9" y="1637.0" text-anchor="end" fill="#000000">boolean</text>
-<text x="1223.5" y="1655.0" fill="#000000" font-weight="normal">FK</text>
-<text x="1249.5" y="1655.0" fill="#000000">shift_day_id</text>
-<text x="1475.9" y="1655.0" text-anchor="end" fill="#000000">bigint (N)</text>
-<text x="1223.5" y="1673.0" fill="#000000" font-weight="normal">FK</text>
-<text x="1249.5" y="1673.0" fill="#000000">serving_menu_id</text>
-<text x="1475.9" y="1673.0" text-anchor="end" fill="#000000">bigint (N)</text>
-<text x="1223.5" y="1691.0" fill="#000000" font-weight="normal">FK</text>
-<text x="1249.5" y="1691.0" fill="#000000">dish_structure_item_id</text>
-<text x="1475.9" y="1691.0" text-anchor="end" fill="#000000">bigint (N)</text>
-<text x="1223.5" y="1709.0" fill="#000000" font-weight="normal">FK</text>
-<text x="1249.5" y="1709.0" fill="#000000">dish_id</text>
-<text x="1475.9" y="1709.0" text-anchor="end" fill="#000000">bigint</text>
-<rect x="1828.9" y="1560.0" width="220.1" height="90.0" rx="6" fill="#ffffff" stroke="#000000"/>
-<line x1="1828.9" y1="1586.0" x2="2049.0" y2="1586.0" stroke="#000000"/>
-<text x="1939.0" y="1577.0" text-anchor="middle" font-weight="bold" fill="#000000">portion</text>
-<text x="1836.9" y="1601.0" fill="#000000" font-weight="bold">PK</text>
-<text x="1862.9" y="1601.0" fill="#000000" text-decoration="underline">id</text>
-<text x="2041.0" y="1601.0" text-anchor="end" fill="#000000">bigint (N)</text>
-<text x="1836.9" y="1619.0" fill="#000000" font-weight="normal"></text>
-<text x="1862.9" y="1619.0" fill="#000000">name</text>
-<text x="2041.0" y="1619.0" text-anchor="end" fill="#000000">varchar(255)</text>
-<text x="1836.9" y="1637.0" fill="#000000" font-weight="normal">FK</text>
-<text x="1862.9" y="1637.0" fill="#000000">meal_package_id</text>
-<text x="2041.0" y="1637.0" text-anchor="end" fill="#000000">bigint (N)</text>
-<rect x="912.2" y="1842.0" width="254.6" height="72.0" rx="6" fill="#ffffff" stroke="#000000"/>
-<line x1="912.2" y1="1868.0" x2="1166.8" y2="1868.0" stroke="#000000"/>
-<text x="1039.5" y="1859.0" text-anchor="middle" font-weight="bold" fill="#000000">meal_registration_dish</text>
-<text x="920.2" y="1883.0" fill="#000000" font-weight="bold">PF</text>
-<text x="946.2" y="1883.0" fill="#000000" text-decoration="underline">meal_registration_id</text>
-<text x="1158.8" y="1883.0" text-anchor="end" fill="#000000">bigint (N)</text>
-<text x="920.2" y="1901.0" fill="#000000" font-weight="bold">PF</text>
-<text x="946.2" y="1901.0" fill="#000000" text-decoration="underline">dish_id</text>
-<text x="1158.8" y="1901.0" text-anchor="end" fill="#000000">bigint (N)</text>
+<rect x="735.3" y="1560.0" width="240.8" height="108.0" rx="6" fill="#ffffff" stroke="#000000"/>
+<line x1="735.3" y1="1586.0" x2="976.1" y2="1586.0" stroke="#000000"/>
+<text x="855.7" y="1577.0" text-anchor="middle" font-weight="bold" fill="#000000">dish_structure_item</text>
+<text x="743.3" y="1601.0" fill="#000000" font-weight="bold">PK</text>
+<text x="769.3" y="1601.0" fill="#000000" text-decoration="underline">id</text>
+<text x="968.1" y="1601.0" text-anchor="end" fill="#000000">bigint (N)</text>
+<text x="743.3" y="1619.0" fill="#000000" font-weight="normal"></text>
+<text x="769.3" y="1619.0" fill="#000000">display_name</text>
+<text x="968.1" y="1619.0" text-anchor="end" fill="#000000">varchar(255)</text>
+<text x="743.3" y="1637.0" fill="#000000" font-weight="normal"></text>
+<text x="769.3" y="1637.0" fill="#000000">status</text>
+<text x="968.1" y="1637.0" text-anchor="end" fill="#000000">varchar(30)</text>
+<text x="743.3" y="1655.0" fill="#000000" font-weight="normal">FK</text>
+<text x="769.3" y="1655.0" fill="#000000">dish_category_id</text>
+<text x="968.1" y="1655.0" text-anchor="end" fill="#000000">bigint (N)</text>
+<rect x="1426.8" y="1560.0" width="268.4" height="162.0" rx="6" fill="#ffffff" stroke="#000000"/>
+<line x1="1426.8" y1="1586.0" x2="1695.2" y2="1586.0" stroke="#000000"/>
+<text x="1561.0" y="1577.0" text-anchor="middle" font-weight="bold" fill="#000000">menu_cell</text>
+<text x="1434.8" y="1601.0" fill="#000000" font-weight="bold">PK</text>
+<text x="1460.8" y="1601.0" fill="#000000" text-decoration="underline">id</text>
+<text x="1687.2" y="1601.0" text-anchor="end" fill="#000000">bigint (N)</text>
+<text x="1434.8" y="1619.0" fill="#000000" font-weight="normal"></text>
+<text x="1460.8" y="1619.0" fill="#000000">package_code</text>
+<text x="1687.2" y="1619.0" text-anchor="end" fill="#000000">varchar(255)</text>
+<text x="1434.8" y="1637.0" fill="#000000" font-weight="normal"></text>
+<text x="1460.8" y="1637.0" fill="#000000">hidden</text>
+<text x="1687.2" y="1637.0" text-anchor="end" fill="#000000">boolean</text>
+<text x="1434.8" y="1655.0" fill="#000000" font-weight="normal">FK</text>
+<text x="1460.8" y="1655.0" fill="#000000">shift_day_id</text>
+<text x="1687.2" y="1655.0" text-anchor="end" fill="#000000">bigint (N)</text>
+<text x="1434.8" y="1673.0" fill="#000000" font-weight="normal">FK</text>
+<text x="1460.8" y="1673.0" fill="#000000">serving_menu_id</text>
+<text x="1687.2" y="1673.0" text-anchor="end" fill="#000000">bigint (N)</text>
+<text x="1434.8" y="1691.0" fill="#000000" font-weight="normal">FK</text>
+<text x="1460.8" y="1691.0" fill="#000000">dish_structure_item_id</text>
+<text x="1687.2" y="1691.0" text-anchor="end" fill="#000000">bigint (N)</text>
+<text x="1434.8" y="1709.0" fill="#000000" font-weight="normal">FK</text>
+<text x="1460.8" y="1709.0" fill="#000000">dish_id</text>
+<text x="1687.2" y="1709.0" text-anchor="end" fill="#000000">bigint</text>
+<rect x="2145.9" y="1560.0" width="220.1" height="90.0" rx="6" fill="#ffffff" stroke="#000000"/>
+<line x1="2145.9" y1="1586.0" x2="2366.0" y2="1586.0" stroke="#000000"/>
+<text x="2255.9" y="1577.0" text-anchor="middle" font-weight="bold" fill="#000000">portion</text>
+<text x="2153.9" y="1601.0" fill="#000000" font-weight="bold">PK</text>
+<text x="2179.9" y="1601.0" fill="#000000" text-decoration="underline">id</text>
+<text x="2358.0" y="1601.0" text-anchor="end" fill="#000000">bigint (N)</text>
+<text x="2153.9" y="1619.0" fill="#000000" font-weight="normal"></text>
+<text x="2179.9" y="1619.0" fill="#000000">name</text>
+<text x="2358.0" y="1619.0" text-anchor="end" fill="#000000">varchar(255)</text>
+<text x="2153.9" y="1637.0" fill="#000000" font-weight="normal">FK</text>
+<text x="2179.9" y="1637.0" fill="#000000">meal_package_id</text>
+<text x="2358.0" y="1637.0" text-anchor="end" fill="#000000">bigint (N)</text>
+<rect x="1070.7" y="1842.0" width="254.6" height="72.0" rx="6" fill="#ffffff" stroke="#000000"/>
+<line x1="1070.7" y1="1868.0" x2="1325.3" y2="1868.0" stroke="#000000"/>
+<text x="1198.0" y="1859.0" text-anchor="middle" font-weight="bold" fill="#000000">meal_registration_dish</text>
+<text x="1078.7" y="1883.0" fill="#000000" font-weight="bold">PF</text>
+<text x="1104.7" y="1883.0" fill="#000000" text-decoration="underline">meal_registration_id</text>
+<text x="1317.3" y="1883.0" text-anchor="end" fill="#000000">bigint (N)</text>
+<text x="1078.7" y="1901.0" fill="#000000" font-weight="bold">PF</text>
+<text x="1104.7" y="1901.0" fill="#000000" text-decoration="underline">dish_id</text>
+<text x="1317.3" y="1901.0" text-anchor="end" fill="#000000">bigint (N)</text>
 </svg>

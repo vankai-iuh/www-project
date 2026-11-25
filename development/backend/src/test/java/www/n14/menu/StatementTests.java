@@ -27,74 +27,11 @@ import www.n14.service.payment.DocumentNumbers;
  * Đợt 8 lượt 8a: UC-22 lập, gửi, xem bảng kê (Q-94; ma trận mục 10.2, 10.5). Hợp đồng HĐ-2026-0001 chu kỳ Tháng, hạn 10
  * ngày, thời hạn 15/12/2026 đến 20/03/2027. Đơn hoàn thành tạo thẳng bằng SQL: mỗi đơn một dòng suất P01 35.000đ.
  */
-class StatementTests extends OrderFixture {
+class StatementTests extends StatementFixture {
 
     private static final String NO_PERIOD = "Không có kỳ thanh toán nào cần lập bảng kê.";
     private static final String TAKEN = "Các đơn của kỳ này đã được lập bảng kê.";
     private static final String STATE = "Trạng thái đã thay đổi, vui lòng tải lại.";
-    private static final String CONTRACT_NO = "HĐ-2026-0001";
-
-    @Autowired DocumentNumbers numbers;
-
-    @BeforeEach
-    void monthlyContract() {
-        jdbc.update("update contract set billing_cycle = 'MONTH', payment_due_days = 10, start_date = ?, end_date = ? "
-                + "where id = ?", d("2026-12-15"), d("2027-03-20"), contractId);
-        jdbc.update("delete from notification_outbox");
-    }
-
-    private static LocalDate d(String s) {
-        return LocalDate.parse(s);
-    }
-
-    private void now(String date) {
-        at(d(date).atTime(9, 0));
-    }
-
-    /** Đơn hoàn thành ngày date với qty suất P01 (35.000đ), kèm dòng P02 (45.000đ) nếu p02 > 0. */
-    private long completed(String date, int qty, int p02) {
-        long sd = id("insert into shift_day (service_date, weekly_menu_id, meal_shift_id, open_at, close_at, delivery_at, "
-                + "opened, closed) values (?, ?, ?, now(), now(), now(), true, true)", d(date), week, lunchShift);
-        long o = id("insert into meal_order (order_code, service_date, seq_no, type, status, contract_id, shift_day_id, "
-                + "total_amount) values (?, ?, 1, 'REGULAR', 'COMPLETED', ?, ?, ?)",
-                CONTRACT_NO + "-" + date.replace("-", "") + "-01", d(date), contractId, sd, qty * 35000 + p02 * 45000);
-        line(o, "P01", "Suất thường", qty, 35000);
-        if (p02 > 0) {
-            line(o, "P02", "Suất đặc biệt", p02, 45000);
-        }
-        return o;
-    }
-
-    private long completed(String date, int qty) {
-        return completed(date, qty, 0);
-    }
-
-    private void line(long order, String code, String name, int qty, int price) {
-        jdbc.update("insert into order_line (line_type, package_code, package_name, portion_name, ordered_qty, "
-                + "delivered_qty, accepted_qty, unit_price, meal_order_id) values ('PORTION', ?, ?, 'Phần mặn', ?, ?, ?, ?, ?)",
-                code, name, qty, qty, qty, price, order);
-    }
-
-    private ResultActions create(String token, String periodStart) throws Exception {
-        return send(token, post("/api/supplier/contracts/{c}/statements", contractId), Map.of("periodStart", periodStart));
-    }
-
-    private long draft(String periodStart) throws Exception {
-        return id(create(supplier, periodStart).andExpect(status().isCreated()), "$.statement.summary.id");
-    }
-
-    private ResultActions sendStatement(long id, String due) throws Exception {
-        return send(supplier, post("/api/supplier/statements/{id}/send", id), Map.of("dueDate", due));
-    }
-
-    private ResultActions changeDue(long id, String due) throws Exception {
-        return send(supplier, put("/api/supplier/statements/{id}/due-date", id), Map.of("dueDate", due));
-    }
-
-    private List<String> mails() {
-        return jdbc.queryForList("select subject from notification_outbox where event_type = 'STATEMENT_SENT' order by id",
-                String.class);
-    }
 
     @Test
     @DisplayName("T8-11 danh sách kỳ: hai tháng đã qua có đơn, tháng hiện tại không có")
@@ -131,7 +68,7 @@ class StatementTests extends OrderFixture {
                 .andExpect(jsonPath("$.statement.createdByName").value("Trần Văn Tâm")), "$.statement.summary.id");
         assertThat(jdbc.queryForObject("select statement_id from meal_order where id = ?", Long.class, o1)).isEqualTo(s);
         assertThat(jdbc.queryForObject("select statement_id from meal_order where id = ?", Long.class, feb)).isNull();
-        assertThat(mails()).isEmpty();
+        assertThat(mails("STATEMENT_SENT")).isEmpty();
         as(company, get("/api/company/statements")).andExpect(jsonPath("$.length()").value(0));
         as(company, get("/api/company/statements/{id}", s)).andExpect(status().isNotFound());
     }
@@ -157,7 +94,7 @@ class StatementTests extends OrderFixture {
                 .andExpect(jsonPath("$.statement.summary.statementNo").value("BK-2027-00001"))
                 .andExpect(jsonPath("$.statement.sentByName").value("Trần Văn Tâm"))
                 .andExpect(jsonPath("$.statement.dueDateMin").isEmpty());
-        assertThat(mails()).containsExactly("Bảng kê BK-2027-00001 của hợp đồng " + CONTRACT_NO);
+        assertThat(mails("STATEMENT_SENT")).containsExactly("Bảng kê BK-2027-00001 của hợp đồng " + CONTRACT_NO);
         as(company, get("/api/company/statements")).andExpect(jsonPath("$[0].statementNo").value("BK-2027-00001"))
                 .andExpect(jsonPath("$[0].partnerName").value("Phúc Lộc"))
                 .andExpect(jsonPath("$[0].remainingAmount").value(70000));
@@ -289,15 +226,6 @@ class StatementTests extends OrderFixture {
         assertThat(numbers.next(supplierId, DocumentNumbers.PAYMENT, 2027)).isEqualTo("PM-2027-00001");
     }
 
-    /** Đơn DELIVERED (giao lúc 10:00 ngày date) để hoàn thành qua API giao nhận của đợt 7. */
-    private long delivered(String date) {
-        long o = completed(date, 2);
-        jdbc.update("update meal_order set status = 'DELIVERED', total_amount = null, delivered_at = ? where id = ?",
-                java.sql.Timestamp.from(d(date).atTime(10, 0).atZone(www.n14.config.SchedulingConfig.ZONE).toInstant()), o);
-        jdbc.update("update order_line set accepted_qty = null where meal_order_id = ?", o);
-        return o;
-    }
-
     @Test
     @DisplayName("T8-22 chu kỳ Ngày: doanh nghiệp xác nhận và nhà cung cấp đánh dấu hoàn thành đều tự lập bảng kê; chu kỳ Tháng thì không")
     void dayCycleAutomatic() throws Exception {
@@ -318,7 +246,7 @@ class StatementTests extends OrderFixture {
                 .containsEntry("due_date", java.sql.Date.valueOf("2027-01-06")).containsEntry("created_by_id", null)
                 .containsEntry("period_start", java.sql.Date.valueOf("2027-01-05"));
         assertThat(rows.get(1)).containsEntry("statement_no", "BK-2027-00002");
-        assertThat(mails()).hasSize(2);
+        assertThat(mails("STATEMENT_SENT")).hasSize(2);
         jdbc.update("update contract set billing_cycle = 'MONTH' where id = ?", contractId);
         long c = delivered("2027-01-07");
         send(company, post("/api/company/orders/{id}/receive", c), Map.of()).andExpect(status().isOk())

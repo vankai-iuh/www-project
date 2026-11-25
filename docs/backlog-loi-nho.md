@@ -68,3 +68,7 @@
 | 8a | UC-22 | `PaymentMethodService.view` | Mỗi phương thức một truy vấn `used` (N+1, vài dòng) | Gộp một truy vấn `payment_method_id in (...)` | Chưa sửa |
 | 8a | UC-22 | `V20__payment_methods_and_statements.sql` | Danh mục 31 ngân hàng và mã BIN nạp theo trí nhớ, chưa đối chiếu nguồn NAPAS (sandbox chặn truy cập api.vietqr.io) | Đối chiếu danh sách NAPAS hoặc VietQR trước khi demo | Chưa sửa |
 | 8a | UC-22 | Hợp đồng chu kỳ Ngày | Đơn chu kỳ Ngày đã `COMPLETED` trước V20 (dữ liệu thử đợt 7) không có bảng kê và không lập thủ công được | Chỉ ảnh hưởng dữ liệu thử; xóa dữ liệu cũ khi demo | Chưa sửa |
+| 8b | UC-22 | `payments-section.tsx` trên điện thoại | Nội dung chuyển khoản dài ngắt giữa chuỗi (`break-all`) trong hộp thoại thanh toán | Cho dòng nội dung xuống riêng một dòng, không ngắt giữa mã | Chưa sửa |
+| 8b | UC-22 | `ledger-view.tsx` trên điện thoại | Bảng sổ đối soát 7 cột phải cuộn ngang | Hiện dạng thẻ theo ngày dưới 640 px | Chưa sửa |
+| 8b | UC-22 | `StatementService.remindOverdue` | Quét mỗi phút đọc mọi bảng kê quá hạn và kiểm khóa chống trùng từng người nhận (như nhắc đơn tồn của 7c) | Ghi mốc đã nhắc theo tuần để bỏ qua lần quét sau | Chưa sửa |
+| 8b | UC-22 | E2E | Chưa có kịch bản giao diện cho câu 6.1 (nhà cung cấp chưa khai phương thức) và phiếu Tiền mặt; backend đã có test T8-31, T8-34 | Bổ sung ở đợt dọn cuối | Chưa sửa |

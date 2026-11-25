@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { formatDate } from "@/lib/format";
+import type { PaymentMethod } from "./api/payment-methods";
 import type { StatementStatus } from "./api/statements";
 
 export const STATUS_LABEL: Record<StatementStatus, string> = {
@@ -16,6 +17,24 @@ export const DUE_REQUIRED = "Vui lòng chọn hạn thanh toán.";              
 export const MISSING = "Vui lòng nhập ngân hàng, số tài khoản và chủ tài khoản.";      // UC-22 5b.2.1
 export const ACCOUNT_FORMAT = "Số tài khoản chỉ gồm 6 đến 19 chữ số.";                // đề xuất
 export const DRAFT_NOTE = "Doanh nghiệp chưa thấy bảng kê này cho tới khi bạn gửi.";  // thiết kế 3.3
+
+export const PAYMENT_STATUS_LABEL = { PENDING: "Chờ xác nhận", RECORDED: "Đã thu", VOIDED: "Đã hủy" } as const;
+export const PAYMENT_STATUS_BADGE = { PENDING: "warning", RECORDED: "success", VOIDED: "pending" } as const;
+export const NO_METHOD = "Nhà cung cấp chưa khai phương thức thanh toán.";             // UC-22 6.1
+export const REF_REQUIRED = "Vui lòng nhập mã giao dịch.";                           // đề xuất
+export const VOID_REASON = "Vui lòng nhập lý do hủy lần thu.";                       // UC-22 10a.2.1
+export const QR_HINT = "Quét mã bằng ứng dụng ngân hàng. Nhà cung cấp sẽ xác nhận khi nhận được tiền."; // thiết kế 5.1
+export const amountError = (remaining: string) => `Số tiền ghi nhận không hợp lệ. Số còn phải thu là ${remaining}.`; // UC-22 10.1
+
+/** BR-22.7, bước 9: số tiền nguyên lớn hơn 0 và không vượt số còn phải thu; Chuyển khoản cần mã giao dịch. */
+export function checkRecord(amount: number, remaining: number, transfer: boolean, ref: string, formatted: string): string | null {
+  if (!Number.isInteger(amount) || amount <= 0 || amount > remaining) return amountError(formatted);
+  if (transfer && !ref.trim()) return REF_REQUIRED;
+  return null;
+}
+
+export const methodLabel = (m: PaymentMethod) =>
+  m.type === "CASH" ? METHOD_LABEL.CASH : `${m.bank?.shortName} · ${m.accountNo}`;
 
 export const periodLabel = (start: string, end: string) => `${formatDate(start)} đến ${formatDate(end)}`;
 
