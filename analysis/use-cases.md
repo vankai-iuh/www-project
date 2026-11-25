@@ -86,7 +86,7 @@ Trong các UC giai đoạn 1, một số phần phụ cũng chuyển giai đoạ
 | UC-26 | Thiết lập ca ăn | NCC | menu | S | Must | 1 | Đã chốt | Chưa làm | Bản tham khảo: backend và giao diện xong, có E2E, tự kiểm QA và Security theo chế độ một phiên (25/11/2026); hướng dẫn tự code chưa viết lại theo mã |
 | UC-27 | Thiết lập thực đơn phục vụ | NCC | menu | M | Must | 1 | Đã chốt | Chưa làm | Bản tham khảo: backend và giao diện xong, có E2E, tự kiểm QA và Security theo chế độ một phiên (25/11/2026); hướng dẫn tự code chưa viết lại theo mã |
 | UC-28 | Thiết lập gói suất mẫu và cơ cấu suất | NCC | menu | M | Must | 1 | Đã chốt | Chưa làm | Bản tham khảo: backend và giao diện xong, có E2E, QA và Security đã duyệt (20/11/2026); hướng dẫn tự code chưa viết lại theo mã |
-| UC-29 | Lập và công bố thực đơn tuần | NCC | menu | L | Must | 1 | Đã chốt | Chưa làm | Bản tham khảo: backend và giao diện xong, có E2E, tự kiểm QA và Security theo chế độ một phiên (25/11/2026); tác vụ mở ca, lấp ô trống, nhắc công bố làm ở đợt 7; hướng dẫn tự code chưa viết lại theo mã |
+| UC-29 | Lập và công bố thực đơn tuần | NCC | menu | L | Must | 1 | Đã chốt | Chưa làm | Bản tham khảo: backend và giao diện xong, có E2E, tự kiểm QA và Security theo chế độ một phiên (25/11/2026); tác vụ mở ca, lấp ô trống, báo chưa công bố, mở khi công bố muộn, nhắc 17:00 Thứ Sáu xong ở đợt 7a (25/11/2026); hướng dẫn tự code chưa viết lại theo mã |
 | UC-30 | Điều chỉnh lịch phục vụ: ngày không phục vụ, ngày đặc biệt (DN đồng ý), đổi món đột xuất | NCC, Doanh nghiệp | menu | M | — | 2 | — | — | — |
 | UC-31 | Hủy phục vụ đột xuất (đề xuất / xác nhận, số suất tính tiền) | Doanh nghiệp, NCC | menu | M | — | 2 | — | — | — |
 

@@ -16,6 +16,9 @@ app:
     from: no-reply@ecatering.local
     link-base-url: http://localhost:5173
     send-delay: PT24H # test tự gọi OutboxSender, không để tác vụ nền gửi SMTP
+  jobs: # test tự gọi ScheduledJobs với đồng hồ giả, không để tác vụ nền chạy chen
+    scan-delay: PT24H
+    initial-delay: PT24H
   storage:
     root: ./target/test-storage
 

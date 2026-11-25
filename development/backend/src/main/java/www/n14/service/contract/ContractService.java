@@ -323,9 +323,8 @@ public class ContractService {
     }
 
     /**
-     * BR-19.3. shortcut: Admin doanh nghiệp bấm "Chuyển hiệu lực" thay tác vụ 00:00 (thiết kế đợt 5 mục 8, đề xuất 1);
-     * thiết lập và đặt món xét theo thời hạn (ContractRules) nên trạng thái chỉ để hiển thị. Thay bằng @Scheduled khi
-     * làm tác vụ theo lịch; khi đó cũng chuyển hợp đồng cũ quá ngày kết thúc sang EXPIRED.
+     * BR-19.3: nút dự phòng "Chuyển hiệu lực" khi tác vụ (transitionScheduled) chưa chạy hoặc lỗi (thiết kế đợt 7 mục
+     * 2.2). Thiết lập và đặt món xét theo thời hạn (ContractRules) nên trạng thái chỉ để hiển thị.
      */
     @Transactional
     public ContractResult activate(long companyId, long id) {
@@ -353,6 +352,31 @@ public class ContractService {
     @Transactional(readOnly = true)
     public long pendingCount(long companyId) {
         return contracts.countByPartnershipCompanyIdAndStatus(companyId, ContractStatus.SENT);
+    }
+
+    // ---- tác vụ theo lịch (thiết kế đợt 7 mục 2.2) ----
+
+    @Transactional(readOnly = true)
+    public List<Long> dueTransitions() {
+        return contracts.findDueTransitions(LocalDate.now(clock));
+    }
+
+    /**
+     * BR-19.3, BR-21.2: tới ngày bắt đầu thì ACTIVE và báo hai bên; quá ngày kết thúc thì EXPIRED (cả hợp đồng chưa từng
+     * ACTIVE vì tác vụ không chạy suốt thời hạn). Khóa dòng rồi kiểm lại nên chạy lại hay trùng với nút dự phòng không
+     * đổi gì thêm (NFR-06).
+     */
+    @Transactional
+    public void transitionScheduled(long id) {
+        Contract c = contracts.lockById(id).orElseThrow();
+        LocalDate today = LocalDate.now(clock);
+        boolean confirmed = c.getStatus() == ContractStatus.CONFIRMED;
+        if ((confirmed || c.getStatus() == ContractStatus.ACTIVE) && c.getEndDate().isBefore(today)) {
+            c.expire();
+        } else if (confirmed && !c.getStartDate().isAfter(today)) {
+            c.activate();
+            notifyActivated(c);
+        }
     }
 
     // ---- kiểm tra ----
