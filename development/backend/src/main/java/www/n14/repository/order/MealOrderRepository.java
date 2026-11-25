@@ -42,4 +42,22 @@ public interface MealOrderRepository extends JpaRepository<MealOrder, Long> {
             where p.supplier.id = :supplierId and o.serviceDate < :today
               and o.status <> www.n14.entity.order.OrderStatus.COMPLETED""")
     List<MealOrder> findOverdueForSupplier(Long supplierId, LocalDate today);
+
+    /** UC-22 BR-22.2: đơn hoàn thành chưa vào bảng kê của một hợp đồng. */
+    @Query("""
+            select o from MealOrder o where o.contract.id = :contractId and o.statement is null
+              and o.status = www.n14.entity.order.OrderStatus.COMPLETED order by o.serviceDate, o.orderCode""")
+    List<MealOrder> findUnbilled(Long contractId);
+
+    /** UC-22 khung "Kỳ chờ lập bảng kê": đơn hoàn thành chưa vào bảng kê của mọi hợp đồng của nhà cung cấp. */
+    @Query("""
+            select o from MealOrder o join fetch o.contract c join fetch c.partnership p join fetch p.company
+            where p.supplier.id = :supplierId and o.statement is null
+              and o.status = www.n14.entity.order.OrderStatus.COMPLETED order by c.id, o.serviceDate""")
+    List<MealOrder> findUnbilledForSupplier(Long supplierId);
+
+    @Query("""
+            select distinct o from MealOrder o left join fetch o.lines join fetch o.shiftDay sd join fetch sd.mealShift ms
+              join fetch ms.mealType where o.statement.id = :statementId order by o.serviceDate, o.orderCode""")
+    List<MealOrder> findByStatement(Long statementId);
 }

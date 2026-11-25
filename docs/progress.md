@@ -3,6 +3,23 @@
 > Mỗi lần thay đổi tài liệu hoặc code thì thêm **một mục ở đầu file**. File này là "ảnh chụp" tiến độ theo thời gian; trạng thái hiện tại xem `docs/STATUS.md`.
 > Mẫu: `## YYYY-MM-DD HH:MM — <người> — <tóm tắt>` · Nội dung · Mã liên quan · File · Tiến độ.
 
+## 2026-11-25, Mai Văn Khai và Claude: đợt 8 lượt 8a, UC-22 phương thức thanh toán, lập và gửi bảng kê (`/orchestrate`, chế độ một phiên)
+
+- Theo thiết kế đã xác nhận `design/ui/dot-8-bang-ke-thanh-toan.md` mục 2 đến 4, 11; ghi chú lượt ở mục 12.1. Q-94, BR-22.1 đến BR-22.5, BR-22.9, BR-22.10, BR-22.12, BR-22.15, BR-22.16, BR-37.7, BR-38.6.
+- Backend: V20 (`bank` 31 ngân hàng kèm BIN, `document_number_counter`, cột mới của `payment_method`, `statement`); module `payment`: `Bank`, `PaymentMethod`, `Statement`, `BillingPeriods` (kỳ và hạn), `DocumentNumbers` (BK, PM), `PaymentMethodService`, `StatementService`, ba controller; `DeliveryService` tự lập bảng kê chu kỳ Ngày, `OrderDetail` thêm `statementId`.
+- Frontend: `features/payment` (API, `payment-rules.ts`, danh sách, chi tiết, nháp, phương thức thanh toán, hộp thoại lập bảng kê); trang `/supplier/statements`, `/supplier/statements/:id`, `/supplier/payment-methods`, `/company/statements`, `/company/statements/:id`; nút "Lập bảng kê" trên trang hợp đồng; liên kết "Xem bảng kê" trên trang đơn.
+- Kiểm tra: backend 308/308 (thêm `BillingPeriodsTests`, `PaymentMethodTests`, `StatementTests`); `tsc`, lint, Vitest 129/129, build đạt; Playwright `statements.spec.ts` (mới), `delivery.spec.ts`, `responsive.spec.ts` đạt; đã xem ảnh trang mới hai cỡ màn hình. Tự kiểm QA: không lỗi Critical, Major, 5 Minor vào backlog; Security PASS. Kiểm tra không độc lập.
+- File: `development/backend` (V20, `entity/payment`, `repository/payment`, `service/payment`, `dto/payment`, `controller/payment`, `MealOrder`, `MealOrderRepository`, `DeliveryService`, `OrderViews`, `BookingService`, test), `development/frontend` (`features/payment/**`, `app/routes/statements-page.tsx`, `router.tsx`, `navigation.ts`, `supplier/contract-page.tsx`, `order-detail.tsx`, `orders.ts`, `schema.d.ts`, E2E), `design/api.md`, `design/ui/dot-8-bang-ke-thanh-toan.md`, `design/ui/sitemap-va-phan-quyen.md`, `analysis/use-cases.md`, `analysis/uc/uc-specs.md` và `analysis/scenario.md` (BR-22.5), `docs/backlog-loi-nho.md`, `docs/STATUS.md`.
+
+## 2026-11-25, Mai Văn Khai và Claude: Q-94 bảng kê do nhà cung cấp lập; thiết kế đợt 8 (UC-22)
+
+- Chốt Q-94 theo yêu cầu của Mai Văn Khai, bổ sung sau `/ponytail-review` cùng ngày: chu kỳ Tuần, Tháng, Quý do nhà cung cấp lập, hệ thống không tự lập; bảng kê lập ra ở Nháp (`DRAFT`, chỉ nhà cung cấp thấy), sửa được hạn thanh toán, gửi thì cấp số BK, chuyển `UNPAID` và khóa hạn; hạn không trước ngày lập, không sau ngày kết thúc hợp đồng cộng số ngày thanh toán, khi gửi không trước ngày gửi; hạn đề xuất tính từ ngày lập nếu lập muộn; bảng kê chỉ gom đơn có ngày phục vụ trong kỳ, đơn hoàn thành muộn thì lập thêm bảng kê cho chính kỳ đó (bỏ "đơn chuyển kỳ", bảng kê cuối tự động, bảng kê bổ sung "Trễ"); chu kỳ Ngày giữ tự lập khi đơn hoàn thành; lần thu nhận sau hạn gắn nhãn "Trễ hạn"; trang bảng kê của nhà cung cấp có khung "Kỳ chờ lập bảng kê". Thay Q-70, Q-88 và lịch tạo bảng kê của Q-36.
+- Đặc tả: UC-22 (quy trình B2, B5; BR-22.1, 22.2, 22.4, 22.5, 22.8 đến 22.10, 22.15, 22.16; trạng thái `DRAFT`; luồng chính thêm bước gửi nên các bước từ 4 cũ lùi 2 số, luồng 4a, 4b, 7a, 9a thành 5a, 5b, 8a, 10a; luồng 1a tự lập cho chu kỳ Ngày, thêm luồng 3a; bỏ luồng 1b, 1c, 1e; ngoại lệ 2.1, 2.2, 4.1 đến 4.3), BR-21.8, UC-21 B4 và luồng 1a.
+- Thiết kế đợt 8 `design/ui/dot-8-bang-ke-thanh-toan.md` (chế độ một phiên, nhánh `khai/dot-8-thanh-toan`): hai lượt 8a, 8b; ma trận T8-01 đến T8-73; hợp đồng API; chờ xác nhận.
+- File: `analysis/scenario.md` (GĐ12, GĐ13, bảng thông báo, Q-36, Q-70, Q-88, Q-94), `analysis/scenario-narrative.md`, `analysis/uc/uc-specs.md`, `analysis/glossary.md`, `analysis/actors.md`, `analysis/nfr.md` (NFR-06), `design/ui/sitemap-va-phan-quyen.md`, `design/ui/dot-8-bang-ke-thanh-toan.md` (mới), `docs/development-plan.md`, `CLAUDE.md`, `docs/STATUS.md`.
+- Còn nợ: vẽ lại Activity UC-22 trong Visual Paradigm; chạy lại `build_uc_section.py` cho báo cáo 3.3.2.
+- Tiến độ Q-xx: đã chốt 93/94 (Q-57 sang giai đoạn 2).
+
 ## 2026-11-25, Mai Văn Khai và Claude: đợt 7 lượt 7c, UC-37 giao hàng và UC-38 xác nhận nhận hàng (`/orchestrate`, chế độ một phiên)
 
 - Theo thiết kế đã xác nhận `design/ui/dot-7-dat-mon-giao-nhan.md` mục 5, 6, 10.3, 10.4; ghi chú lượt 7c ở mục 11.3.

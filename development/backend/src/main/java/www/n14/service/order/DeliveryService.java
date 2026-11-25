@@ -41,7 +41,9 @@ import www.n14.entity.order.OrderStatus;
 import www.n14.exception.BusinessException;
 import www.n14.repository.account.UserAccountRepository;
 import www.n14.repository.order.MealOrderRepository;
+import www.n14.entity.payment.StatementStatus;
 import www.n14.service.notification.EmailService;
+import www.n14.service.payment.StatementService;
 
 /**
  * UC-37 Giao hàng, UC-38 Xác nhận nhận hàng, nhắc đơn tồn BR-37.9 (thiết kế đợt 7 mục 5, 6, 10.3, 10.4). Mọi thao tác
@@ -78,6 +80,7 @@ public class DeliveryService {
     private final MealOrderRepository orders;
     private final UserAccountRepository accounts;
     private final EmailService email;
+    private final StatementService statements;
     private final Clock clock;
 
     // ---- xem ----
@@ -162,6 +165,7 @@ public class DeliveryService {
         Map<Long, Integer> accepted = o.portionLines().stream()
                 .collect(Collectors.toMap(OrderLine::getId, OrderLine::getDeliveredQty));
         o.complete(OrderCompletedBy.SUPPLIER, null, accepted, null, now);
+        statements.onOrderCompleted(o);                        // UC-22 luồng 1a: chu kỳ Ngày tự lập bảng kê
         notifyCompany(o, "ORDER_COMPLETED", MAIL_COMPLETED.formatted(meal(o), DAY.format(o.getServiceDate())));
         return new OrderResult(detail(o), COMPLETED.formatted(o.getOrderCode()));
     }
@@ -199,6 +203,7 @@ public class DeliveryService {
             throw new BusinessException(HttpStatus.BAD_REQUEST, REASON);
         }
         o.complete(OrderCompletedBy.COMPANY, accounts.getReferenceById(accountId), accepted, note, now);
+        statements.onOrderCompleted(o);                        // UC-22 luồng 1a
         int n = o.acceptedPortions();
         notifySupplier(o, "ORDER_RECEIVED", MAIL_RECEIVED.formatted(n, meal(o), DAY.format(o.getServiceDate())));
         return new OrderResult(detail(o), RECEIVED.formatted(n, o.getOrderCode()));
@@ -334,7 +339,9 @@ public class DeliveryService {
                         .filter(d -> d.getPackageCode().equals(p.getPackageCode()) && d.getPortionName().equals(p.getPortionName()))
                         .map(d -> new DishCount(d.getDishCode(), d.getDishName(), d.getOrderedQty())).toList()))
                 .toList();
-        boolean awaitingPayment = o.getStatus() == OrderStatus.COMPLETED && c.getBillingCycle() == BillingCycle.DAY;
+        // BR-37.7: chu kỳ Ngày chờ thanh toán tới khi bảng kê tự lập của đơn đã thu đủ (thiết kế đợt 8 mục 7.2)
+        boolean awaitingPayment = o.getStatus() == OrderStatus.COMPLETED && c.getBillingCycle() == BillingCycle.DAY
+                && (o.getStatement() == null || o.getStatement().getStatus() != StatementStatus.PAID);
         return new OrderDetail(o.getId(), o.getOrderCode(), o.getServiceDate(), meal(o), companyName(c),
                 BookingService.supplierName(c), o.getDeliveryAddressSnapshot(), o.getExpectedDeliveryAt(),
                 o.totalPortions(), o.getStatus(), o.getReceiverName(), o.getReceiverPhone(), o.getDeliveryInstruction(),
@@ -342,6 +349,7 @@ public class DeliveryService {
                 o.getCompletedAt(), o.getCompletedBy(),
                 o.getConfirmedBy() == null ? null : o.getConfirmedBy().getFullName(), o.getDeliveryNote(),
                 o.getReceiptNote(), c.getBillingCycle(), awaitingPayment, o.getTotalAmount(),
-                o.getDeliveredAt() == null ? null : o.getDeliveredAt().plus(COMPLETE_AFTER), portions);
+                o.getDeliveredAt() == null ? null : o.getDeliveredAt().plus(COMPLETE_AFTER), portions,
+                o.getStatement() == null ? null : o.getStatement().getId());
     }
 }

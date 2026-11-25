@@ -12,7 +12,7 @@
 | Nhà cung cấp | `SUPPLIER_ADMIN` | Tài khoản Admin NCC duy nhất của mỗi nhà cung cấp (ADR-006) | `/supplier` |
 | Quản trị nền tảng | `PLATFORM_ADMIN` | Người vận hành nền tảng | `/admin` |
 
-Bộ hẹn giờ (chốt đơn UC-34, tạo bảng kê UC-22, chuyển trạng thái UC-17, UC-19, UC-21) là tác nhân hệ thống, không có màn hình.
+Bộ hẹn giờ (chốt đơn UC-34, đánh dấu bảng kê quá hạn UC-22, chuyển trạng thái UC-17, UC-19, UC-21) là tác nhân hệ thống, không có màn hình.
 
 ## 2. Sitemap
 
@@ -64,9 +64,9 @@ Nhà cung cấp (/supplier)
   /supplier/weekly-menus/:id      Lập và công bố thực đơn tuần (UC-29)
   /supplier/orders                Đơn theo ngày (UC-37)  [đã làm]
   /supplier/orders/:id            Phiếu giao nhận, trang cho điện thoại (UC-37)  [đã làm]
-  /supplier/statements            Bảng kê, ghi nhận thu, lập bảng kê thủ công (UC-22)
+  /supplier/statements            Bảng kê, lập bảng kê, ghi nhận thu (UC-22)
   /supplier/statements/:id        Chi tiết bảng kê, xác nhận phiếu, hủy lần thu (UC-22)
-  /supplier/payment-methods       Phương thức thanh toán (UC-22 luồng 4b)
+  /supplier/payment-methods       Phương thức thanh toán (UC-22 luồng 5b)
 
 Quản trị nền tảng (/admin)
   /admin                          Trang tổng quan quản trị (admin-dashboard.md)        [đã làm, dữ liệu minh họa]
@@ -164,7 +164,7 @@ Theo `docs/development-plan.md` (giai đoạn 1 đến 8) và chuỗi phụ thu�
 | 5 | Bảng giá (UC-16, UC-17); hợp đồng (UC-18, UC-19) | NCC, Admin DN | Có bảng giá và hợp đồng hiệu lực mới thiết lập được thực đơn | Xong (25/11/2026, `dot-5-bang-gia-hop-dong.md`) |
 | 6 | Ca ăn (UC-26); thực đơn phục vụ (UC-27); thực đơn tuần (UC-29) | NCC | Thực đơn tuần đã công bố mới mở được ca đặt món | Xong (25/11/2026, `dot-6-ca-an-thuc-don.md`) |
 | 7 | Đặt món (UC-32, ưu tiên điện thoại); đơn theo ngày, giao hàng (UC-37); nhận hàng (UC-38) | Nhân viên, NCC, Admin DN | Luồng dùng hằng ngày; kiểm hiệu năng NFR-04 (bỏ qua trong đợt 7 theo yêu cầu) | Đã làm: 7a, 7b, 7c (25/11/2026, `dot-7-dat-mon-giao-nhan.md`); chờ `qa-reviewer`, `security-reviewer` |
-| 8 | Bảng kê, phiếu thanh toán, phương thức thanh toán (UC-22) | Admin DN, NCC | Cần đơn đã hoàn thành ở đợt 7 | Backend tham khảo chưa có |
+| 8 | Bảng kê, phiếu thanh toán, phương thức thanh toán (UC-22) | Admin DN, NCC | Cần đơn đã hoàn thành ở đợt 7 | Đang làm: 8a xong (25/11/2026, `dot-8-bang-ke-thanh-toan.md`), 8b đang làm |
 | 9 | Tài khoản cá nhân và thông báo (UC-41); kết thúc hợp đồng, hợp tác (UC-21); khóa doanh nghiệp (UC-42) | Tất cả, Admin DN, NCC, Quản trị | Mức Should; làm khi các luồng Must đã chạy | Chưa làm |
 | 10 | Hoàn thiện trang chủ bốn vai trò: đủ ô "việc cần làm" từ các UC đã có | Tất cả | Gom dữ liệu thật của các đợt trước | Chưa làm |
 
