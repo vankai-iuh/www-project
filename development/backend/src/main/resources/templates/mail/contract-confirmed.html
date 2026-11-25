@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="vi">
+<body style="font-family: Arial, sans-serif; line-height: 1.5;">
+<p>Xin chào <span th:text="${fullName}">Nguyễn Thị Lan</span>,</p>
+<p>Doanh nghiệp <strong th:text="${companyName}">Công ty An Phát</strong> đã xác nhận hợp đồng
+<span th:text="${contractNo}">HĐ-2026-0001</span>, hiệu lực từ <span th:text="${startDate}">01/12/2026</span>.</p>
+<p>Bạn có thể thiết lập khung thực đơn ngay.</p>
+<p><a th:href="${link}" th:text="${link}">xem hợp đồng</a></p>
+</body>
+</html>

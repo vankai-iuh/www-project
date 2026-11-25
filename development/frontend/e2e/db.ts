@@ -19,5 +19,11 @@ export function latestActivationToken(email: string) {
   return token;
 }
 
+/** Tên file đính kèm của email mới nhất có đính kèm gửi tới địa chỉ này (UC-18: PDF hợp đồng); rỗng khi chưa có. */
+export function latestAttachmentName(email: string) {
+  const safe = email.replace(/'/g, "''");
+  return query(`select attachment_name from notification_outbox where recipient_email = '${safe}' and attachment_file_key is not null order by id desc limit 1`);
+}
+
 /** Email đặt mật khẩu (UC-04) dùng cùng khuôn link `token=` nên đọc bằng cùng hàm. */
 export const latestSetPasswordToken = latestActivationToken;

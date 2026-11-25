@@ -5,6 +5,7 @@ import java.time.Clock;
 import java.time.Instant;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.core.io.FileSystemResource;
 import org.springframework.mail.MailException;
 import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.mail.javamail.MimeMessageHelper;
@@ -13,6 +14,7 @@ import org.springframework.stereotype.Component;
 import org.springframework.transaction.support.TransactionTemplate;
 import www.n14.config.MailProperties;
 import www.n14.entity.notification.NotificationOutbox;
+import www.n14.file.FileStorage;
 import www.n14.repository.notification.NotificationOutboxRepository;
 
 /**
@@ -34,6 +36,7 @@ public class OutboxSender {
     private final MailProperties mail;
     private final TransactionTemplate tx;
     private final Clock clock;
+    private final FileStorage files;
 
     @Scheduled(fixedDelayString = "${app.mail.send-delay:PT30S}", initialDelayString = "${app.mail.send-delay:PT30S}")
     public void sendPending() {
@@ -54,11 +57,17 @@ public class OutboxSender {
     private String send(NotificationOutbox email) {
         try {
             var message = mailSender.createMimeMessage();
-            var helper = new MimeMessageHelper(message, false, "UTF-8");
+            boolean attachment = email.getAttachmentFileKey() != null;
+            var helper = new MimeMessageHelper(message, attachment, "UTF-8");
             helper.setFrom(mail.from());
             helper.setTo(email.getRecipientEmail());
             helper.setSubject(email.getSubject());
             helper.setText(email.getBody(), true);
+            if (attachment) {
+                // File thiếu trên đĩa làm send ném MailException: ghi lỗi, thử lại như lỗi SMTP.
+                helper.addAttachment(email.getAttachmentName(),
+                        new FileSystemResource(files.resolve(email.getAttachmentFileKey())));
+            }
             mailSender.send(message);
             return null;
         } catch (MailException | MessagingException e) {

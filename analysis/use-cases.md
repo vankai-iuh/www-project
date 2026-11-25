@@ -63,15 +63,15 @@ Trong các UC giai đoạn 1, một số phần phụ cũng chuyển giai đoạ
 | UC-13 | Gửi lời mời hợp tác | Doanh nghiệp | supplier | S | Must | 1 | Đã chốt | Chưa làm | Bản tham khảo: backend và giao diện xong, có E2E, QA và Security đã duyệt (20/11/2026, đợt 4); hướng dẫn tự code chưa viết lại theo mã |
 | UC-14 | Phản hồi lời mời hợp tác | NCC | supplier | S | Must | 1 | Đã chốt | Chưa làm | Bản tham khảo: backend và giao diện xong, có E2E, QA và Security đã duyệt (20/11/2026, đợt 4); hướng dẫn tự code chưa viết lại theo mã |
 | UC-15 | NCC mời doanh nghiệp kết nối (kèm bảng giá, link đăng ký) | NCC, Doanh nghiệp | supplier | M | — | 2 | — | — | — |
-| UC-16 | Lập và gửi bảng giá | NCC | contract | L | Must | 1 | Đã chốt | Chưa làm | Chưa làm |
-| UC-17 | Xác nhận bảng giá | Doanh nghiệp | contract | M | Must | 1 | Đã chốt | Chưa làm | Chưa làm |
+| UC-16 | Lập và gửi bảng giá | NCC | contract | L | Must | 1 | Đã chốt | Chưa làm | Bản tham khảo: backend và giao diện xong, có E2E, QA và Security đã duyệt (25/11/2026); hướng dẫn tự code chưa viết lại theo mã |
+| UC-17 | Xác nhận bảng giá | Doanh nghiệp | contract | M | Must | 1 | Đã chốt | Chưa làm | Bản tham khảo: backend và giao diện xong, có E2E, QA và Security đã duyệt (25/11/2026); hướng dẫn tự code chưa viết lại theo mã |
 
 ## Nhóm 3 – Hợp đồng, thanh toán & báo cáo
 
 | Mã | Tên use case | Actor chính | Module | Độ lớn | Ưu tiên (dev) | Giai đoạn | Đặc tả | Thiết kế | Code |
 |---|---|---|---|---|---|---|---|---|---|
-| UC-18 | Tạo và gửi hợp đồng | NCC | contract | L | Must | 1 | Đã chốt | Chưa làm | Chưa làm |
-| UC-19 | Xác nhận hợp đồng | Doanh nghiệp | contract | S | Must | 1 | Đã chốt | Chưa làm | Chưa làm |
+| UC-18 | Tạo và gửi hợp đồng | NCC | contract | L | Must | 1 | Đã chốt | Chưa làm | Bản tham khảo: backend và giao diện xong, có E2E, QA và Security đã duyệt (25/11/2026); hướng dẫn tự code chưa viết lại theo mã |
+| UC-19 | Xác nhận hợp đồng | Doanh nghiệp | contract | S | Must | 1 | Đã chốt | Chưa làm | Bản tham khảo: backend và giao diện xong, có E2E, QA và Security đã duyệt (25/11/2026); hướng dẫn tự code chưa viết lại theo mã |
 | UC-20 | Lập và xác nhận phụ lục hợp đồng (địa chỉ giao, chu kỳ thanh toán, gia hạn, thông tin pháp lý) | NCC, Doanh nghiệp | contract | M | — | 2 | — | — | — |
 | UC-21 | Kết thúc hợp đồng (hết hạn / chấm dứt) | Hệ thống, NCC, Doanh nghiệp | contract | M | Should | 1 | Đã chốt | Chưa làm | Chưa làm |
 | UC-22 | Đối soát bảng kê và ghi nhận thanh toán | Hệ thống, NCC, Doanh nghiệp | payment | L | Must | 1 | Đã chốt | Chưa làm | Chưa làm |

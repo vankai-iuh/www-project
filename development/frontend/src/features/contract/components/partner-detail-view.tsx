@@ -7,6 +7,8 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ApiError } from "@/lib/api/client";
 import { formatDate } from "@/lib/format";
 import { useCreatePriceList, usePartnerDetail, type Side } from "../api/price-lists";
+import { ContractTable } from "./contract-table";
+import { CreateContract } from "./create-contract";
 import { PriceListTable } from "./price-list-table";
 
 const card = "space-y-3 rounded-2xl bg-card p-4 shadow-card md:p-5";
@@ -39,7 +41,7 @@ function CreateVersion({ partnershipId }: { partnershipId: number }) {
   );
 }
 
-/** Chi tiết đối tác với thẻ "Bảng giá" và "Hợp đồng" (mục 3.2). Thẻ "Hợp đồng" làm ở lượt 5b. */
+/** Chi tiết đối tác với thẻ "Bảng giá" và "Hợp đồng" (mục 3.2). */
 export function PartnerDetailView({ side, partnershipId }: { side: Side; partnershipId: number }) {
   const { data, isPending, error, refetch } = usePartnerDetail(side, partnershipId);
   const [params, setParams] = useSearchParams();
@@ -69,7 +71,12 @@ export function PartnerDetailView({ side, partnershipId }: { side: Side; partner
             ? <p className="text-[0.9375rem]">Chưa có phiên bản bảng giá nào.</p>
             : <PriceListTable rows={data.priceLists} side={side} />}
         </TabsContent>
-        <TabsContent value="contracts"><p className="text-[0.9375rem] text-muted-foreground">Làm ở lượt 5b</p></TabsContent>
+        <TabsContent value="contracts" className="space-y-4">
+          {supplier && <CreateContract partnershipId={partnershipId} contracts={data.contracts} />}
+          {data.contracts.length === 0
+            ? <p className="text-[0.9375rem]">Chưa có hợp đồng nào.</p>
+            : <ContractTable rows={data.contracts} side={side} />}
+        </TabsContent>
       </Tabs>
     </div>
   );

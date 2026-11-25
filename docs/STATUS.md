@@ -1,8 +1,8 @@
 # STATUS — Trạng thái dự án
 
 > File này là "trí nhớ chung" của team. Giữ **ngắn** (≤ 80 dòng): chỉ trạng thái hiện tại.
-> Lịch sử chi tiết nằm trong `docs/handoff/` (mới nhất: `2026-11-20-mai-van-khai-dot-4-va-dia-chi.md`), quyết định nằm trong `docs/decisions/`.
-> Cập nhật lần cuối: 2026-11-25, bởi: Mai Văn Khai và Claude (nghiệm thu lượt 5a)
+> Lịch sử chi tiết nằm trong `docs/handoff/` (mới nhất: `2026-11-25-mai-van-khai-dot-5-bang-gia-hop-dong.md`), quyết định nằm trong `docs/decisions/`.
+> Cập nhật lần cuối: 2026-11-25, bởi: Mai Văn Khai và Claude (đợt 5 xong)
 
 ## Giai đoạn hiện tại
 
@@ -31,8 +31,7 @@
 | Báo cáo: Danh mục chữ viết tắt, Chương 1, 3.1, 3.2.1, 3.3.1 (sơ đồ), 3.3.2, 3.4 (26 sơ đồ Activity theo tác nhân) | Mai Văn Khai | `main` (PR #10, #12 đã merge) | Sinh bằng `build_uc_section.py`, `insert_uc_diagram.py`, `insert_activity_diagrams.py`. **Chờ nhóm review bản Word** |
 | Review quyết định điểm mù Q-76 đến Q-82, NFR-14 | Cả nhóm | `main` (PR #6) | Đã đưa vào `scenario.md`, `nfr.md`, `uc-specs.md` và báo cáo (15/11). **Chờ nhóm review** |
 | Duyệt sơ đồ Activity (26), Class và ERD | Mai Văn Khai | Activity: `main` (PR #12); Class, ERD: `khai/class-diagram-review` (PR #13, chờ duyệt) | Activity đã sửa thứ tự kiểm tra, guard true/false. Class: kế thừa tài khoản và tổ chức, tên quan hệ tiếng Anh, Association Class `DefaultDish`, bảng `portion_item`, Q-83, Q-84; giải thích ở `design/class/giai-thich-class-diagram.md`. **Mai Văn Khai review và duyệt ngày 19/11** |
-| Đợt 5 (UC-16, UC-17, UC-18, UC-19), `/orchestrate` | Mai Văn Khai và Claude với agent | `khai/bang-gia-hop-dong` | Lượt 5a (bảng giá) đã có mã: backend 187/187, Vitest 97/97, tsc, lint, build đạt; E2E `price-list.spec.ts` đạt; bài responsive đợt 5 còn lỗi (backlog). Chưa chạy QA, Security 5a, chưa chạy lại toàn bộ Playwright. Lượt 5b (hợp đồng UC-18, UC-19) chưa làm. Phần B mẫu hợp đồng chờ nhóm duyệt |
-| Bản tham khảo `development/`: giai đoạn 0, đợt 1 đến 4 (12/26 UC: UC-01, 02, 03, 04, 06, 11, 12, 13, 14, 25, 28), refactor địa chỉ V11 | Mai Văn Khai và Claude với agent | `khai/dot-4-hop-tac-nhan-vien` (nối tiếp `refactor-dia-chi-hanh-chinh-2026-11-20` và `khai/UC-25-ngan-hang-mon`; đã commit, chưa push) | Backend 158/158, Vitest 90/90, Playwright 92 đạt (2 bỏ qua có chủ đích). Tiếp theo đợt 5 |
+| Bản tham khảo `development/`: giai đoạn 0, đợt 1 đến 5 (16/26 UC: UC-01, 02, 03, 04, 06, 11, 12, 13, 14, 16, 17, 18, 19, 25, 28), refactor địa chỉ V11 | Mai Văn Khai và Claude với agent | `khai/bang-gia-hop-dong` (đợt 5, đã push; chờ pull request) | Backend 197/197, Vitest 105/105, Playwright đạt. Tiếp theo đợt 6 |
 
 ## Tiếp theo
 
@@ -46,12 +45,13 @@
 - [ ] Duyệt quy tắc vẽ theo Visual Paradigm (agent viết 15/11): `design/class/drawing-rules.md`, `design/database/drawing-rules.md`, `design/sequence/drawing-rules.md`, bổ sung ở `design/activity/drawing-rules.md`; trả lời mục 8 "Câu hỏi còn mở" của từng file trước khi vẽ. Gọi lại agent cho loại sơ đồ khác: "dùng agent vp-rules-researcher cho <loại>"
 - [ ] Quyết ADR-002 cho Class, ERD, Sequence (thành viên vẽ hay Claude vẽ bằng script); vẽ Sequence theo `design/sequence/drawing-rules.md`; đưa sơ đồ đã duyệt vào báo cáo mục 3.4 đến 3.6
 - [ ] Mai Văn Khai review và duyệt PR #13 (Class, ERD): đọc `design/class/giai-thich-class-diagram.md`, 5 ảnh `design/class/class-*.png`; sau đó đưa Class vào báo cáo 3.5, ERD vào 3.6
-- [ ] Kế hoạch đã xác nhận 20/11: mở phiên mới, `/orchestrate đợt 5` trên nhánh `khai/dot-5-bang-gia-hop-dong`: một file thiết kế `design/ui/dot-5-bang-gia-hop-dong.md`, hai lượt (5a bảng giá mẫu, trang đối tác, phiên bản bảng giá UC-16, UC-17; 5b hợp đồng UC-18, UC-19 có PDF, email kèm file). Đã chốt: phần phụ thuộc đợt 6 (BR-16.13, BR-17.3, BR-17.5) để hàm rỗng `shortcut:`; gói trong phiên bản là bản chép (Q-84) sửa bằng `PackageEditor`; Claude soạn Phần B mẫu hợp đồng để nhóm duyệt; outbox lưu file đính kèm; chỉ gửi email. Tác vụ 00:00 (BR-17.4, BR-19.3) dời lại, thay bằng nút xác nhận thủ công chuyển `CONFIRMED` sang `ACTIVE` (vai trò và điều kiện bấm chốt trong thiết kế đợt 5)
+- [ ] Nhóm chốt: doanh nghiệp có được xem nội dung hợp đồng đã thu hồi về nháp khi nhà cung cấp đang sửa không (hiện xem được; `docs/backlog-loi-nho.md` đợt 5). Mở pull request cho nhánh `khai/bang-gia-hop-dong` (PR #16 đã merge phần trước) rồi `/orchestrate đợt 6`. Hướng dẫn tự code còn nợ thêm UC-16, UC-17, UC-18, UC-19
 - [ ] Nhóm đọc `docs/development-plan.md`, ADR-008, `docs/dev-guides/` (hướng dẫn tự code từng UC) và phân công UC; bản tham khảo đã có giai đoạn 0 và đợt 1 đến 4
 - [ ] Bổ sung vào `uc-specs.md` BR-32.4 vế "tính trên lượt chưa hủy" (Q-83)
 
 ## Đã xong
 
+- [x] `/orchestrate` đợt 5 (25/11/2026, `design/ui/dot-5-bang-gia-hop-dong.md`, V13, V14, nhánh `khai/bang-gia-hop-dong`): UC-16, UC-17 (lượt 5a), UC-18, UC-19 (lượt 5b, PDF, email kèm file); QA APPROVED, Security PASS cả hai lượt; sửa QA M1 (responsive trang chi tiết) và lỗi số hợp đồng trùng giữa nhà cung cấp (V14); Phần B mẫu hợp đồng Mai Văn Khai duyệt 25/11; backend 197/197, Vitest 105/105, Playwright đạt
 - [x] `/orchestrate` đợt 4 (20/11/2026, `design/ui/dot-4-hop-tac-nhan-vien.md`, V12, nhánh `khai/dot-4-hop-tac-nhan-vien`): UC-12, UC-13, UC-14, UC-04; QA APPROVED, Security PASS, một vòng sửa nhỏ; backend 158/158, Vitest 90/90, Playwright 92 đạt. Còn nợ hướng dẫn tự code từ UC-28 trở đi (UC-28, UC-04, UC-12, UC-13, UC-14)
 - [x] Thiết kế lại ERD địa chỉ hành chính (20/11/2026, V11, `design/database/thiet-ke-lai-dia-chi.md`): bảng `province`, `address`; QA APPROVED; backend 125/125, Vitest 78/78, Playwright 68 đạt. Còn nợ: sinh lại ảnh Class Diagram bằng Visual Paradigm (`gen_vp_class.py`)
 - [x] `/orchestrate` đợt 2 (UC-02, UC-06, UC-11) và đợt 3 (UC-25 V9, UC-28 V10), 20/11/2026: QA APPROVED, Security PASS; hướng dẫn tự code UC-02, 06, 11, 25
