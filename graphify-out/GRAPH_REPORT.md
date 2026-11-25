@@ -1,17 +1,17 @@
 # Graph Report - project  (2026-11-25)
 
 ## Corpus Check
-- 702 files · ~1,031,133 words
+- 703 files · ~1,031,778 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 19 file(s) not represented in the graph (top: (none) 9, .vpp 2, .xml 2)
 
 ## Summary
-- 5934 nodes · 18534 edges · 252 communities (215 shown, 37 thin omitted)
-- Extraction: 93% EXTRACTED · 7% INFERRED · 0% AMBIGUOUS · INFERRED: 1268 edges (avg confidence: 0.87)
+- 5941 nodes · 18552 edges · 247 communities (209 shown, 38 thin omitted)
+- Extraction: 93% EXTRACTED · 7% INFERRED · 0% AMBIGUOUS · INFERRED: 1280 edges (avg confidence: 0.87)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `077b119e`
+- Built from commit: `e4b333b7`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -32,7 +32,7 @@
 - Lỗi vẽ Use Case
 - Câu hỏi nghiệp vụ Q-xx
 - Kết luận và tác nhân
-- AD-22 Luồng thay thế không vẽ
+- Quy tắc vẽ Activity Diagram
 - NFR và bộ hẹn giờ
 - Kịch bản research gốc
 - Vòng đời hợp đồng
@@ -72,7 +72,7 @@
 - spring
 - supplier
 - 0.1 Khung project và môi trường chạy cục bộ
-- SupplierVerificationService.java
+- RegistrationService.java
 - weekly-menu-grid.tsx
 - 5. Các bước thực hiện
 - 5. Các bước thực hiện
@@ -82,7 +82,7 @@
 - 0.7 Tác vụ theo lịch
 - 9 Hoàn thiện và demo
 - UC-01 Đăng ký tài khoản doanh nghiệp
-- Thiết kế giao diện đợt 4: Tìm nhà cung cấp, mời hợp tác, phản hồi lời mời, nhân viên
+- price-lists.ts
 - UC-13 Gửi lời mời hợp tác
 - UC-14 Phản hồi lời mời hợp tác
 - UC-21 Kết thúc hợp đồng (hết hạn và chấm dứt)
@@ -97,32 +97,32 @@
 - MenuSetupService.java
 - schema.sql
 - UC-26 Thiết lập ca ăn
-- PriceListVersion
+- Contract
 - UC-38 Xác nhận nhận hàng
 - UC-41 Quản lý tài khoản cá nhân và thông báo
 - UC-42 Khóa và mở khóa doanh nghiệp
-- Quy tắc vẽ Activity Diagram
+- Danh sách cấm AD-24 đến AD-28
 - UC-12 Tìm kiếm và xem hồ sơ nhà cung cấp
 - UC-37 Giao hàng
 - company
-- package-editor.tsx
+- Field
 - 5. Các bước thực hiện
 - Kế hoạch phát triển giai đoạn 1
 - meal_registration
 - 0.2 Cơ sở dữ liệu, migration và dữ liệu danh mục
 - components.json
-- 0.9 Khung frontend
+- token.test.ts
 - V1__init_schema.sql
 - Button
 - compilerOptions
 - 5. Các bước thực hiện
-- dev-guides/README.md
+- ProblemDetail
 - package-schema.ts
 - MealPackage
-- io.swagger.v3.oas.annotations.Operation
-- toError
+- .get
+- supplier-profile-form.tsx
 - UC-22
-- RegistrationService.java
+- NotificationOutbox
 - dish
 - SupplierVerificationTests
 - session.ts
@@ -144,15 +144,15 @@
 - 5. Các quan hệ và lý do
 - user_account
 - dish_category
-- dishes.ts
+- packages.ts
 - serving-menu-form.tsx
 - dropdown-menu.tsx
 - supplier-profile-form.tsx
 - schema.d.ts
 - gen_trace_from_specs.py
 - company
-- Partnership
-- AuthService.java
+- .companyAccount
+- JwtService.java
 - dish
 - gen_erd.py
 - PackageStructureValidatorTests.java
@@ -160,7 +160,7 @@
 - Hệ thống giao diện
 - re
 - default_dish
-- react-router
+- vitest
 - BackendApplication.java
 - Sitemap và ma trận phân quyền màn hình
 - Handoff 2026-11-17, Mai Văn Khai: báo cáo Chương 1, rút gọn 3.1, danh sách use case sang 3.2.1
@@ -184,7 +184,7 @@
 - address
 - SKILL.md
 - CurrentUserConverter
-- ContractService.java
+- Ward
 - Thiết kế giao diện đợt 6: Ca ăn, thực đơn phục vụ và thực đơn tuần
 - vietnam-sap-nhap-phuong-xa_42383002.md
 - Thiết kế giao diện: UC-25 Quản lý ngân hàng món và nhóm món
@@ -196,20 +196,20 @@
 - MaxUtf8Bytes.java
 - meal_order
 - Quy ước tài liệu, sơ đồ và báo cáo
-- ContractResult
+- Trạng thái ACTIVE
 - ADR-008: Phát triển bản tham khảo bằng agent qua `/orchestrate`
 - portion_dish_group
-- CompanyUserAccount
-- homePath
-- Quy tắc viết tài liệu và đặc tả Use Case (writing-rules.md)
+- EmployeeService
+- Thiết kế giao diện: UC-03 Đăng nhập
+- 5. Các bước thực hiện
 - ux_dish_supplier_code
 - Thiết kế lại ERD địa chỉ hành chính (DS-02)
 - SupplierSearchService
-- Backlog lỗi nhỏ và rủi ro hoãn lại
-- .register
+- session.ts
+- registration-card.tsx
 - 8. Giai đoạn 6: Đặt món, chốt đơn, giao nhận
 - V3__login_lockout.sql
-- ContractStatus
+- AuthController
 - scripts
 - lombok.RequiredArgsConstructor
 - org.springframework.test.web.servlet.ResultActions
@@ -219,11 +219,10 @@
 - 5. Các bước thực hiện
 - PriceListDiffTests.java
 - dev-guides/README.md
-- .companyAccount
+- RegistrationTests
 - Thiết kế giao diện đợt 5: Bảng giá và hợp đồng
-- 5. Các bước thực hiện
+- Thiết kế giao diện: UC-06 Xác minh tài khoản nhà cung cấp
 - TemplatePriceService
-- PackageStructureValidatorTests
 - list
 - .detail
 - Chương 5 Kết luận (conclusion.md)
@@ -232,31 +231,26 @@
 - Dish
 - RecordStatus
 - MealPackageRepository
-- DishService
+- RecordStatus
 - 0.4 Xác thực và phân quyền
 - menu_cell_history
-- BusinessException
+- SpaController.java
 - 5. Các bước thực hiện
-- UC-02 Đăng ký tài khoản nhà cung cấp
-- StructurePortion
-- DishCategory
+- SearchRow
+- Bước 9. Khung frontend (hướng dẫn 0.9)
+- ui/README.md
 - InvitationTests
 - SupplierSearchService
 - Handoff 2026-11-20, Mai Văn Khai: refactor ERD địa chỉ (V11) và đợt 4 (UC-12, UC-13, UC-14, UC-04)
 - SecurityConfig.java
 - 4. UC-16 phiên bản bảng giá, UC-17 xác nhận
 - V12__invitation_and_employees.sql
-- 3. Giai đoạn 1: Tài khoản và tổ chức
-- 10. Giai đoạn 8: Các UC mức Should
+- Thiết kế giao diện: trang tổng quan quản trị nền tảng
+- Thiết kế giao diện: khung điều hướng bốn vai trò (đợt 0)
 - V13__price_list_and_contract.sql
-- 7. Giai đoạn 5: Khung thực đơn và thực đơn tuần
-- ui/README.md
-- .me
-- 1. Nguyên tắc chung
+- 2. Màu
+- Thiết kế giao diện: UC-02 Đăng ký tài khoản nhà cung cấp
 - Handoff 2026-11-25, Mai Văn Khai: đợt 5 bảng giá và hợp đồng xong
-- security-reviewer.md
-- .provinces
-- 4. Giai đoạn 2: Nhà cung cấp và kết nối
 - 6. Giai đoạn 4: Bảng giá và hợp đồng
 
 ## God Nodes (most connected - your core abstractions)
@@ -266,7 +260,7 @@
 4. `ContractService` - 69 edges
 5. `react-router` - 69 edges
 6. `toError()` - 67 edges
-7. `PriceListService` - 62 edges
+7. `PriceListService` - 64 edges
 8. `react` - 62 edges
 9. `Contract` - 60 edges
 10. `ApiError` - 59 edges
@@ -286,7 +280,7 @@
 ## Import Cycles
 - None detected.
 
-## Communities (252 total, 37 thin omitted)
+## Communities (247 total, 38 thin omitted)
 
 ### Community 0 - "gen_uc_overview.py"
 Cohesion: 0.17
@@ -301,8 +295,8 @@ Cohesion: 0.67
 Nodes (3): typescript, overrides, openapi-typescript
 
 ### Community 3 - "Đặc tả 26 UC"
-Cohesion: 0.13
-Nodes (54): Đặc tả Use Case giai đoạn 1 (uc-specs.md), Danh sách 26 UC xương sống giai đoạn 1, Bảng kê (UNPAID, PARTIALLY_PAID, PAID, cờ OVERDUE), Vòng đời hợp đồng (DRAFT, SENT, REJECTED, CANCELLED, CONFIRMED, ACTIVE, TERMINATING, EXPIRED, TERMINATED), Hợp đồng Phần A (dữ liệu cấu trúc) và Phần B (điều khoản văn bản), Phiếu giao nhận, Ngân hàng món và danh mục nhóm món, Trạng thái doanh nghiệp ACTIVE / DISABLED (+46 more)
+Cohesion: 0.09
+Nodes (60): Khung đặc tả một UC (_template.md), Bảng thông tin UC (Mã, Module, Actor, Phụ trách, Trạng thái, Liên quan), Bảng đặc tả use case hai cột (Basic, Alternative, Exception flows), Phần Bổ sung chỉ trong file làm việc (FR, Dữ liệu, Câu hỏi còn mở), Đặc tả Use Case giai đoạn 1 (uc-specs.md), Giả định đã duyệt G-01 đến G-28, Danh sách 26 UC xương sống giai đoạn 1, Bảng kê (UNPAID, PARTIALLY_PAID, PAID, cờ OVERDUE) (+52 more)
 
 ### Community 4 - "Skill và agent Claude"
 Cohesion: 0.05
@@ -352,9 +346,9 @@ Nodes (8): R-25 Nhóm có lựa chọn và cấu trúc dòng đơn, R-44 Hợp �
 Cohesion: 0.17
 Nodes (19): Khách (GUEST), Quản trị nền tảng (PLATFORM_ADMIN), Doanh nghiệp (Company), NFR-14 Khóa lạc quan chuyển trạng thái, 3.3.1 Sơ đồ Use Case tổng quát, Người dùng (actor trừu tượng), Các lỗi đã tránh khi vẽ sơ đồ Use Case, Sơ đồ Use Case mô tả bằng chữ (+11 more)
 
-### Community 16 - "AD-22 Luồng thay thế không vẽ"
-Cohesion: 0.07
-Nodes (58): Làn ADMIN DOANH NGHIỆP, Làn BỘ HẸN GIỜ, Làn NGƯỜI DÙNG, Làn NHÀ CUNG CẤP, Làn NHÂN VIÊN DOANH NGHIỆP, Làn QUẢN TRỊ NỀN TẢNG, Thông báo chấm dứt hợp đồng (đơn phương / thỏa thuận), Sơ đồ mẫu chuẩn UC-13 (+50 more)
+### Community 16 - "Quy tắc vẽ Activity Diagram"
+Cohesion: 0.15
+Nodes (36): Làn ADMIN DOANH NGHIỆP, Làn BỘ HẸN GIỜ, Làn NGƯỜI DÙNG, Làn NHÀ CUNG CẤP, Làn NHÂN VIÊN DOANH NGHIỆP, Làn QUẢN TRỊ NỀN TẢNG, Quy tắc vẽ Activity Diagram, AD-19 Mỗi bước luồng chính là một action (+28 more)
 
 ### Community 17 - "NFR và bộ hẹn giờ"
 Cohesion: 0.16
@@ -377,8 +371,8 @@ Cohesion: 0.15
 Nodes (11): S-02 Chuyển giá mẫu từ UC-28 sang UC-16, Gói suất (cơ cấu suất + đơn giá), mã gói cố định, Kịch bản vận hành hệ thống, bản văn xuôi, Tham gia nền tảng: chị Lan và anh Tâm đăng ký, Thực đơn tuần, đặt món, chốt đơn, giao nhận, bảng kê, Hướng mở rộng giai đoạn 2, Báo giá, thương lượng phiên bản 2 và hợp đồng HĐ-2026-0015, Nhiều bếp của một NCC, hợp đồng chọn bếp phục vụ (+3 more)
 
 ### Community 22 - "org.springframework.transaction.annotation.Transactional"
-Cohesion: 0.06
-Nodes (19): ContractDetail, Delivery, Kitchen, MealTypeOption, PartyA, PartyB, Scope, ContractEligibility (+11 more)
+Cohesion: 0.05
+Nodes (19): CompanyContractController, SupplierContractController, ContractDetail, Delivery, Kitchen, MealTypeOption, PartyA, PartyB (+11 more)
 
 ### Community 23 - "3.1. Khảo sát nghiệp vụ"
 Cohesion: 0.04
@@ -453,8 +447,8 @@ Cohesion: 0.08
 Nodes (16): attrs(), build(), conn_box(), import_shift(), label_rect(), layout(), main(), model_base() (+8 more)
 
 ### Community 46 - "list"
-Cohesion: 0.09
-Nodes (6): DepartmentRepository, RefreshTokenRepository, UserAccountRepository, ContractRepository, PriceListPackageRepository, NotificationOutboxRepository
+Cohesion: 0.06
+Nodes (14): ReceivedInvitation, Invitation, InvitationStatus, ACCEPTED, CANCELLED, DECLINED, SENT, VIEWED (+6 more)
 
 ### Community 47 - "insert_uc_diagram.py"
 Cohesion: 0.17
@@ -465,8 +459,8 @@ Cohesion: 0.11
 Nodes (18): 1. Mục tiêu, 2. Tổng quan, 3. Các vấn đề cần giải quyết, 4. Cách tiếp cận, 5. Các bước thực hiện, 6. Kiểm thử, 7. Tài liệu liên quan, Bước 10. Frontend: lưới tuần (+10 more)
 
 ### Community 49 - "DishService.java"
-Cohesion: 0.05
-Nodes (25): 4. Ảnh hưởng tới API và mã, SupplierProfileController, AdminDashboardResponse, LockEvent, MessageResponse, PendingVerificationResponse, ResubmitVerificationRequest, FoodSafetyCertRequest (+17 more)
+Cohesion: 0.06
+Nodes (16): ContractFiles, SupplierProfileController, MessageResponse, PendingVerificationResponse, ResubmitVerificationRequest, FoodSafetyCertRequest, MenuPhoto, BusinessException (+8 more)
 
 ### Community 50 - "5. Các bước thực hiện"
 Cohesion: 0.11
@@ -478,7 +472,7 @@ Nodes (16): 1. Mục tiêu, 2. Tổng quan, 3. Các vấn đề cần giải quy
 
 ### Community 52 - "5. Các bước thực hiện"
 Cohesion: 0.12
-Nodes (16): 1. Mục tiêu, 2. Tổng quan, 3. Các vấn đề cần giải quyết, 4. Cách tiếp cận, 5. Các bước thực hiện, 6. Kiểm thử, 7. Tài liệu liên quan, Bước 1. Dữ liệu (+8 more)
+Nodes (15): 1. Mục tiêu, 2. Tổng quan, 3. Các vấn đề cần giải quyết, 4. Cách tiếp cận, 5. Các bước thực hiện, 7. Tài liệu liên quan, Bước 1. Dữ liệu, Bước 2. Hàm so sánh (+7 more)
 
 ### Community 53 - "spring"
 Cohesion: 0.06
@@ -492,17 +486,17 @@ Nodes (16): ix_meal_package_price_list_package_id, ix_meal_package_supplier_id, 
 Cohesion: 0.12
 Nodes (15): 0.1 Khung project và môi trường chạy cục bộ, 1. Mục tiêu, 2. Tổng quan, 3. Các vấn đề cần giải quyết, 4. Cách tiếp cận, 5. Các bước thực hiện, 6. Kiểm thử và điều kiện hoàn thành, 7. Tài liệu liên quan (+7 more)
 
-### Community 56 - "SupplierVerificationService.java"
+### Community 56 - "RegistrationService.java"
 Cohesion: 0.05
-Nodes (33): 4.1. Tài khoản và tổ chức, 5.1. Kế thừa, 5.2. Tài khoản và tổ chức, SupplierVerificationDetailResponse, Contact, FoodSafetyCert, KitchenInfo, Submission (+25 more)
+Nodes (33): SupplierVerificationDetailResponse, Contact, FoodSafetyCert, KitchenInfo, Submission, SupplierProfileResponse, FoodSafetyCert, KitchenInfo (+25 more)
 
 ### Community 57 - "weekly-menu-grid.tsx"
 Cohesion: 0.10
-Nodes (42): 5. Đã làm và kiểm thử (19/11/2026), WeeklyMenuPage(), WeeklyMenusPage(), CellView, DayGroup, DayMenu, DayShift, DishOption (+34 more)
+Nodes (38): 5. Đã làm và kiểm thử (19/11/2026), CellView, DayGroup, DayMenu, DayShift, DishOption, KEY, MissingCell (+30 more)
 
 ### Community 58 - "5. Các bước thực hiện"
-Cohesion: 0.12
-Nodes (15): 1. Mục tiêu, 2. Tổng quan, 3. Các vấn đề cần giải quyết, 4. Cách tiếp cận, 5. Các bước thực hiện, 6. Kiểm thử, 7. Tài liệu liên quan, Bước 1. Dữ liệu (+7 more)
+Cohesion: 0.07
+Nodes (29): PriceLookup, 6. Kiểm thử, 1. Mục tiêu, 2. Tổng quan, 3. Các vấn đề cần giải quyết, 4. Cách tiếp cận, 5. Các bước thực hiện, 6. Kiểm thử (+21 more)
 
 ### Community 59 - "5. Các bước thực hiện"
 Cohesion: 0.12
@@ -532,9 +526,9 @@ Nodes (15): 1. Mục tiêu, 2. Tổng quan, 3. Các vấn đề cần giải quy
 Cohesion: 0.12
 Nodes (15): 1. Mục tiêu, 2. Tổng quan, 3. Các vấn đề cần giải quyết, 4. Cách tiếp cận, 5. Các bước thực hiện, 6. Kiểm thử, 7. Tài liệu liên quan, Bước 1. Dữ liệu (+7 more)
 
-### Community 66 - "Thiết kế giao diện đợt 4: Tìm nhà cung cấp, mời hợp tác, phản hồi lời mời, nhân viên"
-Cohesion: 0.10
-Nodes (19): 1. Các trang, 2.1. Luồng thao tác, 2.2. Trạng thái, 2. UC-12 Tìm kiếm và xem hồ sơ nhà cung cấp, 3.1. Luồng thao tác, 3.2. Biểu mẫu, 3. UC-13 Gửi lời mời hợp tác, 4.1. Luồng thao tác (+11 more)
+### Community 66 - "price-lists.ts"
+Cohesion: 0.08
+Nodes (60): ActionResult, base(), invalidateAll(), KEYS, PartnerDetail, PartnerRow, PriceListDetail, PriceListPackage (+52 more)
 
 ### Community 67 - "UC-13 Gửi lời mời hợp tác"
 Cohesion: 0.13
@@ -545,8 +539,8 @@ Cohesion: 0.13
 Nodes (14): 1. Mục tiêu, 2. Tổng quan, 3. Các vấn đề cần giải quyết, 4. Cách tiếp cận, 5. Các bước thực hiện, 6. Kiểm thử, 7. Tài liệu liên quan, Bước 1. Dữ liệu (+6 more)
 
 ### Community 69 - "UC-21 Kết thúc hợp đồng (hết hạn và chấm dứt)"
-Cohesion: 0.14
-Nodes (13): 1. Mục tiêu, 2. Tổng quan, 4. Cách tiếp cận, 5. Các bước thực hiện, 6. Kiểm thử, 7. Tài liệu liên quan, Bước 1. Dữ liệu, Bước 2. API chấm dứt (+5 more)
+Cohesion: 0.13
+Nodes (14): 1. Mục tiêu, 2. Tổng quan, 3. Các vấn đề cần giải quyết, 4. Cách tiếp cận, 5. Các bước thực hiện, 6. Kiểm thử, 7. Tài liệu liên quan, Bước 1. Dữ liệu (+6 more)
 
 ### Community 70 - "Final Report Format"
 Cohesion: 0.10
@@ -557,20 +551,20 @@ Cohesion: 0.14
 Nodes (13): 0.5 Tách dữ liệu theo tenant, 1. Mục tiêu, 2. Tổng quan, 3. Các vấn đề cần giải quyết, 4. Cách tiếp cận, 5. Các bước thực hiện, 6. Kiểm thử và điều kiện hoàn thành, 7. Tài liệu liên quan (+5 more)
 
 ### Community 72 - "DishCategoryResponse"
-Cohesion: 0.16
-Nodes (6): DishCategoryController, DishCategoryRequest, DishCategoryResponse, DishCategoryRepository, DishCategoryService, Bước 3. Repository
+Cohesion: 0.09
+Nodes (17): DishCategoryController, DishCategoryRequest, DishCategoryResponse, DishCategory, DishCategoryRepository, DishCategoryService, 5. Các bước thực hiện, Bước 10. Schema biểu mẫu (+9 more)
 
 ### Community 73 - "search.ts"
-Cohesion: 0.11
-Nodes (24): useAuthImage(), PublicSupplier, SearchPage, SupplierCard, useSupplierSearch(), AuthImage(), Source, PublicAvatar() (+16 more)
+Cohesion: 0.15
+Nodes (15): PublicSupplier, SearchPage, SupplierCard, PublicAvatar(), SupplierCardItem(), ALL, EMPTY_FILTER, formatDeliveryWards() (+7 more)
 
 ### Community 74 - "IntegrationTest"
 Cohesion: 0.06
-Nodes (11): AddressMigrationTests, EmployeeLastAdminTests, BackendApplicationTests, DishCodeRaceTests, MealPackageCodeRaceTests, InvitationRaceTests, IntegrationTest, Support (+3 more)
+Nodes (12): AddressMigrationTests, EmployeeLastAdminTests, SupplierVerificationConcurrencyTests, BackendApplicationTests, MealPackageCodeRaceTests, SupplierResubmitTaxCodeRaceTests, IntegrationTest, Support (+4 more)
 
 ### Community 75 - "router.tsx"
-Cohesion: 0.04
-Nodes (121): todo(), CompanyContractsPage(), CompanyInvitationsPage(), CompanyPartnerDetailPage(), CompanyPartnersPage(), CompanyPriceListPage(), CompanySupplierProfilePage(), CompanySuppliersPage() (+113 more)
+Cohesion: 0.06
+Nodes (86): todo(), CompanyContractPage(), CompanyContractsPage(), CompanyDashboardPage(), CompanyInvitationsPage(), CompanyPartnerDetailPage(), CompanyPartnersPage(), CompanyPriceListPage() (+78 more)
 
 ### Community 76 - "UC-28 Thiết lập gói suất mẫu và cơ cấu suất"
 Cohesion: 0.14
@@ -581,8 +575,8 @@ Cohesion: 0.14
 Nodes (13): 1. Mục tiêu, 2. Tổng quan, 3. Các vấn đề cần giải quyết, 4. Cách tiếp cận, 5. Các bước thực hiện, 6. Kiểm thử, 7. Tài liệu liên quan, Bước 1. Dữ liệu (+5 more)
 
 ### Community 78 - "MenuSetupService.java"
-Cohesion: 0.07
-Nodes (20): MenuSetup, SetupMealType, SetupScope, PackageOptions, OptionShift, PackageOption, ServingMenuDetail, ServingMenuRequest (+12 more)
+Cohesion: 0.08
+Nodes (18): MenuSetup, SetupMealType, SetupScope, PackageOptions, OptionShift, PackageOption, ServingMenuRequest, DefaultInput (+10 more)
 
 ### Community 79 - "schema.sql"
 Cohesion: 0.14
@@ -592,9 +586,9 @@ Nodes (14): account_token, ix_account_token_user_account_id, ix_notification_out
 Cohesion: 0.15
 Nodes (12): 1. Mục tiêu, 2. Tổng quan, 3. Các vấn đề cần giải quyết, 4. Cách tiếp cận, 5. Các bước thực hiện, 6. Kiểm thử, 7. Tài liệu liên quan, Bước 1. Dữ liệu (+4 more)
 
-### Community 81 - "PriceListVersion"
-Cohesion: 0.06
-Nodes (25): 8. Cần xác nhận, 8. Cần xác nhận, PriceListStatus, ACTIVE, CANCELLED, CONFIRMED, DRAFT, PENDING (+17 more)
+### Community 81 - "Contract"
+Cohesion: 0.05
+Nodes (34): PartnerRow, ContractRef, PriceListRef, Contract, ContractStatus, ACTIVE, CANCELLED, CONFIRMED (+26 more)
 
 ### Community 82 - "UC-38 Xác nhận nhận hàng"
 Cohesion: 0.15
@@ -605,12 +599,8 @@ Cohesion: 0.14
 Nodes (13): 1. Mục tiêu, 2. Tổng quan, 3. Các vấn đề cần giải quyết, 4. Cách tiếp cận, 5. Các bước thực hiện, 6. Kiểm thử, 7. Tài liệu liên quan, Bước 1. API thông tin cá nhân (+5 more)
 
 ### Community 84 - "UC-42 Khóa và mở khóa doanh nghiệp"
-Cohesion: 0.14
-Nodes (12): 1. Mục tiêu, 2. Tổng quan, 3. Các vấn đề cần giải quyết, 4. Cách tiếp cận, 5. Các bước thực hiện, 6. Kiểm thử, 7. Tài liệu liên quan, Bước 1. API danh sách và chi tiết (+4 more)
-
-### Community 85 - "Quy tắc vẽ Activity Diagram"
-Cohesion: 0.20
-Nodes (16): Quy tắc vẽ Activity Diagram, AD-19 Mỗi bước luồng chính là một action, AD-20 Mỗi ngoại lệ Nếu là một decision node, AD-30 Bố cục làn tác nhân trái, HỆ THỐNG phải, AD-49 Guard trong ngoặc vuông, loại trừ và phủ hết, Bảng ký hiệu theo ảnh mẫu Thêm sách (AD-01 đến AD-06), Tự kiểm tra AK-01 đến AK-09, Danh sách cấm AD-24 đến AD-28 (+8 more)
+Cohesion: 0.17
+Nodes (11): 1. Mục tiêu, 2. Tổng quan, 3. Các vấn đề cần giải quyết, 4. Cách tiếp cận, 5. Các bước thực hiện, 6. Kiểm thử, 7. Tài liệu liên quan, Bước 1. API danh sách và chi tiết (+3 more)
 
 ### Community 86 - "UC-12 Tìm kiếm và xem hồ sơ nhà cung cấp"
 Cohesion: 0.15
@@ -624,17 +614,17 @@ Nodes (12): 1. Mục tiêu, 2. Tổng quan, 3. Các vấn đề cần giải quy
 Cohesion: 0.17
 Nodes (13): company, company_lock_log, department, employee, invitation, ix_company_address_id, ix_company_lock_log_company_id, ix_company_lock_log_user_account_id (+5 more)
 
-### Community 89 - "package-editor.tsx"
-Cohesion: 0.06
-Nodes (71): EditExisting(), NewPackage(), PackageEditPage(), Shell(), useDone(), Select(), SelectContent(), SelectItem() (+63 more)
+### Community 89 - "Field"
+Cohesion: 0.08
+Nodes (81): ProvinceWardFields(), Checkbox(), Field(), FieldError(), FieldLabel(), Input(), Select(), SelectContent() (+73 more)
 
 ### Community 90 - "5. Các bước thực hiện"
 Cohesion: 0.11
 Nodes (17): 1. Mục tiêu, 2. Tổng quan, 3. Các vấn đề cần giải quyết, 4. Cách tiếp cận, 5. Các bước thực hiện, 6. Kiểm thử, 7. Tài liệu liên quan, Bước 1. Dữ liệu (+9 more)
 
 ### Community 91 - "Kế hoạch phát triển giai đoạn 1"
-Cohesion: 0.22
-Nodes (8): 11. Giai đoạn 9: Hoàn thiện và demo, 12. Rủi ro và cách xử lý, 5. Giai đoạn 3: Ngân hàng món và gói suất (song song với giai đoạn 2), 9. Giai đoạn 7: Bảng kê và thanh toán, Kế hoạch phát triển giai đoạn 1, UC-22 Đối soát bảng kê và ghi nhận thanh toán, UC-25 Quản lý ngân hàng món và nhóm món, UC-28 Thiết lập gói suất mẫu và cơ cấu suất
+Cohesion: 0.06
+Nodes (30): 10. Giai đoạn 8: Các UC mức Should, 11. Giai đoạn 9: Hoàn thiện và demo, 12. Rủi ro và cách xử lý, 1.1. Thứ tự, 1.2. Quy trình làm một UC, 1. Nguyên tắc chung, 3. Giai đoạn 1: Tài khoản và tổ chức, 4. Giai đoạn 2: Nhà cung cấp và kết nối (+22 more)
 
 ### Community 92 - "meal_registration"
 Cohesion: 0.15
@@ -648,77 +638,77 @@ Nodes (15): 0.2 Cơ sở dữ liệu, migration và dữ liệu danh mục, 1. M
 Cohesion: 0.09
 Nodes (21): aliases, components, hooks, lib, ui, utils, iconLibrary, menuAccent (+13 more)
 
-### Community 95 - "0.9 Khung frontend"
-Cohesion: 0.11
-Nodes (24): authFetch(), AuthProvider(), fetchMe(), emitSessionExpired(), Listener, listeners, onSessionExpired(), HOME (+16 more)
+### Community 95 - "token.test.ts"
+Cohesion: 0.19
+Nodes (11): callRefresh(), getAccessToken(), refreshAccessToken(), setAccessToken(), ADR-0004, 5. Các bước thực hiện, Bước 1. Cài thư viện, Bước 2. Sinh kiểu từ OpenAPI (+3 more)
 
 ### Community 96 - "V1__init_schema.sql"
 Cohesion: 0.19
 Nodes (20): contract, contract_scope, contract_template, delivery_address, ix_contract_contract_template_id, ix_contract_kitchen_id, ix_contract_partnership_id, ix_contract_scope_contract_id (+12 more)
 
 ### Community 97 - "Button"
-Cohesion: 0.12
-Nodes (58): ConfirmDialog(), LeaveGuard(), ReasonDialog(), Badge(), badgeVariants, Button(), buttonVariants, Dialog() (+50 more)
+Cohesion: 0.13
+Nodes (53): ConfirmDialog(), LeaveGuard(), ReasonDialog(), Badge(), badgeVariants, Button(), buttonVariants, Dialog() (+45 more)
 
 ### Community 98 - "compilerOptions"
 Cohesion: 0.10
 Nodes (20): compilerOptions, allowArbitraryExtensions, allowImportingTsExtensions, erasableSyntaxOnly, jsx, lib, module, moduleDetection (+12 more)
 
-### Community 100 - "dev-guides/README.md"
-Cohesion: 0.25
-Nodes (7): 0.9 Khung frontend, 1. Mục tiêu, 2. Tổng quan, 3. Các vấn đề cần giải quyết, 4. Cách tiếp cận, 6. Kiểm thử và điều kiện hoàn thành, 7. Tài liệu liên quan
+### Community 100 - "ProblemDetail"
+Cohesion: 0.11
+Nodes (17): Báo cáo khi xong, Cách làm, Kiểm tra trước khi báo xong, Ràng buộc, Đọc trước khi làm, 9. Hợp đồng API, 9. Hợp đồng API, ProblemDetail (+9 more)
+
+### Community 101 - "package-schema.ts"
+Cohesion: 0.35
+Nodes (4): MealTypeRequest, MealTypeResponse, MealTypeRepository, MealTypeService
 
 ### Community 102 - "MealPackage"
-Cohesion: 0.16
-Nodes (7): PackageResponse, Group, Item, Portion, MealPackage, MealPackageService, Built
+Cohesion: 0.13
+Nodes (8): MealPackageController, PackageResponse, Group, Item, Portion, MealPackage, MealPackageService, Built
 
-### Community 103 - "io.swagger.v3.oas.annotations.Operation"
-Cohesion: 0.08
-Nodes (13): AuthController, EmployeeController, MealPackageController, MenuSetupController, WeeklyMenuController, EmployeeResult, EmployeeRow, TokenResponse (+5 more)
+### Community 103 - ".get"
+Cohesion: 0.05
+Nodes (20): EmployeeController, WeeklyMenuController, CompanyDashboard, DepartmentResponse, EmployeeRequest, EmployeeResult, EmployeeRow, EmployeeUpdateRequest (+12 more)
 
-### Community 104 - "toError"
-Cohesion: 0.09
-Nodes (43): SupplierDashboardPage(), SupplierInvitationDetailPage(), SupplierProfileLegalPage(), base, profileBody, wrap(), SupplierProfilePage(), useSupplierDashboard() (+35 more)
+### Community 104 - "supplier-profile-form.tsx"
+Cohesion: 0.05
+Nodes (70): MealTypeCreatePage(), SupplierDashboardPage(), SupplierProfileLegalPage(), base, profileBody, wrap(), SupplierProfilePage(), IMAGE_ERROR (+62 more)
 
 ### Community 105 - "UC-22"
-Cohesion: 0.15
-Nodes (18): Phiếu giao nhận, Lượt đặt món, Đơn hàng (REGULAR), Tác vụ chốt đơn (Bộ hẹn giờ), Lần thu (ghi nhận đã thu), Bảng kê thanh toán, Trạng thái CLOSED, Trạng thái COMPLETED (+10 more)
+Cohesion: 0.08
+Nodes (34): Thông báo chấm dứt hợp đồng (đơn phương / thỏa thuận), Phiếu giao nhận, Khóa doanh nghiệp, Lượt đặt món, Đơn hàng (REGULAR), Tác vụ chốt đơn (Bộ hẹn giờ), Lần thu (ghi nhận đã thu), Bảng kê thanh toán (+26 more)
 
-### Community 106 - "RegistrationService.java"
-Cohesion: 0.07
-Nodes (14): AdminBootstrap, OrganizationType, COMPANY, SUPPLIER, PendingRegistration, PlatformAdminAccount, RegistrationForm, RegistrationStatus (+6 more)
+### Community 106 - "NotificationOutbox"
+Cohesion: 0.10
+Nodes (5): AdminBootstrap, PlatformAdminAccount, NotificationOutbox, NotificationOutboxRepository, RegistrationCleanupJob
 
 ### Community 107 - "dish"
 Cohesion: 0.15
 Nodes (14): default_dish, dish, dish_category, dish_dish_category, dish_structure_item, ix_default_dish_dish_id, ix_default_dish_dish_structure_item_id, ix_default_dish_serving_menu_id (+6 more)
 
 ### Community 109 - "session.ts"
-Cohesion: 0.24
-Nodes (11): AppLayout(), Tab(), account, alsoActive(), NAVIGATION, NavItem, splitTabs(), RequireRole() (+3 more)
+Cohesion: 0.33
+Nodes (8): AppLayout(), Tab(), account, alsoActive(), NAVIGATION, NavItem, splitTabs(), primaryRole()
 
 ### Community 110 - "WeeklyMenuService"
-Cohesion: 0.08
-Nodes (22): WeeklyMenuDetail, CellView, DayGroup, DayMenu, DayPortion, DayShift, WeekDay, WeeklyMenuResults (+14 more)
+Cohesion: 0.05
+Nodes (29): WeeklyMenuDetail, CellView, DayGroup, DayMenu, DayPortion, DayShift, WeekDay, MissingCell (+21 more)
 
 ### Community 111 - "PriceListService"
 Cohesion: 0.10
 Nodes (4): 5. Nối với bảng giá (6b), PriceListService, Created, Dropped
 
 ### Community 112 - "Cài đặt và cấu hình thư viện theo thứ tự triển khai"
-Cohesion: 0.06
-Nodes (31): Form, Bước 6. Component dùng chung, 1.1. Backend: actuator và tách cấu hình, 1.2. Frontend: Tailwind CSS, alias `@`, proxy, shadcn/ui, 9.1. Cài thư viện, 9.2. Sinh kiểu API từ backend, 9.3. Provider và router, 9.4. Kiểm thử (+23 more)
+Cohesion: 0.09
+Nodes (22): 1.1. Backend: actuator và tách cấu hình, 1.2. Frontend: Tailwind CSS, alias `@`, proxy, shadcn/ui, Bước 0. Chuẩn bị máy, Bước 10. Giai đoạn 1: tài khoản và tổ chức (UC-03, UC-01, UC-02, UC-06, UC-04), Bước 11. Giai đoạn 2 và 3: nhà cung cấp, kết nối, món, gói suất (UC-11, UC-12, UC-13, UC-14, UC-25, UC-28), Bước 12. Giai đoạn 4: bảng giá và hợp đồng (UC-16, UC-17, UC-18, UC-19), Bước 13. Giai đoạn 5: khung thực đơn và thực đơn tuần (UC-26, UC-27, UC-29), Bước 14. Giai đoạn 6: đặt món, chốt đơn, giao nhận (UC-32, UC-34, UC-37, UC-38) (+14 more)
 
 ### Community 113 - "dev-guides/README.md"
 Cohesion: 0.29
 Nodes (6): Bước tiếp theo (cho người kế tiếp), File thay đổi, Handoff 2026-11-20, Mai Văn Khai: UC-25 ngân hàng món, chế độ theo đợt cho `/orchestrate`, Quyết định mới, Vấn đề còn mở, Đã làm
 
-### Community 114 - "GlobalExceptionHandler.java"
-Cohesion: 0.06
-Nodes (20): 1. Mục tiêu, 2. Tổng quan, 3. Các vấn đề cần giải quyết, 4. Cách tiếp cận, 5. Các bước thực hiện, 6. Kiểm thử, 7. Tài liệu liên quan, Bước 11. Giao diện (+12 more)
-
 ### Community 115 - "jakarta.persistence.Entity"
-Cohesion: 0.20
-Nodes (5): RefreshToken, PriceListPackage, DefaultDish, Portion, PortionDishGroup
+Cohesion: 0.16
+Nodes (9): RefreshToken, ContractScope, ContractTemplate, DeliveryAddress, PriceListPackage, DefaultDish, MealType, Portion (+1 more)
 
 ### Community 116 - "build"
 Cohesion: 0.23
@@ -736,9 +726,13 @@ Nodes (19): email, password, app, admin, jwt, mail, storage, password (+11 more)
 Cohesion: 0.14
 Nodes (16): ix_kitchen_supplier_id, ix_meal_package_price_list_package_id, ix_meal_package_supplier_id, ix_partnership_company_id, ix_partnership_supplier_id, ix_price_list_package_price_list_version_id, ix_price_list_version_partnership_id, ix_template_price_item_meal_package_id (+8 more)
 
+### Community 121 - "SecurityConfig"
+Cohesion: 0.13
+Nodes (3): Chế độ một phiên (mặc định từ 25/11/2026, ADR-008 cập nhật), SecurityConfig, 4. Cách tiếp cận
+
 ### Community 122 - ".status"
-Cohesion: 0.15
-Nodes (3): MenuFixture, MenuSetupTests, WeeklyMenuTests
+Cohesion: 0.14
+Nodes (4): MenuFixture, MenuSetupTests, WeeklyMenuTests, File thay đổi
 
 ### Community 123 - "meal_registration"
 Cohesion: 0.14
@@ -750,7 +744,7 @@ Nodes (23): app, jwt, mail, storage, password, url, username, clean-disabled (+1
 
 ### Community 125 - "5. Các quan hệ và lý do"
 Cohesion: 0.07
-Nodes (31): 1. Phạm vi và góc nhìn, 2. Cách xác định lớp, 3.1. Chọn loại quan hệ, 3.2. Xác định multiplicity, 3.3. Đặt tên quan hệ, 3. Cách xác định quan hệ, 4.2. Nhà cung cấp và kết nối, 4.3. Món ăn và gói suất (+23 more)
+Nodes (29): 1. Phạm vi và góc nhìn, 2. Cách xác định lớp, 3.1. Chọn loại quan hệ, 3.2. Xác định multiplicity, 3.3. Đặt tên quan hệ, 3. Cách xác định quan hệ, 4.2. Nhà cung cấp và kết nối, 4.3. Món ăn và gói suất (+21 more)
 
 ### Community 126 - "user_account"
 Cohesion: 0.15
@@ -760,9 +754,9 @@ Nodes (13): company_lock_log, ix_company_lock_log_company_id, ix_company_lock_lo
 Cohesion: 0.17
 Nodes (13): dish_category, dish_dish_category, dish_structure_item, ix_dish_category_supplier_id, ix_dish_dish_category_dish_category_id, ix_dish_structure_item_dish_category_id, ix_portion_dish_group_dish_category_id, ix_portion_dish_group_portion_id (+5 more)
 
-### Community 128 - "dishes.ts"
-Cohesion: 0.07
-Nodes (43): IMAGE_ERROR, ImageUploadButton(), validImage(), CATEGORIES, Dish, DishCategory, DISHES, DishFilter (+35 more)
+### Community 128 - "packages.ts"
+Cohesion: 0.10
+Nodes (31): EditExisting(), NewPackage(), PackageEditPage(), Shell(), useDone(), Base, Group, GroupRole (+23 more)
 
 ### Community 129 - "serving-menu-form.tsx"
 Cohesion: 0.09
@@ -774,7 +768,7 @@ Nodes (6): DropdownMenu(), DropdownMenuContent(), DropdownMenuItem(), DropdownMe
 
 ### Community 131 - "supplier-profile-form.tsx"
 Cohesion: 0.04
-Nodes (107): FilePicker(), size(), ProvinceWardFields(), TextInput(), Checkbox(), Field(), FieldError(), FieldGroup() (+99 more)
+Nodes (91): dependencies, class-variance-authority@^0.7.1, cn@^0.5.2, @hookform/resolvers@^7.0.7, openapi-fetch@^0.17.0, @phosphor-icons/react@^2.1.10, radix-ui@^1.8.1, react@^19.3.1 (+83 more)
 
 ### Community 132 - "schema.d.ts"
 Cohesion: 0.17
@@ -788,13 +782,9 @@ Nodes (9): build(), add_decisions(), cells(), clean(), main(), parse_uc(), slug(
 Cohesion: 0.22
 Nodes (10): company, department, employee, invitation, ix_company_ward_id, ix_department_company_id, ix_employee_company_id, ix_employee_department_id (+2 more)
 
-### Community 136 - "Partnership"
-Cohesion: 0.09
-Nodes (16): ReceivedInvitation, TemplatePriceItem, Invitation, InvitationStatus, ACCEPTED, CANCELLED, DECLINED, SENT (+8 more)
-
-### Community 137 - "AuthService.java"
-Cohesion: 0.05
-Nodes (14): Báo cáo khi xong, Cách làm, Kiểm tra trước khi báo xong, Ràng buộc, Đọc trước khi làm, AdminProperties, JwtProperties, MailProperties (+6 more)
+### Community 137 - "JwtService.java"
+Cohesion: 0.13
+Nodes (8): AdminProperties, JwtProperties, MailProperties, JwtService, Chạy, Có gì, Dự án tham khảo (development), Kết quả chạy thử (19/11/2026)
 
 ### Community 138 - "dish"
 Cohesion: 0.25
@@ -805,16 +795,16 @@ Cohesion: 0.14
 Nodes (13): clip(), create_order(), ddl(), edges(), layout(), main(), many(), mark() (+5 more)
 
 ### Community 140 - "PackageStructureValidatorTests.java"
-Cohesion: 0.17
-Nodes (11): PackageRequest, GroupRequest, PortionRequest, MAIN, SIDE, PackageStructureValidator, Catalog, Category (+3 more)
+Cohesion: 0.14
+Nodes (12): PackageRequest, GroupRequest, PortionRequest, MAIN, SIDE, PackageStructureValidator, Catalog, Category (+4 more)
 
 ### Community 141 - "payment"
 Cohesion: 0.29
 Nodes (7): ix_payment_method_supplier_id, ix_payment_payment_method_id, ix_payment_statement_id, ix_statement_contract_id, payment, payment_method, statement
 
 ### Community 142 - "Hệ thống giao diện"
-Cohesion: 0.14
-Nodes (14): 1. Nguyên tắc, 2.1. Bốn màu chủ đạo, 2.2. Màu trung tính, 2.3. Màu trạng thái, 2.4. Nút, 2. Màu, 3. Chữ, 3a. Biểu tượng (+6 more)
+Cohesion: 0.22
+Nodes (9): 1. Nguyên tắc, 3. Chữ, 3a. Biểu tượng, 4. Bo góc và đổ bóng, 5. Bố cục, 6. Chuyển động, 7. Ánh xạ sang biến của shadcn/ui, 8. Đã xác nhận (19/11/2026) (+1 more)
 
 ### Community 143 - "re"
 Cohesion: 0.16
@@ -824,9 +814,9 @@ Nodes (13): clean(), new_wards(), read_rows(), sql(), check_activity(), check_cl
 Cohesion: 0.33
 Nodes (6): default_dish, ix_default_dish_dish_id, ix_default_dish_dish_structure_item_id, ix_default_dish_serving_menu_id, ix_serving_menu_meal_shift_id, serving_menu
 
-### Community 145 - "react-router"
-Cohesion: 0.05
-Nodes (59): dependencies, class-variance-authority@^0.7.1, cn@^0.5.2, @hookform/resolvers@^7.0.7, openapi-fetch@^0.17.0, @phosphor-icons/react@^2.1.10, radix-ui@^1.8.1, react@^19.3.1 (+51 more)
+### Community 145 - "vitest"
+Cohesion: 0.04
+Nodes (47): AdminDashboardPage(), SupplierVerificationDetailPage(), SupplierVerificationsPage(), StatTile(), AdminDashboard, CompanyLockEvent, PendingVerification, useAdminDashboard() (+39 more)
 
 ### Community 147 - "Sitemap và ma trận phân quyền màn hình"
 Cohesion: 0.17
@@ -857,12 +847,12 @@ Cohesion: 0.11
 Nodes (3): SupplierRegistrationTests, ApiFoundationTests, SupplierSearchTests
 
 ### Community 156 - "registration-card.tsx"
-Cohesion: 0.17
-Nodes (22): ActivatePage(), LoginPage(), MealTypesPage(), PublicShell(), PublicTitle(), RegisterCompanyPage(), RegisterPage(), RegisterSupplierPage() (+14 more)
+Cohesion: 0.25
+Nodes (14): ActivatePage(), LoginPage(), MealTypesPage(), PublicShell(), PublicTitle(), RegisterPage(), SetPasswordPage(), Card() (+6 more)
 
 ### Community 158 - "2. Backend Java Spring Boot"
-Cohesion: 0.09
-Nodes (23): 9. Hợp đồng API, 9. Hợp đồng API, ProblemDetail, 1. Nguyên tắc chung, 2.10. Build và kiểm tra chất lượng, 2.11. Nguyên tắc tối ưu và bảo trì, 2.1. Kiến trúc và tổ chức code, 2.2. Java Coding Standards (+15 more)
+Cohesion: 0.11
+Nodes (18): 1. Nguyên tắc chung, 2.10. Build và kiểm tra chất lượng, 2.11. Nguyên tắc tối ưu và bảo trì, 2.1. Kiến trúc và tổ chức code, 2.2. Java Coding Standards, 2.3. Spring Boot và Dependency Injection, 2.5. Database và JPA/Hibernate, 2.6. Transaction và xử lý đồng thời (+10 more)
 
 ### Community 159 - "V10__meal_package_structure.sql"
 Cohesion: 0.25
@@ -870,7 +860,7 @@ Nodes (4): ux_dish_structure_item_category_name, ux_meal_package_supplier_code, 
 
 ### Community 160 - "org.springframework.data.jpa.repository.JpaRepository"
 Cohesion: 0.07
-Nodes (56): admin, pickLocation(), bearer(), confirmedPriceList(), fillContract(), partner(), pdf, region() (+48 more)
+Nodes (55): admin, pickLocation(), bearer(), confirmedPriceList(), fillContract(), partner(), pdf, region() (+47 more)
 
 ### Community 162 - "Thiết kế giao diện: UC-01 Đăng ký tài khoản doanh nghiệp"
 Cohesion: 0.25
@@ -881,32 +871,36 @@ Cohesion: 0.13
 Nodes (14): 0.8 Lưu file tải lên, 1. Mục tiêu, 2. Tổng quan, 3. Các vấn đề cần giải quyết, 4. Cách tiếp cận, 5. Các bước thực hiện, 6. Kiểm thử và điều kiện hoàn thành, 7. Tài liệu liên quan (+6 more)
 
 ### Community 165 - "notblank"
-Cohesion: 0.07
-Nodes (14): ActivationRequest, EmployeeRequest, EmployeeUpdateRequest, LoginRequest, RejectVerificationRequest, RoleRequest, SetPasswordRequest, AddPackageRequest (+6 more)
+Cohesion: 0.06
+Nodes (16): CompanyRegistrationRequest, RejectVerificationRequest, SupplierRegistrationRequest, AddPackageRequest, CreateContractRequest, PriceListRequest, Price, SupplierProfileRequest (+8 more)
 
 ### Community 166 - "contract-editor.tsx"
-Cohesion: 0.10
-Nodes (45): CompanyContractPage(), SupplierContractPage(), ContractDetail, ContractFile, contractFile(), ContractRequest, ContractResult, ContractStatus (+37 more)
+Cohesion: 0.09
+Nodes (44): ContractDetail, ContractFile, contractFile(), ContractRequest, ContractResult, ContractStatus, invalidateAll(), KEYS (+36 more)
+
+### Community 167 - "MealPackageTests"
+Cohesion: 0.24
+Nodes (6): MealPackageTests, Bước tiếp theo (cho người kế tiếp), Handoff 2026-11-25, Mai Văn Khai: đợt 6 ca ăn, thực đơn phục vụ, thực đơn tuần (chế độ một phiên), Quyết định mới, Vấn đề còn mở, Đã làm
 
 ### Community 168 - "address"
 Cohesion: 0.25
 Nodes (6): address, ix_address_ward_id, ix_ward_province_id, province, ux_company_tax_code_active, ix_kitchen_ward_id
 
 ### Community 169 - "SKILL.md"
-Cohesion: 0.17
-Nodes (11): 0. Trạng thái và tiến độ (chỉ Orchestrator ghi), 1. Chuẩn bị (Orchestrator tự làm), 2. Bản giao việc (task brief), 3. Phát triển (song song), 4. Gộp (Orchestrator tự làm), 5. Kiểm tra độc lập (song song), 6. Sửa lỗi, 7. Nghiệm thu (+3 more)
+Cohesion: 0.12
+Nodes (14): Báo cáo khi xong, Kiểm gì, Ràng buộc, Đọc trước khi làm, 0. Trạng thái và tiến độ (chỉ Orchestrator ghi), 1. Chuẩn bị (Orchestrator tự làm), 2. Bản giao việc (task brief), 3. Phát triển (song song) (+6 more)
 
 ### Community 170 - "CurrentUserConverter"
-Cohesion: 0.14
-Nodes (13): 1. Mục tiêu, 2. Tổng quan, 3. Các vấn đề cần giải quyết, 4. Cách tiếp cận, 5. Các bước thực hiện, 6. Kiểm thử, 7. Tài liệu liên quan, Bước 1. Dữ liệu (+5 more)
+Cohesion: 0.10
+Nodes (18): Listener, listeners, onSessionExpired(), Bước 4. Người dùng hiện tại và định tuyến, 1. Mục tiêu, 2. Tổng quan, 3. Các vấn đề cần giải quyết, 4. Cách tiếp cận (+10 more)
 
-### Community 171 - "ContractService.java"
-Cohesion: 0.07
-Nodes (16): Address, Company, Department, Employee, Ward, Contract, ContractScope, ContractTemplate (+8 more)
+### Community 171 - "Ward"
+Cohesion: 0.08
+Nodes (16): 4.1. Tài khoản và tổ chức, 5.1. Kế thừa, 5.2. Tài khoản và tổ chức, 4. Ảnh hưởng tới API và mã, Address, Company, CompanyLockLog, CompanyStatus (+8 more)
 
 ### Community 172 - "Thiết kế giao diện đợt 6: Ca ăn, thực đơn phục vụ và thực đơn tuần"
-Cohesion: 0.07
-Nodes (25): 10.1. Thay đổi cơ sở dữ liệu (V15), 10.2. Ca ăn (6a), 10.3. Thực đơn phục vụ (6a), 10.4. Thực đơn tuần (6b), 10. Hợp đồng API, 11. Ghi chú khi làm (25/11/2026), 1. Các trang, 2. UC-26 Ca ăn (trang khung thực đơn, 6a) (+17 more)
+Cohesion: 0.09
+Nodes (22): 10.1. Thay đổi cơ sở dữ liệu (V15), 10.2. Ca ăn (6a), 10.3. Thực đơn phục vụ (6a), 10.4. Thực đơn tuần (6b), 10. Hợp đồng API, 11. Ghi chú khi làm (25/11/2026), 1. Các trang, 2. UC-26 Ca ăn (trang khung thực đơn, 6a) (+14 more)
 
 ### Community 174 - "Thiết kế giao diện: UC-25 Quản lý ngân hàng món và nhóm món"
 Cohesion: 0.20
@@ -917,16 +911,16 @@ Cohesion: 0.33
 Nodes (5): Báo cáo khi xong, Cách làm, Kiểm tra trước khi báo xong, Ràng buộc, Đọc trước khi làm
 
 ### Community 176 - "InvitationService"
-Cohesion: 0.09
-Nodes (12): CompanyInvitationController, SupplierInvitationController, ContactInfo, InvitationCreated, InvitationDetail, DetailCompany, InvitationPrefill, PrefillCompany (+4 more)
+Cohesion: 0.07
+Nodes (13): SupplierInvitationController, ContactInfo, InvitationCreated, InvitationDetail, DetailCompany, InvitationPrefill, PrefillCompany, PrefillSupplier (+5 more)
 
 ### Community 177 - "SupplierPriceListController"
-Cohesion: 0.10
-Nodes (13): CompanyPriceListController, SupplierPriceListController, PartnerDetail, Partner, PartnerRow, ContractRef, PriceListRef, PriceListDetail (+5 more)
+Cohesion: 0.08
+Nodes (12): CompanyPriceListController, SupplierPriceListController, MenuSetupController, PartnerDetail, Partner, PriceListDetail, PriceListResult, PriceListRow (+4 more)
 
 ### Community 178 - "5. Các bước thực hiện"
-Cohesion: 0.20
-Nodes (9): next-themes@^0.4.6, react-dom@^19.3.1, App(), AppProvider(), queryClient, router, Toaster(), next-themes (+1 more)
+Cohesion: 0.19
+Nodes (10): next-themes@^0.4.6, react-dom@^19.3.1, App(), AppProvider(), queryClient, router, Toaster(), AuthProvider() (+2 more)
 
 ### Community 179 - "5. Các bước thực hiện"
 Cohesion: 0.12
@@ -940,9 +934,9 @@ Nodes (13): ix_meal_order_contract_id, ix_meal_order_shift_day_id, ix_meal_order
 Cohesion: 0.40
 Nodes (4): 1. Sơ đồ, 2. Định dạng trình bày khi xuất báo cáo, 3. Khung đặc tả Use Case, Quy ước tài liệu, sơ đồ và báo cáo
 
-### Community 183 - "ContractResult"
-Cohesion: 0.14
-Nodes (5): CompanyContractController, SupplierContractController, ContractResult, ContractRow, CreateContractRequest
+### Community 183 - "Trạng thái ACTIVE"
+Cohesion: 0.12
+Nodes (20): Ca ăn, Gói suất, Thực đơn tuần, Ngân hàng món ăn, Nhóm món, Cơ cấu suất (phần, nhóm món, cơ cấu món), Thông báo (chuông), Thực đơn phục vụ (+12 more)
 
 ### Community 184 - "ADR-008: Phát triển bản tham khảo bằng agent qua `/orchestrate`"
 Cohesion: 0.25
@@ -952,17 +946,17 @@ Nodes (7): ADR-008: Phát triển bản tham khảo bằng agent qua `/orchestra
 Cohesion: 0.29
 Nodes (7): ix_portion_dish_group_dish_category_id, ix_portion_dish_group_portion_id, ix_portion_item_dish_structure_item_id, ix_portion_meal_package_id, portion, portion_dish_group, portion_item
 
-### Community 186 - "CompanyUserAccount"
-Cohesion: 0.09
-Nodes (10): DepartmentResponse, AccountToken, CompanyUserAccount, TokenPurpose, ACTIVATION, RESET_PASSWORD, SET_PASSWORD, AccountTokenRepository (+2 more)
+### Community 186 - "EmployeeService"
+Cohesion: 0.05
+Nodes (23): AccountToken, CompanyUserAccount, Department, Employee, OrganizationType, COMPANY, SUPPLIER, PendingRegistration (+15 more)
 
-### Community 187 - "homePath"
+### Community 187 - "Thiết kế giao diện: UC-03 Đăng nhập"
+Cohesion: 0.29
+Nodes (6): 1. Các trang, 2. Luồng thao tác, 3. Bố cục, 4. Trạng thái, 5. Kiểm thử giao diện, Thiết kế giao diện: UC-03 Đăng nhập
+
+### Community 188 - "5. Các bước thực hiện"
 Cohesion: 0.11
-Nodes (16): 1. Menu theo vai trò, 2. Trình bày, 3. Trang trong đợt 0, 4. Kiểm thử, Thiết kế giao diện: khung điều hướng bốn vai trò (đợt 0), Phần dùng chung, Thiết kế giao diện, Thiết kế theo UC (+8 more)
-
-### Community 188 - "Quy tắc viết tài liệu và đặc tả Use Case (writing-rules.md)"
-Cohesion: 0.15
-Nodes (6): Khung đặc tả một UC (_template.md), Bảng thông tin UC (Mã, Module, Actor, Phụ trách, Trạng thái, Liên quan), Bảng đặc tả use case hai cột (Basic, Alternative, Exception flows), Phần Bổ sung chỉ trong file làm việc (FR, Dữ liệu, Câu hỏi còn mở), Giả định đã duyệt G-01 đến G-28, Quy tắc viết tài liệu và đặc tả Use Case (writing-rules.md)
+Nodes (18): 1. Mục tiêu, 2. Tổng quan, 3. Các vấn đề cần giải quyết, 5. Các bước thực hiện, 6. Kiểm thử, 7. Tài liệu liên quan, Bước 11. Giao diện, Bước 12. Vitest và Playwright (+10 more)
 
 ### Community 190 - "Thiết kế lại ERD địa chỉ hành chính (DS-02)"
 Cohesion: 0.33
@@ -972,29 +966,29 @@ Nodes (5): 1. Hiện trạng, 2. Mô hình mới, 3. Migration V11, 5. Cần xá
 Cohesion: 0.20
 Nodes (10): 0.1. Khung project và môi trường chạy cục bộ, 0.2. Cơ sở dữ liệu, migration và dữ liệu danh mục, 0.3. Khuôn mã backend và xử lý lỗi, 0.4. Xác thực và phân quyền, 0.5. Tách dữ liệu theo tenant, 0.6. Thông báo và email, 0.7. Tác vụ theo lịch, 0.8. Lưu file tải lên (+2 more)
 
-### Community 192 - "Backlog lỗi nhỏ và rủi ro hoãn lại"
-Cohesion: 0.15
-Nodes (4): DishRepository, CellRow, DefaultRow, Backlog lỗi nhỏ và rủi ro hoãn lại
+### Community 192 - "session.ts"
+Cohesion: 0.25
+Nodes (10): RequireRole(), RootRedirect(), fetchMe(), HOME, homePath(), Me, Role, Session (+2 more)
 
-### Community 193 - ".register"
-Cohesion: 0.13
-Nodes (10): CompanyRegistrationRequest, RegistrationResponse, SupplierRegistrationRequest, Bước 4. DTO nhận multipart, Bước tiếp theo (cho người kế tiếp), File thay đổi, Handoff 2026-11-20, Mai Văn Khai: bản tham khảo `development/` tới hết đợt 2, quy trình agent `/orchestrate`, Quyết định mới (+2 more)
+### Community 193 - "registration-card.tsx"
+Cohesion: 0.32
+Nodes (9): RegisterCompanyPage(), RegisterSupplierPage(), Done, RegistrationCard(), SupplierRegistration, useRegisterCompany(), useRegisterSupplier(), useResendActivation() (+1 more)
 
 ### Community 194 - "8. Giai đoạn 6: Đặt món, chốt đơn, giao nhận"
 Cohesion: 0.40
 Nodes (5): 8. Giai đoạn 6: Đặt món, chốt đơn, giao nhận, UC-32 Đặt món, UC-34 Chốt đơn, UC-37 Giao hàng, UC-38 Xác nhận nhận hàng
 
-### Community 196 - "ContractStatus"
-Cohesion: 0.12
-Nodes (11): CompanyDashboard, ContractStatus, ACTIVE, CANCELLED, CONFIRMED, DRAFT, EXPIRED, REJECTED (+3 more)
+### Community 196 - "AuthController"
+Cohesion: 0.33
+Nodes (3): AuthController, LoginRequest, TokenResponse
 
 ### Community 197 - "scripts"
 Cohesion: 0.25
 Nodes (8): scripts, build, dev, e2e, gen:api, lint, preview, test
 
 ### Community 198 - "lombok.RequiredArgsConstructor"
-Cohesion: 0.16
-Nodes (13): AccountController, AdminDashboardController, PasswordController, RegistrationController, SupplierVerificationController, WardController, TemplatePriceController, MealTypeController (+5 more)
+Cohesion: 0.09
+Nodes (22): AccountController, AdminDashboardController, PasswordController, RegistrationController, SupplierVerificationController, WardController, TemplatePriceController, MealTypeController (+14 more)
 
 ### Community 202 - "ward"
 Cohesion: 0.40
@@ -1005,8 +999,8 @@ Cohesion: 0.20
 Nodes (9): 1. Các trang, 2. Luồng thao tác, 3. Bố cục, 4. Biểu mẫu, 5. Trạng thái, 6. Trang tổng quan nhà cung cấp, 7. Kiểm thử giao diện, 8. Đã chốt (20/11/2026) (+1 more)
 
 ### Community 204 - "5. Các bước thực hiện"
-Cohesion: 0.14
-Nodes (12): TransactionSynchronization, SupplierRegistration, 5. Các bước thực hiện, Bước 10. Biểu mẫu nhà cung cấp, trang và route, Bước 11. Vitest, Bước 12. Playwright, Bước 1. Migration V6, Bước 2. Lưu file (phần tối thiểu của 0.8) (+4 more)
+Cohesion: 0.10
+Nodes (17): TransactionSynchronization, 1. Mục tiêu, 2. Tổng quan, 3. Các vấn đề cần giải quyết, 4. Cách tiếp cận, 5. Các bước thực hiện, 6. Kiểm thử, 7. Tài liệu liên quan (+9 more)
 
 ### Community 205 - "PriceListDiffTests.java"
 Cohesion: 0.14
@@ -1018,51 +1012,47 @@ Nodes (11): Giai đoạn 0: Nền tảng kỹ thuật, Giai đoạn 1 đến 8: 
 
 ### Community 208 - "Thiết kế giao diện đợt 5: Bảng giá và hợp đồng"
 Cohesion: 0.08
-Nodes (23): 1. Các trang, 2. UC-16 luồng 1a: Bảng giá mẫu, 3.1. Danh sách, 3.2. Chi tiết `/supplier/customers/:partnershipId`, 3. Trang đối tác, 5.1. Tạo, 5.2. Soạn (`DRAFT`, `REJECTED`), 5.3. Xem (`SENT` trở đi) (+15 more)
+Nodes (24): 1. Các trang, 2. UC-16 luồng 1a: Bảng giá mẫu, 3.1. Danh sách, 3.2. Chi tiết `/supplier/customers/:partnershipId`, 3. Trang đối tác, 5.1. Tạo, 5.2. Soạn (`DRAFT`, `REJECTED`), 5.3. Xem (`SENT` trở đi) (+16 more)
 
-### Community 209 - "5. Các bước thực hiện"
-Cohesion: 0.20
-Nodes (10): 5. Các bước thực hiện, Bước 10. Schema biểu mẫu, Bước 11. Hộp thoại món và các component nhỏ, Bước 12. Hai thẻ, trang và route, Bước 13. Vitest và Playwright, Bước 1. Migration V9 và mô hình, Bước 5. Service, Bước 6. Controller, phân quyền, xử lý lỗi (+2 more)
+### Community 209 - "Thiết kế giao diện: UC-06 Xác minh tài khoản nhà cung cấp"
+Cohesion: 0.22
+Nodes (8): 1. Các trang, 2. Luồng thao tác, 3. Bố cục, 4. Trang tổng quan, 5. Trạng thái, 6. Kiểm thử giao diện, 7. Đã chốt (20/11/2026), Thiết kế giao diện: UC-06 Xác minh tài khoản nhà cung cấp
 
 ### Community 210 - "TemplatePriceService"
-Cohesion: 0.29
+Cohesion: 0.26
 Nodes (5): TemplatePriceRequest, TemplatePriceEntry, TemplatePriceRow, TemplatePriceSaved, TemplatePriceService
 
 ### Community 212 - "list"
 Cohesion: 0.09
-Nodes (3): DishGroupRole, ContractRules, ContractRulesTests
+Nodes (6): BillingCycle, DAY, MONTH, QUARTER, WEEK, DishGroupRole
 
 ### Community 213 - ".detail"
-Cohesion: 0.19
-Nodes (4): StructureItemController, StructureItemRequest, StructureItemResponse, StructureItemService
+Cohesion: 0.16
+Nodes (6): StructureItemController, StructureItemRequest, StructureItemResponse, DishStructureItem, DishStructureItemRepository, StructureItemService
 
 ### Community 214 - "Chương 5 Kết luận (conclusion.md)"
 Cohesion: 0.18
 Nodes (11): Chương 5 Kết luận (conclusion.md), Ngoài phạm vi (VAT, thanh toán trực tuyến, chữ ký số...), Hạn chế do phạm vi giai đoạn 1, Danh mục chữ viết tắt, Dàn ý báo cáo nộp, 1.4 Đối tượng sử dụng, 3.1 Khảo sát nghiệp vụ, 3.2.2 Yêu cầu phi chức năng (+3 more)
 
 ### Community 215 - "org.springframework.test.web.servlet.ResultActions"
-Cohesion: 0.17
-Nodes (4): EmployeeTests, SupplierVerificationConcurrencyTests, SupplierResubmitTaxCodeRaceTests, Bước 7. Gửi xác minh lại
-
-### Community 216 - "SchedulingConfig.java"
-Cohesion: 0.25
-Nodes (4): SchedulingConfig, Chạy, Có gì, Dự án tham khảo (development)
+Cohesion: 0.21
+Nodes (3): EmployeeTests, DishCodeRaceTests, 6. Kiểm thử
 
 ### Community 217 - "Dish"
 Cohesion: 0.22
 Nodes (9): 1. Các trang, 2. Luồng thao tác, 3. Bố cục, 4. Biểu mẫu, 5. Trạng thái, 6. Trang tổng quan nhà cung cấp, 7. Kiểm thử giao diện, 8. Đã chốt (20/11/2026) (+1 more)
 
 ### Community 218 - "RecordStatus"
-Cohesion: 0.14
-Nodes (14): PackageLine, PackageSummary, SummaryGroup, SummaryPortion, RecordStatus, ACTIVE, INACTIVE, Bước 2. Entity (+6 more)
+Cohesion: 0.24
+Nodes (9): PackageLine, PackageSummary, SummaryGroup, SummaryPortion, Bước tiếp theo (cho người kế tiếp), Handoff 2026-11-20, Mai Văn Khai: UC-28 gói suất mẫu và cơ cấu suất (đợt 3 xong), Quyết định mới, Vấn đề còn mở (+1 more)
 
 ### Community 219 - "MealPackageRepository"
-Cohesion: 0.18
+Cohesion: 0.19
 Nodes (3): MealPackageRepository, PriceRow, SamplePriceRow
 
-### Community 220 - "DishService"
-Cohesion: 0.17
-Nodes (5): DishController, DishDeactivationResponse, DishRequest, DishResponse, DishService
+### Community 220 - "RecordStatus"
+Cohesion: 0.07
+Nodes (16): DishController, DishDeactivationResponse, DishRequest, DishResponse, DishUsage, Cell, Dish, RecordStatus (+8 more)
 
 ### Community 221 - "0.4 Xác thực và phân quyền"
 Cohesion: 0.12
@@ -1072,33 +1062,25 @@ Nodes (15): 0.4 Xác thực và phân quyền, 1. Mục tiêu, 2. Tổng quan, 3
 Cohesion: 0.31
 Nodes (4): ix_menu_cell_history_menu_cell_id, ix_menu_cell_serving_menu_id, menu_cell_history, ux_serving_menu_shift_package
 
-### Community 223 - "BusinessException"
-Cohesion: 0.11
-Nodes (6): ContractFiles, SpaController, PublicSupplierController, BusinessException, FileStorage, StoredFile
-
 ### Community 224 - "5. Các bước thực hiện"
-Cohesion: 0.08
-Nodes (25): 9.1. Thay đổi cơ sở dữ liệu (V12), 9.2. UC-12 (công khai, đọc JWT nếu có), 9.3. UC-13 (`COMPANY_ADMIN`), 9.4. UC-14 (`SUPPLIER_ADMIN`), 9.5. UC-04 (`COMPANY_ADMIN`, trừ đặt mật khẩu), 9. Hợp đồng API, 1. Mục tiêu, 2. Tổng quan (+17 more)
+Cohesion: 0.04
+Nodes (45): 1. Các trang, 2.1. Luồng thao tác, 2.2. Trạng thái, 2. UC-12 Tìm kiếm và xem hồ sơ nhà cung cấp, 3.1. Luồng thao tác, 3.2. Biểu mẫu, 3. UC-13 Gửi lời mời hợp tác, 4.1. Luồng thao tác (+37 more)
 
-### Community 225 - "UC-02 Đăng ký tài khoản nhà cung cấp"
+### Community 226 - "Bước 9. Khung frontend (hướng dẫn 0.9)"
 Cohesion: 0.22
-Nodes (8): 1. Mục tiêu, 2. Tổng quan, 3. Các vấn đề cần giải quyết, 4. Cách tiếp cận, 6. Kiểm thử, 7. Tài liệu liên quan, Ghi chú khi dựng bản tham khảo (20/11/2026), UC-02 Đăng ký tài khoản nhà cung cấp
+Nodes (9): Form, Bước 6. Component dùng chung, 9.1. Cài thư viện, 9.2. Sinh kiểu API từ backend, 9.3. Provider và router, 9.4. Kiểm thử, 9.5. Chặn import chéo giữa các feature, 9.6. Kiểm thử End-to-End và Responsive bằng Playwright (+1 more)
 
-### Community 226 - "StructurePortion"
-Cohesion: 0.43
-Nodes (4): StructurePortion, DishOption, StructureGroup, StructureLine
-
-### Community 227 - "DishCategory"
-Cohesion: 0.09
-Nodes (7): Dish, DishCategory, DishStructureItem, MenuCell, MenuCellHistory, DishStructureItemRepository, MenuCellHistoryRepository
+### Community 227 - "ui/README.md"
+Cohesion: 0.29
+Nodes (3): Phần dùng chung, Thiết kế giao diện, Thiết kế theo UC
 
 ### Community 229 - "SupplierSearchService"
-Cohesion: 0.06
-Nodes (15): WardResponse, PublicSupplierProfile, PublicKitchen, PublicSamplePackage, Relation, GUEST, NONE, PARTNER (+7 more)
+Cohesion: 0.09
+Nodes (16): WardResponse, PublicSupplierProfile, PublicKitchen, PublicSamplePackage, Relation, GUEST, NONE, PARTNER (+8 more)
 
 ### Community 230 - "Handoff 2026-11-20, Mai Văn Khai: refactor ERD địa chỉ (V11) và đợt 4 (UC-12, UC-13, UC-14, UC-04)"
-Cohesion: 0.25
-Nodes (7): Bước tiếp theo (cho người kế tiếp), File thay đổi, Handoff 2026-11-20, Mai Văn Khai: refactor ERD địa chỉ (V11) và đợt 4 (UC-12, UC-13, UC-14, UC-04), Nhánh và commit, Quyết định mới, Vấn đề còn mở, Đã làm
+Cohesion: 0.29
+Nodes (6): Bước tiếp theo (cho người kế tiếp), Handoff 2026-11-20, Mai Văn Khai: refactor ERD địa chỉ (V11) và đợt 4 (UC-12, UC-13, UC-14, UC-04), Nhánh và commit, Quyết định mới, Vấn đề còn mở, Đã làm
 
 ### Community 232 - "4. UC-16 phiên bản bảng giá, UC-17 xác nhận"
 Cohesion: 0.29
@@ -1108,65 +1090,53 @@ Nodes (7): 4.1. Tạo phiên bản, 4.2. Soạn phiên bản (`DRAFT`), 4.3. S�
 Cohesion: 0.22
 Nodes (4): ux_department_company_name, ux_employee_company_code, ux_invitation_pending, ux_partnership_active
 
-### Community 235 - "3. Giai đoạn 1: Tài khoản và tổ chức"
+### Community 235 - "Thiết kế giao diện: trang tổng quan quản trị nền tảng"
 Cohesion: 0.33
-Nodes (6): 3. Giai đoạn 1: Tài khoản và tổ chức, UC-01 Đăng ký tài khoản doanh nghiệp, UC-02 Đăng ký tài khoản nhà cung cấp, UC-03 Đăng nhập (làm đầu tiên, dựa trên mục 0.4), UC-04 Quản lý nhân viên doanh nghiệp, UC-06 Xác minh tài khoản nhà cung cấp
+Nodes (5): 1. Nội dung, 2. Bố cục, 3. Trạng thái, 4. Dữ liệu minh họa và việc còn lại, Thiết kế giao diện: trang tổng quan quản trị nền tảng
 
-### Community 238 - "10. Giai đoạn 8: Các UC mức Should"
-Cohesion: 0.50
-Nodes (4): 10. Giai đoạn 8: Các UC mức Should, UC-21 Kết thúc hợp đồng, UC-41 Quản lý tài khoản cá nhân và thông báo, UC-42 Khóa và mở khóa doanh nghiệp
+### Community 238 - "Thiết kế giao diện: khung điều hướng bốn vai trò (đợt 0)"
+Cohesion: 0.33
+Nodes (5): 1. Menu theo vai trò, 2. Trình bày, 3. Trang trong đợt 0, 4. Kiểm thử, Thiết kế giao diện: khung điều hướng bốn vai trò (đợt 0)
 
 ### Community 239 - "V13__price_list_and_contract.sql"
 Cohesion: 0.36
 Nodes (4): ux_contract_open, ux_price_list_version_draft, ux_price_list_version_no, ux_price_list_version_pending
 
-### Community 240 - "7. Giai đoạn 5: Khung thực đơn và thực đơn tuần"
-Cohesion: 0.50
-Nodes (4): 7. Giai đoạn 5: Khung thực đơn và thực đơn tuần, UC-26 Thiết lập ca ăn, UC-27 Thiết lập thực đơn phục vụ, UC-29 Lập và công bố thực đơn tuần
+### Community 240 - "2. Màu"
+Cohesion: 0.40
+Nodes (5): 2.1. Bốn màu chủ đạo, 2.2. Màu trung tính, 2.3. Màu trạng thái, 2.4. Nút, 2. Màu
 
-### Community 241 - "ui/README.md"
-Cohesion: 0.07
-Nodes (21): 1. Nội dung, 2. Bố cục, 3. Trạng thái, 4. Dữ liệu minh họa và việc còn lại, Thiết kế giao diện: trang tổng quan quản trị nền tảng, 1. Các trang, 2. Luồng thao tác, 3. Biểu mẫu và kiểm dữ liệu (+13 more)
-
-### Community 243 - "1. Nguyên tắc chung"
-Cohesion: 0.67
-Nodes (3): 1.1. Thứ tự, 1.2. Quy trình làm một UC, 1. Nguyên tắc chung
+### Community 241 - "Thiết kế giao diện: UC-02 Đăng ký tài khoản nhà cung cấp"
+Cohesion: 0.22
+Nodes (8): 1. Các trang, 2. Luồng thao tác, 3. Biểu mẫu và kiểm dữ liệu, 4. Bố cục, 5. Trạng thái, 6. Kiểm thử giao diện, 7. Đã chốt (20/11/2026), Thiết kế giao diện: UC-02 Đăng ký tài khoản nhà cung cấp
 
 ### Community 244 - "Handoff 2026-11-25, Mai Văn Khai: đợt 5 bảng giá và hợp đồng xong"
 Cohesion: 0.29
 Nodes (6): Bước tiếp theo (cho người kế tiếp), File thay đổi, Handoff 2026-11-25, Mai Văn Khai: đợt 5 bảng giá và hợp đồng xong, Quyết định mới, Vấn đề còn mở, Đã làm
-
-### Community 246 - "security-reviewer.md"
-Cohesion: 0.40
-Nodes (4): Báo cáo khi xong, Kiểm gì, Ràng buộc, Đọc trước khi làm
-
-### Community 254 - "4. Giai đoạn 2: Nhà cung cấp và kết nối"
-Cohesion: 0.40
-Nodes (5): 4. Giai đoạn 2: Nhà cung cấp và kết nối, UC-11 Quản lý hồ sơ công khai nhà cung cấp, UC-12 Tìm kiếm và xem hồ sơ nhà cung cấp, UC-13 Gửi lời mời hợp tác, UC-14 Phản hồi lời mời hợp tác
 
 ### Community 255 - "6. Giai đoạn 4: Bảng giá và hợp đồng"
 Cohesion: 0.40
 Nodes (5): 6. Giai đoạn 4: Bảng giá và hợp đồng, UC-16 Lập và gửi bảng giá, UC-17 Xác nhận bảng giá, UC-18 Tạo và gửi hợp đồng, UC-19 Xác nhận hợp đồng
 
 ## Knowledge Gaps
-- **146 isolated node(s):** `DRAFT`, `PUBLISHED`, `COMPANY`, `SUPPLIER`, `ACTIVATED` (+141 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 1574 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **37 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **146 isolated node(s):** `COMPANY`, `SUPPLIER`, `ACTIVATED`, `PENDING`, `ACCEPTED` (+141 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 1578 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **38 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `Ghi chú khi dựng bản tham khảo (19/11/2026)` connect `UC-01 Đăng ký tài khoản doanh nghiệp` to `.register`, `Button`, `AuthService.java`, `.companyAccount`, `org.springframework.transaction.annotation.Transactional`?**
-  _High betweenness centrality (0.140) - this node is a cross-community bridge._
-- **What connects `DRAFT`, `PUBLISHED`, `COMPANY` to the rest of the system?**
+- **Why does `Ghi chú khi dựng bản tham khảo (19/11/2026)` connect `UC-01 Đăng ký tài khoản doanh nghiệp` to `Button`, `notblank`, `RegistrationTests`, `org.springframework.transaction.annotation.Transactional`, `EmployeeService`?**
+  _High betweenness centrality (0.123) - this node is a cross-community bridge._
+- **What connects `COMPANY`, `SUPPLIER`, `ACTIVATED` to the rest of the system?**
   _146 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `ADR và quyết định` be split into smaller, more focused modules?**
   _Cohesion score 0.05217391304347826 - nodes in this community are weakly interconnected._
-- **Why does `ApiError` connect `Button` to `dishes.ts`, `serving-menu-form.tsx`, `UC-01 Đăng ký tài khoản doanh nghiệp`, `supplier-profile-form.tsx`, `contract-editor.tsx`, `toError`, `router.tsx`, `react-router`, `package-editor.tsx`, `registration-card.tsx`, `weekly-menu-grid.tsx`?**
-  _High betweenness centrality (0.133) - this node is a cross-community bridge._
+- **Why does `ApiError` connect `Button` to `serving-menu-form.tsx`, `price-lists.ts`, `supplier-profile-form.tsx`, `UC-01 Đăng ký tài khoản doanh nghiệp`, `contract-editor.tsx`, `supplier-profile-form.tsx`, `router.tsx`, `vitest`, `Field`, `registration-card.tsx`, `weekly-menu-grid.tsx`?**
+  _High betweenness centrality (0.121) - this node is a cross-community bridge._
 - **Should `Đặc tả 26 UC` be split into smaller, more focused modules?**
-  _Cohesion score 0.13159242191500256 - nodes in this community are weakly interconnected._
-- **Why does `ProblemDetail` connect `2. Backend Java Spring Boot` to `5. Các bước thực hiện`, `UC-13 Gửi lời mời hợp tác`, `dev-guides/README.md`, `AuthService.java`, `Thiết kế giao diện đợt 6: Ca ăn, thực đơn phục vụ và thực đơn tuần`, `Thiết kế giao diện đợt 5: Bảng giá và hợp đồng`, `react-router`, `0.3 Khuôn mã backend và xử lý lỗi`, `SupplierSearchService`?**
-  _High betweenness centrality (0.065) - this node is a cross-community bridge._
+  _Cohesion score 0.08796296296296297 - nodes in this community are weakly interconnected._
+- **Why does `ProblemDetail` connect `ProblemDetail` to `5. Các bước thực hiện`, `UC-13 Gửi lời mời hợp tác`, `supplier-profile-form.tsx`, `Thiết kế giao diện đợt 6: Ca ăn, thực đơn phục vụ và thực đơn tuần`, `Thiết kế giao diện đợt 5: Bảng giá và hợp đồng`, `0.3 Khuôn mã backend và xử lý lỗi`, `2. Backend Java Spring Boot`, `SupplierSearchService`?**
+  _High betweenness centrality (0.054) - this node is a cross-community bridge._
 - **Should `Skill và agent Claude` be split into smaller, more focused modules?**
   _Cohesion score 0.05 - nodes in this community are weakly interconnected._
