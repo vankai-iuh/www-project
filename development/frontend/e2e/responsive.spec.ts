@@ -133,6 +133,15 @@ test("trang bảng giá đợt 5 không tràn ngang", async ({ page, request }) 
   const sent = await request.post(`/api/supplier/price-lists/${created.id}/send`, { headers: sup, data: { confirmDroppedPackages: false } });
   expect(sent.ok(), await sent.text()).toBeTruthy();
 
+  // Lượt 5b: doanh nghiệp xác nhận bảng giá, nhà cung cấp tạo hợp đồng (còn nháp để xem trang soạn).
+  const com = await login(companyEmail);
+  expect((await request.post(`/api/company/price-lists/${created.id}/confirm`, { headers: com })).ok()).toBeTruthy();
+  const eligible = await request.get(`/api/supplier/partners/${partnershipId}/contract-eligibility`, { headers: sup });
+  const { templates: contractTemplates } = (await eligible.json()) as { templates: { id: number }[] };
+  const made = await request.post(`/api/supplier/partners/${partnershipId}/contracts`, { headers: sup, data: { templateId: contractTemplates[0].id } });
+  expect(made.ok(), await made.text()).toBeTruthy();
+  const contract = ((await made.json()) as { contract: { id: number; supplierMealTypes: { id: number }[]; delivery: { wardId: number } } }).contract;
+
   const visit = async (paths: string[]) => {
     for (const path of paths) {
       await page.goto(path);
@@ -144,8 +153,19 @@ test("trang bảng giá đợt 5 không tràn ngang", async ({ page, request }) 
   await visit([
     "/supplier", "/supplier/template-prices", "/supplier/customers", "/supplier/contracts", "/supplier/contracts?tab=price-lists",
     `/supplier/customers/${partnershipId}`, `/supplier/price-lists/${created.id}`, `/supplier/price-lists/${created.id}/packages/${lines[0].itemId}`,
+    `/supplier/customers/${partnershipId}?tab=contracts`, `/supplier/contracts/${contract.id}`,
   ]);
+  // Lưu đủ và gửi qua API để xem trang hợp đồng ở trạng thái chờ xác nhận.
+  const body = {
+    representativeA: "Nguyễn Thị Lan", representativeATitle: "Giám đốc", representativeB: "Trần Văn Bếp", representativeBTitle: "Giám đốc", servingTarget: "Toàn bộ nhân viên",
+    scopes: [{ mealTypeId: contract.supplierMealTypes[0].id, weekdays: ["MON", "TUE"], expectedMin: 50, expectedMax: 100 }],
+    delivery: { pointName: "Cổng chính", street: "12 Tân Thuận Đông", wardId: contract.delivery.wardId, receiverName: "Lê Thị Hoa", receiverPhone: "0909123456", note: "" },
+    startDate: "2030-02-01", endDate: "2030-12-31", billingCycle: "MONTH", paymentDueDays: 10, noticeDays: 30, partBText: "Điều 1.",
+  };
+  expect((await request.put(`/api/supplier/contracts/${contract.id}`, { headers: sup, data: body })).ok()).toBeTruthy();
+  expect((await request.post(`/api/supplier/contracts/${contract.id}/send`, { headers: sup })).ok()).toBeTruthy();
+  await visit([`/supplier/contracts/${contract.id}`, "/supplier/contracts?status=SENT"]);
   await logout(page);
   await loginAs(page, companyEmail, PASSWORD, /\/company$/);
-  await visit(["/company", "/company/partners", "/company/contracts", "/company/contracts?tab=price-lists", `/company/partners/${partnershipId}`, `/company/price-lists/${created.id}`]);
+  await visit(["/company", "/company/partners", "/company/contracts", "/company/contracts?tab=price-lists", `/company/partners/${partnershipId}`, `/company/price-lists/${created.id}`, `/company/partners/${partnershipId}?tab=contracts`, `/company/contracts/${contract.id}`, "/company/contracts?status=SENT"]);
 });

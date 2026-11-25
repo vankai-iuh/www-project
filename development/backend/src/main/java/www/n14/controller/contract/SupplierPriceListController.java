@@ -29,6 +29,7 @@ import www.n14.dto.contract.SupplierDashboard;
 import www.n14.dto.menu.PackageRequest;
 import www.n14.dto.menu.PackageResponse;
 import www.n14.security.CurrentUser;
+import www.n14.service.contract.ContractService;
 import www.n14.service.contract.PartnerService;
 import www.n14.service.contract.PriceListService;
 
@@ -41,6 +42,7 @@ public class SupplierPriceListController {
 
     private final PartnerService partners;
     private final PriceListService priceLists;
+    private final ContractService contracts;
 
     @Operation(summary = "UC-16 bước 1 Doanh nghiệp đang hợp tác")
     @GetMapping("/partners")
@@ -120,8 +122,7 @@ public class SupplierPriceListController {
     @Operation(summary = "Trang tổng quan nhà cung cấp: bảng giá bị từ chối, hợp đồng chờ doanh nghiệp xác nhận")
     @GetMapping("/dashboard")
     public SupplierDashboard dashboard() {
-        // shortcut: sentContracts luôn 0 cho tới lượt 5b (hợp đồng).
-        return new SupplierDashboard(priceLists.rejectedPairs(supplierId()), 0);
+        return new SupplierDashboard(priceLists.rejectedPairs(supplierId()), contracts.sentCount(supplierId()));
     }
 
     private static long supplierId() {

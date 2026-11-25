@@ -1,6 +1,6 @@
 # Thiết kế giao diện đợt 5: Bảng giá và hợp đồng
 
-> Đầu ra của bước "Trước khi lập trình giao diện" (`docs/dev-guides/quy-tac-phat-trien.md` mục 3.1) cho đợt 5 của `sitemap-va-phan-quyen.md` mục 5.2, chế độ theo đợt (ADR-008 cập nhật 20/11/2026). Viết ngày 21/11/2026 theo đặc tả UC-16, UC-17, UC-18, UC-19 trong `analysis/uc/uc-specs.md`, hướng dẫn `docs/dev-guides/uc-16-*.md` đến `uc-19-*.md` và kế hoạch đợt 5 đã xác nhận ngày 20/11 (handoff `2026-11-20-mai-van-khai-dot-4-va-dia-chi.md`). Trạng thái: Đã xác nhận, Mai Văn Khai xác nhận ngày 21/11/2026, chốt mục 8 như đề xuất (Phần B ở Phụ lục A vẫn chờ nhóm duyệt nội dung).
+> Đầu ra của bước "Trước khi lập trình giao diện" (`docs/dev-guides/quy-tac-phat-trien.md` mục 3.1) cho đợt 5 của `sitemap-va-phan-quyen.md` mục 5.2, chế độ theo đợt (ADR-008 cập nhật 20/11/2026). Viết ngày 21/11/2026 theo đặc tả UC-16, UC-17, UC-18, UC-19 trong `analysis/uc/uc-specs.md`, hướng dẫn `docs/dev-guides/uc-16-*.md` đến `uc-19-*.md` và kế hoạch đợt 5 đã xác nhận ngày 20/11 (handoff `2026-11-20-mai-van-khai-dot-4-va-dia-chi.md`). Trạng thái: Đã xác nhận, Mai Văn Khai xác nhận ngày 21/11/2026, chốt mục 8 như đề xuất . Phần B ở Phụ lục A: Mai Văn Khai duyệt nội dung ngày 25/11/2026, giữ nguyên bản V13.
 
 Đợt chia hai lượt phát triển nối tiếp: lượt 5a gồm mục 2, 3, 4 (bảng giá mẫu, trang đối tác, phiên bản bảng giá); lượt 5b gồm mục 5, 6 (hợp đồng).
 
@@ -216,7 +216,7 @@ Kiểm thử giao diện:
 | 12 | Giới hạn số | Hạn thanh toán 1 đến 90 ngày (chu kỳ Ngày thì không nhập, lưu rỗng); báo trước 1 đến 365 ngày; số suất dự kiến 1 đến 100.000; giá đến 10.000.000 đ |
 | 13 | Địa chỉ giao mặc định | Chép số nhà, đường và Phường/Xã của công ty vào một dòng `address` mới; tên điểm nhận điền sẵn tên pháp lý công ty; người nhận, số điện thoại để trống |
 | 14 | Xem trước và gửi PDF | "Xuất PDF" sinh tại chỗ, không lưu. "Gửi email" sinh PDF, lưu file (nhóm `contract-pdf`), ghi khóa vào hợp đồng và vào dòng outbox (cột đính kèm mới); tác vụ gửi đọc file khi gửi. Thu hồi xóa khóa file đã gửi khỏi hợp đồng, file cũ giữ trên ổ đĩa cho email đã xếp hàng |
-| 15 | Mẫu hợp đồng | Một mẫu mặc định gieo trong V13, tên "Hợp đồng cung cấp suất ăn công nghiệp (mẫu chuẩn)", Phần B ở Phụ lục A, Claude soạn để nhóm duyệt. Sửa Phần B sau này sửa trong migration mới, không đổi hợp đồng đã tạo |
+| 15 | Mẫu hợp đồng | Một mẫu mặc định gieo trong V13, tên "Hợp đồng cung cấp suất ăn công nghiệp (mẫu chuẩn)", Phần B ở Phụ lục A, Claude soạn, Mai Văn Khai duyệt ngày 25/11/2026. Sửa Phần B sau này sửa trong migration mới, không đổi hợp đồng đã tạo |
 | 16 | Thư viện PDF | `io.github.openhtmltopdf:openhtmltopdf-pdfbox` (nhánh còn bảo trì của openhtmltopdf), mẫu Thymeleaf `pdf/contract.html`, phông Noto Sans (giấy phép OFL) đặt trong `src/main/resources/fonts` |
 | 17 | Phân trang | Không phân trang các danh sách của đợt này |
 
@@ -234,7 +234,7 @@ Quy ước như các đợt trước: `ProblemDetail` có `detail` là câu thô
 | `price_list_package` | `CHECK (unit_price IS NULL OR unit_price >= 0)` (nháp cho phép trống) | BR-16.3 |
 | `meal_package` | `UNIQUE INDEX (price_list_package_id) WHERE price_list_package_id IS NOT NULL` | Q-84 |
 | `contract` | Thêm `version BIGINT NOT NULL DEFAULT 0`, `representative_a_title`, `representative_b_title VARCHAR(255)`, `serving_target VARCHAR(255)`, `sent_at TIMESTAMPTZ`, `sent_pdf_key VARCHAR(255)`, `confirmed_at TIMESTAMPTZ`, `confirmed_by_id BIGINT` (FK `user_account`), `scan_file_key`, `scan_file_name VARCHAR(255)`, `reject_reason TEXT`, `cancel_reason TEXT`, `created_at TIMESTAMPTZ NOT NULL`; `contract_no`, `status` NOT NULL | BR-18.9, BR-18.12, BR-18.13, BR-19.2 |
-| `contract` | `UNIQUE (contract_no)`; `UNIQUE INDEX (partnership_id) WHERE status IN ('DRAFT','SENT','REJECTED')` | BR-18.9, BR-18.2 |
+| `contract` | `UNIQUE INDEX (partnership_id) WHERE status IN ('DRAFT','SENT','REJECTED')`. Không đặt `UNIQUE (contract_no)` vì số hợp đồng theo dãy riêng của từng nhà cung cấp (hai nhà cung cấp cùng có HĐ-2026-0001); V14 bỏ ràng buộc đã tạo ở V13, tính duy nhất do khóa chính của `contract_number_counter` bảo đảm | BR-18.9, BR-18.2 |
 | `contract_number_counter` (mới) | `supplier_id BIGINT` FK, `year INTEGER`, `last_no INTEGER NOT NULL`, khóa chính `(supplier_id, year)`; tăng bằng `INSERT … ON CONFLICT DO UPDATE SET last_no = last_no + 1 RETURNING last_no` | BR-18.9 |
 | `contract_scope` | `UNIQUE (contract_id, meal_type_id)`; `serving_weekdays` lưu chuỗi `MON,TUE,…` | BR-18.7 |
 | `delivery_address` | `UNIQUE (contract_id)` (mỗi hợp đồng một địa chỉ) | BR-18.5 |
@@ -337,7 +337,7 @@ Sau khi lưu, khoảng giá và gói mẫu trên hồ sơ công khai (UC-11, UC-
 | GET | `/api/company/dashboard` | `COMPANY_ADMIN` | Thêm `pendingPriceLists`, `pendingContracts` vào phản hồi sẵn có |
 | GET | `/api/supplier/dashboard` | `SUPPLIER_ADMIN` | 200 `{ rejectedPriceLists, sentContracts }` (mục 6.1); ô "Lời mời mới" giữ endpoint `new-count` |
 
-## Phụ lục A. Phần B của mẫu hợp đồng mặc định (bản nháp, chờ nhóm duyệt)
+## Phụ lục A. Phần B của mẫu hợp đồng mặc định (đã duyệt 25/11/2026)
 
 Văn bản tĩnh, không có trường trộn (BR-18.3); mọi số liệu vận hành dẫn chiếu Phần A.
 

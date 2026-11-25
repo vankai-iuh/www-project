@@ -64,7 +64,7 @@ public class TemplatePriceService {
         Set<Long> seen = new HashSet<>();
         Map<String, String> priceErrors = new LinkedHashMap<>();
         for (int i = 0; i < r.items().size(); i++) {
-            TemplatePriceRequest.Item item = r.items().get(i);
+            TemplatePriceRequest.TemplatePriceEntry item = r.items().get(i);
             if (!own.containsKey(item.packageId())) {
                 throw new BusinessException(HttpStatus.NOT_FOUND, MealPackageService.NOT_FOUND);
             }
@@ -85,7 +85,7 @@ public class TemplatePriceService {
             }
         }
         existing.values().stream().filter(t -> !seen.contains(t.getMealPackage().getId())).forEach(items::delete);
-        for (TemplatePriceRequest.Item item : r.items()) {
+        for (TemplatePriceRequest.TemplatePriceEntry item : r.items()) {
             TemplatePriceItem t = existing.get(item.packageId());
             if (t != null) {
                 t.setSamplePrice(item.samplePrice());
