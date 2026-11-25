@@ -2,6 +2,7 @@ package www.n14.dto.order;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 import java.util.List;
 import www.n14.dto.order.EmployeeMenu.BookingView;
 
@@ -11,7 +12,7 @@ public final class BookingResults {
     private BookingResults() {}
 
     public record BookingRequest(@NotNull Long shiftDayId, @NotNull Long servingMenuId, @NotBlank String portionName,
-            List<Long> dishIds) {}
+            @Size(max = 50) List<Long> dishIds) {}
 
     public record BookingResult(BookingView booking, String message) {}
 }

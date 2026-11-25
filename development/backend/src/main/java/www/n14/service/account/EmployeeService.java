@@ -224,6 +224,8 @@ public class EmployeeService {
 
     /** BR-04.7: hủy các lượt đặt PLACED (ca chưa chốt) trong cùng giao dịch vô hiệu hóa (thiết kế đợt 7 mục 3.2). */
     void cancelOpenBookings(long employeeId) {
+        // Chờ lượt đặt đang ghi (BookingService khóa cùng dòng) xong rồi mới hủy; lượt đặt tới sau thấy tài khoản DISABLED.
+        employees.findForUpdate(employeeId).orElseThrow();
         registrations.cancelPlaced(employeeId, clock.instant());
     }
 

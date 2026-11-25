@@ -105,6 +105,25 @@ class OrderCloseTests extends OrderFixture {
     }
 
     @Test
+    @DisplayName("Lỗi 7b tìm ở E2E 7c: mã đơn trùng với đơn của nhà cung cấp khác cùng số hợp đồng (V14), vẫn chốt được (V19)")
+    void sameCodeOtherSupplier() throws Exception {
+        long other = id("insert into supplier (legal_name, display_name, status) values ('Công ty Hồng Phát', 'Hồng Phát', 'VERIFIED')");
+        long partnership = id("insert into partnership (started_at, status, company_id, supplier_id) values (now(), 'ACTIVE', ?, ?)",
+                companyId, other);
+        long otherContract = id("insert into contract (contract_no, status, partnership_id, contract_template_id, kitchen_id, "
+                + "created_at, start_date, end_date) select 'HĐ-2026-0001', 'ACTIVE', ?, contract_template_id, kitchen_id, now(), "
+                + "start_date, end_date from contract where id = ?", partnership, contractId);
+        jdbc.update("insert into meal_order (order_code, service_date, type, status, seq_no, contract_id, shift_day_id) "
+                + "values (?, ?, 'REGULAR', 'CLOSED', 1, ?, ?)", code(1), monday, otherContract, day(monday, dinnerShift));
+        openFor(monday);
+        book(employee, monday, dishM03).andExpect(status().isCreated());
+        at(monday.atTime(9, 0));
+        jobs.closeShifts();
+        assertThat(jdbc.queryForObject("select order_code from meal_order where contract_id = ?", String.class, contractId))
+                .isEqualTo(code(1));
+    }
+
+    @Test
     @DisplayName("T7-42 ca không có lượt đặt: không tạo đơn, không giữ số, email 0 suất")
     void emptyShift() throws Exception {
         openFor(monday);

@@ -44,8 +44,8 @@ Admin doanh nghiệp (/company)
   /company/price-lists/:id        Xem, xác nhận, từ chối bảng giá (UC-17)
   /company/contracts              Hợp đồng (UC-19, UC-21)
   /company/contracts/:id          Xác nhận hợp đồng, đính kèm bản scan, chấm dứt (UC-19, UC-21)
-  /company/orders                 Đơn hàng theo ngày, xác nhận nhận hàng (UC-38)
-  /company/orders/:id             Chi tiết đơn, nhập số thực nhận (UC-38)
+  /company/orders                 Đơn hàng theo ngày, xác nhận nhận hàng (UC-38)  [đã làm]
+  /company/orders/:id             Chi tiết đơn, nhập số thực nhận (UC-38)  [đã làm]
   /company/statements             Bảng kê, sổ đối soát (UC-22)
   /company/statements/:id         Chi tiết bảng kê, tạo phiếu thanh toán (UC-22)
 
@@ -62,8 +62,8 @@ Nhà cung cấp (/supplier)
   /supplier/contracts/:id         Lập, gửi, thu hồi, chấm dứt hợp đồng (UC-18, UC-21)
   /supplier/contracts/:id/setup   Ca ăn và thực đơn phục vụ của hợp đồng (UC-26, UC-27)
   /supplier/weekly-menus/:id      Lập và công bố thực đơn tuần (UC-29)
-  /supplier/orders                Đơn theo ngày (UC-37)
-  /supplier/orders/:id/delivery   Giao hàng, trang cho điện thoại (UC-37)
+  /supplier/orders                Đơn theo ngày (UC-37)  [đã làm]
+  /supplier/orders/:id            Phiếu giao nhận, trang cho điện thoại (UC-37)  [đã làm]
   /supplier/statements            Bảng kê, ghi nhận thu, lập bảng kê thủ công (UC-22)
   /supplier/statements/:id        Chi tiết bảng kê, xác nhận phiếu, hủy lần thu (UC-22)
   /supplier/payment-methods       Phương thức thanh toán (UC-22 luồng 4b)
@@ -163,7 +163,7 @@ Theo `docs/development-plan.md` (giai đoạn 1 đến 8) và chuỗi phụ thu�
 | 4 | Tìm nhà cung cấp (UC-12); mời hợp tác (UC-13); phản hồi lời mời (UC-14); nhân viên (UC-04) | Khách, Admin DN, NCC | Tạo quan hệ hợp tác; có nhân viên để đặt món ở đợt 7 | Xong (20/11/2026, `dot-4-hop-tac-nhan-vien.md`) |
 | 5 | Bảng giá (UC-16, UC-17); hợp đồng (UC-18, UC-19) | NCC, Admin DN | Có bảng giá và hợp đồng hiệu lực mới thiết lập được thực đơn | Xong (25/11/2026, `dot-5-bang-gia-hop-dong.md`) |
 | 6 | Ca ăn (UC-26); thực đơn phục vụ (UC-27); thực đơn tuần (UC-29) | NCC | Thực đơn tuần đã công bố mới mở được ca đặt món | Xong (25/11/2026, `dot-6-ca-an-thuc-don.md`) |
-| 7 | Đặt món (UC-32, ưu tiên điện thoại); đơn theo ngày, giao hàng (UC-37); nhận hàng (UC-38) | Nhân viên, NCC, Admin DN | Luồng dùng hằng ngày; kiểm hiệu năng NFR-04 (bỏ qua trong đợt 7 theo yêu cầu) | Đang làm: 7a, 7b xong (25/11/2026, `dot-7-dat-mon-giao-nhan.md`), còn 7c |
+| 7 | Đặt món (UC-32, ưu tiên điện thoại); đơn theo ngày, giao hàng (UC-37); nhận hàng (UC-38) | Nhân viên, NCC, Admin DN | Luồng dùng hằng ngày; kiểm hiệu năng NFR-04 (bỏ qua trong đợt 7 theo yêu cầu) | Đã làm: 7a, 7b, 7c (25/11/2026, `dot-7-dat-mon-giao-nhan.md`); chờ `qa-reviewer`, `security-reviewer` |
 | 8 | Bảng kê, phiếu thanh toán, phương thức thanh toán (UC-22) | Admin DN, NCC | Cần đơn đã hoàn thành ở đợt 7 | Backend tham khảo chưa có |
 | 9 | Tài khoản cá nhân và thông báo (UC-41); kết thúc hợp đồng, hợp tác (UC-21); khóa doanh nghiệp (UC-42) | Tất cả, Admin DN, NCC, Quản trị | Mức Should; làm khi các luồng Must đã chạy | Chưa làm |
 | 10 | Hoàn thiện trang chủ bốn vai trò: đủ ô "việc cần làm" từ các UC đã có | Tất cả | Gom dữ liệu thật của các đợt trước | Chưa làm |
