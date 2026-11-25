@@ -42,6 +42,8 @@ import SupplierVerificationDetailPage from "./routes/admin/supplier-verification
 import EmployeeMenuPage from "./routes/employee/menu-page";
 import { OrderPage, OrdersPage } from "./routes/orders-page";
 import { PaymentMethodsPage, StatementPage, StatementsPage } from "./routes/statements-page";
+import AccountPage from "./routes/account-page";
+import { ForgotPasswordPage, ResetPasswordPage } from "./routes/public/password-reset-pages";
 
 /** Trang chưa làm: tiêu đề và UC sẽ làm (design/ui/khung-dieu-huong.md mục 3, sitemap mục 2). */
 const todo = (path: string, title: string, uc: string) => ({
@@ -53,7 +55,8 @@ const todo = (path: string, title: string, uc: string) => ({
 export const router = createBrowserRouter([
   { path: "/", element: <RootRedirect /> },
   { path: "/login", element: <LoginPage /> },
-  { path: "/forgot-password", element: <RoleHomePage title="Quên mật khẩu" note="Màn hình này sẽ có ở UC-41." /> },
+  { path: "/forgot-password", element: <ForgotPasswordPage /> },
+  { path: "/reset-password", element: <ResetPasswordPage /> },
   { path: "/register", element: <RegisterPage /> },
   { path: "/register/company", element: <RegisterCompanyPage /> },
   { path: "/register/supplier", element: <RegisterSupplierPage /> },
@@ -67,7 +70,7 @@ export const router = createBrowserRouter([
     children: [
       {
         element: <RequireRole />,
-        children: [todo("/account", "Tài khoản", "UC-41"), { path: "/more", element: <MorePage /> }],
+        children: [{ path: "/account", element: <AccountPage /> }, { path: "/more", element: <MorePage /> }],
       },
       {
         element: <RequireRole role="PLATFORM_ADMIN" />,

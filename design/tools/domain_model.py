@@ -215,7 +215,9 @@ CLASSES = {
         ("body", "Text", "0.6 bước 4: nội dung HTML đã dựng từ mẫu"), ("lastError", "Text", "0.6 bước 5: lỗi gửi gần nhất"),
         ("dedupeKey", "String", "NFR-13: khóa chống gửi trùng"),
         ("attachmentFileKey", "String", "thiết kế đợt 5 mục 8, đề xuất 14: file đính kèm"),
-        ("attachmentName", "String", "thiết kế đợt 5 mục 8, đề xuất 14")], "glossary Hàng đợi thông báo"),
+        ("attachmentName", "String", "thiết kế đợt 5 mục 8, đề xuất 14"),
+        ("inApp", "Boolean", "UC-41 BR-41.5, thiết kế đợt 9 đề xuất 1"), ("linkPath", "String", "UC-41 BR-41.5"),
+        ("readAt", "DateTime", "UC-41 BR-41.5"), ("createdAt", "DateTime", "UC-41 BR-41.5")], "glossary Hàng đợi thông báo"),
 }
 
 # Quan hệ: (từ, tới, loại, multiplicity đầu "từ", multiplicity đầu "tới", nguồn)

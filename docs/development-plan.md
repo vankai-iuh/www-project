@@ -109,7 +109,7 @@ Mục tiêu: một khung chạy được từ đầu tới cuối (đăng nhập
   1. Service `NotificationService.notify(sựKiện, ngườiNhận, dữLiệu)` ghi outbox.
   2. Mẫu email bằng Thymeleaf, mỗi sự kiện một mẫu.
   3. Tác vụ gửi chạy mỗi phút, tăng `attempts`, ghi `sent_at`, dừng sau 5 lần.
-  4. Thông báo trong hệ thống (chuông, danh sách, đánh dấu đã đọc, UC-41): mô hình hiện chỉ có `NotificationOutbox`, chưa có nơi lưu trạng thái đã đọc. Quyết khi làm mục này: thêm class thông báo trong hệ thống vào `domain_model.py` (kèm dòng glossary) hay dùng chung outbox có cột đã đọc.
+  4. Thông báo trong hệ thống (chuông, danh sách, đánh dấu đã đọc, UC-41): đã làm ở đợt 9 bằng cách dùng chung `notification_outbox` có cột `in_app`, `link_path`, `read_at` (V22, `design/ui/dot-9-tai-khoan-thong-bao.md` mục 6 đề xuất 1, chờ xác nhận).
 - **Hoàn thành khi:** gửi thử một sự kiện thì Mailpit nhận email; tắt Mailpit thì thao tác nghiệp vụ vẫn thành công và email gửi lại khi bật.
 
 ### 0.7. Tác vụ theo lịch
