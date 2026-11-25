@@ -15,7 +15,7 @@ const ok = async (res: Promise<{ ok(): boolean; text(): Promise<string>; json():
 };
 
 /**
- * Nhà cung cấp có gói G01 (Phần mặn: Món mặn chính gồm "Món mặn G01"), món M01 thuộc Món mặn; bảng giá phiên bản 1 hiệu lực
+ * Nhà cung cấp có gói G00001 (Phần mặn: Món mặn chính gồm "Món mặn G00001"), món M00001 thuộc Món mặn; bảng giá phiên bản 1 hiệu lực
  * 15/01/2030 đã xác nhận; hợp đồng từ 01/02/2030 đến 31/12/2030, Thứ Hai và Thứ Ba, doanh nghiệp đã xác nhận (CONFIRMED).
  */
 export async function confirmedContract(page: Page, request: APIRequestContext, prefix: string) {
@@ -30,10 +30,10 @@ export async function confirmedContract(page: Page, request: APIRequestContext, 
 
   const categories = (await ok(request.get("/api/menu/dish-categories", { headers: sup }))) as { id: number; name: string }[];
   const categoryId = categories.find((c) => c.name === "Món mặn")!.id;
-  const item = await ok(request.post("/api/menu/structure-items", { headers: sup, data: { dishCategoryId: categoryId, displayName: "Món mặn G01" } }));
-  await ok(request.post("/api/menu/dishes", { headers: sup, data: { code: "M01", name: "Gà kho gừng", categoryIds: [categoryId] } }));
+  const item = await ok(request.post("/api/menu/structure-items", { headers: sup, data: { dishCategoryId: categoryId, displayName: "Món mặn G00001" } }));
+  await ok(request.post("/api/menu/dishes", { headers: sup, data: { name: "Gà kho gừng", categoryIds: [categoryId] } }));
   await ok(request.post("/api/menu/packages", {
-    headers: sup, data: { code: "G01", name: "Suất thường", portions: [{ name: "Phần mặn", groups: [{ dishCategoryId: categoryId, role: "MAIN", selectionQuantity: 1, structureItemIds: [item.id] }] }] },
+    headers: sup, data: { name: "Suất thường", portions: [{ name: "Phần mặn", groups: [{ dishCategoryId: categoryId, role: "MAIN", selectionQuantity: 1, structureItemIds: [item.id] }] }] },
   }));
   const templates = (await ok(request.get("/api/supplier/template-prices", { headers: sup }))) as { packageId: number }[];
   await ok(request.put("/api/supplier/template-prices", { headers: sup, data: { items: templates.map((t) => ({ packageId: t.packageId, samplePrice: 35000 })) } }));

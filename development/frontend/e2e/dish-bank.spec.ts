@@ -12,38 +12,36 @@ async function newSupplier(page: Page) {
   await expect(page.getByRole("heading", { name: "Ngân hàng món" })).toBeVisible();
 }
 
-async function addDish(page: Page, code: string, name: string, category?: string) {
+async function addDish(page: Page, name: string, category?: string) {
   await page.getByRole("button", { name: "Thêm món" }).click();
   const dialog = page.getByRole("dialog");
-  await dialog.getByLabel("Mã món").fill(code);
+  await expect(dialog.getByText("Mã món được cấp khi lưu.")).toBeVisible();
   await dialog.getByLabel("Tên món").fill(name);
   if (category) await dialog.getByRole("checkbox", { name: category, exact: true }).click();
   await dialog.getByRole("button", { name: "Lưu" }).click();
   return dialog;
 }
 
-test("nhà cung cấp mới thấy tám nhóm mặc định, thêm nhóm trùng mã ra câu 3e.2.1", async ({ page }) => {
+test("nhà cung cấp mới thấy tám nhóm mặc định, thêm nhóm trùng tên ra câu 3e.2.1", async ({ page }) => {
   await newSupplier(page);
   await page.goto("/supplier/dishes?tab=categories");
   await expect(page.getByRole("main").getByRole("listitem")).toHaveCount(8);
   await expect(page.getByText("Món mặn", { exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Thêm nhóm món" }).click();
-  await page.getByLabel("Mã", { exact: true }).fill("khac");
   await page.getByLabel("Tên", { exact: true }).fill("Món khác");
   await page.getByRole("button", { name: "Lưu" }).click();
   await expect(page.getByText("Đã thêm nhóm món Món khác.")).toBeVisible();
   await page.getByRole("button", { name: "Thêm nhóm món" }).click();
-  await page.getByLabel("Mã", { exact: true }).fill("KHAC");
-  await page.getByLabel("Tên", { exact: true }).fill("Món khác nữa");
+  await page.getByLabel("Tên", { exact: true }).fill("MÓN KHÁC");
   await page.getByRole("button", { name: "Lưu" }).click();
-  await expect(page.getByText("Mã nhóm món đã tồn tại.")).toBeVisible();
+  await expect(page.getByText("Tên nhóm món đã tồn tại.")).toBeVisible();
 });
 
-test("thêm món có nhóm Món mặn, lọc theo nhóm; trùng mã ra câu 4.1", async ({ page }) => {
+test("thêm món có nhóm Món mặn, mã do hệ thống cấp theo thứ tự, lọc theo nhóm", async ({ page }) => {
   await newSupplier(page);
   await expect(page.getByText("Chưa có món nào. Bấm Thêm món để bắt đầu.")).toBeVisible();
-  await addDish(page, "m01", "Gà kho gừng", "Món mặn");
-  await expect(page.getByText("Đã thêm món Gà kho gừng (M01).")).toBeVisible();
+  await addDish(page, "Gà kho gừng", "Món mặn");
+  await expect(page.getByText("Đã thêm món Gà kho gừng (M00001).")).toBeVisible();
   await expect(page.getByText("Gà kho gừng", { exact: true })).toBeVisible();
 
   await page.getByRole("combobox", { name: "Nhóm món" }).click();
@@ -53,24 +51,26 @@ test("thêm món có nhóm Món mặn, lọc theo nhóm; trùng mã ra câu 4.1"
   await page.getByRole("option", { name: "Món mặn" }).click();
   await expect(page.getByText("Gà kho gừng", { exact: true })).toBeVisible();
 
-  // Mã trùng: hộp xác nhận không nhóm hiện trước, bấm Vẫn lưu rồi mới ra câu 4.1.
-  const dialog = await addDish(page, "M01", "Món trùng");
-  await page.getByRole("button", { name: "Vẫn lưu" }).click();
-  await expect(dialog.getByText("Mã món đã tồn tại.")).toBeVisible();
+  // Món thứ hai nhận số kế tiếp; khi sửa, mã hiện chỉ đọc.
+  await addDish(page, "Cá kho tộ", "Món mặn");
+  await expect(page.getByText("Đã thêm món Cá kho tộ (M00002).")).toBeVisible();
+  await page.getByRole("button", { name: "Sửa món Cá kho tộ" }).click();
+  await expect(page.getByRole("dialog").getByLabel("Mã món")).toHaveValue("M00002");
+  await expect(page.getByRole("dialog").getByLabel("Mã món")).toHaveAttribute("readonly", "");
 });
 
 test("ngừng sử dụng rồi dùng lại, rồi xóa món", async ({ page }) => {
   await newSupplier(page);
-  await addDish(page, "M05", "Canh chua", "Canh");
-  await expect(page.getByText("Đã thêm món Canh chua (M05).")).toBeVisible();
+  await addDish(page, "Canh chua", "Canh");
+  await expect(page.getByText("Đã thêm món Canh chua (M00001).")).toBeVisible();
   await page.getByRole("button", { name: "Ngừng sử dụng món Canh chua" }).click();
   await expect(page.getByText("Đã ngừng sử dụng món Canh chua.")).toBeVisible();
   await page.getByRole("button", { name: "Dùng lại món Canh chua" }).click();
   await expect(page.getByText("Đã dùng lại món Canh chua.")).toBeVisible();
   await page.getByRole("button", { name: "Xóa món Canh chua" }).click();
-  await expect(page.getByText("Xóa món Canh chua (M05)? Thao tác này không hoàn tác được.")).toBeVisible();
+  await expect(page.getByText("Xóa món Canh chua (M00001)? Thao tác này không hoàn tác được.")).toBeVisible();
   await page.getByRole("dialog").getByRole("button", { name: "Xóa", exact: true }).click();
-  await expect(page.getByText("Đã xóa món Canh chua (M05).")).toBeVisible();
+  await expect(page.getByText("Đã xóa món Canh chua (M00001).")).toBeVisible();
 });
 
 test("ngừng dùng một nhóm thì nhóm không còn trong hộp thoại thêm món", async ({ page }) => {
@@ -84,12 +84,12 @@ test("ngừng dùng một nhóm thì nhóm không còn trong hộp thoại thêm
   await expect(page.getByRole("checkbox", { name: "Món mặn" })).toBeVisible();
 });
 
-test("mã 20 ký tự không đè ô tên món", async ({ page, isMobile }) => {
+test("mã món không đè ô tên món", async ({ page, isMobile }) => {
   test.skip(isMobile, "Chỉ kiểm bố cục bảng ở máy tính");
   await newSupplier(page);
-  await addDish(page, "abcdefghij_123456789", "Món mã dài", "Món mặn");
-  await expect(page.getByText("Đã thêm món Món mã dài (ABCDEFGHIJ_123456789).")).toBeVisible();
-  const code = await page.getByText("ABCDEFGHIJ_123456789", { exact: true }).boundingBox();
+  await addDish(page, "Món mã dài", "Món mặn");
+  await expect(page.getByText("Đã thêm món Món mã dài (M00001).")).toBeVisible();
+  const code = await page.getByText("M00001", { exact: true }).boundingBox();
   const name = await page.getByText("Món mã dài", { exact: true }).boundingBox();
   expect(code!.x + code!.width).toBeLessThanOrEqual(name!.x);
   // Ba nút thao tác nằm một hàng.

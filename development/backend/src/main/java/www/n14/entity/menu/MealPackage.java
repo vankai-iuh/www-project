@@ -81,8 +81,7 @@ public class MealPackage {
         return copy;
     }
 
-    public void rename(String code, String name) {
-        this.code = code;
+    public void rename(String name) {
         this.name = name;
     }
 

@@ -184,8 +184,8 @@ function PortionBlock({ i, control, onRemove, s }: { i: number; control: Control
  * Trình soạn gói suất mẫu (design/ui/UC-28-goi-suat-mau.md mục 2 đến 4). Nhận dữ liệu đầu và hàm gửi qua props để UC-16 dùng lại khi sửa bản chép.
  * Lỗi hiển thị theo khóa phẳng portions[i].groups[j].field, cùng dạng với `errors` của backend.
  */
-export function PackageEditor({ defaultValues, codeLocked, cancelTo = "/supplier/packages", onSubmit }: {
-  defaultValues: PackageFormValues; codeLocked?: boolean; cancelTo?: string; onSubmit: (request: PackageRequest) => Promise<void>;
+export function PackageEditor({ defaultValues, cancelTo = "/supplier/packages", onSubmit }: {
+  defaultValues: PackageFormValues; cancelTo?: string; onSubmit: (request: PackageRequest) => Promise<void>;
 }) {
   const navigate = useNavigate();
   const form = useForm<PackageFormValues>({ defaultValues });
@@ -239,17 +239,12 @@ export function PackageEditor({ defaultValues, codeLocked, cancelTo = "/supplier
       <div className="space-y-4">
         {(problem || errors.portions) && <ErrorBox>{problem ?? errors.portions}</ErrorBox>}
         <div className="grid gap-4 md:grid-cols-[10rem_1fr]">
-          <Controller name="code" control={form.control} render={({ field }) => (
-            <Field>
-              <FieldLabel htmlFor="package-code">Mã gói</FieldLabel>
-              <Input
-                id="package-code" maxLength={20} readOnly={codeLocked} aria-invalid={!!errors.code} {...field}
-                onChange={(e) => field.onChange(e.target.value.toUpperCase())}
-              />
-              {codeLocked && <p className="text-[0.8125rem] text-muted-foreground">{MSG.codeLocked}</p>}
-              {err("code")}
-            </Field>
-          )} />
+          <Field>
+            <FieldLabel htmlFor="package-code">Mã gói</FieldLabel>
+            {defaultValues.code
+              ? <Input id="package-code" readOnly value={defaultValues.code} />
+              : <p id="package-code" className="text-[0.9375rem] text-muted-foreground">Mã gói được cấp khi lưu.</p>}
+          </Field>
           <Controller name="name" control={form.control} render={({ field }) => (
             <Field>
               <FieldLabel htmlFor="package-name">Tên gói</FieldLabel>

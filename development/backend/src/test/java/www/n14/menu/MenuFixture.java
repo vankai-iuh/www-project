@@ -52,8 +52,8 @@ abstract class MenuFixture extends IntegrationTest {
         jdbc.update("insert into contract_scope (serving_weekdays, contract_id, meal_type_id) values "
                 + "('MON,TUE,WED,THU,FRI,SAT', ?, ?)", contractId, lunch);
 
-        catMain = id("insert into dish_category (code, name, status, supplier_id) values ('MM', 'Món mặn', 'ACTIVE', ?)", supplierId);
-        catSoup = id("insert into dish_category (code, name, status, supplier_id) values ('MCANH', 'Canh', 'ACTIVE', ?)", supplierId);
+        catMain = id("insert into dish_category (name, status, supplier_id) values ('Món mặn', 'ACTIVE', ?)", supplierId);
+        catSoup = id("insert into dish_category (name, status, supplier_id) values ('Canh', 'ACTIVE', ?)", supplierId);
         itemMain1 = item(catMain, "Món mặn 1");
         itemMain2 = item(catMain, "Món mặn 2");
         itemSoup1 = item(catSoup, "Canh 1");

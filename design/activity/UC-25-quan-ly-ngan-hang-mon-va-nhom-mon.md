@@ -1,5 +1,7 @@
 # Activity: UC-25 Quản lý ngân hàng món và nhóm món
 
+> **Cần vẽ lại (Q-91, 25/11/2026).** Mã do hệ thống cấp nên sơ đồ phải bỏ bước "Kiểm tra mã món chưa trùng" và nhánh ngoại lệ 4.1; luồng 3e kiểm tên nhóm thay cho mã nhóm. Bảng truy vết dưới đây còn theo bản trước Q-91.
+
 > Sinh tự động bằng `design/activity/tools/gen_trace_from_specs.py` từ UC-25 trong `analysis/uc/uc-specs.md` (ngày 17/11/2026). Chờ người dùng rà theo mẫu chuẩn UC-13. Sửa đặc tả thì chạy lại script; sửa tay file này thì xóa dòng "Sinh tự động" để script không ghi đè.
 
 | | |

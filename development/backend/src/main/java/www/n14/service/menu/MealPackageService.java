@@ -40,19 +40,17 @@ import www.n14.repository.supplier.SupplierRepository;
 public class MealPackageService {
 
     public static final String NOT_FOUND = "Không tìm thấy gói suất.";
-    static final String DUPLICATE_CODE = "Mã gói đã tồn tại.";                                                  // 12.4
-    static final String CODE_LOCKED = "Mã gói đã được dùng trong bảng giá nên không sửa được.";                 // 3a.2.1
     static final String USED_IN_PRICE_LIST =
             "Gói đã được dùng trong bảng giá nên không xóa được. Bạn có thể chọn Ngừng dùng.";                  // 3b.2.1
-    private static final String UNIQUE_CODE = "ux_meal_package_supplier_code";
 
     private final MealPackageRepository packages;
     private final DishCategoryRepository categories;
     private final DishStructureItemRepository items;
     private final SupplierRepository suppliers;
+    private final CodeSequence codes;
     private final Clock clock;
 
-    /** Bước 2: sắp theo mã, bỏ gói đã xóa; status null là không lọc. */
+    /** Bước 2: sắp theo thứ tự tạo, bỏ gói đã xóa; status null là không lọc. */
     @Transactional(readOnly = true)
     public List<PackageSummary> list(long supplierId, RecordStatus status) {
         List<MealPackage> found = packages.findForList(supplierId, status);
@@ -68,35 +66,24 @@ public class MealPackageService {
         return response(own(supplierId, id));
     }
 
-    /** Bước 3 đến 12: kiểm mã (12.4, gồm cả mã của gói đã xóa), kiểm cơ cấu, lưu cả cây. */
+    /** Bước 3 đến 12: kiểm cơ cấu, cấp mã (BR-28.7), lưu cả cây. */
     @Transactional
     public PackageResponse create(long supplierId, PackageRequest r) {
-        if (packages.existsBySupplierIdAndCode(supplierId, r.code())) {
-            throw duplicateCode();
-        }
         Built built = check(supplierId, r, Set.of(), Set.of());
-        MealPackage p = new MealPackage(r.code(), r.name(), suppliers.getReferenceById(supplierId));
+        MealPackage p = new MealPackage(codes.next(supplierId, CodeSequence.PACKAGE), r.name(),
+                suppliers.getReferenceById(supplierId));
         fill(p, r, built);
-        return response(save(p));
+        return response(packages.saveAndFlush(p));
     }
 
-    /** Luồng 3a: đổi mã chỉ khi gói chưa dùng trong bảng giá (3a.2.1); xóa toàn bộ phần cũ rồi tạo lại (BR-28.7). */
+    /** Luồng 3a: mã không đổi (BR-28.7); xóa toàn bộ phần cũ rồi tạo lại. */
     @Transactional
     public PackageResponse update(long supplierId, long id, PackageRequest r) {
-        MealPackage p = own(supplierId, id);
-        if (!p.getCode().equals(r.code())) {
-            if (used(p)) {
-                throw new BusinessException(HttpStatus.CONFLICT, CODE_LOCKED, Map.of("errors", Map.of("code", CODE_LOCKED)));
-            }
-            if (packages.existsBySupplierIdAndCode(supplierId, r.code())) {
-                throw duplicateCode();
-            }
-        }
-        return response(replaceStructure(supplierId, p, r));
+        return response(replaceStructure(supplierId, own(supplierId, id), r));
     }
 
     /**
-     * Kiểm rồi thay cả cây cơ cấu và tên (mã theo r). Dùng chung cho gói mẫu (luồng 3a) và bản chép trong bảng giá
+     * Kiểm rồi thay cả cây cơ cấu và tên; mã giữ nguyên. Dùng chung cho gói mẫu (luồng 3a) và bản chép trong bảng giá
      * nháp (UC-16, BR-16.8); nhóm, cơ cấu món đã có trong gói được giữ dù đã ngừng dùng.
      */
     public MealPackage replaceStructure(long supplierId, MealPackage p, PackageRequest r) {
@@ -109,11 +96,11 @@ public class MealPackageService {
             }
         }
         Built built = check(supplierId, r, keptCategories, keptItems);
-        p.rename(r.code(), r.name());
+        p.rename(r.name());
         p.getPortions().clear();
         packages.flush();   // xóa cây cũ trước khi chèn cây mới
         fill(p, r, built);
-        return save(p);
+        return packages.saveAndFlush(p);
     }
 
     /** Câu lỗi cơ cấu đầu tiên của gói đã lưu, null khi hợp lệ (UC-16 câu 6.1); nhóm, cơ cấu món của gói coi như giữ. */
@@ -130,7 +117,7 @@ public class MealPackageService {
                             g.getItems().stream().map(DishStructureItem::getId).toList());
                 }).toList())).toList();
         PackageStructureValidator.Result result = PackageStructureValidator.validate(
-                new PackageRequest(p.getCode(), p.getName(), portions),
+                new PackageRequest(p.getName(), portions),
                 new PackageStructureValidator.Catalog(categories, items, categories.keySet(), items.keySet()));
         return result == null ? null : result.detail();
     }
@@ -206,18 +193,6 @@ public class MealPackageService {
         }
     }
 
-    private MealPackage save(MealPackage p) {
-        try {
-            return packages.saveAndFlush(p);
-        } catch (DataIntegrityViolationException e) {
-            // Hai yêu cầu cùng mã đến cùng lúc: chỉ mục chặn; lỗi ràng buộc khác ném tiếp.
-            if (DishCategoryService.violates(e, UNIQUE_CODE)) {
-                throw duplicateCode();
-            }
-            throw e;
-        }
-    }
-
     private PackageResponse response(MealPackage p) {
         PriceRow r = prices(List.of(p.getId())).get(p.getId());
         return PackageResponse.from(p, r.getUsed(), r.getSamplePrice());
@@ -239,7 +214,4 @@ public class MealPackageService {
                 .orElseThrow(() -> new BusinessException(HttpStatus.NOT_FOUND, NOT_FOUND));
     }
 
-    private static BusinessException duplicateCode() {
-        return new BusinessException(HttpStatus.CONFLICT, DUPLICATE_CODE, Map.of("errors", Map.of("code", DUPLICATE_CODE)));
-    }
 }

@@ -26,15 +26,15 @@ async function fillGroup(page: Page, i: number, j: number, category: string, new
   }
 }
 
-async function newPackageHeader(page: Page, code: string, name: string) {
+async function newPackageHeader(page: Page, name: string) {
   await page.goto("/supplier/packages/new");
-  await page.getByLabel("Mã gói").fill(code);
+  await expect(page.getByText("Mã gói được cấp khi lưu.")).toBeVisible();
   await page.getByLabel("Tên gói").fill(name);
 }
 
 /** Gói một phần một nhóm Món chính, đủ để lưu. */
-async function simplePackage(page: Page, code: string, name: string, role?: "Món phụ") {
-  await newPackageHeader(page, code, name);
+async function simplePackage(page: Page, name: string, role?: "Món phụ") {
+  await newPackageHeader(page, name);
   await portion(page, 1).getByLabel("Tên phần").fill("Phần chay");
   await fillGroup(page, 1, 1, "Món chay", 1);
   if (role) {
@@ -44,12 +44,11 @@ async function simplePackage(page: Page, code: string, name: string, role?: "Mó
   await page.getByRole("button", { name: "Lưu", exact: true }).click();
 }
 
-test("tạo gói G01 hai phần với cơ cấu món thêm nội dòng, lưu và thấy cơ cấu tóm tắt", async ({ page }) => {
+test("tạo gói G00001 hai phần với cơ cấu món thêm nội dòng, lưu và thấy cơ cấu tóm tắt", async ({ page }) => {
   await newSupplier(page);
   await expect(page.getByText("Chưa có gói suất mẫu nào. Bấm Thêm gói để bắt đầu.")).toBeVisible();
   await page.getByRole("link", { name: "Thêm gói" }).click();
   await expect(page).toHaveURL(/\/supplier\/packages\/new$/);
-  await page.getByLabel("Mã gói").fill("g01");
   await page.getByLabel("Tên gói").fill("Suất thường");
   await portion(page, 1).getByLabel("Tên phần").fill("Phần mặn");
   await fillGroup(page, 1, 1, "Món mặn", 2);
@@ -63,30 +62,30 @@ test("tạo gói G01 hai phần với cơ cấu món thêm nội dòng, lưu và
   await fillGroup(page, 2, 1, "Món chay", 1);
   await expect(page.getByRole("region", { name: "Cơ cấu suất" })).toContainText("Chọn 1 trong 2");
   await page.getByRole("button", { name: "Lưu", exact: true }).click();
-  await expect(page.getByText("Đã lưu gói Suất thường (G01).")).toBeVisible();
+  await expect(page.getByText("Đã lưu gói Suất thường (G00001).")).toBeVisible();
   await expect(page).toHaveURL(/\/supplier\/packages$/);
   await expect(page.getByText("Phần mặn: Món mặn (Chọn 1 trong 2), Cơm (Đi kèm), Canh (Đi kèm)")).toBeVisible();
   await expect(page.getByText("Phần chay: Món chay (Đi kèm)")).toBeVisible();
   await expect(page.getByText("Chưa có giá mẫu")).toBeVisible();
 
-  // 12.4 mã trùng
-  await simplePackage(page, "G01", "Gói trùng mã");
-  await expect(page.getByText("Mã gói đã tồn tại.")).toBeVisible();
+  // Gói thứ hai nhận số kế tiếp (BR-28.7).
+  await simplePackage(page, "Suất thứ hai");
+  await expect(page.getByText("Đã lưu gói Suất thứ hai (G00002).")).toBeVisible();
 });
 
-test("phần không có Món chính ra câu 12.1; sửa tên gói; ngừng dùng rồi dùng lại; xóa rồi tạo lại cùng mã ra câu 12.4", async ({ page }) => {
+test("phần không có Món chính ra câu 12.1; sửa tên gói; ngừng dùng rồi dùng lại; xóa rồi tạo gói mới không dùng lại mã", async ({ page }) => {
   await newSupplier(page);
-  await simplePackage(page, "G02", "Suất phụ", "Món phụ");
+  await simplePackage(page, "Suất phụ", "Món phụ");
   await expect(page.getByText("Mỗi phần cần đúng một nhóm Món chính.")).toBeVisible();
   await group(page, 1, 1).getByRole("combobox", { name: "Loại món" }).click();
   await page.getByRole("option", { name: "Món chính" }).click();
   await page.getByRole("button", { name: "Lưu", exact: true }).click();
-  await expect(page.getByText("Đã lưu gói Suất phụ (G02).")).toBeVisible();
+  await expect(page.getByText("Đã lưu gói Suất phụ (G00001).")).toBeVisible();
 
   await page.getByRole("link", { name: "Sửa gói Suất phụ" }).click();
   await page.getByLabel("Tên gói").fill("Suất chay");
   await page.getByRole("button", { name: "Lưu", exact: true }).click();
-  await expect(page.getByText("Đã lưu gói Suất chay (G02).")).toBeVisible();
+  await expect(page.getByText("Đã lưu gói Suất chay (G00001).")).toBeVisible();
 
   await page.getByRole("button", { name: "Ngừng dùng gói Suất chay" }).click();
   await expect(page.getByText("Đã ngừng dùng gói Suất chay.")).toBeVisible();
@@ -94,12 +93,12 @@ test("phần không có Món chính ra câu 12.1; sửa tên gói; ngừng dùng
   await expect(page.getByText("Đã dùng lại gói Suất chay.")).toBeVisible();
 
   await page.getByRole("button", { name: "Xóa gói Suất chay" }).click();
-  await expect(page.getByText("Xóa gói Suất chay (G02)? Mã gói sẽ không dùng lại được.")).toBeVisible();
+  await expect(page.getByText("Xóa gói Suất chay (G00001)? Mã gói sẽ không dùng lại được.")).toBeVisible();
   await page.getByRole("dialog").getByRole("button", { name: "Xóa", exact: true }).click();
-  await expect(page.getByText("Đã xóa gói Suất chay (G02).")).toBeVisible();
+  await expect(page.getByText("Đã xóa gói Suất chay (G00001).")).toBeVisible();
 
-  await simplePackage(page, "G02", "Gói mới");
-  await expect(page.getByText("Mã gói đã tồn tại.")).toBeVisible();
+  await simplePackage(page, "Gói mới");
+  await expect(page.getByText("Đã lưu gói Gói mới (G00002).")).toBeVisible();
 });
 
 test("rời trình soạn khi có thay đổi chưa lưu thì hỏi xác nhận", async ({ page }) => {
@@ -117,8 +116,8 @@ test("rời trình soạn khi có thay đổi chưa lưu thì hỏi xác nhận"
 
 test("thẻ Cơ cấu món: thêm, đổi tên, ngừng dùng rồi dùng lại; xóa mục đang dùng trong gói bị chặn, mục chưa dùng xóa được", async ({ page }) => {
   await newSupplier(page);
-  await simplePackage(page, "G03", "Suất dùng cơ cấu");
-  await expect(page.getByText("Đã lưu gói Suất dùng cơ cấu (G03).")).toBeVisible();
+  await simplePackage(page, "Suất dùng cơ cấu");
+  await expect(page.getByText("Đã lưu gói Suất dùng cơ cấu (G00001).")).toBeVisible();
   await page.goto("/supplier/dishes?tab=structure-items");
   await expect(page.getByText("Món chay 1", { exact: true })).toBeVisible();
 

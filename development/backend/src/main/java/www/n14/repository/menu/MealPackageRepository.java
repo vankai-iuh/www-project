@@ -11,18 +11,15 @@ import www.n14.entity.menu.RecordStatus;
 
 public interface MealPackageRepository extends JpaRepository<MealPackage, Long> {
 
-    /** UC-28 bước 2: gói mẫu của nhà cung cấp, sắp theo mã, bỏ gói đã xóa. */
+    /** UC-28 bước 2: gói mẫu của nhà cung cấp theo thứ tự tạo (cũng là thứ tự mã), bỏ gói đã xóa. */
     @Query("""
             select p from MealPackage p
             where p.supplier.id = :supplierId and p.deletedAt is null and (:status is null or p.status = :status)
-            order by p.code""")
+            order by p.id""")
     List<MealPackage> findForList(Long supplierId, RecordStatus status);
 
     /** Gói chỉ đọc, sửa được qua đúng nhà cung cấp sở hữu (chống IDOR); gói đã xóa coi như không có. */
     Optional<MealPackage> findByIdAndSupplierIdAndDeletedAtIsNull(Long id, Long supplierId);
-
-    /** Gồm cả gói đã xóa: mã không tái sử dụng (BR-28.7). */
-    boolean existsBySupplierIdAndCode(Long supplierId, String code);
 
     /**
      * Giá mẫu (template_price_item) và cờ đã dùng trong bảng giá: có giá mẫu, hoặc có bản chép cùng mã thuộc bảng giá

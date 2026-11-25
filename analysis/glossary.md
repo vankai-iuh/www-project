@@ -13,13 +13,13 @@
 | Lời mời hợp tác | `Invitation` | Yêu cầu hợp tác do doanh nghiệp gửi NCC qua email |
 | Yêu cầu kết nối | `ConnectionRequest` | NCC mời doanh nghiệp kết nối (có thể kèm bảng giá, link đăng ký nếu DN chưa có tài khoản) **Giai đoạn 2** (ADR-006). |
 | Quan hệ hợp tác | `Partnership` | Hình thành khi bên nhận chấp nhận lời mời (DN→NCC) hoặc yêu cầu kết nối (NCC→DN); điều kiện để gửi bảng giá/hợp đồng Trạng thái `ACTIVE` / `ENDED`; một bên kết thúc khi không còn hợp đồng chưa kết thúc (Q-66). |
-| Ngân hàng món ăn | `Dish` | Danh mục món của NCC, mỗi món có mã (vd M01) và thuộc một hoặc nhiều nhóm món (Q-58) |
+| Ngân hàng món ăn | `Dish` | Danh mục món của NCC, mỗi món có mã do hệ thống cấp (vd M00001, Q-91) và thuộc một hoặc nhiều nhóm món (Q-58) |
 | Nhóm món | `DishCategory` | Danh mục phân loại món do NCC tự quản lý (bộ mặc định: Món mặn, Món chay, Cơm, Canh, Canh chay, Xào, Xào chay, Tráng miệng). Liên kết nhiều–nhiều với `Dish`. Dùng để lọc món khi điền dòng thực đơn tuần (Q-58). Trước Q-58 tài liệu gọi khái niệm này là "loại món" |
 | Loại món | `PortionDishGroup.role` (`MAIN` / `SIDE`) | Vai trò của một nhóm món trong phần: Món chính hoặc Món phụ (Q-58). Không quyết định việc chọn món; dùng để hiển thị, ghi dòng đơn theo món chính và ẩn phần khi không còn món chính (Q-74). Trước Q-58 tài liệu gọi là "nhóm Món chính / Món phụ" |
 | Định lượng | `DishIngredient` | Nguyên liệu và khối lượng cho 1 phần của một món **Giai đoạn 2** (Q-42, cập nhật 13/11/2026). |
 | Nguyên liệu | `Ingredient` | Danh mục nguyên liệu của NCC (tên, đơn vị tính), dùng cho định lượng **Giai đoạn 2** (Q-42). |
 | Bảng giá | `PriceList` | Bảng giá theo **gói suất**, có **phiên bản**, chỉ có hiệu lực khi doanh nghiệp xác nhận; áp theo ngày phục vụ; gói trong mỗi phiên bản là bản chép riêng kèm cơ cấu suất (Q-84) |
-| Gói suất | `MealPackage` | Một dòng của bảng giá (vd G01 Suất thường): **cơ cấu suất** + đơn giá (đã gồm vận chuyển). Có gói mẫu của NCC và gói trong từng phiên bản bảng giá. Gói mẫu (UC-28) chỉ gồm mã, tên và cơ cấu suất; giá mẫu nằm ở bảng giá mẫu |
+| Gói suất | `MealPackage` | Một dòng của bảng giá (vd G00001 Suất thường): **cơ cấu suất** + đơn giá (đã gồm vận chuyển). Có gói mẫu của NCC và gói trong từng phiên bản bảng giá. Gói mẫu (UC-28) chỉ gồm mã, tên và cơ cấu suất; giá mẫu nằm ở bảng giá mẫu |
 | Bảng giá mẫu | `TemplatePriceList` | Mỗi NCC một bảng: các gói mẫu kèm **giá mẫu**; không phiên bản, không cần xác nhận. Nguồn của giá tham khảo trên hồ sơ công khai và của phiên bản 1 bảng giá riêng (UC-16, S-02) |
 | Cơ cấu suất (cơ cấu cam kết) | `Portion`, `PortionDishGroup` (nối nhiều–nhiều với `DishStructureItem`) thuộc `MealPackage` | Cấu trúc chi tiết NCC cam kết cho một gói, khai **một lần trong gói** (Q-53); thực đơn phục vụ và thực đơn tuần dùng lại, không khai lại |
 | Hợp đồng | `Contract` | Chỉ ở trạng thái *Hiệu lực* sau khi doanh nghiệp xác nhận trên hệ thống A xác nhận khi chưa tới ngày bắt đầu thì ở `CONFIRMED` (chờ hiệu lực), hủy theo thỏa thuận thì `CANCELLED` (Q-68); NCC cũng hủy được bản nháp hoặc hợp đồng bị từ chối, và thu hồi được hợp đồng đã gửi về nháp (Q-78). Hợp đồng kế tiếp của cùng cặp lập được khi hợp đồng cũ còn hiệu lực, thời hạn không giao nhau (Q-67). |
@@ -57,7 +57,7 @@
 | Dòng đơn | `OrderLine` | Một dòng của đơn hàng theo gói, phần, món, lưu bản sao tên và đơn giá tại thời điểm chốt cùng số suất đặt, giao, nhận (BR-34.6, BR-34.8). |
 | Nhân viên NCC | `SupplierStaff` | Tài khoản của NCC với vai trò Quản lý / Bếp / Giao hàng **Giai đoạn 2** (ADR-006). |
 | Giờ giao thực tế | `Order.deliveredAt` | Lúc tài xế bấm Đã giao; dùng tính tỷ lệ đúng giờ và mốc 2 giờ để F đánh dấu hoàn thành |
-| Đơn hàng | `Order` (bảng `meal_order`) | Gom các lượt đặt món của một doanh nghiệp trong một ca/ngày **theo từng hợp đồng (NCC)** khi chốt; lưu cố định đơn giá. Loại: `REGULAR` / `SUPPLEMENTARY`. Mã đơn dạng <số hợp đồng>-<yyyyMMdd>-<loại bữa>-<số thứ tự>; dòng đơn lưu bản sao tên gói, phần, món (Q-81) |
+| Đơn hàng | `Order` (bảng `meal_order`) | Gom các lượt đặt món của một doanh nghiệp trong một ca/ngày **theo từng hợp đồng (NCC)** khi chốt; lưu cố định đơn giá. Loại: `REGULAR` / `SUPPLEMENTARY`. Mã đơn dạng <số hợp đồng>-<yyyyMMdd>-<số thứ tự trong ngày> (Q-92); dòng đơn lưu bản sao tên gói, phần, món (Q-81) |
 | Đơn bổ sung | `Order` (type `SUPPLEMENTARY`) | Admin DN lập sau khi ca chốt để thêm suất; NCC phải chấp nhận **Giai đoạn 2** (ADR-006). |
 | Chốt đơn | `OrderClosing` | Khóa đặt món khi đóng ca và chốt số lượng |
 | Phiếu tổng hợp sản xuất | `ProductionSummary` | Số phần từng món và nguyên liệu cần (số phần × định lượng) **Giai đoạn 2** (ADR-006). |
@@ -67,12 +67,12 @@
 | Phụ lục hợp đồng | `ContractAppendix` | Thay đổi địa chỉ giao, chu kỳ thanh toán, gia hạn khi HĐ đang hiệu lực; A phải xác nhận |
 | Địa chỉ giao hàng | `DeliveryAddress` | Thuộc hợp đồng; Tỉnh/TP → Phường/Xã (2 cấp), người nhận, ghi chú |
 | Kỳ thanh toán | `BillingPeriod` | Ngày / Tuần / Tháng / Quý theo hợp đồng |
-| Bảng kê thanh toán | `Statement` | Tổng hợp giá trị các đơn `COMPLETED` trong kỳ (không cần A xác nhận lại); F ghi nhận đã thu Khi hợp đồng kết thúc có **bảng kê cuối**; đơn hoàn thành sau đó vào **bảng kê bổ sung** mang nhãn "Trễ" (Q-70). |
+| Bảng kê thanh toán | `Statement` | Số bảng kê dạng BK-<năm>-<5 chữ số> theo dãy của NCC (Q-93). Tổng hợp giá trị các đơn `COMPLETED` trong kỳ (không cần A xác nhận lại); F ghi nhận đã thu Khi hợp đồng kết thúc có **bảng kê cuối**; đơn hoàn thành sau đó vào **bảng kê bổ sung** mang nhãn "Trễ" (Q-70). |
 | Khiếu nại đơn | `OrderDispute` | A đề nghị số suất chấp nhận khác; hai bên tự thống nhất |
 | Yêu cầu hỗ trợ | `SupportTicket` | Doanh nghiệp/NCC gửi lên nền tảng; trao đổi theo luồng tin nhắn; căn cứ xử lý vi phạm |
 | Xử lý vi phạm | `SupplierSanction` | Cảnh báo / tạm khóa / vô hiệu hóa NCC, có lý do và lịch sử |
 | Khoản điều chỉnh | `StatementAdjustment` | Chênh lệch (âm/dương) phát sinh sau khi bảng kê đã tạo, cộng vào bảng kê kỳ sau |
 | Hủy phục vụ đột xuất | `ServiceCancellation` | Hủy ca sau giờ mở đặt món, hai bên xác nhận; có thể kèm số suất vẫn tính tiền |
-| Thanh toán | `Payment` | Phiếu thanh toán (lần thu) của bảng kê (trả ngoài hệ thống); một bảng kê có thể có nhiều lần thu. Admin doanh nghiệp tạo phiếu ở `PENDING` (chờ NCC xác nhận); NCC xác nhận đã thu thì chuyển `RECORDED` (Q-87); ghi nhầm thì NCC hủy, lần thu chuyển `VOIDED` và không tính vào số đã thu (Q-82). Mỗi lần thu ghi một phương thức thanh toán của NCC (Q-87) |
+| Thanh toán | `Payment` | Phiếu thanh toán (lần thu) của bảng kê (trả ngoài hệ thống), mã phiếu dạng PM-<năm>-<5 chữ số> theo dãy của NCC; Chuyển khoản trả bằng mã VietQR, chế độ demo có nút mô phỏng (Q-93); một bảng kê có thể có nhiều lần thu. Admin doanh nghiệp tạo phiếu ở `PENDING` (chờ NCC xác nhận); NCC xác nhận đã thu thì chuyển `RECORDED` (Q-87); ghi nhầm thì NCC hủy, lần thu chuyển `VOIDED` và không tính vào số đã thu (Q-82). Mỗi lần thu ghi một phương thức thanh toán của NCC (Q-87) |
 | Phương thức thanh toán | `PaymentMethod` | Cách NCC nhận tiền, do NCC khai trong mục thanh toán: Tiền mặt (`CASH`) hoặc Chuyển khoản (`BANK_TRANSFER`) kèm ngân hàng, số tài khoản, chủ tài khoản. Không ghi trong hợp đồng, để hai bên đổi cách trả linh động (vd ngân hàng bị lỗi); ngưng dùng thì chuyển `INACTIVE`; đã dùng cho lần thu thì không sửa thông tin tài khoản (Q-87) |
 | Hàng đợi thông báo | `NotificationOutbox` | Thông báo ghi trong cùng giao dịch nghiệp vụ, khóa chống trùng (sự kiện, đối tượng, người nhận); tác vụ riêng gửi email, thử lại tối đa 5 lần (Q-71, NFR-13) |

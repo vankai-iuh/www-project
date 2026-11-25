@@ -16,13 +16,11 @@ public interface DishRepository extends JpaRepository<Dish, Long> {
             where d.supplier.id = :supplierId
               and (:status is null or d.status = :status)
               and (:categoryId is null or exists (select 1 from d.categories c where c.id = :categoryId))
-            order by d.code""")
+            order by d.id""")
     List<Dish> findForList(Long supplierId, Long categoryId, RecordStatus status);
 
     /** Món chỉ đọc, sửa được qua đúng nhà cung cấp sở hữu (chống IDOR). */
     Optional<Dish> findByIdAndSupplierId(Long id, Long supplierId);
-
-    boolean existsBySupplierIdAndCode(Long supplierId, String code);
 
     /**
      * BR-25.5, luồng 3d: món đã từng nằm ở ô thực đơn tuần (mọi ngày) hoặc đã được nhân viên chọn khi đặt món thì

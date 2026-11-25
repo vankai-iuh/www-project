@@ -34,7 +34,7 @@ export default function PriceListPackagePage() {
       )}
       {pkg.data && list.data?.status === "DRAFT" && (
         <PackageEditor
-          key={pkg.data.id} defaultValues={toFormValues(pkg.data)} codeLocked cancelTo={back}
+          key={pkg.data.id} defaultValues={toFormValues(pkg.data)} cancelTo={back}
           onSubmit={async (body) => {
             const saved = await update.mutateAsync(body);
             await Promise.all([qc.invalidateQueries({ queryKey: ["price-list", "supplier", id] }), qc.invalidateQueries({ queryKey: ["price-list-package", id, itemId] })]);

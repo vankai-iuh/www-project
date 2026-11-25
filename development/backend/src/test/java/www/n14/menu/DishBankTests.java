@@ -41,7 +41,7 @@ class DishBankTests extends IntegrationTest {
     private static final String DISHES = "/api/menu/dishes";
     private static final String CATEGORIES = "/api/menu/dish-categories";
     private static final String INVALID_FIELDS = "Vui lòng kiểm tra lại các trường được đánh dấu.";
-    private static final String CODE_INVALID = "Mã chỉ gồm chữ cái không dấu, chữ số, dấu gạch dưới, tối đa 20 ký tự.";
+    private static final String DUPLICATE_CATEGORY = "Tên nhóm món đã tồn tại.";
     private static final String DISH_NOT_FOUND = "Không tìm thấy món.";
     private static final String CATEGORY_NOT_FOUND = "Không tìm thấy nhóm món.";
     private static final String NO_CATEGORY = "Món chưa thuộc nhóm món nào nên sẽ không chọn được khi điền thực đơn.";
@@ -72,9 +72,9 @@ class DishBankTests extends IntegrationTest {
         long account = supplierAccount("tam@phucloc.vn");
         supplier = bearer(account);
         supplierId = jdbc.queryForObject("select supplier_id from user_account where id = ?", Long.class, account);
-        savory = category(supplierId, "MM", "Món mặn");
-        vegetarian = category(supplierId, "MCHAY", "Món chay");
-        stirFry = category(supplierId, "MX", "Xào");
+        savory = category(supplierId, "Món mặn");
+        vegetarian = category(supplierId, "Món chay");
+        stirFry = category(supplierId, "Xào");
         menuContext();
     }
 
@@ -84,9 +84,9 @@ class DishBankTests extends IntegrationTest {
         return jdbc.queryForObject(sql + " returning id", Long.class, args);
     }
 
-    private long category(long supplier, String code, String name) {
-        return id("insert into dish_category (code, name, status, supplier_id) values (?, ?, 'ACTIVE', ?)",
-                code, name, supplier);
+    private long category(long supplier, String name) {
+        return id("insert into dish_category (name, status, supplier_id) values (?, 'ACTIVE', ?)",
+                name, supplier);
     }
 
     /** Hợp đồng của nhà cung cấp với một doanh nghiệp, ca Trưa và thực đơn tuần để gắn ô và món mặc định. */
@@ -168,9 +168,8 @@ class DishBankTests extends IntegrationTest {
         return mvc.perform(request.header(HttpHeaders.AUTHORIZATION, token));
     }
 
-    private Map<String, Object> dish(String code, String name, List<Long> categoryIds) {
+    private Map<String, Object> dish(String name, List<Long> categoryIds) {
         Map<String, Object> body = new LinkedHashMap<>();
-        body.put("code", code);
         body.put("name", name);
         body.put("description", "Gà ta kho gừng");
         body.put("categoryIds", categoryIds);
@@ -182,8 +181,8 @@ class DishBankTests extends IntegrationTest {
         return as(token, request.contentType(MediaType.APPLICATION_JSON).content(json.writeValueAsString(body)));
     }
 
-    private long createDish(String code, List<Long> categoryIds) throws Exception {
-        MvcResult r = send(supplier, post(DISHES), dish(code, "Món " + code, categoryIds))
+    private long createDish(String label, List<Long> categoryIds) throws Exception {
+        MvcResult r = send(supplier, post(DISHES), dish("Món " + label, categoryIds))
                 .andExpect(status().isCreated()).andReturn();
         return ((Number) JsonPath.read(r.getResponse().getContentAsString(), "$.id")).longValue();
     }
@@ -200,32 +199,28 @@ class DishBankTests extends IntegrationTest {
     // ---- nhóm món (luồng 3e) ----
 
     @Test
-    void categoriesAreListedByCodeAndManagedByTheSupplier() throws Exception {
+    void categoriesAreListedInCreationOrderAndNamesAreUnique() throws Exception {
         as(supplier, get(CATEGORIES)).andExpect(status().isOk())
-                .andExpect(jsonPath("$[*].code").value(org.hamcrest.Matchers.contains("MCHAY", "MM", "MX")));
+                .andExpect(jsonPath("$[*].name").value(org.hamcrest.Matchers.contains("Món mặn", "Món chay", "Xào")))
+                .andExpect(jsonPath("$[0].code").doesNotExist());
 
-        send(supplier, post(CATEGORIES), Map.of("code", " canh_2 ", "name", " Canh ngọt "))
-                .andExpect(status().isCreated())
-                .andExpect(jsonPath("$.code").value("CANH_2")).andExpect(jsonPath("$.name").value("Canh ngọt"))
-                .andExpect(jsonPath("$.status").value("ACTIVE"));
-        // 3e.2.1: mã đổi hoa trước khi so trùng.
-        send(supplier, post(CATEGORIES), Map.of("code", "mm", "name", "Món mặn 2")).andExpect(status().isConflict())
-                .andExpect(jsonPath("$.detail").value("Mã nhóm món đã tồn tại."))
-                .andExpect(jsonPath("$.errors.code").value("Mã nhóm món đã tồn tại."));
-        send(supplier, post(CATEGORIES), Map.of("code", "Món", "name", "Món")).andExpect(status().isBadRequest())
+        send(supplier, post(CATEGORIES), Map.of("name", " Canh ngọt ")).andExpect(status().isCreated())
+                .andExpect(jsonPath("$.name").value("Canh ngọt")).andExpect(jsonPath("$.status").value("ACTIVE"));
+        // 3e.2.1: so trùng không phân biệt hoa thường; mã gửi kèm bị bỏ qua (Q-91).
+        send(supplier, post(CATEGORIES), Map.of("code", "MM2", "name", "món MẶN")).andExpect(status().isConflict())
+                .andExpect(jsonPath("$.detail").value(DUPLICATE_CATEGORY))
+                .andExpect(jsonPath("$.errors.name").value(DUPLICATE_CATEGORY));
+        send(supplier, post(CATEGORIES), Map.of("name", " ")).andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.detail").value(INVALID_FIELDS))
-                .andExpect(jsonPath("$.errors.code").value(CODE_INVALID));
-        send(supplier, post(CATEGORIES), Map.of("code", "A".repeat(21), "name", "Dài"))
-                .andExpect(jsonPath("$.errors.code").value(CODE_INVALID));
-        send(supplier, post(CATEGORIES), Map.of("code", " ", "name", " ")).andExpect(status().isBadRequest())
-                .andExpect(jsonPath("$.errors.code").value("Vui lòng nhập mã nhóm món."))
                 .andExpect(jsonPath("$.errors.name").value("Vui lòng nhập tên nhóm món."));
+        send(supplier, post(CATEGORIES), Map.of("name", "a".repeat(256))).andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.errors.name").exists());
 
-        // Sửa tên: mã gửi kèm bị bỏ qua, không gửi mã cũng được.
-        send(supplier, put(CATEGORIES + "/{id}", stirFry), Map.of("code", "KHAC", "name", "Món xào"))
-                .andExpect(status().isOk()).andExpect(jsonPath("$.code").value("MX"))
-                .andExpect(jsonPath("$.name").value("Món xào"));
-        send(supplier, put(CATEGORIES + "/{id}", stirFry), Map.of("name", "Xào")).andExpect(status().isOk());
+        // Sửa tên: trùng tên nhóm khác thì chặn; đổi hoa thường tên của chính nhóm đó thì được.
+        send(supplier, put(CATEGORIES + "/{id}", stirFry), Map.of("name", "Món chay")).andExpect(status().isConflict())
+                .andExpect(jsonPath("$.errors.name").value(DUPLICATE_CATEGORY));
+        send(supplier, put(CATEGORIES + "/{id}", stirFry), Map.of("name", "XÀO")).andExpect(status().isOk())
+                .andExpect(jsonPath("$.name").value("XÀO"));
         send(supplier, put(CATEGORIES + "/{id}", stirFry), Map.of("name", "")).andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.errors.name").value("Vui lòng nhập tên nhóm món."));
 
@@ -240,67 +235,75 @@ class DishBankTests extends IntegrationTest {
     // ---- món: luồng chính, 4.1, 4a ----
 
     @Test
-    void dishIsCreatedActiveWithUpperCaseCodeAndUniqueCode() throws Exception {
-        send(supplier, post(DISHES), dish(" m01 ", " Gà kho gừng ", List.of(savory, stirFry)))
-                .andExpect(status().isCreated())
-                .andExpect(jsonPath("$.code").value("M01")).andExpect(jsonPath("$.name").value("Gà kho gừng"))
+    void dishCodeIsIssuedInSequenceAndNeverReused() throws Exception {
+        Map<String, Object> body = dish(" Gà kho gừng ", List.of(savory, stirFry));
+        body.put("code", "ZZ");   // mã gửi kèm bị bỏ qua (BR-25.1, Q-91)
+        send(supplier, post(DISHES), body).andExpect(status().isCreated())
+                .andExpect(jsonPath("$.code").value("M00001")).andExpect(jsonPath("$.name").value("Gà kho gừng"))
                 .andExpect(jsonPath("$.status").value("ACTIVE")).andExpect(jsonPath("$.hasImage").value(false))
                 .andExpect(jsonPath("$.imageFileKey").doesNotExist())
-                .andExpect(jsonPath("$.categories[*].code").value(org.hamcrest.Matchers.contains("MM", "MX")));
-        // 4.1
-        send(supplier, post(DISHES), dish("M01", "Gà chiên", List.of(savory))).andExpect(status().isConflict())
-                .andExpect(jsonPath("$.detail").value("Mã món đã tồn tại."))
-                .andExpect(jsonPath("$.errors.code").value("Mã món đã tồn tại."));
-        send(supplier, post(DISHES), dish("M 02", "", List.of(savory))).andExpect(status().isBadRequest())
-                .andExpect(jsonPath("$.errors.code").value(CODE_INVALID))
+                .andExpect(jsonPath("$.categories[*].name").value(org.hamcrest.Matchers.contains("Món mặn", "Xào")));
+        long second = createDish("Gà chiên", List.of(savory));
+        // Món bị xóa giữ số của nó; lưu thất bại không tiêu số.
+        as(supplier, delete(DISHES + "/{id}", second)).andExpect(status().isNoContent());
+        send(supplier, post(DISHES), dish("Cá kho", List.of())).andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.detail").value(NO_CATEGORY));
+        send(supplier, post(DISHES), dish("Cá kho", List.of(savory))).andExpect(jsonPath("$.code").value("M00003"));
+        // Mỗi nhà cung cấp một dãy riêng.
+        long otherAccount = supplierAccount("lan@baominh.vn");
+        long otherSupplier = jdbc.queryForObject("select supplier_id from user_account where id = ?", Long.class,
+                otherAccount);
+        send(bearer(otherAccount), post(DISHES), dish("Gà kho", List.of(category(otherSupplier, "Món mặn"))))
+                .andExpect(status().isCreated()).andExpect(jsonPath("$.code").value("M00001"));
+
+        send(supplier, post(DISHES), dish("", List.of(savory))).andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.errors.name").value("Vui lòng nhập tên món."));
-        send(supplier, post(DISHES), dish("", "Gà", List.of(savory)))
-                .andExpect(jsonPath("$.errors.code").value("Vui lòng nhập mã món."));
-        Map<String, Object> longDescription = dish("M03", "Gà", List.of(savory));
+        Map<String, Object> longDescription = dish("Gà", List.of(savory));
         longDescription.put("description", "a".repeat(1001));
         send(supplier, post(DISHES), longDescription).andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.errors.description").exists());
-        send(supplier, post(DISHES), dish("M04", "a".repeat(256), List.of(savory))).andExpect(status().isBadRequest())
+        send(supplier, post(DISHES), dish("a".repeat(256), List.of(savory))).andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.errors.name").exists());
         List<Long> tooMany = new java.util.ArrayList<>(List.of(savory));
         for (long i = 1; i <= 100; i++) {
             tooMany.add(100_000 + i);
         }
-        send(supplier, post(DISHES), dish("M05", "Gà", tooMany)).andExpect(status().isBadRequest())
+        send(supplier, post(DISHES), dish("Gà", tooMany)).andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.errors.categoryIds").exists());
-        assertThat(jdbc.queryForObject("select count(*) from dish", Integer.class)).isEqualTo(1);
+        assertThat(jdbc.queryForObject("select count(*) from dish where supplier_id = ?", Integer.class, supplierId))
+                .isEqualTo(2);
     }
 
     @Test
     void dishWithoutCategoryNeedsConfirmation() throws Exception {
-        send(supplier, post(DISHES), dish("M01", "Gà kho", List.of())).andExpect(status().isBadRequest())
+        send(supplier, post(DISHES), dish("Gà kho", List.of())).andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.detail").value(NO_CATEGORY));
-        Map<String, Object> body = dish("M01", "Gà kho", null);
+        Map<String, Object> body = dish("Gà kho", null);
         send(supplier, post(DISHES), body).andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.detail").value(NO_CATEGORY));
         body.put("confirmNoCategory", true);
         send(supplier, post(DISHES), body).andExpect(status().isCreated())
                 .andExpect(jsonPath("$.categories.length()").value(0));
-        long id = jdbc.queryForObject("select id from dish where code = 'M01'", Long.class);
+        long id = jdbc.queryForObject("select id from dish where code = 'M00001'", Long.class);
         // 3a: sửa bỏ hết nhóm cũng phải xác nhận.
-        send(supplier, put(DISHES + "/{id}", id), dish("M01", "Gà kho tộ", List.of(savory))).andExpect(status().isOk());
-        send(supplier, put(DISHES + "/{id}", id), dish("M01", "Gà kho tộ", List.of())).andExpect(status().isBadRequest())
+        send(supplier, put(DISHES + "/{id}", id), dish("Gà kho tộ", List.of(savory))).andExpect(status().isOk());
+        send(supplier, put(DISHES + "/{id}", id), dish("Gà kho tộ", List.of())).andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.detail").value(NO_CATEGORY));
     }
 
     @Test
     void updateIgnoresCodeAndChecksCategoriesBelongToTheSupplier() throws Exception {
         long id = createDish("M01", List.of(savory));
-        Map<String, Object> body = dish("ZZ", "Gà kho tộ", List.of(vegetarian));
+        Map<String, Object> body = dish("Gà kho tộ", List.of(vegetarian));
         body.remove("code");
         send(supplier, put(DISHES + "/{id}", id), body).andExpect(status().isOk())
-                .andExpect(jsonPath("$.code").value("M01")).andExpect(jsonPath("$.name").value("Gà kho tộ"))
-                .andExpect(jsonPath("$.categories[*].code").value(org.hamcrest.Matchers.contains("MCHAY")));
-        send(supplier, put(DISHES + "/{id}", id), dish("ZZ", "Gà", List.of(savory))).andExpect(status().isOk())
-                .andExpect(jsonPath("$.code").value("M01"));
-        send(supplier, put(DISHES + "/{id}", id), dish("M01", "Gà", List.of(savory, 999_999L)))
+                .andExpect(jsonPath("$.code").value("M00001")).andExpect(jsonPath("$.name").value("Gà kho tộ"))
+                .andExpect(jsonPath("$.categories[*].name").value(org.hamcrest.Matchers.contains("Món chay")));
+        send(supplier, put(DISHES + "/{id}", id), dish("Gà", List.of(savory))).andExpect(status().isOk())
+                .andExpect(jsonPath("$.code").value("M00001"));
+        send(supplier, put(DISHES + "/{id}", id), dish("Gà", List.of(savory, 999_999L)))
                 .andExpect(status().isNotFound()).andExpect(jsonPath("$.detail").value(CATEGORY_NOT_FOUND));
-        send(supplier, put(DISHES + "/{id}", 999_999), dish("M01", "Gà", List.of(savory)))
+        send(supplier, put(DISHES + "/{id}", 999_999), dish("Gà", List.of(savory)))
                 .andExpect(status().isNotFound()).andExpect(jsonPath("$.detail").value(DISH_NOT_FOUND));
     }
 
@@ -312,35 +315,35 @@ class DishBankTests extends IntegrationTest {
         long other = createDish("M02", List.of(savory));
         as(supplier, post(CATEGORIES + "/{id}/deactivate", stirFry)).andExpect(status().isOk());
 
-        send(supplier, post(DISHES), dish("M03", "Rau xào", List.of(stirFry))).andExpect(status().isBadRequest())
+        send(supplier, post(DISHES), dish("Rau xào", List.of(stirFry))).andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.detail").value("Nhóm món Xào đã ngừng dùng."));
-        send(supplier, put(DISHES + "/{id}", other), dish("M02", "Món", List.of(savory, stirFry)))
+        send(supplier, put(DISHES + "/{id}", other), dish("Món", List.of(savory, stirFry)))
                 .andExpect(status().isBadRequest()).andExpect(jsonPath("$.detail").value("Nhóm món Xào đã ngừng dùng."));
-        send(supplier, put(DISHES + "/{id}", old), dish("M01", "Gà xào", List.of(savory, stirFry)))
+        send(supplier, put(DISHES + "/{id}", old), dish("Gà xào", List.of(savory, stirFry)))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.categories[1].status").value("INACTIVE"));
         // Bỏ nhóm ngừng dùng thì không thêm lại được.
-        send(supplier, put(DISHES + "/{id}", old), dish("M01", "Gà xào", List.of(savory))).andExpect(status().isOk());
-        send(supplier, put(DISHES + "/{id}", old), dish("M01", "Gà xào", List.of(savory, stirFry)))
+        send(supplier, put(DISHES + "/{id}", old), dish("Gà xào", List.of(savory))).andExpect(status().isOk());
+        send(supplier, put(DISHES + "/{id}", old), dish("Gà xào", List.of(savory, stirFry)))
                 .andExpect(status().isBadRequest());
     }
 
     @Test
     void listIsSortedByCodeAndFilteredByCategoryAndStatus() throws Exception {
-        long m02 = createDish("M02", List.of(savory));
-        createDish("M01", List.of(savory, vegetarian));
-        createDish("C01", List.of(vegetarian));
-        as(supplier, post(DISHES + "/{id}/deactivate", m02)).andExpect(status().isOk());
+        long first = createDish("Gà kho", List.of(savory));
+        createDish("Cá kho", List.of(savory, vegetarian));
+        createDish("Đậu hũ", List.of(vegetarian));
+        as(supplier, post(DISHES + "/{id}/deactivate", first)).andExpect(status().isOk());
 
         as(supplier, get(DISHES)).andExpect(status().isOk())
-                .andExpect(jsonPath("$[*].code").value(org.hamcrest.Matchers.contains("C01", "M01", "M02")))
+                .andExpect(jsonPath("$[*].code").value(org.hamcrest.Matchers.contains("M00001", "M00002", "M00003")))
                 .andExpect(jsonPath("$[1].categories.length()").value(2));
         as(supplier, get(DISHES).param("categoryId", String.valueOf(savory)))
-                .andExpect(jsonPath("$[*].code").value(org.hamcrest.Matchers.contains("M01", "M02")));
+                .andExpect(jsonPath("$[*].code").value(org.hamcrest.Matchers.contains("M00001", "M00002")));
         as(supplier, get(DISHES).param("categoryId", String.valueOf(savory)).param("status", "ACTIVE"))
-                .andExpect(jsonPath("$[*].code").value(org.hamcrest.Matchers.contains("M01")));
+                .andExpect(jsonPath("$[*].code").value(org.hamcrest.Matchers.contains("M00002")));
         as(supplier, get(DISHES).param("status", "INACTIVE"))
-                .andExpect(jsonPath("$[*].code").value(org.hamcrest.Matchers.contains("M02")));
+                .andExpect(jsonPath("$[*].code").value(org.hamcrest.Matchers.contains("M00001")));
         as(supplier, get(DISHES).param("categoryId", String.valueOf(stirFry))).andExpect(jsonPath("$.length()").value(0));
         as(supplier, get(DISHES).param("status", "KHAC")).andExpect(status().isBadRequest());
     }
@@ -356,7 +359,7 @@ class DishBankTests extends IntegrationTest {
         cell(id, stirFry, tomorrow);   // ô thuộc nhóm khác không tính cho nhóm Món mặn
         defaultDish(id, savory);
 
-        send(supplier, put(DISHES + "/{id}", id), dish("M01", "Gà kho", List.of(stirFry)))
+        send(supplier, put(DISHES + "/{id}", id), dish("Gà kho", List.of(stirFry)))
                 .andExpect(status().isConflict())
                 .andExpect(jsonPath("$.detail").value("Món đang được dùng ở 2 ô và 1 món mặc định thuộc nhóm Món mặn. "
                         + "Vui lòng đổi món ở các chỗ này trước."))
@@ -371,12 +374,12 @@ class DishBankTests extends IntegrationTest {
                 .andExpect(jsonPath("$.usage.defaults[0].structureItemName").value("Món mặn 1"));
         assertThat(jdbc.queryForObject("select name from dish where id = ?", String.class, id)).isEqualTo("Món M01");
         // Bỏ nhóm Xào: chỉ đếm ô thuộc nhóm Xào.
-        send(supplier, put(DISHES + "/{id}", id), dish("M01", "Gà kho", List.of(savory)))
+        send(supplier, put(DISHES + "/{id}", id), dish("Gà kho", List.of(savory)))
                 .andExpect(status().isConflict())
                 .andExpect(jsonPath("$.detail").value("Món đang được dùng ở 1 ô và 0 món mặc định thuộc nhóm Xào. "
                         + "Vui lòng đổi món ở các chỗ này trước."));
         // Thêm nhóm luôn được.
-        send(supplier, put(DISHES + "/{id}", id), dish("M01", "Gà kho", List.of(savory, stirFry, vegetarian)))
+        send(supplier, put(DISHES + "/{id}", id), dish("Gà kho", List.of(savory, stirFry, vegetarian)))
                 .andExpect(status().isOk());
     }
 
@@ -384,8 +387,8 @@ class DishBankTests extends IntegrationTest {
     void cellsOfPastDaysDoNotBlockRemovingCategory() throws Exception {
         long id = createDish("M01", List.of(savory, stirFry));
         cell(id, savory, today().minusDays(1));
-        send(supplier, put(DISHES + "/{id}", id), dish("M01", "Gà kho", List.of(stirFry))).andExpect(status().isOk())
-                .andExpect(jsonPath("$.categories[*].code").value(org.hamcrest.Matchers.contains("MX")));
+        send(supplier, put(DISHES + "/{id}", id), dish("Gà kho", List.of(stirFry))).andExpect(status().isOk())
+                .andExpect(jsonPath("$.categories[*].name").value(org.hamcrest.Matchers.contains("Xào")));
     }
 
     // ---- ngừng sử dụng, dùng lại (3b, 3c) ----
@@ -492,11 +495,11 @@ class DishBankTests extends IntegrationTest {
         long accountG = supplierAccount("lan@bepxanh.vn");
         String g = bearer(accountG);
         long supplierG = jdbc.queryForObject("select supplier_id from user_account where id = ?", Long.class, accountG);
-        long categoryOfG = category(supplierG, "MM", "Món mặn");
+        long categoryOfG = category(supplierG, "Món mặn");
 
         as(g, get(DISHES)).andExpect(status().isOk()).andExpect(jsonPath("$.length()").value(0));
         as(g, get(CATEGORIES)).andExpect(jsonPath("$[*].id").value(org.hamcrest.Matchers.contains((int) categoryOfG)));
-        send(g, put(DISHES + "/{id}", dishOfF), dish("M01", "Đổi tên", List.of(categoryOfG)))
+        send(g, put(DISHES + "/{id}", dishOfF), dish("Đổi tên", List.of(categoryOfG)))
                 .andExpect(status().isNotFound()).andExpect(jsonPath("$.detail").value(DISH_NOT_FOUND));
         as(g, delete(DISHES + "/{id}", dishOfF)).andExpect(status().isNotFound())
                 .andExpect(jsonPath("$.detail").value(DISH_NOT_FOUND));
@@ -510,20 +513,20 @@ class DishBankTests extends IntegrationTest {
         as(g, get(DISHES).param("categoryId", String.valueOf(savory))).andExpect(status().isOk())
                 .andExpect(jsonPath("$.length()").value(0));
         // F gắn nhóm của G cho món của mình: 404, nhóm của món giữ nguyên.
-        send(supplier, put(DISHES + "/{id}", dishOfF), dish("M01", "Gà", List.of(savory, categoryOfG)))
+        send(supplier, put(DISHES + "/{id}", dishOfF), dish("Gà", List.of(savory, categoryOfG)))
                 .andExpect(status().isNotFound()).andExpect(jsonPath("$.detail").value(CATEGORY_NOT_FOUND));
         assertThat(jdbc.queryForList("select dish_category_id from dish_dish_category where dish_id = ?", Long.class,
                 dishOfF)).containsExactly(savory);
         as(g, post(DISHES + "/{id}/deactivate", dishOfF)).andExpect(status().isNotFound());
         as(g, post(DISHES + "/{id}/activate", dishOfF)).andExpect(status().isNotFound());
         // Nhóm món của F không gắn được cho món của G, không sửa được.
-        send(g, post(DISHES), dish("M01", "Gà", List.of(savory))).andExpect(status().isNotFound())
+        send(g, post(DISHES), dish("Gà", List.of(savory))).andExpect(status().isNotFound())
                 .andExpect(jsonPath("$.detail").value(CATEGORY_NOT_FOUND));
         send(g, put(CATEGORIES + "/{id}", savory), Map.of("name", "Đổi")).andExpect(status().isNotFound())
                 .andExpect(jsonPath("$.detail").value(CATEGORY_NOT_FOUND));
         as(g, post(CATEGORIES + "/{id}/deactivate", savory)).andExpect(status().isNotFound());
         // Mã món, mã nhóm duy nhất trong từng nhà cung cấp, không trên toàn nền tảng.
-        send(g, post(DISHES), dish("M01", "Gà", List.of(categoryOfG))).andExpect(status().isCreated());
+        send(g, post(DISHES), dish("Gà", List.of(categoryOfG))).andExpect(status().isCreated());
 
         assertThat(jdbc.queryForObject("select name from dish where id = ?", String.class, dishOfF)).isEqualTo("Món M01");
         assertThat(jdbc.queryForObject("select status from dish_category where id = ?", String.class, savory))

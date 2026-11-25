@@ -18,7 +18,7 @@ function CategoryDialog({ category, onClose }: { category?: DishCategory; onClos
   const create = useCreateCategory();
   const rename = useRenameCategory();
   const form = useForm<CategoryFormValues>({
-    resolver: zodResolver(categorySchema), defaultValues: { code: category?.code ?? "", name: category?.name ?? "" },
+    resolver: zodResolver(categorySchema), defaultValues: { name: category?.name ?? "" },
   });
   const submit = form.handleSubmit(async (v) => {
     setProblem(undefined);
@@ -34,8 +34,7 @@ function CategoryDialog({ category, onClose }: { category?: DishCategory; onClos
     } catch (e) {
       const err = e instanceof ApiError ? e : new ApiError(undefined);
       Object.entries(err.errors).forEach(([k, message]) => form.setError(k as keyof CategoryFormValues, { message }, { shouldFocus: true }));
-      if (err.message === "Mã nhóm món đã tồn tại.") form.setError("code", { message: err.message }, { shouldFocus: true });
-      else if (Object.keys(err.errors).length === 0) setProblem(err.message);
+      if (Object.keys(err.errors).length === 0) setProblem(err.message);
     }
   });
   return (
@@ -48,16 +47,6 @@ function CategoryDialog({ category, onClose }: { category?: DishCategory; onClos
         {problem && <p role="alert" className="rounded-lg bg-status-danger-bg px-3.5 py-3 text-[0.9375rem] text-destructive">{problem}</p>}
         <form onSubmit={submit} noValidate className="space-y-4">
           <FieldGroup>
-            <Controller name="code" control={form.control} render={({ field, fieldState }) => (
-              <Field data-invalid={fieldState.invalid}>
-                <FieldLabel htmlFor="category-code">Mã</FieldLabel>
-                <Input
-                  id="category-code" maxLength={20} readOnly={!!category} aria-invalid={fieldState.invalid} {...field}
-                  onChange={(e) => field.onChange(e.target.value.toUpperCase())}
-                />
-                {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
-              </Field>
-            )} />
             <Controller name="name" control={form.control} render={({ field, fieldState }) => (
               <Field data-invalid={fieldState.invalid}>
                 <FieldLabel htmlFor="category-name">Tên</FieldLabel>
@@ -101,7 +90,6 @@ export function CategoryTab() {
         <ul className="divide-y rounded-2xl bg-card shadow-card">
           {categories.data.map((c) => (
             <li key={c.id} className="flex flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3">
-              <span className="w-40 break-all text-[0.9375rem] text-muted-foreground">{c.code}</span>
               <span className="min-w-0 flex-1 font-semibold">{c.name}</span>
               <Badge variant={c.status === "ACTIVE" ? "success" : "pending"}>{c.status === "ACTIVE" ? "Đang dùng" : "Ngừng dùng"}</Badge>
               <div className="flex gap-2">

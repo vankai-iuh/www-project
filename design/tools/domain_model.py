@@ -106,7 +106,7 @@ CLASSES = {
     "Dish": ("menu", [("code", "String", "BR-25.1"), ("name", "String", "BR-25.3"), ("description", "Text", "BR-25.3"),
                       ("imageFileKey", "String", "BR-25.3 ảnh món"),
                       ("status", "RecordStatus", "G-09")], "glossary Ngân hàng món ăn"),
-    "DishCategory": ("menu", [("code", "String", "BR-25.6"), ("name", "String", "BR-25.6"),
+    "DishCategory": ("menu", [("name", "String", "BR-25.6, Q-91: không có mã"),
                               ("status", "RecordStatus", "BR-25.6")], "glossary Nhóm món"),
     "DishStructureItem": ("menu", [("displayName", "String", "BR-28.9"), ("status", "RecordStatus", "BR-28.9")],
                           "glossary Cơ cấu món (danh mục)"),

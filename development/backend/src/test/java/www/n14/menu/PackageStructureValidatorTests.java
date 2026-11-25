@@ -40,7 +40,7 @@ class PackageStructureValidatorTests {
     }
 
     private static Result check(PortionRequest... portions) {
-        return PackageStructureValidator.validate(new PackageRequest("G01", "Suất thường", List.of(portions)), CATALOG);
+        return PackageStructureValidator.validate(new PackageRequest("Suất thường", List.of(portions)), CATALOG);
     }
 
     private static PortionRequest portion(GroupRequest... groups) {
@@ -100,7 +100,7 @@ class PackageStructureValidatorTests {
         Result r = check(portion(group(4, MAIN, 1, 41L)));
         assertThat(r.detail()).isEqualTo("Nhóm món Món chay đã ngừng dùng.");
         Catalog kept = new Catalog(CATALOG.categories(), CATALOG.items(), Set.of(4L), Set.of());
-        assertThat(PackageStructureValidator.validate(new PackageRequest("G01", "Suất thường",
+        assertThat(PackageStructureValidator.validate(new PackageRequest("Suất thường",
                 List.of(portion(group(4, MAIN, 1, 41L)))), kept)).isNull();
     }
 
