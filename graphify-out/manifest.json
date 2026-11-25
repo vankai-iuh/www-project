@@ -222,9 +222,9 @@
     "semantic_hash": "5e56e3c98217d75fbab105a7a5b0c0e9"
   },
   "analysis/use-cases.md": {
-    "mtime": 1795604245.3734798,
-    "seen": 1795604942.025604,
-    "ast_hash": "dfec7665725f88a7a7fd48d58c35ced7",
+    "mtime": 1795608412.2494693,
+    "seen": 1795608452.384583,
+    "ast_hash": "88d302e74bd76a87e0043705336cb028",
     "semantic_hash": ""
   },
   "design/activity/UC-01-dang-ky-tai-khoan-doanh-nghiep.md": {
@@ -396,9 +396,9 @@
     "semantic_hash": ""
   },
   "design/api.md": {
-    "mtime": 1795604245.2256696,
-    "seen": 1795604942.025627,
-    "ast_hash": "794ab04af516c48ebcd07363e9ca5080",
+    "mtime": 1795608412.1664193,
+    "seen": 1795608452.384606,
+    "ast_hash": "14901e78d9dadb5c6c81c7e2f67b1b09",
     "semantic_hash": ""
   },
   "design/architecture.md": {
@@ -456,9 +456,9 @@
     "semantic_hash": "1ad44fdd86721231b3d0414dd06b1623"
   },
   "docs/STATUS.md": {
-    "mtime": 1795602578.971798,
-    "seen": 1795604942.025672,
-    "ast_hash": "9c5be84cde81a82bbe722122c986b4b2",
+    "mtime": 1795608443.5039003,
+    "seen": 1795608452.384651,
+    "ast_hash": "d50d48846a2ee6f086d83976bea1e4a7",
     "semantic_hash": ""
   },
   "docs/decisions/000-template.md": {
@@ -552,9 +552,9 @@
     "semantic_hash": "c94242bd6a60c7e3d4041509446538c2"
   },
   "docs/progress.md": {
-    "mtime": 1795601869.9926326,
-    "seen": 1795601880.694635,
-    "ast_hash": "6778817e73f2db216dc1aaab6e2ce862",
+    "mtime": 1795608443.401935,
+    "seen": 1795608452.384707,
+    "ast_hash": "24ba01cd74ce7a317b3f1837a9c4692d",
     "semantic_hash": ""
   },
   "analysis/references/T\u00e0i li\u1ec7u k\u1ef9 thu\u1eadt thu th\u1eadp y\u00eau c\u1ea7u.pdf": {
@@ -1308,9 +1308,9 @@
     "semantic_hash": ""
   },
   "development/frontend/src/app/router.tsx": {
-    "mtime": 1795603916.454206,
-    "seen": 1795604942.025408,
-    "ast_hash": "8cf07a0e27b7b2df8f183ec2f0c998fc",
+    "mtime": 1795606911.9582036,
+    "seen": 1795608452.384384,
+    "ast_hash": "d0d678413bdec7db9f534e0eb1b91f5b",
     "semantic_hash": ""
   },
   "development/frontend/src/app/routes/admin/meal-type-create-page.tsx": {
@@ -1422,9 +1422,9 @@
     "semantic_hash": ""
   },
   "development/frontend/src/lib/api/schema.d.ts": {
-    "mtime": 1795603766.987558,
-    "seen": 1795604942.0255628,
-    "ast_hash": "959842b78a086ba1b87dea6e883b822e",
+    "mtime": 1795606747.074232,
+    "seen": 1795608452.384542,
+    "ast_hash": "416681d9d94069ef8d2aeeb6fcb704a7",
     "semantic_hash": ""
   },
   "development/frontend/src/lib/auth/token.ts": {
@@ -1440,9 +1440,9 @@
     "semantic_hash": ""
   },
   "development/frontend/src/lib/format.ts": {
-    "mtime": 1795423656.6460428,
-    "seen": 1795535997.1795971,
-    "ast_hash": "5b616a205ff9808529fa5c99d4538bbd",
+    "mtime": 1795606846.2065668,
+    "seen": 1795608452.3845482,
+    "ast_hash": "37058073f854d0e1846bc59a62cf1aad",
     "semantic_hash": ""
   },
   "development/frontend/src/lib/utils.ts": {
@@ -1632,9 +1632,9 @@
     "semantic_hash": ""
   },
   "development/backend/src/main/java/www/n14/repository/account/UserAccountRepository.java": {
-    "mtime": 1795580029.996882,
-    "seen": 1795580032.8608031,
-    "ast_hash": "3d36e2added4a92a2ec80c0a3f63f7ae",
+    "mtime": 1795606564.3696074,
+    "seen": 1795608452.384259,
+    "ast_hash": "9a6187a807dc836d1eb6e0c211c62a42",
     "semantic_hash": ""
   },
   "development/backend/src/main/java/www/n14/security/CurrentUserConverter.java": {
@@ -1770,9 +1770,9 @@
     "semantic_hash": ""
   },
   "development/frontend/e2e/responsive.spec.ts": {
-    "mtime": 1795603980.2631872,
-    "seen": 1795604942.025399,
-    "ast_hash": "126046c9bdbe671e6223576d7c7094c5",
+    "mtime": 1795606968.0977209,
+    "seen": 1795608452.384375,
+    "ast_hash": "63a078eb3e1a3d1a00f141f615fd653c",
     "semantic_hash": ""
   },
   "development/frontend/playwright.config.ts": {
@@ -2058,9 +2058,9 @@
     "semantic_hash": ""
   },
   "design/ui/sitemap-va-phan-quyen.md": {
-    "mtime": 1795604245.5416372,
-    "seen": 1795604942.0256488,
-    "ast_hash": "1d867f7d6f49cf3372778f34c0b11f45",
+    "mtime": 1795608412.32132,
+    "seen": 1795608452.384628,
+    "ast_hash": "803b6841936c2162c5f3f93860997a22",
     "semantic_hash": ""
   },
   "design/ui/xem-truoc-giao-dien.html": {
@@ -2112,9 +2112,9 @@
     "semantic_hash": ""
   },
   "development/frontend/e2e/db.ts": {
-    "mtime": 1795574199.0801485,
-    "seen": 1795574200.516366,
-    "ast_hash": "fff432f7a3b047e3b6cf507a7ba7ce60",
+    "mtime": 1795606967.9074404,
+    "seen": 1795608452.384363,
+    "ast_hash": "adf42a637f884522778a477b8ec068ec",
     "semantic_hash": ""
   },
   "development/frontend/e2e/register-company.spec.ts": {
@@ -2916,9 +2916,9 @@
     "semantic_hash": ""
   },
   "docs/backlog-loi-nho.md": {
-    "mtime": 1795604272.717563,
-    "seen": 1795604942.025673,
-    "ast_hash": "98d0797f2c50c6fc937b519e8cc106c0",
+    "mtime": 1795608443.3903787,
+    "seen": 1795608452.384651,
+    "ast_hash": "b78a4287bf2645eb750b241cf7ea18f6",
     "semantic_hash": ""
   },
   "docs/quy-uoc-tai-lieu.md": {
@@ -3378,9 +3378,9 @@
     "semantic_hash": ""
   },
   "development/backend/src/main/java/www/n14/service/account/EmployeeService.java": {
-    "mtime": 1795603118.1465845,
-    "seen": 1795604942.025314,
-    "ast_hash": "009cdaa613796684a6f5630dbb58c209",
+    "mtime": 1795606564.243321,
+    "seen": 1795608452.384289,
+    "ast_hash": "d7a7932fe1347f941611ba14bf3e5b80",
     "semantic_hash": ""
   },
   "development/backend/src/main/java/www/n14/service/supplier/InvitationService.java": {
@@ -4542,9 +4542,9 @@
     "semantic_hash": ""
   },
   "development/frontend/e2e/menu-helpers.ts": {
-    "mtime": 1795603980.1353447,
-    "seen": 1795604942.025393,
-    "ast_hash": "88201928b748916e1b7f8feb0d013cd2",
+    "mtime": 1795606967.890512,
+    "seen": 1795608452.3843699,
+    "ast_hash": "11610c5eb8fc1d236bb8bf60f9465d71",
     "semantic_hash": ""
   },
   "development/frontend/e2e/menu-setup.spec.ts": {
@@ -4686,9 +4686,9 @@
     "semantic_hash": ""
   },
   "development/backend/src/main/java/www/n14/scheduler/ScheduledJobs.java": {
-    "mtime": 1795603117.920232,
-    "seen": 1795604942.025307,
-    "ast_hash": "a9fa9df853633db14cf14ced277c9974",
+    "mtime": 1795606547.304076,
+    "seen": 1795608452.384282,
+    "ast_hash": "c886b4d63a3d75c7e1d9f03dc474e68e",
     "semantic_hash": ""
   },
   "development/backend/src/main/java/www/n14/service/menu/MenuScheduleService.java": {
@@ -4710,9 +4710,9 @@
     "semantic_hash": ""
   },
   "design/ui/dot-7-dat-mon-giao-nhan.md": {
-    "mtime": 1795604272.5037076,
-    "seen": 1795604942.0256472,
-    "ast_hash": "32269cc3302faa6a45114996c20fc47b",
+    "mtime": 1795608412.1483495,
+    "seen": 1795608452.384626,
+    "ast_hash": "ca969f3139fa816e78cd09859bf3d9d7",
     "semantic_hash": ""
   },
   "development/backend/src/main/resources/templates/mail/menu-notice.html": {
@@ -4728,9 +4728,9 @@
     "semantic_hash": ""
   },
   "development/backend/src/main/java/www/n14/dto/order/BookingResults.java": {
-    "mtime": 1795603037.3862088,
-    "seen": 1795604942.025204,
-    "ast_hash": "712b9dc5d3c3ab47bf092dc7d59cf9e8",
+    "mtime": 1795606564.458851,
+    "seen": 1795608452.384181,
+    "ast_hash": "46e83070f3d02765825ba8a18cddc404",
     "semantic_hash": ""
   },
   "development/backend/src/main/java/www/n14/dto/order/EmployeeMenu.java": {
@@ -4740,9 +4740,9 @@
     "semantic_hash": ""
   },
   "development/backend/src/main/java/www/n14/entity/order/MealOrder.java": {
-    "mtime": 1795602972.8147705,
-    "seen": 1795604942.0252612,
-    "ast_hash": "8d56d814d47b8b9d8fcfca4133c36477",
+    "mtime": 1795606476.9947467,
+    "seen": 1795608452.384235,
+    "ast_hash": "1fafca79dfe06bca6d60d2e5eb5bfb6e",
     "semantic_hash": ""
   },
   "development/backend/src/main/java/www/n14/entity/order/MealRegistration.java": {
@@ -4752,9 +4752,9 @@
     "semantic_hash": ""
   },
   "development/backend/src/main/java/www/n14/entity/order/OrderLine.java": {
-    "mtime": 1795602972.8755383,
-    "seen": 1795604942.025263,
-    "ast_hash": "303a2b7d17e04e5dbdfce55a1cdd1f3e",
+    "mtime": 1795606477.0925195,
+    "seen": 1795608452.384238,
+    "ast_hash": "ed9384340b7d466465ce96c70d99aecb",
     "semantic_hash": ""
   },
   "development/backend/src/main/java/www/n14/entity/order/OrderLineType.java": {
@@ -4782,9 +4782,9 @@
     "semantic_hash": ""
   },
   "development/backend/src/main/java/www/n14/repository/order/MealOrderRepository.java": {
-    "mtime": 1795603037.5357761,
-    "seen": 1795604942.0252988,
-    "ast_hash": "4b412e6e4891f92fa1a250fc8f03855f",
+    "mtime": 1795606477.109334,
+    "seen": 1795608452.384274,
+    "ast_hash": "885b68372223176b68bc13bd0e1513f8",
     "semantic_hash": ""
   },
   "development/backend/src/main/java/www/n14/repository/order/MealRegistrationRepository.java": {
@@ -4794,9 +4794,9 @@
     "semantic_hash": ""
   },
   "development/backend/src/main/java/www/n14/service/order/BookingService.java": {
-    "mtime": 1795603220.9239957,
-    "seen": 1795604942.025333,
-    "ast_hash": "0e00845739e857d8230ce6568693b303",
+    "mtime": 1795606564.3556397,
+    "seen": 1795608452.3843079,
+    "ast_hash": "d53ed223b3255548e508b0f7fc528f5b",
     "semantic_hash": ""
   },
   "development/backend/src/main/java/www/n14/service/order/OrderCloseService.java": {
@@ -4812,15 +4812,15 @@
     "semantic_hash": ""
   },
   "development/backend/src/test/java/www/n14/menu/BookingTests.java": {
-    "mtime": 1795603390.9773276,
-    "seen": 1795604942.025368,
-    "ast_hash": "8d5a209b8e46c912e7ebba95b38ff868",
+    "mtime": 1795606648.1942918,
+    "seen": 1795608452.3843431,
+    "ast_hash": "4f018cf1126d8a40fb969cd8dff07ed4",
     "semantic_hash": ""
   },
   "development/backend/src/test/java/www/n14/menu/OrderCloseTests.java": {
-    "mtime": 1795603423.2514594,
-    "seen": 1795604942.0253718,
-    "ast_hash": "1a33ea2af089d389ec2e0e7e46698d67",
+    "mtime": 1795607266.3446553,
+    "seen": 1795608452.3843489,
+    "ast_hash": "17b7e447fb252052f738feedd871d664",
     "semantic_hash": ""
   },
   "development/backend/src/test/java/www/n14/menu/OrderFixture.java": {
@@ -4830,9 +4830,9 @@
     "semantic_hash": ""
   },
   "development/frontend/e2e/employee-menu.spec.ts": {
-    "mtime": 1795604072.949333,
-    "seen": 1795604942.025389,
-    "ast_hash": "806b36efb60f47bbd4f2c43fc1bb19ec",
+    "mtime": 1795606977.9373403,
+    "seen": 1795608452.384365,
+    "ast_hash": "b510a1221e2c55b0793febec81214b9b",
     "semantic_hash": ""
   },
   "development/frontend/src/app/routes/employee/menu-page.tsx": {
@@ -4866,9 +4866,99 @@
     "semantic_hash": ""
   },
   "development/frontend/src/features/order/components/employee-menu-view.tsx": {
-    "mtime": 1795603916.127167,
-    "seen": 1795604942.025536,
-    "ast_hash": "660f86e796f0c9aaee0c3ca40de878f2",
+    "mtime": 1795606737.164397,
+    "seen": 1795608452.384512,
+    "ast_hash": "07646e28ae4a2164a6db3060aefd0c09",
+    "semantic_hash": ""
+  },
+  "development/backend/src/main/java/www/n14/controller/order/CompanyOrderController.java": {
+    "mtime": 1795606547.1649437,
+    "seen": 1795608452.384116,
+    "ast_hash": "abcb12648c5415a1484472b578ee0ea7",
+    "semantic_hash": ""
+  },
+  "development/backend/src/main/java/www/n14/controller/order/SupplierOrderController.java": {
+    "mtime": 1795606547.0804017,
+    "seen": 1795608452.384118,
+    "ast_hash": "c3bfca72a9a81b78da58c6e0ca79b3cd",
+    "semantic_hash": ""
+  },
+  "development/backend/src/main/java/www/n14/dto/order/OrderViews.java": {
+    "mtime": 1795606477.124856,
+    "seen": 1795608452.384182,
+    "ast_hash": "9ef4b422e43c36c84d74e528f9c41391",
+    "semantic_hash": ""
+  },
+  "development/backend/src/main/java/www/n14/entity/order/OrderCompletedBy.java": {
+    "mtime": 1795606476.7733257,
+    "seen": 1795608452.384237,
+    "ast_hash": "9b032a222ee4bfef61335f0f0cd63aeb",
+    "semantic_hash": ""
+  },
+  "development/backend/src/main/java/www/n14/service/order/DeliveryService.java": {
+    "mtime": 1795606546.999991,
+    "seen": 1795608452.384309,
+    "ast_hash": "3dc8edc9efbb3072961488cfc1adc36a",
+    "semantic_hash": ""
+  },
+  "development/backend/src/main/resources/db/migration/V19__order_code_per_supplier.sql": {
+    "mtime": 1795607242.3520076,
+    "seen": 1795608452.3843222,
+    "ast_hash": "d48584e2e97a23bf3b42ac3641ee5241",
+    "semantic_hash": ""
+  },
+  "development/backend/src/test/java/www/n14/menu/DeliveryTests.java": {
+    "mtime": 1795606630.7702749,
+    "seen": 1795608452.384344,
+    "ast_hash": "4ceacb1c34bcc8561b602ca402f40fcc",
+    "semantic_hash": ""
+  },
+  "development/frontend/e2e/delivery.spec.ts": {
+    "mtime": 1795606967.9708612,
+    "seen": 1795608452.3843641,
+    "ast_hash": "ccdf829807d3caf674cf7b4e8d36be33",
+    "semantic_hash": ""
+  },
+  "development/frontend/src/app/routes/orders-page.tsx": {
+    "mtime": 1795606911.895664,
+    "seen": 1795608452.3843992,
+    "ast_hash": "6875e82987f77e6336de67f31f6c18ed",
+    "semantic_hash": ""
+  },
+  "development/frontend/src/features/order/api/orders.ts": {
+    "mtime": 1795606846.2391038,
+    "seen": 1795608452.3845088,
+    "ast_hash": "a6ae356f28d9cc3701d318e3c4cdb9fe",
+    "semantic_hash": ""
+  },
+  "development/frontend/src/features/order/components/order-detail.tsx": {
+    "mtime": 1795606899.7145154,
+    "seen": 1795608452.3845131,
+    "ast_hash": "8db953285d3a51ea38d1962d7a98a55f",
+    "semantic_hash": ""
+  },
+  "development/frontend/src/features/order/components/order-list.tsx": {
+    "mtime": 1795606899.685192,
+    "seen": 1795608452.384514,
+    "ast_hash": "88d9c29ccf8fe101d440065030aca8a4",
+    "semantic_hash": ""
+  },
+  "development/frontend/src/features/order/order-rules.test.ts": {
+    "mtime": 1795606846.3909328,
+    "seen": 1795608452.384515,
+    "ast_hash": "da8706a52698f83bad2105adb653a9fa",
+    "semantic_hash": ""
+  },
+  "development/frontend/src/features/order/order-rules.ts": {
+    "mtime": 1795606846.3118038,
+    "seen": 1795608452.384515,
+    "ast_hash": "b3081097637e6019fcff3249a118701f",
+    "semantic_hash": ""
+  },
+  "docs/handoff/2026-11-25-mai-van-khai-dot-7b-dat-mon-chot-don.md": {
+    "mtime": 1795605680.5941126,
+    "seen": 1795608452.384705,
+    "ast_hash": "7afe2e04744998baee3206539e16fdb6",
     "semantic_hash": ""
   },
   "development/frontend/package-lock.json": {

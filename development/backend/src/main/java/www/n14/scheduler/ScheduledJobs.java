@@ -9,6 +9,7 @@ import org.springframework.stereotype.Component;
 import www.n14.service.contract.ContractService;
 import www.n14.service.contract.PriceListService;
 import www.n14.service.menu.MenuScheduleService;
+import www.n14.service.order.DeliveryService;
 import www.n14.service.order.OrderCloseService;
 
 /**
@@ -26,6 +27,7 @@ public class ScheduledJobs {
     private final PriceListService priceLists;
     private final MenuScheduleService menus;
     private final OrderCloseService orders;
+    private final DeliveryService deliveries;
 
     /** BR-17.4, BR-19.3, BR-21.2: chuyển trạng thái hợp đồng và bảng giá theo ngày. */
     @Scheduled(fixedDelayString = "${app.jobs.scan-delay:PT1M}", initialDelayString = "${app.jobs.initial-delay:PT20S}")
@@ -53,6 +55,16 @@ public class ScheduledJobs {
             menus.remindDue();
         } catch (RuntimeException e) {
             log.error("Weekly menu reminder failed", e);
+        }
+    }
+
+    /** BR-37.9: nhắc đơn chưa hoàn thành sau ngày phục vụ, từ 08:00 mỗi ngày một lần cho mỗi người nhận. */
+    @Scheduled(fixedDelayString = "${app.jobs.scan-delay:PT1M}", initialDelayString = "${app.jobs.initial-delay:PT20S}")
+    public void remindOverdueOrders() {
+        try {
+            deliveries.remindOverdue();
+        } catch (RuntimeException e) {
+            log.error("Overdue order reminder failed", e);
         }
     }
 

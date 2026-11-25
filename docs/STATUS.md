@@ -1,8 +1,8 @@
 # STATUS — Trạng thái dự án
 
 > File này là "trí nhớ chung" của team. Giữ **ngắn** (≤ 80 dòng): chỉ trạng thái hiện tại.
-> Lịch sử chi tiết nằm trong `docs/handoff/` (mới nhất: `2026-11-25-mai-van-khai-ma-he-thong-cap.md`), quyết định nằm trong `docs/decisions/`.
-> Cập nhật lần cuối: 2026-11-25, bởi: Mai Văn Khai và Claude (đợt 7 lượt 7b: UC-32 đặt món, UC-34 chốt đơn)
+> Lịch sử chi tiết nằm trong `docs/handoff/` (mới nhất: `2026-11-25-mai-van-khai-dot-7b-dat-mon-chot-don.md`), quyết định nằm trong `docs/decisions/`.
+> Cập nhật lần cuối: 2026-11-25, bởi: Mai Văn Khai và Claude (đợt 7 lượt 7c: UC-37 giao hàng, UC-38 xác nhận nhận hàng)
 
 ## Giai đoạn hiện tại
 
@@ -31,12 +31,12 @@
 | Báo cáo: Danh mục chữ viết tắt, Chương 1, 3.1, 3.2.1, 3.3.1 (sơ đồ), 3.3.2, 3.4 (26 sơ đồ Activity theo tác nhân) | Mai Văn Khai | `main` (PR #10, #12 đã merge) | Sinh bằng `build_uc_section.py`, `insert_uc_diagram.py`, `insert_activity_diagrams.py`. **Chờ nhóm review bản Word** |
 | Review quyết định điểm mù Q-76 đến Q-82, NFR-14 | Cả nhóm | `main` (PR #6) | Đã đưa vào `scenario.md`, `nfr.md`, `uc-specs.md` và báo cáo (15/11). **Chờ nhóm review** |
 | Duyệt sơ đồ Activity (26), Class và ERD | Mai Văn Khai | Activity: `main` (PR #12); Class, ERD: `khai/class-diagram-review` (PR #13, chờ duyệt) | Activity đã sửa thứ tự kiểm tra, guard true/false. Class: kế thừa tài khoản và tổ chức, tên quan hệ tiếng Anh, Association Class `DefaultDish`, bảng `portion_item`, Q-83, Q-84; giải thích ở `design/class/giai-thich-class-diagram.md`. **Mai Văn Khai review và duyệt ngày 19/11** |
-| Đợt 7 (UC-32, UC-34, UC-37, UC-38, phần UC-29 hoãn), chia lượt 7a, 7b, 7c | Mai Văn Khai và Claude | `khai/dot-7-dat-mon` | Thiết kế `design/ui/dot-7-dat-mon-giao-nhan.md` đã xác nhận. Lượt 7a xong (commit `19dfee4`). Lượt 7b xong, chưa commit (V18, `BookingService`, `OrderCloseService`, trang `/employee/menu`): backend 268/268, Vitest 117/117, Playwright 108 đạt; tự kiểm QA không lỗi nặng, Security PASS. Chưa push. Tiếp theo lượt 7c (UC-37, UC-38); `qa-reviewer`, `security-reviewer` chưa chạy |
+| Đợt 7 (UC-32, UC-34, UC-37, UC-38, phần UC-29 hoãn), chia lượt 7a, 7b, 7c | Mai Văn Khai và Claude | `khai/dot-7-dat-mon` | Thiết kế `design/ui/dot-7-dat-mon-giao-nhan.md` đã xác nhận. Lượt 7a xong (commit `19dfee4`). Lượt 7b xong (commit `298c05f`). Lượt 7c xong, chưa commit (UC-37, UC-38, nhắc đơn tồn, V19 sửa lỗi mã đơn trùng giữa nhà cung cấp, 3 mục backlog 7b): backend 281/281, Vitest 127/127, Playwright 110 đạt; tự kiểm QA không lỗi nặng, Security PASS. Chưa push. Tiếp theo `qa-reviewer`, `security-reviewer` cho 7b và 7c, rồi mở pull request |
 | Bản tham khảo `development/`: giai đoạn 0, đợt 1 đến 6 (19/26 UC: thêm UC-26, 27, 29), refactor địa chỉ V11 | Mai Văn Khai và Claude | `main` (đợt 6 PR #19, Q-91 PR #20 đã merge) | Đang làm đợt 7 (dòng trên) |
 
 ## Tiếp theo
 
-- [ ] Đợt 7 lượt 7c (phiên mới, `/orchestrate đợt 7 lượt 7c`): UC-37 giao hàng, UC-38 xác nhận nhận hàng, nhắc đơn tồn, T7-50 đến T7-73; ánh xạ các cột giao nhận của `meal_order` đã có trong V18. Sau đó `qa-reviewer`, `security-reviewer` cho cả 7b và 7c; mở một pull request cho cả đợt
+- [ ] Đợt 7: chạy `qa-reviewer`, `security-reviewer` cho cả 7b và 7c, sửa một vòng, push `khai/dot-7-dat-mon` và mở một pull request cho cả đợt. Hướng dẫn tự code còn nợ thêm UC-37, UC-38
 - [ ] Đợt 8 theo Q-93: danh mục ngân hàng kèm mã BIN, sinh VietQR, mã phiếu PM, số bảng kê BK, chế độ demo; vẽ lại Activity UC-22; cập nhật Class Diagram, ERD
 - [ ] Q-91: vẽ lại Activity UC-25, UC-28 trong Visual Paradigm; chạy lại `build_uc_section.py` cho báo cáo 3.3.2; xuất lại bản Word kịch bản (mã mẫu M00001, G00001)- [ ] Team đọc lại `analysis/scenario.md` (bản chuẩn giai đoạn 1), `analysis/scenario-phase2.md` và bản Word `analysis/report/KichBanNghiepVu - Nhom 14.docx` (xuất lại 13/11, 58 trang)
 - [ ] Họp nhóm: **ADR-004** đã chốt hết (19/11: backend Spring Boot, frontend React với shadcn/ui, PostgreSQL, JWT, chạy dịch vụ cục bộ, bảng `meal_order`); ERD đã chuyển sang PostgreSQL, rà **26 UC giai đoạn 1**, **phân công** (điền cột "Phụ trách" trong `use-cases.md`)
@@ -54,7 +54,7 @@
 
 ## Đã xong
 
-- [x] Đợt 7 lượt 7a (25/11/2026, `19dfee4`): loại bữa nạp sẵn V17, tác vụ chuyển trạng thái, mở ca, lấp ô trống, nhắc công bố; T7-01 đến T7-12. Lượt 7b (25/11/2026): UC-32 đặt món (`/employee/menu`), UC-34 chốt đơn (tác vụ mỗi phút, mã đơn Q-92), hủy lượt đặt khi vô hiệu hóa nhân viên; T7-13, T7-20 đến T7-47, T7-70, T7-71; backend 268/268, Vitest 117/117, Playwright 108 đạt
+- [x] Đợt 7 lượt 7a (25/11/2026, `19dfee4`): loại bữa nạp sẵn V17, tác vụ chuyển trạng thái, mở ca, lấp ô trống, nhắc công bố; T7-01 đến T7-12. Lượt 7b (25/11/2026): UC-32 đặt món (`/employee/menu`), UC-34 chốt đơn (tác vụ mỗi phút, mã đơn Q-92), hủy lượt đặt khi vô hiệu hóa nhân viên; T7-13, T7-20 đến T7-47, T7-70, T7-71; backend 268/268, Vitest 117/117, Playwright 108 đạt. Lượt 7c (25/11/2026): UC-37 giao hàng (`/supplier/orders`), UC-38 xác nhận nhận hàng (`/company/orders`), nhắc đơn tồn 08:00; V19 sửa lỗi mã đơn trùng giữa nhà cung cấp; T7-50 đến T7-73; backend 281/281, Vitest 127/127, Playwright 110 đạt
 - [x] Q-91 (25/11/2026, nhánh `review-identity-fields`): rà các trường định danh; mã món M00001, mã gói G00001 do hệ thống cấp theo dãy của từng nhà cung cấp, không sửa, không tái sử dụng; bỏ mã nhóm món. Sửa đặc tả, kịch bản, thiết kế, V16, backend, frontend, test
 - [x] `/orchestrate` đợt 6 (25/11/2026, chế độ một phiên lần đầu, `design/ui/dot-6-ca-an-thuc-don.md`, V15, nhánh `khai/dot-6-thuc-don`): UC-26, UC-27 (lượt 6a), UC-29 và nối BR-16.13, BR-17.3, BR-17.5 (lượt 6b); ma trận kiểm thử T6-01 đến T6-42 đủ; tự kiểm QA không còn lỗi nặng, Security không có lỗi cần sửa; backend 230/230, Vitest 112/112, build đạt, Playwright 104 đạt, 2 bỏ qua có chủ đích
 - [x] `/orchestrate` đợt 5 (25/11/2026, `design/ui/dot-5-bang-gia-hop-dong.md`, V13, V14, nhánh `khai/bang-gia-hop-dong`): UC-16, UC-17 (lượt 5a), UC-18, UC-19 (lượt 5b, PDF, email kèm file); QA APPROVED, Security PASS cả hai lượt; sửa QA M1 (responsive trang chi tiết) và lỗi số hợp đồng trùng giữa nhà cung cấp (V14); Phần B mẫu hợp đồng Mai Văn Khai duyệt 25/11; backend 197/197, Vitest 105/105, Playwright đạt

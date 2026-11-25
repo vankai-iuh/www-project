@@ -18,6 +18,33 @@ const ok = async (res: Promise<{ ok(): boolean; text(): Promise<string>; json():
  * Nhà cung cấp có gói G00001 (Phần mặn: Món mặn chính gồm "Món mặn G00001"), món M00001 thuộc Món mặn; bảng giá phiên bản 1 hiệu lực
  * 15/01/2030 đã xác nhận; hợp đồng từ 01/02/2030 đến 31/12/2030, Thứ Hai và Thứ Ba, doanh nghiệp đã xác nhận (CONFIRMED).
  */
+const plus = (day: string, n: number) => {
+  const d = new Date(`${day}T00:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + n);
+  return d.toISOString().slice(0, 10);
+};
+
+/** Ca của mọi ngày trong tuần chứa ngày mai, đã điền món, đã công bố. */
+export async function publishedWeek(request: APIRequestContext, sup: { Authorization: string }, contractId: number, tomorrow: string) {
+  const setup = await ok(request.get(`/api/supplier/contracts/${contractId}/setup`, { headers: sup }));
+  const mealType = setup.mealTypeOptions[0] as { id: number; name: string };
+  const { shift } = await ok(request.post(`/api/supplier/contracts/${contractId}/shifts`, {
+    headers: sup, data: { mealTypeId: mealType.id, openDayOffset: -1, openTime: "00:00", closeDayOffset: 0, closeTime: "23:00", deliveryTime: "23:30" },
+  }));
+  // Ngày đã tới giờ mở thì ô không sửa được (BR-29.6), nên món đi vào ô qua món mặc định lúc khởi tạo.
+  const dish = ((await ok(request.get("/api/menu/dishes", { headers: sup }))) as { id: number }[])[0];
+  const item = ((await ok(request.get("/api/menu/structure-items", { headers: sup }))) as { id: number; displayName: string }[])
+    .find((i) => i.displayName === "Món mặn G00001")!;
+  await ok(request.post(`/api/supplier/shifts/${shift.id}/serving-menus`, {
+    headers: sup, data: { packageCode: "G00001", name: "Suất thường", weekdays: ["MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"],
+      defaults: [{ structureItemId: item.id, dishId: dish.id }] },
+  }));
+  const monday = plus(tomorrow, -((new Date(`${tomorrow}T00:00:00Z`).getUTCDay() + 6) % 7));
+  const { weeklyMenu } = await ok(request.post(`/api/supplier/contracts/${contractId}/weekly-menus`, { headers: sup, data: { weekStart: monday } }));
+  await ok(request.post(`/api/supplier/weekly-menus/${weeklyMenu.id}/publish`, { headers: sup }));
+  return mealType.name;
+}
+
 export type ContractTerms = { effectiveDate: string; startDate: string; endDate: string; weekdays: string[] };
 
 const TERMS_2030: ContractTerms = { effectiveDate: "2030-01-15", startDate: "2030-02-01", endDate: "2030-12-31", weekdays: ["MON", "TUE"] };
