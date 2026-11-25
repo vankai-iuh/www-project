@@ -1,0 +1,9 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="vi">
+<body style="font-family: Arial, sans-serif; line-height: 1.5;">
+<p>Xin chào <span th:text="${fullName}">Nguyễn Thị Lan</span>,</p>
+<p>Nhà cung cấp <strong th:text="${supplierName}">Phúc Lộc</strong> đã thu hồi hợp đồng
+<span th:text="${contractNo}">HĐ-2026-0001</span>. File PDF đã gửi không còn giá trị.</p>
+<p><a th:href="${link}" th:text="${link}">xem hợp đồng</a></p>
+</body>
+</html>

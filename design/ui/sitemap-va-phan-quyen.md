@@ -161,7 +161,7 @@ Theo `docs/development-plan.md` (giai đoạn 1 đến 8) và chuỗi phụ thu�
 | 2 | Đăng ký nhà cung cấp (UC-02); xác minh nhà cung cấp (UC-06); hồ sơ nhà cung cấp (UC-11) | Khách, Quản trị, NCC | Tạo ra nhà cung cấp đã xác minh, có hồ sơ đủ để tìm thấy | Xong (20/11/2026) |
 | 3 | Ngân hàng món (UC-25); gói suất mẫu (UC-28) | NCC | Gói suất là đầu vào của bảng giá; làm song song với đợt 4 | Xong (UC-25, UC-28 xong 20/11/2026) |
 | 4 | Tìm nhà cung cấp (UC-12); mời hợp tác (UC-13); phản hồi lời mời (UC-14); nhân viên (UC-04) | Khách, Admin DN, NCC | Tạo quan hệ hợp tác; có nhân viên để đặt món ở đợt 7 | Xong (20/11/2026, `dot-4-hop-tac-nhan-vien.md`) |
-| 5 | Bảng giá (UC-16, UC-17); hợp đồng (UC-18, UC-19) | NCC, Admin DN | Có bảng giá và hợp đồng hiệu lực mới thiết lập được thực đơn | Chưa làm |
+| 5 | Bảng giá (UC-16, UC-17); hợp đồng (UC-18, UC-19) | NCC, Admin DN | Có bảng giá và hợp đồng hiệu lực mới thiết lập được thực đơn | Xong (25/11/2026, `dot-5-bang-gia-hop-dong.md`) |
 | 6 | Ca ăn (UC-26); thực đơn phục vụ (UC-27); thực đơn tuần (UC-29) | NCC | Thực đơn tuần đã công bố mới mở được ca đặt món | Chưa làm |
 | 7 | Đặt món (UC-32, ưu tiên điện thoại); đơn theo ngày, giao hàng (UC-37); nhận hàng (UC-38) | Nhân viên, NCC, Admin DN | Luồng dùng hằng ngày; kiểm hiệu năng NFR-04 | Chưa làm |
 | 8 | Bảng kê, phiếu thanh toán, phương thức thanh toán (UC-22) | Admin DN, NCC | Cần đơn đã hoàn thành ở đợt 7 | Backend tham khảo chưa có |

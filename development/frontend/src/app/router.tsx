@@ -18,9 +18,11 @@ import { SupplierCustomersPage, SupplierCustomerDetailPage } from "./routes/supp
 import SupplierPriceListPage from "./routes/supplier/price-list-page";
 import PriceListPackagePage from "./routes/supplier/price-list-package-page";
 import SupplierContractsPage from "./routes/supplier/contracts-page";
+import SupplierContractPage from "./routes/supplier/contract-page";
 import { CompanyPartnersPage, CompanyPartnerDetailPage } from "./routes/company/partners-page";
 import CompanyPriceListPage from "./routes/company/price-list-page";
 import CompanyContractsPage from "./routes/company/contracts-page";
+import CompanyContractPage from "./routes/company/contract-page";
 import SupplierDashboardPage from "./routes/supplier/dashboard-page";
 import SupplierProfilePage from "./routes/supplier/profile-page";
 import SupplierDishesPage from "./routes/supplier/dishes-page";
@@ -83,7 +85,7 @@ export const router = createBrowserRouter([
           { path: "/supplier/customers", element: <SupplierCustomersPage /> },
           { path: "/supplier/customers/:partnershipId", element: <SupplierCustomerDetailPage /> },
           { path: "/supplier/contracts", element: <SupplierContractsPage /> },
-          todo("/supplier/contracts/:id", "Hợp đồng", "UC-18 (lượt 5b)"),
+          { path: "/supplier/contracts/:id", element: <SupplierContractPage /> },
           { path: "/supplier/price-lists/:id", element: <SupplierPriceListPage /> },
           { path: "/supplier/price-lists/:id/packages/:itemId", element: <PriceListPackagePage /> },
           { path: "/supplier/template-prices", element: <TemplatePricesPage /> },
@@ -106,7 +108,7 @@ export const router = createBrowserRouter([
           { path: "/company/partners", element: <CompanyPartnersPage /> },
           { path: "/company/partners/:partnershipId", element: <CompanyPartnerDetailPage /> },
           { path: "/company/contracts", element: <CompanyContractsPage /> },
-          todo("/company/contracts/:id", "Hợp đồng", "UC-19 (lượt 5b)"),
+          { path: "/company/contracts/:id", element: <CompanyContractPage /> },
           { path: "/company/price-lists/:id", element: <CompanyPriceListPage /> },
           todo("/company/orders/*", "Đơn hàng", "UC-38"),
           todo("/company/statements/*", "Thanh toán", "UC-22"),

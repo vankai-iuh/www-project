@@ -1,4 +1,4 @@
-import { EnvelopeSimpleIcon, ReceiptIcon } from "@phosphor-icons/react";
+import { EnvelopeSimpleIcon, FileTextIcon, ReceiptIcon } from "@phosphor-icons/react";
 import { Link } from "react-router";
 import { ErrorBox } from "@/components/error-box";
 import { StatTile } from "@/components/stat-tile";
@@ -23,9 +23,10 @@ export default function CompanyDashboardPage() {
           )}
           <StatTile icon={EnvelopeSimpleIcon} value={data.pendingInvitations} label="Lời mời đang chờ" to="/company/invitations" />
           <StatTile icon={ReceiptIcon} value={data.pendingPriceLists} label="Bảng giá chờ xác nhận" to="/company/contracts?tab=price-lists&status=PENDING" />
+          <StatTile icon={FileTextIcon} value={data.pendingContracts} label="Hợp đồng chờ xác nhận" to="/company/contracts?status=SENT" />
         </div>
       )}
-      {data && !data.tempEmployeeCode && data.pendingInvitations === 0 && !data.pendingPriceLists && (
+      {data && !data.tempEmployeeCode && data.pendingInvitations === 0 && !data.pendingPriceLists && !data.pendingContracts && (
         <p className="text-[0.9375rem] text-muted-foreground">Chưa có việc cần làm.</p>
       )}
     </main>

@@ -76,7 +76,7 @@ public class DishCategoryService {
     }
 
     /** Lỗi do đúng ràng buộc constraint (tên chỉ mục trong migration) gây ra. */
-    static boolean violates(DataIntegrityViolationException e, String constraint) {
+    public static boolean violates(DataIntegrityViolationException e, String constraint) {
         return e.getCause() instanceof ConstraintViolationException c && constraint.equals(c.getConstraintName());
     }
 
