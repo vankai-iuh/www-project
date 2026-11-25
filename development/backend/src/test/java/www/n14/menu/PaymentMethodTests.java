@@ -112,8 +112,8 @@ class PaymentMethodTests extends MenuFixture {
         long st = id("insert into statement (supplier_id, contract_id, period_start, period_end, total_amount, due_date, "
                 + "status, created_at) values (?, ?, current_date, current_date, 100000, current_date, 'UNPAID', now())",
                 supplierId, contractId);
-        jdbc.update("insert into payment (code, requested_amount, status, statement_id, payment_method_id) "
-                + "values ('PM-2026-00001', 100000, 'PENDING', ?, ?)", st, m);
+        jdbc.update("insert into payment (code, requested_amount, status, statement_id, payment_method_id, created_at) "
+                + "values ('PM-2026-00001', 100000, 'PENDING', ?, ?, now())", st, m);
         as(supplier, get("/api/supplier/payment-methods")).andExpect(jsonPath("$[0].used").value(true));
         send(supplier, put("/api/supplier/payment-methods/{id}", m), transfer(vcb, "1111111111", "A"))
                 .andExpect(status().isConflict()).andExpect(jsonPath("$.detail").value(USED));

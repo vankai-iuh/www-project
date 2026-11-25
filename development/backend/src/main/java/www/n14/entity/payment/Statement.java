@@ -92,7 +92,22 @@ public class Statement {
         this.statementNo = statementNo;
         this.sentBy = by;
         this.sentAt = now;
-        this.status = StatementStatus.UNPAID;
+        settle(BigDecimal.ZERO);
+    }
+
+    /** BR-22.7: đã thu là tổng lần thu RECORDED; thu đủ thì PAID và bỏ cờ quá hạn; bảng kê 0đ là đã thu đủ. */
+    public void settle(BigDecimal paid) {
+        this.paidAmount = paid;
+        if (paid.compareTo(totalAmount) >= 0) {
+            this.status = StatementStatus.PAID;
+            this.overdue = false;
+        } else {
+            this.status = paid.signum() == 0 ? StatementStatus.UNPAID : StatementStatus.PARTIALLY_PAID;
+        }
+    }
+
+    public void markOverdue() {
+        this.overdue = true;
     }
 
     public BigDecimal remaining() {

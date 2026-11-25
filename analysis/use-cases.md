@@ -74,7 +74,7 @@ Trong các UC giai đoạn 1, một số phần phụ cũng chuyển giai đoạ
 | UC-19 | Xác nhận hợp đồng | Doanh nghiệp | contract | S | Must | 1 | Đã chốt | Chưa làm | Bản tham khảo: backend và giao diện xong, có E2E, QA và Security đã duyệt (25/11/2026); hướng dẫn tự code chưa viết lại theo mã |
 | UC-20 | Lập và xác nhận phụ lục hợp đồng (địa chỉ giao, chu kỳ thanh toán, gia hạn, thông tin pháp lý) | NCC, Doanh nghiệp | contract | M | — | 2 | — | — | — |
 | UC-21 | Kết thúc hợp đồng (hết hạn / chấm dứt) | Hệ thống, NCC, Doanh nghiệp | contract | M | Should | 1 | Đã chốt | Chưa làm | Chưa làm |
-| UC-22 | Đối soát bảng kê và ghi nhận thanh toán | Hệ thống, NCC, Doanh nghiệp | payment | L | Must | 1 | Đã chốt | Chưa làm | Bản tham khảo: lượt 8a (phương thức thanh toán, lập nháp, gửi, xem bảng kê, chu kỳ Ngày tự lập) xong, có E2E, tự kiểm theo chế độ một phiên (25/11/2026); lượt 8b đang làm; hướng dẫn tự code chưa viết |
+| UC-22 | Đối soát bảng kê và ghi nhận thanh toán | Hệ thống, NCC, Doanh nghiệp | payment | L | Must | 1 | Đã chốt | Chưa làm | Bản tham khảo: backend và giao diện xong (đợt 8, lượt 8a, 8b, 25/11/2026: phương thức thanh toán, lập nháp và gửi bảng kê, chu kỳ Ngày tự lập, phiếu thanh toán kèm VietQR, chế độ demo, xác nhận và hủy lần thu, quá hạn, sổ đối soát), có E2E, tự kiểm QA và Security theo chế độ một phiên; hướng dẫn tự code chưa viết |
 | UC-23 | Báo cáo NCC: doanh thu, công nợ, thống kê món (xuất Excel) | NCC | report | M | — | 2 | — | — | — |
 | UC-24 | Báo cáo doanh nghiệp: chi phí, theo phòng ban / nhân viên, công nợ (xuất Excel) | Doanh nghiệp | report | M | — | 2 | — | — | — |
 

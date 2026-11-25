@@ -19,3 +19,5 @@ app:
     link-base-url: http://localhost:5173
   storage:
     root: ./storage
+  payment:
+    demo-mode: true

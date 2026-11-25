@@ -36,3 +36,6 @@ app:
     refresh-idle-minutes: 30
     refresh-max-hours: 12
     cookie-secure: false
+  payment:
+    # BR-22.17: nút "Xác nhận đã thanh toán" mô phỏng tiền về; chỉ bật ở môi trường demo.
+    demo-mode: false

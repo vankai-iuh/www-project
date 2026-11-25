@@ -60,4 +60,10 @@ public interface MealOrderRepository extends JpaRepository<MealOrder, Long> {
             select distinct o from MealOrder o left join fetch o.lines join fetch o.shiftDay sd join fetch sd.mealShift ms
               join fetch ms.mealType where o.statement.id = :statementId order by o.serviceDate, o.orderCode""")
     List<MealOrder> findByStatement(Long statementId);
+
+    /** Sổ đối soát (luồng 5a): mọi đơn của hợp đồng tới hết ngày to, kèm dòng để cộng số đặt, giao, nhận. */
+    @Query("""
+            select distinct o from MealOrder o left join fetch o.lines where o.contract.id = :contractId
+              and o.serviceDate <= :to order by o.serviceDate""")
+    List<MealOrder> findForLedger(Long contractId, LocalDate to);
 }

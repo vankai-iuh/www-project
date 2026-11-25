@@ -3,6 +3,14 @@
 > Mỗi lần thay đổi tài liệu hoặc code thì thêm **một mục ở đầu file**. File này là "ảnh chụp" tiến độ theo thời gian; trạng thái hiện tại xem `docs/STATUS.md`.
 > Mẫu: `## YYYY-MM-DD HH:MM — <người> — <tóm tắt>` · Nội dung · Mã liên quan · File · Tiến độ.
 
+## 2026-11-25, Mai Văn Khai và Claude: đợt 8 lượt 8b, UC-22 phiếu thanh toán, VietQR, xác nhận và hủy lần thu, quá hạn, sổ đối soát (`/orchestrate`, chế độ một phiên)
+
+- Theo thiết kế `design/ui/dot-8-bang-ke-thanh-toan.md` mục 5 đến 7, 11; ghi chú ở mục 12.2. BR-22.7, BR-22.8, BR-22.11, BR-22.13, BR-22.14, BR-22.17, Q-82, Q-87, Q-93, Q-94.
+- Backend: V21; `Payment`, `PaymentStatus`, `PaymentSource`, `PaymentRepository`, `VietQr`, `PaymentService` (tạo phiếu, thông tin thanh toán, mô phỏng, xác nhận, hủy), `LedgerService`, `StatementService.remindOverdue` và tác vụ `ScheduledJobs.remindOverdueStatements`, hai controller; bảng kê 0đ là đã thu đủ.
+- Frontend: `payments-section.tsx` (khung Thanh toán, hộp thoại VietQR, xác nhận đã thu, hủy lần thu, nút mô phỏng), `ledger-view.tsx`, thẻ "Bảng kê" và "Sổ đối soát"; thêm thư viện `qrcode.react`.
+- Kiểm tra: backend 330/330 (thêm `PaymentTests`, `VietQrTests`, `StatementFixture`); `tsc`, lint, Vitest 130/130, build đạt; Playwright 112 đạt, 2 bỏ qua có chủ đích; đã xem ảnh trang mới hai cỡ màn hình. Tự kiểm QA không lỗi Critical, Major, 4 Minor vào backlog; Security PASS. Kiểm tra không độc lập.
+- File: `development/backend` (V21, `entity/payment`, `repository/payment`, `service/payment`, `dto/payment`, `controller/payment`, `ScheduledJobs`, `application.yaml`, `application-local.example.yaml`, test), `development/frontend` (`features/payment/**`, `statements-page.tsx`, `package.json`, `schema.d.ts`, E2E), `design/api.md`, `design/tools/domain_model.py`, `design/database/schema.sql` và ảnh ERD, `design/ui/dot-8-bang-ke-thanh-toan.md`, `design/ui/sitemap-va-phan-quyen.md`, `analysis/use-cases.md`, `docs/backlog-loi-nho.md`, `docs/STATUS.md`.
+
 ## 2026-11-25, Mai Văn Khai và Claude: đợt 8 lượt 8a, UC-22 phương thức thanh toán, lập và gửi bảng kê (`/orchestrate`, chế độ một phiên)
 
 - Theo thiết kế đã xác nhận `design/ui/dot-8-bang-ke-thanh-toan.md` mục 2 đến 4, 11; ghi chú lượt ở mục 12.1. Q-94, BR-22.1 đến BR-22.5, BR-22.9, BR-22.10, BR-22.12, BR-22.15, BR-22.16, BR-37.7, BR-38.6.

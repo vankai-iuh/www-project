@@ -480,6 +480,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/supplier/payments/{id}/void": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** UC-22 luồng 10a Hủy lần thu */
+        post: operations["voidPayment"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/supplier/payments/{id}/record": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** UC-22 bước 9, 10 Xác nhận đã thu */
+        post: operations["record"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/supplier/payment-methods": {
         parameters: {
             query?: never;
@@ -1082,6 +1116,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/company/statements/{id}/payments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** UC-22 bước 7, 8 Tạo phiếu thanh toán */
+        post: operations["create_9"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/company/price-lists/{id}/reject": {
         parameters: {
             query?: never;
@@ -1127,6 +1178,23 @@ export interface paths {
         put?: never;
         /** BR-17.4 Áp dụng bảng giá đã tới ngày hiệu lực (thay tác vụ 00:00) */
         post: operations["activate_6"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/company/payments/{id}/simulate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** UC-22 luồng 8a Xác nhận đã thanh toán (chế độ demo) */
+        post: operations["simulate"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1196,7 +1264,7 @@ export interface paths {
         get: operations["list_7"];
         put?: never;
         /** UC-04 Thêm nhân viên, gửi email đặt mật khẩu */
-        post: operations["create_9"];
+        post: operations["create_10"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1366,7 +1434,7 @@ export interface paths {
         get?: never;
         put?: never;
         /** Thêm loại bữa (quản trị nền tảng) */
-        post: operations["create_10"];
+        post: operations["create_11"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1655,6 +1723,23 @@ export interface paths {
         };
         /** UC-37 Phiếu giao nhận */
         get: operations["detail_1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/supplier/ledger": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** UC-22 luồng 5a Sổ đối soát của một hợp đồng */
+        get: operations["ledger"];
         put?: never;
         post?: never;
         delete?: never;
@@ -2054,6 +2139,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/company/payments/{id}/instruction": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** UC-22 bước 8 Thông tin thanh toán của phiếu (mở lại hộp thoại) */
+        get: operations["instruction"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/company/partners": {
         parameters: {
             query?: never;
@@ -2114,6 +2216,23 @@ export interface paths {
         };
         /** UC-38 bước 2 Chi tiết đơn */
         get: operations["detail_4"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/company/ledger": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** UC-22 luồng 5a Sổ đối soát của một hợp đồng */
+        get: operations["ledger_1"];
         put?: never;
         post?: never;
         delete?: never;
@@ -2415,6 +2534,52 @@ export interface components {
             /** Format: date */
             dueDate: string;
         };
+        BankView: {
+            /** Format: int64 */
+            id?: number;
+            bin?: string;
+            shortName?: string;
+            name?: string;
+        };
+        PaymentMethodView: {
+            /** Format: int64 */
+            id?: number;
+            /** @enum {string} */
+            type?: "CASH" | "BANK_TRANSFER";
+            bank?: components["schemas"]["BankView"];
+            accountNo?: string;
+            accountHolder?: string;
+            /** @enum {string} */
+            status?: "ACTIVE" | "INACTIVE";
+            used?: boolean;
+        };
+        PaymentView: {
+            /** Format: int64 */
+            id?: number;
+            code?: string;
+            /** @enum {string} */
+            status?: "PENDING" | "RECORDED" | "VOIDED";
+            /** @enum {string} */
+            source?: "MANUAL" | "SIMULATED";
+            late?: boolean;
+            requestedAmount?: number;
+            method?: components["schemas"]["PaymentMethodView"];
+            amount?: number;
+            /** Format: date */
+            paidDate?: string;
+            receivedMethod?: components["schemas"]["PaymentMethodView"];
+            transactionRef?: string;
+            voidReason?: string;
+            /** Format: date-time */
+            createdAt?: string;
+            createdByName?: string;
+            /** Format: date-time */
+            recordedAt?: string;
+            recordedByName?: string;
+            /** Format: date-time */
+            voidedAt?: string;
+            voidedByName?: string;
+        };
         StatementDetail: {
             summary?: components["schemas"]["StatementRow"];
             /** @enum {string} */
@@ -2430,6 +2595,10 @@ export interface components {
             /** Format: date */
             dueDateMax?: string;
             lines?: components["schemas"]["StatementLine"][];
+            payments?: components["schemas"]["PaymentView"][];
+            activeMethods?: components["schemas"]["PaymentMethodView"][];
+            /** Format: int64 */
+            pendingPaymentId?: number;
         };
         StatementLine: {
             /** Format: date */
@@ -2758,28 +2927,9 @@ export interface components {
             accountNo?: string;
             accountHolder?: string;
         };
-        BankView: {
-            /** Format: int64 */
-            id?: number;
-            bin?: string;
-            shortName?: string;
-            name?: string;
-        };
         PaymentMethodResult: {
             method?: components["schemas"]["PaymentMethodView"];
             message?: string;
-        };
-        PaymentMethodView: {
-            /** Format: int64 */
-            id?: number;
-            /** @enum {string} */
-            type?: "CASH" | "BANK_TRANSFER";
-            bank?: components["schemas"]["BankView"];
-            accountNo?: string;
-            accountHolder?: string;
-            /** @enum {string} */
-            status?: "ACTIVE" | "INACTIVE";
-            used?: boolean;
         };
         ContractRequest: {
             representativeA?: string;
@@ -3102,6 +3252,17 @@ export interface components {
             /** Format: int64 */
             templatePackageId: number;
         };
+        VoidRequest: {
+            reason?: string;
+        };
+        RecordRequest: {
+            amount: number;
+            /** Format: date */
+            paidDate: string;
+            /** Format: int64 */
+            methodId: number;
+            transactionRef?: string;
+        };
         CreateContractRequest: {
             /** Format: int64 */
             templateId: number;
@@ -3298,6 +3459,31 @@ export interface components {
         DishUsage: {
             cells?: components["schemas"]["Cell"][];
             defaults?: components["schemas"]["DefaultDish"][];
+        };
+        CreatePaymentRequest: {
+            /** Format: int64 */
+            methodId: number;
+        };
+        PaymentCreated: {
+            payment?: components["schemas"]["PaymentInstruction"];
+            message?: string;
+        };
+        PaymentInstruction: {
+            /** Format: int64 */
+            paymentId?: number;
+            code?: string;
+            /** @enum {string} */
+            status?: "PENDING" | "RECORDED" | "VOIDED";
+            amount?: number;
+            /** @enum {string} */
+            methodType?: "CASH" | "BANK_TRANSFER";
+            bankShortName?: string;
+            bankBin?: string;
+            accountNo?: string;
+            accountHolder?: string;
+            transferContent?: string;
+            qrPayload?: string;
+            simulationEnabled?: boolean;
         };
         ReceiveLine: {
             /** Format: int64 */
@@ -3619,6 +3805,30 @@ export interface components {
         SupplierOrders: {
             orders?: components["schemas"]["OrderRow"][];
             overdue?: components["schemas"]["OrderRow"][];
+        };
+        Ledger: {
+            /** Format: int64 */
+            contractId?: number;
+            contractNo?: string;
+            /** Format: date */
+            from?: string;
+            /** Format: date */
+            to?: string;
+            days?: components["schemas"]["LedgerDay"][];
+            totals?: components["schemas"]["LedgerDay"];
+        };
+        LedgerDay: {
+            /** Format: date */
+            serviceDate?: string;
+            /** Format: int32 */
+            orderedQty?: number;
+            /** Format: int32 */
+            deliveredQty?: number;
+            /** Format: int32 */
+            acceptedQty?: number;
+            amount?: number;
+            received?: number;
+            outstanding?: number;
         };
         ReceivedInvitation: {
             /** Format: int64 */
@@ -4976,6 +5186,58 @@ export interface operations {
             };
         };
     };
+    voidPayment: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["VoidRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["StatementResult"];
+                };
+            };
+        };
+    };
+    record: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RecordRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["StatementResult"];
+                };
+            };
+        };
+    };
     list_1: {
         parameters: {
             query?: never;
@@ -5951,6 +6213,32 @@ export interface operations {
             };
         };
     };
+    create_9: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreatePaymentRequest"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PaymentCreated"];
+                };
+            };
+        };
+    };
     reject: {
         parameters: {
             query?: never;
@@ -6017,6 +6305,28 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["PriceListResult"];
+                };
+            };
+        };
+    };
+    simulate: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["StatementResult"];
                 };
             };
         };
@@ -6137,7 +6447,7 @@ export interface operations {
             };
         };
     };
-    create_9: {
+    create_10: {
         parameters: {
             query?: never;
             header?: never;
@@ -6378,7 +6688,7 @@ export interface operations {
             };
         };
     };
-    create_10: {
+    create_11: {
         parameters: {
             query?: never;
             header?: never;
@@ -6787,6 +7097,30 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["OrderDetail"];
+                };
+            };
+        };
+    };
+    ledger: {
+        parameters: {
+            query: {
+                contractId: number;
+                from?: string;
+                to?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["Ledger"];
                 };
             };
         };
@@ -7296,6 +7630,28 @@ export interface operations {
             };
         };
     };
+    instruction: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PaymentInstruction"];
+                };
+            };
+        };
+    };
     partners_1: {
         parameters: {
             query?: never;
@@ -7378,6 +7734,30 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["OrderDetail"];
+                };
+            };
+        };
+    };
+    ledger_1: {
+        parameters: {
+            query: {
+                contractId: number;
+                from?: string;
+                to?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["Ledger"];
                 };
             };
         };

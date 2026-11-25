@@ -1,4 +1,7 @@
-import { Link, useParams } from "react-router";
+import { Link, useParams, useSearchParams } from "react-router";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { useContracts } from "@/features/contract/api/contracts";
+import { LedgerView } from "@/features/payment/components/ledger-view";
 import { ErrorBox } from "@/components/error-box";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useStatement, type Side } from "@/features/payment/api/statements";
@@ -11,6 +14,9 @@ const main = "mx-auto max-w-[880px] space-y-6 px-4 py-6 md:px-6 md:py-8";
 
 /** UC-22 bước 5: danh sách bảng kê của nhà cung cấp hoặc doanh nghiệp (thiết kế đợt 8 mục 4.1). */
 export function StatementsPage({ side }: { side: Side }) {
+  const [params, setParams] = useSearchParams();
+  const tab = params.get("tab") === "ledger" ? "ledger" : "statements";
+  const contracts = useContracts(side);
   return (
     <main className={main}>
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -19,7 +25,17 @@ export function StatementsPage({ side }: { side: Side }) {
           <Link to="/supplier/payment-methods" className="text-[0.9375rem] text-primary hover:underline">Phương thức thanh toán</Link>
         )}
       </div>
-      <StatementList side={side} />
+      <Tabs value={tab} onValueChange={(v) => setParams(v === "ledger" ? { tab: v } : {}, { replace: true })}>
+        <TabsList>
+          <TabsTrigger value="statements">Bảng kê</TabsTrigger>
+          <TabsTrigger value="ledger">Sổ đối soát</TabsTrigger>
+        </TabsList>
+        <TabsContent value="statements" className="pt-4"><StatementList side={side} /></TabsContent>
+        <TabsContent value="ledger" className="pt-4">
+          {contracts.data && <LedgerView side={side} contracts={contracts.data.filter((c) => c.sentEver)
+            .map((c) => ({ id: c.id, label: `${c.contractNo} · ${c.partnerName}` }))} />}
+        </TabsContent>
+      </Tabs>
     </main>
   );
 }
