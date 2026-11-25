@@ -305,9 +305,9 @@ Mục tiêu: một khung chạy được từ đầu tới cuối (đăng nhập
 
 ### UC-22 Đối soát bảng kê và ghi nhận thanh toán
 
-- **Vấn đề:** tạo bảng kê theo chu kỳ của hợp đồng (BR-22.1), kỳ không có đơn thì không tạo; một bảng kê thu nhiều lần (BR-22.7); lần thu ghi nhầm thì hủy kèm lý do, giữ lại ở `VOIDED` (BR-22.11, Q-82); quá hạn đánh dấu `OVERDUE` và nhắc mỗi 7 ngày (Q-82).
-- **Cách tiếp cận:** tác vụ 00:00 tạo bảng kê và đánh dấu quá hạn (thứ tự theo NFR-06); tiền dùng `BigDecimal`, cột `numeric(12,0)`.
-- **Các bước:** tác vụ tạo bảng kê; phương thức thanh toán của nhà cung cấp (BR-22.12); API xem bảng kê, doanh nghiệp tạo phiếu thanh toán `PENDING`, nhà cung cấp xác nhận phiếu và hủy lần thu (BR-22.14, Q-87; tính lại trạng thái `UNPAID`, `PARTIALLY_PAID`, `PAID`); sổ đối soát theo khoảng ngày (B5); kiểm thử tổng tiền khớp tổng đơn hoàn thành, hủy lần thu cập nhật lại trạng thái.
+- **Vấn đề:** nhà cung cấp lập bảng kê cho kỳ đã kết thúc theo chu kỳ của hợp đồng, chu kỳ Ngày lập cho từng đơn; hạn thanh toán ghi trên bảng kê (BR-22.1, BR-22.5, Q-94); không còn đơn để gom thì không lập; một bảng kê thu nhiều lần (BR-22.7); lần thu sau hạn gắn nhãn "Trễ hạn"; lần thu ghi nhầm thì hủy kèm lý do, giữ lại ở `VOIDED` (BR-22.11, Q-82); quá hạn đánh dấu `OVERDUE` và nhắc mỗi 7 ngày (Q-82).
+- **Cách tiếp cận:** không có tác vụ tạo bảng kê; tác vụ theo lịch chỉ quét hạn thanh toán (NFR-06); tiền dùng `BigDecimal`, cột `numeric(14,0)`.
+- **Các bước:** lập bảng kê; phương thức thanh toán của nhà cung cấp (BR-22.12); API xem bảng kê, doanh nghiệp tạo phiếu thanh toán `PENDING`, nhà cung cấp xác nhận phiếu và hủy lần thu (BR-22.14, Q-87; tính lại trạng thái `UNPAID`, `PARTIALLY_PAID`, `PAID`); sổ đối soát theo khoảng ngày (B5); kiểm thử tổng tiền khớp tổng đơn hoàn thành, hủy lần thu cập nhật lại trạng thái.
 
 ## 10. Giai đoạn 8: Các UC mức Should
 
