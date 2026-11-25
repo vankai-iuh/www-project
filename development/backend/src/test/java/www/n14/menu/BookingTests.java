@@ -333,6 +333,18 @@ class BookingTests extends OrderFixture {
     }
 
     @Test
+    @DisplayName("T7-72 nhân viên khác cùng doanh nghiệp đổi, hủy lượt đặt không phải của mình: 404")
+    void otherEmployeesBooking() throws Exception {
+        openFor(monday);
+        long booking = id(book(employee, monday, dishM03).andExpect(status().isCreated()), "$.booking.id");
+        String other = bearer(employeeAccount("hoa@anphat.vn", "NV003"));
+        send(other, put("/api/employee/bookings/{id}", booking), booking(day(monday, lunchShift), menuP01, "Phần mặn", dishM01))
+                .andExpect(status().isNotFound());
+        as(other, delete("/api/employee/bookings/{id}", booking)).andExpect(status().isNotFound());
+        assertThat(jdbc.queryForObject("select status from meal_registration where id = ?", String.class, booking)).isEqualTo("PLACED");
+    }
+
+    @Test
     @DisplayName("T7-70 T7-71 không có token 401; nhà cung cấp gọi /api/employee/** 403")
     void security() throws Exception {
         mvc.perform(get("/api/employee/menu")).andExpect(status().isUnauthorized());
