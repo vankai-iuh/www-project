@@ -18,7 +18,38 @@ const ok = async (res: Promise<{ ok(): boolean; text(): Promise<string>; json():
  * Nhà cung cấp có gói G00001 (Phần mặn: Món mặn chính gồm "Món mặn G00001"), món M00001 thuộc Món mặn; bảng giá phiên bản 1 hiệu lực
  * 15/01/2030 đã xác nhận; hợp đồng từ 01/02/2030 đến 31/12/2030, Thứ Hai và Thứ Ba, doanh nghiệp đã xác nhận (CONFIRMED).
  */
-export async function confirmedContract(page: Page, request: APIRequestContext, prefix: string) {
+const plus = (day: string, n: number) => {
+  const d = new Date(`${day}T00:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + n);
+  return d.toISOString().slice(0, 10);
+};
+
+/** Ca của mọi ngày trong tuần chứa ngày mai, đã điền món, đã công bố. */
+export async function publishedWeek(request: APIRequestContext, sup: { Authorization: string }, contractId: number, tomorrow: string) {
+  const setup = await ok(request.get(`/api/supplier/contracts/${contractId}/setup`, { headers: sup }));
+  const mealType = setup.mealTypeOptions[0] as { id: number; name: string };
+  const { shift } = await ok(request.post(`/api/supplier/contracts/${contractId}/shifts`, {
+    headers: sup, data: { mealTypeId: mealType.id, openDayOffset: -1, openTime: "00:00", closeDayOffset: 0, closeTime: "23:00", deliveryTime: "23:30" },
+  }));
+  // Ngày đã tới giờ mở thì ô không sửa được (BR-29.6), nên món đi vào ô qua món mặc định lúc khởi tạo.
+  const dish = ((await ok(request.get("/api/menu/dishes", { headers: sup }))) as { id: number }[])[0];
+  const item = ((await ok(request.get("/api/menu/structure-items", { headers: sup }))) as { id: number; displayName: string }[])
+    .find((i) => i.displayName === "Món mặn G00001")!;
+  await ok(request.post(`/api/supplier/shifts/${shift.id}/serving-menus`, {
+    headers: sup, data: { packageCode: "G00001", name: "Suất thường", weekdays: ["MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"],
+      defaults: [{ structureItemId: item.id, dishId: dish.id }] },
+  }));
+  const monday = plus(tomorrow, -((new Date(`${tomorrow}T00:00:00Z`).getUTCDay() + 6) % 7));
+  const { weeklyMenu } = await ok(request.post(`/api/supplier/contracts/${contractId}/weekly-menus`, { headers: sup, data: { weekStart: monday } }));
+  await ok(request.post(`/api/supplier/weekly-menus/${weeklyMenu.id}/publish`, { headers: sup }));
+  return mealType.name;
+}
+
+export type ContractTerms = { effectiveDate: string; startDate: string; endDate: string; weekdays: string[] };
+
+const TERMS_2030: ContractTerms = { effectiveDate: "2030-01-15", startDate: "2030-02-01", endDate: "2030-12-31", weekdays: ["MON", "TUE"] };
+
+export async function confirmedContract(page: Page, request: APIRequestContext, prefix: string, terms: ContractTerms = TERMS_2030) {
   const displayName = `${prefix} ${unique()}`;
   const supplierEmail = await createPublicSupplier(page, request, displayName);
   const companyEmail = await registerAndActivateCompany(page);
@@ -40,7 +71,7 @@ export async function confirmedContract(page: Page, request: APIRequestContext, 
   const draft = await ok(request.post(`/api/supplier/partners/${partnershipId}/price-lists`, { headers: sup }));
   const lines = (await ok(request.get(`/api/supplier/price-lists/${draft.id}`, { headers: sup }))).packages as { itemId: number }[];
   await ok(request.put(`/api/supplier/price-lists/${draft.id}`, {
-    headers: sup, data: { proposedEffectiveDate: "2030-01-15", note: "", adjustmentReason: "", prices: lines.map((l) => ({ itemId: l.itemId, unitPrice: 35000 })) },
+    headers: sup, data: { proposedEffectiveDate: terms.effectiveDate, note: "", adjustmentReason: "", prices: lines.map((l) => ({ itemId: l.itemId, unitPrice: 35000 })) },
   }));
   await ok(request.post(`/api/supplier/price-lists/${draft.id}/send`, { headers: sup, data: { confirmDroppedPackages: false } }));
   const com = await bearer(request, companyEmail);
@@ -51,12 +82,12 @@ export async function confirmedContract(page: Page, request: APIRequestContext, 
   await ok(request.put(`/api/supplier/contracts/${contract.id}`, {
     headers: sup, data: {
       representativeA: "Nguyễn Thị Lan", representativeATitle: "Giám đốc", representativeB: "Trần Văn Bếp", representativeBTitle: "Giám đốc", servingTarget: "Toàn bộ nhân viên",
-      scopes: [{ mealTypeId: contract.supplierMealTypes[0].id, weekdays: ["MON", "TUE"], expectedMin: 50, expectedMax: 100 }],
+      scopes: [{ mealTypeId: contract.supplierMealTypes[0].id, weekdays: terms.weekdays, expectedMin: 50, expectedMax: 100 }],
       delivery: { pointName: "Cổng chính", street: "12 Tân Thuận Đông", wardId: contract.delivery.wardId, receiverName: "Lê Thị Hoa", receiverPhone: "0909123456", note: "" },
-      startDate: "2030-02-01", endDate: "2030-12-31", billingCycle: "MONTH", paymentDueDays: 10, noticeDays: 30, partBText: "Điều 1.",
+      startDate: terms.startDate, endDate: terms.endDate, billingCycle: "MONTH", paymentDueDays: 10, noticeDays: 30, partBText: "Điều 1.",
     },
   }));
   await ok(request.post(`/api/supplier/contracts/${contract.id}/send`, { headers: sup }));
   await ok(request.post(`/api/company/contracts/${contract.id}/confirm`, { headers: com, multipart: { note: "" } }));
-  return { supplierEmail, companyEmail, contractId: contract.id as number, sup };
+  return { supplierEmail, companyEmail, contractId: contract.id as number, sup, displayName };
 }

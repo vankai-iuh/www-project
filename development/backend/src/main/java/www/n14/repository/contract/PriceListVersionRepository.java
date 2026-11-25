@@ -79,4 +79,11 @@ public interface PriceListVersionRepository extends JpaRepository<PriceListVersi
               and v.status in (www.n14.entity.contract.PriceListStatus.ACTIVE,
                                www.n14.entity.contract.PriceListStatus.CONFIRMED)""")
     int supersedeBefore(Long partnershipId, Long id, LocalDate effectiveDate);
+
+    /** BR-17.4 (tác vụ, thiết kế đợt 7 mục 2.2): phiên bản đã xác nhận tới ngày hiệu lực, cũ trước. */
+    @Query("""
+            select v.id from PriceListVersion v
+            where v.status = www.n14.entity.contract.PriceListStatus.CONFIRMED and v.effectiveDate <= :today
+            order by v.effectiveDate, v.versionNo""")
+    List<Long> findDueActivations(LocalDate today);
 }

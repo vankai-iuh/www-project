@@ -366,8 +366,8 @@ public class PriceListService {
     }
 
     /**
-     * BR-17.4. shortcut: Admin doanh nghiệp bấm "Áp dụng bảng giá" thay tác vụ 00:00 (thiết kế đợt 5 mục 8, đề xuất 1);
-     * giá luôn tra theo ngày phục vụ (PriceLookup) nên trạng thái chỉ để hiển thị. Thay bằng @Scheduled khi làm tác vụ.
+     * BR-17.4: nút dự phòng "Áp dụng bảng giá" khi tác vụ (activateScheduled) chưa chạy hoặc lỗi (thiết kế đợt 7 mục
+     * 2.2). Giá luôn tra theo ngày phục vụ (PriceLookup) nên trạng thái chỉ để hiển thị.
      */
     @Transactional
     public PriceListResult activate(long companyId, long id) {
@@ -391,6 +391,25 @@ public class PriceListService {
     @Transactional(readOnly = true)
     public long pendingCount(long companyId) {
         return versions.countByPartnershipCompanyIdAndStatus(companyId, PriceListStatus.PENDING);
+    }
+
+    // ---- tác vụ theo lịch (thiết kế đợt 7 mục 2.2) ----
+
+    @Transactional(readOnly = true)
+    public List<Long> dueActivations() {
+        return versions.findDueActivations(LocalDate.now(clock));
+    }
+
+    /** BR-17.4: như nút dự phòng; khóa cặp rồi phiên bản, kiểm lại nên chạy lại không đổi gì (NFR-06). */
+    @Transactional
+    public void activateScheduled(long id) {
+        PriceListVersion found = versions.findById(id).orElseThrow();
+        partnerships.lockById(found.getPartnership().getId()).orElseThrow();
+        PriceListVersion v = versions.lockById(id).orElseThrow();
+        if (v.getStatus() == PriceListStatus.CONFIRMED && !v.getEffectiveDate().isAfter(LocalDate.now(clock))) {
+            versions.supersedeBefore(v.getPartnership().getId(), v.getId(), v.getEffectiveDate());
+            v.activate();
+        }
     }
 
     // ---- quy tắc chờ module thực đơn ----

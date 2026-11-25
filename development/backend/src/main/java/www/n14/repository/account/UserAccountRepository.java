@@ -41,6 +41,10 @@ public interface UserAccountRepository extends JpaRepository<UserAccount, Long> 
     @Query("select u from SupplierUserAccount u where u.supplier.id = :supplierId order by u.id")
     List<SupplierUserAccount> findSupplierAccounts(Long supplierId);
 
+    /** Đọc thẳng từ cơ sở dữ liệu, không qua bản đã nạp trong phiên (BookingService kiểm lại sau khi khóa). */
+    @Query("select u.status from UserAccount u where u.id = :id")
+    AccountStatus statusOf(Long id);
+
     /** Tăng trực tiếp trong SQL để hai lần sai cùng lúc không đếm thiếu; khóa dòng tới hết giao dịch. */
     @Modifying(flushAutomatically = true, clearAutomatically = true)
     @Query("update UserAccount u set u.failedLoginCount = u.failedLoginCount + 1 where u.id = :id")
