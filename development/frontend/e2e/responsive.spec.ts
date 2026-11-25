@@ -67,7 +67,7 @@ test("trang doanh nghiệp đợt 4 không tràn ngang; bộ lọc tìm nhà cun
   const email = await registerAndActivateCompany(page);
   await login(page, email, PASSWORD);
   await expect(page).toHaveURL(/\/company$/);
-  for (const path of ["/company", "/company/suppliers", "/company/invitations", "/company/employees"]) {
+  for (const path of ["/company", "/company/suppliers", "/company/invitations", "/company/employees", "/employee/menu"]) {
     await page.goto(path);
     await expect(page.getByRole("heading").first()).toBeVisible();
     await expect(page.getByRole("button", { name: "Đăng xuất" })).toBeInViewport();

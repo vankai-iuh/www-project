@@ -170,8 +170,11 @@ public class MenuScheduleService {
 
     // ---- dùng chung ----
 
-    /** Nhà cung cấp và Admin doanh nghiệp của hợp đồng, tài khoản đang hoạt động; khóa chống trùng thêm id người nhận. */
-    private void notifyParties(Contract c, String event, String subject, List<String> lines, String supplierPath,
+    /**
+     * Nhà cung cấp và Admin doanh nghiệp của hợp đồng, tài khoản đang hoạt động; khóa chống trùng thêm id người nhận.
+     * Dùng cả ở UC-34 (OrderCloseService).
+     */
+    public void notifyParties(Contract c, String event, String subject, List<String> lines, String supplierPath,
             String dedupe) {
         List<UserAccount> to = new ArrayList<>(accounts.findActiveCompanyAdmins(c.getPartnership().getCompany().getId()));
         accounts.findSupplierAccounts(c.getPartnership().getSupplier().getId()).stream()

@@ -69,6 +69,11 @@ public class ShiftDay {
         this.opened = true;
     }
 
+    /** BR-34.10: tác vụ chốt đơn đặt cờ trước khi đọc lượt đặt. */
+    public void markClosed() {
+        this.closed = true;
+    }
+
     /** Đã tới giờ mở đặt món thì món của ngày không đổi được (BR-29.6). */
     public boolean lockedAt(Instant now) {
         return !openAt.isAfter(now);

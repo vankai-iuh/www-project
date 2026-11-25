@@ -153,8 +153,10 @@ class DishBankTests extends IntegrationTest {
         long mealPackage = id("insert into meal_package (code, name, status, supplier_id) values "
                 + "('STD', 'Suất thường', 'ACTIVE', ?)", supplierId);
         long portion = id("insert into portion (name, meal_package_id) values ('Phần mặn', ?)", mealPackage);
-        long reg = id("insert into meal_registration (status, employee_id, shift_day_id, serving_menu_id, portion_id) "
-                + "values ('PLACED', ?, ?, ?, ?)", employee, shiftDay, menu, portion);
+        long reg = id("insert into meal_registration (status, placed_at, service_date, meal_type_id, employee_id, "
+                + "shift_day_id, serving_menu_id, portion_id) select 'PLACED', now(), sd.service_date, ms.meal_type_id, ?, "
+                + "sd.id, ?, ? from shift_day sd join meal_shift ms on ms.id = sd.meal_shift_id where sd.id = ?",
+                employee, menu, portion, shiftDay);
         jdbc.update("insert into meal_registration_dish (meal_registration_id, dish_id) values (?, ?)", reg, dishId);
     }
 
