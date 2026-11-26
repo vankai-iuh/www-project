@@ -26,4 +26,11 @@ public interface RefreshTokenRepository extends JpaRepository<RefreshToken, Long
             update RefreshToken t set t.revokedAt = :now where t.userAccount.id = :accountId and t.revokedAt is null
               and (:keepHash is null or t.tokenHash <> :keepHash)""")
     void revokeOthers(Long accountId, String keepHash, Instant now);
+
+    /** UC-42 bước 7 (BR-42.4): thu hồi mọi phiên của mọi tài khoản thuộc doanh nghiệp. */
+    @Modifying
+    @Query("""
+            update RefreshToken t set t.revokedAt = :now where t.revokedAt is null and t.userAccount.id in
+              (select a.id from CompanyUserAccount a where a.employee.company.id = :companyId)""")
+    int revokeCompany(Long companyId, Instant now);
 }

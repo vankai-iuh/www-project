@@ -11,6 +11,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
+import java.time.Instant;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -33,15 +34,23 @@ public class Company {
     @Enumerated(EnumType.STRING)
     private CompanyStatus status;
 
+    private Instant activatedAt;
+
     @OneToOne(fetch = FetchType.LAZY, cascade = CascadeType.ALL, optional = false)
     @JoinColumn(name = "address_id")
     private Address address;
 
-    public Company(String legalName, String taxCode, Address address, Integer workforceSize) {
+    public Company(String legalName, String taxCode, Address address, Integer workforceSize, Instant activatedAt) {
         this.legalName = legalName;
         this.taxCode = taxCode;
         this.address = address;
         this.workforceSize = workforceSize;
         this.status = CompanyStatus.ACTIVE;
+        this.activatedAt = activatedAt;
+    }
+
+    /** UC-42: khóa và mở khóa chỉ đổi trạng thái doanh nghiệp, không đổi trạng thái từng tài khoản (BR-42.6). */
+    public void changeStatus(CompanyStatus status) {
+        this.status = status;
     }
 }
