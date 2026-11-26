@@ -23,7 +23,7 @@ Luồng:
 
 1. Đăng nhập: gửi email, mật khẩu; server kiểm, trả access token trong thân phản hồi và đặt cookie refresh token.
 2. Gọi API: frontend gắn access token; server kiểm chữ ký, hạn, rồi đọc lại tài khoản trong cơ sở dữ liệu.
-3. Access token hết hạn: API trả 401; frontend gọi `/refresh` (trình duyệt tự gửi cookie); server kiểm refresh token, cấp access token mới và refresh token mới (xoay vòng).
+3. Access token hết hạn: API trả 401; frontend gọi `/refresh` (trình duyệt tự gửi cookie); server kiểm refresh token, cấp access token mới và refresh token mới (xoay vòng). Token vừa xoay vòng còn dùng lại được trong 10 giây nếu phiên nối tiếp chưa bị thu hồi (cột `replaced_by_id`, V23), để tải lại trang giữa chừng không mất phiên; đăng xuất, đổi mật khẩu hay khóa tài khoản thì token cũ hết dùng ngay.
 4. Đăng xuất: gọi `/logout`; server thu hồi refresh token và xóa cookie.
 
 ## 3. Các vấn đề cần giải quyết

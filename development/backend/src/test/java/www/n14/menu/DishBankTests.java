@@ -477,7 +477,8 @@ class DishBankTests extends IntegrationTest {
         String first = jdbc.queryForObject("select image_file_key from dish where id = ?", String.class, id);
         MvcResult image = as(supplier, get(DISHES + "/{id}/image", id)).andExpect(status().isOk())
                 .andExpect(header().string(HttpHeaders.CONTENT_TYPE, "image/png"))
-                .andExpect(header().string("X-Content-Type-Options", "nosniff")).andReturn();
+                .andExpect(header().string("X-Content-Type-Options", "nosniff"))
+                .andExpect(header().string("Content-Security-Policy", "default-src 'none'; sandbox")).andReturn();
         assertThat(image.getResponse().getContentAsByteArray()).isEqualTo(PNG);
         assertThat(ContentDisposition.parse(image.getResponse().getHeader(HttpHeaders.CONTENT_DISPOSITION)).isInline())
                 .isTrue();

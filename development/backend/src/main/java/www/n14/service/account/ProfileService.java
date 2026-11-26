@@ -46,6 +46,7 @@ public class ProfileService {
     static final String RESET_INVALID = "Link đặt lại mật khẩu không còn hiệu lực. Vui lòng yêu cầu lại.";     // 1a.4.1
     static final String RESET_EVENT = "PASSWORD_RESET";
     static final Duration RESET_TTL = Duration.ofHours(24);                                                   // BR-41.4
+    static final int MAX_RESETS_PER_HOUR = 3;                                         // backlog đợt 9: chống gửi thư rác
     /** Q-89, như SetPasswordRequest: tối thiểu 8 ký tự, có chữ và số; tối đa 72 byte (giới hạn của BCrypt). */
     private static final Pattern PASSWORD = Pattern.compile("(?=.*\\p{L})(?=.*\\d).{8,72}");
     private static final Pattern PHONE = Pattern.compile("0\\d{9}");                                          // Q-90
@@ -92,13 +93,19 @@ public class ProfileService {
 
     /**
      * Luồng 1a.1, 1a.2 (BR-41.4): luôn trả cùng câu; chỉ tài khoản ACTIVE của tổ chức không bị khóa nhận link 24 giờ,
-     * link cũ chưa dùng hết hiệu lực. shortcut: chưa giới hạn số lần gửi, thêm khi mở cho Internet.
+     * link cũ chưa dùng hết hiệu lực. Mỗi email nhận tối đa 3 link mỗi giờ, quá thì vẫn trả cùng câu nhưng không gửi.
+     * shortcut: chưa giới hạn theo IP, thêm khi mở cho Internet.
      */
     @Transactional
     public MessageResponse forgot(String rawEmail) {
         String mail = rawEmail == null ? "" : rawEmail.strip();
         accounts.findByEmail(mail).filter(AccountService::canUse).ifPresent(u -> {
             Instant now = clock.instant();
+            // Hạn của link luôn là lúc tạo cộng RESET_TTL, nên link tạo trong 1 giờ qua có hạn sau mốc này.
+            if (tokens.countExpiringAfter(u.getId(), TokenPurpose.RESET_PASSWORD,
+                    now.plus(RESET_TTL).minus(Duration.ofHours(1))) >= MAX_RESETS_PER_HOUR) {
+                return;
+            }
             tokens.expireAll(u.getId(), TokenPurpose.RESET_PASSWORD, now);
             String raw = SecureTokens.newToken();
             AccountToken token = tokens.save(new AccountToken(SecureTokens.sha256(raw), TokenPurpose.RESET_PASSWORD,

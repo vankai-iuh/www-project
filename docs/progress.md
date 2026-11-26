@@ -3,6 +3,16 @@
 > Mỗi lần thay đổi tài liệu hoặc code thì thêm **một mục ở đầu file**. File này là "ảnh chụp" tiến độ theo thời gian; trạng thái hiện tại xem `docs/STATUS.md`.
 > Mẫu: `## YYYY-MM-DD HH:MM — <người> — <tóm tắt>` · Nội dung · Mã liên quan · File · Tiến độ.
 
+## 2026-11-26, Mai Văn Khai và Claude: sửa ba mục bảo mật trong backlog
+
+- Ảnh (UC-25, UC-11): `FileStorage.serve` trả mọi file ảnh kèm `Content-Security-Policy: default-src 'none'; sandbox`; PDF giữ nguyên.
+- Quên mật khẩu (UC-41, BR-41.4): mỗi email nhận tối đa 3 link mỗi giờ, quá thì vẫn trả cùng câu nhưng không gửi; đếm theo `account_token`, không thêm bảng. Chưa giới hạn theo IP.
+- Refresh token (UC-03, NFR-01): V23 thêm `refresh_token.replaced_by_id`; token vừa xoay vòng dùng lại được trong 10 giây nếu phiên nối tiếp chưa bị thu hồi.
+- Test chập chờn `meal-package.spec.ts` trên mobile: trace cho thấy thanh tab che nút, không phải mất phiên; thêm `scroll-padding-bottom` cho `html` trên điện thoại.
+- Kiểm tra: backend 345/345 (thêm test trong `AuthTests`, `ProfileTests`, assert CSP trong `DishBankTests`); build frontend đạt; Playwright toàn bộ trước khi sửa CSS: 113 đạt, 1 hỏng (test chập chờn trên), 2 bỏ qua có chủ đích; sau khi sửa, `meal-package.spec.ts` mobile lặp 5 lần đạt và Playwright toàn bộ 114 đạt, 2 bỏ qua có chủ đích.
+- File: `FileStorage.java`, `ProfileService.java`, `AccountTokenRepository.java`, `AuthService.java`, `RefreshToken.java`, `V23__refresh_token_rotation_grace.sql`, `AuthTests`, `ProfileTests`, `DishBankTests`, `frontend/src/index.css`, `design/tools/domain_model.py`, `design/database/schema.sql` và ảnh ERD 0, 1, `docs/dev-guides/0-4-xac-thuc-phan-quyen.md`, `docs/backlog-loi-nho.md`.
+- Tiến độ Q-xx: 93/94 đã chốt (không đổi).
+
 ## 2026-11-25, Mai Văn Khai và Claude: đợt 9 phần UC-41, tài khoản cá nhân và thông báo (`/orchestrate`, chế độ một phiên, làm trước theo yêu cầu)
 
 - Thiết kế `design/ui/dot-9-tai-khoan-thong-bao.md` (chờ xác nhận; mục 6 là đề xuất đã áp dụng). UC-41, BR-41.1 đến BR-41.6, Q-71 đến Q-73, Q-89, Q-90, NFR-13.

@@ -737,6 +737,7 @@ CREATE TABLE refresh_token (
   expires_at TIMESTAMPTZ NOT NULL,
   last_used_at TIMESTAMPTZ NOT NULL,
   revoked_at TIMESTAMPTZ,
+  replaced_by_id BIGINT,
   user_account_id BIGINT NOT NULL,
   PRIMARY KEY (id),
   CONSTRAINT fk_refresh_token_user_account_id FOREIGN KEY (user_account_id) REFERENCES user_account (id)
