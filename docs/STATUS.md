@@ -31,7 +31,7 @@
 | Báo cáo: Danh mục chữ viết tắt, Chương 1, 3.1, 3.2.1, 3.3.1 (sơ đồ), 3.3.2, 3.4 (26 sơ đồ Activity theo tác nhân) | Mai Văn Khai | `main` (PR #10, #12 đã merge) | Sinh bằng `build_uc_section.py`, `insert_uc_diagram.py`, `insert_activity_diagrams.py`. **Chờ nhóm review bản Word** |
 | Review quyết định điểm mù Q-76 đến Q-82, NFR-14 | Cả nhóm | `main` (PR #6) | Đã đưa vào `scenario.md`, `nfr.md`, `uc-specs.md` và báo cáo (15/11). **Chờ nhóm review** |
 | Duyệt sơ đồ Activity (26), Class và ERD | Mai Văn Khai | Activity: `main` (PR #12); Class, ERD: `khai/class-diagram-review` (PR #13, chờ duyệt) | Activity đã sửa thứ tự kiểm tra, guard true/false. Class: kế thừa tài khoản và tổ chức, tên quan hệ tiếng Anh, Association Class `DefaultDish`, bảng `portion_item`, Q-83, Q-84; giải thích ở `design/class/giai-thich-class-diagram.md`. **Mai Văn Khai review và duyệt ngày 19/11** |
-| Bản tham khảo `development/`: giai đoạn 0, đợt 1 đến 8 và UC-41 của đợt 9 (25/26 UC), refactor địa chỉ V11 | Mai Văn Khai và Claude | `khai/dot-8-thanh-toan` (đợt 8), `khai/dot-9-tai-khoan` (UC-41, tách từ nhánh đợt 8); đã commit, chưa push | **Chờ Mai Văn Khai review 26/11**: Q-94, thiết kế đợt 8, thiết kế UC-41 (làm trước, chưa xác nhận). Tiếp theo UC-21, UC-42 |
+| Bản tham khảo `development/`: đợt 1 đến 9 phần UC-41 đã merge (PR #23, #24), ba mục bảo mật backlog (PR #25); đợt 9 còn UC-21 (lượt 9b), UC-42 (lượt 9c) | Mai Văn Khai và Claude | `khai/dot-9-ket-thuc-hop-dong` | Thiết kế `design/ui/dot-9-ket-thuc-hop-dong-khoa-dn.md` đã xác nhận 26/11. **Lượt 9b (UC-21) xong 26/11**, chưa commit: backend 364/364, Vitest 138/138, Playwright 120 đạt. Tiếp theo lượt 9c (UC-42), phiên mới. Thiết kế UC-41 mục 6 chưa ghi "Đã xác nhận" |
 
 ## Tiếp theo
 

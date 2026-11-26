@@ -101,6 +101,10 @@ public class Contract {
     private String scanFileName;
     private String rejectReason;
     private String cancelReason;
+    /** BR-21.4: ngày phục vụ cuối khi chấm dứt trước hạn; rỗng khi không có. */
+    private LocalDate terminationDate;
+    /** BR-21.1: lúc đã gửi email nhắc hết hạn. */
+    private Instant expiryRemindedAt;
 
     /** UC-18 bước 4: bản nháp; Phần B chép từ mẫu, địa chỉ giao chép từ công ty. */
     public Contract(String contractNo, Partnership partnership, ContractTemplate template, Kitchen kitchen,
@@ -184,5 +188,31 @@ public class Contract {
     /** BR-21.2: quá ngày kết thúc. */
     public void expire() {
         this.status = ContractStatus.EXPIRED;
+    }
+
+    /** BR-21.4, BR-21.7: ngày chấm dứt nếu có, không thì ngày kết thúc. */
+    public LocalDate lastServiceDate() {
+        return terminationDate != null ? terminationDate : endDate;
+    }
+
+    /** BR-21.6: có ngày chấm dứt, vẫn hiệu lực tới hết ngày đó. */
+    public void startTerminating(LocalDate date) {
+        this.status = ContractStatus.TERMINATING;
+        this.terminationDate = date;
+    }
+
+    /** Luồng 6a (Q-32): rút lại thông báo đơn phương. */
+    public void resumeActive() {
+        this.status = ContractStatus.ACTIVE;
+        this.terminationDate = null;
+    }
+
+    /** BR-21.7: từ 00:00 ngày sau ngày chấm dứt. */
+    public void terminate() {
+        this.status = ContractStatus.TERMINATED;
+    }
+
+    public void markExpiryReminded(Instant now) {
+        this.expiryRemindedAt = now;
     }
 }

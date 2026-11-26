@@ -34,6 +34,20 @@ class StatementTests extends StatementFixture {
     private static final String STATE = "Trạng thái đã thay đổi, vui lòng tải lại.";
 
     @Test
+    @DisplayName("T9-41 hợp đồng chấm dứt trước hạn: kỳ cuối kết thúc ở ngày chấm dứt và lập được ngay sau ngày đó")
+    void lastPeriodEndsOnTerminationDate() throws Exception {
+        jdbc.update("update contract set status = 'TERMINATED', termination_date = ? where id = ?", d("2027-02-10"), contractId);
+        completed("2027-02-05", 2);
+        now("2027-02-11");
+        as(supplier, get("/api/supplier/contracts/{c}/billable-periods", contractId)).andExpect(status().isOk())
+                .andExpect(jsonPath("$.length()").value(1))
+                .andExpect(jsonPath("$[0].periodStart").value("2027-02-01"))
+                .andExpect(jsonPath("$[0].periodEnd").value("2027-02-10"));
+        create(supplier, "2027-02-01").andExpect(status().isCreated())
+                .andExpect(jsonPath("$.statement.summary.periodEnd").value("2027-02-10"));
+    }
+
+    @Test
     @DisplayName("T8-11 danh sách kỳ: hai tháng đã qua có đơn, tháng hiện tại không có")
     void billablePeriods() throws Exception {
         completed("2027-01-05", 2);
