@@ -601,6 +601,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/supplier/partners/{partnershipId}/end": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** UC-21 luồng 1d Kết thúc quan hệ hợp tác */
+        post: operations["end"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/supplier/partners/{partnershipId}/contracts": {
         parameters: {
             query?: never;
@@ -714,6 +731,74 @@ export interface paths {
         put?: never;
         /** UC-18 luồng 1b Thu hồi hợp đồng chờ xác nhận về nháp */
         post: operations["withdraw_1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/supplier/contracts/{id}/termination-requests": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** UC-21 bước 3 đến 5, luồng 3a, 1b Gửi thông báo đơn phương, đề xuất chấm dứt hoặc đề xuất hủy */
+        post: operations["request"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/supplier/contracts/{id}/termination-requests/{requestId}/withdraw": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** UC-21 luồng 3c, 6a Rút đề xuất hoặc rút lại thông báo đơn phương */
+        post: operations["withdraw_2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/supplier/contracts/{id}/termination-requests/{requestId}/reject": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** UC-21 luồng 3b, 1c Từ chối đề xuất của bên kia, kèm lý do */
+        post: operations["reject"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/supplier/contracts/{id}/termination-requests/{requestId}/accept": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** UC-21 luồng 3a.3, 1b.3 Xác nhận đề xuất của bên kia */
+        post: operations["accept_1"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1195,7 +1280,7 @@ export interface paths {
         get?: never;
         put?: never;
         /** UC-17 luồng 3a Từ chối kèm lý do */
-        post: operations["reject"];
+        post: operations["reject_1"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1247,6 +1332,23 @@ export interface paths {
         put?: never;
         /** UC-22 luồng 8a Xác nhận đã thanh toán (chế độ demo) */
         post: operations["simulate"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/company/partners/{partnershipId}/end": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** UC-21 luồng 1d Kết thúc quan hệ hợp tác */
+        post: operations["end_1"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1391,6 +1493,74 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/company/contracts/{id}/termination-requests": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** UC-21 bước 3 đến 5, luồng 3a, 1b Gửi thông báo đơn phương, đề xuất chấm dứt hoặc đề xuất hủy */
+        post: operations["request_1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/company/contracts/{id}/termination-requests/{requestId}/withdraw": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** UC-21 luồng 3c, 6a Rút đề xuất hoặc rút lại thông báo đơn phương */
+        post: operations["withdraw_3"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/company/contracts/{id}/termination-requests/{requestId}/reject": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** UC-21 luồng 3b, 1c Từ chối đề xuất của bên kia, kèm lý do */
+        post: operations["reject_2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/company/contracts/{id}/termination-requests/{requestId}/accept": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** UC-21 luồng 3a.3, 1b.3 Xác nhận đề xuất của bên kia */
+        post: operations["accept_2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/company/contracts/{id}/reject": {
         parameters: {
             query?: never;
@@ -1401,7 +1571,7 @@ export interface paths {
         get?: never;
         put?: never;
         /** UC-19 luồng 3a Từ chối kèm lý do */
-        post: operations["reject_1"];
+        post: operations["reject_3"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1469,7 +1639,7 @@ export interface paths {
         get?: never;
         put?: never;
         /** UC-06 Từ chối, yêu cầu nhà cung cấp bổ sung hồ sơ */
-        post: operations["reject_2"];
+        post: operations["reject_4"];
         delete?: never;
         options?: never;
         head?: never;
@@ -3109,6 +3279,13 @@ export interface components {
             rejectReason?: string;
             cancelReason?: string;
             supplierMealTypes?: components["schemas"]["MealTypeOption"][];
+            /** Format: date */
+            terminationDate?: string;
+            /** Format: date */
+            lastServiceDate?: string;
+            /** Format: date */
+            earliestUnilateralDate?: string;
+            terminationRequests?: components["schemas"]["Termination"][];
         };
         ContractResult: {
             contract?: components["schemas"]["ContractDetail"];
@@ -3162,6 +3339,24 @@ export interface components {
             expectedMin?: number;
             /** Format: int32 */
             expectedMax?: number;
+        };
+        Termination: {
+            /** Format: int64 */
+            id?: number;
+            /** @enum {string} */
+            kind?: "AGREEMENT" | "UNILATERAL" | "CANCEL";
+            /** @enum {string} */
+            side?: "COMPANY" | "SUPPLIER";
+            reason?: string;
+            /** Format: date */
+            terminationDate?: string;
+            /** @enum {string} */
+            status?: "OPEN" | "ACCEPTED" | "REJECTED" | "WITHDRAWN";
+            responseReason?: string;
+            /** Format: date-time */
+            createdAt?: string;
+            /** Format: date-time */
+            respondedAt?: string;
         };
         StructureItemRequest: {
             /** Format: int64 */
@@ -3495,6 +3690,13 @@ export interface components {
             message?: string;
             /** Format: int64 */
             partnershipId?: number;
+        };
+        TerminationInput: {
+            /** @enum {string} */
+            kind?: "AGREEMENT" | "UNILATERAL" | "CANCEL";
+            reason?: string;
+            /** Format: date */
+            terminationDate?: string;
         };
         CreateStatementRequest: {
             /** Format: date */
@@ -5535,6 +5737,28 @@ export interface operations {
             };
         };
     };
+    end: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                partnershipId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["MessageResponse"];
+                };
+            };
+        };
+    };
     create_2: {
         parameters: {
             query?: never;
@@ -5685,6 +5909,105 @@ export interface operations {
             header?: never;
             path: {
                 id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ContractResult"];
+                };
+            };
+        };
+    };
+    request: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["TerminationInput"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ContractResult"];
+                };
+            };
+        };
+    };
+    withdraw_2: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+                requestId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ContractResult"];
+                };
+            };
+        };
+    };
+    reject: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+                requestId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["DeclineInvitationRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ContractResult"];
+                };
+            };
+        };
+    };
+    accept_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+                requestId: number;
             };
             cookie?: never;
         };
@@ -6474,7 +6797,7 @@ export interface operations {
             };
         };
     };
-    reject: {
+    reject_1: {
         parameters: {
             query?: never;
             header?: never;
@@ -6562,6 +6885,28 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["StatementResult"];
+                };
+            };
+        };
+    };
+    end_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                partnershipId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["MessageResponse"];
                 };
             };
         };
@@ -6796,7 +7141,106 @@ export interface operations {
             };
         };
     };
-    reject_1: {
+    request_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["TerminationInput"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ContractResult"];
+                };
+            };
+        };
+    };
+    withdraw_3: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+                requestId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ContractResult"];
+                };
+            };
+        };
+    };
+    reject_2: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+                requestId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["DeclineInvitationRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ContractResult"];
+                };
+            };
+        };
+    };
+    accept_2: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+                requestId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ContractResult"];
+                };
+            };
+        };
+    };
+    reject_3: {
         parameters: {
             query?: never;
             header?: never;
@@ -6896,7 +7340,7 @@ export interface operations {
             };
         };
     };
-    reject_2: {
+    reject_4: {
         parameters: {
             query?: never;
             header?: never;

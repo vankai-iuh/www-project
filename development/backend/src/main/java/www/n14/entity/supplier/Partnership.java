@@ -46,4 +46,9 @@ public class Partnership {
         this.startedAt = now;
         this.status = PartnershipStatus.ACTIVE;
     }
+
+    /** UC-21 luồng 1d (BR-21.11). */
+    public void end() {
+        this.status = PartnershipStatus.ENDED;
+    }
 }

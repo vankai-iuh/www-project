@@ -282,8 +282,9 @@ public class StatementService {
         return BillingPeriods.of(c.getBillingCycle(), date, c.getStartDate(), lastDay(c));
     }
 
+    /** BR-21.8: kỳ cuối kết thúc ở ngày phục vụ cuối (ngày chấm dứt nếu chấm dứt trước hạn). */
     private static LocalDate lastDay(Contract c) {
-        return c.getEndDate();
+        return c.lastServiceDate();
     }
 
     private static int dueDays(Contract c) {

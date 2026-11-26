@@ -34,4 +34,11 @@ public interface MealRegistrationRepository extends JpaRepository<MealRegistrati
             update MealRegistration r set r.status = www.n14.entity.order.RegistrationStatus.CANCELLED, r.updatedAt = :now
             where r.employee.id = :employeeId and r.status = www.n14.entity.order.RegistrationStatus.PLACED""")
     int cancelPlaced(Long employeeId, Instant now);
+
+    /** BR-21.7, BR-21.9: lượt chưa chốt của hợp đồng có ngày phục vụ sau after. */
+    @Query("""
+            select r from MealRegistration r join fetch r.employee join fetch r.mealType
+            where r.shiftDay.weeklyMenu.contract.id = :contractId and r.serviceDate > :after
+            and r.status = www.n14.entity.order.RegistrationStatus.PLACED order by r.serviceDate, r.id""")
+    List<MealRegistration> findPlacedForContractAfter(Long contractId, LocalDate after);
 }

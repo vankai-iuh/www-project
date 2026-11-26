@@ -22,6 +22,7 @@ import www.n14.entity.order.RegistrationStatus;
 import www.n14.repository.menu.ShiftDayRepository;
 import www.n14.repository.order.MealOrderRepository;
 import www.n14.repository.order.MealRegistrationRepository;
+import www.n14.service.contract.ContractRules;
 import www.n14.service.menu.MenuScheduleService;
 
 /**
@@ -42,6 +43,7 @@ public class OrderCloseService {
     private final MealRegistrationRepository registrations;
     private final MealOrderRepository orders;
     private final MenuScheduleService menus;
+    private final BookingCancellation bookings;
     private final Clock clock;
 
     @Transactional(readOnly = true)
@@ -61,6 +63,11 @@ public class OrderCloseService {
         String meal = day.getMealShift().getMealType().getName();
         String date = DAY.format(day.getServiceDate());
         List<MealRegistration> placed = registrations.findByShiftDayIdAndStatusOrderById(day.getId(), RegistrationStatus.PLACED);
+        if (!ContractRules.servesDate(contract, day.getServiceDate())) {
+            // Hợp đồng bị hủy, hoặc ca đóng trước 00:00 cho ngày sau ngày chấm dứt (BR-21.7, BR-32.12): không tạo đơn.
+            bookings.cancel(contract, placed, "không còn hiệu lực cho ngày " + date);
+            return;
+        }
         if (placed.isEmpty()) {
             notify(contract, day, EMPTY.formatted(meal, date), List.of());
             return;
