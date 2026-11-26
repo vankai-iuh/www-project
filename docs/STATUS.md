@@ -1,8 +1,8 @@
 # STATUS — Trạng thái dự án
 
 > File này là "trí nhớ chung" của team. Giữ **ngắn** (≤ 80 dòng): chỉ trạng thái hiện tại.
-> Lịch sử chi tiết nằm trong `docs/handoff/` (mới nhất: `2026-11-26-mai-van-khai-dot-9b-ket-thuc-hop-dong.md`), quyết định nằm trong `docs/decisions/`.
-> Cập nhật lần cuối: 2026-11-26, bởi: Mai Văn Khai và Claude (PR #26 lượt 9b đã merge; lượt 9c UC-42 xong trên nhánh `khai/dot-9-khoa-doanh-nghiep`, chưa commit)
+> Lịch sử chi tiết nằm trong `docs/handoff/` (mới nhất: `2026-11-26-mai-van-khai-dot-9c-khoa-doanh-nghiep.md`), quyết định nằm trong `docs/decisions/`.
+> Cập nhật lần cuối: 2026-11-26, bởi: Mai Văn Khai và Claude (lượt 9c UC-42 commit `6aa74b8` trên `khai/dot-9-khoa-doanh-nghiep`, chưa push; handoff 26/11)
 
 ## Giai đoạn hiện tại
 
@@ -31,12 +31,11 @@
 | Báo cáo: Danh mục chữ viết tắt, Chương 1, 3.1, 3.2.1, 3.3.1 (sơ đồ), 3.3.2, 3.4 (26 sơ đồ Activity theo tác nhân) | Mai Văn Khai | `main` (PR #10, #12 đã merge) | Sinh bằng `build_uc_section.py`, `insert_uc_diagram.py`, `insert_activity_diagrams.py`. **Chờ nhóm review bản Word** |
 | Review quyết định điểm mù Q-76 đến Q-82, NFR-14 | Cả nhóm | `main` (PR #6) | Đã đưa vào `scenario.md`, `nfr.md`, `uc-specs.md` và báo cáo (15/11). **Chờ nhóm review** |
 | Duyệt sơ đồ Activity (26), Class và ERD | Mai Văn Khai | Activity: `main` (PR #12); Class, ERD: `khai/class-diagram-review` (PR #13, chờ duyệt) | Activity đã sửa thứ tự kiểm tra, guard true/false. Class: kế thừa tài khoản và tổ chức, tên quan hệ tiếng Anh, Association Class `DefaultDish`, bảng `portion_item`, Q-83, Q-84; giải thích ở `design/class/giai-thich-class-diagram.md`. **Mai Văn Khai review và duyệt ngày 19/11** |
-| Bản tham khảo `development/`: đợt 9 lượt 9c, UC-42 khóa doanh nghiệp (UC cuối của giai đoạn 1) | Mai Văn Khai và Claude | `khai/dot-9-khoa-doanh-nghiep` (chưa commit) | Xong, chờ commit và pull request. Thiết kế UC-41 mục 6 chưa ghi "Đã xác nhận" |
 
 ## Tiếp theo
 
-- [ ] Commit, push `khai/dot-9-khoa-doanh-nghiep`, mở pull request lượt 9c; sau đó đợt dọn cuối theo `docs/backlog-loi-nho.md` và `docs/development-plan.md` mục 11 (kiểm thử theo kịch bản, dữ liệu demo, hiệu năng, đóng gói)
-- [ ] Backlog trước demo: đối chiếu mã BIN ngân hàng với NAPAS, giới hạn 50 dòng suất của đơn, đo NFR-04; các dòng 7b, 7c, 9b còn lại ở `docs/backlog-loi-nho.md`; hướng dẫn tự code UC-21, UC-22, UC-32, UC-34, UC-37, UC-38, UC-41
+- [ ] Push `khai/dot-9-khoa-doanh-nghiep` (commit `6aa74b8`), mở pull request lượt 9c; chạy lại Playwright toàn bộ; sau đó đợt dọn cuối theo `docs/backlog-loi-nho.md` và `docs/development-plan.md` mục 11 (kiểm thử theo kịch bản, dữ liệu demo, hiệu năng, đóng gói)
+- [ ] Backlog trước demo: đối chiếu mã BIN ngân hàng với NAPAS, giới hạn 50 dòng suất của đơn, đo NFR-04; các dòng 7b, 7c, 9b còn lại ở `docs/backlog-loi-nho.md`; hướng dẫn tự code UC-21, UC-22, UC-32, UC-34, UC-37, UC-38, UC-41; thiết kế UC-41 mục 6 chưa ghi "Đã xác nhận"
 - [ ] Kiểm tra độc lập (`qa-reviewer`, `security-reviewer`) cho đợt 8 và đợt 9 nếu cần trước demo
 - [ ] Vẽ lại Activity UC-22 theo Q-93, Q-94 và chạy lại `build_uc_section.py`; sinh lại ảnh Class Diagram (ERD đã sinh lại)
 - [ ] Vẽ lại Activity UC-21 nếu nhóm muốn thể hiện bảng câu thông báo bổ sung 26/11 (`uc-specs.md` UC-21); chạy lại `build_uc_section.py`
@@ -57,7 +56,7 @@
 
 ## Đã xong
 
-- [x] Đợt 9 lượt 9b, 9c (26/11/2026): UC-21 kết thúc hợp đồng, quan hệ hợp tác (V24, PR #26 đã merge; backend 364/364, Playwright 120 đạt); UC-42 khóa, mở khóa doanh nghiệp (V25 `company.activated_at`, nhánh `khai/dot-9-khoa-doanh-nghiep`; backend 373/373, Vitest 143/143, Playwright 120 đạt cộng 2 ca điều hướng sửa và chạy lại đạt); tự kiểm QA, Security PASS
+- [x] Đợt 9 lượt 9b, 9c (26/11/2026): UC-21 kết thúc hợp đồng, quan hệ hợp tác (V24, PR #26 đã merge; backend 364/364, Playwright 120 đạt); UC-42 khóa, mở khóa doanh nghiệp (V25 `company.activated_at`, commit `6aa74b8`, hướng dẫn tự code viết lại; backend 373/373, Vitest 143/143, Playwright 120 đạt cộng 2 ca điều hướng sửa và chạy lại đạt); tự kiểm QA, Security PASS
 - [x] Ba mục bảo mật backlog (26/11/2026, PR #25): CSP cho ảnh, giới hạn email quên mật khẩu, dùng lại refresh token trong 10 giây (V23); nguyên nhân thật của E2E chập chờn là thanh tab che nút
 - [x] Đợt 8 (V20, V21, Q-94) và đợt 9 phần UC-41 (V22), 25/11/2026: PR #23, #24 đã merge 26/11; tự kiểm QA, Security PASS, chưa kiểm tra độc lập
 - [x] Đợt 7 lượt 7a (25/11/2026, `19dfee4`): loại bữa nạp sẵn V17, tác vụ chuyển trạng thái, mở ca, lấp ô trống, nhắc công bố; T7-01 đến T7-12. Lượt 7b (25/11/2026): UC-32 đặt món (`/employee/menu`), UC-34 chốt đơn (tác vụ mỗi phút, mã đơn Q-92), hủy lượt đặt khi vô hiệu hóa nhân viên; T7-13, T7-20 đến T7-47, T7-70, T7-71; backend 268/268, Vitest 117/117, Playwright 108 đạt. Lượt 7c (25/11/2026): UC-37 giao hàng (`/supplier/orders`), UC-38 xác nhận nhận hàng (`/company/orders`), nhắc đơn tồn 08:00; V19 sửa lỗi mã đơn trùng giữa nhà cung cấp; T7-50 đến T7-73; backend 281/281, Vitest 127/127, Playwright 110 đạt; `qa-reviewer` APPROVED, `security-reviewer` PASS; PR #21 đã merge
