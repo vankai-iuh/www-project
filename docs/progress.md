@@ -3,6 +3,15 @@
 > Mỗi lần thay đổi tài liệu hoặc code thì thêm **một mục ở đầu file**. File này là "ảnh chụp" tiến độ theo thời gian; trạng thái hiện tại xem `docs/STATUS.md`.
 > Mẫu: `## YYYY-MM-DD HH:MM — <người> — <tóm tắt>` · Nội dung · Mã liên quan · File · Tiến độ.
 
+## 2026-11-26, Mai Văn Khai và Claude: đợt 9 lượt 9b, UC-21 kết thúc hợp đồng và quan hệ hợp tác (`/orchestrate`, chế độ một phiên)
+
+- Thiết kế `design/ui/dot-9-ket-thuc-hop-dong-khoa-dn.md` cho UC-21 (9b) và UC-42 (9c), Mai Văn Khai xác nhận gồm các đề xuất mục 9; ghi chú lượt 9b ở mục 10. UC-21, BR-21.1 đến BR-21.12, G-28, BR-16.9, BR-32.12, Q-32, Q-66 đến Q-69, Q-71, Q-94.
+- Backend: V24 (`contract.termination_date`, `contract.expiry_reminded_at`, bảng `contract_termination_request`); `TerminationService` (đơn phương, thỏa thuận, hủy hợp đồng `CONFIRMED`, xác nhận, từ chối, rút, kết thúc quan hệ); `ContractService.transitionScheduled` thêm `TERMINATED`, nhắc hết hạn 30 ngày, hủy lượt đặt sau ngày phục vụ cuối khi `EXPIRED`, `TERMINATED`; `ContractRules` tính theo ngày phục vụ cuối; `OrderCloseService` không tạo đơn cho hợp đồng bị hủy hoặc ngày sau ngày chấm dứt; bảng kê kỳ cuối kết thúc ở ngày chấm dứt; bảng giá nháp không sửa được khi quan hệ đã kết thúc; `BookingCancellation`, `ContractNotices`, hai controller.
+- Frontend: khung "Chấm dứt hợp đồng" (`termination-panel.tsx`, `termination-rules.ts`) trên trang hợp đồng hai bên, dải cảnh báo `TERMINATING`, nhãn trạng thái mới; nút "Kết thúc quan hệ hợp tác" và nhãn "Đã kết thúc" trên trang đối tác; kiểu sinh lại bằng `gen:api`.
+- Tài liệu: `design/api.md`, `design/tools/domain_model.py`, `design/database/schema.sql` và ảnh ERD, `design/review/2026-11-16-kiem-tra-so-do.md` (sinh lại), `analysis/uc/uc-specs.md` (câu thông báo khi thành công của UC-21), `analysis/use-cases.md`, `design/ui/sitemap-va-phan-quyen.md`, `docs/backlog-loi-nho.md` (3 dòng cũ xử lý, 2 dòng mới), `docs/STATUS.md`.
+- Kiểm tra: backend 364/364 (thêm `TerminationTests` 17 test, T9-41, T9-45); `tsc`, lint, Vitest 138/138, build đạt; Playwright toàn bộ 120 đạt, 2 bỏ qua có chủ đích; mọi mã ca T9-20 đến T9-45, T9-71, T9-74 có test; đã xem ảnh trang mới ở 375 x 812 và 1280 x 800. Tự kiểm QA không lỗi Critical, Major; tự kiểm Security PASS (10 endpoint mới thuộc nhóm `/api/company/**`, `/api/supplier/**` theo vai trò, hợp đồng và quan hệ lọc theo tổ chức của `CurrentUser`, yêu cầu lọc theo hợp đồng nên id của hợp đồng khác trả 404, khóa dòng hợp đồng và chỉ mục duy nhất chống gửi trùng). Kiểm tra không độc lập.
+- Tiến độ Q-xx: 93/94 đã chốt (không đổi).
+
 ## 2026-11-26, Mai Văn Khai và Claude: sửa ba mục bảo mật trong backlog
 
 - Ảnh (UC-25, UC-11): `FileStorage.serve` trả mọi file ảnh kèm `Content-Security-Policy: default-src 'none'; sandbox`; PDF giữ nguyên.

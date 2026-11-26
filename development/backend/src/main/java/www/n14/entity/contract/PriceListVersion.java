@@ -103,4 +103,9 @@ public class PriceListVersion {
     public void activate() {
         this.status = PriceListStatus.ACTIVE;
     }
+
+    /** BR-16.9, BR-21.11: phiên bản chờ xác nhận bị hủy khi quan hệ hợp tác kết thúc. */
+    public void cancel() {
+        this.status = PriceListStatus.CANCELLED;
+    }
 }

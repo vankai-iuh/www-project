@@ -84,6 +84,14 @@ class InvitationTests extends IntegrationTest {
     }
 
     @Test
+    @org.junit.jupiter.api.DisplayName("T9-45 quan hệ hợp tác đã ENDED thì doanh nghiệp gửi lời mời mới được (BR-13.3)")
+    void reinviteAfterPartnershipEnded() throws Exception {
+        jdbc.update("insert into partnership (started_at, status, company_id, supplier_id) values (now(), 'ENDED', ?, ?)",
+                companyId, supplierId);
+        send();
+    }
+
+    @Test
     void companySendsInvitationAndSupplierIsEmailed() throws Exception {
         as(company, get(COMPANY + "/prefill").param("supplierId", String.valueOf(supplierId)))
                 .andExpect(status().isOk())
