@@ -11,6 +11,8 @@ export type Session = {
   notice: string | null;
   login: (email: string, password: string) => Promise<Me>;
   logout: () => Promise<void>;
+  /** UC-41: cập nhật thông tin người dùng sau khi sửa tài khoản cá nhân. */
+  setUser: (me: Me) => void;
 };
 
 export const SessionContext = createContext<Session | null>(null);

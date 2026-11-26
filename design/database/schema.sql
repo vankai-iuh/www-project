@@ -670,6 +670,10 @@ CREATE TABLE notification_outbox (
   dedupe_key VARCHAR(255),
   attachment_file_key VARCHAR(255),
   attachment_name VARCHAR(255),
+  in_app BOOLEAN,
+  link_path VARCHAR(255),
+  read_at TIMESTAMPTZ,
+  created_at TIMESTAMPTZ,
   user_account_id BIGINT NOT NULL,
   PRIMARY KEY (id),
   CONSTRAINT fk_notification_outbox_user_account_id FOREIGN KEY (user_account_id) REFERENCES user_account (id)

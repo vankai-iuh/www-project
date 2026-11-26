@@ -19,4 +19,11 @@ public interface RefreshTokenRepository extends JpaRepository<RefreshToken, Long
     @Modifying
     @Query("update RefreshToken t set t.revokedAt = :now where t.userAccount.id = :accountId and t.revokedAt is null")
     void revokeAll(Long accountId, Instant now);
+
+    /** UC-41 đổi mật khẩu: thu hồi mọi phiên khác, giữ phiên có bản băm keepHash (null là thu hồi hết). */
+    @Modifying
+    @Query("""
+            update RefreshToken t set t.revokedAt = :now where t.userAccount.id = :accountId and t.revokedAt is null
+              and (:keepHash is null or t.tokenHash <> :keepHash)""")
+    void revokeOthers(Long accountId, String keepHash, Instant now);
 }
