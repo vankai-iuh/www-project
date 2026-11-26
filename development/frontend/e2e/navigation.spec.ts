@@ -21,7 +21,7 @@ test("menu quản trị đúng chỗ theo cỡ màn hình và chuyển trang đ�
 
   await menu.getByRole("link", { name: "Doanh nghiệp" }).click();
   await expect(page).toHaveURL(/\/admin\/companies$/);
-  await expect(page.getByText("Màn hình này sẽ có ở UC-42.")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Doanh nghiệp", exact: true })).toBeVisible();
 
   await menu.getByRole("link", { name: "Tài khoản" }).click();
   await expect(page).toHaveURL(/\/account$/);

@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="vi">
+<body style="font-family: Arial, sans-serif; line-height: 1.5;">
+<p>Xin chào <span th:text="${fullName}">Nguyễn Thị Lan</span>,</p>
+<p th:if="${locked}" th:text="|Doanh nghiệp ${companyName} đã bị quản trị nền tảng khóa. Mọi tài khoản của doanh nghiệp tạm thời không đăng nhập được.|">Doanh nghiệp đã bị khóa.</p>
+<p th:unless="${locked}" th:text="|Doanh nghiệp ${companyName} đã được quản trị nền tảng mở khóa. Các tài khoản đăng nhập lại được như trước khi khóa.|">Doanh nghiệp đã được mở khóa.</p>
+<p th:text="|Lý do: ${reason}|">Lý do: Đăng ký giả mạo.</p>
+<p>Nếu có thắc mắc, vui lòng liên hệ quản trị nền tảng.</p>
+</body>
+</html>

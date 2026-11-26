@@ -65,7 +65,8 @@ CLASSES = {
     "Organization": ("account", [("legalName", "String", "scenario GĐ1, BR-02.10"), ("taxCode", "String", "Q-60")],
                      "ADR-001 tenant"),
     "Company": ("account", [
-        ("workforceSize", "Integer", "scenario GĐ1"), ("status", "CompanyStatus", "Q-61")], "glossary Doanh nghiệp"),
+        ("workforceSize", "Integer", "scenario GĐ1"), ("status", "CompanyStatus", "Q-61"),
+        ("activatedAt", "DateTime", "BR-01.8, UC-42 bước 2")], "glossary Doanh nghiệp"),
     "Employee": ("account", [
         ("employeeCode", "String", "BR-04.1, Q-79"), ("fullName", "String", "UC-04 bước 3"),
         ("phone", "String", "UC-04 bước 3")], "glossary Nhân viên"),
