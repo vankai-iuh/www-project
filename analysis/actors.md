@@ -11,7 +11,7 @@
 | Nhân viên doanh nghiệp | `EMPLOYEE` | Xem thực đơn, tự đặt món trong thời gian mở ca. Giai đoạn 1 mọi nhân viên đều có email và tài khoản đăng nhập | UC-03, 32, 41 |
 | NCC (Admin NCC) | `SUPPLIER_ADMIN` | **Một tài khoản duy nhất** (người đăng ký NCC) làm mọi chức năng phía NCC: hồ sơ công khai, ngân hàng món & nhóm món, gói suất & cơ cấu, phản hồi lời mời, bảng giá, hợp đồng, ca, thực đơn phục vụ, thực đơn tuần, giao hàng, ghi nhận thanh toán, chấm dứt hợp đồng | UC-02, 03, 11, 14, 16, 18, 21, 22, 25, 26, 27, 28, 29, 37, 41 |
 | Quản trị nền tảng (Admin hệ thống) | `PLATFORM_ADMIN` | Xác minh NCC; khóa / mở khóa doanh nghiệp khi doanh nghiệp không có hợp đồng chưa kết thúc (Q-61). Tài khoản quản trị tạo bằng dữ liệu khởi tạo (Q-64). Danh mục hệ thống (Phường/Xã, loại bữa, mẫu hợp đồng mặc định, bộ nhóm món mặc định) là dữ liệu khởi tạo sẵn | UC-03, 06, 41, 42 |
-| Bộ hẹn giờ | — | Actor hệ thống «system»: chốt đơn khi đóng ca, chuyển trạng thái bảng giá và hợp đồng, tạo bảng kê, nhắc hạn | UC-21, 22, 34 |
+| Bộ hẹn giờ | — | Actor hệ thống «system»: chốt đơn khi đóng ca, chuyển trạng thái bảng giá và hợp đồng, đánh dấu bảng kê quá hạn, nhắc hạn (bảng kê do NCC lập, Q-94) | UC-21, 22, 34 |
 
 Mọi actor trừ Khách và Bộ hẹn giờ đều dùng **UC-03 Đăng nhập** (mọi UC của họ «include» UC-03) và **UC-41 Tài khoản cá nhân và thông báo**. Trên sơ đồ Use Case, hai UC này nối với actor trừu tượng *Người dùng* (`analysis/use-case-diagram.md`).
 

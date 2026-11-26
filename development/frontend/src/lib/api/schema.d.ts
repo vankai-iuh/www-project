@@ -39,6 +39,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/supplier/statements/{id}/due-date": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** UC-22 luồng 3a Lưu hạn thanh toán của bảng kê nháp */
+        put: operations["changeDueDate"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/supplier/shifts/{id}": {
         parameters: {
             query?: never;
@@ -131,6 +148,24 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/supplier/payment-methods/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** UC-22 luồng 5b Sửa phương thức chưa dùng */
+        put: operations["update_2"];
+        post?: never;
+        /** UC-22 luồng 5b Xóa phương thức chưa dùng */
+        delete: operations["delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/supplier/contracts/{id}": {
         parameters: {
             query?: never;
@@ -141,7 +176,7 @@ export interface paths {
         /** UC-18 bước 5 Xem hợp đồng */
         get: operations["get_1"];
         /** UC-18 bước 5, 6 Lưu hợp đồng (DRAFT, REJECTED), trả cảnh báo không chặn */
-        put: operations["update_2"];
+        put: operations["update_3"];
         post?: never;
         delete?: never;
         options?: never;
@@ -161,7 +196,7 @@ export interface paths {
         put: operations["rename"];
         post?: never;
         /** UC-28 Xóa cơ cấu món chưa dùng */
-        delete: operations["delete"];
+        delete: operations["delete_1"];
         options?: never;
         head?: never;
         patch?: never;
@@ -177,10 +212,10 @@ export interface paths {
         /** UC-28 Xem gói kèm cơ cấu suất */
         get: operations["get_2"];
         /** UC-28 Sửa gói (luồng 3a): thay toàn bộ cơ cấu */
-        put: operations["update_3"];
+        put: operations["update_4"];
         post?: never;
         /** UC-28 Xóa gói chưa dùng trong bảng giá (luồng 3b), mã giữ lại */
-        delete: operations["delete_1"];
+        delete: operations["delete_2"];
         options?: never;
         head?: never;
         patch?: never;
@@ -195,10 +230,10 @@ export interface paths {
         };
         get?: never;
         /** UC-25 Sửa món (bỏ qua mã) */
-        put: operations["update_4"];
+        put: operations["update_5"];
         post?: never;
         /** UC-25 Xóa món chưa từng dùng trong thực đơn tuần */
-        delete: operations["delete_2"];
+        delete: operations["delete_3"];
         options?: never;
         head?: never;
         patch?: never;
@@ -248,7 +283,7 @@ export interface paths {
         };
         get?: never;
         /** UC-04 luồng 3a Sửa thông tin nhân viên */
-        put: operations["update_5"];
+        put: operations["update_6"];
         post?: never;
         delete?: never;
         options?: never;
@@ -301,6 +336,23 @@ export interface paths {
         put?: never;
         /** UC-11 Sửa thông tin pháp lý và gửi xác minh lại sau khi bị yêu cầu bổ sung */
         post: operations["resubmit"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/supplier/statements/{id}/send": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** UC-22 bước 3, 4 Gửi bảng kê */
+        post: operations["send"];
         delete?: never;
         options?: never;
         head?: never;
@@ -404,7 +456,7 @@ export interface paths {
         get?: never;
         put?: never;
         /** UC-16 bước 6 Gửi bảng giá */
-        post: operations["send"];
+        post: operations["send_1"];
         delete?: never;
         options?: never;
         head?: never;
@@ -428,6 +480,92 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/supplier/payments/{id}/void": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** UC-22 luồng 10a Hủy lần thu */
+        post: operations["voidPayment"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/supplier/payments/{id}/record": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** UC-22 bước 9, 10 Xác nhận đã thu */
+        post: operations["record"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/supplier/payment-methods": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** UC-22 luồng 5b Phương thức thanh toán */
+        get: operations["list_1"];
+        put?: never;
+        /** UC-22 luồng 5b Thêm phương thức */
+        post: operations["create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/supplier/payment-methods/{id}/deactivate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** UC-22 luồng 5b Ngưng dùng */
+        post: operations["deactivate"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/supplier/payment-methods/{id}/activate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** UC-22 luồng 5b Dùng lại */
+        post: operations["activate"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/supplier/partners/{partnershipId}/price-lists": {
         parameters: {
             query?: never;
@@ -438,7 +576,7 @@ export interface paths {
         get?: never;
         put?: never;
         /** UC-16 bước 3, 4, luồng 3b Tạo phiên bản mới (201) hoặc mở bản nháp sẵn có (200) */
-        post: operations["create"];
+        post: operations["create_1"];
         delete?: never;
         options?: never;
         head?: never;
@@ -455,7 +593,7 @@ export interface paths {
         get?: never;
         put?: never;
         /** UC-18 bước 3, 4 Tạo hợp đồng nháp từ mẫu */
-        post: operations["create_1"];
+        post: operations["create_2"];
         delete?: never;
         options?: never;
         head?: never;
@@ -564,6 +702,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/supplier/contracts/{id}/statements": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** UC-22 bước 1, 2 Lập bảng kê nháp */
+        post: operations["create_3"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/supplier/contracts/{id}/send": {
         parameters: {
             query?: never;
@@ -574,7 +729,7 @@ export interface paths {
         get?: never;
         put?: never;
         /** UC-18 bước 9, 10 Gửi hợp đồng kèm PDF qua email */
-        post: operations["send_1"];
+        post: operations["send_2"];
         delete?: never;
         options?: never;
         head?: never;
@@ -606,10 +761,10 @@ export interface paths {
             cookie?: never;
         };
         /** UC-29 luồng 1a Các tuần đã khởi tạo của hợp đồng */
-        get: operations["list_1"];
+        get: operations["list_2"];
         put?: never;
         /** UC-29 bước 1, 2 Khởi tạo thực đơn tuần */
-        post: operations["create_2"];
+        post: operations["create_4"];
         delete?: never;
         options?: never;
         head?: never;
@@ -694,7 +849,7 @@ export interface paths {
         get?: never;
         put?: never;
         /** UC-01, UC-02 Kích hoạt tài khoản bằng token trong link */
-        post: operations["activate"];
+        post: operations["activate_1"];
         delete?: never;
         options?: never;
         head?: never;
@@ -726,10 +881,10 @@ export interface paths {
             cookie?: never;
         };
         /** UC-28 Danh mục cơ cấu món, sắp theo mã nhóm rồi id, lọc theo nhóm và trạng thái */
-        get: operations["list_2"];
+        get: operations["list_3"];
         put?: never;
         /** UC-28 Thêm cơ cấu món (luồng 8a) */
-        post: operations["create_3"];
+        post: operations["create_5"];
         delete?: never;
         options?: never;
         head?: never;
@@ -746,7 +901,7 @@ export interface paths {
         get?: never;
         put?: never;
         /** UC-28 Ngừng dùng cơ cấu món */
-        post: operations["deactivate"];
+        post: operations["deactivate_1"];
         delete?: never;
         options?: never;
         head?: never;
@@ -763,7 +918,7 @@ export interface paths {
         get?: never;
         put?: never;
         /** UC-28 Dùng lại cơ cấu món */
-        post: operations["activate_1"];
+        post: operations["activate_2"];
         delete?: never;
         options?: never;
         head?: never;
@@ -778,10 +933,10 @@ export interface paths {
             cookie?: never;
         };
         /** UC-28 Danh sách gói suất mẫu, sắp theo mã, lọc theo trạng thái */
-        get: operations["list_3"];
+        get: operations["list_4"];
         put?: never;
         /** UC-28 Thêm gói suất mẫu kèm cơ cấu suất */
-        post: operations["create_4"];
+        post: operations["create_6"];
         delete?: never;
         options?: never;
         head?: never;
@@ -798,7 +953,7 @@ export interface paths {
         get?: never;
         put?: never;
         /** UC-28 Ngừng dùng gói (luồng 3c) */
-        post: operations["deactivate_1"];
+        post: operations["deactivate_2"];
         delete?: never;
         options?: never;
         head?: never;
@@ -815,7 +970,7 @@ export interface paths {
         get?: never;
         put?: never;
         /** UC-28 Dùng lại gói */
-        post: operations["activate_2"];
+        post: operations["activate_3"];
         delete?: never;
         options?: never;
         head?: never;
@@ -830,10 +985,10 @@ export interface paths {
             cookie?: never;
         };
         /** UC-25 Danh sách món, sắp theo mã, lọc theo nhóm món và trạng thái */
-        get: operations["list_4"];
+        get: operations["list_5"];
         put?: never;
         /** UC-25 Thêm món */
-        post: operations["create_5"];
+        post: operations["create_7"];
         delete?: never;
         options?: never;
         head?: never;
@@ -868,7 +1023,7 @@ export interface paths {
         get?: never;
         put?: never;
         /** UC-25 Ngừng sử dụng món, trả các chỗ đang dùng món */
-        post: operations["deactivate_2"];
+        post: operations["deactivate_3"];
         delete?: never;
         options?: never;
         head?: never;
@@ -885,7 +1040,7 @@ export interface paths {
         get?: never;
         put?: never;
         /** UC-25 Dùng lại món */
-        post: operations["activate_3"];
+        post: operations["activate_4"];
         delete?: never;
         options?: never;
         head?: never;
@@ -900,10 +1055,10 @@ export interface paths {
             cookie?: never;
         };
         /** UC-25 Danh mục nhóm món, sắp theo mã */
-        get: operations["list_5"];
+        get: operations["list_6"];
         put?: never;
         /** UC-25 Thêm nhóm món */
-        post: operations["create_6"];
+        post: operations["create_8"];
         delete?: never;
         options?: never;
         head?: never;
@@ -920,7 +1075,7 @@ export interface paths {
         get?: never;
         put?: never;
         /** UC-25 Ngừng dùng nhóm món */
-        post: operations["deactivate_3"];
+        post: operations["deactivate_4"];
         delete?: never;
         options?: never;
         head?: never;
@@ -937,7 +1092,7 @@ export interface paths {
         get?: never;
         put?: never;
         /** UC-25 Dùng lại nhóm món */
-        post: operations["activate_4"];
+        post: operations["activate_5"];
         delete?: never;
         options?: never;
         head?: never;
@@ -955,6 +1110,23 @@ export interface paths {
         put?: never;
         /** UC-32 bước 5 đến 7 Đặt món */
         post: operations["place"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/company/statements/{id}/payments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** UC-22 bước 7, 8 Tạo phiếu thanh toán */
+        post: operations["create_9"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1005,7 +1177,24 @@ export interface paths {
         get?: never;
         put?: never;
         /** BR-17.4 Áp dụng bảng giá đã tới ngày hiệu lực (thay tác vụ 00:00) */
-        post: operations["activate_5"];
+        post: operations["activate_6"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/company/payments/{id}/simulate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** UC-22 luồng 8a Xác nhận đã thanh toán (chế độ demo) */
+        post: operations["simulate"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1040,7 +1229,7 @@ export interface paths {
         get: operations["sent"];
         put?: never;
         /** UC-13 Gửi lời mời hợp tác */
-        post: operations["send_2"];
+        post: operations["send_3"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1072,10 +1261,10 @@ export interface paths {
             cookie?: never;
         };
         /** UC-04 Danh sách nhân viên, lọc theo phòng ban */
-        get: operations["list_6"];
+        get: operations["list_7"];
         put?: never;
         /** UC-04 Thêm nhân viên, gửi email đặt mật khẩu */
-        post: operations["create_7"];
+        post: operations["create_10"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1194,7 +1383,7 @@ export interface paths {
         get?: never;
         put?: never;
         /** BR-19.3 Chuyển hiệu lực hợp đồng đã tới ngày bắt đầu (thay tác vụ 00:00) */
-        post: operations["activate_6"];
+        post: operations["activate_7"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1245,7 +1434,7 @@ export interface paths {
         get?: never;
         put?: never;
         /** Thêm loại bữa (quản trị nền tảng) */
-        post: operations["create_8"];
+        post: operations["create_11"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1354,6 +1543,57 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/supplier/statements": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** UC-22 Danh sách bảng kê; status DRAFT, OPEN, OVERDUE, PAID; partnerId là id doanh nghiệp */
+        get: operations["list_8"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/supplier/statements/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** UC-22 Chi tiết bảng kê */
+        get: operations["detail"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/supplier/statements/pending": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** UC-22 Kỳ chờ lập bảng kê và bảng kê nháp */
+        get: operations["pending"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/supplier/shifts/{shiftId}/package-options": {
         parameters: {
             query?: never;
@@ -1397,7 +1637,7 @@ export interface paths {
             cookie?: never;
         };
         /** Phiên bản bảng giá mọi đối tác; status theo PriceListStatus, trống là tất cả */
-        get: operations["list_7"];
+        get: operations["list_9"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1465,7 +1705,7 @@ export interface paths {
             cookie?: never;
         };
         /** UC-37 bước 1, 2 Phiếu giao nhận của ngày, kèm đơn tồn ngày trước */
-        get: operations["list_8"];
+        get: operations["list_10"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1482,7 +1722,24 @@ export interface paths {
             cookie?: never;
         };
         /** UC-37 Phiếu giao nhận */
-        get: operations["detail"];
+        get: operations["detail_1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/supplier/ledger": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** UC-22 luồng 5a Sổ đối soát của một hợp đồng */
+        get: operations["ledger"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1516,7 +1773,7 @@ export interface paths {
             cookie?: never;
         };
         /** UC-14 Chi tiết lời mời; lần mở đầu chuyển SENT sang VIEWED */
-        get: operations["detail_1"];
+        get: operations["detail_2"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1567,7 +1824,7 @@ export interface paths {
             cookie?: never;
         };
         /** Hợp đồng mọi đối tác; status theo ContractStatus, trống là tất cả */
-        get: operations["list_9"];
+        get: operations["list_11"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1627,6 +1884,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/supplier/contracts/{id}/billable-periods": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** UC-22 bước 1 Kỳ đã kết thúc còn đơn chưa vào bảng kê */
+        get: operations["billablePeriods"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/supplier/contracts/{contractId}/setup": {
         parameters: {
             query?: never;
@@ -1636,6 +1910,23 @@ export interface paths {
         };
         /** UC-26 bước 2 Khung thực đơn của hợp đồng: phạm vi, ca, thực đơn phục vụ */
         get: operations["setup"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/supplier/banks": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** UC-22 Danh mục ngân hàng kèm mã BIN */
+        get: operations["banks"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1754,7 +2045,7 @@ export interface paths {
             cookie?: never;
         };
         /** Danh mục loại bữa */
-        get: operations["list_10"];
+        get: operations["list_12"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1780,6 +2071,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/company/statements": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** UC-22 Danh sách bảng kê đã gửi; partnerId là id nhà cung cấp */
+        get: operations["list_13"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/company/statements/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** UC-22 bước 5, 6 Chi tiết bảng kê */
+        get: operations["detail_3"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/company/price-lists": {
         parameters: {
             query?: never;
@@ -1788,7 +2113,7 @@ export interface paths {
             cookie?: never;
         };
         /** Phiên bản bảng giá mọi đối tác, không gồm bản nháp */
-        get: operations["list_11"];
+        get: operations["list_14"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1806,6 +2131,23 @@ export interface paths {
         };
         /** UC-17 bước 2 Xem phiên bản kèm so sánh */
         get: operations["get_4"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/company/payments/{id}/instruction": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** UC-22 bước 8 Thông tin thanh toán của phiếu (mở lại hộp thoại) */
+        get: operations["instruction"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1856,7 +2198,7 @@ export interface paths {
             cookie?: never;
         };
         /** UC-38 bước 1 Đơn hàng của ngày */
-        get: operations["list_12"];
+        get: operations["list_15"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1873,7 +2215,24 @@ export interface paths {
             cookie?: never;
         };
         /** UC-38 bước 2 Chi tiết đơn */
-        get: operations["detail_2"];
+        get: operations["detail_4"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/company/ledger": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** UC-22 luồng 5a Sổ đối soát của một hợp đồng */
+        get: operations["ledger_1"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1941,7 +2300,7 @@ export interface paths {
             cookie?: never;
         };
         /** Hợp đồng mọi đối tác đã từng gửi */
-        get: operations["list_13"];
+        get: operations["list_16"];
         put?: never;
         post?: never;
         delete?: never;
@@ -2009,7 +2368,7 @@ export interface paths {
             cookie?: never;
         };
         /** UC-06 Danh sách nhà cung cấp chờ xác minh */
-        get: operations["list_14"];
+        get: operations["list_17"];
         put?: never;
         post?: never;
         delete?: never;
@@ -2026,7 +2385,7 @@ export interface paths {
             cookie?: never;
         };
         /** UC-06 Hồ sơ và lịch sử xác minh của nhà cung cấp */
-        get: operations["detail_3"];
+        get: operations["detail_5"];
         put?: never;
         post?: never;
         delete?: never;
@@ -2170,6 +2529,115 @@ export interface components {
         TemplatePriceSaved: {
             rows?: components["schemas"]["TemplatePriceRow"][];
             message?: string;
+        };
+        DueDateRequest: {
+            /** Format: date */
+            dueDate: string;
+        };
+        BankView: {
+            /** Format: int64 */
+            id?: number;
+            bin?: string;
+            shortName?: string;
+            name?: string;
+        };
+        PaymentMethodView: {
+            /** Format: int64 */
+            id?: number;
+            /** @enum {string} */
+            type?: "CASH" | "BANK_TRANSFER";
+            bank?: components["schemas"]["BankView"];
+            accountNo?: string;
+            accountHolder?: string;
+            /** @enum {string} */
+            status?: "ACTIVE" | "INACTIVE";
+            used?: boolean;
+        };
+        PaymentView: {
+            /** Format: int64 */
+            id?: number;
+            code?: string;
+            /** @enum {string} */
+            status?: "PENDING" | "RECORDED" | "VOIDED";
+            /** @enum {string} */
+            source?: "MANUAL" | "SIMULATED";
+            late?: boolean;
+            requestedAmount?: number;
+            method?: components["schemas"]["PaymentMethodView"];
+            amount?: number;
+            /** Format: date */
+            paidDate?: string;
+            receivedMethod?: components["schemas"]["PaymentMethodView"];
+            transactionRef?: string;
+            voidReason?: string;
+            /** Format: date-time */
+            createdAt?: string;
+            createdByName?: string;
+            /** Format: date-time */
+            recordedAt?: string;
+            recordedByName?: string;
+            /** Format: date-time */
+            voidedAt?: string;
+            voidedByName?: string;
+        };
+        StatementDetail: {
+            summary?: components["schemas"]["StatementRow"];
+            /** @enum {string} */
+            billingCycle?: "DAY" | "WEEK" | "MONTH" | "QUARTER";
+            /** Format: date-time */
+            createdAt?: string;
+            createdByName?: string;
+            /** Format: date-time */
+            sentAt?: string;
+            sentByName?: string;
+            /** Format: date */
+            dueDateMin?: string;
+            /** Format: date */
+            dueDateMax?: string;
+            lines?: components["schemas"]["StatementLine"][];
+            payments?: components["schemas"]["PaymentView"][];
+            activeMethods?: components["schemas"]["PaymentMethodView"][];
+            /** Format: int64 */
+            pendingPaymentId?: number;
+        };
+        StatementLine: {
+            /** Format: date */
+            serviceDate?: string;
+            /** Format: int64 */
+            orderId?: number;
+            orderCode?: string;
+            mealTypeName?: string;
+            packageCode?: string;
+            packageName?: string;
+            /** Format: int32 */
+            acceptedQty?: number;
+            unitPrice?: number;
+            amount?: number;
+        };
+        StatementResult: {
+            statement?: components["schemas"]["StatementDetail"];
+            message?: string;
+        };
+        StatementRow: {
+            /** Format: int64 */
+            id?: number;
+            statementNo?: string;
+            partnerName?: string;
+            /** Format: int64 */
+            contractId?: number;
+            contractNo?: string;
+            /** Format: date */
+            periodStart?: string;
+            /** Format: date */
+            periodEnd?: string;
+            totalAmount?: number;
+            paidAmount?: number;
+            remainingAmount?: number;
+            /** Format: date */
+            dueDate?: string;
+            /** @enum {string} */
+            status?: "DRAFT" | "UNPAID" | "PARTIALLY_PAID" | "PAID";
+            overdue?: boolean;
         };
         ShiftRequest: {
             /** Format: int64 */
@@ -2450,6 +2918,18 @@ export interface components {
             id?: number;
             name?: string;
             groups?: components["schemas"]["Group"][];
+        };
+        PaymentMethodRequest: {
+            /** @enum {string} */
+            type: "CASH" | "BANK_TRANSFER";
+            /** Format: int64 */
+            bankId?: number;
+            accountNo?: string;
+            accountHolder?: string;
+        };
+        PaymentMethodResult: {
+            method?: components["schemas"]["PaymentMethodView"];
+            message?: string;
         };
         ContractRequest: {
             representativeA?: string;
@@ -2772,6 +3252,17 @@ export interface components {
             /** Format: int64 */
             templatePackageId: number;
         };
+        VoidRequest: {
+            reason?: string;
+        };
+        RecordRequest: {
+            amount: number;
+            /** Format: date */
+            paidDate: string;
+            /** Format: int64 */
+            methodId: number;
+            transactionRef?: string;
+        };
         CreateContractRequest: {
             /** Format: int64 */
             templateId: number;
@@ -2820,6 +3311,8 @@ export interface components {
             /** Format: date-time */
             completeAfter?: string;
             portions?: components["schemas"]["PortionLine"][];
+            /** Format: int64 */
+            statementId?: number;
         };
         OrderResult: {
             order?: components["schemas"]["OrderDetail"];
@@ -2882,6 +3375,10 @@ export interface components {
             message?: string;
             /** Format: int64 */
             partnershipId?: number;
+        };
+        CreateStatementRequest: {
+            /** Format: date */
+            periodStart: string;
         };
         CreateWeeklyMenuRequest: {
             /** Format: date */
@@ -2962,6 +3459,31 @@ export interface components {
         DishUsage: {
             cells?: components["schemas"]["Cell"][];
             defaults?: components["schemas"]["DefaultDish"][];
+        };
+        CreatePaymentRequest: {
+            /** Format: int64 */
+            methodId: number;
+        };
+        PaymentCreated: {
+            payment?: components["schemas"]["PaymentInstruction"];
+            message?: string;
+        };
+        PaymentInstruction: {
+            /** Format: int64 */
+            paymentId?: number;
+            code?: string;
+            /** @enum {string} */
+            status?: "PENDING" | "RECORDED" | "VOIDED";
+            amount?: number;
+            /** @enum {string} */
+            methodType?: "CASH" | "BANK_TRANSFER";
+            bankShortName?: string;
+            bankBin?: string;
+            accountNo?: string;
+            accountHolder?: string;
+            transferContent?: string;
+            qrPayload?: string;
+            simulationEnabled?: boolean;
         };
         ReceiveLine: {
             /** Format: int64 */
@@ -3071,6 +3593,23 @@ export interface components {
             startDate?: string;
             /** Format: date */
             endDate?: string;
+        };
+        PendingPeriod: {
+            /** Format: int64 */
+            contractId?: number;
+            contractNo?: string;
+            partnerName?: string;
+            /** Format: date */
+            periodStart?: string;
+            /** Format: date */
+            periodEnd?: string;
+            /** Format: int32 */
+            orderCount?: number;
+            totalAmount?: number;
+        };
+        PendingStatements: {
+            periods?: components["schemas"]["PendingPeriod"][];
+            drafts?: components["schemas"]["StatementRow"][];
         };
         OptionShift: {
             /** Format: int64 */
@@ -3267,6 +3806,30 @@ export interface components {
             orders?: components["schemas"]["OrderRow"][];
             overdue?: components["schemas"]["OrderRow"][];
         };
+        Ledger: {
+            /** Format: int64 */
+            contractId?: number;
+            contractNo?: string;
+            /** Format: date */
+            from?: string;
+            /** Format: date */
+            to?: string;
+            days?: components["schemas"]["LedgerDay"][];
+            totals?: components["schemas"]["LedgerDay"];
+        };
+        LedgerDay: {
+            /** Format: date */
+            serviceDate?: string;
+            /** Format: int32 */
+            orderedQty?: number;
+            /** Format: int32 */
+            deliveredQty?: number;
+            /** Format: int32 */
+            acceptedQty?: number;
+            amount?: number;
+            received?: number;
+            outstanding?: number;
+        };
         ReceivedInvitation: {
             /** Format: int64 */
             id?: number;
@@ -3285,6 +3848,15 @@ export interface components {
             rejectedPriceLists?: number;
             /** Format: int64 */
             sentContracts?: number;
+        };
+        BillablePeriod: {
+            /** Format: date */
+            periodStart?: string;
+            /** Format: date */
+            periodEnd?: string;
+            /** Format: int32 */
+            orderCount?: number;
+            totalAmount?: number;
         };
         WeeklyMenuRow: {
             /** Format: int64 */
@@ -3643,6 +4215,32 @@ export interface operations {
             };
         };
     };
+    changeDueDate: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DueDateRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["StatementResult"];
+                };
+            };
+        };
+    };
     updateShift: {
         parameters: {
             query?: never;
@@ -3922,6 +4520,52 @@ export interface operations {
             };
         };
     };
+    update_2: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PaymentMethodRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PaymentMethodResult"];
+                };
+            };
+        };
+    };
+    delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     get_1: {
         parameters: {
             query?: never;
@@ -3944,7 +4588,7 @@ export interface operations {
             };
         };
     };
-    update_2: {
+    update_3: {
         parameters: {
             query?: never;
             header?: never;
@@ -3996,7 +4640,7 @@ export interface operations {
             };
         };
     };
-    delete: {
+    delete_1: {
         parameters: {
             query?: never;
             header?: never;
@@ -4038,7 +4682,7 @@ export interface operations {
             };
         };
     };
-    update_3: {
+    update_4: {
         parameters: {
             query?: never;
             header?: never;
@@ -4064,7 +4708,7 @@ export interface operations {
             };
         };
     };
-    delete_1: {
+    delete_2: {
         parameters: {
             query?: never;
             header?: never;
@@ -4084,7 +4728,7 @@ export interface operations {
             };
         };
     };
-    update_4: {
+    update_5: {
         parameters: {
             query?: never;
             header?: never;
@@ -4110,7 +4754,7 @@ export interface operations {
             };
         };
     };
-    delete_2: {
+    delete_3: {
         parameters: {
             query?: never;
             header?: never;
@@ -4204,7 +4848,7 @@ export interface operations {
             };
         };
     };
-    update_5: {
+    update_6: {
         parameters: {
             query?: never;
             header?: never;
@@ -4294,6 +4938,32 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["MessageResponse"];
+                };
+            };
+        };
+    };
+    send: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DueDateRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["StatementResult"];
                 };
             };
         };
@@ -4464,7 +5134,7 @@ export interface operations {
             };
         };
     };
-    send: {
+    send_1: {
         parameters: {
             query?: never;
             header?: never;
@@ -4516,7 +5186,147 @@ export interface operations {
             };
         };
     };
+    voidPayment: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["VoidRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["StatementResult"];
+                };
+            };
+        };
+    };
+    record: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RecordRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["StatementResult"];
+                };
+            };
+        };
+    };
+    list_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PaymentMethodView"][];
+                };
+            };
+        };
+    };
     create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PaymentMethodRequest"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PaymentMethodResult"];
+                };
+            };
+        };
+    };
+    deactivate: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PaymentMethodResult"];
+                };
+            };
+        };
+    };
+    activate: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PaymentMethodResult"];
+                };
+            };
+        };
+    };
+    create_1: {
         parameters: {
             query?: never;
             header?: never;
@@ -4538,7 +5348,7 @@ export interface operations {
             };
         };
     };
-    create_1: {
+    create_2: {
         parameters: {
             query?: never;
             header?: never;
@@ -4704,7 +5514,33 @@ export interface operations {
             };
         };
     };
-    send_1: {
+    create_3: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateStatementRequest"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["StatementResult"];
+                };
+            };
+        };
+    };
+    send_2: {
         parameters: {
             query?: never;
             header?: never;
@@ -4752,7 +5588,7 @@ export interface operations {
             };
         };
     };
-    list_1: {
+    list_2: {
         parameters: {
             query?: never;
             header?: never;
@@ -4774,7 +5610,7 @@ export interface operations {
             };
         };
     };
-    create_2: {
+    create_4: {
         parameters: {
             query?: never;
             header?: never;
@@ -4894,7 +5730,7 @@ export interface operations {
             };
         };
     };
-    activate: {
+    activate_1: {
         parameters: {
             query?: never;
             header?: never;
@@ -4942,7 +5778,7 @@ export interface operations {
             };
         };
     };
-    list_2: {
+    list_3: {
         parameters: {
             query?: {
                 categoryId?: number;
@@ -4965,7 +5801,7 @@ export interface operations {
             };
         };
     };
-    create_3: {
+    create_5: {
         parameters: {
             query?: never;
             header?: never;
@@ -4989,7 +5825,7 @@ export interface operations {
             };
         };
     };
-    deactivate: {
+    deactivate_1: {
         parameters: {
             query?: never;
             header?: never;
@@ -5011,7 +5847,7 @@ export interface operations {
             };
         };
     };
-    activate_1: {
+    activate_2: {
         parameters: {
             query?: never;
             header?: never;
@@ -5033,7 +5869,7 @@ export interface operations {
             };
         };
     };
-    list_3: {
+    list_4: {
         parameters: {
             query?: {
                 status?: "ACTIVE" | "INACTIVE";
@@ -5055,7 +5891,7 @@ export interface operations {
             };
         };
     };
-    create_4: {
+    create_6: {
         parameters: {
             query?: never;
             header?: never;
@@ -5079,7 +5915,7 @@ export interface operations {
             };
         };
     };
-    deactivate_1: {
+    deactivate_2: {
         parameters: {
             query?: never;
             header?: never;
@@ -5101,7 +5937,7 @@ export interface operations {
             };
         };
     };
-    activate_2: {
+    activate_3: {
         parameters: {
             query?: never;
             header?: never;
@@ -5123,7 +5959,7 @@ export interface operations {
             };
         };
     };
-    list_4: {
+    list_5: {
         parameters: {
             query?: {
                 categoryId?: number;
@@ -5146,7 +5982,7 @@ export interface operations {
             };
         };
     };
-    create_5: {
+    create_7: {
         parameters: {
             query?: never;
             header?: never;
@@ -5221,7 +6057,7 @@ export interface operations {
             };
         };
     };
-    deactivate_2: {
+    deactivate_3: {
         parameters: {
             query?: never;
             header?: never;
@@ -5243,7 +6079,7 @@ export interface operations {
             };
         };
     };
-    activate_3: {
+    activate_4: {
         parameters: {
             query?: never;
             header?: never;
@@ -5265,7 +6101,7 @@ export interface operations {
             };
         };
     };
-    list_5: {
+    list_6: {
         parameters: {
             query?: never;
             header?: never;
@@ -5285,7 +6121,7 @@ export interface operations {
             };
         };
     };
-    create_6: {
+    create_8: {
         parameters: {
             query?: never;
             header?: never;
@@ -5309,7 +6145,7 @@ export interface operations {
             };
         };
     };
-    deactivate_3: {
+    deactivate_4: {
         parameters: {
             query?: never;
             header?: never;
@@ -5331,7 +6167,7 @@ export interface operations {
             };
         };
     };
-    activate_4: {
+    activate_5: {
         parameters: {
             query?: never;
             header?: never;
@@ -5373,6 +6209,32 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["BookingResult"];
+                };
+            };
+        };
+    };
+    create_9: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreatePaymentRequest"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PaymentCreated"];
                 };
             };
         };
@@ -5425,7 +6287,7 @@ export interface operations {
             };
         };
     };
-    activate_5: {
+    activate_6: {
         parameters: {
             query?: never;
             header?: never;
@@ -5443,6 +6305,28 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["PriceListResult"];
+                };
+            };
+        };
+    };
+    simulate: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["StatementResult"];
                 };
             };
         };
@@ -5495,7 +6379,7 @@ export interface operations {
             };
         };
     };
-    send_2: {
+    send_3: {
         parameters: {
             query?: never;
             header?: never;
@@ -5541,7 +6425,7 @@ export interface operations {
             };
         };
     };
-    list_6: {
+    list_7: {
         parameters: {
             query?: {
                 departmentId?: number;
@@ -5563,7 +6447,7 @@ export interface operations {
             };
         };
     };
-    create_7: {
+    create_10: {
         parameters: {
             query?: never;
             header?: never;
@@ -5732,7 +6616,7 @@ export interface operations {
             };
         };
     };
-    activate_6: {
+    activate_7: {
         parameters: {
             query?: never;
             header?: never;
@@ -5804,7 +6688,7 @@ export interface operations {
             };
         };
     };
-    create_8: {
+    create_11: {
         parameters: {
             query?: never;
             header?: never;
@@ -5958,6 +6842,71 @@ export interface operations {
             };
         };
     };
+    list_8: {
+        parameters: {
+            query?: {
+                status?: string;
+                partnerId?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["StatementRow"][];
+                };
+            };
+        };
+    };
+    detail: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["StatementDetail"];
+                };
+            };
+        };
+    };
+    pending: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PendingStatements"];
+                };
+            };
+        };
+    };
     packageOptions: {
         parameters: {
             query?: never;
@@ -6022,7 +6971,7 @@ export interface operations {
             };
         };
     };
-    list_7: {
+    list_9: {
         parameters: {
             query?: {
                 status?: string;
@@ -6108,7 +7057,7 @@ export interface operations {
             };
         };
     };
-    list_8: {
+    list_10: {
         parameters: {
             query?: {
                 date?: string;
@@ -6130,7 +7079,7 @@ export interface operations {
             };
         };
     };
-    detail: {
+    detail_1: {
         parameters: {
             query?: never;
             header?: never;
@@ -6148,6 +7097,30 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["OrderDetail"];
+                };
+            };
+        };
+    };
+    ledger: {
+        parameters: {
+            query: {
+                contractId: number;
+                from?: string;
+                to?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["Ledger"];
                 };
             };
         };
@@ -6174,7 +7147,7 @@ export interface operations {
             };
         };
     };
-    detail_1: {
+    detail_2: {
         parameters: {
             query?: never;
             header?: never;
@@ -6236,7 +7209,7 @@ export interface operations {
             };
         };
     };
-    list_9: {
+    list_11: {
         parameters: {
             query?: {
                 status?: string;
@@ -6324,6 +7297,28 @@ export interface operations {
             };
         };
     };
+    billablePeriods: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["BillablePeriod"][];
+                };
+            };
+        };
+    };
     setup: {
         parameters: {
             query?: never;
@@ -6342,6 +7337,26 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["MenuSetup"];
+                };
+            };
+        };
+    };
+    banks: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["BankView"][];
                 };
             };
         };
@@ -6484,7 +7499,7 @@ export interface operations {
             };
         };
     };
-    list_10: {
+    list_12: {
         parameters: {
             query?: never;
             header?: never;
@@ -6526,7 +7541,52 @@ export interface operations {
             };
         };
     };
-    list_11: {
+    list_13: {
+        parameters: {
+            query?: {
+                status?: string;
+                partnerId?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["StatementRow"][];
+                };
+            };
+        };
+    };
+    detail_3: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["StatementDetail"];
+                };
+            };
+        };
+    };
+    list_14: {
         parameters: {
             query?: {
                 status?: string;
@@ -6566,6 +7626,28 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["PriceListDetail"];
+                };
+            };
+        };
+    };
+    instruction: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PaymentInstruction"];
                 };
             };
         };
@@ -6612,7 +7694,7 @@ export interface operations {
             };
         };
     };
-    list_12: {
+    list_15: {
         parameters: {
             query?: {
                 date?: string;
@@ -6634,7 +7716,7 @@ export interface operations {
             };
         };
     };
-    detail_2: {
+    detail_4: {
         parameters: {
             query?: never;
             header?: never;
@@ -6652,6 +7734,30 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["OrderDetail"];
+                };
+            };
+        };
+    };
+    ledger_1: {
+        parameters: {
+            query: {
+                contractId: number;
+                from?: string;
+                to?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["Ledger"];
                 };
             };
         };
@@ -6718,7 +7824,7 @@ export interface operations {
             };
         };
     };
-    list_13: {
+    list_16: {
         parameters: {
             query?: {
                 status?: string;
@@ -6806,7 +7912,7 @@ export interface operations {
             };
         };
     };
-    list_14: {
+    list_17: {
         parameters: {
             query?: never;
             header?: never;
@@ -6826,7 +7932,7 @@ export interface operations {
             };
         };
     };
-    detail_3: {
+    detail_5: {
         parameters: {
             query?: never;
             header?: never;

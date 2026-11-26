@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router";
 import { toast } from "sonner";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -212,6 +213,9 @@ function Completed({ side, order: o }: { side: Side; order: OrderDetail }) {
           {AWAITING_PAYMENT}
           {side === "company" && o.totalAmount !== null && `. Số tiền cần thanh toán: ${formatMoney(o.totalAmount)}`}
         </p>
+      )}
+      {o.statementId && (
+        <Link to={`/${side}/statements/${o.statementId}`} className="text-[0.9375rem] text-primary hover:underline">Xem bảng kê</Link>
       )}
     </section>
   );
