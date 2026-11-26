@@ -132,8 +132,12 @@ public class FileStorage {
         }
         MediaType type = Arrays.stream(FileType.values()).filter(t -> file.key().endsWith(t.extension))
                 .map(t -> t.mediaType).findFirst().orElse(MediaType.APPLICATION_OCTET_STREAM);
-        return ResponseEntity.ok().contentType(type)
-                .header(HttpHeaders.CONTENT_DISPOSITION, disposition
+        var ok = ResponseEntity.ok().contentType(type);
+        if (!MediaType.APPLICATION_PDF.equals(type)) {
+            // Ảnh mở thẳng trên trình duyệt không chạy được script dù file giả dạng ảnh; PDF bỏ qua vì sandbox chặn trình xem PDF.
+            ok.header("Content-Security-Policy", "default-src 'none'; sandbox");
+        }
+        return ok.header(HttpHeaders.CONTENT_DISPOSITION, disposition
                         .filename(file.originalName(), StandardCharsets.UTF_8).build().toString())
                 .body(new FileSystemResource(path));
     }
