@@ -33,6 +33,8 @@ public class AuthService {
 
     private static final int MAX_FAILED = 5;                          // BR-03.5
     private static final Duration LOCK_DURATION = Duration.ofMinutes(15);
+    /** Tải lại trang khi yêu cầu làm mới đang chạy thì trình duyệt mất cookie mới; cho dùng lại cookie cũ trong khoảng này. */
+    static final Duration ROTATION_GRACE = Duration.ofSeconds(10);
 
     private final UserAccountRepository accounts;
     private final RefreshTokenRepository refreshTokens;
@@ -80,22 +82,35 @@ public class AuthService {
         return issue(account, now);
     }
 
-    /** Xoay vòng: thu hồi token cũ, cấp token mới. Token cũ dùng lại thì bị từ chối. */
+    /**
+     * Xoay vòng: thu hồi token cũ, cấp token mới. Token cũ dùng lại thì bị từ chối, trừ khi vừa xoay vòng trong
+     * ROTATION_GRACE và phiên nối tiếp chưa bị thu hồi (không đăng xuất, đổi mật khẩu, khóa tài khoản).
+     */
     @Transactional(noRollbackFor = BusinessException.class)
     public Tokens refresh(String rawRefreshToken) {
         Instant now = Instant.now(clock);
         RefreshToken token = rawRefreshToken == null ? null
                 : refreshTokens.findByTokenHash(SecureTokens.sha256(rawRefreshToken)).orElse(null);
         boolean usable = token != null
-                && token.getRevokedAt() == null
+                && (token.getRevokedAt() == null || recentlyRotated(token, now))
                 && token.getExpiresAt().isAfter(now)
                 && !token.getLastUsedAt().plus(Duration.ofMinutes(jwt.refreshIdleMinutes())).isBefore(now) // NFR-01
                 && AccountService.canUse(token.getUserAccount());
         if (!usable) {
             throw new BusinessException(HttpStatus.UNAUTHORIZED, SESSION_EXPIRED);
         }
-        token.setRevokedAt(now);
-        return issue(token.getUserAccount(), now);
+        return issue(token.getUserAccount(), now, token);
+    }
+
+    private static boolean recentlyRotated(RefreshToken token, Instant now) {
+        if (token.getReplacedBy() == null || token.getRevokedAt().plus(ROTATION_GRACE).isBefore(now)) {
+            return false;
+        }
+        RefreshToken last = token.getReplacedBy();
+        while (last.getReplacedBy() != null) {
+            last = last.getReplacedBy();
+        }
+        return last.getRevokedAt() == null;
     }
 
     @Transactional
@@ -109,9 +124,18 @@ public class AuthService {
     }
 
     private Tokens issue(UserAccount account, Instant now) {
+        return issue(account, now, null);
+    }
+
+    /** rotated: token vừa dùng để làm mới; lần đầu thì thu hồi và nối sang token mới, lần dùng lại trong hạn thì giữ nguyên. */
+    private Tokens issue(UserAccount account, Instant now, RefreshToken rotated) {
         String raw = SecureTokens.newToken();
-        refreshTokens.save(new RefreshToken(SecureTokens.sha256(raw), account, now,
+        RefreshToken saved = refreshTokens.save(new RefreshToken(SecureTokens.sha256(raw), account, now,
                 now.plus(Duration.ofHours(jwt.refreshMaxHours()))));
+        if (rotated != null && rotated.getRevokedAt() == null) {
+            rotated.setRevokedAt(now);
+            rotated.setReplacedBy(saved);
+        }
         return new Tokens(jwtService.issueAccessToken(account.getId()), raw);
     }
 

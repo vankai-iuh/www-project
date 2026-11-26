@@ -379,7 +379,8 @@ TECH_TABLES = {
         ("token_hash", "varchar(64)", True, "ADR-004: chỉ lưu bản băm của refresh token"),
         ("expires_at", "timestamptz", True, "ADR-004: hạn tuyệt đối của refresh token"),
         ("last_used_at", "timestamptz", True, "NFR-01: hết phiên sau 30 phút không thao tác"),
-        ("revoked_at", "timestamptz", False, "BR-42.4, Q-64: thu hồi khi đăng xuất, khóa tài khoản hoặc doanh nghiệp")],
+        ("revoked_at", "timestamptz", False, "BR-42.4, Q-64: thu hồi khi đăng xuất, khóa tài khoản hoặc doanh nghiệp"),
+        ("replaced_by_id", "bigint", False, "UC-03: token thay thế khi xoay vòng, dùng lại token cũ trong 10 giây")],
         "ADR-004 xác thực bằng JWT"),
     "account_token": ("user_account", [
         ("token_hash", "varchar(64)", True, "BR-01.7: chỉ lưu bản băm của token trong link"),

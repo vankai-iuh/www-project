@@ -166,6 +166,19 @@ class ProfileTests extends IntegrationTest {
     }
 
     @Test
+    @DisplayName("Backlog đợt 9: mỗi email nhận tối đa 3 link đặt lại mỗi giờ, quá thì vẫn trả cùng câu")
+    void forgotPasswordLimit() throws Exception {
+        for (int i = 0; i < 4; i++) {
+            forgot(EMAIL).andExpect(status().isOk())
+                    .andExpect(jsonPath("$.message").value("Nếu email có tài khoản, chúng tôi đã gửi hướng dẫn đặt lại mật khẩu."));
+        }
+        assertThat(resetTokens()).hasSize(3);
+        clock.advance(Duration.ofHours(1).plusSeconds(1));
+        forgot(EMAIL).andExpect(status().isOk());
+        assertThat(resetTokens()).hasSize(4);
+    }
+
+    @Test
     @DisplayName("T9-09 đặt lại mật khẩu đúng: đăng nhập bằng mật khẩu mới, mọi phiên cũ bị thu hồi, mở khóa đăng nhập")
     void resetPassword() throws Exception {
         Cookie old = cookie(login(PASSWORD));
