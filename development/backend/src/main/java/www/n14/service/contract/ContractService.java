@@ -27,6 +27,7 @@ import www.n14.dto.contract.ContractRequest;
 import www.n14.dto.contract.ContractResult;
 import www.n14.dto.contract.ContractRow;
 import www.n14.entity.account.AccountStatus;
+import www.n14.entity.account.OrganizationType;
 import www.n14.entity.account.Address;
 import www.n14.entity.account.Company;
 import www.n14.entity.account.UserAccount;
@@ -50,6 +51,7 @@ import www.n14.file.StoredFile;
 import www.n14.repository.account.UserAccountRepository;
 import www.n14.repository.account.WardRepository;
 import www.n14.repository.contract.ContractRepository;
+import www.n14.repository.contract.ContractTerminationRequestRepository;
 import www.n14.repository.contract.ContractTemplateRepository;
 import www.n14.repository.contract.PriceListVersionRepository;
 import www.n14.repository.menu.MealTypeRepository;
@@ -57,6 +59,7 @@ import www.n14.repository.supplier.KitchenRepository;
 import www.n14.repository.supplier.PartnershipRepository;
 import www.n14.service.menu.DishCategoryService;
 import www.n14.service.notification.EmailService;
+import www.n14.service.order.BookingCancellation;
 import www.n14.service.supplier.SupplierProfileService;
 
 /**
@@ -134,6 +137,10 @@ public class ContractService {
     static final String CONFIRMED_EVENT = "CONTRACT_CONFIRMED";
     static final String REJECTED_EVENT = "CONTRACT_REJECTED";
     static final String ACTIVATED_EVENT = "CONTRACT_ACTIVATED";
+    static final String EXPIRY_REMINDER_EVENT = "CONTRACT_EXPIRY_REMINDER";
+    static final String EXPIRED_EVENT = "CONTRACT_EXPIRED";
+    static final String TERMINATED_EVENT = "CONTRACT_TERMINATED";
+    static final int REMIND_DAYS = 30;                                                                     // BR-21.1
 
     private final ContractRepository contracts;
     private final ContractTemplateRepository templates;
@@ -148,6 +155,9 @@ public class ContractService {
     private final FileStorage files;
     private final EmailService email;
     private final JdbcTemplate jdbc;
+    private final ContractTerminationRequestRepository terminations;
+    private final ContractNotices notices;
+    private final BookingCancellation bookings;
     private final Clock clock;
 
     // ---- nhà cung cấp (UC-18) ----
@@ -358,7 +368,8 @@ public class ContractService {
 
     @Transactional(readOnly = true)
     public List<Long> dueTransitions() {
-        return contracts.findDueTransitions(LocalDate.now(clock));
+        LocalDate today = LocalDate.now(clock);
+        return contracts.findDueTransitions(today, today.plusDays(REMIND_DAYS));
     }
 
     /**
@@ -370,13 +381,38 @@ public class ContractService {
     public void transitionScheduled(long id) {
         Contract c = contracts.lockById(id).orElseThrow();
         LocalDate today = LocalDate.now(clock);
-        boolean confirmed = c.getStatus() == ContractStatus.CONFIRMED;
-        if ((confirmed || c.getStatus() == ContractStatus.ACTIVE) && c.getEndDate().isBefore(today)) {
+        ContractStatus status = c.getStatus();
+        boolean confirmed = status == ContractStatus.CONFIRMED;
+        if (status == ContractStatus.TERMINATING && c.getTerminationDate().isBefore(today)) {
+            c.terminate();
+            ended(c, TERMINATED_EVENT, "Hợp đồng " + c.getContractNo() + " đã chấm dứt sau ngày "
+                    + DATE.format(c.getTerminationDate()), "đã chấm dứt");
+        } else if ((confirmed || status == ContractStatus.ACTIVE) && c.getEndDate().isBefore(today)) {
             c.expire();
+            ended(c, EXPIRED_EVENT, "Hợp đồng " + c.getContractNo() + " đã hết hạn", "đã hết hạn");
         } else if (confirmed && !c.getStartDate().isAfter(today)) {
             c.activate();
             notifyActivated(c);
         }
+        // BR-21.1 (thiết kế mục 9, đề xuất 4): một lần khi còn từ 1 đến 30 ngày, kể cả chạy bù khi lỡ ngày.
+        if (c.getStatus() == ContractStatus.ACTIVE && c.getExpiryRemindedAt() == null
+                && !c.getEndDate().isAfter(today.plusDays(REMIND_DAYS))) {
+            c.markExpiryReminded(clock.instant());
+            notices.toBoth(c, EXPIRY_REMINDER_EVENT, "Hợp đồng " + c.getContractNo() + " sẽ hết hạn sau ngày "
+                    + DATE.format(c.getEndDate()), List.of("Hệ thống không tự gia hạn. Muốn hợp tác tiếp, hai bên lập "
+                    + "hợp đồng mới."), EXPIRY_REMINDER_EVENT + ":" + c.getId());
+        }
+    }
+
+    /** BR-21.7: hủy lượt đặt sau ngày phục vụ cuối, báo nhân viên rồi hai bên; đơn đã chốt giữ nguyên. */
+    private void ended(Contract c, String event, String subject, String why) {
+        int cancelled = bookings.cancelAfter(c, c.lastServiceDate(), why);
+        List<String> lines = new ArrayList<>(List.of("Các đơn đã chốt vẫn giao nhận và thanh toán bình thường.",
+                "Nhà cung cấp lập bảng kê cho kỳ cuối."));
+        if (cancelled > 0) {
+            lines.add("Đã hủy " + cancelled + " lượt đặt chưa chốt của các ngày sau ngày phục vụ cuối.");
+        }
+        notices.toBoth(c, event, subject, lines, event + ":" + c.getId());
     }
 
     // ---- kiểm tra ----
@@ -564,7 +600,14 @@ public class ContractService {
                 by == null ? null : by.getFullName(), c.getScanFileKey() != null, c.getScanFileName(),
                 c.getRejectReason(), c.getCancelReason(),
                 s.getMealTypes().stream().sorted(Comparator.comparing(MealType::getId))
-                        .map(m -> new ContractDetail.MealTypeOption(m.getId(), m.getName())).toList());
+                        .map(m -> new ContractDetail.MealTypeOption(m.getId(), m.getName())).toList(),
+                c.getTerminationDate(), c.lastServiceDate(),
+                c.getStatus() == ContractStatus.ACTIVE && c.getNoticeDays() != null
+                        ? LocalDate.now(clock).plusDays(c.getNoticeDays()) : null,
+                terminations.findByContractIdOrderByIdDesc(c.getId()).stream()
+                        .map(t -> new ContractDetail.Termination(t.getId(), t.getKind(), t.getRequestedBy(),
+                                t.getReason(), t.getTerminationDate(), t.getStatus(), t.getResponseReason(),
+                                t.getCreatedAt(), t.getRespondedAt())).toList());
     }
 
     /** BR-18.9: HĐ-năm-số thứ tự theo dãy riêng của nhà cung cấp và năm; số không tái sử dụng. */
@@ -682,7 +725,7 @@ public class ContractService {
         return v != null && v >= min && v <= max;
     }
 
-    private static String reason(String raw, String requiredMessage, String tooLongMessage) {
+    static String reason(String raw, String requiredMessage, String tooLongMessage) {
         String reason = raw == null ? "" : raw.strip();
         if (reason.isEmpty() || reason.length() > MAX_REASON) {
             throw field(reason.isEmpty() ? requiredMessage : tooLongMessage, "reason");
@@ -690,7 +733,7 @@ public class ContractService {
         return reason;
     }
 
-    private static BusinessException field(String message, String path) {
+    static BusinessException field(String message, String path) {
         return new BusinessException(HttpStatus.BAD_REQUEST, message, Map.of("errors", Map.of(path, message)));
     }
 
