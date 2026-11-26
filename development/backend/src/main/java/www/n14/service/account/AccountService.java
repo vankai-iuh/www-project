@@ -29,7 +29,7 @@ public class AccountService {
     @Transactional(readOnly = true)
     public MeResponse me(long accountId) {
         UserAccount u = accounts.findWithOrganization(accountId).orElseThrow();
-        return new MeResponse(u.getId(), u.getEmail(), u.getFullName(), u.roles(), u.organizationName());
+        return new MeResponse(u.getId(), u.getEmail(), u.getFullName(), u.roles(), u.organizationName(), u.getPhone());
     }
 
     static boolean canUse(UserAccount u) {

@@ -291,6 +291,24 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/account/me": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** UC-03 Người đang đăng nhập */
+        get: operations["me"];
+        /** UC-41 bước 3, 4 Sửa họ tên, số điện thoại của chính mình */
+        put: operations["update_7"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/supplier/weekly-menus/{id}/sync": {
         parameters: {
             query?: never;
@@ -873,6 +891,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/public/password/reset": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** UC-41 luồng 1a.3, 1a.4 Đặt lại mật khẩu bằng link trong email */
+        post: operations["reset"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/public/password/forgot": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** UC-41 luồng 1a.1, 1a.2 Quên mật khẩu (luôn trả cùng câu) */
+        post: operations["forgot"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/menu/structure-items": {
         parameters: {
             query?: never;
@@ -1441,6 +1493,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/account/notifications/{id}/read": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** UC-41 luồng 1b Đánh dấu một thông báo đã đọc */
+        post: operations["read"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/account/notifications/read-all": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** UC-41 luồng 1c Đánh dấu tất cả đã đọc */
+        post: operations["readAll"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/account/auth/refresh": {
         parameters: {
             query?: never;
@@ -1486,6 +1572,23 @@ export interface paths {
         put?: never;
         /** UC-03 Đăng nhập */
         post: operations["login"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/account/auth/change-password": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** UC-41 luồng 3a Đổi mật khẩu */
+        post: operations["changePassword"];
         delete?: never;
         options?: never;
         head?: never;
@@ -2445,15 +2548,15 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/account/me": {
+    "/api/account/notifications": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        /** UC-03 Người đang đăng nhập */
-        get: operations["me"];
+        /** UC-41 luồng 1b Danh sách thông báo và số chưa đọc */
+        get: operations["list_18"];
         put?: never;
         post?: never;
         delete?: never;
@@ -3152,6 +3255,23 @@ export interface components {
             status?: "PENDING_ACTIVATION" | "ACTIVE" | "DISABLED";
             self?: boolean;
         };
+        ProfileUpdate: {
+            fullName?: string;
+            phone?: string;
+        };
+        MeResponse: {
+            /** Format: int64 */
+            id?: number;
+            email?: string;
+            fullName?: string;
+            roles?: string[];
+            organizationName?: string;
+            phone?: string;
+        };
+        ProfileResult: {
+            me?: components["schemas"]["MeResponse"];
+            message?: string;
+        };
         DayGroup: {
             /** Format: int64 */
             categoryId?: number;
@@ -3440,6 +3560,14 @@ export interface components {
             token: string;
             password: string;
         };
+        ResetPassword: {
+            token?: string;
+            password?: string;
+            confirmPassword?: string;
+        };
+        ForgotPassword: {
+            email?: string;
+        };
         Cell: {
             /** Format: date */
             serviceDate?: string;
@@ -3564,12 +3692,21 @@ export interface components {
             /** Format: time-local */
             defaultDeliveryTime?: string;
         };
+        UnreadCount: {
+            /** Format: int64 */
+            unread?: number;
+        };
         TokenResponse: {
             accessToken?: string;
         };
         LoginRequest: {
             email: string;
             password: string;
+        };
+        ChangePassword: {
+            currentPassword?: string;
+            newPassword?: string;
+            confirmPassword?: string;
         };
         SyncEntry: {
             /** Format: date */
@@ -4127,13 +4264,19 @@ export interface components {
             occurredAt?: string;
             reason?: string;
         };
-        MeResponse: {
+        NotificationItem: {
             /** Format: int64 */
             id?: number;
-            email?: string;
-            fullName?: string;
-            roles?: string[];
-            organizationName?: string;
+            title?: string;
+            link?: string;
+            /** Format: date-time */
+            createdAt?: string;
+            read?: boolean;
+        };
+        NotificationList: {
+            /** Format: int64 */
+            unread?: number;
+            items?: components["schemas"]["NotificationItem"][];
         };
     };
     responses: never;
@@ -4870,6 +5013,50 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["EmployeeRow"];
+                };
+            };
+        };
+    };
+    me: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["MeResponse"];
+                };
+            };
+        };
+    };
+    update_7: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ProfileUpdate"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ProfileResult"];
                 };
             };
         };
@@ -5764,6 +5951,54 @@ export interface operations {
         requestBody: {
             content: {
                 "application/json": components["schemas"]["SetPasswordRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["MessageResponse"];
+                };
+            };
+        };
+    };
+    reset: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ResetPassword"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["MessageResponse"];
+                };
+            };
+        };
+    };
+    forgot: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ForgotPassword"];
             };
         };
         responses: {
@@ -6712,6 +6947,48 @@ export interface operations {
             };
         };
     };
+    read: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["UnreadCount"];
+                };
+            };
+        };
+    };
+    readAll: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["UnreadCount"];
+                };
+            };
+        };
+    };
     refresh: {
         parameters: {
             query?: never;
@@ -6774,6 +7051,32 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["TokenResponse"];
+                };
+            };
+        };
+    };
+    changePassword: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                refresh_token?: string;
+            };
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ChangePassword"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["MessageResponse"];
                 };
             };
         };
@@ -8019,7 +8322,7 @@ export interface operations {
             };
         };
     };
-    me: {
+    list_18: {
         parameters: {
             query?: never;
             header?: never;
@@ -8034,7 +8337,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "*/*": components["schemas"]["MeResponse"];
+                    "*/*": components["schemas"]["NotificationList"];
                 };
             };
         };

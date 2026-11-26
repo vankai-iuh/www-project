@@ -43,7 +43,15 @@ public class EmailService {
         context.setVariables(variables);
         context.setVariable("fullName", to.getFullName());
         String body = templates.process("mail/" + template, context);
-        outbox.save(new NotificationOutbox(eventType, to, subject, body, dedupeKey).attach(attachmentKey, attachmentName));
+        outbox.save(new NotificationOutbox(eventType, to, subject, body, dedupeKey).attach(attachmentKey, attachmentName)
+                .inApp(appPath(variables.get("link"))));
+    }
+
+    /** UC-41: liên kết tới một trang của ứng dụng thành thông báo trong hệ thống; liên kết chứa token thì không (bảo mật). */
+    String appPath(Object link) {
+        String base = mail.linkBaseUrl();
+        return link instanceof String s && s.startsWith(base) && !s.contains("token=") && s.length() > base.length()
+                ? s.substring(base.length()) : null;
     }
 
     /** Link tới một trang của frontend không kèm token, vd page("/supplier/invitations/5"). */
