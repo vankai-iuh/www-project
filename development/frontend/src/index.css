@@ -99,7 +99,8 @@
     @apply bg-background text-foreground antialiased;
   }
   html {
-    @apply font-sans;
+    /* Thanh tab cố định ở đáy trên điện thoại: cuộn tới nút hoặc ô đang focus thì không để nó nằm dưới thanh tab. */
+    @apply font-sans scroll-pb-[calc(4rem+env(safe-area-inset-bottom))] md:scroll-pb-0;
   }
   h1, h2, h3 {
     letter-spacing: -0.01em;

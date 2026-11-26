@@ -105,8 +105,25 @@ class AuthTests extends IntegrationTest {
         MvcResult r = refresh(first).andExpect(status().isOk()).andReturn();
         assertThat(accessToken(r)).isNotBlank();
         assertThat(r.getResponse().getCookie("refresh_token").getValue()).isNotEqualTo(first.getValue());
+        clock.advance(Duration.ofSeconds(11));
         refresh(first).andExpect(status().isUnauthorized());
         refresh(null).andExpect(status().isUnauthorized());
+    }
+
+    @Test
+    void justRotatedTokenWorksAgainWithin10SecondsUnlessTheSessionWasLoggedOut() throws Exception {
+        companyAccount(EMAIL, "EMPLOYEE", "ACTIVE", "ACTIVE");
+        Cookie first = login(EMAIL, PASSWORD).andReturn().getResponse().getCookie("refresh_token");
+        Cookie second = refresh(first).andExpect(status().isOk()).andReturn().getResponse().getCookie("refresh_token");
+        clock.advance(Duration.ofSeconds(9));
+        Cookie again = refresh(first).andExpect(status().isOk()).andReturn().getResponse().getCookie("refresh_token");
+        assertThat(again.getValue()).isNotEqualTo(second.getValue());
+        refresh(second).andExpect(status().isOk());          // phiên nối tiếp vẫn dùng được
+
+        Cookie a = login(EMAIL, PASSWORD).andReturn().getResponse().getCookie("refresh_token");
+        Cookie b = refresh(a).andExpect(status().isOk()).andReturn().getResponse().getCookie("refresh_token");
+        mvc.perform(post("/api/account/auth/logout").cookie(b)).andExpect(status().isNoContent());
+        refresh(a).andExpect(status().isUnauthorized());     // đăng xuất rồi thì token cũ không mở lại phiên
     }
 
     @Test

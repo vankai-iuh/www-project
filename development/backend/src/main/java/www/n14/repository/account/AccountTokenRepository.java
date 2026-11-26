@@ -22,6 +22,10 @@ public interface AccountTokenRepository extends JpaRepository<AccountToken, Long
             + "and t.purpose = :purpose and t.usedAt is null")
     void expireAll(Long accountId, TokenPurpose purpose, Instant now);
 
+    @Query("select count(t) from AccountToken t where t.userAccount.id = :accountId and t.purpose = :purpose "
+            + "and t.expiresAt > :after")
+    long countExpiringAfter(Long accountId, TokenPurpose purpose, Instant after);
+
     @Modifying
     @Query("delete from AccountToken t where t.userAccount.id = :accountId")
     void deleteByAccount(Long accountId);
