@@ -63,4 +63,10 @@ public interface ContractRepository extends JpaRepository<Contract, Long> {
     long countByPartnershipSupplierIdAndStatus(Long supplierId, ContractStatus status);
 
     long countByPartnershipCompanyIdAndStatus(Long companyId, ContractStatus status);
+
+    /** UC-42 bước 4, ngoại lệ 6.2: hợp đồng chưa kết thúc của doanh nghiệp, kể cả bản nháp chưa gửi. */
+    @Query("""
+            select c from Contract c join fetch c.partnership p join fetch p.supplier
+            where p.company.id = :companyId and c.status in :statuses order by c.id""")
+    List<Contract> findForCompanyIn(Long companyId, Collection<ContractStatus> statuses);
 }

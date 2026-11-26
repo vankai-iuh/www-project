@@ -244,7 +244,7 @@ public class RegistrationService {
     /** UC-01 bước 7: doanh nghiệp, phòng ban mặc định, hồ sơ nhân viên tạm của Admin (BR-01.5). */
     private void activateCompany(String taxCode, RegistrationForm form, Ward ward, CompanyUserAccount account) {
         Company company = companies.saveAndFlush(new Company(form.legalName(), taxCode,
-                new Address(form.address(), ward), form.workforceSize()));
+                new Address(form.address(), ward), form.workforceSize(), clock.instant()));
         Department department = departments.save(new Department(Department.DEFAULT_NAME, company));
         Employee employee = employees.save(new Employee(Employee.TEMP_ADMIN_CODE, account.getFullName(),
                 account.getPhone(), department));
