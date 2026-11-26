@@ -35,6 +35,7 @@ CREATE TABLE company (
   tax_code VARCHAR(255),
   workforce_size INTEGER,
   status VARCHAR(30),
+  activated_at TIMESTAMPTZ,
   address_id BIGINT NOT NULL,
   PRIMARY KEY (id),
   CONSTRAINT fk_company_address_id FOREIGN KEY (address_id) REFERENCES address (id)

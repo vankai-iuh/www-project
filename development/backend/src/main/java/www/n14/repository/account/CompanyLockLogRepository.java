@@ -9,4 +9,8 @@ public interface CompanyLockLogRepository extends JpaRepository<CompanyLockLog, 
 
     @EntityGraph(attributePaths = "company")
     List<CompanyLockLog> findTop5ByOrderByOccurredAtDescIdDesc();
+
+    /** UC-42 bước 4: lịch sử khóa, mở khóa của một doanh nghiệp, mới nhất trước. */
+    @EntityGraph(attributePaths = "performedBy")
+    List<CompanyLockLog> findByCompanyIdOrderByOccurredAtDescIdDesc(Long companyId);
 }

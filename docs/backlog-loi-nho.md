@@ -78,3 +78,6 @@
 
 | 9b | UC-21, UC-29 | `ContractRepository.findOverlapping`, `MenuScheduleService.remindDue` | Nhắc công bố thực đơn tuần (BR-29.4) xét theo `end_date`, nên hợp đồng `TERMINATING` vẫn được nhắc cho tuần sau ngày chấm dứt | Lọc theo ngày phục vụ cuối (`termination_date` nếu có) | Chưa sửa |
 | 9b | UC-21 | `TerminationService.endPartnership` | Câu 1d.2.1 liệt kê cả số của hợp đồng nháp chưa từng gửi, doanh nghiệp không xem được hợp đồng đó | Nhóm chốt có ghi số hợp đồng nháp trong câu cho doanh nghiệp không | Chưa sửa |
+| 9c | UC-42, UC-18 | `CompanyLockService.lock`, `ContractService` (lập hợp đồng) | Lập hợp đồng không khóa dòng doanh nghiệp, nên hợp đồng nháp tạo đúng lúc quản trị khóa có thể lọt qua bước kiểm BR-42.2 | Khi lập hợp đồng, kiểm doanh nghiệp còn `ACTIVE` (đọc có khóa dòng `company`) | Chưa sửa |
+| 9c | UC-42 | `CompanyLockService.list` | Danh sách doanh nghiệp chưa phân trang | Thêm `Pageable` khi số doanh nghiệp lên hàng nghìn | Chưa sửa |
+| 9c | UC-42 | `components/reason-dialog.tsx` | Câu lỗi "Vui lòng nhập lý do ..." vẫn hiện sau khi đã gõ lý do, tới lần bấm gửi kế tiếp mới mất | Xóa lỗi trong `onChange` của ô lý do | Chưa sửa |
