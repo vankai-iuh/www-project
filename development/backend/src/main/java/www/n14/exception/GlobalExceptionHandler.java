@@ -2,6 +2,7 @@ package www.n14.exception;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
+
 import org.springframework.beans.TypeMismatchException;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
@@ -23,13 +24,19 @@ import www.n14.dto.supplier.SupplierProfileRequest;
 import www.n14.service.menu.DishService;
 import www.n14.service.supplier.SupplierProfileService;
 
-/** Mọi lỗi trả về dạng ProblemDetail (RFC 9457). */
+/**
+ * Mọi lỗi trả về dạng ProblemDetail (RFC 9457).
+ */
 @RestControllerAdvice
 public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
 
-    /** Câu chung khi có trường sai (UC-01 ngoại lệ 4.1); câu của từng trường nằm trong thuộc tính errors. */
+    /**
+     * Câu chung khi có trường sai (UC-01 ngoại lệ 4.1); câu của từng trường nằm trong thuộc tính errors.
+     */
     public static final String INVALID_FIELDS = "Vui lòng kiểm tra lại các trường được đánh dấu.";
-    /** Câu khi giá trị không chuyển được sang kiểu cần (UC-02, đường dẫn /abc thay cho id số). */
+    /**
+     * Câu khi giá trị không chuyển được sang kiểu cần (UC-02, đường dẫn /abc thay cho id số).
+     */
     public static final String INVALID_VALUE = "Giá trị không hợp lệ.";
 
     @ExceptionHandler(BusinessException.class)
@@ -39,7 +46,9 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
         return body;
     }
 
-    /** Hai người sửa cùng lúc (NFR-14): người sau nhận 409 và tải lại dữ liệu. */
+    /**
+     * Hai người sửa cùng lúc (NFR-14): người sau nhận 409 và tải lại dữ liệu.
+     */
     @ExceptionHandler(ObjectOptimisticLockingFailureException.class)
     ProblemDetail conflict() {
         return ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT,
@@ -62,7 +71,7 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
      */
     @Override
     protected ResponseEntity<Object> handleMaxUploadSizeExceededException(MaxUploadSizeExceededException e,
-            HttpHeaders headers, HttpStatusCode status, WebRequest request) {
+                                                                          HttpHeaders headers, HttpStatusCode status, WebRequest request) {
         String path = request instanceof ServletWebRequest r ? r.getRequest().getRequestURI() : "";
         String fileInvalid = SupplierProfileService.FILE_INVALID;
         ProblemDetail body;
@@ -80,16 +89,21 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
         return ResponseEntity.badRequest().body(body);
     }
 
-    /** Biến đường dẫn hay tham số sai kiểu (vd /supplier-verifications/abc): không trả câu tiếng Anh kèm tên kiểu Java. */
+    /**
+     * Biến đường dẫn hay tham số sai kiểu (vd /supplier-verifications/abc): không trả câu tiếng Anh kèm tên kiểu Java.
+     */
     @Override
     protected ResponseEntity<Object> handleTypeMismatch(TypeMismatchException e, HttpHeaders headers,
-            HttpStatusCode status, WebRequest request) {
+                                                        HttpStatusCode status, WebRequest request) {
         return ResponseEntity.badRequest().body(ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, INVALID_VALUE));
     }
 
-    /** Lỗi kiểm dữ liệu: thêm thuộc tính errors (trường, câu thông báo) để frontend tô đỏ ô nhập. */
+    /**
+     * Lỗi kiểm dữ liệu: thêm thuộc tính errors (trường, câu thông báo) để frontend tô đỏ ô nhập.
+     */
     @Override
-    protected ResponseEntity<Object> handleMethodArgumentNotValid(MethodArgumentNotValidException e,
+    protected ResponseEntity<Object> handleMethodArgumentNotValid(
+            MethodArgumentNotValidException e,
             HttpHeaders headers, HttpStatusCode status, WebRequest request) {
         Map<String, String> errors = new LinkedHashMap<>();
         e.getBindingResult().getFieldErrors().forEach(f -> errors.putIfAbsent(f.getField(), message(f)));
@@ -112,7 +126,9 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
         return body;
     }
 
-    /** Lỗi chuyển kiểu (vd wardId=abc) mang câu tiếng Anh kèm tên lớp Java: thay bằng câu tiếng Việt. */
+    /**
+     * Lỗi chuyển kiểu (vd wardId=abc) mang câu tiếng Anh kèm tên lớp Java: thay bằng câu tiếng Việt.
+     */
     private static String message(FieldError f) {
         if (!f.isBindingFailure()) {
             return f.getDefaultMessage();
