@@ -504,7 +504,8 @@ public class PriceListService {
     private PriceListVersion lockedDraft(long supplierId, long id) {
         own(supplierId, id);
         PriceListVersion v = versions.lockById(id).orElseThrow();
-        if (v.getStatus() != PriceListStatus.DRAFT) {
+        // Quan hệ đã kết thúc (UC-21 luồng 1d) thì bản nháp chỉ còn là lịch sử (thiết kế đợt 9 mục 9, đề xuất 6).
+        if (v.getStatus() != PriceListStatus.DRAFT || v.getPartnership().getStatus() != PartnershipStatus.ACTIVE) {
             throw new BusinessException(HttpStatus.CONFLICT, STATE_CHANGED);
         }
         return v;

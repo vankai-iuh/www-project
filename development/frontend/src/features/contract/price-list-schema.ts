@@ -24,6 +24,9 @@ export const CONTRACT_STATUS: Record<string, { label: string; variant: "pending"
   REJECTED: { label: "Bị từ chối", variant: "danger" },
   CONFIRMED: { label: "Đã xác nhận, chờ hiệu lực", variant: "warning" },
   ACTIVE: { label: "Hiệu lực", variant: "success" },
+  TERMINATING: { label: "Sắp chấm dứt", variant: "warning" },
+  EXPIRED: { label: "Hết hạn", variant: "pending" },
+  TERMINATED: { label: "Đã chấm dứt", variant: "pending" },
   CANCELLED: { label: "Đã hủy", variant: "pending" },
 };
 

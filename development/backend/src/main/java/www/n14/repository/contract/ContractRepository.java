@@ -39,13 +39,18 @@ public interface ContractRepository extends JpaRepository<Contract, Long> {
 
     List<Contract> findByPartnershipIdOrderByIdDesc(Long partnershipId);
 
-    /** BR-19.3, BR-21.2 (tác vụ, thiết kế đợt 7 mục 2.2): hợp đồng tới ngày bắt đầu hoặc đã quá ngày kết thúc. */
+    /**
+     * BR-19.3, BR-21.1, BR-21.2, BR-21.7 (tác vụ, thiết kế đợt 7 mục 2.2): tới ngày bắt đầu, quá ngày kết thúc hoặc ngày
+     * chấm dứt, hoặc còn tới remindBy mà chưa nhắc hết hạn.
+     */
     @Query("""
             select c.id from Contract c
             where (c.status = www.n14.entity.contract.ContractStatus.CONFIRMED and c.startDate <= :today)
-               or (c.status = www.n14.entity.contract.ContractStatus.ACTIVE and c.endDate < :today)
+               or (c.status = www.n14.entity.contract.ContractStatus.ACTIVE
+                   and (c.endDate < :today or (c.expiryRemindedAt is null and c.endDate <= :remindBy)))
+               or (c.status = www.n14.entity.contract.ContractStatus.TERMINATING and c.terminationDate < :today)
             order by c.id""")
-    List<Long> findDueTransitions(LocalDate today);
+    List<Long> findDueTransitions(LocalDate today, LocalDate remindBy);
 
     /** BR-29.4: hợp đồng đã xác nhận, chưa kết thúc, có thời hạn giao với khoảng [from, to]. */
     @Query("""

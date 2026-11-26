@@ -1571,6 +1571,19 @@ Nhãn "Trễ hạn" của lần thu (Q-94) không phải trạng thái; lần th
 | | 1b.4.1 Nếu hợp đồng đã chuyển `ACTIVE` trước khi bên còn lại xác nhận hủy. Hệ thống thông báo: "Hợp đồng đã có hiệu lực nên không hủy được. Vui lòng dùng chức năng chấm dứt hợp đồng." và kết thúc use case. |
 | | 1d.2.1 Nếu hai bên còn hợp đồng chưa kết thúc. Hệ thống thông báo: "Hai bên còn hợp đồng chưa kết thúc (<danh sách số hợp đồng>). Chỉ kết thúc quan hệ hợp tác khi không còn hợp đồng nào đang soạn, chờ xác nhận, chờ hiệu lực hoặc hiệu lực." và kết thúc use case. |
 
+**Câu thông báo khi thao tác thành công** (bổ sung 26/11/2026 theo thiết kế đợt 9 mục 2, đề xuất 5)
+
+| Tình huống | Câu thông báo |
+|---|---|
+| Gửi đề xuất chấm dứt theo thỏa thuận | "Đã gửi đề xuất chấm dứt hợp đồng <số hợp đồng>." |
+| Gửi đề xuất hủy hợp đồng | "Đã gửi đề xuất hủy hợp đồng <số hợp đồng>." |
+| Xác nhận hủy hợp đồng | "Đã hủy hợp đồng <số hợp đồng>." |
+| Từ chối đề xuất | "Đã từ chối đề xuất." |
+| Rút đề xuất | "Đã rút đề xuất." |
+| Rút lại thông báo đơn phương | "Đã rút lại thông báo chấm dứt. Hợp đồng <số hợp đồng> tiếp tục hiệu lực." |
+| Kết thúc quan hệ hợp tác | "Đã kết thúc quan hệ hợp tác với <tên bên kia>." |
+| Thiếu lý do hủy; thiếu lý do từ chối; lý do quá dài | "Vui lòng nhập lý do hủy."; "Vui lòng nhập lý do từ chối."; "Lý do tối đa 1000 ký tự." |
+
 **Các trạng thái** (hợp đồng; quan hệ hợp tác; bảng giá)
 
 | Trạng thái | Ý nghĩa |

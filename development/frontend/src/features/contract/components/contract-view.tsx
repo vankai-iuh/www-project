@@ -17,6 +17,7 @@ import type { Side } from "../api/price-lists";
 import { MSG } from "../contract-schema";
 import { ContractBody, Info } from "./contract-body";
 import { ContractBadge } from "./status-badge";
+import { TerminationPanel } from "./termination-panel";
 
 /** BR-19.4: khung thực đơn và thực đơn tuần thiết lập được từ khi doanh nghiệp xác nhận (đợt 6). */
 const SETUP_OPEN: string[] = ["CONFIRMED", "ACTIVE", "TERMINATING"];
@@ -67,6 +68,9 @@ export function ContractView({ side, detail: d }: { side: Side; detail: Contract
         <ContractBadge status={d.status} editing={!supplier} />
       </div>
       {d.status === "REJECTED" && <p role="status" className="rounded-lg bg-status-danger-bg px-3.5 py-3 text-[0.9375rem] text-destructive">Doanh nghiệp đã từ chối: {d.rejectReason}</p>}
+      {d.status === "TERMINATING" && d.terminationDate && (
+        <p role="status" className="rounded-lg bg-status-warning-bg px-3.5 py-3 text-[0.9375rem]">Hợp đồng sẽ chấm dứt sau ngày {formatDate(d.terminationDate)}.</p>
+      )}
       {d.status === "CANCELLED" && <p role="status" className="rounded-lg bg-muted px-3.5 py-3 text-[0.9375rem]">Lý do hủy: {d.cancelReason}</p>}
       {d.confirmedAt && (
         <dl className="grid gap-3 rounded-2xl bg-card p-4 shadow-card md:grid-cols-2 md:p-5">
@@ -75,6 +79,7 @@ export function ContractView({ side, detail: d }: { side: Side; detail: Contract
         </dl>
       )}
       <ContractBody d={d} />
+      <TerminationPanel side={side} detail={d} />
 
       {!supplier && sent && (
         <FilePicker id="scan" label="Bản scan đã ký (không bắt buộc)" value={scan} onChange={pick} error={scanError ? { message: scanError } : undefined} />

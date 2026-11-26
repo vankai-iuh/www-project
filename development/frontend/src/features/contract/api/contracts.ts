@@ -5,7 +5,14 @@ import type { ContractRow, Side } from "./price-lists";
 import type { BillingCycle, Weekday } from "../contract-schema";
 
 // TODO gen:api: kiểu khai tay theo design/ui/dot-5-bang-gia-hop-dong.md mục 9.6 đến 9.8; thay bằng kiểu sinh sau `npm run gen:api`.
-export type ContractStatus = "DRAFT" | "SENT" | "REJECTED" | "CONFIRMED" | "ACTIVE" | "CANCELLED";
+export type ContractStatus = "DRAFT" | "SENT" | "REJECTED" | "CONFIRMED" | "ACTIVE" | "TERMINATING" | "EXPIRED" | "TERMINATED" | "CANCELLED";
+export type TerminationKind = "AGREEMENT" | "UNILATERAL" | "CANCEL";
+export type PartySide = "COMPANY" | "SUPPLIER";
+/** UC-21: yêu cầu chấm dứt hoặc hủy, side là bên gửi (design/ui/dot-9-ket-thuc-hop-dong-khoa-dn.md mục 8). */
+export type Termination = {
+  id: number; kind: TerminationKind; side: PartySide; reason: string; terminationDate: string | null;
+  status: "OPEN" | "ACCEPTED" | "REJECTED" | "WITHDRAWN"; responseReason: string | null; createdAt: string; respondedAt: string | null;
+};
 export type Party = { legalName: string; taxCode: string; address: string; representative: string | null; representativeTitle: string | null };
 export type ContractDetail = {
   id: number; contractNo: string; status: ContractStatus; partnershipId: number; templateName: string;
@@ -20,6 +27,7 @@ export type ContractDetail = {
   priceClause: string; partBText: string; sentAt: string | null; hasSentPdf: boolean;
   confirmedAt: string | null; confirmedByName: string | null; hasScan: boolean; scanFileName: string | null;
   rejectReason: string | null; cancelReason: string | null; supplierMealTypes: { id: number; name: string }[];
+  terminationDate: string | null; lastServiceDate: string | null; earliestUnilateralDate: string | null; terminationRequests: Termination[];
 };
 export type ContractRequest = {
   representativeA: string; representativeATitle: string; representativeB: string; representativeBTitle: string; servingTarget: string;
@@ -79,6 +87,23 @@ export const useConfirmContract = (id: number) =>
     if (!res.ok) throw toError(await res.json().catch(() => ({ status: res.status })));
     return (await res.json()) as ContractResult;
   });
+
+/** UC-21: gửi thông báo đơn phương, đề xuất chấm dứt hoặc đề xuất hủy; xác nhận, từ chối, rút yêu cầu. */
+export type TerminationBody = { kind: TerminationKind; reason: string; terminationDate?: string };
+export const useRequestTermination = (side: Side, id: number) =>
+  useWrite(side, id, (body: TerminationBody) => request<ContractResult>("POST", `/api/${side}/contracts/${id}/termination-requests`, body));
+export const useTerminationAction = (side: Side, id: number) =>
+  useWrite(side, id, ({ requestId, action, reason }: { requestId: number; action: "accept" | "reject" | "withdraw"; reason?: string }) =>
+    request<ContractResult>("POST", `/api/${side}/contracts/${id}/termination-requests/${requestId}/${action}`, reason === undefined ? undefined : { reason }));
+
+/** UC-21 luồng 1d: kết thúc quan hệ hợp tác. */
+export function useEndPartnership(side: Side, partnershipId: number) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: () => request<{ message: string }>("POST", `/api/${side}/partners/${partnershipId}/end`),
+    onSettled: () => invalidateAll(qc),
+  });
+}
 
 /** Tải file hợp đồng bằng client có token, đưa vào openFile. */
 export type ContractFile = "pdf" | "sent-pdf" | "scan";
