@@ -20,6 +20,7 @@ import java.util.Map;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
@@ -138,6 +139,7 @@ class RegistrationTests extends IntegrationTest {
     }
 
     @Test
+    @DisplayName("T9-57 mã số thuế của doanh nghiệp đang hoạt động bị chặn, của doanh nghiệp DISABLED thì đăng ký được")
     void taxCodeOfActiveCompanyIsRejectedButLockedCompanyIsNot() throws Exception {
         companyAccount("admin@khac.vn", "COMPANY_ADMIN", "ACTIVE", "ACTIVE");   // mã 0312345678
         register(form("0312345678", "lan@anphat.vn")).andExpect(status().isConflict())

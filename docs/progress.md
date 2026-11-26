@@ -3,6 +3,21 @@
 > Mỗi lần thay đổi tài liệu hoặc code thì thêm **một mục ở đầu file**. File này là "ảnh chụp" tiến độ theo thời gian; trạng thái hiện tại xem `docs/STATUS.md`.
 > Mẫu: `## YYYY-MM-DD HH:MM — <người> — <tóm tắt>` · Nội dung · Mã liên quan · File · Tiến độ.
 
+## 2026-11-26, Mai Văn Khai và Claude: viết lại hướng dẫn tự code UC-42
+
+- `docs/dev-guides/uc-42-khoa-doanh-nghiep.md` viết lại theo mã lượt 9c: mục 2 đến 4 khớp cách chặn truy cập có sẵn (`AuthService`, `CurrentUserConverter`) và V25; mục 5 gồm 11 bước từ migration tới E2E, mỗi bước có Mục đích, File, Làm, Vì sao, Kiểm tra; mục 6 bảng T9-50 đến T9-58, T9-72, T9-74 kèm tên test; thêm ghi chú khi dựng. Mọi file mã trong thay đổi của lượt 9c xuất hiện ở ít nhất một bước.
+- Sửa cột Code của UC-42 trong `analysis/use-cases.md`.
+- Tiến độ Q-xx: 93/94 đã chốt (không đổi).
+
+## 2026-11-26, Mai Văn Khai và Claude: đợt 9 lượt 9c, UC-42 khóa và mở khóa doanh nghiệp (`/orchestrate`, chế độ một phiên)
+
+- Theo `design/ui/dot-9-ket-thuc-hop-dong-khoa-dn.md` mục 5, 7, 8 (đã xác nhận 26/11); ghi chú khi làm ở mục 11. UC-42, BR-42.1 đến BR-42.8, G-26, G-27, BR-03.7, BR-13.7, Q-61, Q-64, Q-71, Q-73, Q-75.
+- Backend: V25 `company.activated_at` (lệch mục 8 "không đổi schema" vì danh sách cần ngày kích hoạt); `CompanyLockService`, `AdminCompanyController` (`GET /api/admin/companies`, `GET /{id}`, `POST /{id}/lock`, `POST /{id}/unlock`), `AdminCompanyDtos`; khóa dòng doanh nghiệp, kiểm hợp đồng chưa kết thúc kể cả bản nháp, thu hồi refresh token của mọi tài khoản (`RefreshTokenRepository.revokeCompany`), hủy lời mời `SENT`, `VIEWED`, ghi `company_lock_log` kèm người thực hiện, email `company-lock-changed` cho Admin đang hoạt động; mở khóa kiểm mã số thuế trùng, chỉ mục `ux_company_tax_code_active` làm chốt chặn.
+- Frontend: trang `/admin/companies` (tìm theo tên hoặc mã số thuế, lọc trạng thái, bảng trên máy tính, thẻ trên điện thoại) và `/admin/companies/:id` (thông tin, Admin, hợp đồng chưa kết thúc, lịch sử, hộp thoại lý do khóa, mở khóa); ô "Doanh nghiệp đang bị khóa" mở danh sách đã lọc; bỏ trang chờ `todo`, `RoleHomePage`; kiểu sinh lại bằng `gen:api`.
+- Tài liệu: `design/api.md`, `design/tools/domain_model.py`, `design/database/schema.sql` và ảnh ERD 0, 1, `design/review/2026-11-16-kiem-tra-so-do.md` (sinh lại), `analysis/use-cases.md`, `design/ui/sitemap-va-phan-quyen.md`, `docs/backlog-loi-nho.md` (3 dòng 9c), `docs/STATUS.md`.
+- Kiểm tra: backend 373/373 (thêm `CompanyLockTests` 9 test, T9-57 gắn vào `RegistrationTests`); `tsc`, lint, Vitest 143/143 (thêm `company-admin.test.tsx` 5 test), build đạt; Playwright toàn bộ: 120 đạt, 2 hỏng, 2 bỏ qua có chủ đích. Hai ca hỏng là `navigation.spec.ts` còn chờ câu của trang tạm UC-42; đã sửa và chạy lại `navigation.spec.ts`, `admin-companies.spec.ts`: 7 đạt, 1 bỏ qua có chủ đích. Mọi mã ca T9-50 đến T9-58, T9-72, T9-74 có test; đã xem ảnh hai trang mới và hộp thoại khóa ở 375 x 812 và 1280 x 800. Tự kiểm QA không lỗi Critical, Major; tự kiểm Security PASS (4 endpoint dưới `/api/admin/**` chỉ cho `PLATFORM_ADMIN`, người thực hiện lấy từ `CurrentUser`, lý do giới hạn 1000 ký tự, từ khóa tìm thoát ký tự đại diện, khóa dòng doanh nghiệp). Kiểm tra không độc lập.
+- Tiến độ Q-xx: 93/94 đã chốt (không đổi).
+
 ## 2026-11-26, Mai Văn Khai và Claude: đợt 9 lượt 9b, UC-21 kết thúc hợp đồng và quan hệ hợp tác (`/orchestrate`, chế độ một phiên)
 
 - Thiết kế `design/ui/dot-9-ket-thuc-hop-dong-khoa-dn.md` cho UC-21 (9b) và UC-42 (9c), Mai Văn Khai xác nhận gồm các đề xuất mục 9; ghi chú lượt 9b ở mục 10. UC-21, BR-21.1 đến BR-21.12, G-28, BR-16.9, BR-32.12, Q-32, Q-66 đến Q-69, Q-71, Q-94.
