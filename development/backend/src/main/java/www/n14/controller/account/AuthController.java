@@ -15,6 +15,11 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import www.n14.config.JwtProperties;
 import www.n14.dto.account.LoginRequest;
+import www.n14.dto.account.MessageResponse;
+import www.n14.dto.account.ProfileRequests.ChangePassword;
+import www.n14.exception.BusinessException;
+import www.n14.security.CurrentUser;
+import www.n14.service.account.ProfileService;
 import www.n14.dto.account.TokenResponse;
 import www.n14.service.account.AuthService;
 
@@ -30,6 +35,7 @@ public class AuthController {
 
     private final AuthService auth;
     private final JwtProperties jwt;
+    private final ProfileService profiles;
 
     @Operation(summary = "UC-03 Đăng nhập")
     @PostMapping("/login")
@@ -48,6 +54,19 @@ public class AuthController {
     public ResponseEntity<Void> logout(@CookieValue(name = COOKIE, required = false) String refreshToken) {
         auth.logout(refreshToken);
         return ResponseEntity.noContent().header(HttpHeaders.SET_COOKIE, cookie("", Duration.ZERO)).build();
+    }
+
+    /**
+     * UC-41 luồng 3a. Nằm dưới /api/account/auth để nhận cookie refresh token (giữ phiên đang dùng, thu hồi phiên khác);
+     * nhóm này mở cho khách nên tự đòi người dùng đã đăng nhập.
+     */
+    @Operation(summary = "UC-41 luồng 3a Đổi mật khẩu")
+    @PostMapping("/change-password")
+    public MessageResponse changePassword(@Valid @RequestBody ChangePassword request,
+            @CookieValue(name = COOKIE, required = false) String refreshToken) {
+        CurrentUser user = CurrentUser.find().orElseThrow(() -> new BusinessException(
+                org.springframework.http.HttpStatus.UNAUTHORIZED, "Vui lòng đăng nhập."));
+        return profiles.changePassword(user.accountId(), refreshToken, request);
     }
 
     private ResponseEntity<TokenResponse> withCookie(AuthService.Tokens tokens) {

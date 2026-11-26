@@ -37,6 +37,14 @@ public class NotificationOutbox {
     private String attachmentFileKey;
     private String attachmentName;
 
+    /** UC-41 (V22): thông báo trong hệ thống khi email có liên kết tới một trang của ứng dụng. */
+    private boolean inApp;
+    private String linkPath;
+    private Instant readAt;
+
+    @jakarta.persistence.Column(insertable = false, updatable = false)
+    private Instant createdAt;
+
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "user_account_id")
     private UserAccount userAccount;
@@ -54,6 +62,19 @@ public class NotificationOutbox {
         this.attachmentFileKey = fileKey;
         this.attachmentName = name;
         return this;
+    }
+
+    /** linkPath null là email không hiện trong hệ thống (vd email chứa token). */
+    public NotificationOutbox inApp(String linkPath) {
+        this.linkPath = linkPath;
+        this.inApp = linkPath != null;
+        return this;
+    }
+
+    public void markRead(Instant now) {
+        if (readAt == null) {
+            this.readAt = now;
+        }
     }
 
     public void markSent(Instant now) {

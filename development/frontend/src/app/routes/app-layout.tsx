@@ -1,6 +1,7 @@
 import { DotsThreeOutlineIcon, ForkKnifeIcon } from "@phosphor-icons/react";
 import { NavLink, Outlet, useLocation, useNavigate } from "react-router";
 import { Button } from "@/components/ui/button";
+import { NotificationBell } from "@/features/account/components/notification-bell";
 import { primaryRole, useSession } from "@/lib/auth/session";
 import { alsoActive, NAVIGATION, splitTabs, type NavItem } from "./navigation";
 
@@ -25,7 +26,8 @@ export function AppLayout() {
           </span>
           <span className="hidden sm:inline">Suất ăn doanh nghiệp</span>
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 sm:gap-3">
+          <NotificationBell />
           <p className="hidden text-[0.9375rem] sm:block">
             <span>{user?.fullName}</span>
             {user?.organizationName !== user?.fullName && (
