@@ -40,7 +40,8 @@ ENUMS = {
     "OrderType": (["REGULAR"], "scenario GĐ11 (giai đoạn 1 chỉ có đơn thường)"),
     "OrderLineType": (["PORTION", "DISH"], "BR-34.6, thiết kế đợt 7 mục 8 đề xuất 8"),
     "OrderCompletedBy": (["COMPANY", "SUPPLIER"], "UC-37, UC-38, thiết kế đợt 7 mục 8 đề xuất 10"),
-    "StatementStatus": (["UNPAID", "PARTIALLY_PAID", "PAID"], "scenario GĐ12"),
+    "StatementStatus": (["DRAFT", "UNPAID", "PARTIALLY_PAID", "PAID"], "scenario GĐ12, Q-94"),
+    "PaymentSource": (["MANUAL", "SIMULATED"], "BR-22.17, Q-93"),
     "PaymentStatus": (["PENDING", "RECORDED", "VOIDED"], "Q-82, Q-87"),
 }
 
@@ -190,10 +191,15 @@ CLASSES = {
     "Statement": ("payment", [
         ("periodStart", "Date", "BR-22.3"), ("periodEnd", "Date", "BR-22.3"), ("totalAmount", "Money", "BR-22.1"),
         ("dueDate", "Date", "BR-22.5"), ("status", "StatementStatus", "BR-22.7"), ("overdue", "Boolean", "Q-82"),
-        ("lateSupplement", "Boolean", "Q-70")], "glossary Bảng kê thanh toán"),
+        ("statementNo", "String", "BR-22.16"), ("paidAmount", "Money", "BR-22.7"), ("createdAt", "DateTime", "BR-22.15"),
+        ("sentAt", "DateTime", "BR-22.15, Q-94")], "glossary Bảng kê thanh toán"),
+    # Danh mục ngân hàng kèm mã BIN theo NAPAS, dùng tạo mã VietQR (Q-93).
+    "Bank": ("payment", [
+        ("bin", "String", "BR-22.12, Q-93"), ("shortName", "String", "BR-22.12"), ("name", "String", "BR-22.12")],
+        "Q-93"),
     # Phương thức thanh toán do NCC khai, không ghi trong hợp đồng (Q-87); lần thu chọn một phương thức.
     "PaymentMethod": ("payment", [
-        ("type", "PaymentMethodType", "BR-22.12"), ("bankName", "String", "BR-22.12"),
+        ("type", "PaymentMethodType", "BR-22.12"),
         ("accountNo", "String", "BR-22.12"), ("accountHolder", "String", "BR-22.12"),
         ("status", "RecordStatus", "BR-22.12")], "glossary Phương thức thanh toán"),
     # Phiếu thanh toán: doanh nghiệp tạo ở PENDING, NCC xác nhận thì RECORDED (Q-87); amount, paidDate là thực nhận.
@@ -201,7 +207,8 @@ CLASSES = {
         ("code", "String", "BR-22.14"), ("requestedAmount", "Money", "BR-22.14"),
         ("amount", "Money", "BR-22.7"), ("paidDate", "Date", "scenario GĐ12"),
         ("transactionRef", "String", "scenario GĐ12"), ("status", "PaymentStatus", "Q-82"),
-        ("voidReason", "Text", "BR-22.11")], "glossary Thanh toán"),
+        ("voidReason", "Text", "BR-22.11"), ("source", "PaymentSource", "BR-22.17"), ("createdAt", "DateTime", "NFR-09"),
+        ("recordedAt", "DateTime", "NFR-09"), ("voidedAt", "DateTime", "NFR-09")], "glossary Thanh toán"),
     "NotificationOutbox": ("payment", [
         ("eventType", "String", "NFR-13"), ("recipientEmail", "String", "NFR-13"), ("attempts", "Integer", "NFR-13"),
         ("sentAt", "DateTime", "NFR-13"), ("subject", "String", "0.6 bước 4: tiêu đề email đã dựng"),
@@ -291,6 +298,7 @@ RELATIONS = [
     ("Statement", "Payment", "composition", "1", "0..*", "BR-22.7"),
     ("Supplier", "PaymentMethod", "composition", "1", "0..*", "BR-22.12, Q-87"),
     ("PaymentMethod", "Payment", "association", "1", "0..*", "BR-22.13, Q-87"),
+    ("Bank", "PaymentMethod", "association", "0..1", "0..*", "BR-22.12, Q-93"),
     ("UserAccount", "NotificationOutbox", "association", "1", "0..*", "NFR-13"),
 ]
 
@@ -401,7 +409,7 @@ CLASS_DIAGRAMS = [
          "Dish", "DishCategory"],
         ["MealType", "ContractScope", "DeliveryAddress", "MealShift", "ServingMenu", "DefaultDish", "Portion",
          "PortionDishGroup", "DishStructureItem"],
-        ["PaymentMethod", "Statement", "Payment", "Order", "OrderLine", "MealRegistration", "WeeklyMenu", "ShiftDay",
+        ["Bank", "PaymentMethod", "Statement", "Payment", "Order", "OrderLine", "MealRegistration", "WeeklyMenu", "ShiftDay",
          "MenuCell"]]),
     ("class-1-tai-khoan-nha-cung-cap", [
         ["NotificationOutbox", "UserAccount", "Organization"],
@@ -418,7 +426,7 @@ CLASS_DIAGRAMS = [
         ["ContractTemplate", "Contract", "Kitchen"],
         ["MealType", "ContractScope", "DeliveryAddress", "Address", "Ward"]]),
     ("class-4-thuc-don-dat-mon-thanh-toan", [
-        ["MealType", "MealShift", "Contract", "Statement", "Payment", "PaymentMethod"],
+        ["MealType", "MealShift", "Contract", "Statement", "Payment", "PaymentMethod", "Bank"],
         ["ServingMenu", "WeeklyMenu", "Order", "OrderLine"],
         ["DefaultDish", "ShiftDay", "MealRegistration", "Employee"],
         ["Dish", "DishStructureItem", "MenuCell", "Portion"]]),

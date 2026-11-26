@@ -35,5 +35,19 @@ export function setBillingCycle(contractId: number, cycle: "DAY" | "WEEK" | "MON
   query(`update contract set billing_cycle = '${cycle}' where id = ${Number(contractId)}`);
 }
 
+const isoDate = (d: string) => { if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) throw new Error(`Ngày không hợp lệ: ${d}`); return d; };
+
+/**
+ * Đợt 8: đơn đã chốt thành đơn hoàn thành ở ngày phục vụ date (số nhận bằng số suất, giá trị theo đơn giá), hợp đồng bắt
+ * đầu từ contractStart, để có kỳ thanh toán đã kết thúc mà không phải chờ giao nhận.
+ */
+export function completeOrderOn(orderId: number, date: string, contractStart: string) {
+  const id = Number(orderId);
+  query(`update order_line set delivered_qty = ordered_qty, accepted_qty = ordered_qty where meal_order_id = ${id} and line_type = 'PORTION'`);
+  query(`update meal_order set status = 'COMPLETED', completed_at = now(), service_date = '${isoDate(date)}', total_amount = `
+    + `(select coalesce(sum(unit_price * accepted_qty), 0) from order_line where meal_order_id = ${id} and line_type = 'PORTION') where id = ${id}`);
+  query(`update contract set start_date = '${isoDate(contractStart)}' where id = (select contract_id from meal_order where id = ${id})`);
+}
+
 /** Email đặt mật khẩu (UC-04) dùng cùng khuôn link `token=` nên đọc bằng cùng hàm. */
 export const latestSetPasswordToken = latestActivationToken;

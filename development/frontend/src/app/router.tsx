@@ -41,6 +41,7 @@ import SetPasswordPage from "./routes/public/set-password-page";
 import SupplierVerificationDetailPage from "./routes/admin/supplier-verification-detail-page";
 import EmployeeMenuPage from "./routes/employee/menu-page";
 import { OrderPage, OrdersPage } from "./routes/orders-page";
+import { PaymentMethodsPage, StatementPage, StatementsPage } from "./routes/statements-page";
 
 /** Trang chưa làm: tiêu đề và UC sẽ làm (design/ui/khung-dieu-huong.md mục 3, sitemap mục 2). */
 const todo = (path: string, title: string, uc: string) => ({
@@ -102,7 +103,9 @@ export const router = createBrowserRouter([
           { path: "/supplier/packages", element: <PackagesPage /> },
           { path: "/supplier/packages/new", element: <PackageEditPage /> },
           { path: "/supplier/packages/:id", element: <PackageEditPage /> },
-          todo("/supplier/statements/*", "Thanh toán", "UC-22"),
+          { path: "/supplier/statements", element: <StatementsPage side="supplier" /> },
+          { path: "/supplier/statements/:id", element: <StatementPage key="supplier" side="supplier" /> },
+          { path: "/supplier/payment-methods", element: <PaymentMethodsPage /> },
           { path: "/supplier/profile", element: <SupplierProfilePage /> },
           { path: "/supplier/profile/legal", element: <SupplierProfileLegalPage /> },
         ],
@@ -121,7 +124,8 @@ export const router = createBrowserRouter([
           { path: "/company/price-lists/:id", element: <CompanyPriceListPage /> },
           { path: "/company/orders", element: <OrdersPage side="company" /> },
           { path: "/company/orders/:id", element: <OrderPage key="company" side="company" /> },
-          todo("/company/statements/*", "Thanh toán", "UC-22"),
+          { path: "/company/statements", element: <StatementsPage side="company" /> },
+          { path: "/company/statements/:id", element: <StatementPage key="company" side="company" /> },
           { path: "/company/employees", element: <EmployeesPage /> },
         ],
       },
