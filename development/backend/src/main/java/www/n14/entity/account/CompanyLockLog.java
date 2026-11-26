@@ -16,8 +16,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 
 /**
- * Lịch sử khóa, mở khóa doanh nghiệp (BR-42.8). Trang tổng quan quản trị chỉ đọc;
- * UC-42 ánh xạ thêm người thao tác (user_account_id) và hàm tạo khi ghi.
+ * Lịch sử khóa, mở khóa doanh nghiệp (BR-42.8, G-26): trạng thái mới, thời điểm, lý do, quản trị thực hiện.
  */
 @Entity
 @Table(name = "company_lock_log")
@@ -38,4 +37,17 @@ public class CompanyLockLog {
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "company_id")
     private Company company;
+
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "user_account_id")
+    private UserAccount performedBy;
+
+    public CompanyLockLog(Company company, CompanyStatus newStatus, String reason, UserAccount performedBy,
+            Instant occurredAt) {
+        this.company = company;
+        this.newStatus = newStatus;
+        this.reason = reason;
+        this.performedBy = performedBy;
+        this.occurredAt = occurredAt;
+    }
 }

@@ -166,3 +166,13 @@ Cơ sở dữ liệu (lượt 9b, V24):
 - Thông báo của UC-21 dùng mẫu email chung `menu-notice` (lớp `ContractNotices`), liên kết tới trang hợp đồng hoặc trang đối tác nên cũng vào chuông. Nhân viên có lượt bị hủy nhận một email liệt kê các lượt (`BookingCancellation`).
 - Đề xuất 9: `ContractService.confirm` không cần sửa vì `FileStorage.save` đã tự xóa file khi giao dịch rollback, và hợp đồng `SENT` chặn kết thúc quan hệ nên không cần kiểm lại quan hệ hợp tác.
 - Kiểm tra: backend 364/364 (thêm `TerminationTests` 17 test, T9-41 trong `StatementTests`, T9-45 trong `InvitationTests`); `tsc`, lint, Vitest 138/138 (thêm `termination-rules.test.ts`), build đạt; Playwright toàn bộ 120 đạt, 2 bỏ qua có chủ đích (thêm `termination.spec.ts` 3 kịch bản, chạy ở hai cỡ màn hình); đã xem ảnh hộp thoại chấm dứt và trang hợp đồng `TERMINATING` ở 375 x 812 và 1280 x 800.
+
+## 11. Ghi chú khi làm lượt 9c (26/11/2026)
+
+- Khác mục 8: bảng `company` chưa lưu thời điểm kích hoạt nên thêm V25 `company.activated_at` (ghi khi kích hoạt đăng ký, UC-01 bước 7). Doanh nghiệp có từ trước lấy gần đúng thời điểm tạo bản đăng ký của Admin; dòng không suy ra được thì danh sách hiện "Chưa có".
+- `GET /api/admin/companies/{id}` trả thêm `address`, `workforceSize` cho khối "Thông tin doanh nghiệp". DTO nằm trong `AdminCompanyDtos` với tên record riêng (`AdminCompanyRow`, `AdminCompanyDetail`, `CompanyAdminRow`, `OpenContractRow`, `LockLogRow`) để springdoc không gộp schema trùng tên (backlog đợt 5).
+- Danh sách Admin gồm mọi Admin kể cả đã vô hiệu hóa; email khóa, mở khóa chỉ gửi Admin đang hoạt động (đề xuất 8). Mẫu email `company-lock-changed` không có liên kết nên không vào chuông.
+- Kiểm hợp đồng chưa kết thúc tính cả bản nháp chưa gửi (`ContractRules.UNFINISHED`), đúng BR-42.2. Lập hợp đồng (UC-18) không khóa dòng doanh nghiệp nên hợp đồng tạo đúng lúc khóa có thể lọt; ghi `shortcut` trong `CompanyLockService` và backlog.
+- Câu lệnh cập nhật hàng loạt (`cancelAll` của lời mời) xóa bộ nhớ đệm của phiên JPA, nên service đọc lại doanh nghiệp trước khi đổi trạng thái. JPQL của Hibernate tự thêm `escape ''` cho `like`, nên câu tìm ghi rõ `escape '\\'` để ký tự `_`, `%` trong từ khóa được so như chữ.
+- Frontend: `features/account` không được import `features/contract` (quy tắc lint), nên trang truyền nhãn trạng thái hợp đồng vào `CompanyDetailView`. Bỏ hàm `todo` và trang chờ `RoleHomePage` vì không còn route nào chưa làm. Ô "Doanh nghiệp đang bị khóa" trên trang tổng quan mở danh sách đã lọc `?status=DISABLED`.
+- Kiểm tra: xem `docs/progress.md` mục lượt 9c.

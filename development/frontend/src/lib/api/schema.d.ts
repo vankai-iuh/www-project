@@ -1663,6 +1663,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/admin/companies/{id}/unlock": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** UC-42 Mở khóa doanh nghiệp */
+        post: operations["unlock"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/companies/{id}/lock": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** UC-42 Khóa doanh nghiệp */
+        post: operations["lock"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/account/notifications/{id}/read": {
         parameters: {
             query?: never;
@@ -2718,6 +2752,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/admin/companies": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** UC-42 Danh sách doanh nghiệp, tìm theo tên hoặc mã số thuế */
+        get: operations["list_18"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/companies/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** UC-42 Thông tin, Admin, hợp đồng chưa kết thúc và lịch sử khóa của doanh nghiệp */
+        get: operations["detail_6"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/account/notifications": {
         parameters: {
             query?: never;
@@ -2726,7 +2794,7 @@ export interface paths {
             cookie?: never;
         };
         /** UC-41 luồng 1b Danh sách thông báo và số chưa đọc */
-        get: operations["list_18"];
+        get: operations["list_19"];
         put?: never;
         post?: never;
         delete?: never;
@@ -3893,6 +3961,58 @@ export interface components {
             defaultCloseTime?: string;
             /** Format: time-local */
             defaultDeliveryTime?: string;
+        };
+        CompanyLockRequest: {
+            reason?: string;
+        };
+        AdminCompanyDetail: {
+            company?: components["schemas"]["AdminCompanyRow"];
+            address?: string;
+            /** Format: int32 */
+            workforceSize?: number;
+            admins?: components["schemas"]["CompanyAdminRow"][];
+            openContracts?: components["schemas"]["OpenContractRow"][];
+            lockLog?: components["schemas"]["LockLogRow"][];
+        };
+        AdminCompanyRow: {
+            /** Format: int64 */
+            id?: number;
+            legalName?: string;
+            taxCode?: string;
+            /** Format: date-time */
+            activatedAt?: string;
+            /** @enum {string} */
+            status?: "ACTIVE" | "DISABLED";
+        };
+        CompanyAdminRow: {
+            /** Format: int64 */
+            id?: number;
+            fullName?: string;
+            email?: string;
+            /** @enum {string} */
+            status?: "PENDING_ACTIVATION" | "ACTIVE" | "DISABLED";
+        };
+        CompanyLockResult: {
+            detail?: components["schemas"]["AdminCompanyDetail"];
+            message?: string;
+        };
+        LockLogRow: {
+            /** Format: int64 */
+            id?: number;
+            /** @enum {string} */
+            newStatus?: "ACTIVE" | "DISABLED";
+            /** Format: date-time */
+            occurredAt?: string;
+            performedBy?: string;
+            reason?: string;
+        };
+        OpenContractRow: {
+            /** Format: int64 */
+            id?: number;
+            contractNo?: string;
+            supplierName?: string;
+            /** @enum {string} */
+            status?: "DRAFT" | "SENT" | "REJECTED" | "CONFIRMED" | "ACTIVE" | "TERMINATING" | "EXPIRED" | "TERMINATED" | "CANCELLED";
         };
         UnreadCount: {
             /** Format: int64 */
@@ -7391,6 +7511,58 @@ export interface operations {
             };
         };
     };
+    unlock: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CompanyLockRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["CompanyLockResult"];
+                };
+            };
+        };
+    };
+    lock: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CompanyLockRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["CompanyLockResult"];
+                };
+            };
+        };
+    };
     read: {
         parameters: {
             query?: never;
@@ -8767,6 +8939,51 @@ export interface operations {
         };
     };
     list_18: {
+        parameters: {
+            query?: {
+                q?: string;
+                status?: "ACTIVE" | "DISABLED";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["AdminCompanyRow"][];
+                };
+            };
+        };
+    };
+    detail_6: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["AdminCompanyDetail"];
+                };
+            };
+        };
+    };
+    list_19: {
         parameters: {
             query?: never;
             header?: never;

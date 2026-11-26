@@ -46,7 +46,7 @@ Chi tiết các mục chưa đạt:
 | Mục | Kết quả | Chi tiết |
 |---|---|---|
 | CK-01 | Chưa đạt | 47 class; chưa có trong glossary: Bank, ContractTerminationRequest, SupplierMenuPhoto |
-| CK-02 | Đạt | 231 thuộc tính và 74 quan hệ có nguồn |
+| CK-02 | Đạt | 232 thuộc tính và 74 quan hệ có nguồn |
 | CK-03 | Chưa đạt | multiplicity sai cú pháp: ['Supplier-SupplierMenuPhoto'] |
 | CK-04 | Đạt | thoi đặc ở đầu tổng thể, multiplicity đầu tổng thể là 1 ở 26 composition |
 | CK-05 | Chưa đạt | literal không thấy trong scenario/uc-specs: ['TerminationKind.AGREEMENT', 'TerminationKind.UNILATERAL', 'TerminationKind.CANCEL', 'TerminationStatus.OPEN', 'TerminationStatus.WITHDRAWN', 'PaymentSource.MANUAL', 'PaymentSource.SIMULATED'] |

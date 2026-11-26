@@ -2,7 +2,6 @@ import { createBrowserRouter } from "react-router";
 import { AppLayout } from "./routes/app-layout";
 import MorePage from "./routes/more-page";
 import { RequireRole } from "./routes/require-role";
-import { RoleHomePage } from "./routes/role-home-page";
 import { RootRedirect } from "./routes/root-redirect";
 import ActivatePage from "./routes/public/activate-page";
 import LoginPage from "./routes/public/login-page";
@@ -13,6 +12,7 @@ import MealTypesPage from "./routes/public/meal-types-page";
 import MealTypeCreatePage from "./routes/admin/meal-type-create-page";
 import AdminDashboardPage from "./routes/admin/dashboard-page";
 import SupplierVerificationsPage from "./routes/admin/supplier-verifications-page";
+import { CompaniesPage, CompanyDetailPage } from "./routes/admin/companies-page";
 import TemplatePricesPage from "./routes/supplier/template-prices-page";
 import { SupplierCustomersPage, SupplierCustomerDetailPage } from "./routes/supplier/customers-page";
 import SupplierPriceListPage from "./routes/supplier/price-list-page";
@@ -45,12 +45,6 @@ import { PaymentMethodsPage, StatementPage, StatementsPage } from "./routes/stat
 import AccountPage from "./routes/account-page";
 import { ForgotPasswordPage, ResetPasswordPage } from "./routes/public/password-reset-pages";
 
-/** Trang chưa làm: tiêu đề và UC sẽ làm (design/ui/khung-dieu-huong.md mục 3, sitemap mục 2). */
-const todo = (path: string, title: string, uc: string) => ({
-  path,
-  element: <RoleHomePage title={title} note={`Màn hình này sẽ có ở ${uc}.`} />,
-});
-
 // Route theo vùng của sitemap (design/ui/sitemap-va-phan-quyen.md); nhóm cần đăng nhập bọc bởi RequireRole.
 export const router = createBrowserRouter([
   { path: "/", element: <RootRedirect /> },
@@ -78,7 +72,8 @@ export const router = createBrowserRouter([
           { path: "/admin", element: <AdminDashboardPage /> },
           { path: "/admin/supplier-verifications", element: <SupplierVerificationsPage /> },
           { path: "/admin/supplier-verifications/:supplierId", element: <SupplierVerificationDetailPage /> },
-          todo("/admin/companies/*", "Doanh nghiệp", "UC-42"),
+          { path: "/admin/companies", element: <CompaniesPage /> },
+          { path: "/admin/companies/:id", element: <CompanyDetailPage /> },
           { path: "/admin/meal-types/new", element: <MealTypeCreatePage /> },
         ],
       },
