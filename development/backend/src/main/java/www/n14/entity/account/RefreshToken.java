@@ -31,6 +31,11 @@ public class RefreshToken {
     private Instant lastUsedAt;
     private Instant revokedAt;
 
+    /** Token cấp khi xoay vòng token này; null nếu token bị thu hồi vì lý do khác (đăng xuất, đổi mật khẩu, khóa). */
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "replaced_by_id")
+    private RefreshToken replacedBy;
+
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "user_account_id")
     private UserAccount userAccount;
