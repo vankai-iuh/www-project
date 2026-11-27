@@ -26,8 +26,12 @@
     --color-foreground: var(--foreground);
     --color-background: var(--background);
     /* Màu chủ đạo và nền tối (mục 2.1, 2.2) */
-    --color-brand-yellow: var(--brand-yellow);
-    --color-brand-blue: var(--brand-blue);
+    --color-brand-primary: var(--brand-primary);
+    --color-brand-primary-foreground: var(--brand-primary-foreground);
+    --color-brand-secondary: var(--brand-secondary);
+    --color-brand-secondary-foreground: var(--brand-secondary-foreground);
+    --color-attention: var(--attention);
+    --color-attention-foreground: var(--attention-foreground);
     --color-surface-dark: var(--surface-dark);
     --color-on-dark-muted: var(--on-dark-muted);
     --color-separator-dark: var(--separator-dark);
@@ -65,16 +69,23 @@
     --secondary-foreground: #111111;
     --muted: #f0f0f0;
     --muted-foreground: #707070;
-    --accent: #ffe86d;
-    --accent-foreground: #111111;
+    --accent: var(--brand-primary);
+    --accent-foreground: var(--brand-primary-foreground);
     --destructive: #d70015;
     --border: #e5e5ea;
     --input: #8e8e93;
     --ring: #73cafb;
     --radius: 0.75rem;
 
-    --brand-yellow: #ffe86d;
-    --brand-blue: #73cafb;
+    /* Màu thương hiệu (he-thong-giao-dien.md mục 2.1): đổi màu chỉ sửa bốn dòng này, mỗi màu nền đi kèm màu chữ đủ tương phản 4,5:1.
+       Vòng focus --ring đứng riêng, không đổi theo. Lịch sử giá trị cũ để quay lại: he-thong-giao-dien.md mục 2.5. */
+    --brand-primary: #008272;
+    --brand-primary-foreground: #ffffff;
+    --brand-secondary: #d5e5f3;
+    --brand-secondary-foreground: #111111;
+    /* Khối báo việc đang chờ xử lý (mục 2.5): màu theo nghĩa, không đổi theo màu thương hiệu. */
+    --attention: #ffd166;
+    --attention-foreground: #111111;
     --surface-dark: #111111;
     --on-dark-muted: #a1a1a6;
     --separator-dark: #2c2c2e;
