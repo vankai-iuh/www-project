@@ -32,7 +32,7 @@ export default function AdminDashboardPage() {
       </div>
 
       {data && data.pendingVerifications > 0 && oldest && (
-        <section className="flex flex-col gap-4 rounded-3xl bg-brand-yellow p-6 md:flex-row md:items-center md:justify-between">
+        <section className="flex flex-col gap-4 rounded-3xl bg-attention p-6 text-attention-foreground md:flex-row md:items-center md:justify-between">
           <div>
             <h2 className="text-[1.375rem] leading-7 font-semibold">Có {data.pendingVerifications} hồ sơ chờ xác minh</h2>
             <p className="text-[0.9375rem]">Hồ sơ cũ nhất gửi ngày {formatDate(oldest.submittedAt)}.</p>
