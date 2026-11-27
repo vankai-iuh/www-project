@@ -74,6 +74,7 @@ public class RegistrationService {
     static final String EMAIL_TAKEN = "Email đã được sử dụng.";
     static final String TAX_CODE_PENDING = "Mã số thuế đang chờ kích hoạt. Link kích hoạt đã gửi tới %s.";
     static final String LINK_INVALID = "Link kích hoạt không còn hiệu lực.";
+    static final String RESEND_TOO_SOON = "Vui lòng đợi %d giây rồi gửi lại.";
     static final String WARD_NOT_FOUND = "Vui lòng chọn Phường/Xã.";
     static final String FILE_INVALID = "Chỉ chấp nhận file PDF, JPG, PNG, tối đa 5 MB.";   // UC-02 ngoại lệ 4.3
     static final String EXPIRY_BEFORE_ISSUE = "Ngày hết hạn phải sau ngày cấp.";        // UC-02 ngoại lệ 4.4
@@ -92,6 +93,7 @@ public class RegistrationService {
     static final long MAX_FILE_BYTES = 5L * 1024 * 1024;           // BR-02.7
     static final Duration LINK_VALIDITY = Duration.ofHours(24);   // BR-01.7
     static final Duration PENDING_LIFETIME = Duration.ofDays(7);  // BR-01.8, BR-02.1
+    static final Duration RESEND_COOLDOWN = Duration.ofSeconds(60); // chặn dội email qua API công khai
 
     private final UserAccountRepository accounts;
     private final CompanyRepository companies;
@@ -198,10 +200,17 @@ public class RegistrationService {
     /** Luồng 6a và nút "Gửi lại link" của UC-01 ngoại lệ 4.4, 7.1, UC-02 ngoại lệ 4.6. Chỉ gửi tới email đã khai. */
     @Transactional
     public void resend(long registrationId) {
-        PendingRegistration registration = registrations.findById(registrationId)
+        PendingRegistration registration = registrations.findForUpdate(registrationId)
                 .filter(p -> p.getStatus() == RegistrationStatus.PENDING)
                 .orElseThrow(() -> new BusinessException(HttpStatus.GONE, LINK_INVALID));
         Instant now = Instant.now(clock);
+        var lastSent = tokens.latestExpiry(registration.getUserAccount().getId(), TokenPurpose.ACTIVATION)
+                .map(expiry -> expiry.minus(LINK_VALIDITY));
+        long wait = lastSent.map(sent -> Duration.between(now, sent.plus(RESEND_COOLDOWN)).toSeconds()).orElse(0L);
+        if (wait > 0) {
+            throw new BusinessException(HttpStatus.TOO_MANY_REQUESTS, RESEND_TOO_SOON.formatted(wait),
+                    Map.of("retryAfterSeconds", wait));
+        }
         tokens.expireAll(registration.getUserAccount().getId(), TokenPurpose.ACTIVATION, now);
         sendActivationLink(registration.getUserAccount(), registration.getOrganizationType(),
                 registration.getFormData().legalName(), now);

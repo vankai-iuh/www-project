@@ -153,8 +153,8 @@ public class MenuScheduleService {
         }
         int sent = 0;
         for (Contract c : contracts.findOverlapping(ContractRules.CONFIRMED_UNFINISHED, monday, monday.plusDays(6))) {
-            if (shifts.findByContractIdOrderById(c.getId()).isEmpty()) {
-                continue;
+            if (c.lastServiceDate().isBefore(monday) || shifts.findByContractIdOrderById(c.getId()).isEmpty()) {
+                continue;   // TERMINATING: ngày chấm dứt trước tuần cần nhắc
             }
             var w = weeklyMenus.findByContractIdAndWeekStartDate(c.getId(), monday);
             if (w.isPresent() && w.get().getStatus() == WeeklyMenuStatus.PUBLISHED) {

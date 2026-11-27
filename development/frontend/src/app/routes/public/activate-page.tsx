@@ -1,9 +1,8 @@
 import { useEffect, useRef } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router";
-import { toast } from "sonner";
-import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { useActivate, useResendActivation } from "@/features/account/api/registration";
+import { useActivate } from "@/features/account/api/registration";
+import { ResendActivationButton } from "@/features/account/components/resend-activation-button";
 import { ApiError } from "@/lib/api/client";
 import { PublicShell, PublicTitle } from "./public-shell";
 
@@ -12,7 +11,6 @@ export default function ActivatePage() {
   const [params] = useSearchParams();
   const navigate = useNavigate();
   const activate = useActivate();
-  const resend = useResendActivation();
   const started = useRef(false);
   const token = params.get("token") ?? "";
 
@@ -44,18 +42,7 @@ export default function ActivatePage() {
             </p>
           )}
           {typeof registrationId === "number" && (
-            <Button
-              className="w-full"
-              disabled={resend.isPending}
-              onClick={() =>
-                resend.mutate(registrationId, {
-                  onSuccess: () => toast.success("Đã gửi lại email kích hoạt."),
-                  onError: (e) => toast.error(e.message),
-                })
-              }
-            >
-              Gửi lại email kích hoạt
-            </Button>
+            <ResendActivationButton registrationId={registrationId} variant="default" className="w-full" />
           )}
           {activate.error && (
             <Link to="/register" className="inline-block text-[0.9375rem] text-status-info underline-offset-4 hover:underline">

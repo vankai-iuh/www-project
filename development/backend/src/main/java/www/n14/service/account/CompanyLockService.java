@@ -87,8 +87,7 @@ public class CompanyLockService {
         if (c.getStatus() != CompanyStatus.ACTIVE) {
             throw new BusinessException(HttpStatus.CONFLICT, STATE_CHANGED);
         }
-        // shortcut: lập hợp đồng (UC-18) không khóa dòng doanh nghiệp, nên hợp đồng tạo đúng lúc này có thể lọt;
-        // thêm kiểm trạng thái doanh nghiệp khi nhà cung cấp lập hợp đồng nếu cần chặn tuyệt đối.
+        // ContractService.create cũng khóa dòng doanh nghiệp, nên không có hợp đồng mới lọt qua bước kiểm này.
         List<String> open = contracts.findForCompanyIn(companyId, ContractRules.UNFINISHED).stream()
                 .map(Contract::getContractNo).toList();
         if (!open.isEmpty()) {

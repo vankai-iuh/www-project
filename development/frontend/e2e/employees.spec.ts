@@ -58,7 +58,7 @@ test("đặt mật khẩu bằng token trong email rồi đăng nhập; link dù
   await page.getByLabel("Nhập lại mật khẩu").fill(PASSWORD);
   await page.getByRole("button", { name: "Đặt mật khẩu" }).click();
   await expect(page.getByText("Đã đặt mật khẩu. Bạn có thể đăng nhập.")).toBeVisible();
-  await page.getByRole("link", { name: "Đăng nhập" }).click();
+  await page.getByRole("main").getByRole("link", { name: "Đăng nhập" }).click();
   await loginAs(page, employeeEmail, PASSWORD, /\/employee\/menu$/);
   await logout(page);
 

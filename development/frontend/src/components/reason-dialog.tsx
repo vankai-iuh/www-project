@@ -47,7 +47,7 @@ export function ReasonDialog({ title, label, requiredMessage, submitLabel, maxLe
           {problem && <ErrorBox message={problem} />}
           <Field data-invalid={!!error}>
             <FieldLabel htmlFor="reason-dialog">{label}</FieldLabel>
-            <Textarea id="reason-dialog" aria-invalid={!!error} value={reason} onChange={(e) => setReason(e.target.value)} />
+            <Textarea id="reason-dialog" aria-invalid={!!error} value={reason} onChange={(e) => { setReason(e.target.value); setError(undefined); }} />
             {error && <FieldError errors={[{ message: error }]} />}
           </Field>
           <DialogFooter>

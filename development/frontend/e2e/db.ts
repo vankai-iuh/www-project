@@ -19,6 +19,12 @@ export function latestActivationToken(email: string) {
   return token;
 }
 
+/** Lùi các link kích hoạt của email này 1 phút để qua thời gian chờ gửi lại (60 giây) mà không phải đợi thật. */
+export function ageActivationLinks(email: string) {
+  const safe = email.replace(/'/g, "''");
+  query(`update account_token set expires_at = expires_at - interval '1 minute' where purpose = 'ACTIVATION' and user_account_id = (select id from user_account where email = '${safe}')`);
+}
+
 /** Tên file đính kèm của email mới nhất có đính kèm gửi tới địa chỉ này (UC-18: PDF hợp đồng); rỗng khi chưa có. */
 export function latestAttachmentName(email: string) {
   const safe = email.replace(/'/g, "''");
@@ -47,6 +53,12 @@ export function completeOrderOn(orderId: number, date: string, contractStart: st
   query(`update meal_order set status = 'COMPLETED', completed_at = now(), service_date = '${isoDate(date)}', total_amount = `
     + `(select coalesce(sum(unit_price * accepted_qty), 0) from order_line where meal_order_id = ${id} and line_type = 'PORTION') where id = ${id}`);
   query(`update contract set start_date = '${isoDate(contractStart)}' where id = (select contract_id from meal_order where id = ${id})`);
+}
+
+/** Kịch bản demo: mở đặt món ngay cho các ngày phục vụ từ ngày fromDate của hợp đồng (tác vụ mở ca quét mỗi phút). */
+export function openShiftsFrom(contractId: number, fromDate: string) {
+  query(`update shift_day set open_at = now() - interval '1 minute' where opened = false and service_date >= '${isoDate(fromDate)}' `
+    + `and meal_shift_id in (select id from meal_shift where contract_id = ${Number(contractId)})`);
 }
 
 /** Đợt 9 UC-41: thêm một thông báo trong hệ thống cho tài khoản có email này. */
