@@ -3,6 +3,27 @@
 > Mỗi lần thay đổi tài liệu hoặc code thì thêm **một mục ở đầu file**. File này là "ảnh chụp" tiến độ theo thời gian; trạng thái hiện tại xem `docs/STATUS.md`.
 > Mẫu: `## YYYY-MM-DD HH:MM — <người> — <tóm tắt>` · Nội dung · Mã liên quan · File · Tiến độ.
 
+## 2026-11-27, Mai Văn Khai và Claude: sửa lỗi gửi song song vượt giới hạn 5 lần sai mật khẩu (UC-03)
+
+- Lỗi (review `AuthService.login`): trạng thái khóa được đọc không khóa dòng, nên N yêu cầu sai mật khẩu gửi cùng lúc đều được so BCrypt, vượt giới hạn 5 lần trong 15 phút (BR-03.5). Test mới tái hiện trên mã cũ: 10 lần gửi cùng lúc đều nhận 401, không lần nào bị chặn.
+- Sửa: `UserAccountRepository.findByEmailForLogin` có `@Lock(PESSIMISTIC_WRITE)` (`SELECT ... FOR UPDATE`), các lần đăng nhập cùng tài khoản xếp hàng. `AuthService.login` sửa bộ đếm và `lockedUntil` trực tiếp trên entity; xóa `incrementFailedLogins`, `failedLoginCount` và lần `findById` đọc lại (giữ `resetFailedLogins` cho `ProfileService`).
+- Mai Văn Khai comment lại lời gọi `passwordEncoder.matches(password, dummyHash)` cho mã đơn giản trong phạm vi đồ án; phần chống đo thời gian của BR-03.6 tạm không bảo đảm, ghi ở mục Điểm cần xem lại của hướng dẫn UC-03.
+- Test: `AuthTests.concurrentWrongPasswordsStillLockAfterFive` (10 luồng, đúng 5 lần 401 và 5 lần 429). `AuthTests` 13/13, toàn bộ backend 379/379 đạt. Frontend không đổi, không chạy Playwright.
+- Tài liệu: `docs/dev-guides/uc-03-dang-nhap.md` mục 2.4, 2.5, 3, 4.1, 5.1, 5.2, 6, 7 (bước 2, 3), 8.2 (bài tập 3) và mốc mã.
+- File: `development/backend/src/main/java/www/n14/repository/account/UserAccountRepository.java`, `service/account/AuthService.java`, `src/test/java/www/n14/account/AuthTests.java`, `docs/dev-guides/uc-03-dang-nhap.md`. Nhánh `khai/UC-03-khoa-dong-dang-nhap`, chưa commit.
+- Tiến độ Q-xx: 93/94 đã chốt (không đổi).
+
+## 2026-11-27, Mai Văn Khai và Claude: viết lại hướng dẫn UC-03 theo prompt mới (bản mẫu)
+
+- Viết lại `docs/dev-guides/uc-03-dang-nhap.md` theo `prompt-dev-guider.md` (408 dòng, mốc mã `51fe4bd`): tổng quan, sáu khái niệm mới (BCrypt, dò tài khoản bằng đo thời gian, transaction và `noRollbackFor`, `UPDATE` nguyên tử, khóa dòng, React Context), bản đồ mã, luồng đăng nhập có sơ đồ Mermaid, năm đoạn code then chốt, bảng 23 tình huống gắn với tên test, tám bước tự dựng lại, thực hành, mục "Điểm cần xem lại" (bốn điểm, trong đó: hết phiên 30 phút đo từ lần làm mới chứ không từ thao tác gần nhất; 0.4 ghi `last_used_at` được cập nhật là chưa khớp mã; `design/ui/UC-03-dang-nhap.md` còn mô tả cũ của `/` và `/forgot-password`). UC-03, BR-03.1 đến BR-03.10.
+- Kiểm tra: `AuthTests` 12/12, Vitest `token.test.ts` và `login-form.test.tsx` 7/7 đạt; chưa chạy Playwright `login.spec.ts`. Không sửa mã.
+- Tiến độ Q-xx: 93/94 đã chốt (không đổi).
+
+## 2026-11-27, Mai Văn Khai và Claude: viết lại prompt hướng dẫn học code theo UC
+
+- Viết lại `docs/dev-guides/prompt-dev-guider.md` (bản gốc của Mai Văn Khai, chưa commit): mỗi hướng dẫn UC vừa giải thích mã đã dựng vừa giữ phần tự dựng lại; đặt mức người đọc (đã biết Java, SQL cơ bản); kiến thức nền dồn về giai đoạn 0, UC chỉ giải thích khái niệm mới; luồng xử lý làm xương sống, ba đến năm đoạn code then chốt; bảng tình huống gắn với BR-xx và tên test; dẫn mã bằng đường dẫn và tên method; theo WR-01 đến WR-50; Mermaid chỉ minh họa học tập (ADR-002). Chưa viết lại hướng dẫn UC nào.
+- Tiến độ Q-xx: 93/94 đã chốt (không đổi).
+
 ## 2026-11-27, Mai Văn Khai và Claude: chạy Playwright sau khi đổi màu
 
 - Lượt 1 lỗi do môi trường: `application-local.yaml` trỏ `mealplatform_demo`, Playwright tự bật backend nên dữ liệu E2E ghi vào cơ sở dữ liệu demo trong khi test đọc `mealplatform` (lỗi "Không thấy email kích hoạt"). Để lại trong `mealplatform_demo` 97 tài khoản `e2e+…@example.test` trạng thái `PENDING_ACTIVATION` cùng bản đăng ký và email trong hàng đợi; năm tài khoản demo cố định không đổi. Đã xóa theo yêu cầu của Mai Văn Khai trong một transaction: 97 dòng mỗi bảng `account_token`, `notification_outbox`, `pending_registration`, `user_account` (chưa kích hoạt nên chưa có doanh nghiệp, nhà cung cấp); `mealplatform_demo` còn đúng năm tài khoản demo.
