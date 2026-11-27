@@ -26,6 +26,10 @@ public interface AccountTokenRepository extends JpaRepository<AccountToken, Long
             + "and t.expiresAt > :after")
     long countExpiringAfter(Long accountId, TokenPurpose purpose, Instant after);
 
+    /** Hạn của link mới nhất; trừ thời hạn link ra lúc gửi (UC-01 luồng 6a, chống gửi lại dồn dập). */
+    @Query("select max(t.expiresAt) from AccountToken t where t.userAccount.id = :accountId and t.purpose = :purpose")
+    Optional<Instant> latestExpiry(Long accountId, TokenPurpose purpose);
+
     @Modifying
     @Query("delete from AccountToken t where t.userAccount.id = :accountId")
     void deleteByAccount(Long accountId);

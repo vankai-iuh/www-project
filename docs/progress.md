@@ -3,6 +3,54 @@
 > Mỗi lần thay đổi tài liệu hoặc code thì thêm **một mục ở đầu file**. File này là "ảnh chụp" tiến độ theo thời gian; trạng thái hiện tại xem `docs/STATUS.md`.
 > Mẫu: `## YYYY-MM-DD HH:MM — <người> — <tóm tắt>` · Nội dung · Mã liên quan · File · Tiến độ.
 
+## 2026-11-27, Mai Văn Khai và Claude: handoff đợt dọn cuối
+
+- Cập nhật `docs/STATUS.md` (đợt dọn cuối sang Đã xong, bước tiếp theo: commit `khai/dot-don-cuoi`, bật Mailpit, thử luồng demo); tạo `docs/handoff/2026-11-27-mai-van-khai-dot-don-cuoi.md`.
+- Tiến độ Q-xx: 93/94 đã chốt (không đổi).
+
+## 2026-11-26, Mai Văn Khai và Claude: gửi lại email kích hoạt có thời gian chờ, nút gửi lại ở trang đăng nhập
+
+- Email kích hoạt: hàng đợi gửi mỗi 5 giây thay vì 30 giây (`app.mail.send-delay` mặc định PT5S). Để lỗi SMTP ngắn không làm hết 5 lần thử trong khoảng 25 giây, V27 thêm cột `next_attempt_at` cho `notification_outbox`: lần thử sau cách lần lỗi trước 30 giây, 1, 2, 4 phút (`OutboxSender.RETRY_BASE`, `NotificationOutboxRepository.findDue`).
+- Gửi lại link (UC-01 luồng 6a): cách lần gửi trước dưới 60 giây thì trả 429 "Vui lòng đợi N giây rồi gửi lại." kèm `retryAfterSeconds`; khóa dòng bản đăng ký khi gửi lại. Chặn dò mã bản đăng ký để dội email qua API công khai.
+- Đăng nhập (UC-03): đúng mật khẩu nhưng tài khoản chưa kích hoạt thì trả kèm `registrationId`; trang đăng nhập hiện nút "Gửi lại email kích hoạt". Nút gửi lại dùng chung `ResendActivationButton` ở trang đăng ký, trang kích hoạt, trang đăng nhập; đếm ngược 60 giây sau khi gửi.
+- Chưa bổ sung vào đặc tả UC-01, UC-03 (ghi ở `docs/backlog-loi-nho.md`).
+- Kiểm tra: backend 378/378 (thêm 1 test thời gian chờ; test hàng đợi kiểm thêm thời gian chờ thử lại); `tsc`, lint, Vitest 152/152 (thêm 1 test); Playwright `register-company`, `register-supplier`, `login` 24/24 ở hai cỡ màn hình (sửa ca gửi lại: trong 60 giây thì kiểm câu chờ và nút đếm ngược; ca nhà cung cấp lùi hạn link qua `ageActivationLinks` để kiểm gửi lại thành công). Playwright toàn bộ trên backend đã có V27: 128 đạt, 2 bỏ qua có chủ đích, không ca nào lỗi (19,8 phút).
+- Sự cố: lúc chạy test backend, biến môi trường `SPRING_DATASOURCE_URL` trỏ nhầm vào `mealplatform` nên bộ test xóa dữ liệu của cơ sở dữ liệu E2E này. Đã tạo lại schema `public` (Mai Văn Khai đồng ý), migration nạp lại dữ liệu gốc; dữ liệu E2E cũ mất. `mealplatform_demo` không bị ảnh hưởng.
+- Tiến độ Q-xx: 93/94 đã chốt (không đổi).
+
+## 2026-11-26, Mai Văn Khai và Claude: làm cổng thông tin cho khách và màn hình quản trị nội dung
+
+- Ba trang giới thiệu `/` (khách), `/home`, `/for-companies`, `/for-suppliers` theo `design/ui/cong-thong-tin-khach.md` (đã xác nhận); thanh đầu trang và chân trang chung cho mọi trang công khai; ô tìm nhanh truyền `q`, `province`, `wardId` sang `/suppliers`; bỏ trang mẫu `/meal-types`.
+- Quản trị nền tảng sửa câu chữ ba trang ở `/admin/portal-content` (theo yêu cầu, ngoài 26 UC; chưa đưa vào đặc tả, kịch bản, ERD, Class Diagram, báo cáo). V26 bảng `portal_content` một dòng, nội dung JSONB, khóa lạc quan; API `GET /api/public/portal-content`, `GET`, `PUT /api/admin/portal-content`. Ghi đủ để chuyển và mở rộng ở mục 10 của file thiết kế; thêm một dòng vào `docs/backlog-loi-nho.md`; cập nhật `design/ui/sitemap-va-phan-quyen.md`.
+- Kiểm tra: backend 377/377 (thêm `PortalContentTests` 4 test); `tsc`, lint, Vitest 151/151 (thêm 8 test), build đạt; Playwright toàn bộ: 126 đạt, 2 lỗi, 2 bỏ qua có chủ đích (thêm `portal.spec.ts`; sửa `navigation.spec.ts` 5 mục menu quản trị và bộ chọn trong `employees.spec.ts`, `register-company.spec.ts`, `register-supplier.spec.ts` vì thanh đầu trang mới cũng có liên kết Đăng nhập, Đăng ký, Nhà cung cấp). Hai ca lỗi: `register-supplier.spec.ts` do bộ chọn trùng liên kết, đã sửa; `verify-supplier.spec.ts` hết 30 giây chờ câu thông báo một lần, chạy lại 3 lần đều đạt (nghi chập chờn khi máy bận). Chạy lại hai file: 14 đạt; đã xem ảnh trang chủ và trang quản trị ở 1280 x 800 và 375 x 812. Kiểm tra không độc lập.
+- Tiến độ Q-xx: 93/94 đã chốt (không đổi).
+
+## 2026-11-26, Mai Văn Khai và Claude: thiết kế cổng thông tin cho khách
+
+- `design/ui/cong-thong-tin-khach.md` (mới, chờ xác nhận): trang chủ giới thiệu `/` cho khách, `/for-companies`, `/for-suppliers`, thanh đầu trang và chân trang dùng chung của vùng công khai; nội dung lấy từ `analysis/scenario.md` và đặc tả UC-01, UC-02, UC-04, UC-12, UC-22; 9 điểm cần xác nhận ở mục 9. Thêm dòng vào `design/ui/README.md`.
+- Bản xem trước tự chứa `design/ui/xem-truoc-cong-thong-tin.html` và 6 ảnh chụp (ba trang, 1280 px và 375 px), không tràn ngang ở cả hai cỡ.
+- Mai Văn Khai xác nhận thiết kế ngày 26/11/2026, chốt 9 điểm của mục 9 như đề xuất. Chưa sửa mã; chưa cập nhật `design/ui/sitemap-va-phan-quyen.md`.
+- Tiến độ Q-xx: 93/94 đã chốt (không đổi).
+
+## 2026-11-26, Mai Văn Khai và Claude: email cố định cho dữ liệu demo
+
+- `DEMO=1` dùng supplier01@gmail.com (nhà cung cấp), admin01@gmail.com (Admin doanh nghiệp), employee01@gmail.com, employee02@gmail.com (nhân viên); chạy thường vẫn sinh email mới mỗi lần. `registerAndActivateSupplier`, `registerAndActivateCompany`, `createPublicSupplier` nhận thêm email tùy chọn; `confirmedContract` nhận `opts` (tên doanh nghiệp, email hai bên).
+- Cơ sở dữ liệu `mealplatform` của máy đã có sẵn employee01@gmail.com từ trước nên dựng demo trên cơ sở dữ liệu mới `mealplatform_demo` (ICU `vi`); đã dựng xong.
+- Kiểm tra: lint đạt; `scenario.spec.ts` đạt ở hai cỡ màn hình và ở chế độ `DEMO=1` trên `mealplatform_demo`.
+- Tiến độ Q-xx: 93/94 đã chốt (không đổi).
+
+## 2026-11-26, Mai Văn Khai và Claude: đợt dọn cuối (development-plan mục 11, backlog), nhánh `khai/dot-don-cuoi`
+
+- Playwright toàn bộ trước khi sửa (`main` sau PR #27): 122 đạt, 2 bỏ qua có chủ đích.
+- Backlog đã sửa: giới hạn 500 cơ cấu món mỗi gói (UC-28); số món mặc định không vượt số cơ cấu món (UC-27); giao, nhận tối đa 500 dòng suất (UC-37, UC-38); bản nháp bảng giá chưa từng gửi trả 404 cho doanh nghiệp (UC-17); lập hợp đồng khóa dòng doanh nghiệp và kiểm ACTIVE (UC-18, BR-42.2); nhắc công bố bỏ qua hợp đồng có ngày phục vụ cuối trước tuần cần nhắc (BR-29.4, UC-21); tiêu đề email bỏ ký tự xuống dòng; trường chữ của hợp đồng từ chối ký tự điều khiển (UC-18); bản scan tải về dạng đính kèm (UC-19); `ReasonDialog` xóa lỗi khi gõ. BR-17.4 đã làm ở đợt 7a, chỉ cập nhật trạng thái. Đối chiếu 31 mã BIN với api.vietqr.io: khớp hết, không sửa V20.
+- Kiểm thử theo kịch bản và dữ liệu demo (mục 11 bước 1, 2): `frontend/e2e/scenario.spec.ts` nối GĐ1 đến GĐ12 của `analysis/scenario.md` (An Phát, Phúc Lộc, anh Minh AP0123, chị Hoa AP0456) tới thanh toán mô phỏng; `DEMO=1` dừng ở bảng kê chờ thanh toán, mở đặt món các ngày còn lại của tuần, ghi tài khoản ra `test-results/demo-accounts.txt`. `confirmedContract` nhận thêm tên doanh nghiệp; `db.ts` thêm `openShiftsFrom`.
+- Hiệu năng (bước 3, NFR-04, BR-32.11): `PerformanceTests` 300 lượt đặt theo lượt 100 yêu cầu đồng thời, p95 437 ms, chậm nhất 546 ms; chốt ca 300 lượt 79 ms (MockMvc, chưa tính mạng).
+- Đóng gói (bước 4): hoãn tới sau buổi demo theo yêu cầu, ghi ở `docs/development-plan.md` và `docs/backlog-loi-nho.md`.
+- Tài liệu (bước 5): `analysis/use-cases.md` (UC-32), `analysis/conclusion.md` (5.2 Hạn chế), `docs/development-plan.md` mục 11, `docs/backlog-loi-nho.md` (13 dòng chuyển trạng thái, 2 dòng mới).
+- File mã: `MealPackageService`, `MenuSetupService`, `MenuScheduleService`, `OrderViews`, `PriceListService`, `ContractService`, `CompanyLockService`, `OutboxSender`, `ContractFiles`; test `PriceListTests`, `MealPackageTests`, `ContractTests`, `ScheduledJobsTests`, `PerformanceTests` (mới); frontend `components/reason-dialog.tsx`, `e2e/scenario.spec.ts` (mới), `e2e/menu-helpers.ts`, `e2e/db.ts`.
+- Kiểm tra: backend 373/373; `tsc`, lint, Vitest 143/143; `scenario.spec.ts` đạt ở hai cỡ màn hình và ở chế độ `DEMO=1`. Chưa có test cho giới hạn 500 dòng suất và cho tiêu đề email (thay đổi một dòng). Kiểm tra không độc lập.
+- Tiến độ Q-xx: 93/94 đã chốt (không đổi).
+
 ## 2026-11-26, Mai Văn Khai và Claude: viết lại hướng dẫn tự code UC-42
 
 - `docs/dev-guides/uc-42-khoa-doanh-nghiep.md` viết lại theo mã lượt 9c: mục 2 đến 4 khớp cách chặn truy cập có sẵn (`AuthService`, `CurrentUserConverter`) và V25; mục 5 gồm 11 bước từ migration tới E2E, mỗi bước có Mục đích, File, Làm, Vì sao, Kiểm tra; mục 6 bảng T9-50 đến T9-58, T9-72, T9-74 kèm tên test; thêm ghi chú khi dựng. Mọi file mã trong thay đổi của lượt 9c xuất hiện ở ít nhất một bước.

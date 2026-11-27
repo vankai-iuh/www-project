@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Xem trước cổng thông tin cho khách</title>
+<!-- Trang xem trước cho design/ui/cong-thong-tin-khach.md; tự chứa, mở thẳng bằng trình duyệt. Không phải mã ứng dụng.
+     Chọn trang bằng #home, #for-companies, #for-suppliers. Thẻ nhà cung cấp ở khối 4 là dữ liệu minh họa. -->
+<style>
+  :root {
+    --black:#111111; --white:#FFFFFF; --yellow:#FFE86D; --blue:#73CAFB; --bg:#F5F5F7;
+    --text-2:#4A4A4A; --text-3:#707070; --on-dark-2:#A1A1A6; --input:#8E8E93; --separator:#E5E5EA; --separator-dark:#2C2C2E;
+    --fill:#F0F0F0; --ring:#73CAFB; --success:#1D7A3A;
+    --shadow-card:0 1px 2px rgba(0,0,0,.04),0 4px 16px rgba(0,0,0,.05);
+    --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--black); font:400 16px/24px var(--font); -webkit-font-smoothing:antialiased; }
+  a { color:inherit; }
+  .wrap { max-width:1120px; margin:0 auto; padding:0 16px; }
+  header { position:sticky; top:0; z-index:20; height:56px; background:rgba(17,17,17,.88); backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px);
+    border-bottom:1px solid var(--separator-dark); color:var(--white); }
+  header .wrap { height:100%; display:flex; align-items:center; justify-content:space-between; gap:8px; }
+  .brand { display:flex; align-items:center; gap:8px; font-weight:700; font-size:17px; white-space:nowrap; text-decoration:none; }
+  .logo { width:28px; height:28px; border-radius:9px; background:var(--yellow); flex:none; }
+  .nav-main { display:none; gap:24px; font-size:15px; }
+  .nav-main a { text-decoration:none; padding:4px 0; }
+  .nav-main a:hover, .nav-main a[aria-current="page"] { text-decoration:underline; text-underline-offset:6px; }
+  .nav-right { display:flex; align-items:center; gap:4px; font-size:15px; }
+  @media (min-width:768px) { .nav-right { gap:16px; } }
+  .nav-right .login { text-decoration:none; white-space:nowrap; } .nav-right .login:hover { text-decoration:underline; }
+  .nav-right .btn { display:none; }
+  .menu-btn { width:44px; height:44px; border:0; border-radius:9999px; background:transparent; color:var(--white); cursor:pointer; display:grid; place-items:center; }
+  .menu-btn:hover { background:rgba(255,255,255,.1); }
+  .menu-btn span, .menu-btn span::before, .menu-btn span::after { display:block; width:20px; height:2px; background:currentColor; border-radius:2px; position:relative; content:""; }
+  .menu-btn span::before { position:absolute; top:-6px; } .menu-btn span::after { position:absolute; top:6px; }
+  .sheet { display:none; position:sticky; top:56px; z-index:19; background:var(--black); color:var(--white); border-bottom:1px solid var(--separator-dark); }
+  .sheet.open { display:block; }
+  .sheet a { display:block; padding:12px 0; text-decoration:none; border-bottom:1px solid var(--separator-dark); min-height:44px; }
+  .sheet a.btn { display:flex; margin:16px 0; border-bottom:0; }
+  .btn { display:inline-flex; align-items:center; justify-content:center; height:44px; padding:0 20px; border-radius:9999px; border:1px solid transparent;
+    font:600 16px var(--font); cursor:pointer; white-space:nowrap; text-decoration:none; }
+  .btn-yellow { background:var(--yellow); color:var(--black); } .btn-blue { background:var(--blue); color:var(--black); }
+  .btn-black { background:var(--black); color:var(--white); } .btn-black:hover { background:#333; }
+  .btn:focus-visible, a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible { outline:2px solid var(--ring); outline-offset:2px; }
+  .full { width:100%; }
+  .dark { background:var(--black); color:var(--white); }
+  .hero { padding:48px 0 56px; }
+  h1 { font-size:28px; line-height:34px; font-weight:700; letter-spacing:-.01em; margin:0 0 12px; max-width:760px; }
+  h2 { font-size:22px; line-height:28px; font-weight:600; letter-spacing:-.01em; margin:0 0 8px; }
+  h3 { font-size:17px; line-height:22px; font-weight:600; margin:0 0 4px; }
+  .lead { font-size:17px; line-height:24px; color:var(--on-dark-2); margin:0 0 24px; max-width:680px; }
+  .sub { font-size:15px; line-height:20px; color:var(--text-2); margin:0; }
+  .muted-dark { color:var(--on-dark-2); font-size:15px; }
+  .muted-dark a { color:var(--white); text-underline-offset:4px; }
+  .actions { display:flex; flex-wrap:wrap; gap:12px; margin-bottom:16px; }
+  .actions .btn { flex:1 1 100%; }
+  .card { background:var(--white); color:var(--black); border-radius:16px; box-shadow:var(--shadow-card); padding:20px; }
+  .quick { margin-top:32px; display:grid; gap:12px; }
+  label { display:block; font-size:15px; font-weight:500; margin:0 0 6px; }
+  input, select { width:100%; height:44px; padding:0 14px; border-radius:12px; border:1px solid var(--input); background:var(--white); font:16px var(--font); color:var(--black); }
+  select:disabled { color:var(--text-3); background:var(--fill); }
+  section.block { padding:48px 0; }
+  .block-head { margin-bottom:24px; }
+  .grid { display:grid; gap:16px; }
+  .num { width:32px; height:32px; border-radius:9999px; background:var(--black); color:var(--white); display:grid; place-items:center; font-weight:600; font-size:15px; margin-bottom:12px; }
+  .accent { border-radius:24px; padding:32px 20px; }
+  .accent-yellow { background:var(--yellow); } .accent-blue { background:var(--blue); }
+  .accent .card { box-shadow:none; }
+  .card ul { margin:8px 0 12px; padding-left:20px; font-size:15px; line-height:22px; color:var(--text-2); }
+  .card .link { font-weight:600; font-size:15px; text-underline-offset:4px; }
+  .note { font-size:13px; line-height:18px; color:var(--text-3); }
+  .sup { display:flex; gap:12px; align-items:flex-start; }
+  .avatar { width:48px; height:48px; border-radius:12px; background:var(--fill); display:grid; place-items:center; font-weight:700; flex:none; }
+  .badge { display:inline-flex; align-items:center; gap:6px; height:24px; padding:0 10px; border-radius:9999px; border:1px solid var(--success); color:var(--success); font-size:13px; white-space:nowrap; }
+  .badge::before { content:""; width:6px; height:6px; border-radius:9999px; background:currentColor; }
+  .meta { font-size:15px; line-height:20px; color:var(--text-2); margin:4px 0 0; }
+  .price { font-weight:600; margin-top:8px; } .price small { font-weight:400; color:var(--text-3); font-size:13px; }
+  .row-between { display:flex; justify-content:space-between; align-items:flex-end; gap:12px; flex-wrap:wrap; }
+  details { background:var(--white); border-radius:16px; padding:0 20px; }
+  details + details { margin-top:8px; }
+  summary { cursor:pointer; list-style:none; min-height:56px; display:flex; align-items:center; justify-content:space-between; gap:12px; font-weight:600; }
+  summary::-webkit-details-marker { display:none; }
+  summary::after { content:"+"; font-size:22px; font-weight:400; }
+  details[open] summary::after { content:"\2212"; }
+  details p { margin:0 0 16px; color:var(--text-2); font-size:15px; line-height:22px; }
+  .steps-list { margin:0; padding:0; list-style:none; counter-reset:s; display:grid; gap:12px; }
+  .steps-list li { counter-increment:s; background:var(--white); border-radius:16px; box-shadow:var(--shadow-card); padding:16px 20px 16px 64px; position:relative; min-height:64px; }
+  .steps-list li::before { content:counter(s); position:absolute; left:20px; top:16px; width:32px; height:32px; border-radius:9999px; background:var(--black); color:var(--white);
+    display:grid; place-items:center; font-weight:600; font-size:15px; }
+  .cta { display:grid; gap:16px; align-items:center; }
+  footer { background:var(--black); color:var(--white); padding:40px 0 32px; font-size:15px; }
+  footer .cols { display:grid; gap:24px; margin:16px 0 24px; }
+  footer h3 { font-size:15px; margin-bottom:8px; }
+  footer ul { list-style:none; margin:0; padding:0; } footer li { margin:6px 0; }
+  footer .brand { color:var(--white); }
+  footer a:not(.brand) { color:var(--on-dark-2); text-decoration:none; } footer a:hover { color:var(--white); text-decoration:underline; }
+  footer .bottom { border-top:1px solid var(--separator-dark); padding-top:16px; color:var(--on-dark-2); font-size:13px; }
+  .page { display:none; } .page.on { display:block; }
+  @media (min-width:768px) {
+    .wrap { padding:0 24px; }
+    .nav-main { display:flex; } .nav-right .btn { display:inline-flex; } .menu-btn, .sheet, .sheet.open { display:none; }
+    h1 { font-size:34px; line-height:41px; }
+    .hero { padding:72px 0 80px; }
+    .actions .btn { flex:0 0 auto; }
+    .quick { grid-template-columns:2fr 1fr 1fr auto; align-items:end; }
+    .grid-3 { grid-template-columns:repeat(3,1fr); }
+    .accent { padding:40px; }
+    .cta { grid-template-columns:1fr auto; }
+    footer .cols { grid-template-columns:2fr 1fr 1fr; }
+  }
+  @media (prefers-reduced-motion:reduce) { * { transition:none !important; animation:none !important; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="#home"><span class="logo" aria-hidden="true"></span>Suất ăn doanh nghiệp</a>
+    <nav class="nav-main" aria-label="Điều hướng chính">
+      <a href="#for-companies" data-nav="for-companies">Doanh nghiệp</a>
+      <a href="#for-suppliers" data-nav="for-suppliers">Nhà cung cấp</a>
+      <a href="#suppliers">Tìm nhà cung cấp</a>
+    </nav>
+    <div class="nav-right">
+      <a class="login" href="#login">Đăng nhập</a>
+      <a class="btn btn-yellow" href="#register">Đăng ký</a>
+      <button class="menu-btn" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="sheet"><span></span></button>
+    </div>
+  </div>
+</header>
+<div class="sheet" id="sheet">
+  <div class="wrap">
+    <a href="#for-companies">Doanh nghiệp</a>
+    <a href="#for-suppliers">Nhà cung cấp</a>
+    <a href="#suppliers">Tìm nhà cung cấp</a>
+    <a class="btn btn-yellow full" href="#register">Đăng ký</a>
+  </div>
+</div>
+
+<main>
+<div class="page" id="page-home">
+  <section class="dark hero">
+    <div class="wrap">
+      <h1>Kết nối doanh nghiệp với nhà cung cấp suất ăn công nghiệp</h1>
+      <p class="lead">Tìm nhà cung cấp đã được xác minh, thống nhất bảng giá và hợp đồng ngay trên hệ thống, để nhân viên tự đặt suất ăn theo thực đơn tuần.</p>
+      <div class="actions">
+        <a class="btn btn-yellow" href="#suppliers">Tìm nhà cung cấp</a>
+        <a class="btn btn-blue" href="#register-company">Đăng ký doanh nghiệp</a>
+      </div>
+      <p class="muted-dark">Bạn là nhà cung cấp? <a href="#register-supplier">Đăng ký nhà cung cấp</a></p>
+      <form class="card quick" onsubmit="return false" aria-label="Tìm nhanh nhà cung cấp">
+        <div><label for="q">Tên nhà cung cấp</label><input id="q" placeholder="vd Phúc Lộc"></div>
+        <div><label for="prov">Tỉnh/Thành phố</label><select id="prov"><option>Chọn tỉnh</option><option>Thành phố Hồ Chí Minh</option></select></div>
+        <div><label for="ward">Phường/Xã</label><select id="ward" disabled><option>Chọn tỉnh trước</option></select></div>
+        <button class="btn btn-black" type="submit">Tìm</button>
+      </form>
+    </div>
+  </section>
+
+  <section class="block" style="background:var(--white)">
+    <div class="wrap">
+      <div class="block-head"><h2>Cách nền tảng vận hành</h2><p class="sub">Từ lúc tìm nhà cung cấp tới khi thanh toán, mọi bước đều được hai bên xác nhận trên hệ thống.</p></div>
+      <div class="grid grid-3">
+        <div class="card"><div class="num">1</div><h3>Tìm và mời hợp tác</h3><p class="sub">Doanh nghiệp lọc nhà cung cấp theo khu vực giao, số suất, ca phục vụ, mức giá rồi gửi lời mời.</p></div>
+        <div class="card"><div class="num">2</div><h3>Thống nhất bảng giá</h3><p class="sub">Nhà cung cấp gửi bảng giá theo gói suất; bảng giá chỉ có hiệu lực khi doanh nghiệp xác nhận.</p></div>
+        <div class="card"><div class="num">3</div><h3>Lập hợp đồng</h3><p class="sub">Nhà cung cấp gửi hợp đồng kèm file PDF; doanh nghiệp xác nhận trên hệ thống.</p></div>
+        <div class="card"><div class="num">4</div><h3>Công bố thực đơn tuần</h3><p class="sub">Nhà cung cấp lập ca ăn và thực đơn tuần cho từng hợp đồng.</p></div>
+        <div class="card"><div class="num">5</div><h3>Nhân viên tự đặt món</h3><p class="sub">Nhân viên đặt suất trong giờ mở ca; tới giờ đóng ca, hệ thống chốt số lượng và lập đơn.</p></div>
+        <div class="card"><div class="num">6</div><h3>Giao nhận và thanh toán</h3><p class="sub">Doanh nghiệp xác nhận số suất nhận được; nhà cung cấp lập bảng kê theo chu kỳ Ngày, Tuần, Tháng hoặc Quý của hợp đồng.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="accent accent-yellow">
+        <div class="block-head"><h2>Dành cho ai</h2></div>
+        <div class="grid grid-3">
+          <div class="card"><h3>Doanh nghiệp</h3><ul><li>Tìm và so sánh nhà cung cấp đã xác minh</li><li>Xác nhận bảng giá, hợp đồng</li><li>Tạo tài khoản cho từng nhân viên</li></ul><a class="link" href="#for-companies">Tìm hiểu thêm</a></div>
+          <div class="card"><h3>Nhân viên</h3><ul><li>Xem thực đơn tuần</li><li>Tự đặt suất trong giờ mở ca</li><li>Đổi hoặc hủy lượt đặt trước giờ đóng ca</li></ul><p class="note">Tài khoản nhân viên do Admin doanh nghiệp tạo.</p></div>
+          <div class="card"><h3>Nhà cung cấp</h3><ul><li>Hồ sơ công khai sau khi được xác minh</li><li>Nhận lời mời hợp tác</li><li>Quản lý món, gói suất, thực đơn, giao hàng và bảng kê</li></ul><a class="link" href="#for-suppliers">Tìm hiểu thêm</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:0">
+    <div class="wrap">
+      <div class="block-head row-between"><div><h2>Nhà cung cấp đã xác minh</h2><p class="sub">Dữ liệu minh họa; trang thật lấy từ kết quả tìm kiếm.</p></div><a class="link" href="#suppliers" style="font-weight:600">Xem tất cả</a></div>
+      <div class="grid grid-3">
+        <a class="card sup" href="#suppliers" style="text-decoration:none"><span class="avatar" aria-hidden="true">P</span><span style="flex:1;min-width:0"><span class="row-between"><h3 style="margin:0">Suất ăn Phúc Lộc</h3><span class="badge">Đã xác minh</span></span><p class="meta">Phường Tân Mỹ, Phường Tân Thuận</p><p class="meta">50 đến 1.500 suất · Mặn, chay · Trưa</p><p class="price">35.000đ đến 45.000đ/suất <small>Giá tham khảo</small></p></span></a>
+        <a class="card sup" href="#suppliers" style="text-decoration:none"><span class="avatar" aria-hidden="true">B</span><span style="flex:1;min-width:0"><span class="row-between"><h3 style="margin:0">Bếp minh họa B</h3><span class="badge">Đã xác minh</span></span><p class="meta">Phường Tân Thuận</p><p class="meta">100 đến 800 suất · Mặn · Trưa, Tối</p><p class="price">32.000đ đến 40.000đ/suất <small>Giá tham khảo</small></p></span></a>
+        <a class="card sup" href="#suppliers" style="text-decoration:none"><span class="avatar" aria-hidden="true">C</span><span style="flex:1;min-width:0"><span class="row-between"><h3 style="margin:0">Bếp minh họa C</h3><span class="badge">Đã xác minh</span></span><p class="meta">Phường Bến Nghé và 2 nơi khác</p><p class="meta">50 đến 300 suất · Mặn, chay · Sáng, Trưa</p><p class="price"><small>Chưa có giá tham khảo</small></p></span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:0">
+    <div class="wrap">
+      <div class="accent accent-blue">
+        <div class="block-head"><h2>Câu hỏi thường gặp</h2></div>
+        <details><summary>Giá trên hồ sơ nhà cung cấp có phải giá chính thức không?</summary><p>Không. Đó là giá tham khảo; giá chính thức theo bảng giá hai bên xác nhận.</p></details>
+        <details><summary>Khi nào nhà cung cấp xuất hiện trên trang tìm kiếm?</summary><p>Khi quản trị nền tảng đã xác minh tài khoản và nhà cung cấp đã khai đủ thông tin bắt buộc của hồ sơ.</p></details>
+        <details><summary>Nhân viên đặt suất ăn như thế nào?</summary><p>Admin doanh nghiệp tạo tài khoản cho từng nhân viên có email. Nhân viên tự đặt suất trong giờ mở ca; tới giờ đóng ca, số lượng được chốt.</p></details>
+        <details><summary>Thanh toán diễn ra thế nào?</summary><p>Theo chu kỳ ghi trong hợp đồng. Nhà cung cấp lập bảng kê; doanh nghiệp thanh toán bằng chuyển khoản (có mã VietQR) hoặc tiền mặt theo phương thức nhà cung cấp khai báo, nhà cung cấp xác nhận đã thu. Nền tảng không thu tiền thay hai bên.</p></details>
+        <details><summary>Một email đăng ký được mấy tài khoản?</summary><p>Một email chỉ có một tài khoản trên toàn nền tảng.</p></details>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="page" id="page-for-companies">
+  <section class="dark hero">
+    <div class="wrap">
+      <h1>Dành cho doanh nghiệp</h1>
+      <p class="lead">Quản lý suất ăn của nhân viên với các nhà cung cấp đang hợp tác, từ bảng giá, hợp đồng tới đơn hàng và thanh toán.</p>
+      <div class="actions"><a class="btn btn-yellow" href="#register-company">Đăng ký doanh nghiệp</a><a class="btn btn-blue" href="#suppliers">Tìm nhà cung cấp</a></div>
+    </div>
+  </section>
+  <section class="block" style="background:var(--white)">
+    <div class="wrap">
+      <div class="block-head"><h2>Các bước của doanh nghiệp</h2></div>
+      <ol class="steps-list"><li>Đăng ký tài khoản công ty và kích hoạt qua link trong email.</li><li>Tìm nhà cung cấp và gửi lời mời hợp tác.</li><li>Xem và xác nhận bảng giá; từ chối thì ghi lý do.</li><li>Xác nhận hợp đồng trên hệ thống, kèm bản scan nếu có.</li><li>Tạo tài khoản cho từng nhân viên; nhân viên tự đặt mật khẩu qua email.</li><li>Xác nhận số suất nhận được khi nhà cung cấp giao hàng.</li><li>Xem bảng kê và thanh toán theo chu kỳ của hợp đồng.</li></ol>
+      <div class="card" style="margin-top:24px;background:var(--bg);box-shadow:none"><h3>Một doanh nghiệp, nhiều nhà cung cấp</h3><p class="sub">Doanh nghiệp có thể hợp tác với nhiều nhà cung cấp cùng lúc; dữ liệu đơn hàng và thanh toán tách theo từng hợp đồng.</p></div>
+    </div>
+  </section>
+  <section class="block"><div class="wrap"><div class="accent accent-yellow cta"><h2 style="margin:0">Bắt đầu với tài khoản doanh nghiệp</h2><a class="btn btn-black" href="#register-company">Đăng ký doanh nghiệp</a></div></div></section>
+</div>
+
+<div class="page" id="page-for-suppliers">
+  <section class="dark hero">
+    <div class="wrap">
+      <h1>Dành cho nhà cung cấp</h1>
+      <p class="lead">Giới thiệu bếp tới doanh nghiệp, nhận lời mời hợp tác và quản lý thực đơn, giao hàng, bảng kê trên một tài khoản.</p>
+      <div class="actions"><a class="btn btn-yellow" href="#register-supplier">Đăng ký nhà cung cấp</a><a class="btn btn-blue" href="#login">Đăng nhập</a></div>
+    </div>
+  </section>
+  <section class="block" style="background:var(--white)">
+    <div class="wrap">
+      <div class="block-head"><h2>Các bước của nhà cung cấp</h2></div>
+      <ol class="steps-list"><li>Đăng ký kèm giấy phép kinh doanh và kích hoạt qua email.</li><li>Hoàn thiện hồ sơ: khu vực giao, năng lực phục vụ, ca phục vụ, giấy chứng nhận an toàn thực phẩm, ảnh thực đơn mẫu; gửi xác minh.</li><li>Quản trị nền tảng xác minh; từ lúc đó nhà cung cấp hiện trên trang tìm kiếm.</li><li>Chuẩn bị ngân hàng món, gói suất mẫu và giá tham khảo.</li><li>Nhận lời mời, gửi bảng giá và hợp đồng cho doanh nghiệp.</li><li>Lập ca ăn, thực đơn tuần; giao hàng theo đơn đã chốt.</li><li>Lập bảng kê và ghi nhận thanh toán.</li></ol>
+      <p class="note" style="margin-top:16px">Mỗi nhà cung cấp dùng một tài khoản cho mọi chức năng.</p>
+    </div>
+  </section>
+  <section class="block"><div class="wrap"><div class="accent accent-yellow cta"><h2 style="margin:0">Đưa bếp của bạn lên nền tảng</h2><a class="btn btn-black" href="#register-supplier">Đăng ký nhà cung cấp</a></div></div></section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#home"><span class="logo" aria-hidden="true"></span>Suất ăn doanh nghiệp</a>
+    <div class="cols">
+      <p class="muted-dark" style="margin:0">Nền tảng kết nối doanh nghiệp với nhà cung cấp suất ăn công nghiệp.</p>
+      <div><h3>Doanh nghiệp</h3><ul><li><a href="#register-company">Đăng ký doanh nghiệp</a></li><li><a href="#suppliers">Tìm nhà cung cấp</a></li></ul></div>
+      <div><h3>Nhà cung cấp</h3><ul><li><a href="#register-supplier">Đăng ký nhà cung cấp</a></li><li><a href="#login">Đăng nhập</a></li></ul></div>
+    </div>
+    <p class="bottom">Đồ án môn Lập trình WWW Java, Nhóm 14.</p>
+  </div>
+</footer>
+
+<script>
+  // Chọn trang theo hash; liên kết tới trang đã có (tìm kiếm, đăng ký, đăng nhập) chỉ là chỗ giữ trong bản xem trước.
+  const pages = ["home", "for-companies", "for-suppliers"];
+  function show() {
+    const id = pages.includes(location.hash.slice(1)) ? location.hash.slice(1) : "home";
+    document.querySelectorAll(".page").forEach((p) => p.classList.toggle("on", p.id === "page-" + id));
+    document.querySelectorAll("[data-nav]").forEach((a) => a.dataset.nav === id ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+    sheet.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); window.scrollTo(0, 0);
+  }
+  const sheet = document.getElementById("sheet"), menuBtn = document.querySelector(".menu-btn");
+  menuBtn.addEventListener("click", () => { const open = sheet.classList.toggle("open"); menuBtn.setAttribute("aria-expanded", String(open)); menuBtn.setAttribute("aria-label", open ? "Đóng menu" : "Mở menu"); });
+  window.addEventListener("hashchange", show); show();
+</script>
+</body>
+</html>

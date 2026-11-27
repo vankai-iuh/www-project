@@ -18,7 +18,7 @@ Màu, chữ, bo góc, đổ bóng, bố cục (kiểu Apple/iOS, màu Sharebite)
 | Bố cục sau đăng nhập | Thanh đầu trang đen trong mờ có họ tên, tên tổ chức và nút "Đăng xuất" ở mọi trang (BR-03.10); dưới 640 px chỉ còn biểu tượng và nút Đăng xuất | `src/app/routes/app-layout.tsx` |
 | Trang chủ theo vai trò | Quản trị nền tảng `/admin`, nhà cung cấp `/supplier`, Admin doanh nghiệp `/company`, nhân viên `/employee/menu` (UC-03 bước 5) | `src/lib/auth/session.ts` (`homePath`) |
 | Huy hiệu trạng thái | `Badge` với variant `pending`, `info`, `success`, `warning`, `danger`: nền trắng, viền và chấm cùng màu chữ | `src/components/ui/badge.tsx` |
-| Trạng thái màn hình | Đang tải: chữ "Đang tải…"; lỗi: câu `detail` của backend trong ô nền `bg-status-danger-bg`, chữ `text-destructive`, `role="alert"`; dữ liệu trống: câu nói rõ chưa có gì và việc có thể làm | `src/app/routes/public/meal-types-page.tsx` |
+| Trạng thái màn hình | Đang tải: chữ "Đang tải…"; lỗi: câu `detail` của backend trong ô nền `bg-status-danger-bg`, chữ `text-destructive`, `role="alert"`; dữ liệu trống: câu nói rõ chưa có gì và việc có thể làm | `src/app/routes/admin/companies-page.tsx` |
 | Biểu mẫu | `Field`, `FieldLabel`, `FieldError` với `react-hook-form` và `zod`; câu lỗi chép đúng đặc tả | `src/features/account/components/login-form.tsx` |
 | Thông báo ngắn | `sonner` (`toast.success`, `toast.error`) với câu thông báo của đặc tả | `src/app/provider.tsx` |
 | Định dạng | Ngày `dd/mm/yyyy`, giờ `hh:mm`, tiền `35.000đ` (WR-41) | `src/lib/format.ts` |
@@ -36,3 +36,4 @@ Màu, chữ, bo góc, đổ bóng, bố cục (kiểu Apple/iOS, màu Sharebite)
 | UC-02 Đăng ký tài khoản nhà cung cấp | [UC-02-dang-ky-nha-cung-cap.md](UC-02-dang-ky-nha-cung-cap.md) | Đã xác nhận 20/11/2026 và làm |
 | UC-06 Xác minh tài khoản nhà cung cấp | [UC-06-xac-minh-nha-cung-cap.md](UC-06-xac-minh-nha-cung-cap.md) | Đã xác nhận 20/11/2026 và làm |
 | UC-11 Quản lý hồ sơ công khai nhà cung cấp | [UC-11-ho-so-nha-cung-cap.md](UC-11-ho-so-nha-cung-cap.md) | Đã xác nhận 20/11/2026 và làm |
+| Cổng thông tin cho khách (trang chủ giới thiệu, trang cho doanh nghiệp, nhà cung cấp) | [cong-thong-tin-khach.md](cong-thong-tin-khach.md) | Đã xác nhận 26/11/2026 |

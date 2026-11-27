@@ -177,6 +177,17 @@ class MealPackageTests extends IntegrationTest {
                 .andExpect(jsonPath("$.errors.name").value("Vui lòng nhập tên gói."))
                 .andExpect(jsonPath("$.errors['portions[0].name']").value("Vui lòng nhập tên phần."))
                 .andExpect(jsonPath("$.errors['portions[0].groups[0].dishCategoryId']").value("Vui lòng chọn nhóm món."));
+        // Quá 500 cơ cấu món: 400 trước khi tra cơ sở dữ liệu (giới hạn tham số của câu IN).
+        Object[] groups = new Object[11];
+        for (int g = 0; g < groups.length; g++) {
+            Long[] ids = new Long[50];
+            for (int i = 0; i < ids.length; i++) {
+                ids[i] = 1_000_000L + g * 50 + i;
+            }
+            groups[g] = group(savory, "MAIN", 1, ids);
+        }
+        send(supplier, post(PACKAGES), pkg("S", portion("Phần mặn", groups))).andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.detail").value("Một gói tối đa 500 cơ cấu món."));
         assertThat(jdbc.queryForObject("select count(*) from meal_package", Integer.class)).isZero();
     }
 

@@ -24,8 +24,7 @@ export async function fillSupplierForm(page: Page, taxCode: string, email: strin
 }
 
 /** Đăng ký rồi kích hoạt một nhà cung cấp mới (trạng thái chờ xác minh), trả về email đăng nhập (mật khẩu PASSWORD). */
-export async function registerAndActivateSupplier(page: Page, legalName: string) {
-  const email = `e2e+${unique()}@example.test`;
+export async function registerAndActivateSupplier(page: Page, legalName: string, email = `e2e+${unique()}@example.test`) {
   await page.goto("/register/supplier");
   await fillSupplierForm(page, newTaxCode(), email, legalName);
   await page.getByRole("status").waitFor();
