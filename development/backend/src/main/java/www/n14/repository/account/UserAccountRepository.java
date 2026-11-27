@@ -2,8 +2,10 @@ package www.n14.repository.account;
 
 import java.time.Instant;
 import java.util.List;
+import jakarta.persistence.LockModeType;
 import java.util.Optional;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Lock;
 import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import www.n14.entity.account.AccountStatus;
@@ -17,6 +19,11 @@ public interface UserAccountRepository extends JpaRepository<UserAccount, Long> 
     /** lower(email) khớp chỉ mục ux_user_account_email (V3). */
     @Query("select u from UserAccount u where lower(u.email) = lower(:email)")
     Optional<UserAccount> findByEmail(String email);
+
+    /** UC-03: khóa dòng tới hết giao dịch để các lần đăng nhập cùng tài khoản xếp hàng, không vượt giới hạn sai (BR-03.5). */
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
+    @Query("select u from UserAccount u where lower(u.email) = lower(:email)")
+    Optional<UserAccount> findByEmailForLogin(String email);
 
     /** Một truy vấn nạp kèm nhân viên, doanh nghiệp hoặc nhà cung cấp; gọi ở mỗi yêu cầu có token (0.4). */
     @Query("""
@@ -44,14 +51,6 @@ public interface UserAccountRepository extends JpaRepository<UserAccount, Long> 
     /** Đọc thẳng từ cơ sở dữ liệu, không qua bản đã nạp trong phiên (BookingService kiểm lại sau khi khóa). */
     @Query("select u.status from UserAccount u where u.id = :id")
     AccountStatus statusOf(Long id);
-
-    /** Tăng trực tiếp trong SQL để hai lần sai cùng lúc không đếm thiếu; khóa dòng tới hết giao dịch. */
-    @Modifying(flushAutomatically = true, clearAutomatically = true)
-    @Query("update UserAccount u set u.failedLoginCount = u.failedLoginCount + 1 where u.id = :id")
-    void incrementFailedLogins(Long id);
-
-    @Query("select u.failedLoginCount from UserAccount u where u.id = :id")
-    int failedLoginCount(Long id);
 
     @Modifying(flushAutomatically = true, clearAutomatically = true)
     @Query("update UserAccount u set u.failedLoginCount = 0, u.lockedUntil = :until where u.id = :id")

@@ -11,6 +11,8 @@ export default defineConfig({
   },
   server: {
     proxy: { "/api": "http://localhost:8080" },
+    // allowedHosts: [".ngrok-free.app"],
+    allowedHosts: true,
   },
   // Vitest chỉ chạy test trong src; e2e/ là của Playwright.
   test: { environment: "jsdom", setupFiles: ["./src/testing/setup.ts"], include: ["src/**/*.test.{ts,tsx}"] },

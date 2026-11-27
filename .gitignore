@@ -47,5 +47,8 @@ graphify-out/cost.json
 .claude/skills/archify-pr/
 skills-lock.json
 
+# Sơ đồ archify sinh trên từng máy
+.archify/
+
 # Understand-Anything knowledge graph (generated)
 .ua/

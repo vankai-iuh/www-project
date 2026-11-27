@@ -1,9 +1,11 @@
 package www.n14.scheduler;
 
 import jakarta.mail.MessagingException;
+
 import java.time.Clock;
 import java.time.Duration;
 import java.time.Instant;
+
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.core.io.FileSystemResource;
@@ -60,7 +62,9 @@ public class OutboxSender {
         }
     }
 
-    /** Trả null khi gửi được, ngược lại là câu lỗi ngắn để ghi vào dòng hàng đợi. */
+    /**
+     * Trả null khi gửi được, ngược lại là câu lỗi ngắn để ghi vào dòng hàng đợi.
+     */
     private String send(NotificationOutbox email) {
         try {
             var message = mailSender.createMimeMessage();
