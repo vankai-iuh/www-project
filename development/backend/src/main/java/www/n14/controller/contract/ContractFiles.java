@@ -29,6 +29,6 @@ class ContractFiles {
         if (c.getScanFileKey() == null) {
             throw new BusinessException(HttpStatus.NOT_FOUND, FileStorage.NOT_FOUND);
         }
-        return files.inline(new StoredFile(c.getScanFileKey(), c.getScanFileName()));
+        return files.download(new StoredFile(c.getScanFileKey(), c.getScanFileName()));   // file do doanh nghiệp tải lên
     }
 }

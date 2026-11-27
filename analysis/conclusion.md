@@ -11,11 +11,7 @@ _(Điền cuối dự án: các UC đã hoàn thành, luồng nghiệp vụ ch�
 
 **UC giai đoạn 1 chưa hoàn thành.** Cột Trạng thái code lấy từ cột Code trong `analysis/use-cases.md`; cuối dự án chỉ giữ lại các dòng chưa xong.
 
-| UC | Tên | Ưu tiên | Trạng thái code | Cách thay thế tạm trong bản demo | Ảnh hưởng |
-|---|---|---|---|---|---|
-| UC-21 | Hết hạn & chấm dứt hợp đồng | Should | Chưa làm | | |
-| UC-41 | Tài khoản cá nhân và thông báo | Should | Chưa làm | Admin đặt lại mật khẩu; thông báo chỉ gửi email | Người dùng không tự đổi hồ sơ, không có hộp thông báo trong hệ thống |
-| UC-42 | Khóa / mở khóa doanh nghiệp | Should | Chưa làm | Quản trị khóa doanh nghiệp trực tiếp trong dữ liệu | Không khóa được tổ chức giả mạo trên giao diện quản trị |
+Ngày 26/11/2026, cả 26 UC giai đoạn 1 đều đã có bản tham khảo (backend, giao diện, kiểm thử), nên bảng này không còn dòng nào.
 
 **Hạn chế do phạm vi giai đoạn 1** (ADR-006):
 
@@ -29,7 +25,12 @@ _(Điền cuối dự án: các UC đã hoàn thành, luồng nghiệp vụ ch�
 - Danh mục hệ thống (Phường/Xã, loại bữa, mẫu hợp đồng mặc định, bộ nhóm món mặc định) là dữ liệu khởi tạo sẵn, chưa sửa qua giao diện.
 - Mỗi hợp đồng chỉ có một ca cho mỗi loại bữa và một giờ giao dự kiến; nhiều đợt giao trong một bữa do hai bên thỏa thuận ngoài hệ thống (G-13).
 
-Hạn chế khác (kỹ thuật, hiệu năng, kiểm thử): _(điền cuối dự án)_
+Hạn chế khác (kỹ thuật, hiệu năng, kiểm thử), cập nhật 26/11/2026:
+
+- Chưa đóng gói thành một file jar hay ảnh Docker; khi demo, backend và giao diện chạy riêng như lúc phát triển. Việc đóng gói làm sau buổi demo.
+- Hiệu năng đo bằng test tích hợp trên một máy (300 lượt đặt, 100 yêu cầu đồng thời: thời gian phản hồi p95 là 437 ms; chốt ca 300 lượt trong 79 ms), chưa tính độ trễ mạng và chưa đo trên máy chủ thật.
+- Danh sách doanh nghiệp ở trang quản trị chưa phân trang.
+- Các đợt 8 và 9 mới tự kiểm tra trong phiên làm việc, chưa có lượt kiểm tra độc lập về chất lượng và bảo mật.
 
 ## 5.3 Hướng phát triển
 

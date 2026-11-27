@@ -4,6 +4,7 @@ import jakarta.annotation.PostConstruct;
 import java.time.Clock;
 import java.time.Duration;
 import java.time.Instant;
+import java.util.Map;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -12,8 +13,10 @@ import org.springframework.transaction.annotation.Transactional;
 import www.n14.config.JwtProperties;
 import www.n14.entity.account.AccountStatus;
 import www.n14.entity.account.RefreshToken;
+import www.n14.entity.account.RegistrationStatus;
 import www.n14.entity.account.UserAccount;
 import www.n14.exception.BusinessException;
+import www.n14.repository.account.PendingRegistrationRepository;
 import www.n14.repository.account.RefreshTokenRepository;
 import www.n14.repository.account.UserAccountRepository;
 import www.n14.security.JwtService;
@@ -38,6 +41,7 @@ public class AuthService {
 
     private final UserAccountRepository accounts;
     private final RefreshTokenRepository refreshTokens;
+    private final PendingRegistrationRepository registrations;
     private final PasswordEncoder passwordEncoder;
     private final JwtService jwtService;
     private final Clock clock;
@@ -71,7 +75,10 @@ public class AuthService {
             account = accounts.findById(account.getId()).orElseThrow();
         }
         if (account.getStatus() == AccountStatus.PENDING_ACTIVATION) {
-            throw new BusinessException(HttpStatus.FORBIDDEN, NOT_ACTIVATED);
+            // Đã đúng mật khẩu nên trả mã bản đăng ký để hiện nút gửi lại link (UC-01 luồng 6a) mà không lộ email nào đang chờ.
+            Map<String, Object> props = registrations.findByUserAccountIdAndStatus(account.getId(), RegistrationStatus.PENDING)
+                    .<Map<String, Object>>map(p -> Map.of("registrationId", p.getId())).orElse(Map.of());
+            throw new BusinessException(HttpStatus.FORBIDDEN, NOT_ACTIVATED, props);
         }
         if (account.getStatus() == AccountStatus.DISABLED) {
             throw new BusinessException(HttpStatus.FORBIDDEN, DISABLED);

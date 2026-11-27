@@ -27,8 +27,7 @@ export async function loginAs(page: Page, email: string, password: string, home:
 }
 
 /** Đăng ký rồi kích hoạt một doanh nghiệp mới (ở Phường Tân Thuận); trả về email Admin (mật khẩu PASSWORD). */
-export async function registerAndActivateCompany(page: Page, legalName = `Công ty E2E ${unique()}`) {
-  const email = `e2e+${unique()}@example.test`;
+export async function registerAndActivateCompany(page: Page, legalName = `Công ty E2E ${unique()}`, email = `e2e+${unique()}@example.test`) {
   await page.goto("/register/company");
   await page.getByLabel("Tên pháp lý").fill(legalName);
   await page.getByLabel("Mã số thuế").fill(`09${unique().slice(-8)}`);
@@ -78,10 +77,10 @@ const bearer = (t: string) => ({ Authorization: `Bearer ${t}` });
  * Nhà cung cấp đã xác minh và đủ hồ sơ để hiện trên trang tìm kiếm (BR-12.1): khu vực giao Phường Tân Thuận,
  * năng lực 50 đến 500, một ca. Trả về email (mật khẩu PASSWORD). displayName nên duy nhất của lần chạy.
  */
-export async function createPublicSupplier(page: Page, request: APIRequestContext, displayName: string) {
+export async function createPublicSupplier(page: Page, request: APIRequestContext, displayName: string, email?: string) {
   await ensureMealType(request, admin.email, admin.password);
   const legalName = `${displayName} TNHH`;
-  const email = await registerAndActivateSupplier(page, legalName);
+  email = await registerAndActivateSupplier(page, legalName, email);
 
   const adminToken = await token(request, admin.email, admin.password);
   const queue = (await (await request.get("/api/admin/supplier-verifications", { headers: bearer(adminToken) })).json()) as

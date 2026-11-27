@@ -31,6 +31,8 @@ public class NotificationOutbox {
     private String body;
     private String dedupeKey;
     private int attempts;
+    /** Lần thử kế tiếp sau khi gửi lỗi (V27); null là gửi được ngay. */
+    private Instant nextAttemptAt;
     private Instant sentAt;
     private String lastError;
     /** File đính kèm đọc khi gửi (thiết kế đợt 5 mục 8, đề xuất 14). */
@@ -82,8 +84,9 @@ public class NotificationOutbox {
         this.lastError = null;
     }
 
-    public void markFailed(String error) {
+    public void markFailed(String error, Instant nextAttemptAt) {
         this.attempts++;
         this.lastError = error;
+        this.nextAttemptAt = nextAttemptAt;
     }
 }

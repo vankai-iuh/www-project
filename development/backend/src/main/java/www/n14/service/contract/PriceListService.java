@@ -371,7 +371,7 @@ public class PriceListService {
      */
     @Transactional
     public PriceListResult activate(long companyId, long id) {
-        PriceListVersion owned = versions.findForCompany(id, companyId).orElseThrow(PriceListService::notFound);
+        PriceListVersion owned = ownedVisible(companyId, id);
         partnerships.lockById(owned.getPartnership().getId()).orElseThrow();
         PriceListVersion v = versions.lockById(id).orElseThrow();
         if (v.getStatus() == PriceListStatus.ACTIVE) {
@@ -497,6 +497,16 @@ public class PriceListService {
         packages.save(MealPackage.copyOf(source, line));
     }
 
+    /**
+     * Bản nháp chưa từng gửi (chưa có số phiên bản) không lộ với doanh nghiệp: 404. Bản đã gửi rồi thu hồi vẫn trả
+     * câu "không còn chờ xác nhận" của UC-17 3.1 vì doanh nghiệp đã thấy nó.
+     */
+    private PriceListVersion ownedVisible(long companyId, long id) {
+        return versions.findForCompany(id, companyId)
+                .filter(v -> v.getStatus() != PriceListStatus.DRAFT || v.getVersionNo() != null)
+                .orElseThrow(PriceListService::notFound);
+    }
+
     private PriceListVersion own(long supplierId, long id) {
         return versions.findForSupplier(id, supplierId).orElseThrow(PriceListService::notFound);
     }
@@ -513,7 +523,7 @@ public class PriceListService {
 
     /** UC-17 3.1: thu hồi, hủy, hoặc Admin khác đã phản hồi (khóa dòng nên người sau đọc trạng thái mới). */
     private PriceListVersion pendingForCompany(long companyId, long id) {
-        versions.findForCompany(id, companyId).orElseThrow(PriceListService::notFound);
+        ownedVisible(companyId, id);
         PriceListVersion v = versions.lockById(id).orElseThrow();
         if (v.getStatus() != PriceListStatus.PENDING) {
             throw new BusinessException(HttpStatus.CONFLICT, NOT_PENDING);

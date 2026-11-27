@@ -20,6 +20,8 @@ Mỗi vùng có bố cục riêng: vùng công khai nền đen (`he-thong-giao-d
 
 ```text
 Công khai (Khách)
+  /                               Trang chủ giới thiệu (cong-thong-tin-khach.md) [đã làm]
+  /for-companies, /for-suppliers  Trang giới thiệu cho doanh nghiệp, nhà cung cấp [đã làm]
   /login                          Đăng nhập (UC-03)                      [đã làm]
   /forgot-password                Quên mật khẩu (UC-41)                  [giữ chỗ]
   /reset-password?token=          Đặt lại mật khẩu (UC-41)
@@ -74,6 +76,7 @@ Quản trị nền tảng (/admin)
   /admin/supplier-verifications/:id  Xem giấy tờ, xác minh, yêu cầu bổ sung (UC-06)  [đã làm]
   /admin/companies                Danh sách doanh nghiệp (UC-42)
   /admin/companies/:id            Khóa, mở khóa, lịch sử khóa (UC-42)
+  /admin/portal-content           Nội dung trang giới thiệu (ngoài UC, cong-thong-tin-khach.md mục 10) [đã làm]
 
 Mọi vai trò đã đăng nhập
   /account                        Tài khoản cá nhân, đổi mật khẩu (UC-41)
