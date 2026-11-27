@@ -1,13 +1,9 @@
 import { useState } from "react";
 import { Link } from "react-router";
-import { toast } from "sonner";
-import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { useResendActivation } from "@/features/account/api/registration";
+import { RESEND_COOLDOWN, ResendActivationButton } from "@/features/account/components/resend-activation-button";
 import type { SubmitProblem } from "@/features/account/registration-schema";
 import { PublicShell, PublicTitle } from "./public-shell";
-
-const RESENT = "Đã gửi lại email kích hoạt.";
 
 type Done = { message?: string; registrationId?: number };
 
@@ -22,23 +18,7 @@ export function RegistrationCard({
   title: string;
   form: (props: { onDone: (res: Done) => void; renderProblem: (p: SubmitProblem) => React.ReactNode }) => React.ReactNode;
 }) {
-  const resend = useResendActivation();
   const [done, setDone] = useState<Done | null>(null);
-
-  const resendButton = (registrationId: number, label: string) => (
-    <Button
-      variant="outline"
-      disabled={resend.isPending}
-      onClick={() =>
-        resend.mutate(registrationId, {
-          onSuccess: () => toast.success(RESENT),
-          onError: (e) => toast.error(e.message),
-        })
-      }
-    >
-      {label}
-    </Button>
-  );
 
   return (
     <PublicShell wide>
@@ -54,7 +34,8 @@ export function RegistrationCard({
               <p role="status" className="rounded-lg bg-status-success-bg px-3.5 py-3 text-[0.9375rem] text-status-success">
                 {done.message}
               </p>
-              {done.registrationId && resendButton(done.registrationId, "Gửi lại email kích hoạt")}
+              {/* Email vừa gửi nên đếm ngược ngay. */}
+              {done.registrationId && <ResendActivationButton registrationId={done.registrationId} initialWait={RESEND_COOLDOWN} />}
             </div>
           ) : (
             form({
@@ -62,7 +43,7 @@ export function RegistrationCard({
               renderProblem: (p) => (
                 <div role="alert" className="space-y-3 rounded-lg bg-status-danger-bg px-3.5 py-3 text-[0.9375rem] text-destructive">
                   <p>{p.message}</p>
-                  {p.registrationId && resendButton(p.registrationId, "Gửi lại link")}
+                  {p.registrationId && <ResendActivationButton registrationId={p.registrationId} label="Gửi lại link" />}
                 </div>
               ),
             })

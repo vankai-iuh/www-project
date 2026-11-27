@@ -1,12 +1,12 @@
 # STATUS — Trạng thái dự án
 
 > File này là "trí nhớ chung" của team. Giữ **ngắn** (≤ 80 dòng): chỉ trạng thái hiện tại.
-> Lịch sử chi tiết nằm trong `docs/handoff/` (mới nhất: `2026-11-26-mai-van-khai-dot-9c-khoa-doanh-nghiep.md`), quyết định nằm trong `docs/decisions/`.
-> Cập nhật lần cuối: 2026-11-26, bởi: Mai Văn Khai và Claude (lượt 9c UC-42 commit `6aa74b8` trên `khai/dot-9-khoa-doanh-nghiep`, chưa push; handoff 26/11)
+> Lịch sử chi tiết nằm trong `docs/handoff/` (mới nhất: `2026-11-27-mai-van-khai-dot-don-cuoi.md`), quyết định nằm trong `docs/decisions/`.
+> Cập nhật lần cuối: 2026-11-27, bởi: Mai Văn Khai và Claude (đợt dọn cuối, cổng thông tin, gửi lại email kích hoạt trên `khai/dot-don-cuoi`, chưa commit; handoff 27/11)
 
 ## Giai đoạn hiện tại
 
-**Giai đoạn 1 — Đặc tả yêu cầu** (`analysis/`, chờ nhóm review) song song **Giai đoạn 3 — Develop** (bản tham khảo `development/` đủ 26/26 UC, đợt 9 lượt 9c xong 26/11)
+**Giai đoạn 1 — Đặc tả yêu cầu** (`analysis/`, chờ nhóm review) song song **Giai đoạn 3 — Develop** (bản tham khảo `development/` đủ 26/26 UC; đợt dọn cuối xong 27/11, đóng gói hoãn tới sau demo)
 
 | Giai đoạn | Trạng thái |
 |---|---|
@@ -34,7 +34,7 @@
 
 ## Tiếp theo
 
-- [ ] Push `khai/dot-9-khoa-doanh-nghiep` (commit `6aa74b8`), mở pull request lượt 9c; chạy lại Playwright toàn bộ; sau đó đợt dọn cuối theo `docs/backlog-loi-nho.md` và `docs/development-plan.md` mục 11 (kiểm thử theo kịch bản, dữ liệu demo, hiệu năng, đóng gói)
+- [ ] Commit `khai/dot-don-cuoi` (không đưa `server.port: 8089` của `application.yaml`), push, mở pull request; bật Mailpit, chạy backend với `mealplatform_demo` để V26, V27 chạy, thử luồng demo; sau demo: đóng gói (`development-plan.md` mục 11 bước 4), chuyển V26, V27 sang `enterprise-catering-platform`, bổ sung đặc tả cổng thông tin và gửi lại email kích hoạt (UC-01, UC-03)
 - [ ] Backlog trước demo: đối chiếu mã BIN ngân hàng với NAPAS, giới hạn 50 dòng suất của đơn, đo NFR-04; các dòng 7b, 7c, 9b còn lại ở `docs/backlog-loi-nho.md`; hướng dẫn tự code UC-21, UC-22, UC-32, UC-34, UC-37, UC-38, UC-41; thiết kế UC-41 mục 6 chưa ghi "Đã xác nhận"
 - [ ] Kiểm tra độc lập (`qa-reviewer`, `security-reviewer`) cho đợt 8 và đợt 9 nếu cần trước demo
 - [ ] Vẽ lại Activity UC-22 theo Q-93, Q-94 và chạy lại `build_uc_section.py`; sinh lại ảnh Class Diagram (ERD đã sinh lại)
@@ -56,7 +56,8 @@
 
 ## Đã xong
 
-- [x] Đợt 9 lượt 9b, 9c (26/11/2026): UC-21 kết thúc hợp đồng, quan hệ hợp tác (V24, PR #26 đã merge; backend 364/364, Playwright 120 đạt); UC-42 khóa, mở khóa doanh nghiệp (V25 `company.activated_at`, commit `6aa74b8`, hướng dẫn tự code viết lại; backend 373/373, Vitest 143/143, Playwright 120 đạt cộng 2 ca điều hướng sửa và chạy lại đạt); tự kiểm QA, Security PASS
+- [x] Đợt dọn cuối (27/11/2026, `khai/dot-don-cuoi`): kịch bản GĐ1 đến GĐ12 (`scenario.spec.ts`), dữ liệu demo `DEMO=1` trên `mealplatform_demo`, hiệu năng chốt đơn (p95 437 ms), sửa các dòng backlog; cổng thông tin cho khách và `/admin/portal-content` (V26, ngoài 26 UC); gửi lại email kích hoạt có thời gian chờ 60 giây, nút ở trang đăng nhập, thử lại email lỗi lâu dần (V27); backend 378/378, Vitest 152/152, Playwright 128 đạt
+- [x] Đợt 9 lượt 9b, 9c (26/11/2026, PR #26, #27 đã merge): UC-21 kết thúc hợp đồng, quan hệ hợp tác (V24, PR #26 đã merge; backend 364/364, Playwright 120 đạt); UC-42 khóa, mở khóa doanh nghiệp (V25 `company.activated_at`, commit `6aa74b8`, hướng dẫn tự code viết lại; backend 373/373, Vitest 143/143, Playwright 120 đạt cộng 2 ca điều hướng sửa và chạy lại đạt); tự kiểm QA, Security PASS
 - [x] Ba mục bảo mật backlog (26/11/2026, PR #25): CSP cho ảnh, giới hạn email quên mật khẩu, dùng lại refresh token trong 10 giây (V23); nguyên nhân thật của E2E chập chờn là thanh tab che nút
 - [x] Đợt 8 (V20, V21, Q-94) và đợt 9 phần UC-41 (V22), 25/11/2026: PR #23, #24 đã merge 26/11; tự kiểm QA, Security PASS, chưa kiểm tra độc lập
 - [x] Đợt 7 lượt 7a (25/11/2026, `19dfee4`): loại bữa nạp sẵn V17, tác vụ chuyển trạng thái, mở ca, lấp ô trống, nhắc công bố; T7-01 đến T7-12. Lượt 7b (25/11/2026): UC-32 đặt món (`/employee/menu`), UC-34 chốt đơn (tác vụ mỗi phút, mã đơn Q-92), hủy lượt đặt khi vô hiệu hóa nhân viên; T7-13, T7-20 đến T7-47, T7-70, T7-71; backend 268/268, Vitest 117/117, Playwright 108 đạt. Lượt 7c (25/11/2026): UC-37 giao hàng (`/supplier/orders`), UC-38 xác nhận nhận hàng (`/company/orders`), nhắc đơn tồn 08:00; V19 sửa lỗi mã đơn trùng giữa nhà cung cấp; T7-50 đến T7-73; backend 281/281, Vitest 127/127, Playwright 110 đạt; `qa-reviewer` APPROVED, `security-reviewer` PASS; PR #21 đã merge

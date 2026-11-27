@@ -49,10 +49,12 @@ export type ContractTerms = { effectiveDate: string; startDate: string; endDate:
 
 const TERMS_2030: ContractTerms = { effectiveDate: "2030-01-15", startDate: "2030-02-01", endDate: "2030-12-31", weekdays: ["MON", "TUE"] };
 
-export async function confirmedContract(page: Page, request: APIRequestContext, prefix: string, terms: ContractTerms = TERMS_2030) {
+/** opts: tên doanh nghiệp, email cố định của hai bên (dữ liệu demo); bỏ trống thì sinh mới mỗi lần chạy. */
+export async function confirmedContract(page: Page, request: APIRequestContext, prefix: string, terms: ContractTerms = TERMS_2030,
+  opts: { companyName?: string; supplierEmail?: string; companyEmail?: string } = {}) {
   const displayName = `${prefix} ${unique()}`;
-  const supplierEmail = await createPublicSupplier(page, request, displayName);
-  const companyEmail = await registerAndActivateCompany(page);
+  const supplierEmail = await createPublicSupplier(page, request, displayName, opts.supplierEmail);
+  const companyEmail = await registerAndActivateCompany(page, opts.companyName, opts.companyEmail);
   await sendInvitationApi(request, companyEmail, await supplierIdByName(request, displayName));
   const sup = await bearer(request, supplierEmail);
   const invitations = await ok(request.get("/api/supplier/invitations", { headers: sup }));

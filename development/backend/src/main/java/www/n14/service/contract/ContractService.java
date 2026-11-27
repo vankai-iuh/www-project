@@ -30,6 +30,7 @@ import www.n14.entity.account.AccountStatus;
 import www.n14.entity.account.OrganizationType;
 import www.n14.entity.account.Address;
 import www.n14.entity.account.Company;
+import www.n14.entity.account.CompanyStatus;
 import www.n14.entity.account.UserAccount;
 import www.n14.entity.account.Ward;
 import www.n14.entity.contract.BillingCycle;
@@ -48,6 +49,7 @@ import www.n14.exception.BusinessException;
 import www.n14.exception.GlobalExceptionHandler;
 import www.n14.file.FileStorage;
 import www.n14.file.StoredFile;
+import www.n14.repository.account.CompanyRepository;
 import www.n14.repository.account.UserAccountRepository;
 import www.n14.repository.account.WardRepository;
 import www.n14.repository.contract.ContractRepository;
@@ -103,6 +105,8 @@ public class ContractService {
     // Câu lỗi từng trường (thiết kế đợt 5 mục 5.2); câu chung là câu 6.1.
     static final String REQUIRED = "Vui lòng nhập thông tin này.";
     static final String TOO_LONG = "Tối đa %d ký tự.";
+    static final String INVALID_CHARS = "Nội dung chứa ký tự không hợp lệ.";
+    private static final Pattern CONTROL = Pattern.compile("[\\p{Cntrl}&&[^\\r\\n\\t]]");
     static final String SCOPES_REQUIRED = "Vui lòng thêm ít nhất một loại bữa.";
     static final String MEAL_TYPE_REQUIRED = "Vui lòng chọn loại bữa.";
     static final String MEAL_TYPE_NOT_SERVED = "Loại bữa không có trong ca phục vụ của nhà cung cấp.";
@@ -145,6 +149,7 @@ public class ContractService {
     private final ContractRepository contracts;
     private final ContractTemplateRepository templates;
     private final PartnershipRepository partnerships;
+    private final CompanyRepository companies;
     private final PriceListVersionRepository versions;
     private final KitchenRepository kitchens;
     private final WardRepository wards;
@@ -182,6 +187,10 @@ public class ContractService {
     public ContractResult create(long supplierId, long partnershipId, long templateId) {
         ownPartnership(supplierId, partnershipId);
         Partnership p = partnerships.lockById(partnershipId).orElseThrow();
+        // BR-42.2: khóa dòng doanh nghiệp như CompanyLockService.lock, nên hợp đồng không lọt khi đang bị khóa.
+        if (companies.findForUpdate(p.getCompany().getId()).orElseThrow().getStatus() != CompanyStatus.ACTIVE) {
+            throw new BusinessException(HttpStatus.CONFLICT, NOT_ELIGIBLE);
+        }
         checkEligible(p);
         var template = templates.findById(templateId)
                 .orElseThrow(() -> new BusinessException(HttpStatus.NOT_FOUND, TEMPLATE_NOT_FOUND));
@@ -714,6 +723,8 @@ public class ContractService {
             }
         } else if (value.strip().length() > max) {
             e.put(path, TOO_LONG.formatted(max));
+        } else if (CONTROL.matcher(value).find()) {
+            e.put(path, INVALID_CHARS);   // openhtmltopdf ném lỗi với ký tự điều khiển
         }
     }
 

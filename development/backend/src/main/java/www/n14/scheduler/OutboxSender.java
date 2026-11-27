@@ -2,10 +2,13 @@ package www.n14.scheduler;
 
 import jakarta.mail.MessagingException;
 import java.time.Clock;
+import java.time.Duration;
 import java.time.Instant;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.core.io.FileSystemResource;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.mail.MailException;
 import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.mail.javamail.MimeMessageHelper;
@@ -19,7 +22,8 @@ import www.n14.repository.notification.NotificationOutboxRepository;
 
 /**
  * Gửi email trong hàng đợi (0.6 bước 5). Gửi SMTP nằm ngoài giao dịch; mỗi dòng ghi kết quả trong
- * giao dịch ngắn riêng, nên một email lỗi không ảnh hưởng các email khác. Thử tối đa 5 lần (NFR-13).
+ * giao dịch ngắn riêng, nên một email lỗi không ảnh hưởng các email khác. Thử tối đa 5 lần (NFR-13), lần sau
+ * cách lần trước 30 giây, 1, 2, 4 phút (V27) để hàng đợi quét mỗi 5 giây mà lỗi SMTP ngắn không làm hết lượt thử.
  * shortcut: không khóa dòng (SKIP LOCKED) vì ứng dụng chạy một tiến trình (ADR-004) và fixedDelay
  * không cho hai lần chạy chồng nhau; chạy nhiều tiến trình thì phải khóa dòng.
  */
@@ -29,6 +33,8 @@ import www.n14.repository.notification.NotificationOutboxRepository;
 public class OutboxSender {
 
     static final int MAX_ATTEMPTS = 5;
+    static final Duration RETRY_BASE = Duration.ofSeconds(30);
+    private static final Pageable BATCH = PageRequest.of(0, 20);
     private static final int ERROR_MAX_LENGTH = 500;
 
     private final NotificationOutboxRepository outbox;
@@ -38,16 +44,17 @@ public class OutboxSender {
     private final Clock clock;
     private final FileStorage files;
 
-    @Scheduled(fixedDelayString = "${app.mail.send-delay:PT30S}", initialDelayString = "${app.mail.send-delay:PT30S}")
+    @Scheduled(fixedDelayString = "${app.mail.send-delay:PT5S}", initialDelayString = "${app.mail.send-delay:PT5S}")
     public void sendPending() {
-        for (NotificationOutbox email : outbox.findTop20BySentAtIsNullAndAttemptsLessThanOrderByIdAsc(MAX_ATTEMPTS)) {
+        for (NotificationOutbox email : outbox.findDue(MAX_ATTEMPTS, Instant.now(clock), BATCH)) {
             String error = send(email);
             tx.executeWithoutResult(s -> {
                 NotificationOutbox row = outbox.findById(email.getId()).orElseThrow();
                 if (error == null) {
                     row.markSent(Instant.now(clock));
                 } else {
-                    row.markFailed(error);
+                    // Lần lỗi thứ n chờ RETRY_BASE x 2^(n-1).
+                    row.markFailed(error, Instant.now(clock).plus(RETRY_BASE.multipliedBy(1L << row.getAttempts())));
                 }
             });
         }
@@ -61,7 +68,7 @@ public class OutboxSender {
             var helper = new MimeMessageHelper(message, attachment, "UTF-8");
             helper.setFrom(mail.from());
             helper.setTo(email.getRecipientEmail());
-            helper.setSubject(email.getSubject());
+            helper.setSubject(email.getSubject().replaceAll("[\\r\\n]+", " "));   // tên tổ chức có xuống dòng không tách header
             helper.setText(email.getBody(), true);
             if (attachment) {
                 // File thiếu trên đĩa làm send ném MailException: ghi lỗi, thử lại như lỗi SMTP.

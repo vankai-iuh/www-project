@@ -215,6 +215,10 @@ class PriceListTests extends IntegrationTest {
         // doanh nghiệp không thấy bản nháp
         as(company, get("/api/company/price-lists/{id}", id)).andExpect(status().isNotFound());
         as(company, get("/api/company/partners/{p}", partnershipId)).andExpect(jsonPath("$.priceLists").isEmpty());
+        // bản nháp chưa gửi: thao tác cũng 404, không dò được bản nháp tồn tại
+        as(company, post("/api/company/price-lists/{id}/confirm", id)).andExpect(status().isNotFound());
+        as(company, post("/api/company/price-lists/{id}/activate", id)).andExpect(status().isNotFound());
+        send(company, post("/api/company/price-lists/{id}/reject", id), Map.of("reason", "x")).andExpect(status().isNotFound());
 
         LocalDate proposed = today().plusDays(3);
         saveDraft(id, proposed, null);
