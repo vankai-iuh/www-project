@@ -10,16 +10,28 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import com.jayway.jsonpath.JsonPath;
 import jakarta.servlet.http.Cookie;
 import java.time.Duration;
+import java.time.Instant;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
 import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MvcResult;
 import org.springframework.test.web.servlet.ResultActions;
+import www.n14.exception.BusinessException;
+import www.n14.service.account.AuthService;
 import www.n14.support.IntegrationTest;
 
 /** UC-03 và hướng dẫn 0.4: các trường hợp ở mục Kiểm thử của hai hướng dẫn. */
 class AuthTests extends IntegrationTest {
 
     private static final String EMAIL = "lan@anphat.vn";
+
+    @Autowired AuthService authService;
 
     private ResultActions login(String email, String password) throws Exception {
         return mvc.perform(post("/api/account/auth/login").contentType(MediaType.APPLICATION_JSON)
@@ -72,6 +84,40 @@ class AuthTests extends IntegrationTest {
         login(EMAIL, PASSWORD).andExpect(status().isOk());
         assertThat(jdbc.queryForObject("select failed_login_count from user_account where id = ?", Integer.class, id))
                 .isZero();
+    }
+
+    /** BR-03.5: gửi song song không vượt được giới hạn 5 lần, vì login khóa dòng tài khoản lúc đọc. */
+    @Test
+    void concurrentWrongPasswordsStillLockAfterFive() throws Exception {
+        long id = companyAccount(EMAIL, "EMPLOYEE", "ACTIVE", "ACTIVE");
+        int n = 10;
+        CountDownLatch start = new CountDownLatch(1);
+        ExecutorService pool = Executors.newFixedThreadPool(n);
+        try {
+            List<Future<Integer>> results = new ArrayList<>();
+            for (int i = 0; i < n; i++) {
+                results.add(pool.submit(() -> {
+                    start.await();
+                    try {
+                        authService.login(EMAIL, "sai");
+                        return 200;
+                    } catch (BusinessException e) {
+                        return e.getStatus().value();
+                    }
+                }));
+            }
+            start.countDown();
+            List<Integer> statuses = new ArrayList<>();
+            for (Future<Integer> f : results) {
+                statuses.add(f.get());
+            }
+            assertThat(statuses).filteredOn(s -> s == 401).hasSize(5);
+            assertThat(statuses).filteredOn(s -> s == 429).hasSize(5);
+        } finally {
+            pool.shutdownNow();
+        }
+        assertThat(jdbc.queryForObject("select locked_until from user_account where id = ?", Instant.class, id))
+                .isNotNull();
     }
 
     @Test
