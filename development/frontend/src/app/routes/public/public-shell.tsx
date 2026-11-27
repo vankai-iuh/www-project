@@ -22,7 +22,7 @@ export function PublicHeader() {
     <header className="sticky top-0 z-20 border-b border-separator-dark bg-surface-dark/90 text-white backdrop-blur-xl">
       <div className="mx-auto flex h-14 max-w-[1120px] items-center justify-between gap-2 px-4 md:px-6">
         <Link to="/" className="flex items-center gap-2 font-bold whitespace-nowrap" onClick={close}>
-          <span className="size-7 shrink-0 rounded-[9px] bg-brand-yellow" aria-hidden="true" />
+          <span className="size-7 shrink-0 rounded-[9px] bg-brand-primary" aria-hidden="true" />
           Suất ăn doanh nghiệp
         </Link>
         <nav aria-label="Điều hướng chính" className="hidden gap-6 text-[0.9375rem] md:flex">
@@ -80,7 +80,7 @@ export function PublicFooter() {
   return (
     <footer className="bg-surface-dark py-10 text-[0.9375rem] text-white">
       <div className="mx-auto max-w-[1120px] px-4 md:px-6">
-        <Link to="/" className="flex items-center gap-2 font-bold"><span className="size-7 rounded-[9px] bg-brand-yellow" aria-hidden="true" />Suất ăn doanh nghiệp</Link>
+        <Link to="/" className="flex items-center gap-2 font-bold"><span className="size-7 rounded-[9px] bg-brand-primary" aria-hidden="true" />Suất ăn doanh nghiệp</Link>
         <div className="my-6 grid gap-6 md:grid-cols-[2fr_1fr_1fr]">
           <p className="text-on-dark-muted">{data?.footer.description}</p>
           {col("Doanh nghiệp", [["/register/company", "Đăng ký doanh nghiệp"], ["/suppliers", "Tìm nhà cung cấp"]])}
