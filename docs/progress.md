@@ -3,6 +3,32 @@
 > Mỗi lần thay đổi tài liệu hoặc code thì thêm **một mục ở đầu file**. File này là "ảnh chụp" tiến độ theo thời gian; trạng thái hiện tại xem `docs/STATUS.md`.
 > Mẫu: `## YYYY-MM-DD HH:MM — <người> — <tóm tắt>` · Nội dung · Mã liên quan · File · Tiến độ.
 
+## 2026-11-27, Mai Văn Khai và Claude: chạy Playwright sau khi đổi màu
+
+- Lượt 1 lỗi do môi trường: `application-local.yaml` trỏ `mealplatform_demo`, Playwright tự bật backend nên dữ liệu E2E ghi vào cơ sở dữ liệu demo trong khi test đọc `mealplatform` (lỗi "Không thấy email kích hoạt"). Để lại trong `mealplatform_demo` 97 tài khoản `e2e+…@example.test` trạng thái `PENDING_ACTIVATION` cùng bản đăng ký và email trong hàng đợi; năm tài khoản demo cố định không đổi. Đã xóa theo yêu cầu của Mai Văn Khai trong một transaction: 97 dòng mỗi bảng `account_token`, `notification_outbox`, `pending_registration`, `user_account` (chưa kích hoạt nên chưa có doanh nghiệp, nhà cung cấp); `mealplatform_demo` còn đúng năm tài khoản demo.
+- Lượt 2 chạy kèm `SPRING_DATASOURCE_URL=jdbc:postgresql://localhost:5678/mealplatform` cho backend (chỉ `spring-boot:run`, không dùng với `mvnw test`): 128 đạt, 2 bỏ qua có chủ đích, 0 lỗi (20,4 phút).
+- Tiến độ Q-xx: 93/94 đã chốt (không đổi).
+
+## 2026-11-27, Mai Văn Khai và Claude: thêm màu "cần chú ý" cho khối báo việc đang chờ
+
+- Khối "Có N hồ sơ chờ xác minh" ở trang chủ quản trị mang màu thương hiệu `#008272`, gần màu thành công nên dễ đọc thành đã xong. Thêm biến `--attention: #ffd166` và `--attention-foreground: #111111` (Mai Văn Khai chọn; chữ đen 13,10:1), lớp `bg-attention`, `text-attention-foreground`. Quy tắc: màu thương hiệu chỉ cho trang trí, nút, logo; khối báo trạng thái hoặc việc cần làm dùng màu theo nghĩa.
+- File: `development/frontend/src/index.css`, `app/routes/admin/dashboard-page.tsx`; `design/ui/he-thong-giao-dien.md` (mục 2.1, 2.5, 5), `xem-truoc-giao-dien.html` (khối "Bảng giá chờ xác nhận" dùng `block-attention`) cùng hai ảnh `xem-truoc-giao-dien-*.png` chụp lại. Cùng nhánh `refactor-brand-color-tokens-2026-11-27`, chưa commit.
+- Quay lại: trong `dashboard-page.tsx` đổi `bg-attention text-attention-foreground` thành `bg-brand-primary text-brand-primary-foreground`, xóa hai biến `--attention` trong `index.css` (cả hai dòng `--color-attention` trong `@theme`); hoặc chỉ đổi giá trị `--attention`.
+- Kiểm tra: build, lint, Vitest 152/152 đạt; đã xem ảnh trang xem trước 1280 px. Chưa xem trang chủ quản trị thật (backend không chạy), chưa chạy Playwright.
+- Tiến độ Q-xx: 93/94 đã chốt (không đổi).
+
+## 2026-11-27, Mai Văn Khai và Claude: đổi màu thương hiệu, gom màu về bốn biến
+
+- Theo yêu cầu: màu vàng `#FFE86D` đổi thành `#008272`, xanh dương `#73CAFB` đổi thành `#D5E5F3`; vòng focus `--ring` giữ `#73CAFB`. Chữ trên màu chính chuyển sang trắng (chữ đen chỉ đạt 3,99:1); thẻ câu hỏi thường gặp thêm đổ bóng vì khối màu phụ gần trùng nền trang.
+- Để sau này đổi màu chỉ sửa một chỗ: đổi tên biến `--brand-yellow`, `--brand-blue` thành `--brand-primary`, `--brand-secondary`, thêm `--brand-primary-foreground`, `--brand-secondary-foreground`; `--accent`, `--accent-foreground` lấy theo màu chính. Biến thể nút `brand-blue` đổi tên thành `brand-secondary`. Cách đổi và lịch sử giá trị ghi ở `design/ui/he-thong-giao-dien.md` mục 2.5.
+- Nhánh `refactor-brand-color-tokens-2026-11-27` (tách từ `main` sau PR #28), chưa commit.
+- File: `development/frontend/src/index.css`, `components/ui/button.tsx`, `app/routes/app-layout.tsx`, `app/routes/admin/dashboard-page.tsx`, `app/routes/public/portal-pages.tsx`, `app/routes/public/public-shell.tsx`; `design/ui/he-thong-giao-dien.md` (mục 1, 2.1, 2.4, 2.5 mới, 3a, 4, 5, 7), `xem-truoc-giao-dien.html`, `xem-truoc-cong-thong-tin.html` (biến và tên lớp theo vai trò) cùng 8 ảnh chụp `xem-truoc-*.png` chụp lại.
+- Quay lại màu cũ, chọn một trong hai cách:
+  1. Chỉ đổi giá trị: trong `:root` của `index.css` đặt `--brand-primary: #ffe86d; --brand-primary-foreground: #111111; --brand-secondary: #73cafb; --brand-secondary-foreground: #111111;`, sửa tương tự `:root` của hai trang xem trước. Giữ cấu trúc biến mới.
+  2. Bỏ toàn bộ thay đổi: khi chưa commit, `git checkout main` rồi `git restore` các file trên (hoặc xóa nhánh); khi đã commit, `git revert <commit>`.
+- Kiểm tra: `npm run build` (gồm `tsc`), lint, Vitest 152/152 đạt; đã xem ảnh hai trang xem trước ở 1280 px và 375 px. Chưa chạy Playwright, chưa xem ứng dụng thật (backend không chạy); không có test chụp ảnh so sánh nên test không phát hiện lỗi màu.
+- Tiến độ Q-xx: 93/94 đã chốt (không đổi).
+
 ## 2026-11-27, Mai Văn Khai và Claude: handoff đợt dọn cuối
 
 - Cập nhật `docs/STATUS.md` (đợt dọn cuối sang Đã xong, bước tiếp theo: commit `khai/dot-don-cuoi`, bật Mailpit, thử luồng demo); tạo `docs/handoff/2026-11-27-mai-van-khai-dot-don-cuoi.md`.

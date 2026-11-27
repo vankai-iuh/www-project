@@ -8,7 +8,7 @@
      Chọn trang bằng #home, #for-companies, #for-suppliers. Thẻ nhà cung cấp ở khối 4 là dữ liệu minh họa. -->
 <style>
   :root {
-    --black:#111111; --white:#FFFFFF; --yellow:#FFE86D; --blue:#73CAFB; --bg:#F5F5F7;
+    --black:#111111; --white:#FFFFFF; --brand-primary:#008272; --brand-primary-fg:#FFFFFF; --brand-secondary:#D5E5F3; --brand-secondary-fg:#111111; --bg:#F5F5F7;
     --text-2:#4A4A4A; --text-3:#707070; --on-dark-2:#A1A1A6; --input:#8E8E93; --separator:#E5E5EA; --separator-dark:#2C2C2E;
     --fill:#F0F0F0; --ring:#73CAFB; --success:#1D7A3A;
     --shadow-card:0 1px 2px rgba(0,0,0,.04),0 4px 16px rgba(0,0,0,.05);
@@ -22,7 +22,7 @@
     border-bottom:1px solid var(--separator-dark); color:var(--white); }
   header .wrap { height:100%; display:flex; align-items:center; justify-content:space-between; gap:8px; }
   .brand { display:flex; align-items:center; gap:8px; font-weight:700; font-size:17px; white-space:nowrap; text-decoration:none; }
-  .logo { width:28px; height:28px; border-radius:9px; background:var(--yellow); flex:none; }
+  .logo { width:28px; height:28px; border-radius:9px; background:var(--brand-primary); flex:none; }
   .nav-main { display:none; gap:24px; font-size:15px; }
   .nav-main a { text-decoration:none; padding:4px 0; }
   .nav-main a:hover, .nav-main a[aria-current="page"] { text-decoration:underline; text-underline-offset:6px; }
@@ -40,7 +40,7 @@
   .sheet a.btn { display:flex; margin:16px 0; border-bottom:0; }
   .btn { display:inline-flex; align-items:center; justify-content:center; height:44px; padding:0 20px; border-radius:9999px; border:1px solid transparent;
     font:600 16px var(--font); cursor:pointer; white-space:nowrap; text-decoration:none; }
-  .btn-yellow { background:var(--yellow); color:var(--black); } .btn-blue { background:var(--blue); color:var(--black); }
+  .btn-brand { background:var(--brand-primary); color:var(--brand-primary-fg); } .btn-brand-2 { background:var(--brand-secondary); color:var(--brand-secondary-fg); }
   .btn-black { background:var(--black); color:var(--white); } .btn-black:hover { background:#333; }
   .btn:focus-visible, a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible { outline:2px solid var(--ring); outline-offset:2px; }
   .full { width:100%; }
@@ -65,7 +65,7 @@
   .grid { display:grid; gap:16px; }
   .num { width:32px; height:32px; border-radius:9999px; background:var(--black); color:var(--white); display:grid; place-items:center; font-weight:600; font-size:15px; margin-bottom:12px; }
   .accent { border-radius:24px; padding:32px 20px; }
-  .accent-yellow { background:var(--yellow); } .accent-blue { background:var(--blue); }
+  .accent-brand { background:var(--brand-primary); color:var(--brand-primary-fg); } .accent-brand-2 { background:var(--brand-secondary); color:var(--brand-secondary-fg); }
   .accent .card { box-shadow:none; }
   .card ul { margin:8px 0 12px; padding-left:20px; font-size:15px; line-height:22px; color:var(--text-2); }
   .card .link { font-weight:600; font-size:15px; text-underline-offset:4px; }
@@ -123,7 +123,7 @@
     </nav>
     <div class="nav-right">
       <a class="login" href="#login">Đăng nhập</a>
-      <a class="btn btn-yellow" href="#register">Đăng ký</a>
+      <a class="btn btn-brand" href="#register">Đăng ký</a>
       <button class="menu-btn" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="sheet"><span></span></button>
     </div>
   </div>
@@ -133,7 +133,7 @@
     <a href="#for-companies">Doanh nghiệp</a>
     <a href="#for-suppliers">Nhà cung cấp</a>
     <a href="#suppliers">Tìm nhà cung cấp</a>
-    <a class="btn btn-yellow full" href="#register">Đăng ký</a>
+    <a class="btn btn-brand full" href="#register">Đăng ký</a>
   </div>
 </div>
 
@@ -144,8 +144,8 @@
       <h1>Kết nối doanh nghiệp với nhà cung cấp suất ăn công nghiệp</h1>
       <p class="lead">Tìm nhà cung cấp đã được xác minh, thống nhất bảng giá và hợp đồng ngay trên hệ thống, để nhân viên tự đặt suất ăn theo thực đơn tuần.</p>
       <div class="actions">
-        <a class="btn btn-yellow" href="#suppliers">Tìm nhà cung cấp</a>
-        <a class="btn btn-blue" href="#register-company">Đăng ký doanh nghiệp</a>
+        <a class="btn btn-brand" href="#suppliers">Tìm nhà cung cấp</a>
+        <a class="btn btn-brand-2" href="#register-company">Đăng ký doanh nghiệp</a>
       </div>
       <p class="muted-dark">Bạn là nhà cung cấp? <a href="#register-supplier">Đăng ký nhà cung cấp</a></p>
       <form class="card quick" onsubmit="return false" aria-label="Tìm nhanh nhà cung cấp">
@@ -173,7 +173,7 @@
 
   <section class="block">
     <div class="wrap">
-      <div class="accent accent-yellow">
+      <div class="accent accent-brand">
         <div class="block-head"><h2>Dành cho ai</h2></div>
         <div class="grid grid-3">
           <div class="card"><h3>Doanh nghiệp</h3><ul><li>Tìm và so sánh nhà cung cấp đã xác minh</li><li>Xác nhận bảng giá, hợp đồng</li><li>Tạo tài khoản cho từng nhân viên</li></ul><a class="link" href="#for-companies">Tìm hiểu thêm</a></div>
@@ -197,7 +197,7 @@
 
   <section class="block" style="padding-top:0">
     <div class="wrap">
-      <div class="accent accent-blue">
+      <div class="accent accent-brand-2">
         <div class="block-head"><h2>Câu hỏi thường gặp</h2></div>
         <details><summary>Giá trên hồ sơ nhà cung cấp có phải giá chính thức không?</summary><p>Không. Đó là giá tham khảo; giá chính thức theo bảng giá hai bên xác nhận.</p></details>
         <details><summary>Khi nào nhà cung cấp xuất hiện trên trang tìm kiếm?</summary><p>Khi quản trị nền tảng đã xác minh tài khoản và nhà cung cấp đã khai đủ thông tin bắt buộc của hồ sơ.</p></details>
@@ -214,7 +214,7 @@
     <div class="wrap">
       <h1>Dành cho doanh nghiệp</h1>
       <p class="lead">Quản lý suất ăn của nhân viên với các nhà cung cấp đang hợp tác, từ bảng giá, hợp đồng tới đơn hàng và thanh toán.</p>
-      <div class="actions"><a class="btn btn-yellow" href="#register-company">Đăng ký doanh nghiệp</a><a class="btn btn-blue" href="#suppliers">Tìm nhà cung cấp</a></div>
+      <div class="actions"><a class="btn btn-brand" href="#register-company">Đăng ký doanh nghiệp</a><a class="btn btn-brand-2" href="#suppliers">Tìm nhà cung cấp</a></div>
     </div>
   </section>
   <section class="block" style="background:var(--white)">
@@ -224,7 +224,7 @@
       <div class="card" style="margin-top:24px;background:var(--bg);box-shadow:none"><h3>Một doanh nghiệp, nhiều nhà cung cấp</h3><p class="sub">Doanh nghiệp có thể hợp tác với nhiều nhà cung cấp cùng lúc; dữ liệu đơn hàng và thanh toán tách theo từng hợp đồng.</p></div>
     </div>
   </section>
-  <section class="block"><div class="wrap"><div class="accent accent-yellow cta"><h2 style="margin:0">Bắt đầu với tài khoản doanh nghiệp</h2><a class="btn btn-black" href="#register-company">Đăng ký doanh nghiệp</a></div></div></section>
+  <section class="block"><div class="wrap"><div class="accent accent-brand cta"><h2 style="margin:0">Bắt đầu với tài khoản doanh nghiệp</h2><a class="btn btn-black" href="#register-company">Đăng ký doanh nghiệp</a></div></div></section>
 </div>
 
 <div class="page" id="page-for-suppliers">
@@ -232,7 +232,7 @@
     <div class="wrap">
       <h1>Dành cho nhà cung cấp</h1>
       <p class="lead">Giới thiệu bếp tới doanh nghiệp, nhận lời mời hợp tác và quản lý thực đơn, giao hàng, bảng kê trên một tài khoản.</p>
-      <div class="actions"><a class="btn btn-yellow" href="#register-supplier">Đăng ký nhà cung cấp</a><a class="btn btn-blue" href="#login">Đăng nhập</a></div>
+      <div class="actions"><a class="btn btn-brand" href="#register-supplier">Đăng ký nhà cung cấp</a><a class="btn btn-brand-2" href="#login">Đăng nhập</a></div>
     </div>
   </section>
   <section class="block" style="background:var(--white)">
@@ -242,7 +242,7 @@
       <p class="note" style="margin-top:16px">Mỗi nhà cung cấp dùng một tài khoản cho mọi chức năng.</p>
     </div>
   </section>
-  <section class="block"><div class="wrap"><div class="accent accent-yellow cta"><h2 style="margin:0">Đưa bếp của bạn lên nền tảng</h2><a class="btn btn-black" href="#register-supplier">Đăng ký nhà cung cấp</a></div></div></section>
+  <section class="block"><div class="wrap"><div class="accent accent-brand cta"><h2 style="margin:0">Đưa bếp của bạn lên nền tảng</h2><a class="btn btn-black" href="#register-supplier">Đăng ký nhà cung cấp</a></div></div></section>
 </div>
 </main>
 

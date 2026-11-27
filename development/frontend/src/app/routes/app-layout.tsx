@@ -21,7 +21,7 @@ export function AppLayout() {
     <div className="min-h-svh pb-[calc(4rem+env(safe-area-inset-bottom))] md:pb-0">
       <header className="sticky top-0 z-20 flex h-14 items-center justify-between border-b border-separator-dark bg-surface-dark/90 px-4 text-white backdrop-blur-xl md:px-6">
         <div className="flex items-center gap-2 font-bold whitespace-nowrap">
-          <span className="grid size-7 place-items-center rounded-[9px] bg-brand-yellow text-foreground" aria-hidden="true">
+          <span className="grid size-7 place-items-center rounded-[9px] bg-brand-primary text-brand-primary-foreground" aria-hidden="true">
             <ForkKnifeIcon weight="bold" className="size-4" />
           </span>
           <span className="hidden sm:inline">Suất ăn doanh nghiệp</span>
