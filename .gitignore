@@ -41,3 +41,11 @@ graphify-out/.graphify_build_state.json
 graphify-out/.graphify_labels.pending.json
 graphify-out/.graphify_detect.json
 graphify-out/cost.json
+
+# Archify skills, cài riêng trên từng máy
+.claude/skills/archify/
+.claude/skills/archify-pr/
+skills-lock.json
+
+# Understand-Anything knowledge graph (generated)
+.ua/
