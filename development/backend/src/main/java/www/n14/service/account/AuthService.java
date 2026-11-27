@@ -51,29 +51,28 @@ public class AuthService {
     public record Tokens(String accessToken, String refreshToken) {
     }
 
-    /** noRollbackFor: lần sai mật khẩu vẫn được ghi dù phương thức ném lỗi. */
+    /** noRollbackFor: lần sai mật khẩu vẫn được ghi dù phương thức ném lỗi. Dòng tài khoản bị khóa từ lúc đọc (BR-03.5). */
     @Transactional(noRollbackFor = BusinessException.class)
     public Tokens login(String email, String password) {
         Instant now = Instant.now(clock);
-        UserAccount account = accounts.findByEmail(email.strip()).orElse(null);
+        UserAccount account = accounts.findByEmailForLogin(email.strip()).orElse(null);
         if (account == null) {
-            passwordEncoder.matches(password, dummyHash);           // cùng thời gian phản hồi như khi có tài khoản (BR-03.6)
+            // passwordEncoder.matches(password, dummyHash);           // cùng thời gian phản hồi như khi có tài khoản (BR-03.6)
             throw new BusinessException(HttpStatus.UNAUTHORIZED, WRONG_CREDENTIALS);
         }
         if (account.getLockedUntil() != null && account.getLockedUntil().isAfter(now)) {
             throw new BusinessException(HttpStatus.TOO_MANY_REQUESTS, LOCKED);
         }
         if (account.getPasswordHash() == null || !passwordEncoder.matches(password, account.getPasswordHash())) {
-            accounts.incrementFailedLogins(account.getId());
-            if (accounts.failedLoginCount(account.getId()) >= MAX_FAILED) {
-                accounts.resetFailedLogins(account.getId(), now.plus(LOCK_DURATION));
+            account.setFailedLoginCount(account.getFailedLoginCount() + 1);
+            if (account.getFailedLoginCount() >= MAX_FAILED) {
+                account.setFailedLoginCount(0);
+                account.setLockedUntil(now.plus(LOCK_DURATION));
             }
             throw new BusinessException(HttpStatus.UNAUTHORIZED, WRONG_CREDENTIALS);
         }
-        if (account.getFailedLoginCount() > 0 || account.getLockedUntil() != null) {
-            accounts.resetFailedLogins(account.getId(), null);
-            account = accounts.findById(account.getId()).orElseThrow();
-        }
+        account.setFailedLoginCount(0);
+        account.setLockedUntil(null);
         if (account.getStatus() == AccountStatus.PENDING_ACTIVATION) {
             // Đã đúng mật khẩu nên trả mã bản đăng ký để hiện nút gửi lại link (UC-01 luồng 6a) mà không lộ email nào đang chờ.
             Map<String, Object> props = registrations.findByUserAccountIdAndStatus(account.getId(), RegistrationStatus.PENDING)
