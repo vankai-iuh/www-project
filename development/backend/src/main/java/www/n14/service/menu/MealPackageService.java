@@ -147,6 +147,9 @@ public class MealPackageService {
         return response(p);
     }
 
+    static final int MAX_ITEMS = 500;
+    static final String TOO_MANY_ITEMS = "Một gói tối đa %d cơ cấu món.";
+
     private record Built(Map<Long, DishCategory> categories, Map<Long, DishStructureItem> items) {}
 
     /** Nhóm, cơ cấu món phải thuộc nhà cung cấp (không thì 404), rồi kiểm cơ cấu (400 kèm errors theo đường dẫn). */
@@ -158,6 +161,10 @@ public class MealPackageService {
                 categoryIds.add(g.dishCategoryId());
                 itemIds.addAll(g.structureItemIds());
             }
+        }
+        // Câu IN của PostgreSQL tối đa 65.535 tham số; gói thật chỉ vài chục cơ cấu món.
+        if (itemIds.size() > MAX_ITEMS) {
+            throw new BusinessException(HttpStatus.BAD_REQUEST, TOO_MANY_ITEMS.formatted(MAX_ITEMS));
         }
         Map<Long, DishCategory> foundCategories = categories.findBySupplierIdAndIdIn(supplierId, categoryIds).stream()
                 .collect(Collectors.toMap(DishCategory::getId, Function.identity()));

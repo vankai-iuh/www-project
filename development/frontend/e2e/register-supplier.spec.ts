@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { pickLocation } from "./address.ts";
-import { latestActivationToken } from "./db.ts";
+import { ageActivationLinks, latestActivationToken } from "./db.ts";
 import { fillSupplierForm, newTaxCode, PASSWORD, submitButton, unique } from "./supplier-helpers.ts";
 
 // UC-02 theo design/ui/UC-02-dang-ky-nha-cung-cap.md mục 6. Helper dùng chung ở supplier-helpers.ts.
@@ -8,7 +8,7 @@ import { fillSupplierForm, newTaxCode, PASSWORD, submitButton, unique } from "./
 test("đăng ký, kích hoạt, trang đăng nhập hiện câu chờ xác minh, đăng nhập vào trang nhà cung cấp", async ({ page }) => {
   const email = `e2e+${unique()}@example.test`;
   await page.goto("/register");
-  await page.getByRole("link", { name: /Nhà cung cấp/ }).click();
+  await page.getByRole("main").getByRole("link", { name: /Nhà cung cấp/ }).click();
   await expect(page).toHaveURL(/\/register\/supplier$/);
 
   await fillSupplierForm(page, newTaxCode(), email);
@@ -28,9 +28,11 @@ test("đăng ký, kích hoạt, trang đăng nhập hiện câu chờ xác minh,
 
 test("mã số thuế đang chờ kích hoạt: câu 4.6 có nút gửi lại link", async ({ page }) => {
   const taxCode = newTaxCode();
+  const first = `e2e+${unique()}@example.test`;
   await page.goto("/register/supplier");
-  await fillSupplierForm(page, taxCode, `e2e+${unique()}@example.test`);
+  await fillSupplierForm(page, taxCode, first);
   await expect(page.getByRole("status")).toBeVisible();
+  ageActivationLinks(first);
 
   await page.goto("/register/supplier");
   await fillSupplierForm(page, taxCode, `e2e+${unique()}@example.test`);

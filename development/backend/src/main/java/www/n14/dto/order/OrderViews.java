@@ -17,6 +17,9 @@ public final class OrderViews {
 
     private OrderViews() {}
 
+    /** Số dòng suất tối đa của một đơn khi giao, nhận (giao diện gửi đủ mọi dòng). */
+    static final int MAX_LINES = 500;
+
     public record OrderRow(Long id, String orderCode, LocalDate serviceDate, String mealTypeName, String companyName,
             String supplierName, String deliveryAddress, Instant expectedDeliveryAt, int totalPortions,
             OrderStatus status) {}
@@ -41,9 +44,9 @@ public final class OrderViews {
 
     public record DeliverLine(@NotNull Long lineId, @NotNull @Min(0) Integer deliveredQty) {}
 
-    public record DeliverRequest(@Size(max = 50) List<@Valid @NotNull DeliverLine> lines, @Size(max = 1000) String note) {}
+    public record DeliverRequest(@Size(max = MAX_LINES) List<@Valid @NotNull DeliverLine> lines, @Size(max = 1000) String note) {}
 
     public record ReceiveLine(@NotNull Long lineId, @NotNull @Min(0) Integer acceptedQty) {}
 
-    public record ReceiveRequest(@Size(max = 50) List<@Valid @NotNull ReceiveLine> lines, @Size(max = 1000) String note) {}
+    public record ReceiveRequest(@Size(max = MAX_LINES) List<@Valid @NotNull ReceiveLine> lines, @Size(max = 1000) String note) {}
 }

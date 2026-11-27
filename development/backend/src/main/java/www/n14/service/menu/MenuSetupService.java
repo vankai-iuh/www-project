@@ -290,6 +290,9 @@ public class MenuSetupService {
         Map<Long, Dish> active = dishes.findForList(supplierId, null, RecordStatus.ACTIVE).stream()
                 .collect(Collectors.toMap(Dish::getId, d -> d));
         Map<Long, Dish> chosen = new LinkedHashMap<>();
+        if (r.defaults() != null && r.defaults().size() > items.size()) {
+            throw field(DISH_INVALID, "defaults");   // mỗi cơ cấu món tối đa một món mặc định
+        }
         for (ServingMenuRequest.DefaultInput d : r.defaults() == null ? List.<ServingMenuRequest.DefaultInput>of() : r.defaults()) {
             if (d.dishId() == null) {
                 continue;

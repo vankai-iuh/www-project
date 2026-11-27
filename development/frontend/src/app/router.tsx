@@ -8,7 +8,8 @@ import LoginPage from "./routes/public/login-page";
 import RegisterCompanyPage from "./routes/public/register-company-page";
 import RegisterSupplierPage from "./routes/public/register-supplier-page";
 import RegisterPage from "./routes/public/register-page";
-import MealTypesPage from "./routes/public/meal-types-page";
+import { ForCompaniesPage, ForSuppliersPage, HomePage } from "./routes/public/portal-pages";
+import PortalContentPage from "./routes/admin/portal-content-page";
 import MealTypeCreatePage from "./routes/admin/meal-type-create-page";
 import AdminDashboardPage from "./routes/admin/dashboard-page";
 import SupplierVerificationsPage from "./routes/admin/supplier-verifications-page";
@@ -56,7 +57,9 @@ export const router = createBrowserRouter([
   { path: "/register/supplier", element: <RegisterSupplierPage /> },
   { path: "/activate", element: <ActivatePage /> },
   { path: "/set-password", element: <SetPasswordPage /> },
-  { path: "/meal-types", element: <MealTypesPage /> },
+  { path: "/home", element: <HomePage /> },
+  { path: "/for-companies", element: <ForCompaniesPage /> },
+  { path: "/for-suppliers", element: <ForSuppliersPage /> },
   { path: "/suppliers", element: <SuppliersPage /> },
   { path: "/suppliers/:id", element: <SupplierProfilePublicPage /> },
   {
@@ -74,6 +77,7 @@ export const router = createBrowserRouter([
           { path: "/admin/supplier-verifications/:supplierId", element: <SupplierVerificationDetailPage /> },
           { path: "/admin/companies", element: <CompaniesPage /> },
           { path: "/admin/companies/:id", element: <CompanyDetailPage /> },
+          { path: "/admin/portal-content", element: <PortalContentPage /> },
           { path: "/admin/meal-types/new", element: <MealTypeCreatePage /> },
         ],
       },

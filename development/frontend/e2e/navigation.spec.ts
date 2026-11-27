@@ -16,7 +16,7 @@ test("menu quản trị đúng chỗ theo cỡ màn hình và chuyển trang đ�
   const other = page.getByRole("navigation", { name: isMobile ? "Menu" : "Thanh tab" });
   await expect(menu).toBeVisible();
   await expect(other).toBeHidden();
-  await expect(menu.getByRole("link")).toHaveCount(4);
+  await expect(menu.getByRole("link")).toHaveCount(5);
   await expect(menu.getByRole("link", { name: "Thêm" })).toHaveCount(0);
 
   await menu.getByRole("link", { name: "Doanh nghiệp" }).click();

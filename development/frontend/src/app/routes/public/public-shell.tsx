@@ -1,11 +1,106 @@
-import { Link } from "react-router";
+import { ListIcon, XIcon } from "@phosphor-icons/react";
+import { useState } from "react";
+import { Link, NavLink } from "react-router";
+import { Button } from "@/components/ui/button";
+import { usePortalContent } from "@/features/account/api/portal-content";
+import { homePath, useSession } from "@/lib/auth/session";
 
-/** Nền đen của trang công khai, nội dung căn giữa (design/ui/he-thong-giao-dien.md mục 5). */
+// Khung chung của vùng công khai (design/ui/cong-thong-tin-khach.md mục 2).
+const LINKS = [
+  { to: "/for-companies", label: "Doanh nghiệp" },
+  { to: "/for-suppliers", label: "Nhà cung cấp" },
+  { to: "/suppliers", label: "Tìm nhà cung cấp" },
+];
+
+/** Thanh đầu trang đen của mọi trang công khai; điện thoại gom liên kết vào menu trượt. */
+export function PublicHeader() {
+  const { status, user } = useSession();
+  const [open, setOpen] = useState(false);
+  const close = () => setOpen(false);
+  const signedIn = status === "authenticated";
+  return (
+    <header className="sticky top-0 z-20 border-b border-separator-dark bg-surface-dark/90 text-white backdrop-blur-xl">
+      <div className="mx-auto flex h-14 max-w-[1120px] items-center justify-between gap-2 px-4 md:px-6">
+        <Link to="/" className="flex items-center gap-2 font-bold whitespace-nowrap" onClick={close}>
+          <span className="size-7 shrink-0 rounded-[9px] bg-brand-yellow" aria-hidden="true" />
+          Suất ăn doanh nghiệp
+        </Link>
+        <nav aria-label="Điều hướng chính" className="hidden gap-6 text-[0.9375rem] md:flex">
+          {LINKS.map((l) => (
+            <NavLink key={l.to} to={l.to} className="underline-offset-[6px] hover:underline aria-[current=page]:underline">{l.label}</NavLink>
+          ))}
+        </nav>
+        <div className="flex items-center gap-1 text-[0.9375rem] md:gap-4">
+          {status !== "loading" && (signedIn ? (
+            <Button asChild variant="brand" size="sm" className="hidden md:inline-flex"><Link to={homePath(user?.roles)}>Vào trang của tôi</Link></Button>
+          ) : (
+            <>
+              <Link to="/login" className="whitespace-nowrap hover:underline">Đăng nhập</Link>
+              <Button asChild variant="brand" size="sm" className="hidden md:inline-flex"><Link to="/register">Đăng ký</Link></Button>
+            </>
+          ))}
+          <button
+            type="button"
+            className="grid size-11 place-items-center rounded-full hover:bg-white/10 md:hidden"
+            aria-label={open ? "Đóng menu" : "Mở menu"}
+            aria-expanded={open}
+            aria-controls="public-menu"
+            onClick={() => setOpen((o) => !o)}
+          >
+            {open ? <XIcon className="size-6" aria-hidden="true" /> : <ListIcon className="size-6" aria-hidden="true" />}
+          </button>
+        </div>
+      </div>
+      {open && (
+        <nav id="public-menu" aria-label="Điều hướng chính" className="border-t border-separator-dark bg-surface-dark px-4 pb-4 md:hidden"
+          onKeyDown={(e) => e.key === "Escape" && close()}>
+          {LINKS.map((l) => (
+            <NavLink key={l.to} to={l.to} onClick={close} className="flex min-h-11 items-center border-b border-separator-dark aria-[current=page]:underline">{l.label}</NavLink>
+          ))}
+          <Button asChild variant="brand" className="mt-4 w-full">
+            {signedIn ? <Link to={homePath(user?.roles)} onClick={close}>Vào trang của tôi</Link> : <Link to="/register" onClick={close}>Đăng ký</Link>}
+          </Button>
+        </nav>
+      )}
+    </header>
+  );
+}
+
+/** Chân trang của trang giới thiệu và trang tìm nhà cung cấp; câu chữ do quản trị sửa (mục 10). */
+export function PublicFooter() {
+  const { data } = usePortalContent();
+  const col = (title: string, links: [string, string][]) => (
+    <div>
+      <h2 className="mb-2 text-[0.9375rem] font-semibold">{title}</h2>
+      <ul className="space-y-1.5">
+        {links.map(([to, label]) => <li key={to}><Link to={to} className="text-on-dark-muted hover:text-white hover:underline">{label}</Link></li>)}
+      </ul>
+    </div>
+  );
+  return (
+    <footer className="bg-surface-dark py-10 text-[0.9375rem] text-white">
+      <div className="mx-auto max-w-[1120px] px-4 md:px-6">
+        <Link to="/" className="flex items-center gap-2 font-bold"><span className="size-7 rounded-[9px] bg-brand-yellow" aria-hidden="true" />Suất ăn doanh nghiệp</Link>
+        <div className="my-6 grid gap-6 md:grid-cols-[2fr_1fr_1fr]">
+          <p className="text-on-dark-muted">{data?.footer.description}</p>
+          {col("Doanh nghiệp", [["/register/company", "Đăng ký doanh nghiệp"], ["/suppliers", "Tìm nhà cung cấp"]])}
+          {col("Nhà cung cấp", [["/register/supplier", "Đăng ký nhà cung cấp"], ["/login", "Đăng nhập"]])}
+        </div>
+        {data?.footer.bottomNote && <p className="border-t border-separator-dark pt-4 text-[0.8125rem] text-on-dark-muted">{data.footer.bottomNote}</p>}
+      </div>
+    </footer>
+  );
+}
+
+/** Nền đen của trang biểu mẫu công khai (đăng nhập, đăng ký, kích hoạt), có thanh đầu trang chung. */
 export function PublicShell({ children, wide = false }: { children: React.ReactNode; wide?: boolean }) {
   return (
-    <main className="flex min-h-svh items-center justify-center bg-surface-dark px-4 py-10">
-      <div className={`w-full ${wide ? "max-w-2xl" : "max-w-sm"}`}>{children}</div>
-    </main>
+    <div className="flex min-h-svh flex-col bg-surface-dark">
+      <PublicHeader />
+      <main className="flex flex-1 items-center justify-center px-4 py-10">
+        <div className={`w-full ${wide ? "max-w-2xl" : "max-w-sm"}`}>{children}</div>
+      </main>
+    </div>
   );
 }
 
@@ -14,18 +109,13 @@ export function PublicTitle({ children }: { children: React.ReactNode }) {
   return <h1 className="text-[1.375rem] leading-7 font-semibold">{children}</h1>;
 }
 
-/** Trang công khai rộng (tìm và xem hồ sơ nhà cung cấp): thanh đầu đen có Đăng nhập, Đăng ký; nội dung nền sáng. */
+/** Trang công khai rộng (tìm và xem hồ sơ nhà cung cấp): nội dung nền sáng giữa thanh đầu trang và chân trang. */
 export function PublicPage({ children }: { children: React.ReactNode }) {
   return (
-    <div className="min-h-svh">
-      <header className="sticky top-0 z-20 flex h-14 items-center justify-between border-b border-separator-dark bg-surface-dark/90 px-4 text-white backdrop-blur-xl md:px-6">
-        <Link to="/" className="font-bold whitespace-nowrap">Suất ăn doanh nghiệp</Link>
-        <nav aria-label="Tài khoản" className="flex items-center gap-4 text-[0.9375rem]">
-          <Link to="/login" className="hover:underline">Đăng nhập</Link>
-          <Link to="/register" className="hover:underline">Đăng ký</Link>
-        </nav>
-      </header>
-      <main className="mx-auto max-w-[1120px] space-y-6 px-4 py-6 md:px-6 md:py-8">{children}</main>
+    <div className="flex min-h-svh flex-col">
+      <PublicHeader />
+      <main className="mx-auto w-full max-w-[1120px] flex-1 space-y-6 px-4 py-6 md:px-6 md:py-8">{children}</main>
+      <PublicFooter />
     </div>
   );
 }

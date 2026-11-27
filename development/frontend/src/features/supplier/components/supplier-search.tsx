@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Controller, useForm, useWatch } from "react-hook-form";
+import { useSearchParams } from "react-router";
 import { ErrorBox } from "@/components/error-box";
 import { ProvinceWardFields } from "@/components/province-ward-fields";
 import { Button } from "@/components/ui/button";
@@ -20,9 +21,13 @@ const H1 = "text-[1.75rem] leading-[2.125rem] font-bold md:text-[2.125rem] md:le
  * ("/suppliers" cho khách, "/company/suppliers" cho Admin doanh nghiệp).
  */
 export function SupplierSearch({ basePath }: { basePath: string }) {
-  const form = useForm<SearchFilter>({ defaultValues: EMPTY_FILTER });
+  // Ô tìm nhanh của trang chủ giới thiệu gửi q, province, wardId trên địa chỉ (design/ui/cong-thong-tin-khach.md mục 3).
+  const [params] = useSearchParams();
+  const fromUrl = params.has("q") || params.has("wardId");
+  const initial: SearchFilter = { ...EMPTY_FILTER, q: params.get("q") ?? "", province: params.get("province") ?? "", wardId: params.get("wardId") ?? "" };
+  const form = useForm<SearchFilter>({ defaultValues: initial });
   // Lần tải đầu không gửi wardId để backend áp khu vực mặc định của công ty (BR-12.2); bấm "Tìm" thì gửi đúng giá trị trên ô.
-  const [applied, setApplied] = useState<{ filter: SearchFilter; sendWard: boolean }>({ filter: EMPTY_FILTER, sendWard: false });
+  const [applied, setApplied] = useState<{ filter: SearchFilter; sendWard: boolean }>({ filter: initial, sendWard: fromUrl });
   const [filtersOpen, setFiltersOpen] = useState(false);
   const search = useSupplierSearch(applied.filter, applied.sendWard);
   const mealTypes = useMealTypes();
@@ -30,11 +35,11 @@ export function SupplierSearch({ basePath }: { basePath: string }) {
   const seeded = useRef(false);
 
   useEffect(() => {
-    if (seeded.current || !defaultWard) return;
+    if (seeded.current || !defaultWard || fromUrl) return;
     seeded.current = true;
     form.setValue("province", String(defaultWard.provinceId));
     form.setValue("wardId", String(defaultWard.id));
-  }, [defaultWard, form]);
+  }, [defaultWard, form, fromUrl]);
 
   const province = useWatch({ control: form.control, name: "province" });
   const items = search.data?.pages.flatMap((p) => p.items) ?? [];

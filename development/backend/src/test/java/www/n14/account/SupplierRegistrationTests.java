@@ -340,6 +340,7 @@ class SupplierRegistrationTests extends IntegrationTest {
         assertThat(registrationFileCount()).isEqualTo(files);
 
         String first = latestToken();
+        clock.advance(Duration.ofMinutes(1));
         mvc.perform(post("/api/public/registrations/{id}/resend", id)).andExpect(status().isNoContent());
         assertThat(jdbc.queryForList("select subject from notification_outbox", String.class))
                 .hasSize(2).containsOnly("Kích hoạt tài khoản nhà cung cấp");
