@@ -71,8 +71,8 @@ function Cta({ title, to, label }: { title: string; to: string; label: string })
   return (
     <section className="py-12">
       <div className={WRAP}>
-        <div className="grid items-center gap-4 rounded-3xl bg-brand-yellow p-6 md:grid-cols-[1fr_auto] md:p-10">
-          <h2 className={H2}>{title}</h2>
+        <div className="grid items-center gap-4 rounded-3xl bg-brand-primary p-6 md:grid-cols-[1fr_auto] md:p-10">
+          <h2 className={`${H2} text-brand-primary-foreground`}>{title}</h2>
           <Button asChild><Link to={to}>{label}</Link></Button>
         </div>
       </div>
@@ -134,7 +134,7 @@ export function HomePage() {
           <Hero title={home.heroTitle} lead={home.heroLead}>
             <Actions>
               <Button asChild variant="brand"><Link to="/suppliers">Tìm nhà cung cấp</Link></Button>
-              <Button asChild variant="brand-blue"><Link to="/register/company">Đăng ký doanh nghiệp</Link></Button>
+              <Button asChild variant="brand-secondary"><Link to="/register/company">Đăng ký doanh nghiệp</Link></Button>
             </Actions>
             <p className="mt-4 text-[0.9375rem] text-on-dark-muted">
               Bạn là nhà cung cấp? <Link to="/register/supplier" className="text-white underline underline-offset-4">Đăng ký nhà cung cấp</Link>
@@ -159,8 +159,8 @@ export function HomePage() {
 
           <section className="pt-12" aria-labelledby="who-title">
             <div className={WRAP}>
-              <div className="rounded-3xl bg-brand-yellow p-6 md:p-10">
-                <h2 id="who-title" className={`${H2} mb-6`}>Dành cho ai</h2>
+              <div className="rounded-3xl bg-brand-primary p-6 md:p-10">
+                <h2 id="who-title" className={`${H2} mb-6 text-brand-primary-foreground`}>Dành cho ai</h2>
                 <div className="grid gap-4 md:grid-cols-3">
                   {([["Doanh nghiệp", home.company, "/for-companies"], ["Nhân viên", home.employee, null], ["Nhà cung cấp", home.supplier, "/for-suppliers"]] as const)
                     .map(([title, a, to]) => (
@@ -181,11 +181,11 @@ export function HomePage() {
           {home.faq.length > 0 && (
             <section className="pb-12" aria-labelledby="faq-title">
               <div className={WRAP}>
-                <div className="rounded-3xl bg-brand-blue p-6 md:p-10">
-                  <h2 id="faq-title" className={`${H2} mb-6`}>Câu hỏi thường gặp</h2>
+                <div className="rounded-3xl bg-brand-secondary p-6 md:p-10">
+                  <h2 id="faq-title" className={`${H2} mb-6 text-brand-secondary-foreground`}>Câu hỏi thường gặp</h2>
                   <div className="space-y-2">
                     {home.faq.map((f, i) => (
-                      <details key={i} className="group rounded-2xl bg-card px-5">
+                      <details key={i} className="group rounded-2xl bg-card px-5 shadow-card">
                         <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-3 font-semibold [&::-webkit-details-marker]:hidden">
                           {f.question}
                           <span className="text-xl font-normal group-open:hidden" aria-hidden="true">+</span>
@@ -214,7 +214,7 @@ export function ForCompaniesPage() {
           <Hero title="Dành cho doanh nghiệp" lead={c.lead}>
             <Actions>
               <Button asChild variant="brand"><Link to="/register/company">Đăng ký doanh nghiệp</Link></Button>
-              <Button asChild variant="brand-blue"><Link to="/suppliers">Tìm nhà cung cấp</Link></Button>
+              <Button asChild variant="brand-secondary"><Link to="/suppliers">Tìm nhà cung cấp</Link></Button>
             </Actions>
           </Hero>
           <section className="bg-card py-12" aria-labelledby="co-steps">
@@ -243,7 +243,7 @@ export function ForSuppliersPage() {
           <Hero title="Dành cho nhà cung cấp" lead={s.lead}>
             <Actions>
               <Button asChild variant="brand"><Link to="/register/supplier">Đăng ký nhà cung cấp</Link></Button>
-              <Button asChild variant="brand-blue"><Link to="/login">Đăng nhập</Link></Button>
+              <Button asChild variant="brand-secondary"><Link to="/login">Đăng nhập</Link></Button>
             </Actions>
           </Hero>
           <section className="bg-card py-12" aria-labelledby="su-steps">

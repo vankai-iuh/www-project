@@ -4,10 +4,10 @@
 
 ## 1. Nguyên tắc
 
-- Màu chủ đạo là đen `#111111`, đi cùng trắng, vàng lemon `#FFE86D` và xanh dương blueberry `#73CAFB`, như trang "How Sharebite works for companies": thanh điều hướng, phần mở đầu và chân trang màu đen; các khối nhấn xen kẽ màu vàng, xanh dương, trắng.
+- Màu chủ đạo là đen `#111111`, đi cùng trắng, màu thương hiệu chính `#008272` (xanh lá đậm) và màu thương hiệu phụ `#D5E5F3` (xanh nhạt). Bố cục theo trang "How Sharebite works for companies": thanh điều hướng, phần mở đầu và chân trang màu đen; các khối nhấn xen kẽ màu thương hiệu chính, màu thương hiệu phụ, trắng. Giá trị màu thương hiệu đổi ngày 27/11/2026 (mục 2.5).
 - Phần làm việc của ứng dụng (biểu mẫu, danh sách, bảng dữ liệu) đặt trên nền sáng và thẻ trắng như iOS, vì chữ nhỏ và bảng dày đặc trên nền đen khó đọc lâu. Màu đen dùng cho thanh đầu trang, trang công khai (đăng nhập, đăng ký, kích hoạt) và khối nhấn.
 - Kiểu dáng như iOS: chữ to, rõ, ít trang trí; khoảng trắng rộng; bo góc mềm; đổ bóng rất nhẹ; vùng bấm tối thiểu 44 px.
-- Nút bo tròn dạng viên thuốc như Sharebite. Trên nền đen: nút vàng hoặc xanh dương, chữ đen. Trên nền sáng, vàng hoặc xanh dương: nút đen, chữ trắng.
+- Nút bo tròn dạng viên thuốc như Sharebite. Trên nền đen: nút màu thương hiệu chính (chữ trắng) hoặc phụ (chữ đen). Trên nền sáng hoặc khối màu thương hiệu: nút đen, chữ trắng.
 - Đủ độ tương phản WCAG AA: chữ thường từ 4,5:1, viền ô nhập và biểu tượng từ 3:1. Các cặp màu dưới đây đã tính độ tương phản.
 
 ## 2. Màu
@@ -18,10 +18,12 @@
 |---|---|---|---|
 | Đen | `#111111` | Thanh đầu trang, nền trang công khai, khối nhấn tối, nút chính trên nền sáng, chữ chính | Nền navbar, hero, testimonial, form, footer; nút trên khối màu |
 | Trắng | `#FFFFFF` | Thẻ, ô nhập, hộp thoại; chữ trên nền đen | Khối bài viết, thẻ trong khối xanh |
-| Vàng (lemon) | `#FFE86D` | Nút hành động chính trên nền đen; khối nhấn; trạng thái đang chờ | Nút "Book A Demo" trên navbar, khối "Discover how Sharebite works" |
-| Xanh dương (blueberry) | `#73CAFB` | Nút thứ hai trên nền đen; khối nhấn; vòng focus; trạng thái thông tin | Nút ở hero và form, khối "How companies leverage Sharebite" |
+| Thương hiệu chính (`--brand-primary`) | `#008272`, chữ trên nền này `#FFFFFF` | Nút hành động chính trên nền đen; khối nhấn; ô biểu tượng ứng dụng; ô đang chọn trong danh sách chọn (`--accent`) | Vị trí nút "Book A Demo" trên navbar, khối "Discover how Sharebite works" |
+| Thương hiệu phụ (`--brand-secondary`) | `#D5E5F3`, chữ trên nền này `#111111` | Nút thứ hai trên nền đen; khối nhấn | Vị trí nút ở hero và form, khối "How companies leverage Sharebite" |
+| Cần chú ý (`--attention`) | `#FFD166`, chữ trên nền này `#111111` | Khối báo việc đang chờ xử lý (vd "Có N hồ sơ chờ xác minh"); màu theo nghĩa, không đổi theo màu thương hiệu | |
+| Vòng focus (`--ring`) | `#73CAFB` | Vòng focus của mọi ô nhập, nút; đứng riêng, không đổi theo màu thương hiệu | |
 
-Độ tương phản đã tính: chữ đen trên vàng 15,30; chữ đen trên xanh dương 10,40; chữ trắng trên đen 18,88; chữ vàng trên đen 15,30; chữ xanh dương trên đen 10,40. Không dùng chữ trắng trên vàng hoặc xanh dương (trắng trên xanh dương chỉ 1,82).
+Độ tương phản đã tính: chữ trắng trên màu chính 4,73; chữ đen trên màu chính chỉ 3,99 nên không dùng; chữ đen trên màu phụ 14,68; chữ trắng trên đen 18,88; nút màu chính trên nền đen 3,99 (đạt mức 3:1 của thành phần giao diện). Không dùng chữ trắng trên màu phụ (1,29). Khối màu phụ gần trùng nền trang (1,18) nên thẻ trắng bên trong có đổ bóng `--shadow-card`.
 
 ### 2.2. Màu trung tính
 
@@ -58,11 +60,24 @@ Năm màu chữ do Claude chọn đậm hơn màu pastel cùng họ của Shareb
 
 | Nút | Trên nền sáng | Trên nền đen | Ghi chú |
 |---|---|---|---|
-| Chính | Nền `#111111`, chữ trắng; rê chuột `#333333` | Nền vàng `#FFE86D`, chữ `#111111` | Mỗi màn hình một nút chính |
-| Thứ hai | Nền trắng, viền `#8E8E93`, chữ `#111111` | Nền xanh dương `#73CAFB`, chữ `#111111` | |
+| Chính | Nền `#111111`, chữ trắng; rê chuột `#333333` | Nền màu chính `#008272`, chữ `#FFFFFF` (biến thể `brand`) | Mỗi màn hình một nút chính |
+| Thứ hai | Nền trắng, viền `#8E8E93`, chữ `#111111` | Nền màu phụ `#D5E5F3`, chữ `#111111` (biến thể `brand-secondary`) | |
 | Nhạt | Trong suốt, chữ `#111111`; rê chuột `#F0F0F0` | Trong suốt, chữ trắng; rê chuột `rgba(255,255,255,0.1)` | Vd "Đăng xuất" |
 | Nguy hiểm | Nền `#D70015`, chữ trắng | Như trên nền sáng | Vd "Hủy lần thu" |
 | Vòng focus | Viền 2 px `#73CAFB` cách 2 px | Như nhau | Như vòng focus của iOS |
+
+### 2.5. Đổi màu thương hiệu và lịch sử giá trị
+
+Mọi màn hình dùng màu thương hiệu qua bốn biến trong `:root` của `development/frontend/src/index.css`: `--brand-primary`, `--brand-primary-foreground`, `--brand-secondary`, `--brand-secondary-foreground`. `--accent` của shadcn lấy theo `--brand-primary`. Đổi màu chỉ sửa bốn dòng này, không sửa component. Mỗi lần đổi phải tính lại tương phản: chữ trên nền màu từ 4,5:1, nút trên nền đen từ 3:1; chọn màu chữ `#FFFFFF` hoặc `#111111` cho đạt. Hai trang xem trước dùng biến cùng tên (`--brand-primary-fg`, `--brand-secondary-fg`), sửa trong `:root` của từng trang.
+
+| Ngày | `--brand-primary` / chữ | `--brand-secondary` / chữ | `--ring` | Ghi chú |
+|---|---|---|---|---|
+| 19/11/2026 | `#FFE86D` / `#111111` | `#73CAFB` / `#111111` | `#73CAFB` | Bộ màu Sharebite ban đầu (tên biến cũ `--brand-yellow`, `--brand-blue`) |
+| 27/11/2026 | `#008272` / `#FFFFFF` | `#D5E5F3` / `#111111` | `#73CAFB` | Mai Văn Khai yêu cầu; vòng focus giữ nguyên |
+
+Quy tắc: màu thương hiệu chỉ dùng cho trang trí, nút và logo; khối báo trạng thái hoặc việc cần làm dùng màu theo nghĩa (`--attention` cho việc đang chờ; ô thông báo dùng `--status-*-bg` ở mục 2.3). Lý do: màu chính `#008272` gần màu thành công `#1D7A3A`, khối báo việc chờ mang màu này dễ bị đọc thành đã xong. `--attention` thêm ngày 27/11/2026 (Mai Văn Khai chọn), chữ đen trên nền 13,10:1, khối tách khỏi nền trang 1,32:1; cùng họ vàng với huy hiệu Đang chờ.
+
+Quay lại bộ màu cũ: điền giá trị dòng 19/11/2026 vào bốn biến trên (và `:root` của hai trang xem trước); không cần sửa nơi khác.
 
 ## 3. Chữ
 
@@ -84,7 +99,7 @@ Body 16 px thay vì 17 px của iOS để biểu mẫu dài gọn hơn; ô nhậ
 ## 3a. Biểu tượng
 
 - Bộ biểu tượng Phosphor (phosphoricons.com), gói `@phosphor-icons/react`; theo yêu cầu của Mai Văn Khai ngày 19/11/2026, thay `lucide-react`. `components.json` đặt `"iconLibrary": "phosphor"` nên component thêm bằng `npx shadcn@latest add` tự dùng Phosphor.
-- Độ đậm `regular` cho biểu tượng thường (nét mảnh như SF Symbols của iOS); `bold` cho biểu tượng nhỏ trên nền màu (vd biểu tượng ứng dụng trên ô vàng); `fill` cho trạng thái đang chọn (vd mục điều hướng hiện tại).
+- Độ đậm `regular` cho biểu tượng thường (nét mảnh như SF Symbols của iOS); `bold` cho biểu tượng nhỏ trên nền màu (vd biểu tượng ứng dụng trên ô màu thương hiệu chính); `fill` cho trạng thái đang chọn (vd mục điều hướng hiện tại).
 - Cỡ: 16 px trong nút và ô nhập, 20 px trong danh sách, 24 px ở thanh điều hướng.
 - Biểu tượng luôn đi kèm chữ, hoặc có `aria-label` khi đứng một mình (vd nút đóng hộp thoại); biểu tượng trang trí gắn `aria-hidden`.
 - Import từng biểu tượng theo tên có hậu tố `Icon` (vd `import { ForkKnifeIcon } from "@phosphor-icons/react"`) để Vite chỉ đóng gói biểu tượng được dùng.
@@ -96,7 +111,7 @@ Body 16 px thay vì 17 px của iOS để biểu mẫu dài gọn hơn; ô nhậ
 | Nút, huy hiệu | 9999 px (viên thuốc, như nút 100 px của Sharebite) | Không |
 | Ô nhập, ô chọn | 12 px | Không; focus có vòng xanh dương |
 | Thẻ, nhóm danh sách | 16 px | `0 1px 2px rgba(0,0,0,0.04), 0 4px 16px rgba(0,0,0,0.05)` trên nền sáng; không đổ bóng trên nền đen |
-| Khối nhấn (vàng, xanh dương, đen) trong trang làm việc | 24 px | Không |
+| Khối nhấn (màu thương hiệu chính, phụ, đen) trong trang làm việc | 24 px | Không |
 | Hộp thoại, bảng trượt từ dưới lên (điện thoại) | 24 px | `0 12px 40px rgba(0,0,0,0.12)` |
 | Menu thả xuống, thông báo ngắn | 14 px | `0 4px 24px rgba(0,0,0,0.08)` |
 
@@ -108,7 +123,7 @@ Biến `--radius` của shadcn đặt 12 px.
 - Lề trang: 16 px trên điện thoại, 24 px từ `md`; nội dung rộng tối đa 1120 px căn giữa.
 - Thanh đầu trang: cao 56 px, nền đen trong mờ `rgba(17,17,17,0.88)` với làm mờ phía sau (`backdrop-filter: blur(20px)`), chữ trắng, đường kẻ mảnh `#2C2C2E` ở dưới; dính ở đầu trang khi cuộn. Dưới 640 px (điện thoại) chỉ còn biểu tượng ứng dụng và nút "Đăng xuất"; tên ứng dụng, họ tên và tên tổ chức ẩn (khi chạy thử ở 375 px, giữ đủ thì tràn và bị cắt).
 - Trang công khai (đăng nhập, đăng ký, kích hoạt): nền đen toàn trang, tiêu đề lớn chữ trắng, biểu mẫu đặt trong thẻ trắng ở giữa; nút chính trong thẻ trắng là nút đen.
-- Trang làm việc sau đăng nhập: nền `#F5F5F7`, thẻ trắng; được dùng một khối nhấn màu (vàng, xanh dương hoặc đen) ở đầu trang chủ của từng vai trò để nêu việc quan trọng nhất, như cách Sharebite xen khối màu giữa các phần.
+- Trang làm việc sau đăng nhập: nền `#F5F5F7`, thẻ trắng; được dùng một khối nhấn màu (màu thương hiệu chính, phụ, đen, hoặc màu cần chú ý khi khối báo việc đang chờ, mục 2.5) ở đầu trang chủ của từng vai trò để nêu việc quan trọng nhất, như cách Sharebite xen khối màu giữa các phần.
 - Biểu mẫu: nhóm ô trong thẻ trắng có tiêu đề nhóm (kiểu "inset grouped" của iOS); nhãn trên ô; ô cao 44 px; câu lỗi dưới ô cỡ Footnote màu lỗi.
 - Danh sách: hàng cao tối thiểu 56 px, đường phân cách mảnh thụt lề trái như iOS; máy tính có thể dùng bảng (Data Table) cùng màu và bo góc.
 - Huy hiệu trạng thái không xuống dòng và không bị co; chữ bên cạnh xuống dòng thay cho huy hiệu.
@@ -130,14 +145,14 @@ Khi được xác nhận, các giá trị trên ghi vào `src/index.css` qua bi�
 | `--primary` / `--primary-foreground` | `#111111` / `#FFFFFF` |
 | `--secondary` / `--secondary-foreground` | `#F0F0F0` / `#111111` |
 | `--muted` / `--muted-foreground` | `#F0F0F0` / `#707070` |
-| `--accent` / `--accent-foreground` | `#FFE86D` / `#111111` |
+| `--accent` / `--accent-foreground` | `var(--brand-primary)` / `var(--brand-primary-foreground)` |
 | `--destructive` | `#D70015` |
 | `--border` | `#E5E5EA` |
 | `--input` | `#8E8E93` |
 | `--ring` | `#73CAFB` |
 | `--radius` | `0.75rem` (12 px) |
 
-Thêm biến riêng `--brand-yellow`, `--brand-blue`, `--surface-dark`, `--text-on-dark-muted` và các màu trạng thái để dùng qua lớp Tailwind (vd nút vàng trên nền đen). Chế độ tối toàn ứng dụng chưa làm ở giai đoạn 1.
+Thêm biến riêng `--brand-primary`, `--brand-primary-foreground`, `--brand-secondary`, `--brand-secondary-foreground`, `--surface-dark`, `--text-on-dark-muted` và các màu trạng thái để dùng qua lớp Tailwind (vd `bg-brand-primary text-brand-primary-foreground`). Chế độ tối toàn ứng dụng chưa làm ở giai đoạn 1.
 
 ## 8. Đã xác nhận (19/11/2026)
 

@@ -9,9 +9,9 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default: "bg-primary text-primary-foreground hover:bg-primary/85",
-        // Trên nền đen (mục 2.4): nút chính vàng, nút thứ hai xanh dương, chữ luôn đen.
-        brand: "bg-brand-yellow text-foreground hover:bg-brand-yellow/85",
-        "brand-blue": "bg-brand-blue text-foreground hover:bg-brand-blue/85",
+        // Trên nền đen (mục 2.4): nút chính màu thương hiệu chính, nút thứ hai màu thương hiệu phụ.
+        brand: "bg-brand-primary text-brand-primary-foreground hover:bg-brand-primary/85",
+        "brand-secondary": "bg-brand-secondary text-brand-secondary-foreground hover:bg-brand-secondary/85",
         outline:
           "border-input bg-card hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:border-input dark:bg-input/30 dark:hover:bg-input/50",
         secondary:
