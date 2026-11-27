@@ -293,6 +293,16 @@ class ScheduledJobsTests extends MenuFixture {
         assertThat(outbox(MenuSchedule.REMINDER)).isZero();
     }
 
+    @Test
+    @DisplayName("BR-29.4 hợp đồng chấm dứt trước tuần kế tiếp (ngày chấm dứt) thì không nhắc")
+    void noReminderAfterTerminationDate() throws Exception {
+        week();
+        jdbc.update("update contract set termination_date = ? where id = ?", monday.minusDays(1), contractId);
+        at(monday.minusDays(3).atTime(17, 30));
+        assertThat(schedule.remindDue()).isZero();
+        assertThat(outbox(MenuSchedule.REMINDER)).isZero();
+    }
+
     /** Tên sự kiện email trong notification_outbox (MenuScheduleService). */
     static final class MenuSchedule {
         static final String GAPS = "SHIFT_OPENED_GAPS";

@@ -96,7 +96,22 @@ class RegistrationTests extends IntegrationTest {
         assertThat(jdbc.queryForObject("select recipient_email from notification_outbox", String.class))
                 .isEqualTo("lan@anphat.vn");
         login("lan@anphat.vn").andExpect(status().isForbidden())
-                .andExpect(jsonPath("$.detail").value("Tài khoản chưa được kích hoạt. Vui lòng kiểm tra email."));
+                .andExpect(jsonPath("$.detail").value("Tài khoản chưa được kích hoạt. Vui lòng kiểm tra email."))
+                .andExpect(jsonPath("$.registrationId").value(pendingId()));
+    }
+
+    @Test
+    void resendWithinOneMinuteOfLastLinkIsRejected() throws Exception {
+        register(form("0312345678", "lan@anphat.vn"));
+        clock.advance(Duration.ofSeconds(15));
+        mvc.perform(post("/api/public/registrations/{id}/resend", pendingId())).andExpect(status().isTooManyRequests())
+                .andExpect(jsonPath("$.detail").value("Vui lòng đợi 45 giây rồi gửi lại."))
+                .andExpect(jsonPath("$.retryAfterSeconds").value(45));
+
+        clock.advance(Duration.ofSeconds(45));
+        mvc.perform(post("/api/public/registrations/{id}/resend", pendingId())).andExpect(status().isNoContent());
+        mvc.perform(post("/api/public/registrations/{id}/resend", pendingId())).andExpect(status().isTooManyRequests());
+        assertThat(jdbc.queryForObject("select count(*) from notification_outbox", Integer.class)).isEqualTo(2);
     }
 
     @Test
@@ -202,15 +217,23 @@ class RegistrationTests extends IntegrationTest {
     }
 
     @Test
-    void outboxSenderSendsOnceAndRetriesOnFailure() throws Exception {
+    void outboxSenderSendsOnceAndRetriesOnFailureWithBackoff() throws Exception {
         register(form("0312345678", "lan@anphat.vn"));
         doThrow(new MailSendException("SMTP down")).when(mailSender).send(any(MimeMessage.class));
         outboxSender.sendPending();
         assertThat(jdbc.queryForMap("select attempts, sent_at, last_error from notification_outbox"))
                 .containsEntry("attempts", 1).containsEntry("sent_at", null);
+        clock.advance(Duration.ofSeconds(30));
+        outboxSender.sendPending();                         // lần lỗi thứ hai: chờ tiếp 1 phút
+        clock.advance(Duration.ofSeconds(59));
+        outboxSender.sendPending();                         // chưa tới giờ thử lại
+        assertThat(jdbc.queryForObject("select attempts from notification_outbox", Integer.class)).isEqualTo(2);
 
         reset(mailSender);
         stubMimeMessage();
+        outboxSender.sendPending();
+        verify(mailSender, never()).send(any(MimeMessage.class));
+        clock.advance(Duration.ofSeconds(1));
         outboxSender.sendPending();
         assertThat(jdbc.queryForObject("select sent_at is not null from notification_outbox", Boolean.class)).isTrue();
         clearInvocations(mailSender);

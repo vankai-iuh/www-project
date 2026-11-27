@@ -386,6 +386,15 @@ class ContractTests extends IntegrationTest {
     // ---- ngoại lệ ----
 
     @Test
+    void lockedCompanyCannotGetANewContract() throws Exception {   // BR-42.2, UC-42 cùng khóa dòng company
+        confirmedPriceList(partnershipId, today());
+        jdbc.update("update company set status = 'DISABLED' where id = ?", companyId);
+        createContract().andExpect(status().isConflict());
+        assertThat(jdbc.queryForObject("select count(*) from contract where partnership_id = ?", Integer.class,
+                partnershipId)).isZero();
+    }
+
+    @Test
     void saveValidatesFieldsByPath() throws Exception {
         confirmedPriceList(partnershipId, today());
         long id = id(createContract(), "$.contract.id");
@@ -399,9 +408,11 @@ class ContractTests extends IntegrationTest {
         delivery.put("receiverPhone", "12345");
         bad.put("paymentDueDays", 0);
         bad.put("representativeA", " ");
+        bad.put("servingTarget", "Nhà máy\007A");   // ký tự điều khiển làm hỏng bản PDF
         save(id, bad).andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.detail").value("Vui lòng kiểm tra lại các trường được đánh dấu."))
                 .andExpect(jsonPath("$.errors.representativeA").value("Vui lòng nhập thông tin này."))
+                .andExpect(jsonPath("$.errors.servingTarget").value("Nội dung chứa ký tự không hợp lệ."))
                 .andExpect(jsonPath("$.errors['scopes[0].mealTypeId']")
                         .value("Loại bữa không có trong ca phục vụ của nhà cung cấp."))
                 .andExpect(jsonPath("$.errors['scopes[0].weekdays']").value("Vui lòng chọn ít nhất một ngày phục vụ."))

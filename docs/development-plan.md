@@ -325,10 +325,12 @@ Mục tiêu: một khung chạy được từ đầu tới cuối (đăng nhập
 
 ## 11. Giai đoạn 9: Hoàn thiện và demo
 
+Tiến độ ngày 26/11/2026: bước 1 và 2 dùng chung `frontend/e2e/scenario.spec.ts`; bước 3 ở `backend/src/test/java/www/n14/menu/PerformanceTests.java`.
+
 1. **Kiểm thử theo kịch bản:** chạy trọn các giai đoạn nghiệp vụ của `analysis/scenario.md` bằng dữ liệu mẫu (doanh nghiệp, nhà cung cấp, nhân viên trong mục dữ liệu mẫu), từ đăng ký tới thanh toán; mỗi lỗi ghi thành issue.
 2. **Dữ liệu demo:** một migration hoặc script riêng (chỉ chạy ở profile demo) tạo sẵn dữ liệu tới giữa vòng đời để trình bày nhanh.
 3. **Hiệu năng chốt đơn:** tạo vài trăm lượt đặt trong một ca, đo thời gian tác vụ chốt và thời gian chờ khóa của yêu cầu đặt món.
-4. **Đóng gói:** build frontend vào `static/` của backend, chạy một file jar; sau đó làm Docker theo ADR-004.
+4. **Đóng gói:** build frontend vào `static/` của backend, chạy một file jar; sau đó làm Docker theo ADR-004. Hoãn tới sau buổi demo (quyết định ngày 26/11/2026); khi demo chạy backend và Vite như khi phát triển.
 5. **Tài liệu:** cột Code của `analysis/use-cases.md`; báo cáo Chương 4 (`development/README.md`); UC chưa làm ghi vào Hạn chế (ADR-003).
 
 ## 12. Rủi ro và cách xử lý

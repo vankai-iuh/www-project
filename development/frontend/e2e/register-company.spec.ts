@@ -24,13 +24,14 @@ async function fillCompanyForm(page: Page, taxCode: string, email: string) {
 test("đăng ký, kích hoạt bằng link trong email, đăng nhập vào trang doanh nghiệp", async ({ page }) => {
   const email = `e2e+${unique()}@example.test`;
   await page.goto("/login");
-  await page.getByRole("link", { name: "Đăng ký" }).click();
+  await page.getByRole("main").getByRole("link", { name: "Đăng ký" }).click();
   await page.getByRole("link", { name: /Dành cho công ty/ }).click();
   await expect(page).toHaveURL(/\/register\/company$/);
 
   await fillCompanyForm(page, newTaxCode(), email);
   await expect(page.getByRole("status")).toHaveText("Vui lòng kiểm tra email để kích hoạt tài khoản.");
-  await expect(page.getByRole("button", { name: "Gửi lại email kích hoạt" })).toBeVisible();
+  // Email vừa gửi nên nút đếm ngược 60 giây trước khi cho gửi lại.
+  await expect(page.getByRole("button", { name: /Gửi lại email kích hoạt \(\d+ giây\)/ })).toBeDisabled();
 
   await page.goto(`/activate?token=${latestActivationToken(email)}`);
   await expect(page).toHaveURL(/\/login$/);
@@ -42,7 +43,7 @@ test("đăng ký, kích hoạt bằng link trong email, đăng nhập vào trang
   await expect(page).toHaveURL(/\/company$/);
 });
 
-test("mã số thuế đang chờ kích hoạt: câu 4.4 có email đã che và gửi lại được link", async ({ page }) => {
+test("mã số thuế đang chờ kích hoạt: câu 4.4 có email đã che; gửi lại trong vòng 60 giây bị chặn và nút đếm ngược", async ({ page }) => {
   const taxCode = newTaxCode();
   await page.goto("/register/company");
   await fillCompanyForm(page, taxCode, `e2e+${unique()}@example.test`);
@@ -53,7 +54,8 @@ test("mã số thuế đang chờ kích hoạt: câu 4.4 có email đã che và 
   const alert = page.getByRole("alert");
   await expect(alert).toContainText(/Mã số thuế đang chờ kích hoạt\. Link kích hoạt đã gửi tới e\*\*\*@example\.test\./);
   await alert.getByRole("button", { name: "Gửi lại link" }).click();
-  await expect(page.getByText("Đã gửi lại email kích hoạt.")).toBeVisible();
+  await expect(page.getByText(/Vui lòng đợi \d+ giây rồi gửi lại\./)).toBeVisible();
+  await expect(alert.getByRole("button", { name: /Gửi lại link \(\d+ giây\)/ })).toBeDisabled();
 });
 
 test("email đã có tài khoản: câu 4.3 dưới ô Email", async ({ page }) => {

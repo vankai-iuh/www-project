@@ -291,6 +291,24 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/admin/portal-content": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Quản trị xem nội dung trang giới thiệu kèm phiên bản */
+        get: operations["adminView"];
+        /** Quản trị lưu nội dung trang giới thiệu (409 khi phiên bản đã cũ) */
+        put: operations["save_1"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/account/me": {
         parameters: {
             query?: never;
@@ -2344,6 +2362,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/public/portal-content": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Nội dung trang giới thiệu cho khách */
+        get: operations["publicContent"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/public/meal-types": {
         parameters: {
             query?: never;
@@ -3517,6 +3552,67 @@ export interface components {
             /** @enum {string} */
             status?: "PENDING_ACTIVATION" | "ACTIVE" | "DISABLED";
             self?: boolean;
+        };
+        PortalAudience: {
+            points: string[];
+            note?: string;
+        };
+        PortalContentRequest: {
+            content: components["schemas"]["PortalTexts"];
+            /** Format: int64 */
+            version: number;
+        };
+        PortalFaq: {
+            question: string;
+            answer: string;
+        };
+        PortalFooter: {
+            description: string;
+            bottomNote?: string;
+        };
+        PortalForCompanies: {
+            lead: string;
+            steps: string[];
+            highlightTitle: string;
+            highlightText: string;
+            ctaTitle: string;
+        };
+        PortalForSuppliers: {
+            lead: string;
+            steps: string[];
+            note?: string;
+            ctaTitle: string;
+        };
+        PortalHome: {
+            heroTitle: string;
+            heroLead: string;
+            steps: components["schemas"]["PortalStep"][];
+            company: components["schemas"]["PortalAudience"];
+            employee: components["schemas"]["PortalAudience"];
+            supplier: components["schemas"]["PortalAudience"];
+            faq: components["schemas"]["PortalFaq"][];
+        };
+        PortalStep: {
+            title: string;
+            text: string;
+        };
+        PortalTexts: {
+            home: components["schemas"]["PortalHome"];
+            forCompanies: components["schemas"]["PortalForCompanies"];
+            forSuppliers: components["schemas"]["PortalForSuppliers"];
+            footer: components["schemas"]["PortalFooter"];
+        };
+        PortalContentResult: {
+            portal?: components["schemas"]["PortalContentView"];
+            message?: string;
+        };
+        PortalContentView: {
+            content?: components["schemas"]["PortalTexts"];
+            /** Format: int64 */
+            version?: number;
+            /** Format: date-time */
+            updatedAt?: string;
+            updatedByName?: string;
         };
         ProfileUpdate: {
             fullName?: string;
@@ -5335,6 +5431,50 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["EmployeeRow"];
+                };
+            };
+        };
+    };
+    adminView: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PortalContentView"];
+                };
+            };
+        };
+    };
+    save_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PortalContentRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PortalContentResult"];
                 };
             };
         };
@@ -8414,6 +8554,26 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["ProvinceResponse"][];
+                };
+            };
+        };
+    };
+    publicContent: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PortalTexts"];
                 };
             };
         };
