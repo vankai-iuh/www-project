@@ -201,6 +201,12 @@ class MealPackageTests extends IntegrationTest {
         as(supplier, delete(PACKAGES + "/{id}", id)).andExpect(status().isNoContent());
         as(supplier, get(PACKAGES + "/{id}", id)).andExpect(status().isNotFound())
                 .andExpect(jsonPath("$.detail").value("Không tìm thấy gói suất."));
+        send(supplier, put(PACKAGES + "/{id}", id), g01()).andExpect(status().isNotFound())
+                .andExpect(jsonPath("$.detail").value("Không tìm thấy gói suất."));
+        as(supplier, post(PACKAGES + "/{id}/deactivate", id)).andExpect(status().isNotFound())
+                .andExpect(jsonPath("$.detail").value("Không tìm thấy gói suất."));
+        as(supplier, post(PACKAGES + "/{id}/activate", id)).andExpect(status().isNotFound())
+                .andExpect(jsonPath("$.detail").value("Không tìm thấy gói suất."));
         as(supplier, get(PACKAGES)).andExpect(jsonPath("$.length()").value(0));
         assertThat(jdbc.queryForObject("select count(*) from portion", Integer.class)).isZero();
         assertThat(jdbc.queryForObject("select count(*) from portion_item", Integer.class)).isZero();
