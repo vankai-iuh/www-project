@@ -38,6 +38,7 @@ cp backend/src/test/resources/application-test.example.yaml backend/src/test/res
 | Test, lint, build frontend | `npx vitest run`, `npm run lint`, `npm run build` |
 | End-to-End và Responsive | `npm run e2e` (Playwright; lần đầu chạy `npx playwright install chromium`; tự khởi động backend và Vite). Kịch bản UC-01 đọc link kích hoạt từ cơ sở dữ liệu bằng `psql`: đặt `E2E_DATABASE_URL` nếu không phải `postgresql://localhost:5432/mealplatform`, vd `E2E_DATABASE_URL=postgresql://<user>@localhost:5678/mealplatform npm run e2e`. Mỗi lần chạy thêm vài doanh nghiệp thử vào cơ sở dữ liệu chạy (mã số thuế bắt đầu bằng 09, email `e2e+…@example.test`) |
 | Chạy một origin như khi demo | Bước 17 của `docs/dev-guides/thu-vien.md` |
+| Nạp dữ liệu demo dùng chung | Hướng dẫn đầy đủ và danh sách tài khoản ở `demo-data/README.md` (Windows: `demo-data\Load-DemoData.ps1`; bash: `demo-data/load-demo-data.sh`) |
 
 Trang thử: `http://localhost:5173/login`, đăng nhập bằng `app.admin.email`, `app.admin.password` trong `application-local.yaml` (tài khoản quản trị tạo lúc khởi động), rồi vào `/admin/meal-types/new`; `http://localhost:5173/meal-types` xem không cần đăng nhập.
 

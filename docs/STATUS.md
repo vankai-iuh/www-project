@@ -1,8 +1,8 @@
 # STATUS — Trạng thái dự án
 
 > File này là "trí nhớ chung" của team. Giữ **ngắn** (≤ 80 dòng): chỉ trạng thái hiện tại.
-> Lịch sử chi tiết nằm trong `docs/handoff/` (mới nhất: `2026-11-27-mai-van-khai-dot-don-cuoi.md`), quyết định nằm trong `docs/decisions/`.
-> Cập nhật lần cuối: 2026-11-27, bởi: Mai Văn Khai và Claude (đợt dọn cuối, cổng thông tin, gửi lại email kích hoạt trên `khai/dot-don-cuoi`, chưa commit; handoff 27/11)
+> Lịch sử chi tiết nằm trong `docs/handoff/` (mới nhất: `2026-11-29-ha-chi-thanh-giao-dien-demo.md`), quyết định nằm trong `docs/decisions/`.
+> Cập nhật lần cuối: 2026-11-29, bởi: Hà Chí Thanh và Claude (làm mới giao diện cho demo, gói dữ liệu demo `development/demo-data` trên `thanh/ui-redesign`; handoff 29/11)
 
 ## Giai đoạn hiện tại
 
@@ -34,6 +34,7 @@
 
 ## Tiếp theo
 
+- [ ] Mở pull request `thanh/ui-redesign` vào `main`; nhóm xác nhận giao diện mới (`design/ui/he-thong-giao-dien.md` mục 9); mỗi thành viên nạp dữ liệu demo theo `development/demo-data/README.md` trước buổi demo
 - [ ] Commit `khai/dot-don-cuoi` (không đưa `server.port: 8089` của `application.yaml`), push, mở pull request; bật Mailpit, chạy backend với `mealplatform_demo` để V26, V27 chạy, thử luồng demo; sau demo: đóng gói (`development-plan.md` mục 11 bước 4), chuyển V26, V27 sang `enterprise-catering-platform`, bổ sung đặc tả cổng thông tin và gửi lại email kích hoạt (UC-01, UC-03)
 - [ ] Backlog trước demo: đối chiếu mã BIN ngân hàng với NAPAS, giới hạn 50 dòng suất của đơn, đo NFR-04; các dòng 7b, 7c, 9b còn lại ở `docs/backlog-loi-nho.md`; hướng dẫn tự code UC-21, UC-22, UC-32, UC-34, UC-37, UC-38, UC-41; thiết kế UC-41 mục 6 chưa ghi "Đã xác nhận"
 - [ ] Kiểm tra độc lập (`qa-reviewer`, `security-reviewer`) cho đợt 8 và đợt 9 nếu cần trước demo
@@ -56,6 +57,7 @@
 
 ## Đã xong
 
+- [x] Giao diện cho demo (28 đến 29/11/2026, `thanh/ui-redesign`): thanh bên, trang tổng quan, ngân hàng món có ảnh, `PageTitle`, sửa bố cục điện thoại; gói dữ liệu demo dùng chung `development/demo-data` (script nạp, hướng dẫn, tài khoản demo); backend 380/380, Vitest 152/152, Playwright 127 đạt cộng 1 ca sửa và chạy lại đạt
 - [x] Đợt dọn cuối (27/11/2026, `khai/dot-don-cuoi`): kịch bản GĐ1 đến GĐ12 (`scenario.spec.ts`), dữ liệu demo `DEMO=1` trên `mealplatform_demo`, hiệu năng chốt đơn (p95 437 ms), sửa các dòng backlog; cổng thông tin cho khách và `/admin/portal-content` (V26, ngoài 26 UC); gửi lại email kích hoạt có thời gian chờ 60 giây, nút ở trang đăng nhập, thử lại email lỗi lâu dần (V27); backend 378/378, Vitest 152/152, Playwright 128 đạt
 - [x] Đợt 9 lượt 9b, 9c (26/11/2026, PR #26, #27 đã merge): UC-21 kết thúc hợp đồng, quan hệ hợp tác (V24, PR #26 đã merge; backend 364/364, Playwright 120 đạt); UC-42 khóa, mở khóa doanh nghiệp (V25 `company.activated_at`, commit `6aa74b8`, hướng dẫn tự code viết lại; backend 373/373, Vitest 143/143, Playwright 120 đạt cộng 2 ca điều hướng sửa và chạy lại đạt); tự kiểm QA, Security PASS
 - [x] Ba mục bảo mật backlog (26/11/2026, PR #25): CSP cho ảnh, giới hạn email quên mật khẩu, dùng lại refresh token trong 10 giây (V23); nguyên nhân thật của E2E chập chờn là thanh tab che nút

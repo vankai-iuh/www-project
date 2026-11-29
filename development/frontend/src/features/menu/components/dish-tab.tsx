@@ -1,9 +1,11 @@
+import { ArrowCounterClockwiseIcon, MagnifyingGlassIcon, PauseCircleIcon, PencilSimpleIcon, TrashIcon } from "@phosphor-icons/react";
 import { useState } from "react";
 import { toast } from "sonner";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Field, FieldLabel } from "@/components/ui/field";
+import { Input } from "@/components/ui/input";
 import { ApiError } from "@/lib/api/client";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import {
@@ -11,11 +13,10 @@ import {
   type Dish, type DishFilter, type DishUsage,
 } from "../api/dishes";
 import { DishFormDialog } from "./dish-form-dialog";
-import { DishThumb } from "./dish-thumb";
+import { DishThumb } from "@/components/dish-thumb";
 import { DishUsageList } from "./dish-usage-list";
 
 const ALL = "all";
-const ROW = "md:grid-cols-[3rem_8rem_1fr_1fr_8rem_21rem]";
 const ErrorBox = ({ children }: { children: string }) =>
   <p role="alert" className="rounded-lg bg-status-danger-bg px-3.5 py-3 text-[0.9375rem] text-destructive">{children}</p>;
 
@@ -35,6 +36,9 @@ export function DishTab() {
   const remove = useDeleteDish();
   const busy = deactivate.isPending || activate.isPending || remove.isPending;
   const filtered = filter.categoryId !== undefined || filter.status !== undefined;
+  const [query, setQuery] = useState("");
+  const needle = query.trim().toLowerCase();
+  const shown = (dishes.data ?? []).filter((d) => !needle || d.name.toLowerCase().includes(needle) || d.code.toLowerCase().includes(needle));
 
   const stop = async (dish: Dish) => {
     try {
@@ -62,8 +66,15 @@ export function DishTab() {
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-col gap-3 md:flex-row md:items-end">
-        <Field className="md:w-56">
+      <div className="flex flex-col gap-3 md:flex-row md:flex-wrap md:items-end">
+        <Field className="md:w-64">
+          <FieldLabel htmlFor="filter-query">Tìm món</FieldLabel>
+          <div className="relative">
+            <MagnifyingGlassIcon className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
+            <Input id="filter-query" type="search" className="pl-9" placeholder="Tên hoặc mã món" value={query} onChange={(e) => setQuery(e.target.value)} />
+          </div>
+        </Field>
+        <Field className="md:w-48">
           <FieldLabel htmlFor="filter-category">Nhóm món</FieldLabel>
           <Select value={String(filter.categoryId ?? ALL)} onValueChange={(v) => setFilter({ ...filter, categoryId: v === ALL ? undefined : Number(v) })}>
             <SelectTrigger id="filter-category" className="w-full"><SelectValue /></SelectTrigger>
@@ -73,7 +84,7 @@ export function DishTab() {
             </SelectContent>
           </Select>
         </Field>
-        <Field className="md:w-56">
+        <Field className="md:w-48">
           <FieldLabel htmlFor="filter-status">Trạng thái</FieldLabel>
           <Select value={filter.status ?? ALL} onValueChange={(v) => setFilter({ ...filter, status: v === ALL ? undefined : (v as Dish["status"]) })}>
             <SelectTrigger id="filter-status" className="w-full"><SelectValue /></SelectTrigger>
@@ -92,33 +103,56 @@ export function DishTab() {
       {dishes.error && <ErrorBox>{dishes.error.message}</ErrorBox>}
       {dishes.data?.length === 0 && <p>{filtered ? "Không có món phù hợp với bộ lọc." : "Chưa có món nào. Bấm Thêm món để bắt đầu."}</p>}
       {!!dishes.data?.length && (
-        <ul className="divide-y rounded-2xl bg-card shadow-card">
-          <li aria-hidden="true" className={`hidden gap-3 px-4 py-2 text-[0.8125rem] font-semibold text-muted-foreground md:grid ${ROW}`}>
-            <span>Ảnh</span><span>Mã</span><span>Tên món</span><span>Nhóm món</span><span>Trạng thái</span><span />
-          </li>
-          {dishes.data.map((d) => (
-            <li key={d.id} className={`grid grid-cols-[3rem_1fr] items-center gap-x-3 gap-y-2 px-4 py-3 md:gap-3 ${ROW}`}>
-              <DishThumb id={d.id} name={d.name} hasImage={d.hasImage} version={stamps[d.id]} className="size-12" />
-              <div className="md:contents">
-                <p className="text-[0.8125rem] text-muted-foreground min-w-0 break-all md:text-[0.9375rem]">{d.code}</p>
-                <p className="min-w-0 break-words font-semibold md:font-normal">{d.name}</p>
-              </div>
-              <div className="col-span-2 flex flex-wrap gap-1 md:col-span-1">
-                {d.categories.map((c) => <Badge key={c.id} variant="secondary">{c.name}</Badge>)}
-              </div>
-              <div className="col-span-2 md:col-span-1">
-                <Badge variant={d.status === "ACTIVE" ? "success" : "pending"}>{d.status === "ACTIVE" ? "Đang dùng" : "Ngừng sử dụng"}</Badge>
-              </div>
-              <div className="col-span-2 flex flex-wrap gap-2 md:col-span-1 md:justify-end">
-                <Button type="button" size="sm" variant="outline" aria-label={`Sửa món ${d.name}`} onClick={() => setEditing(d)}>Sửa</Button>
-                {d.status === "ACTIVE"
-                  ? <Button type="button" size="sm" variant="outline" disabled={busy} aria-label={`Ngừng sử dụng món ${d.name}`} onClick={() => void stop(d)}>Ngừng sử dụng</Button>
-                  : <Button type="button" size="sm" variant="outline" disabled={busy} aria-label={`Dùng lại món ${d.name}`} onClick={() => void reuse(d)}>Dùng lại</Button>}
-                <Button type="button" size="sm" variant="outline" aria-label={`Xóa món ${d.name}`} onClick={() => { setDeleteError(undefined); setDeleteBlocked(false); setDeleting(d); }}>Xóa</Button>
-              </div>
-            </li>
-          ))}
-        </ul>
+        <>
+          <p className="text-[0.875rem] text-muted-foreground">
+            {shown.length === dishes.data.length ? `${dishes.data.length} món` : `${shown.length} trên ${dishes.data.length} món`}
+            {" · "}{dishes.data.filter((d) => d.status === "ACTIVE").length} đang dùng
+          </p>
+          {shown.length === 0 && <p>Không có món nào có tên hoặc mã chứa "{query.trim()}".</p>}
+          <ul className="grid grid-cols-1 gap-4 min-[420px]:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
+            {shown.map((d) => (
+              <li key={d.id} className="group flex flex-col overflow-hidden rounded-2xl bg-card shadow-card transition-shadow hover:shadow-lift">
+                <div className="relative aspect-[4/3] overflow-hidden">
+                  <DishThumb
+                    id={d.id} name={d.name} hasImage={d.hasImage} version={stamps[d.id]}
+                    className={`size-full rounded-none transition-transform duration-300 group-hover:scale-[1.03] ${d.status === "ACTIVE" ? "" : "grayscale"}`}
+                    iconClassName="size-14 max-h-14 max-w-14"
+                  />
+                  <span className="absolute top-2.5 left-2.5 rounded-full bg-black/55 px-2 py-0.5 text-[0.75rem] font-semibold tracking-wide text-white backdrop-blur-sm">{d.code}</span>
+                </div>
+                <div className="flex flex-1 flex-col gap-2 p-4">
+                  <div className="flex items-start justify-between gap-2">
+                    <p className="min-w-0 font-semibold break-words">{d.name}</p>
+                    <Badge variant={d.status === "ACTIVE" ? "success" : "pending"} className="shrink-0">{d.status === "ACTIVE" ? "Đang dùng" : "Ngừng sử dụng"}</Badge>
+                  </div>
+                  <div className="flex flex-wrap gap-1">
+                    {d.categories.length === 0 && <span className="text-[0.8125rem] text-muted-foreground">Chưa thuộc nhóm món</span>}
+                    {d.categories.map((c) => <Badge key={c.id} variant="secondary">{c.name}</Badge>)}
+                  </div>
+                </div>
+                <div className="flex items-center gap-1 border-t border-border px-2 py-2">
+                  <Button type="button" size="sm" variant="ghost" aria-label={`Sửa món ${d.name}`} onClick={() => setEditing(d)}>
+                    <PencilSimpleIcon aria-hidden="true" />Sửa
+                  </Button>
+                  {d.status === "ACTIVE"
+                    ? <Button type="button" size="sm" variant="ghost" disabled={busy} aria-label={`Ngừng sử dụng món ${d.name}`} onClick={() => void stop(d)}>
+                        <PauseCircleIcon aria-hidden="true" />Ngừng dùng
+                      </Button>
+                    : <Button type="button" size="sm" variant="ghost" disabled={busy} aria-label={`Dùng lại món ${d.name}`} onClick={() => void reuse(d)}>
+                        <ArrowCounterClockwiseIcon aria-hidden="true" />Dùng lại
+                      </Button>}
+                  <Button
+                    type="button" size="sm" variant="ghost" className="ml-auto px-2 text-muted-foreground hover:bg-status-danger-bg hover:text-destructive"
+                    aria-label={`Xóa món ${d.name}`} title="Xóa"
+                    onClick={() => { setDeleteError(undefined); setDeleteBlocked(false); setDeleting(d); }}
+                  >
+                    <TrashIcon aria-hidden="true" />
+                  </Button>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </>
       )}
 
       {editing && categories.data && (

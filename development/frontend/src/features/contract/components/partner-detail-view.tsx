@@ -84,7 +84,7 @@ export function PartnerDetailView({ side, partnershipId }: { side: Side; partner
           <h2 className="text-[1.0625rem] font-semibold">{data.partner.name}</h2>
           {active ? <EndPartnership side={side} partnershipId={partnershipId} name={data.partner.name} /> : <Badge variant="pending">Đã kết thúc</Badge>}
         </div>
-        <dl className="grid gap-3 md:grid-cols-2">
+        <dl className="grid grid-cols-1 gap-3 md:grid-cols-2">
           <div><dt className="text-[0.8125rem] text-muted-foreground">Mã số thuế</dt><dd className="text-[0.9375rem]">{data.partner.taxCode}</dd></div>
           <div><dt className="text-[0.8125rem] text-muted-foreground">Bắt đầu hợp tác</dt><dd className="text-[0.9375rem]">{formatDate(data.startedAt)}</dd></div>
           <div className="md:col-span-2"><dt className="text-[0.8125rem] text-muted-foreground">Địa chỉ</dt><dd className="text-[0.9375rem]">{data.partner.address}</dd></div>

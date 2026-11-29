@@ -6,6 +6,7 @@ import static org.hamcrest.Matchers.containsInAnyOrder;
 import static org.hamcrest.Matchers.hasSize;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.multipart;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
@@ -22,6 +23,7 @@ import java.util.concurrent.Future;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.DisplayName;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.mock.web.MockMultipartFile;
 import org.springframework.transaction.support.TransactionTemplate;
 import www.n14.service.account.EmployeeService;
 
@@ -77,6 +79,22 @@ class BookingTests extends OrderFixture {
     }
 
     // ---- xem thực đơn ----
+
+    @Test
+    @DisplayName("Ảnh món trong thực đơn: nhân viên của công ty xem được, công ty khác nhận 404")
+    void dishImageForEmployees() throws Exception {
+        openFor(monday);
+        byte[] png = {(byte) 0x89, 'P', 'N', 'G', 0x0D, 0x0A, 0x1A, 0x0A, 0, 0, 0, 13};
+        as(supplier, multipart("/api/menu/dishes/{id}/image", dishM01)
+                .file(new MockMultipartFile("file", "ga.png", "image/png", png))).andExpect(status().isOk());
+
+        assertThat(menuJson(employee)).contains("\"id\":" + dishM01 + ",\"name\":\"Gà kho gừng\",\"hasImage\":true");
+        as(employee, get("/api/employee/dishes/{id}/image", dishM01)).andExpect(status().isOk());
+        as(employee, get("/api/employee/dishes/{id}/image", dishM02)).andExpect(status().isNotFound());   // chưa có ảnh
+
+        String other = bearer(companyAccount("binh@khac.vn", "COMPANY_ADMIN", "ACTIVE", "ACTIVE"));
+        as(other, get("/api/employee/dishes/{id}/image", dishM01)).andExpect(status().isNotFound());
+    }
 
     @Test
     @DisplayName("T7-20 thực đơn hai nhà cung cấp, ca đã đóng, đang mở, chưa mở; không có trường giá")

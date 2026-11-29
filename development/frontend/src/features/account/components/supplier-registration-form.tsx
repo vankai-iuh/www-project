@@ -104,7 +104,7 @@ export function SupplierRegistrationForm({
     <form onSubmit={submit} noValidate className="space-y-6">
       <FieldSet>
         <FieldLegend>Thông tin pháp lý</FieldLegend>
-        <FieldGroup className="grid gap-4 md:grid-cols-2">
+        <FieldGroup className="grid grid-cols-1 gap-4 md:grid-cols-2">
           {text("legalName", "Tên pháp lý", { autoComplete: "organization" })}
           {text("taxCode", "Mã số thuế", { inputMode: "numeric" })}
         </FieldGroup>
@@ -114,7 +114,7 @@ export function SupplierRegistrationForm({
 
       <FieldSet>
         <FieldLegend>Địa chỉ bếp</FieldLegend>
-        <FieldGroup className="grid gap-4 md:grid-cols-2">
+        <FieldGroup className="grid grid-cols-1 gap-4 md:grid-cols-2">
           <div className="md:col-span-2">{text("address", "Số nhà và đường", { autoComplete: "street-address" })}</div>
           <ProvinceWardFields form={form} />
         </FieldGroup>
@@ -131,7 +131,7 @@ export function SupplierRegistrationForm({
 
       <FieldSet>
         <FieldLegend>Giấy tờ</FieldLegend>
-        <FieldGroup className="grid gap-4 md:grid-cols-2">
+        <FieldGroup className="grid grid-cols-1 gap-4 md:grid-cols-2">
           <div className="md:col-span-2">
             <FileInput control={form.control} name="businessLicense" label="Giấy chứng nhận đăng ký kinh doanh" onPick={pick("businessLicense")} />
           </div>

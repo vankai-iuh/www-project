@@ -349,7 +349,7 @@ public class BookingService {
         return new MenuPackage(m.servingMenu().getId(), m.copy().getName(), m.portions().stream()
                 .map(p -> new MenuPortion(p.portion().getName(), p.selectable(), p.groups().stream()
                         .map(g -> new MenuGroup(g.group().getDishCategory().getName(), g.group().getRole(), g.choose(),
-                                g.fixed(), g.dishes().stream().map(d -> new DishRef(d.getId(), d.getName())).toList()))
+                                g.fixed(), g.dishes().stream().map(BookingService::ref).toList()))
                         .toList()))
                 .toList());
     }
@@ -357,7 +357,11 @@ public class BookingService {
     static BookingView view(MealRegistration r) {
         return new BookingView(r.getId(), r.getStatus(), r.getServingMenu().getId(),
                 r.getPortion().getMealPackage().getName(), r.getPortion().getName(),
-                r.getDishes().stream().map(d -> new DishRef(d.getId(), d.getName())).toList());
+                r.getDishes().stream().map(BookingService::ref).toList());
+    }
+
+    private static DishRef ref(Dish d) {
+        return new DishRef(d.getId(), d.getName(), d.getImageFileKey() != null);
     }
 
     public static String supplierName(Contract c) {

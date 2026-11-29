@@ -1,3 +1,4 @@
+import { TrashIcon } from "@phosphor-icons/react";
 import { useState } from "react";
 import { Link } from "react-router";
 import { toast } from "sonner";
@@ -76,12 +77,15 @@ export function PackageList() {
               <div className="space-y-0.5 text-[0.9375rem]">{summaryLines(p).map((l) => <p key={l}>{l}</p>)}</div>
               <p className="text-[0.9375rem]">{p.samplePrice === null ? "Chưa có giá mẫu" : `${p.samplePrice.toLocaleString("vi-VN")}đ`}</p>
               <div><Badge variant={p.status === "ACTIVE" ? "success" : "pending"}>{p.status === "ACTIVE" ? "Đang dùng" : "Ngừng dùng"}</Badge></div>
-              <div className="flex flex-wrap gap-2 md:justify-end">
+              <div className="flex flex-wrap items-center gap-2 md:flex-nowrap md:justify-end">
                 <Button asChild size="sm" variant="outline"><Link to={`/supplier/packages/${p.id}`} aria-label={`Sửa gói ${p.name}`}>Sửa</Link></Button>
                 <Button type="button" size="sm" variant="outline" disabled={busy} aria-label={`${p.status === "ACTIVE" ? "Ngừng dùng" : "Dùng lại"} gói ${p.name}`} onClick={() => void toggle(p)}>
                   {p.status === "ACTIVE" ? "Ngừng dùng" : "Dùng lại"}
                 </Button>
-                <Button type="button" size="sm" variant="outline" aria-label={`Xóa gói ${p.name}`} onClick={() => { setDeleteError(undefined); setDeleteBlocked(false); setDeleting(p); }}>Xóa</Button>
+                <Button type="button" size="icon-sm" variant="ghost" className="text-muted-foreground hover:bg-status-danger-bg hover:text-destructive" title="Xóa"
+                  aria-label={`Xóa gói ${p.name}`} onClick={() => { setDeleteError(undefined); setDeleteBlocked(false); setDeleting(p); }}>
+                  <TrashIcon aria-hidden="true" />
+                </Button>
               </div>
             </li>
           ))}

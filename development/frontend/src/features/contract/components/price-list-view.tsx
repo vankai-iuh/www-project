@@ -52,7 +52,7 @@ export function PriceListView({ side, detail: d }: { side: Side; detail: PriceLi
 
       <section aria-label="Thông tin chung" className={card}>
         <h2 className="text-[1.0625rem] font-semibold">Thông tin chung</h2>
-        <dl className="grid gap-3 md:grid-cols-2">
+        <dl className="grid grid-cols-1 gap-3 md:grid-cols-2">
           <Row label="Ngày áp dụng đề xuất">{d.proposedEffectiveDate ? formatDate(d.proposedEffectiveDate) : "Chưa có"}</Row>
           {d.effectiveDate && <Row label="Ngày hiệu lực">{formatDate(d.effectiveDate)}</Row>}
           {d.sentAt && <Row label="Gửi lúc">{formatDateTime(d.sentAt)}</Row>}
@@ -66,7 +66,7 @@ export function PriceListView({ side, detail: d }: { side: Side; detail: PriceLi
       <section aria-label="Các gói" className="space-y-3">
         <h2 className="text-[1.0625rem] font-semibold">Các gói</h2>
         {d.packages.map((p) => (
-          <div key={p.itemId} role="group" aria-label={`Gói ${p.code}`} className="grid gap-2 rounded-2xl bg-card p-4 shadow-card md:grid-cols-[1fr_auto]">
+          <div key={p.itemId} role="group" aria-label={`Gói ${p.code}`} className="grid grid-cols-1 gap-2 rounded-2xl bg-card p-4 shadow-card md:grid-cols-[1fr_auto]">
             <div className="space-y-1">
               <p className="font-semibold"><span className="text-muted-foreground">{p.code}</span> {p.name}</p>
               <div className="space-y-0.5 text-[0.9375rem]">{portionLines(p.portions).map((l) => <p key={l}>{l}</p>)}</div>

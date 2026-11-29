@@ -18,7 +18,7 @@ export function NotificationBell() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="ghost" size="icon" className="relative text-white hover:bg-white/10 hover:text-white" aria-label={label}>
+        <Button variant="ghost" size="icon" className="relative text-white hover:bg-white/10 hover:text-white md:text-foreground md:hover:bg-muted md:hover:text-foreground" aria-label={label}>
           <BellIcon className="size-5" aria-hidden="true" />
           {unread > 0 && (
             <span className="absolute -top-0.5 -right-0.5 grid min-w-5 place-items-center rounded-full bg-destructive px-1 text-[0.6875rem] font-bold text-white">
