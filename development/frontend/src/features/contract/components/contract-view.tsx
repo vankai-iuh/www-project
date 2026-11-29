@@ -73,7 +73,7 @@ export function ContractView({ side, detail: d }: { side: Side; detail: Contract
       )}
       {d.status === "CANCELLED" && <p role="status" className="rounded-lg bg-muted px-3.5 py-3 text-[0.9375rem]">Lý do hủy: {d.cancelReason}</p>}
       {d.confirmedAt && (
-        <dl className="grid gap-3 rounded-2xl bg-card p-4 shadow-card md:grid-cols-2 md:p-5">
+        <dl className="grid grid-cols-1 gap-3 rounded-2xl bg-card p-4 shadow-card md:grid-cols-2 md:p-5">
           <Info label="Người xác nhận">{d.confirmedByName}</Info>
           <Info label="Xác nhận lúc">{formatDateTime(d.confirmedAt)}</Info>
         </dl>

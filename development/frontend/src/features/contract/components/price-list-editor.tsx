@@ -110,7 +110,7 @@ export function PriceListEditor({ detail }: { detail: PriceListDetail }) {
           const err = errors[`packages.${p.itemId}`];
           return (
             <div key={p.itemId} role="group" aria-label={`Gói ${p.code}`} className={`space-y-3 rounded-2xl bg-card p-4 shadow-card ${err ? "ring-2 ring-destructive" : ""}`}>
-              <div className="grid gap-3 md:grid-cols-[1fr_12rem] md:items-start">
+              <div className="grid grid-cols-1 gap-3 md:grid-cols-[1fr_12rem] md:items-start">
                 <div className="min-w-0 space-y-1">
                   <p className="font-semibold"><span className="text-muted-foreground">{p.code}</span> {p.name}</p>
                   <div className="space-y-0.5 text-[0.9375rem]">{portionLines(p.portions).map((l) => <p key={l}>{l}</p>)}</div>

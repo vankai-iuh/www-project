@@ -23,6 +23,16 @@ public interface DishRepository extends JpaRepository<Dish, Long> {
     Optional<Dish> findByIdAndSupplierId(Long id, Long supplierId);
 
     /**
+     * UC-32: món nằm trong ít nhất một ô thực đơn tuần của hợp đồng thuộc doanh nghiệp companyId. Nhân viên chỉ xem
+     * được ảnh món của nhà cung cấp đang phục vụ công ty mình; món khác trả rỗng (chống IDOR, NFR-10).
+     */
+    @Query("""
+            select d from Dish d where d.id = :dishId and exists (
+              select 1 from MenuCell c join c.shiftDay sd join sd.weeklyMenu w join w.contract ct join ct.partnership p
+              where c.dish = d and p.company.id = :companyId)""")
+    Optional<Dish> findServedToCompany(Long dishId, Long companyId);
+
+    /**
      * BR-25.5, luồng 3d: món đã từng nằm ở ô thực đơn tuần (mọi ngày) hoặc đã được nhân viên chọn khi đặt món thì
      * không xóa được. Lọc theo nhà cung cấp sở hữu món để không đọc chéo tổ chức (NFR-10).
      */

@@ -14,7 +14,7 @@ import {
   useCreateDish, useUpdateDish, useUploadDishImage, type Dish, type DishCategory, type DishUsage,
 } from "../api/dishes";
 import { dishSchema, NO_CATEGORY_CONFIRM, type DishFormValues } from "../dish-schema";
-import { DishThumb } from "./dish-thumb";
+import { DishThumb } from "@/components/dish-thumb";
 import { DishUsageList } from "./dish-usage-list";
 
 /** Hộp thoại thêm hoặc sửa món (design/ui/UC-25-ngan-hang-mon.md mục 2 đến 4). Gắn khi mở, bỏ khi đóng để form luôn mới. */
@@ -108,7 +108,7 @@ export function DishFormDialog({ dish: initial, categories, onClose, onImageChan
               <Controller name="categoryIds" control={form.control} render={({ field }) => (
                 <Field>
                   <FieldLabel>Nhóm món</FieldLabel>
-                  <div className="grid gap-2 md:grid-cols-2">
+                  <div className="grid grid-cols-1 gap-2 md:grid-cols-2">
                     {options.map((c) => {
                       const on = field.value.includes(c.id);
                       const inactive = c.status === "INACTIVE";

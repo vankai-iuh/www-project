@@ -56,7 +56,7 @@ export function CompanyRegistrationForm({
     <form onSubmit={submit} noValidate className="space-y-6">
       <FieldSet>
         <FieldLegend>Thông tin công ty</FieldLegend>
-        <FieldGroup className="grid gap-4 md:grid-cols-2">
+        <FieldGroup className="grid grid-cols-1 gap-4 md:grid-cols-2">
           {text("legalName", "Tên pháp lý", { autoComplete: "organization" })}
           {text("taxCode", "Mã số thuế", { inputMode: "numeric" })}
           <div className="md:col-span-2">{text("address", "Số nhà và đường", { autoComplete: "street-address" })}</div>

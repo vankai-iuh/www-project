@@ -1,6 +1,8 @@
+import { CheckIcon } from "@phosphor-icons/react";
 import { useState } from "react";
 import { toast } from "sonner";
 import { ConfirmDialog } from "@/components/confirm-dialog";
+import { DishThumb } from "@/components/dish-thumb";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
@@ -9,7 +11,7 @@ import { useCancelBooking, useChangeBooking, usePlaceBooking, type MenuShift } f
 import { checkSelection, choiceLabel, pickedOf, stateLabel, toggleDish } from "../booking-rules";
 
 const chip = "min-h-11 rounded-xl border px-4 py-2 text-left text-[0.9375rem] transition-colors";
-const chipOn = "border-primary bg-primary text-primary-foreground";
+const chipOn = "border-brand-primary bg-brand-primary text-brand-primary-foreground";
 const chipOff = "border-input bg-card hover:bg-muted";
 
 /**
@@ -64,7 +66,7 @@ export function BookingDialog({ shift, dayLabel, onClose }: { shift: MenuShift; 
   return (
     <>
       <Dialog open onOpenChange={(o) => !o && !pending && onClose()}>
-        <DialogContent className="max-h-[92vh] overflow-y-auto sm:max-w-lg">
+        <DialogContent className="max-h-[92vh] overflow-y-auto sm:max-w-2xl">
           <DialogHeader>
             <DialogTitle>{shift.mealTypeName} {dayLabel}</DialogTitle>
             <DialogDescription>{shift.supplierName}. {stateLabel(shift)}</DialogDescription>
@@ -101,21 +103,42 @@ export function BookingDialog({ shift, dayLabel, onClose }: { shift: MenuShift; 
           {portion && (
             <div className="space-y-4">
               {portion.groups.map((g) => (
-                <fieldset key={g.categoryName} className="space-y-2 rounded-xl border border-border p-3">
-                  <legend className="px-1 text-[0.9375rem] font-semibold">
-                    {g.categoryName} <span className="font-normal text-muted-foreground">{g.fixed ? "Đi kèm" : choiceLabel(g)}</span>
+                <fieldset key={g.categoryName} className="space-y-2">
+                  <legend className="mb-2 flex w-full items-baseline justify-between gap-2 text-[0.9375rem] font-semibold">
+                    {g.categoryName}
+                    <span className={cn("rounded-full px-2 py-0.5 text-[0.75rem] font-medium", g.fixed ? "bg-muted text-muted-foreground" : "bg-brand-tint text-brand-deep")}>
+                      {g.fixed ? "Đi kèm" : choiceLabel(g)}
+                    </span>
                   </legend>
-                  {g.fixed ? (
-                    <ul className="list-disc pl-5 text-[0.9375rem]">{g.dishes.map((d) => <li key={d.id}>{d.name}</li>)}</ul>
-                  ) : (
-                    g.dishes.map((d) => (
-                      <label key={d.id} className="flex min-h-11 cursor-pointer items-center gap-3 text-[0.9375rem]">
-                        <Checkbox checked={picked.includes(d.id)} disabled={readOnly}
-                          onCheckedChange={() => setPicked((p) => toggleDish(g, p, d.id))} />
-                        {d.name}
-                      </label>
-                    ))
-                  )}
+                  <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+                    {g.dishes.map((d) => {
+                      const on = g.fixed || picked.includes(d.id);
+                      const body = (
+                        <>
+                          <div className="relative">
+                            <DishThumb id={d.id} name={d.name} hasImage={d.hasImage} source="employee" className="aspect-[4/3] w-full rounded-none" />
+                            {on && (
+                              <span className="absolute top-1.5 right-1.5 grid size-6 place-items-center rounded-full bg-brand-primary text-white shadow" aria-hidden="true">
+                                <CheckIcon weight="bold" className="size-3.5" />
+                              </span>
+                            )}
+                          </div>
+                          <span className="block px-2.5 py-2 text-[0.875rem] leading-5 font-medium">{d.name}</span>
+                        </>
+                      );
+                      return g.fixed ? (
+                        <div key={d.id} className="overflow-hidden rounded-xl border border-border bg-muted/40">{body}</div>
+                      ) : (
+                        <label key={d.id}
+                          className={cn("relative cursor-pointer overflow-hidden rounded-xl border-2 bg-card transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring",
+                            on ? "border-brand-primary" : "border-border hover:border-brand-primary/40", readOnly && "cursor-default")}>
+                          <Checkbox className="sr-only" checked={on} disabled={readOnly}
+                            onCheckedChange={() => setPicked((p) => toggleDish(g, p, d.id))} aria-label={d.name} />
+                          {body}
+                        </label>
+                      );
+                    })}
+                  </div>
                 </fieldset>
               ))}
             </div>
@@ -130,7 +153,7 @@ export function BookingDialog({ shift, dayLabel, onClose }: { shift: MenuShift; 
             {readOnly ? (
               <Button type="button" variant="outline" onClick={onClose}>Đóng</Button>
             ) : (
-              <Button type="button" disabled={pending || !portion} onClick={submit}>
+              <Button type="button" variant="brand" disabled={pending || !portion} onClick={submit}>
                 {pending ? "Đang lưu…" : booking ? "Lưu" : "Đặt món"}
               </Button>
             )}

@@ -5,12 +5,14 @@ import { useOrder, type Side } from "@/features/order/api/orders";
 import { OrderDetailView } from "@/features/order/components/order-detail";
 import { OrderList } from "@/features/order/components/order-list";
 import { H1 } from "./supplier/profile-page";
+import { TruckIcon } from "@phosphor-icons/react";
+import { PageTitle } from "@/components/page-title";
 
 /** UC-37 bước 1, 2 (nhà cung cấp) và UC-38 bước 1 (doanh nghiệp): đơn hàng theo ngày. */
 export function OrdersPage({ side }: { side: Side }) {
   return (
     <main className="mx-auto max-w-[880px] space-y-6 px-4 py-6 md:px-6 md:py-8">
-      <h1 className={H1}>{side === "supplier" ? "Phiếu giao nhận" : "Đơn hàng"}</h1>
+      <PageTitle icon={TruckIcon} title={side === "supplier" ? "Phiếu giao nhận" : "Đơn hàng"} description={side === "supplier" ? "Số suất cần giao theo từng ngày, từng ca." : "Suất ăn đã chốt theo ngày; ghi nhận số suất khi nhận."} />
       <OrderList side={side} />
     </main>
   );

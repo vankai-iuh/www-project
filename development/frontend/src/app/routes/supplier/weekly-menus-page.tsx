@@ -5,6 +5,8 @@ import { useWeeklyMenu } from "@/features/menu/api/weekly-menus";
 import { WeeklyMenuGrid } from "@/features/menu/components/weekly-menu-grid";
 import { WeeklyMenuPicker } from "@/features/menu/components/weekly-menu-picker";
 import { H1 } from "./profile-page";
+import { CalendarDotsIcon } from "@phosphor-icons/react";
+import { PageTitle } from "@/components/page-title";
 
 const MAIN = "mx-auto max-w-[1120px] space-y-6 px-4 py-6 md:px-6 md:py-8";
 
@@ -12,7 +14,7 @@ const MAIN = "mx-auto max-w-[1120px] space-y-6 px-4 py-6 md:px-6 md:py-8";
 export default function WeeklyMenusPage() {
   return (
     <main className={MAIN}>
-      <h1 className={H1}>Thực đơn tuần</h1>
+      <PageTitle icon={CalendarDotsIcon} title="Thực đơn tuần" description="Khởi tạo tuần mới và điền món cho từng ca theo hợp đồng." />
       <WeeklyMenuPicker />
     </main>
   );

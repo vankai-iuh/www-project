@@ -97,7 +97,7 @@ export function ShiftDialog({ setup, shift, onClose }: { setup: MenuSetup; shift
               </Field>
             )} />
           )}
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             {day("openDayOffset", "Ngày mở đặt món")}
             {time("openTime", "Giờ mở đặt món")}
             {day("closeDayOffset", "Ngày đóng đặt món")}

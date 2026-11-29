@@ -51,7 +51,7 @@ export function EmployeeFormDialog({ employee, onClose }: { employee?: EmployeeR
         </DialogHeader>
         {problem && <p role="alert" className="rounded-lg bg-status-danger-bg px-3.5 py-3 text-[0.9375rem] text-destructive">{problem}</p>}
         <form onSubmit={submit} noValidate className="space-y-4">
-          <FieldGroup className="grid gap-4 md:grid-cols-2">
+          <FieldGroup className="grid grid-cols-1 gap-4 md:grid-cols-2">
             <TextInput control={form.control} name="employeeCode" label="Mã NV" props={{ maxLength: 30 }} />
             <TextInput control={form.control} name="fullName" label="Họ tên" props={{ autoComplete: "off" }} />
             <TextInput control={form.control} name="departmentName" label="Phòng ban" props={{ list: "department-options", maxLength: 100, autoComplete: "off" }} />
