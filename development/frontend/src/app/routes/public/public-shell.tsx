@@ -1,4 +1,4 @@
-import { ListIcon, XIcon } from "@phosphor-icons/react";
+import { ForkKnifeIcon, ListIcon, XIcon } from "@phosphor-icons/react";
 import { useState } from "react";
 import { Link, NavLink } from "react-router";
 import { Button } from "@/components/ui/button";
@@ -22,7 +22,7 @@ export function PublicHeader() {
     <header className="sticky top-0 z-20 border-b border-separator-dark bg-surface-dark/90 text-white backdrop-blur-xl">
       <div className="mx-auto flex h-14 max-w-[1120px] items-center justify-between gap-2 px-4 md:px-6">
         <Link to="/" className="flex items-center gap-2 font-bold whitespace-nowrap" onClick={close}>
-          <span className="size-7 shrink-0 rounded-[9px] bg-brand-primary" aria-hidden="true" />
+          <LogoMark />
           Suất ăn doanh nghiệp
         </Link>
         <nav aria-label="Điều hướng chính" className="hidden gap-6 text-[0.9375rem] md:flex">
@@ -80,26 +80,67 @@ export function PublicFooter() {
   return (
     <footer className="bg-surface-dark py-10 text-[0.9375rem] text-white">
       <div className="mx-auto max-w-[1120px] px-4 md:px-6">
-        <Link to="/" className="flex items-center gap-2 font-bold"><span className="size-7 rounded-[9px] bg-brand-primary" aria-hidden="true" />Suất ăn doanh nghiệp</Link>
+        <Link to="/" className="flex items-center gap-2 font-bold"><LogoMark />Suất ăn doanh nghiệp</Link>
         <div className="my-6 grid gap-6 md:grid-cols-[2fr_1fr_1fr]">
           <p className="text-on-dark-muted">{data?.footer.description}</p>
           {col("Doanh nghiệp", [["/register/company", "Đăng ký doanh nghiệp"], ["/suppliers", "Tìm nhà cung cấp"]])}
           {col("Nhà cung cấp", [["/register/supplier", "Đăng ký nhà cung cấp"], ["/login", "Đăng nhập"]])}
         </div>
-        {data?.footer.bottomNote && <p className="border-t border-separator-dark pt-4 text-[0.8125rem] text-on-dark-muted">{data.footer.bottomNote}</p>}
+        <div className="flex flex-col gap-2 border-t border-separator-dark pt-4 text-[0.8125rem] text-on-dark-muted md:flex-row md:justify-between">
+          {data?.footer.bottomNote && <p>{data.footer.bottomNote}</p>}
+          {/* Ảnh CC BY, CC BY-SA cần ghi nguồn (public/images/CREDITS.md). */}
+          <p>Ảnh món ăn: Wikimedia Commons, <a href="/images/CREDITS.md" className="underline underline-offset-4 hover:text-white">xem tác giả và giấy phép</a>.</p>
+        </div>
       </div>
     </footer>
   );
 }
 
-/** Nền đen của trang biểu mẫu công khai (đăng nhập, đăng ký, kích hoạt), có thanh đầu trang chung. */
+/** Ô logo: nền màu thương hiệu, biểu tượng dao nĩa (giống thanh bên sau đăng nhập). */
+function LogoMark() {
+  return (
+    <span className="grid size-7 shrink-0 place-items-center rounded-[9px] bg-brand-primary text-brand-primary-foreground" aria-hidden="true">
+      <ForkKnifeIcon weight="bold" className="size-4" />
+    </span>
+  );
+}
+
+/**
+ * Nền đen của trang biểu mẫu công khai (đăng nhập, đăng ký, kích hoạt), có thanh đầu trang chung.
+ * Biểu mẫu hẹp: từ lg có thêm khung ảnh món ăn bên trái (he-thong-giao-dien.md mục 9); biểu mẫu rộng giữ một cột.
+ */
 export function PublicShell({ children, wide = false }: { children: React.ReactNode; wide?: boolean }) {
   return (
     <div className="flex min-h-svh flex-col bg-surface-dark">
       <PublicHeader />
       <main className="flex flex-1 items-center justify-center px-4 py-10">
-        <div className={`w-full ${wide ? "max-w-2xl" : "max-w-sm"}`}>{children}</div>
+        {wide ? (
+          <div className="w-full max-w-2xl">{children}</div>
+        ) : (
+          <div className="grid w-full max-w-[1000px] items-stretch gap-8 lg:grid-cols-[1.1fr_1fr]">
+            <ShowcasePanel />
+            <div className="mx-auto flex w-full max-w-sm flex-col justify-center">{children}</div>
+          </div>
+        )}
       </main>
+    </div>
+  );
+}
+
+/** Khung ảnh minh họa cạnh biểu mẫu: ảnh bữa cơm, lớp phủ tối và ba ý chính của nền tảng. */
+function ShowcasePanel() {
+  return (
+    <div className="relative isolate hidden min-h-[520px] overflow-hidden rounded-3xl text-white lg:block" aria-hidden="true">
+      <img src="/images/bua-com.jpg" alt="" className="absolute inset-0 -z-10 size-full object-cover" />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-black/85 via-black/40 to-black/10" />
+      <div className="flex h-full flex-col justify-end gap-4 p-8">
+        <p className="text-[1.75rem] leading-[2.125rem] font-bold">Bữa trưa ngon cho cả công ty, đặt trong vài chạm.</p>
+        <ul className="space-y-2 text-[0.9375rem] text-white/85">
+          <li>Nhà cung cấp đã được xác minh</li>
+          <li>Bảng giá và hợp đồng thống nhất trên hệ thống</li>
+          <li>Nhân viên tự chọn món theo thực đơn tuần</li>
+        </ul>
+      </div>
     </div>
   );
 }

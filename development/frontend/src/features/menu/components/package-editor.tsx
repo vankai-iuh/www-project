@@ -102,7 +102,7 @@ function PortionBlock({ i, control, onRemove, s }: { i: number; control: Control
         const notice = !!oldMeaning && !!newMeaning && oldMeaning !== newMeaning && !kept.has(`${f.id}:${k}`);
         return (
           <div key={f.id} role="group" aria-label={`Phần ${i + 1}, nhóm ${j + 1}`} className="space-y-3 rounded-xl border p-3">
-            <div className="grid gap-3 md:grid-cols-[1fr_10rem_auto] md:items-end">
+            <div className="grid grid-cols-1 gap-3 md:grid-cols-[1fr_10rem_auto] md:items-end">
               <Field>
                 <FieldLabel htmlFor={`cat-${i}-${j}`}>Nhóm món</FieldLabel>
                 <Select value={g.dishCategoryId ? String(g.dishCategoryId) : ""} onValueChange={(v) => setGroup(j, { dishCategoryId: Number(v), structureItemIds: [], selectionQuantity: 1, savedItemCount: undefined })}>
@@ -129,7 +129,7 @@ function PortionBlock({ i, control, onRemove, s }: { i: number; control: Control
             {category && (
               <>
                 {list.length === 0 && <p className="text-[0.9375rem] text-muted-foreground">Nhóm chưa có cơ cấu món. Bấm Thêm cơ cấu món.</p>}
-                <div className="grid gap-2 sm:grid-cols-2">
+                <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                   {list.map((x) => {
                     const on = g.structureItemIds.includes(x.id);
                     const other = elsewhere.get(x.id);
@@ -235,10 +235,10 @@ export function PackageEditor({ defaultValues, cancelTo = "/supplier/packages", 
   if (loadError) return <ErrorBox>{loadError.message}</ErrorBox>;
 
   return (
-    <form onSubmit={(e) => void submit(e)} noValidate className="grid gap-6 pb-20 md:grid-cols-[2fr_1fr] md:items-start md:pb-0">
+    <form onSubmit={(e) => void submit(e)} noValidate className="grid grid-cols-1 gap-6 pb-20 md:grid-cols-[2fr_1fr] md:items-start md:pb-0">
       <div className="space-y-4">
         {(problem || errors.portions) && <ErrorBox>{problem ?? errors.portions}</ErrorBox>}
-        <div className="grid gap-4 md:grid-cols-[10rem_1fr]">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-[10rem_1fr]">
           <Field>
             <FieldLabel htmlFor="package-code">Mã gói</FieldLabel>
             {defaultValues.code

@@ -3,6 +3,51 @@
 > Mỗi lần thay đổi tài liệu hoặc code thì thêm **một mục ở đầu file**. File này là "ảnh chụp" tiến độ theo thời gian; trạng thái hiện tại xem `docs/STATUS.md`.
 > Mẫu: `## YYYY-MM-DD HH:MM — <người> — <tóm tắt>` · Nội dung · Mã liên quan · File · Tiến độ.
 
+## 2026-11-29, Hà Chí Thanh và Claude: gói dữ liệu demo dùng chung cho cả nhóm (nhánh thanh/ui-redesign)
+
+- Nội dung: thư mục `development/demo-data` chứa dữ liệu demo (13 nhà cung cấp, 6 doanh nghiệp, 120 nhân viên, 41 món, hợp đồng HĐ-2026-0001, 6 thực đơn tuần, 40 đơn hàng), 35 file ảnh món và giấy tờ mẫu, script nạp một lệnh cho PowerShell và bash, hướng dẫn nạp đầy đủ trong `README.md` (điều kiện, các bước, tài khoản demo, lưu ý khi demo, xử lý lỗi, cách tạo lại gói). Trước đây dữ liệu chỉ nằm trên máy chuẩn bị nên thành viên khác pull về không có.
+- Bảo mật: tài khoản quản trị trong gói dùng mật khẩu demo chung, không mang mật khẩu của máy cục bộ; bảng `refresh_token`, `account_token` để rỗng; `application-local.yaml` không đưa vào Git.
+- Kiểm tra: nạp vào một cơ sở dữ liệu mới do Flyway tạo bảng, script báo đủ số bản ghi; khởi động backend trên cơ sở dữ liệu đó, đăng nhập được bằng mật khẩu demo với quản trị nền tảng, nhà cung cấp, doanh nghiệp, nhân viên; API ảnh món trả ảnh JPEG. Đã xóa cơ sở dữ liệu thử.
+- File: `development/demo-data/{README.md,demo-data.sql,Load-DemoData.ps1,load-demo-data.sh,storage/}`, `development/README.md`. Chưa commit.
+- Tiến độ Q-xx: 93/94 đã chốt (không đổi).
+
+## 2026-11-29, Hà Chí Thanh và Claude: hoàn thiện giao diện cho buổi demo, sửa hai test backend phụ thuộc thời gian (nhánh thanh/ui-redesign)
+
+- Giao diện (he-thong-giao-dien.md mục 9, điểm 10, 11): tiêu đề các trang danh sách dùng `PageTitle` (ô biểu tượng, tiêu đề, dòng mô tả); điện thoại hiện thông báo nổi phía trên, dưới thanh đầu trang; thanh chọn ngày của đơn hàng và thanh lọc nhân viên không còn vỡ hàng trên điện thoại.
+- Backend (UC-01, UC-02): `RegistrationService.resend` tính số giây chờ gửi lại link bằng mili giây làm tròn lên; trước đây cắt theo giây nên có lúc báo "44 giây" thay cho 45 vì thời điểm gửi lưu trong cơ sở dữ liệu chỉ tới micro giây. `SupplierVerificationTests` so thời điểm xác minh với sai số 1 micro giây (PostgreSQL làm tròn, test cũ cắt bớt; test này lỗi cả trên `main`).
+- Dữ liệu demo cục bộ (không nằm trong mã nguồn): thêm ảnh cho 10 món, 34/41 món có ảnh; nguồn Wikimedia Commons, giấy phép tự do.
+- Lưu ý khi build backend: extension Java của VS Code có thể ghi file `.class` vào `target/classes` trong lúc Maven chạy, gây lỗi "Unresolved compilation problems" hoặc test chạy trên mã cũ; dùng `mvn clean package` trước khi kết luận lỗi.
+- Kiểm tra: backend `mvn clean package` 380/380 đạt; frontend `tsc -b`, ESLint, Vitest 152/152, `vite build` đạt. Playwright đủ 130 test: 127 đạt, 2 bỏ qua (có chủ ý), 1 lỗi ở test "thanh tab không che nội dung cuối trang" (cuộn trước khi số liệu tổng quan quản trị tải xong; đo tay khi trang đã tải thì phần tử cuối nằm trên thanh tab). Sửa `e2e/navigation.spec.ts` cuộn và đo lại tới khi ổn định; chạy lại `navigation.spec.ts` trên hai cỡ màn hình: 5 đạt, 1 bỏ qua. Trước khi chạy đã sao lưu dữ liệu demo (kèm ảnh mới), chạy xong đã khôi phục.
+- File: `development/frontend/src/components/page-title.tsx` (mới), 16 trang trong `src/app/routes`, `app/provider.tsx`, `features/order/components/order-list.tsx`, `features/account/components/employee-list.tsx`, `e2e/navigation.spec.ts`; backend `service/account/RegistrationService.java`, `test/.../account/SupplierVerificationTests.java`; `design/ui/he-thong-giao-dien.md`. Chưa commit.
+- Tiến độ Q-xx: 93/94 đã chốt (không đổi).
+
+## 2026-11-28, Hà Chí Thanh và Claude: làm mới trang công khai, trang danh sách; chạy Playwright (nhánh thanh/ui-redesign)
+
+- Giao diện (he-thong-giao-dien.md mục 9, điểm 8, 9): khối mở đầu trang chủ có ảnh ghép, trang đăng nhập và đăng ký có khung ảnh, logo có biểu tượng, chân trang ghi nguồn ảnh; ảnh đại diện chữ của nhà cung cấp có nền màu; phiếu giao nhận có chuyển ngày và tổng suất; bảng kê có thanh tiến độ thanh toán; tìm nhân viên theo mã, tên, email; thanh bên cho nhãn dài xuống dòng; nút xóa dạng biểu tượng ở bảng gói suất.
+- Sửa: thanh bên đổi từ `position: fixed` sang cột kéo dài hết chiều cao trang (trước đó nền tối bị cụt ở trang dài).
+- Kiểm tra: `tsc -b`, ESLint, Vitest 152/152 đạt. Playwright: lần chạy đầu lỗi cả 126 test vì máy chưa cài trình duyệt Chromium của Playwright (`playwright install chromium-headless-shell`), đã cài và chạy lại. Lần chạy đủ thứ hai: 96 đạt, 32 lỗi, 2 bỏ qua. Nguyên nhân và cách sửa:
+  - Trên điện thoại (375 điểm ảnh) trang rộng hơn màn hình nên nút bị che: ô chọn file ẩn (`sr-only`) bị quy tắc `*:w-full` của `Field` kéo rộng; `FilePicker` thêm `relative` cho `Field` và `max-w-px` cho ô ẩn. Lưới đáp ứng chưa có cột gốc (`grid gap-4 md:grid-cols-2`) đổi thành `grid grid-cols-1 ...` ở mọi biểu mẫu và trang chi tiết để cột không phình theo nội dung.
+  - `e2e/db.ts` gửi câu SQL cho psql qua stdin kèm `PGCLIENTENCODING=UTF8`: trên Windows tham số `-c` bị đổi sang bảng mã hệ thống nên chữ tiếng Việt hỏng.
+  - Thẻ món: nút Xóa cùng cỡ `sm` với nút Sửa; test "mã món không đè ô tên món" cập nhật theo bố cục thẻ.
+  - Mô phỏng thanh toán (scenario, statements) cần `app.payment.demo-mode: true` trong `application-local.yaml` trên máy (file cục bộ, không commit; mẫu `application-local.example.yaml` đã có).
+  Chạy lại theo đợt sau khi sửa: 32 test lỗi chạy lại còn 4 lỗi (28 đạt, gồm kịch bản GĐ1 đến GĐ12 và bảng kê); sửa tiếp thì 4 test đó đạt; cuối cùng chạy lại `contract`, `responsive`, `dish-bank` trên cả hai cỡ màn hình sau khi đổi lưới: 23 đạt, 1 bỏ qua (có chủ ý).
+- Chạy lại toàn bộ (cùng ngày, sau các sửa trên):
+  - Frontend: `tsc -b`, ESLint, Vitest 152/152, `vite build` đạt.
+  - Playwright đủ 130 test: 127 đạt, 2 bỏ qua (có chủ ý), 1 lỗi ở điện thoại do thông báo nổi ở góc dưới che nút vừa bấm. Sửa: điện thoại hiện thông báo ở giữa phía trên, dưới thanh đầu trang (`app/provider.tsx`, he-thong-giao-dien.md mục 9 điểm 10); chạy lại toàn bộ test cỡ điện thoại: 64 đạt, 1 bỏ qua, 0 lỗi. Máy tính không đổi vị trí thông báo.
+  - Backend (biên dịch sạch, 380 test): 378 đạt, 2 lỗi phụ thuộc thời gian, không thuộc phần nhánh này sửa: `SupplierVerificationTests.verifyMarksSubmissionAndSupplierVerifiedAndEmailsSupplier` (test cắt thời điểm xuống micro giây trong khi PostgreSQL làm tròn, lệch 1 micro giây; lỗi cả trên `main`) và `RegistrationTests.resendWithinOneMinuteOfLastLinkIsRejected` (mong "45 giây" nhận "44 giây" khi máy chậm; lần chạy trước đạt). Lần chạy đầu còn lỗi `PortalContentTests.validation` do file `.class` cũ trong `target/`; biên dịch sạch thì đạt.
+- Trước khi chạy đã sao lưu cơ sở dữ liệu demo và thư mục lưu file, chạy xong đã khôi phục.
+- File: `development/frontend/src/app/routes/public/{public-shell,portal-pages,login-page}.tsx`, `features/supplier/components/{public-avatar,supplier-card}.tsx`, `features/order/components/order-list.tsx`, `features/payment/components/statement-list.tsx`, `features/account/components/employee-list.tsx`, `features/menu/components/package-list.tsx`, `app/routes/app-layout.tsx`; `design/ui/he-thong-giao-dien.md`. Chưa commit.
+- Tiến độ Q-xx: 93/94 đã chốt (không đổi).
+
+## 2026-11-28, Hà Chí Thanh và Claude: làm mới giao diện, thêm ảnh món (nhánh thanh/ui-redesign)
+
+- Giao diện (he-thong-giao-dien.md mục 9, chờ nhóm xác nhận): phông Be Vietnam Pro; biến màu `--brand-tint`, `--brand-deep`, thanh bên; thanh bên tối trên máy tính thay hàng tab, điện thoại giữ thanh tab dưới cùng; trang tổng quan nhà cung cấp và doanh nghiệp có khối chào kèm ảnh, ô số liệu, đơn hôm nay, việc cần làm, bảng kê còn nợ, lối tắt; ngân hàng món dạng lưới thẻ có ảnh và ô tìm kiếm; ô thay ảnh theo loại món; thực đơn nhân viên xem trước món có ảnh, hộp chọn món dạng thẻ ảnh.
+- Backend (UC-32): `GET /api/employee/dishes/{id}/image` trả ảnh món nếu món có trong thực đơn tuần của công ty người xem (khác công ty hoặc món không có ảnh trả 404); `DishRef` thêm `hasImage`. Test mới `BookingTests.dishImageForEmployees`.
+- Ảnh: chín ảnh minh họa trong `development/frontend/public/images` kèm `CREDITS.md` (Wikimedia Commons). Ảnh món của dữ liệu mẫu tải lên qua API trên máy cục bộ, không nằm trong mã nguồn.
+- Kiểm tra: backend `BookingTests` 20/20, `DishBankTests` 15/15; frontend `tsc -b`, ESLint, Vitest 152/152 đạt; chụp màn hình 1440 và 375 điểm ảnh, không tràn ngang. Chưa chạy Playwright (e2e có dựa vào nhãn "Menu", "Thanh tab", "Đăng xuất", đã giữ nguyên).
+- File: `development/frontend/src/index.css`, `app/routes/app-layout.tsx`, `app/routes/dashboard-data.ts`, `app/routes/dashboard-widgets.tsx`, `app/routes/supplier/dashboard-page.tsx`, `app/routes/company/dashboard-page.tsx`, `components/{stat-tile,page-hero,panel,dish-thumb,dish-visual}.tsx`, `lib/dish-image.ts`, `features/menu/components/dish-tab.tsx`, `features/order/components/{employee-menu-view,booking-dialog}.tsx`, `features/account/components/notification-bell.tsx`, `lib/api/schema.d.ts`, `package.json`, `public/images/`; backend `EmployeeMenuController`, `DishService`, `DishRepository`, `EmployeeMenu`, `BookingService`, `BookingTests`; `design/ui/he-thong-giao-dien.md` mục 9. Chưa commit.
+- Tiến độ Q-xx: 93/94 đã chốt (không đổi).
+
 ## 2026-11-27, Mai Văn Khai và Claude: sửa lỗi gửi song song vượt giới hạn 5 lần sai mật khẩu (UC-03)
 
 - Lỗi (review `AuthService.login`): trạng thái khóa được đọc không khóa dòng, nên N yêu cầu sai mật khẩu gửi cùng lúc đều được so BCrypt, vượt giới hạn 5 lần trong 15 phút (BR-03.5). Test mới tái hiện trên mã cũ: 10 lần gửi cùng lúc đều nhận 401, không lần nào bị chặn.

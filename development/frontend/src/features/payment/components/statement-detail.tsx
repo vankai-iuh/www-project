@@ -32,7 +32,7 @@ export function StatementDetailView({ side, detail }: { side: Side; detail: Stat
           <Row label="Hạn thanh toán" value={formatDate(s.dueDate)} />
         </dl>
       </section>
-      <div className="grid gap-3 sm:grid-cols-3">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
         <Amount label="Tổng tiền" value={s.totalAmount} />
         <Amount label="Đã thu" value={s.paidAmount} />
         <Amount label="Còn phải thu" value={s.remainingAmount} />

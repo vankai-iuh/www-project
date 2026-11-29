@@ -122,7 +122,7 @@ export function SupplierProfileForm({ profile, onSave }: {
   return (
     <form onSubmit={save} noValidate className="space-y-6">
       <div className="hidden justify-end gap-3 md:flex">{actions}</div>
-      <div className="grid gap-6 md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
         <div className="space-y-6">
           <div className="rounded-2xl bg-card p-4 shadow-card"><FieldSet className="space-y-4">
             <FieldLegend>Thẻ kết quả</FieldLegend>

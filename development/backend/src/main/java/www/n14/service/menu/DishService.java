@@ -148,6 +148,15 @@ public class DishService {
         return files.inline(new StoredFile(dish.getImageFileKey(), dish.getCode()));
     }
 
+    /** UC-32: ảnh món cho nhân viên khi xem thực đơn; chỉ món có trong thực đơn tuần của công ty mình. */
+    @Transactional(readOnly = true)
+    public ResponseEntity<Resource> menuImage(long companyId, long id) {
+        Dish dish = dishes.findServedToCompany(id, companyId)
+                .filter(d -> d.getImageFileKey() != null)
+                .orElseThrow(() -> new BusinessException(HttpStatus.NOT_FOUND, FileStorage.NOT_FOUND));
+        return files.inline(new StoredFile(dish.getImageFileKey(), dish.getCode()));
+    }
+
     /**
      * Chỗ đang dùng món: ô thực đơn tuần có ngày phục vụ từ from và thực đơn phục vụ dùng món làm món mặc định;
      * categoryId khác null thì chỉ tính cơ cấu món thuộc nhóm đó (BR-25.7), null là mọi nhóm (BR-25.5).

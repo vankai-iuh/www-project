@@ -1,6 +1,7 @@
 package www.n14.account;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.within;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.multipart;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
@@ -240,10 +241,10 @@ class SupplierVerificationTests extends IntegrationTest {
                 + "from verification_submission where id = ?", submissionId);
         assertThat(s).containsEntry("status", "VERIFIED").containsEntry("reason", null)
                 .containsEntry("user_account_id", adminId).containsEntry("version", 1L);
-        assertThat(((Timestamp) s.get("reviewed_at")).toInstant()).isEqualTo(clock.instant().truncatedTo(ChronoUnit.MICROS));
+        assertThat(((Timestamp) s.get("reviewed_at")).toInstant()).isCloseTo(clock.instant(), within(1, ChronoUnit.MICROS));
         Map<String, Object> sup = jdbc.queryForMap("select status, verified_at from supplier where id = ?", supplier);
         assertThat(sup).containsEntry("status", "VERIFIED");
-        assertThat(((Timestamp) sup.get("verified_at")).toInstant()).isEqualTo(clock.instant().truncatedTo(ChronoUnit.MICROS));
+        assertThat(((Timestamp) sup.get("verified_at")).toInstant()).isCloseTo(clock.instant(), within(1, ChronoUnit.MICROS));
 
         Map<String, Object> mail = jdbc.queryForMap("select user_account_id, subject, body from notification_outbox "
                 + "where event_type = 'SUPPLIER_VERIFIED'");

@@ -104,7 +104,7 @@ export function ContractEditor({ detail }: { detail: ContractDetail }) {
       <section aria-label="Bên A" className={card}>
         <h2 className="text-[1.0625rem] font-semibold">Bên A (doanh nghiệp)</h2>
         <PartyInfo party={detail.partyA} />
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           <TextInput control={form.control} name="representativeA" label="Người đại diện" />
           <TextInput control={form.control} name="representativeATitle" label="Chức vụ" />
         </div>
@@ -112,7 +112,7 @@ export function ContractEditor({ detail }: { detail: ContractDetail }) {
       <section aria-label="Bên B" className={card}>
         <h2 className="text-[1.0625rem] font-semibold">Bên B (nhà cung cấp)</h2>
         <PartyInfo party={detail.partyB} kitchen={detail.partyB.kitchen} />
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           <TextInput control={form.control} name="representativeB" label="Người đại diện" />
           <TextInput control={form.control} name="representativeBTitle" label="Chức vụ" />
         </div>
@@ -123,7 +123,7 @@ export function ContractEditor({ detail }: { detail: ContractDetail }) {
         <TextInput control={form.control} name="servingTarget" label="Đối tượng phục vụ" props={{ placeholder: "Toàn bộ nhân viên khối văn phòng" }} />
         {scopes.fields.map((f, i) => (
           <div key={f.id} role="group" aria-label={`Dòng phạm vi ${i + 1}`} className="space-y-3 rounded-xl border p-3">
-            <div className="grid gap-3 md:grid-cols-3">
+            <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
               <Controller name={`scopes.${i}.mealTypeId`} control={form.control} render={({ field, fieldState }) => (
                 <Field data-invalid={fieldState.invalid}>
                   <FieldLabel htmlFor={field.name}>Loại bữa</FieldLabel>
@@ -163,7 +163,7 @@ export function ContractEditor({ detail }: { detail: ContractDetail }) {
 
       <section aria-label="Địa chỉ giao hàng" className={card}>
         <h2 className="text-[1.0625rem] font-semibold">Địa chỉ giao hàng</h2>
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           <TextInput control={form.control} name="delivery.pointName" label="Tên điểm nhận" />
           <TextInput control={form.control} name="delivery.street" label="Số nhà, đường" />
           <ProvinceWardFields form={form} provinceName="delivery.province" wardName="delivery.wardId" />
@@ -175,13 +175,13 @@ export function ContractEditor({ detail }: { detail: ContractDetail }) {
 
       <section aria-label="Thời hạn và thanh toán" className={card}>
         <h2 className="text-[1.0625rem] font-semibold">Thời hạn</h2>
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           <TextInput control={form.control} name="startDate" label="Ngày bắt đầu" props={{ type: "date" }} />
           <TextInput control={form.control} name="endDate" label="Ngày kết thúc" props={{ type: "date" }} />
         </div>
         <p className="text-[0.8125rem] text-muted-foreground">{MSG.startHint}</p>
         <h2 className="pt-2 text-[1.0625rem] font-semibold">Thanh toán</h2>
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           <Controller name="billingCycle" control={form.control} render={({ field }) => (
             <Field>
               <FieldLabel htmlFor="billingCycle">Chu kỳ thanh toán</FieldLabel>

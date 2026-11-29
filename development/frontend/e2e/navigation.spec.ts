@@ -30,12 +30,16 @@ test("menu quản trị đúng chỗ theo cỡ màn hình và chuyển trang đ�
 
 test("thanh tab không che nội dung cuối trang trên điện thoại", async ({ page, isMobile }) => {
   test.skip(!isMobile, "chỉ có trên điện thoại");
-  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
   // Phần tử cuối của nội dung trang (dữ liệu thật thay đổi, nên không dựa vào một tên cố định).
   const lastLink = page.locator("main").locator("p, a, li").last();
   const tabBar = page.getByRole("navigation", { name: "Thanh tab" });
-  const [linkBox, barBox] = [await lastLink.boundingBox(), await tabBar.boundingBox()];
-  expect(linkBox!.y + linkBox!.height).toBeLessThanOrEqual(barBox!.y);
+  // Số liệu tổng quan tải dần nên trang còn dài thêm sau khi cuộn; cuộn và đo lại tới khi ổn định.
+  // Nếu trang thiếu khoảng đệm dưới cùng, phần tử cuối luôn nằm dưới thanh tab và test vẫn lỗi.
+  await expect.poll(async () => {
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+    const [linkBox, barBox] = [await lastLink.boundingBox(), await tabBar.boundingBox()];
+    return linkBox!.y + linkBox!.height - barBox!.y;
+  }).toBeLessThanOrEqual(0);
 });
 
 test("vai trò khác không vào được trang quản trị của vai trò khác", async ({ page }) => {

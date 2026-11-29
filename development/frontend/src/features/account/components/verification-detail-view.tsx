@@ -61,7 +61,7 @@ export function VerificationDetailView({ detail, busy, fileBusy, onVerify, onRej
         </p>
       )}
 
-      <div className="grid gap-4 md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         <section className="rounded-2xl bg-card p-4 shadow-card">
           <h2 className="mb-3 text-[1.0625rem] font-semibold">Thông tin pháp lý</h2>
           <dl className="space-y-3">
