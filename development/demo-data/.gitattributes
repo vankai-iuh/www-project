@@ -1,0 +1,5 @@
+# Keep demo data byte-for-byte on every OS: COPY blocks and bash need LF, files in storage are binary.
+*.sql text eol=lf
+*.sh text eol=lf
+*.ps1 text eol=crlf
+storage/** binary
