@@ -4,8 +4,12 @@ import { execFileSync } from "node:child_process";
 // (design/ui/UC-01-dang-ky-doanh-nghiep.md mục 7: không cần Mailpit). Máy khác cổng thì đặt E2E_DATABASE_URL.
 const url = process.env.E2E_DATABASE_URL ?? "postgresql://localhost:5432/mealplatform";
 
+// Câu SQL gửi qua stdin, không qua tham số -c: trên Windows tham số dòng lệnh bị đổi sang bảng mã hệ thống
+// nên chữ tiếng Việt hỏng; PGCLIENTENCODING=UTF8 để psql đọc đúng byte UTF-8.
 function query(sql: string) {
-  return execFileSync("psql", [url, "-tAq", "-v", "ON_ERROR_STOP=1", "-c", sql], { encoding: "utf8" }).trim();
+  return execFileSync("psql", [url, "-tAq", "-v", "ON_ERROR_STOP=1"], {
+    input: sql, encoding: "utf8", env: { ...process.env, PGCLIENTENCODING: "UTF8" },
+  }).trim();
 }
 
 /** Token trong email kích hoạt mới nhất gửi tới địa chỉ này. */

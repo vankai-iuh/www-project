@@ -11,7 +11,7 @@ export default function RegisterPage() {
   return (
     <PublicShell wide>
       <h1 className="mb-6 text-[1.75rem] leading-[2.125rem] font-bold text-white md:text-[2.125rem] md:leading-[2.5625rem]">Đăng ký</h1>
-      <div className="grid gap-4 md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         {options.map((o) => (
           <Link key={o.to} to={o.to} className="flex items-start gap-3 rounded-2xl bg-card p-5 shadow-card outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring">
             <o.icon className="size-6 shrink-0" aria-hidden="true" />

@@ -36,8 +36,8 @@ export default function LoginPage() {
             }}
           />
           <div className="flex flex-wrap justify-between gap-2 text-[0.9375rem]">
-            <Link to="/forgot-password" className="text-status-info underline-offset-4 hover:underline">Quên mật khẩu</Link>
-            <Link to="/register" className="text-status-info underline-offset-4 hover:underline">Đăng ký</Link>
+            <Link to="/forgot-password" className="font-medium text-brand-primary underline-offset-4 hover:underline">Quên mật khẩu</Link>
+            <Link to="/register" className="font-medium text-brand-primary underline-offset-4 hover:underline">Đăng ký</Link>
           </div>
         </CardContent>
       </Card>

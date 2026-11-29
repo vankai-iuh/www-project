@@ -86,7 +86,7 @@ export function SupplierProfileView({ model: m }: { model: SupplierProfileViewMo
       <section aria-label="Hồ sơ chi tiết" className="space-y-4 rounded-2xl bg-card p-4 shadow-card">
         <h3 className="text-[1.0625rem] font-semibold">Hồ sơ chi tiết</h3>
         <h4 className="text-[0.9375rem] font-semibold">Thông tin doanh nghiệp</h4>
-        <dl className="grid gap-3 md:grid-cols-2">
+        <dl className="grid grid-cols-1 gap-3 md:grid-cols-2">
           {m.legalName !== undefined && <Row label="Tên pháp lý">{orDash(m.legalName)}</Row>}
           {m.taxCode !== undefined && <Row label="Mã số thuế">{orDash(m.taxCode)}</Row>}
           <Row label={`Bếp${m.kitchen?.code ? ` ${m.kitchen.code}` : ""}`}>
@@ -95,12 +95,12 @@ export function SupplierProfileView({ model: m }: { model: SupplierProfileViewMo
           <Row label="Liên hệ công việc">{orDash(m.businessContact)}</Row>
         </dl>
         <h4 className="text-[0.9375rem] font-semibold">Năng lực phục vụ</h4>
-        <dl className="grid gap-3 md:grid-cols-2">
+        <dl className="grid grid-cols-1 gap-3 md:grid-cols-2">
           <Row label="Sản lượng">{m.dailyOutput ? `${m.dailyOutput} suất/ngày` : "Chưa cập nhật"}</Row>
           <Row label="Thời gian chuẩn bị đơn">{m.preparationLeadTimeHours ? `${m.preparationLeadTimeHours} giờ` : m.preparationNote || "Chưa cập nhật"}</Row>
         </dl>
         <h4 className="text-[0.9375rem] font-semibold">Chất lượng và tuân thủ</h4>
-        <dl className="grid gap-3 md:grid-cols-2">
+        <dl className="grid grid-cols-1 gap-3 md:grid-cols-2">
           <Row label="Xác minh">
             {m.verified ? `Đã xác minh${m.verifiedAt ? ` ngày ${formatDate(m.verifiedAt)}` : ""}` : "Chưa xác minh"}
           </Row>

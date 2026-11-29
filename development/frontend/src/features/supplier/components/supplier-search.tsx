@@ -114,7 +114,7 @@ export function SupplierSearch({ basePath }: { basePath: string }) {
 
         <section aria-label="Kết quả" className="space-y-4">
           {search.isPending && (
-            <div className="grid gap-4 lg:grid-cols-2" aria-busy="true">
+            <div className="grid grid-cols-1 gap-4 lg:grid-cols-2" aria-busy="true">
               {[0, 1, 2].map((i) => <Skeleton key={i} className="h-40 rounded-2xl" />)}
             </div>
           )}
@@ -123,7 +123,7 @@ export function SupplierSearch({ basePath }: { basePath: string }) {
             <p className="rounded-2xl bg-card p-5 text-[0.9375rem] shadow-card">Không tìm thấy nhà cung cấp phù hợp. Hãy thử nới rộng bộ lọc.</p>
           )}
           {items.length > 0 && (
-            <ul className="grid gap-4 lg:grid-cols-2">
+            <ul className="grid grid-cols-1 gap-4 lg:grid-cols-2">
               {items.map((c) => <li key={c.id}><SupplierCardItem card={c} to={`${basePath}/${c.id}`} /></li>)}
             </ul>
           )}

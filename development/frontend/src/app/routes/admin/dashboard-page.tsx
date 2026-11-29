@@ -43,7 +43,7 @@ export default function AdminDashboardPage() {
         </section>
       )}
 
-      <div className="grid gap-6 md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
         <section className="overflow-hidden rounded-2xl bg-card shadow-card">
           <header className="flex items-center justify-between px-4 pt-4 pb-2">
             <h2 className="text-[1.0625rem] font-semibold">Hàng chờ xác minh</h2>

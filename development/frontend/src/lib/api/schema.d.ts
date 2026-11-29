@@ -2413,6 +2413,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/employee/dishes/{id}/image": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** UC-32 Ảnh món trong thực đơn của công ty */
+        get: operations["dishImage"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/company/statements": {
         parameters: {
             query?: never;
@@ -3530,6 +3547,7 @@ export interface components {
             /** Format: int64 */
             id?: number;
             name?: string;
+            hasImage?: boolean;
         };
         EmployeeUpdateRequest: {
             employeeCode: string;
@@ -8616,6 +8634,28 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["EmployeeMenu"];
+                };
+            };
+        };
+    };
+    dishImage: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": string;
                 };
             };
         };

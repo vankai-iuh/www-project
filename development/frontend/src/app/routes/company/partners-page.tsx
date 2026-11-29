@@ -3,6 +3,8 @@ import { PartnerDetailView } from "@/features/contract/components/partner-detail
 import { PartnerList } from "@/features/contract/components/partner-list";
 import { SupplierLinks } from "@/features/supplier/components/invitation-parts";
 import { H1 } from "../supplier/profile-page";
+import { HandshakeIcon } from "@phosphor-icons/react";
+import { PageTitle } from "@/components/page-title";
 
 const MAIN = "mx-auto max-w-[1120px] space-y-6 px-4 py-6 md:px-6 md:py-8";
 
@@ -11,7 +13,7 @@ export function CompanyPartnersPage() {
   return (
     <main className={MAIN}>
       <SupplierLinks current="partners" />
-      <h1 className={H1}>Đối tác</h1>
+      <PageTitle icon={HandshakeIcon} title={"Đối tác"} description={"Các bếp đang cùng công ty phục vụ suất ăn."} />
       <PartnerList side="company" />
     </main>
   );

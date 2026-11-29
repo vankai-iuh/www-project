@@ -53,16 +53,25 @@ export function StatusBadges({ s }: { s: StatementRow }) {
 }
 
 function StatementCard({ side, s }: { side: Side; s: StatementRow }) {
+  const paid = s.totalAmount > 0 ? Math.min(100, Math.round((s.paidAmount / s.totalAmount) * 100)) : 0;
   return (
-    <Link to={`/${side}/statements/${s.id}`} className={`${card} space-y-1.5 hover:bg-muted/40`}>
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="font-semibold">{s.statementNo ?? "Bảng kê nháp"} · {s.partnerName}</span>
+    <Link to={`/${side}/statements/${s.id}`} className={`${card} space-y-3 transition-shadow hover:shadow-lift`}>
+      <div className="flex flex-wrap items-start justify-between gap-2">
+        <div className="min-w-0">
+          <p className="font-semibold">{s.statementNo ?? "Bảng kê nháp"} · {s.partnerName}</p>
+          <p className="text-[0.875rem] text-muted-foreground">Hợp đồng {s.contractNo}. Kỳ {periodLabel(s.periodStart, s.periodEnd)}</p>
+        </div>
         <StatusBadges s={s} />
       </div>
-      <p className="text-[0.9375rem] text-muted-foreground">Hợp đồng {s.contractNo}. Kỳ {periodLabel(s.periodStart, s.periodEnd)}</p>
-      <p className="text-[0.9375rem]">
-        Tổng {formatMoney(s.totalAmount)}. Còn phải thu {formatMoney(s.remainingAmount)}. Hạn {formatDate(s.dueDate)}
-      </p>
+      <div className="space-y-1.5">
+        <div className="h-2 overflow-hidden rounded-full bg-muted" aria-hidden="true">
+          <div className={`h-full rounded-full ${s.overdue ? "bg-status-warning" : "bg-brand-primary"}`} style={{ width: `${paid}%` }} />
+        </div>
+        <p className="flex flex-wrap justify-between gap-x-4 gap-y-1 text-[0.9375rem]">
+          <span>Tổng {formatMoney(s.totalAmount)}. Còn phải thu <span className="font-semibold">{formatMoney(s.remainingAmount)}</span>.</span>
+          <span className={s.overdue ? "font-medium text-status-warning" : "text-muted-foreground"}>Hạn {formatDate(s.dueDate)}</span>
+        </p>
+      </div>
     </Link>
   );
 }

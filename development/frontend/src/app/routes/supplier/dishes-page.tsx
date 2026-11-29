@@ -4,7 +4,8 @@ import { CategoryTab } from "@/features/menu/components/category-tab";
 import { DishTab } from "@/features/menu/components/dish-tab";
 import { MenuLinks } from "@/features/menu/components/menu-links";
 import { StructureItemTab } from "@/features/menu/components/structure-item-tab";
-import { H1 } from "./profile-page";
+import { BowlFoodIcon } from "@phosphor-icons/react";
+import { PageTitle } from "@/components/page-title";
 
 const TABS = ["categories", "structure-items"];
 
@@ -15,7 +16,7 @@ export default function DishesPage() {
   return (
     <main className="mx-auto max-w-[1120px] space-y-6 px-4 py-6 md:px-6 md:py-8">
       <MenuLinks current="dishes" />
-      <h1 className={H1}>Ngân hàng món</h1>
+      <PageTitle icon={BowlFoodIcon} title={"Ngân hàng món"} description={"Danh mục món của bếp, dùng để điền thực đơn tuần."} />
       <Tabs value={tab} onValueChange={(v) => setParams(v === "dishes" ? {} : { tab: v })}>
         <TabsList>
           <TabsTrigger value="dishes">Món</TabsTrigger>

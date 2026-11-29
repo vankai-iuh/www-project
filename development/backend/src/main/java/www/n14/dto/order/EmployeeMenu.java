@@ -23,7 +23,7 @@ public record EmployeeMenu(LocalDate from, LocalDate to, List<MenuDay> days) {
     /** choose: số lượng chọn trong ngày; fixed: nhóm đi kèm (mục 2.3). */
     public record MenuGroup(String categoryName, DishGroupRole role, int choose, boolean fixed, List<DishRef> dishes) {}
 
-    public record DishRef(Long id, String name) {}
+    public record DishRef(Long id, String name, boolean hasImage) {}
 
     public record BookingView(Long id, RegistrationStatus status, Long servingMenuId, String packageName,
             String portionName, List<DishRef> dishes) {}

@@ -15,14 +15,14 @@ export function FilePicker({ id, label, value, onChange, onBlur, error, hint = "
 }) {
   const input = useRef<HTMLInputElement>(null);
   return (
-    <Field data-invalid={!!error}>
+    <Field data-invalid={!!error} className="relative">
       <FieldLabel htmlFor={id}>{label}</FieldLabel>
       <Input
         ref={input}
         id={id}
         type="file"
         accept={accept}
-        className="sr-only"
+        className="sr-only max-w-px"
         tabIndex={-1}
         aria-invalid={!!error}
         onBlur={onBlur}

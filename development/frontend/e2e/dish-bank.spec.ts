@@ -85,13 +85,15 @@ test("ngừng dùng một nhóm thì nhóm không còn trong hộp thoại thêm
 });
 
 test("mã món không đè ô tên món", async ({ page, isMobile }) => {
-  test.skip(isMobile, "Chỉ kiểm bố cục bảng ở máy tính");
+  test.skip(isMobile, "Chỉ kiểm bố cục lưới thẻ ở máy tính");
   await newSupplier(page);
   await addDish(page, "Món mã dài", "Món mặn");
   await expect(page.getByText("Đã thêm món Món mã dài (M00001).")).toBeVisible();
   const code = await page.getByText("M00001", { exact: true }).boundingBox();
   const name = await page.getByText("Món mã dài", { exact: true }).boundingBox();
-  expect(code!.x + code!.width).toBeLessThanOrEqual(name!.x);
+  // Thẻ món (he-thong-giao-dien.md mục 9): mã nằm trên ảnh, tên ở dưới; hai ô không giao nhau.
+  const apart = code!.y + code!.height <= name!.y || code!.x + code!.width <= name!.x;
+  expect(apart).toBe(true);
   // Ba nút thao tác nằm một hàng.
   const edit = await page.getByRole("button", { name: "Sửa món Món mã dài" }).boundingBox();
   const del = await page.getByRole("button", { name: "Xóa món Món mã dài" }).boundingBox();

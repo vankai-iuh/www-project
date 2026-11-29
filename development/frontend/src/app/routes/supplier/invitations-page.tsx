@@ -3,6 +3,8 @@ import { CustomerLinks } from "@/features/supplier/components/invitation-parts";
 import { InvitationDetailView } from "@/features/supplier/components/invitation-detail-view";
 import { ReceivedInvitationList } from "@/features/supplier/components/received-invitation-list";
 import { H1 } from "./profile-page";
+import { EnvelopeSimpleIcon } from "@phosphor-icons/react";
+import { PageTitle } from "@/components/page-title";
 
 const MAIN = "mx-auto max-w-[1120px] space-y-6 px-4 py-6 md:px-6 md:py-8";
 
@@ -11,7 +13,7 @@ export function SupplierInvitationsPage() {
   return (
     <main className={MAIN}>
       <CustomerLinks current="invitations" />
-      <h1 className={H1}>Lời mời hợp tác</h1>
+      <PageTitle icon={EnvelopeSimpleIcon} title={"Lời mời hợp tác"} description={"Lời mời từ doanh nghiệp muốn đặt suất ăn của bếp."} />
       <ReceivedInvitationList />
     </main>
   );

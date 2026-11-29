@@ -1,9 +1,11 @@
+import { MagnifyingGlassIcon } from "@phosphor-icons/react";
 import { useState } from "react";
 import { toast } from "sonner";
 import { ConfirmDialog } from "@/components/confirm-dialog";
 import { ErrorBox } from "@/components/error-box";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -39,29 +41,44 @@ export function EmployeeList() {
     else setDialog({ kind, row });
   };
 
-  const rows = employees.data ?? [];
+  const [query, setQuery] = useState("");
+  const needle = query.trim().toLowerCase();
+  const all = employees.data ?? [];
+  // Tìm ngay trên trình duyệt theo mã, họ tên, email (danh sách không phân trang).
+  const rows = needle ? all.filter((r) => [r.employeeCode, r.fullName, r.email].some((v) => v?.toLowerCase().includes(needle))) : all;
   const status = (r: EmployeeRow) => <Badge variant={STATUS_VARIANT[r.status]}>{STATUS_LABEL[r.status]}</Badge>;
   const close = () => setDialog(undefined);
 
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-2">
-          <label htmlFor="department-filter" className="text-[0.9375rem]">Phòng ban</label>
-          <Select value={department} onValueChange={setDepartment}>
-            <SelectTrigger id="department-filter" className="w-52"><SelectValue /></SelectTrigger>
-            <SelectContent>
-              <SelectItem value={ALL}>Tất cả</SelectItem>
-              {departments.data?.map((d) => <SelectItem key={d.id} value={String(d.id)}>{d.name}</SelectItem>)}
-            </SelectContent>
-          </Select>
+        <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto">
+          <div className="relative w-full sm:w-64">
+            <MagnifyingGlassIcon className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
+            <Input type="search" aria-label="Tìm nhân viên" placeholder="Tìm theo mã, họ tên, email" className="w-full pl-9"
+              value={query} onChange={(e) => setQuery(e.target.value)} />
+          </div>
+          {/* Nhãn và hộp chọn phòng ban luôn đi cùng một hàng. */}
+          <div className="flex min-w-0 flex-1 items-center gap-2 sm:flex-none">
+            <label htmlFor="department-filter" className="shrink-0 text-[0.9375rem]">Phòng ban</label>
+            <Select value={department} onValueChange={setDepartment}>
+              <SelectTrigger id="department-filter" className="min-w-0 flex-1 sm:w-52 sm:flex-none"><SelectValue /></SelectTrigger>
+              <SelectContent>
+                <SelectItem value={ALL}>Tất cả</SelectItem>
+                {departments.data?.map((d) => <SelectItem key={d.id} value={String(d.id)}>{d.name}</SelectItem>)}
+              </SelectContent>
+            </Select>
+          </div>
         </div>
         <Button type="button" onClick={() => setDialog({ kind: "add" })}>Thêm nhân viên</Button>
       </div>
 
       {employees.isPending && <Skeleton className="h-40 rounded-2xl" aria-busy="true" />}
       {employees.error && <ErrorBox message={employees.error.message} onRetry={() => void employees.refetch()} />}
-      {employees.data && rows.length === 0 && <p className="rounded-2xl bg-card p-5 text-[0.9375rem] shadow-card">Chưa có nhân viên nào.</p>}
+      {employees.data && rows.length === 0 && (
+        <p className="rounded-2xl bg-card p-5 text-[0.9375rem] shadow-card">{all.length === 0 ? "Chưa có nhân viên nào." : "Không có nhân viên phù hợp."}</p>
+      )}
+      {needle && rows.length > 0 && <p className="text-[0.875rem] text-muted-foreground">{rows.length} trên {all.length} nhân viên</p>}
 
       {rows.length > 0 && (
         <>
