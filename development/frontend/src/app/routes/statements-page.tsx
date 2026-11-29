@@ -9,6 +9,8 @@ import { PaymentMethodsView } from "@/features/payment/components/payment-method
 import { StatementDetailView } from "@/features/payment/components/statement-detail";
 import { StatementList } from "@/features/payment/components/statement-list";
 import { H1 } from "./supplier/profile-page";
+import { WalletIcon } from "@phosphor-icons/react";
+import { PageTitle } from "@/components/page-title";
 
 const main = "mx-auto max-w-[880px] space-y-6 px-4 py-6 md:px-6 md:py-8";
 
@@ -20,7 +22,7 @@ export function StatementsPage({ side }: { side: Side }) {
   return (
     <main className={main}>
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className={H1}>Thanh toán</h1>
+        <PageTitle icon={WalletIcon} title={"Thanh toán"} description={"Bảng kê theo chu kỳ của hợp đồng và sổ đối soát công nợ."} />
         {side === "supplier" && (
           <Link to="/supplier/payment-methods" className="text-[0.9375rem] text-primary hover:underline">Phương thức thanh toán</Link>
         )}

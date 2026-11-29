@@ -62,7 +62,7 @@ export function FoodSafetyDialog({ open, onOpenChange, onSubmit }: {
               />
             )}
           />
-          <div className="grid gap-4 md:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             <TextInput control={form.control} name="issuedOn" label="Ngày cấp" props={{ type: "date" }} />
             <TextInput control={form.control} name="expiresOn" label="Ngày hết hạn" props={{ type: "date" }} />
           </div>

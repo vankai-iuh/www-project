@@ -60,7 +60,7 @@ export function InvitationDialog({ prefill, onClose }: { prefill: InvitationPref
           {problem && <p role="alert" className="rounded-lg bg-status-danger-bg px-3.5 py-3 text-[0.9375rem] text-destructive">{problem}</p>}
           <section aria-label="Doanh nghiệp" className="space-y-2">
             <h3 className="text-[0.9375rem] font-semibold">Doanh nghiệp</h3>
-            <dl className="grid gap-2 md:grid-cols-2">
+            <dl className="grid grid-cols-1 gap-2 md:grid-cols-2">
               <Info label="Tên pháp lý">{prefill.company.legalName}</Info>
               <Info label="Mã số thuế">{prefill.company.taxCode}</Info>
               <div className="md:col-span-2"><Info label="Địa chỉ">{prefill.company.address}</Info></div>
@@ -68,7 +68,7 @@ export function InvitationDialog({ prefill, onClose }: { prefill: InvitationPref
           </section>
           <fieldset className="space-y-2">
             <legend className="text-[0.9375rem] font-semibold">Người liên hệ</legend>
-            <FieldGroup className="grid gap-4 md:grid-cols-2">
+            <FieldGroup className="grid grid-cols-1 gap-4 md:grid-cols-2">
               <TextInput control={form.control} name="contactName" label="Họ tên" props={{ autoComplete: "name" }} />
               <TextInput control={form.control} name="contactPhone" label="Số điện thoại" props={{ type: "tel", inputMode: "tel", autoComplete: "tel" }} />
               <div className="md:col-span-2">

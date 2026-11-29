@@ -37,15 +37,43 @@ function PortalLayout({ children }: { children: (c: PortalTexts) => React.ReactN
   );
 }
 
-function Hero({ title, lead, children }: { title: string; lead: string; children?: React.ReactNode }) {
+/**
+ * Khối mở đầu nền đen. images: một ảnh thì đặt một khung ảnh bên phải, ba ảnh thì xếp ghép (từ lg);
+ * after: phần trải hết chiều ngang bên dưới (ô tìm nhanh của trang chủ).
+ */
+function Hero({ title, lead, children, images = [], after }: {
+  title: string; lead: string; children?: React.ReactNode; images?: string[]; after?: React.ReactNode;
+}) {
   return (
-    <section className="bg-surface-dark py-12 text-white md:py-20">
-      <div className={WRAP}>
-        <h1 className={H1}>{title}</h1>
-        <p className={`${LEAD} mt-3 mb-6`}>{lead}</p>
-        {children}
+    <section className="relative overflow-hidden bg-surface-dark py-12 text-white md:py-16">
+      <div className="pointer-events-none absolute -top-40 -right-40 size-[520px] rounded-full bg-brand-primary/25 blur-3xl" aria-hidden="true" />
+      <div className={`${WRAP} relative`}>
+        <div className={images.length ? "grid items-center gap-10 lg:grid-cols-[1.15fr_1fr]" : ""}>
+          <div>
+            <h1 className={H1}>{title}</h1>
+            <p className={`${LEAD} mt-3 mb-6`}>{lead}</p>
+            {children}
+          </div>
+          {images.length > 0 && <Collage images={images} />}
+        </div>
+        {after}
       </div>
     </section>
+  );
+}
+
+/** Ảnh món ăn trang trí cạnh khối mở đầu; ẩn trên điện thoại để nội dung chính lên trước. */
+function Collage({ images }: { images: string[] }) {
+  const img = "size-full rounded-2xl object-cover shadow-lift ring-1 ring-white/10";
+  if (images.length < 3) {
+    return <div className="hidden h-[340px] lg:block" aria-hidden="true"><img src={images[0]} alt="" className={img} /></div>;
+  }
+  return (
+    <div className="hidden h-[360px] grid-cols-[1.3fr_1fr] grid-rows-2 gap-3 lg:grid" aria-hidden="true">
+      <img src={images[0]} alt="" className={`${img} row-span-2`} />
+      <img src={images[1]} alt="" className={img} />
+      <img src={images[2]} alt="" className={img} />
+    </div>
   );
 }
 
@@ -59,7 +87,7 @@ function StepList({ steps }: { steps: string[] }) {
     <ol className="grid gap-3">
       {steps.map((s, i) => (
         <li key={i} className={`${CARD} flex items-start gap-4`}>
-          <span className="grid size-8 shrink-0 place-items-center rounded-full bg-primary text-[0.9375rem] font-semibold text-primary-foreground" aria-hidden="true">{i + 1}</span>
+          <span className="grid size-8 shrink-0 place-items-center rounded-full bg-brand-primary text-[0.9375rem] font-semibold text-brand-primary-foreground" aria-hidden="true">{i + 1}</span>
           <span className="pt-1">{s}</span>
         </li>
       ))}
@@ -116,7 +144,7 @@ function VerifiedSuppliers() {
           <h2 id="verified-title" className={H2}>Nhà cung cấp đã xác minh</h2>
           <Link to="/suppliers" className="font-semibold underline underline-offset-4">Xem tất cả</Link>
         </div>
-        <div className="grid gap-4 md:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
           {isPending ? [0, 1, 2].map((i) => <Skeleton key={i} className="h-40 rounded-2xl" />)
             : items.map((c) => <SupplierCardItem key={c.id} card={c} to={`/suppliers/${c.id}`} />)}
         </div>
@@ -131,7 +159,8 @@ export function HomePage() {
     <PortalLayout>
       {({ home }) => (
         <>
-          <Hero title={home.heroTitle} lead={home.heroLead}>
+          <Hero title={home.heroTitle} lead={home.heroLead} images={["/images/com-tam.jpg", "/images/canh-chua.jpg", "/images/rau-muong-xao.jpg"]}
+            after={<QuickSearch />}>
             <Actions>
               <Button asChild variant="brand"><Link to="/suppliers">Tìm nhà cung cấp</Link></Button>
               <Button asChild variant="brand-secondary"><Link to="/register/company">Đăng ký doanh nghiệp</Link></Button>
@@ -139,16 +168,15 @@ export function HomePage() {
             <p className="mt-4 text-[0.9375rem] text-on-dark-muted">
               Bạn là nhà cung cấp? <Link to="/register/supplier" className="text-white underline underline-offset-4">Đăng ký nhà cung cấp</Link>
             </p>
-            <QuickSearch />
           </Hero>
 
           <section className="bg-card py-12" aria-labelledby="how-title">
             <div className={WRAP}>
               <h2 id="how-title" className={`${H2} mb-6`}>Cách nền tảng vận hành</h2>
-              <ol className="grid gap-4 md:grid-cols-3">
+              <ol className="grid grid-cols-1 gap-4 md:grid-cols-3">
                 {home.steps.map((s, i) => (
-                  <li key={i} className={CARD}>
-                    <span className="mb-3 grid size-8 place-items-center rounded-full bg-primary text-[0.9375rem] font-semibold text-primary-foreground" aria-hidden="true">{i + 1}</span>
+                  <li key={i} className={`${CARD} transition-shadow hover:shadow-lift`}>
+                    <span className="mb-3 grid size-10 place-items-center rounded-xl bg-brand-tint text-[1rem] font-bold text-brand-deep" aria-hidden="true">{i + 1}</span>
                     <h3 className="mb-1 text-[1.0625rem] font-semibold">{s.title}</h3>
                     <p className={SUB}>{s.text}</p>
                   </li>
@@ -161,7 +189,7 @@ export function HomePage() {
             <div className={WRAP}>
               <div className="rounded-3xl bg-brand-primary p-6 md:p-10">
                 <h2 id="who-title" className={`${H2} mb-6 text-brand-primary-foreground`}>Dành cho ai</h2>
-                <div className="grid gap-4 md:grid-cols-3">
+                <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
                   {([["Doanh nghiệp", home.company, "/for-companies"], ["Nhân viên", home.employee, null], ["Nhà cung cấp", home.supplier, "/for-suppliers"]] as const)
                     .map(([title, a, to]) => (
                       <div key={title} className="rounded-2xl bg-card p-5">
@@ -211,7 +239,7 @@ export function ForCompaniesPage() {
     <PortalLayout>
       {({ forCompanies: c }) => (
         <>
-          <Hero title="Dành cho doanh nghiệp" lead={c.lead}>
+          <Hero title="Dành cho doanh nghiệp" lead={c.lead} images={["/images/khay-com.jpg"]}>
             <Actions>
               <Button asChild variant="brand"><Link to="/register/company">Đăng ký doanh nghiệp</Link></Button>
               <Button asChild variant="brand-secondary"><Link to="/suppliers">Tìm nhà cung cấp</Link></Button>
@@ -240,7 +268,7 @@ export function ForSuppliersPage() {
     <PortalLayout>
       {({ forSuppliers: s }) => (
         <>
-          <Hero title="Dành cho nhà cung cấp" lead={s.lead}>
+          <Hero title="Dành cho nhà cung cấp" lead={s.lead} images={["/images/ca-kho-to.jpg"]}>
             <Actions>
               <Button asChild variant="brand"><Link to="/register/supplier">Đăng ký nhà cung cấp</Link></Button>
               <Button asChild variant="brand-secondary"><Link to="/login">Đăng nhập</Link></Button>

@@ -101,7 +101,7 @@ export function InvitationDetailView({ id }: { id: number }) {
 
       <section aria-label="Doanh nghiệp" className={card}>
         <h2 className="text-[1.0625rem] font-semibold">{companyName}</h2>
-        <dl className="grid gap-3 md:grid-cols-2">
+        <dl className="grid grid-cols-1 gap-3 md:grid-cols-2">
           <Row label="Mã số thuế">{d.company.taxCode}</Row>
           <Row label="Quy mô nhân sự">{d.company.workforceSize} người</Row>
           <div className="md:col-span-2"><Row label="Địa chỉ">{d.company.address}</Row></div>
@@ -110,7 +110,7 @@ export function InvitationDetailView({ id }: { id: number }) {
 
       <section aria-label="Người liên hệ" className={card}>
         <h2 className="text-[1.0625rem] font-semibold">Người liên hệ</h2>
-        <dl className="grid gap-3 md:grid-cols-3">
+        <dl className="grid grid-cols-1 gap-3 md:grid-cols-3">
           <Row label="Họ tên">{d.contact.name}</Row>
           <Row label="Số điện thoại"><a href={`tel:${d.contact.phone}`} className="text-status-info underline-offset-4 hover:underline">{d.contact.phone}</a></Row>
           <Row label="Email"><a href={`mailto:${d.contact.email}`} className="text-status-info underline-offset-4 hover:underline">{d.contact.email}</a></Row>

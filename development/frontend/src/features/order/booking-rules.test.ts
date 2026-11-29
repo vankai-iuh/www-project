@@ -6,9 +6,9 @@ const portion: MenuPortion = {
   name: "Phần mặn",
   selectable: true,
   groups: [
-    { categoryName: "Món mặn", role: "MAIN", choose: 1, fixed: false, dishes: [{ id: 1, name: "Gà kho gừng" }, { id: 2, name: "Cá basa sốt cà" }] },
-    { categoryName: "Rau", role: "SIDE", choose: 2, fixed: false, dishes: [{ id: 3, name: "Rau muống" }, { id: 4, name: "Cải xào" }, { id: 5, name: "Su su" }] },
-    { categoryName: "Canh", role: "SIDE", choose: 1, fixed: true, dishes: [{ id: 6, name: "Canh bí đỏ" }] },
+    { categoryName: "Món mặn", role: "MAIN", choose: 1, fixed: false, dishes: [{ id: 1, name: "Gà kho gừng", hasImage: false }, { id: 2, name: "Cá basa sốt cà", hasImage: false }] },
+    { categoryName: "Rau", role: "SIDE", choose: 2, fixed: false, dishes: [{ id: 3, name: "Rau muống", hasImage: false }, { id: 4, name: "Cải xào", hasImage: false }, { id: 5, name: "Su su", hasImage: false }] },
+    { categoryName: "Canh", role: "SIDE", choose: 1, fixed: true, dishes: [{ id: 6, name: "Canh bí đỏ", hasImage: false }] },
   ],
 };
 
@@ -37,7 +37,7 @@ describe("T7-28 T7-35 kiểm lựa chọn phía giao diện (UC-32 ngoại lệ 
     expect(choiceLabel(portion.groups[0])).toBe("Chọn 1 trong 2");
     expect(choiceLabel(portion.groups[1])).toBe("Chọn từ 1 tới 2 trong 3");
     const booking = { id: 9, status: "PLACED" as const, servingMenuId: 1, packageName: "Suất thường", portionName: "Phần mặn",
-      dishes: [{ id: 2, name: "Cá basa sốt cà" }, { id: 6, name: "Canh bí đỏ" }] };
+      dishes: [{ id: 2, name: "Cá basa sốt cà", hasImage: false }, { id: 6, name: "Canh bí đỏ", hasImage: false }] };
     expect(pickedOf(booking, portion)).toEqual([2]);
     expect(addDays("2026-12-28", 7)).toBe("2027-01-04");
   });

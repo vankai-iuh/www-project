@@ -1,5 +1,4 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useEffect, useState } from "react";
 import { api, toError } from "@/lib/api/client";
 import type { components } from "@/lib/api/schema";
 
@@ -72,23 +71,3 @@ export const useUploadDishImage = () =>
       params: { path: { id: v.id } }, body: { file: v.file } as unknown as { file: string }, bodySerializer: () => fd,
     }));
   });
-
-/** Ảnh cần token nên tải bằng client có token rồi tạo object URL (như useAuthImage của UC-11); chỉ tải khi hasImage. */
-export function useDishImage(id: number, enabled: boolean, version: unknown) {
-  const [url, setUrl] = useState<string>();
-  useEffect(() => {
-    if (!enabled) return;
-    let created: string | undefined;
-    let cancelled = false;
-    api.GET("/api/menu/dishes/{id}/image", { params: { path: { id } }, parseAs: "blob" }).then(({ data: blob }) => {
-      if (cancelled || !(blob instanceof Blob)) return;
-      created = URL.createObjectURL(blob);
-      setUrl(created);
-    });
-    return () => {
-      cancelled = true;
-      if (created) URL.revokeObjectURL(created);
-    };
-  }, [id, enabled, version]);
-  return enabled ? url : undefined;
-}

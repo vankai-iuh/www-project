@@ -11,7 +11,7 @@ export function ContactFields<T extends FieldValues>({ control }: { control: Con
     <TextInput control={control} name={name as Path<T>} label={label} props={props} />
   );
   return (
-    <FieldGroup className="grid gap-4 md:grid-cols-2">
+    <FieldGroup className="grid grid-cols-1 gap-4 md:grid-cols-2">
       {t("contactName", "Họ tên", { autoComplete: "name" })}
       {t("email", "Email", { type: "email", autoComplete: "email" })}
       {t("phone", "Số điện thoại", { type: "tel", inputMode: "tel", autoComplete: "tel" })}

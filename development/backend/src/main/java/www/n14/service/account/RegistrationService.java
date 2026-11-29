@@ -206,7 +206,10 @@ public class RegistrationService {
         Instant now = Instant.now(clock);
         var lastSent = tokens.latestExpiry(registration.getUserAccount().getId(), TokenPurpose.ACTIVATION)
                 .map(expiry -> expiry.minus(LINK_VALIDITY));
-        long wait = lastSent.map(sent -> Duration.between(now, sent.plus(RESEND_COOLDOWN)).toSeconds()).orElse(0L);
+        // Làm tròn lên theo mili giây: thời điểm gửi lưu trong cơ sở dữ liệu chỉ tới micro giây, cắt theo giây
+        // sẽ báo "44 giây" thay cho 45 khi lệch vài trăm nano giây.
+        long wait = lastSent.map(sent -> (Duration.between(now, sent.plus(RESEND_COOLDOWN)).toMillis() + 999) / 1000)
+                .orElse(0L);
         if (wait > 0) {
             throw new BusinessException(HttpStatus.TOO_MANY_REQUESTS, RESEND_TOO_SOON.formatted(wait),
                     Map.of("retryAfterSeconds", wait));

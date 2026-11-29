@@ -10,7 +10,7 @@ export const Info = ({ label, children }: { label: string; children: React.React
 /** Thông tin chỉ đọc của một bên, lấy từ hồ sơ (mục 5.2). */
 export function PartyInfo({ party, kitchen }: { party: ContractDetail["partyA"]; kitchen?: ContractDetail["partyB"]["kitchen"] }) {
   return (
-    <dl className="grid gap-3 md:grid-cols-2">
+    <dl className="grid grid-cols-1 gap-3 md:grid-cols-2">
       <Info label="Tên pháp lý">{party.legalName}</Info>
       <Info label="Mã số thuế">{party.taxCode}</Info>
       <div className="md:col-span-2"><Info label="Địa chỉ">{party.address}</Info></div>
@@ -27,12 +27,12 @@ export function ContractBody({ d }: { d: ContractDetail }) {
       <section aria-label="Bên A" className={card}>
         <h2 className="text-[1.0625rem] font-semibold">Bên A (doanh nghiệp)</h2>
         <PartyInfo party={a} />
-        <dl className="grid gap-3 md:grid-cols-2"><Info label="Người đại diện">{a.representative}</Info><Info label="Chức vụ">{a.representativeTitle}</Info></dl>
+        <dl className="grid grid-cols-1 gap-3 md:grid-cols-2"><Info label="Người đại diện">{a.representative}</Info><Info label="Chức vụ">{a.representativeTitle}</Info></dl>
       </section>
       <section aria-label="Bên B" className={card}>
         <h2 className="text-[1.0625rem] font-semibold">Bên B (nhà cung cấp)</h2>
         <PartyInfo party={b} kitchen={b.kitchen} />
-        <dl className="grid gap-3 md:grid-cols-2"><Info label="Người đại diện">{b.representative}</Info><Info label="Chức vụ">{b.representativeTitle}</Info></dl>
+        <dl className="grid grid-cols-1 gap-3 md:grid-cols-2"><Info label="Người đại diện">{b.representative}</Info><Info label="Chức vụ">{b.representativeTitle}</Info></dl>
       </section>
       <section aria-label="Phạm vi phục vụ" className={card}>
         <h2 className="text-[1.0625rem] font-semibold">Phạm vi phục vụ</h2>
@@ -45,7 +45,7 @@ export function ContractBody({ d }: { d: ContractDetail }) {
       </section>
       <section aria-label="Địa chỉ giao hàng" className={card}>
         <h2 className="text-[1.0625rem] font-semibold">Địa chỉ giao hàng</h2>
-        <dl className="grid gap-3 md:grid-cols-2">
+        <dl className="grid grid-cols-1 gap-3 md:grid-cols-2">
           <Info label="Tên điểm nhận">{dl.pointName}</Info>
           <Info label="Địa chỉ">{[dl.street, dl.wardName, dl.provinceName].filter(Boolean).join(", ")}</Info>
           <Info label="Người nhận hàng">{dl.receiverName}</Info>
@@ -55,7 +55,7 @@ export function ContractBody({ d }: { d: ContractDetail }) {
       </section>
       <section aria-label="Thời hạn và thanh toán" className={card}>
         <h2 className="text-[1.0625rem] font-semibold">Thời hạn và thanh toán</h2>
-        <dl className="grid gap-3 md:grid-cols-2">
+        <dl className="grid grid-cols-1 gap-3 md:grid-cols-2">
           <Info label="Ngày bắt đầu">{d.startDate ? formatDate(d.startDate) : ""}</Info>
           <Info label="Ngày kết thúc">{d.endDate ? formatDate(d.endDate) : ""}</Info>
           <Info label="Chu kỳ thanh toán">{d.billingCycle ? BILLING_CYCLES[d.billingCycle] : ""}</Info>

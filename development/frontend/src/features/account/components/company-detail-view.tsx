@@ -37,7 +37,7 @@ export function CompanyDetailView({ detail, onSubmit, contractBadge }: {
 
       <section className={SECTION} aria-labelledby="company-info">
         <h2 id="company-info" className={H2}>Thông tin doanh nghiệp</h2>
-        <dl className="grid gap-x-6 gap-y-2 text-[0.9375rem] sm:grid-cols-[10rem_1fr]">
+        <dl className="grid grid-cols-1 gap-x-6 gap-y-2 text-[0.9375rem] sm:grid-cols-[10rem_1fr]">
           <dt className="text-muted-foreground">Mã số thuế</dt><dd>{c.taxCode}</dd>
           <dt className="text-muted-foreground">Địa chỉ</dt><dd className="break-words">{detail.address}</dd>
           <dt className="text-muted-foreground">Quy mô nhân sự</dt><dd>{detail.workforceSize ?? "Chưa khai"}</dd>
