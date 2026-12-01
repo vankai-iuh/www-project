@@ -9,14 +9,22 @@ spring:
       ddl-auto: validate
   flyway:
     locations: classpath:db/migration
+    enabled: true
   task:
     scheduling:
       pool:
-        size: 2
+        size: 2 # hai Thread(luồng) để tác vụ gửi email không phải chờ tác vụ chốt đơn
   servlet:
     multipart:
       max-file-size: 5MB
       max-request-size: 11MB # hai file 5 MB của UC-02 và các trường chữ
+#  tắt mặc định, test và máy chưa cài không bị ảnh hưởng
+  ai:
+    model:
+      embedding: none
+      chat: none
+    vectorstore:
+      type: none
 
 management:
   endpoints:
@@ -39,3 +47,9 @@ app:
   payment:
     # BR-22.17: nút "Xác nhận đã thanh toán" mô phỏng tiền về; chỉ bật ở môi trường demo.
     demo-mode: false
+  ai:
+    semantic-search:
+      candidate-limit: 100           # tối đa số ứng viên khớp tên và số ứng viên gần nghĩa
+      min-score: 0.45                # điểm tối thiểu của kết quả gần nghĩa (mục 2.3)
+      sync-delay: PT5M               # chu kỳ quét toàn bộ, định dạng ISO 8601 (PT5M là 5 phút)
+      sync-batch: 20                 # số nhà cung cấp mỗi lô khi quét

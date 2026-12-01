@@ -19,11 +19,11 @@ export const ALL = "all";
 
 export type SearchFilter = {
   q: string; province: string; wardId: string; minCapacity: string; vegetarian: boolean;
-  mealTypeId: string; maxPrice: string; sort: "price_asc" | "price_desc";
+  mealTypeId: string; maxPrice: string; sort: "relevance" | "price_asc" | "price_desc"; interpret: boolean;
 };
 
 export const EMPTY_FILTER: SearchFilter = {
-  q: "", province: "", wardId: "", minCapacity: "", vegetarian: false, mealTypeId: ALL, maxPrice: "", sort: "price_asc",
+  q: "", province: "", wardId: "", minCapacity: "", vegetarian: false, mealTypeId: ALL, maxPrice: "", sort: "relevance", interpret: true,
 };
 
 const positive = (v: string) => (/^\d+$/.test(v.trim()) && Number(v) > 0 ? Number(v) : undefined);
@@ -41,6 +41,20 @@ export function toSearchQuery(f: SearchFilter, sendWard: boolean, page: number) 
     mealTypeId: f.mealTypeId === ALL ? undefined : Number(f.mealTypeId),
     maxPrice: positive(f.maxPrice),
     sort: f.sort,
+    interpret: f.interpret ? undefined : false,
     page,
   };
+}
+
+/** Tìm kiếm ngữ nghĩa, bước 11: các nhãn "Đã hiểu" từ cách backend hiểu câu tìm kiếm, theo thứ tự số suất, chay, ca, giá, từ khóa còn lại. */
+export function formatInterpretation(i: {
+  minCapacity?: number; maxPrice?: number; vegetarian?: boolean; mealTypeName?: string; keywords?: string;
+}) {
+  const parts: string[] = [];
+  if (i.minCapacity) parts.push(`${number.format(i.minCapacity)} suất`);
+  if (i.vegetarian) parts.push("Suất chay");
+  if (i.mealTypeName) parts.push(`Ca ${i.mealTypeName.toLowerCase()}`);
+  if (i.maxPrice) parts.push(`Giá đến ${number.format(i.maxPrice)}đ`);
+  if (i.keywords) parts.push(`"${i.keywords}"`);
+  return parts;
 }

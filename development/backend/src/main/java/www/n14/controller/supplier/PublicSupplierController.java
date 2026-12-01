@@ -31,8 +31,9 @@ public class PublicSupplierController {
             @RequestParam(required = false) String wardId, @RequestParam(required = false) Integer minCapacity,
             @RequestParam(required = false) Boolean vegetarian, @RequestParam(required = false) Long mealTypeId,
             @RequestParam(required = false) BigDecimal maxPrice, @RequestParam(required = false) String sort,
-            @RequestParam(defaultValue = "0") int page) {
-        return search.search(caller(), q, wardId, minCapacity, vegetarian, mealTypeId, maxPrice, sort, page);
+            @RequestParam(required = false) Boolean interpret, @RequestParam(defaultValue = "0") int page) {
+        return search.search(caller(), q, wardId, minCapacity, vegetarian, mealTypeId, maxPrice, sort, interpret,
+                page);
     }
 
     @Operation(summary = "UC-12 Hồ sơ công khai của nhà cung cấp")
