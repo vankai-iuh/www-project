@@ -1664,6 +1664,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/admin/supplier-embeddings/sync": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Đồng bộ ngay một nhà cung cấp (có supplierId) hoặc toàn bộ (chạy nền) */
+        post: operations["sync_1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/supplier-embeddings/rebuild": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Dựng lại chỉ mục: quên mọi vector đã ghi rồi đồng bộ toàn bộ (chạy nền) */
+        post: operations["rebuild"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/admin/meal-types": {
         parameters: {
             query?: never;
@@ -2787,6 +2821,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/admin/supplier-embeddings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Tổng quan đồng bộ vector nhà cung cấp */
+        get: operations["status"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/supplier-embeddings/{supplierId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Trạng thái vector của một nhà cung cấp, kèm đoạn mô tả đem đi embedding */
+        get: operations["detail_6"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/admin/dashboard": {
         parameters: {
             query?: never;
@@ -2829,7 +2897,7 @@ export interface paths {
             cookie?: never;
         };
         /** UC-42 Thông tin, Admin, hợp đồng chưa kết thúc và lịch sử khóa của doanh nghiệp */
-        get: operations["detail_6"];
+        get: operations["detail_7"];
         put?: never;
         post?: never;
         delete?: never;
@@ -4478,6 +4546,16 @@ export interface components {
             mealTypeName?: string;
             weekdays?: string[];
         };
+        SearchInterpretation: {
+            /** Format: int32 */
+            minCapacity?: number;
+            maxPrice?: number;
+            vegetarian?: boolean;
+            /** Format: int64 */
+            mealTypeId?: number;
+            mealTypeName?: string;
+            keywords?: string;
+        };
         SupplierCard: {
             /** Format: int64 */
             id?: number;
@@ -4503,6 +4581,7 @@ export interface components {
             /** Format: int64 */
             totalItems?: number;
             defaultWard?: components["schemas"]["WardResponse"];
+            interpreted?: components["schemas"]["SearchInterpretation"];
         };
         PublicKitchen: {
             name?: string;
@@ -4677,6 +4756,53 @@ export interface components {
             contact?: components["schemas"]["Contact"];
             foodSafetyCert?: components["schemas"]["FoodSafetyCert"];
             submissions?: components["schemas"]["Submission"][];
+        };
+        EmbeddingStatus: {
+            enabled?: boolean;
+            model?: string;
+            collection?: string;
+            /** Format: int64 */
+            visible?: number;
+            /** Format: int64 */
+            upToDate?: number;
+            /** Format: int64 */
+            pending?: number;
+            /** Format: int64 */
+            failed?: number;
+            lastRun?: components["schemas"]["SyncRun"];
+            running?: boolean;
+            failures?: components["schemas"]["FailedSupplier"][];
+        };
+        FailedSupplier: {
+            /** Format: int64 */
+            supplierId?: number;
+            displayName?: string;
+            error?: string;
+        };
+        SyncRun: {
+            /** Format: date-time */
+            startedAt?: string;
+            /** Format: date-time */
+            finishedAt?: string;
+            /** Format: int32 */
+            embedded?: number;
+            /** Format: int32 */
+            deleted?: number;
+            /** Format: int32 */
+            skipped?: number;
+            /** Format: int32 */
+            failed?: number;
+        };
+        EmbeddingDetail: {
+            /** Format: int64 */
+            supplierId?: number;
+            displayName?: string;
+            visible?: boolean;
+            upToDate?: boolean;
+            /** Format: date-time */
+            embeddedAt?: string;
+            embeddingError?: string;
+            text?: string;
         };
         AdminDashboardResponse: {
             /** Format: int64 */
@@ -7645,6 +7771,48 @@ export interface operations {
             };
         };
     };
+    sync_1: {
+        parameters: {
+            query?: {
+                supplierId?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": Record<string, never>;
+                };
+            };
+        };
+    };
+    rebuild: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["MessageResponse"];
+                };
+            };
+        };
+    };
     create_11: {
         parameters: {
             query?: never;
@@ -8470,6 +8638,7 @@ export interface operations {
                 mealTypeId?: number;
                 maxPrice?: number;
                 sort?: string;
+                interpret?: boolean;
                 page?: number;
             };
             header?: never;
@@ -9118,6 +9287,48 @@ export interface operations {
             };
         };
     };
+    status: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["EmbeddingStatus"];
+                };
+            };
+        };
+    };
+    detail_6: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                supplierId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["EmbeddingDetail"];
+                };
+            };
+        };
+    };
     dashboard_2: {
         parameters: {
             query?: never;
@@ -9161,7 +9372,7 @@ export interface operations {
             };
         };
     };
-    detail_6: {
+    detail_7: {
         parameters: {
             query?: never;
             header?: never;

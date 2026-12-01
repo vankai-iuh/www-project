@@ -10,7 +10,10 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.function.Function;
+
 import lombok.RequiredArgsConstructor;
+
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.core.io.Resource;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -76,8 +79,11 @@ public class SupplierProfileService {
     private final VerificationSubmissionRepository submissions;
     private final FileStorage files;
     private final Clock clock;
+    private final ApplicationEventPublisher events;
 
-    /** UC-11 bước 2. */
+    /**
+     * UC-11 bước 2.
+     */
     @Transactional(readOnly = true)
     public SupplierProfileResponse profile(long supplierId) {
         Supplier s = suppliers.findById(supplierId).orElseThrow();
@@ -111,7 +117,9 @@ public class SupplierProfileService {
                 s.missingProfileFields(), latest, null, List.of());
     }
 
-    /** UC-11 bước 6: bốn trường bắt buộc và định dạng đã kiểm ở DTO (6.1); ở đây kiểm 6.2 và id danh mục. */
+    /**
+     * UC-11 bước 6: bốn trường bắt buộc và định dạng đã kiểm ở DTO (6.1); ở đây kiểm 6.2 và id danh mục.
+     */
     @Transactional
     public MessageResponse update(long supplierId, SupplierProfileRequest r) {
         Map<String, String> errors = new LinkedHashMap<>();
@@ -140,6 +148,8 @@ public class SupplierProfileService {
                 r.servesVegetarian(), r.dailyOutput(), r.preparationLeadTimeHours(), delivery, served);
         kitchens.findBySupplierIdAndCode(supplierId, Kitchen.FIRST_CODE).orElseThrow()
                 .update(r.kitchen().name(), r.kitchen().address(), kitchenWard);
+        // Phát sự kiện update vector db
+        events.publishEvent(new SupplierSearchDataChanged(supplierId));
         return new MessageResponse(UPDATED);
     }
 
@@ -188,7 +198,9 @@ public class SupplierProfileService {
         deleteAfterCommit(p.getFileKey());
     }
 
-    /** UC-11 luồng 3a: kiểm file (3a.2.1) rồi ngày (3a.2.2); thay file cũ. */
+    /**
+     * UC-11 luồng 3a: kiểm file (3a.2.1) rồi ngày (3a.2.2); thay file cũ.
+     */
     @Transactional
     public MessageResponse changeFoodSafetyCert(long supplierId, FoodSafetyCertRequest r) {
         requireFile(r.file(), DOCUMENT_TYPES, FILE_INVALID);
@@ -220,7 +232,9 @@ public class SupplierProfileService {
                 .orElseThrow(() -> new BusinessException(HttpStatus.NOT_FOUND, FileStorage.NOT_FOUND));
     }
 
-    /** File có, đúng loại theo byte đầu, không quá 5 MB; sai thì 400 kèm errors.file. */
+    /**
+     * File có, đúng loại theo byte đầu, không quá 5 MB; sai thì 400 kèm errors.file.
+     */
     private void requireFile(MultipartFile file, Set<FileType> types, String message) {
         if (file == null || file.isEmpty() || file.getSize() > MAX_FILE_BYTES || !types.contains(files.detect(file))) {
             throw new BusinessException(HttpStatus.BAD_REQUEST, message, Map.of("errors", Map.of("file", message)));
@@ -233,7 +247,9 @@ public class SupplierProfileService {
         }
     }
 
-    /** Mọi id phải có trong danh mục; thiếu id nào (hoặc id null) thì trả null. */
+    /**
+     * Mọi id phải có trong danh mục; thiếu id nào (hoặc id null) thì trả null.
+     */
     private static <T> List<T> findAll(List<Long> ids, Function<Set<Long>, List<T>> loader) {
         if (ids.contains(null)) {
             return null;

@@ -3,6 +3,104 @@
 > Mỗi lần thay đổi tài liệu hoặc code thì thêm **một mục ở đầu file**. File này là "ảnh chụp" tiến độ theo thời gian; trạng thái hiện tại xem `docs/STATUS.md`.
 > Mẫu: `## YYYY-MM-DD HH:MM — <người> — <tóm tắt>` · Nội dung · Mã liên quan · File · Tiến độ.
 
+## 2026-12-01, Mai Văn Khai và Claude: cài đặt tìm kiếm ngữ nghĩa theo bản đầy đủ (bước 8 đến 11)
+
+- Nội dung: trên nhánh `khai/semantic-search`, làm tiếp mã Mai Văn Khai đã viết (bước 2 đến 6, phần mở rộng A). Thêm bước 8 (truy vấn `findHiddenIds`, `findTop50ByEmbeddingErrorIsNotNullOrderByIdAsc`, `clearAllEmbeddings`; DTO `EmbeddingStatus`, `EmbeddingDetail`; `status`, `detail`, `resetForRebuild` trong `SupplierEmbeddingService`; `AdminSupplierEmbeddingController`), bước 9 (`searchAmong`, `SemanticResultCache`, nhánh tìm theo nghĩa và sắp `relevance` trong `SupplierSearchService`), bước 10 và 11.5 (frontend: lựa chọn "Phù hợp nhất", nhãn "Đã hiểu", nút "Tìm đúng nguyên văn", sinh lại `schema.d.ts`), bước 11 (`ParsedQuery`, `SearchQueryParser`, `SearchInterpretation`, tham số `interpret`). Thêm năm lớp test của mục 6 và test A.5. Sửa `application-local.yaml` (khối `ai` thụt lề sai nằm dưới `http`, Spring AI chưa bật; thêm cấu hình model chat) và `application-local.example.yaml`. Kết quả: backend 394/394 test qua, frontend build qua, Vitest 153/153. Chưa chạy thật với Ollama và Qdrant.
+- Mã liên quan: UC-12, BR-12.4, BR-12.7, ADR-009, Q-95 (đề xuất, chưa chốt).
+- File: backend `SupplierRepository`, `SupplierEmbeddingService`, `SupplierSearchService`, `PublicSupplierController`, mới `AdminSupplierEmbeddingController`, `EmbeddingStatus`, `EmbeddingDetail`, `SearchInterpretation`, `SupplierSearchResponse`, `ParsedQuery`, `SearchQueryParser`, `SemanticResultCache`, năm lớp test trong `src/test/java/www/n14/supplier/`, `application-local.example.yaml`; frontend `search-format.ts`, `search-format.test.ts`, `supplier-search.tsx`, `schema.d.ts`.
+- Tiến độ Q-xx: 93/94 đã chốt (không đổi).
+
+## 2026-12-01, Mai Văn Khai và Claude: bản gọn tìm kiếm ngữ nghĩa thêm model chat tách con số
+
+- Nội dung: thêm bước 8 vào bản gọn: `qwen3:8b` qua Spring AI tách số suất, giá, suất chay, ca ăn thành bộ lọc; một record `SearchInterpretation` vừa nhận đầu ra của model vừa trả ra API, hàm `checked()` bỏ giá trị vô lý; form được ưu tiên; giao diện hiện nhãn "Đã hiểu". So với bước 11 của bản đầy đủ: bỏ bộ nhớ đệm, làm nóng model, tham số `interpret` và nút "Tìm đúng nguyên văn". Thêm hai unit test và một test tích hợp. Mã chưa biên dịch thử. Cập nhật mục 1 đến 4, 6, 7 của bản gọn.
+- Mã liên quan: UC-12, BR-12.3, BR-12.7, ADR-009.
+- File: `docs/dev-guides/ai-tim-kiem-ngu-nghia-qdrant-gon.md`.
+- Tiến độ Q-xx: 93/94 đã chốt (không đổi).
+
+## 2026-12-01, Mai Văn Khai và Claude: hướng dẫn tìm kiếm ngữ nghĩa bản gọn
+
+- Nội dung: viết bản gọn của hướng dẫn tìm kiếm ngữ nghĩa theo cách của tài liệu Spring AI cho Qdrant, vẫn dùng Ollama `bge-m3` và Qdrant (ADR-009). Bỏ: tạo collection bằng tay (dùng `initialize-schema: true`), migration V28 và so bản băm (mỗi lượt 5 phút ghi lại toàn bộ), xóa vector khi nhà cung cấp bị ẩn (SQL đã lọc), `AiProperties`, API quản trị, `SupplierEmbeddingWorker`, bộ nhớ đệm, model chat `qwen3:8b`, phần mở rộng A. Gộp `SupplierVectorIndex` vào `SupplierEmbeddingService`. Bảy bước, ba test. Mã chưa biên dịch thử. Bản đầy đủ thêm câu trỏ sang bản gọn.
+- Mã liên quan: UC-12, BR-12.4, ADR-009, Q-95 (đề xuất).
+- File: `docs/dev-guides/ai-tim-kiem-ngu-nghia-qdrant-gon.md` (mới), `docs/dev-guides/ai-tim-kiem-ngu-nghia-qdrant.md`, `docs/dev-guides/README.md`.
+- Tiến độ Q-xx: 93/94 đã chốt (không đổi).
+
+## 2026-11-30, Mai Văn Khai và Claude: tìm kiếm ngữ nghĩa chỉ cập nhật Qdrant bằng lượt quét 5 phút
+
+- Nội dung: theo quyết định của Mai Văn Khai, luồng chính không cập nhật Qdrant theo thay đổi của nhà cung cấp, chỉ quét 5 phút một lần. Hướng dẫn thêm mục 0 ở đầu file (hệ quả, việc làm khác), bước 7 chuyển thành Phần mở rộng A cuối file (kèm test của nó ở A.5), bước 8 thêm mục 8.0 `SupplierEmbeddingWorker` bản rút gọn, mục 6 bỏ test phát sự kiện; các phần khác giữ nguyên. Kiểm chứng biến thể trên bản sao backend: biên dịch được, 393/393 test qua. ADR-009 bổ sung hệ quả.
+- Mã liên quan: UC-12, ADR-009.
+- File: `docs/dev-guides/ai-tim-kiem-ngu-nghia-qdrant.md`, `docs/decisions/009-tim-kiem-vector-qdrant.md`.
+- Tiến độ Q-xx: 93/94 đã chốt (không đổi).
+
+## 2026-11-30, Mai Văn Khai và Claude: hướng dẫn tìm kiếm ngữ nghĩa thêm bước 11 tách con số bằng model chat
+
+- Nội dung: bước 11 dùng `qwen3:8b` qua Spring AI (`ChatClient`, kết quả về record `ParsedQuery`) tách số suất, giá, suất chay, ca ăn thành bộ lọc; backend kiểm khoảng giá trị, form được ưu tiên, phản hồi thêm `interpreted`, request thêm `interpret`; frontend hiện nhãn "Đã hiểu" và nút "Tìm đúng nguyên văn". Đo: 5/5 câu thử đúng, 2 đến 3,5 giây mỗi câu mới, 8,6 giây khi nạp model, câu đã gặp 0,017 giây, model chiếm 5,6 GB. Phát hiện và ghi vào hướng dẫn: inject `ChatClient.Builder` làm ứng dụng không khởi động khi model chat tắt (dùng `ChatModel`); client Qdrant 1.18 cảnh báo lệch phiên bản với server 1.20.2; thêm `@MockitoBean` mới làm tăng số kết nối khi chạy cả bộ test. Kiểm chứng trên bản sao: backend 394/394, frontend `tsc` và Vitest 153/153, chạy thật với Ollama và Qdrant trên dữ liệu demo; cơ sở dữ liệu tạm đã xóa. ADR-009 bổ sung model chat.
+- Mã liên quan: UC-12, BR-12.4, BR-12.7, ADR-009.
+- File: `docs/dev-guides/ai-tim-kiem-ngu-nghia-qdrant.md`, `docs/decisions/009-tim-kiem-vector-qdrant.md`, `docs/STATUS.md`.
+- Tiến độ Q-xx: 93/94 đã chốt (không đổi).
+
+## 2026-11-30, Mai Văn Khai và Claude: chốt ADR-009 tìm kiếm ngữ nghĩa bằng Qdrant
+
+- Nội dung: Mai Văn Khai chốt dùng Qdrant (chạy thêm Qdrant và Ollama), tìm kiếm ngữ nghĩa là bài tập riêng và đưa vào demo, không vào đặc tả và báo cáo giai đoạn 1. Tạo ADR-009; ADR-004 thêm câu trỏ sang ADR-009; hướng dẫn đổi trạng thái sang Đang làm, mục 2.4 ghi quyết định; cập nhật `STATUS.md` và handoff. Còn mở: Q-95 (thứ tự mặc định khi có từ khóa), BR-03.6 ở `AuthService.login`.
+- Mã liên quan: ADR-009, ADR-004, ADR-006, UC-12.
+- File: `docs/decisions/009-tim-kiem-vector-qdrant.md` (mới), `docs/decisions/004-tech-stack.md`, `docs/dev-guides/ai-tim-kiem-ngu-nghia-qdrant.md`, `docs/STATUS.md`, `docs/handoff/2026-11-30-mai-van-khai-tim-kiem-ngu-nghia.md`.
+- Tiến độ Q-xx: 93/94 đã chốt (không đổi).
+
+## 2026-11-30, Mai Văn Khai và Claude: handoff phiên tìm kiếm ngữ nghĩa
+
+- Nội dung: tạo handoff, cập nhật `docs/STATUS.md` (task đang làm tìm kiếm ngữ nghĩa, việc tiếp theo chốt ADR-009 và Q-95 đề xuất, gộp các mục "Đã xong" trước 18/11 để giữ dưới 80 dòng).
+- Mã liên quan: UC-12, UC-03 (BR-03.6).
+- File: `docs/handoff/2026-11-30-mai-van-khai-tim-kiem-ngu-nghia.md` (mới), `docs/STATUS.md`.
+- Tiến độ Q-xx: 93/94 đã chốt (không đổi; Q-95 mới chỉ đề xuất trong handoff).
+
+## 2026-11-30, Mai Văn Khai và Claude: viết lại toàn bộ hướng dẫn tìm kiếm ngữ nghĩa cho người mới dùng Spring Boot, mã đã kiểm chứng
+
+- Nội dung: thêm mục 2.1 (khái niệm embedding, cosine, Qdrant), 2.3 (kết quả thử nghiệm), 5.0 (bảng khái niệm Spring Boot và bản đồ file); mỗi bước từ 1 đến 10 có mã đầy đủ, chỗ đặt mã và giải thích. Thay đổi so với bản trước: bước 7 dùng `ThreadPoolExecutor` riêng thay cho `@Async` (tránh làm mất bộ chạy nền mặc định của Spring Boot) và chỉ phát sự kiện ở năm phương thức thật sự đổi đoạn mô tả; bước 8 có mã DTO, service, controller; bước 9 có mã truy vấn, bộ nhớ đệm, nhánh tìm kiếm; bước 10 có mã frontend, thêm `relevance` làm giá trị sắp xếp mặc định; mục 6 có ba lớp test. Sửa hai chỗ sai: hồ sơ `local` là mặc định khi chạy (`spring.profiles.default: local`), và `min-score` đặt 0,45 thay vì 0 vì với 0 mọi nhà cung cấp đều thành kết quả. Kiểm chứng trên bản sao backend lấy từ commit 9cbddb4: biên dịch được, 389/389 test qua (trên cơ sở dữ liệu tạm, đã xóa), chạy thử với Ollama và Qdrant trên dữ liệu demo (11 vector, tìm kiếm khoảng 0,05 giây). Chưa chạy frontend.
+- Mã liên quan: UC-06, UC-11, UC-12, UC-16, UC-28, ADR-004.
+- File: `docs/dev-guides/ai-tim-kiem-ngu-nghia-qdrant.md`.
+- Tiến độ Q-xx: 93/94 đã chốt (không đổi).
+
+## 2026-11-30, Mai Văn Khai và Claude: viết chi tiết bước 6 (tác vụ đồng bộ) của hướng dẫn tìm kiếm ngữ nghĩa cho người mới dùng Spring Boot
+
+- Nội dung: bước 6 chia thành 6.0 đến 6.8: sơ đồ luồng và ba trường hợp (ghi, xóa, bỏ qua); bảng khái niệm Spring cần biết (bean, tiêm phụ thuộc, `@Value`, `@Query`, dirty checking, lazy loading, `TransactionTemplate`, `@Scheduled`) kèm lý do không dùng `@Transactional`; mã đầy đủ cho entity, ba truy vấn repository, `SupplierEmbeddingService` (`sync`, `syncIds`, `plan`, `textOf`) và `ScheduledJobs`; cách kiểm tra bằng log, SQL và Qdrant; bảng lỗi hay gặp. Đã biên dịch mã của bước này trên bản sao backend (thành công) và chạy thử hai câu SQL đọc trên cơ sở dữ liệu cục bộ; chưa chạy backend với mã mới.
+- Mã liên quan: UC-12.
+- File: `docs/dev-guides/ai-tim-kiem-ngu-nghia-qdrant.md`.
+- Tiến độ Q-xx: 93/94 đã chốt (không đổi).
+
+## 2026-11-30, Mai Văn Khai và Claude: hướng dẫn tìm kiếm ngữ nghĩa thêm theo dõi trạng thái và đồng bộ thủ công
+
+- Nội dung: thêm bước 8 vào hướng dẫn: migration thêm `embedded_at`, `embedding_error` bên cạnh `embedding_hash`; API quản trị `/api/admin/supplier-embeddings` (xem tổng quan đã khớp, đang chờ, lỗi và lượt quét gần nhất; xem một nhà cung cấp kèm đoạn mô tả; đồng bộ ngay một nhà cung cấp hoặc toàn bộ chạy nền; dựng lại chỉ mục khi collection bị xóa hoặc mất dữ liệu Qdrant). Đếm bằng SQL nên dùng được khi Qdrant tắt; đồng bộ toàn bộ xếp hàng trên executor một luồng của bước 7, có khóa chống chạy chồng. Đánh số lại bước 9 và 10. Chưa chạy mã.
+- Mã liên quan: UC-12.
+- File: `docs/dev-guides/ai-tim-kiem-ngu-nghia-qdrant.md`.
+- Tiến độ Q-xx: 93/94 đã chốt (không đổi).
+
+## 2026-11-30, Mai Văn Khai và Claude: hướng dẫn tìm kiếm ngữ nghĩa thêm cập nhật vector ngay sau khi lưu
+
+- Nội dung: thêm bước 7 vào hướng dẫn: các service xác minh (UC-06), sửa hồ sơ (UC-11), lưu giá mẫu (UC-16), sửa gói suất mẫu (UC-28) phát sự kiện `SupplierSearchDataChanged`; listener `@TransactionalEventListener(AFTER_COMMIT)` kèm `@Async` trên executor một luồng gọi `syncIds` cho đúng nhà cung cấp, nên vector có trong vài giây thay vì chờ lượt quét 5 phút. Tác vụ quét giữ làm lưới an toàn và tăng chu kỳ. Ghi rõ dữ liệu có sẵn được nạp tự động ở lượt quét đầu sau migration. Sửa chỗ nhắc "khóa nhà cung cấp" vì `SupplierStatus` chỉ có `PENDING_VERIFICATION` và `VERIFIED`. Chưa chạy mã.
+- Mã liên quan: UC-06, UC-11, UC-12, UC-16, UC-28.
+- File: `docs/dev-guides/ai-tim-kiem-ngu-nghia-qdrant.md`.
+- Tiến độ Q-xx: 93/94 đã chốt (không đổi).
+
+## 2026-11-30, Mai Văn Khai và Claude: viết lại hướng dẫn tìm kiếm ngữ nghĩa theo Spring AI VectorStore
+
+- Nội dung: thay client Ollama và Qdrant tự viết bằng `EmbeddingModel` và `VectorStore` của Spring AI 2.0.2 (starter `spring-ai-starter-model-ollama`, `spring-ai-starter-vector-store-qdrant`); quay về pgvector như ADR-004 chỉ còn là đổi starter. Đã dựng project thử (Spring Boot 4.1.2, Spring AI 2.0.2, `bge-m3`, Qdrant Docker) và xác nhận: kết quả có điểm, id phải là UUID, `add` cùng id thì ghi đè, `delete` theo id được, metadata số đọc ra thành chuỗi, `initialize-schema: true` làm backend không khởi động khi Qdrant tắt (nên tạo collection bằng REST), `spring.http.clients.read-timeout` có tác dụng với lời gọi Ollama còn `spring.http.client.read-timeout` thì không, `spring.ai.model.embedding: none` và `spring.ai.vectorstore.type: none` tắt hẳn hai bean. Chưa chạy mã trong backend của dự án.
+- Mã liên quan: UC-12, ADR-004.
+- File: `docs/dev-guides/ai-tim-kiem-ngu-nghia-qdrant.md`, `docs/dev-guides/README.md`.
+- Tiến độ Q-xx: 93/94 đã chốt (không đổi).
+
+## 2026-11-30, Mai Văn Khai và Claude: đổi mô hình embedding của hướng dẫn tìm kiếm ngữ nghĩa sang Ollama chạy cục bộ
+
+- Nội dung: thay Voyage AI bằng Ollama với mô hình `bge-m3` (đa ngôn ngữ, 1,2 GB): client gọi `POST /api/embed` kèm `keep_alive` và thời hạn đọc, số chiều vector đo từ mô hình lúc tạo collection, không còn khóa API và không gửi dữ liệu ra ngoài. Mục vấn đề đổi từ chi phí và dữ liệu cá nhân sang tài nguyên máy chủ và độ trễ nạp mô hình. Đã chạy thử `bge-m3` trên máy phát triển: vector 1.024 chiều, độ dài 1, câu truy vấn tiếng Việt cùng chủ đề có độ tương đồng 0,674 so với 0,383 ở câu khác chủ đề. Chưa chạy mã Java trong hướng dẫn.
+- Mã liên quan: UC-12, ADR-004.
+- File: `docs/dev-guides/ai-tim-kiem-ngu-nghia-qdrant.md`, `docs/dev-guides/README.md`.
+- Tiến độ Q-xx: 93/94 đã chốt (không đổi).
+
+## 2026-11-30, Mai Văn Khai và Claude: hướng dẫn tìm kiếm nhà cung cấp theo ngữ nghĩa với Qdrant
+
+- Nội dung: hướng dẫn mở rộng sau giai đoạn 1 cho ô từ khóa của UC-12: embedding bằng Voyage AI (`voyage-4`, 1024 chiều), lưu vector trong Qdrant, đồng bộ bằng tác vụ theo lịch so bản băm văn bản, ghép kết quả khớp tên với kết quả gần nghĩa rồi lọc bằng SQL hiện có, tự quay về khớp tên khi Qdrant hoặc Voyage lỗi. Văn bản gửi đi chỉ gồm dữ liệu hồ sơ công khai. Còn mở: ADR mới thay hướng pgvector của ADR-004, câu hỏi nghiệp vụ về thứ tự kết quả khi có từ khóa (BR-12.4).
+- Mã liên quan: UC-12, ADR-004, ADR-006.
+- File: `docs/dev-guides/ai-tim-kiem-ngu-nghia-qdrant.md` (mới), `docs/dev-guides/README.md`.
+- Tiến độ Q-xx: 93/94 đã chốt (không đổi).
+
 ## 2026-11-29, Hà Chí Thanh và Claude: gói dữ liệu demo dùng chung cho cả nhóm (nhánh thanh/ui-redesign)
 
 - Nội dung: thư mục `development/demo-data` chứa dữ liệu demo (13 nhà cung cấp, 6 doanh nghiệp, 120 nhân viên, 41 món, hợp đồng HĐ-2026-0001, 6 thực đơn tuần, 40 đơn hàng), 35 file ảnh món và giấy tờ mẫu, script nạp một lệnh cho PowerShell và bash, hướng dẫn nạp đầy đủ trong `README.md` (điều kiện, các bước, tài khoản demo, lưu ý khi demo, xử lý lỗi, cách tạo lại gói). Trước đây dữ liệu chỉ nằm trên máy chuẩn bị nên thành viên khác pull về không có.

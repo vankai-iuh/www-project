@@ -68,3 +68,10 @@ Thư viện cần cho từng mục và từng UC (tên starter Spring Boot 4, l�
 | Mục | File |
 |---|---|
 | Hoàn thiện và demo | [9-hoan-thien-demo.md](9-hoan-thien-demo.md) |
+
+## Hướng mở rộng sau giai đoạn 1
+
+| Mục | File |
+|---|---|
+| Tìm kiếm nhà cung cấp theo ngữ nghĩa với Spring AI, Ollama và Qdrant (mở rộng UC-12) | [ai-tim-kiem-ngu-nghia-qdrant.md](ai-tim-kiem-ngu-nghia-qdrant.md) |
+| Bản gọn cho người mới: chỉ Ollama `bge-m3` và Qdrant, không bản băm, API quản trị, model chat | [ai-tim-kiem-ngu-nghia-qdrant-gon.md](ai-tim-kiem-ngu-nghia-qdrant-gon.md) |
