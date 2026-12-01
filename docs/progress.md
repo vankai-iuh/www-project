@@ -3,6 +3,13 @@
 > Mỗi lần thay đổi tài liệu hoặc code thì thêm **một mục ở đầu file**. File này là "ảnh chụp" tiến độ theo thời gian; trạng thái hiện tại xem `docs/STATUS.md`.
 > Mẫu: `## YYYY-MM-DD HH:MM — <người> — <tóm tắt>` · Nội dung · Mã liên quan · File · Tiến độ.
 
+## 2026-12-01, Mai Văn Khai và Claude: handoff phiên cài đặt tìm kiếm ngữ nghĩa
+
+- Nội dung: tạo handoff, cập nhật `docs/STATUS.md` (task tìm kiếm ngữ nghĩa đã có nhánh `khai/semantic-search`, commit `bfb6a0c`; việc tiếp theo chạy thử với Ollama, Qdrant, chốt Q-95, xác nhận thiết kế giao diện UC-12).
+- Mã liên quan: UC-12, ADR-009, Q-95 (đề xuất).
+- File: `docs/handoff/2026-12-01-mai-van-khai-tim-kiem-ngu-nghia-cai-dat.md` (mới), `docs/STATUS.md`.
+- Tiến độ Q-xx: 93/94 đã chốt (không đổi).
+
 ## 2026-12-01, Mai Văn Khai và Claude: cài đặt tìm kiếm ngữ nghĩa theo bản đầy đủ (bước 8 đến 11)
 
 - Nội dung: trên nhánh `khai/semantic-search`, làm tiếp mã Mai Văn Khai đã viết (bước 2 đến 6, phần mở rộng A). Thêm bước 8 (truy vấn `findHiddenIds`, `findTop50ByEmbeddingErrorIsNotNullOrderByIdAsc`, `clearAllEmbeddings`; DTO `EmbeddingStatus`, `EmbeddingDetail`; `status`, `detail`, `resetForRebuild` trong `SupplierEmbeddingService`; `AdminSupplierEmbeddingController`), bước 9 (`searchAmong`, `SemanticResultCache`, nhánh tìm theo nghĩa và sắp `relevance` trong `SupplierSearchService`), bước 10 và 11.5 (frontend: lựa chọn "Phù hợp nhất", nhãn "Đã hiểu", nút "Tìm đúng nguyên văn", sinh lại `schema.d.ts`), bước 11 (`ParsedQuery`, `SearchQueryParser`, `SearchInterpretation`, tham số `interpret`). Thêm năm lớp test của mục 6 và test A.5. Sửa `application-local.yaml` (khối `ai` thụt lề sai nằm dưới `http`, Spring AI chưa bật; thêm cấu hình model chat) và `application-local.example.yaml`. Kết quả: backend 394/394 test qua, frontend build qua, Vitest 153/153. Chưa chạy thật với Ollama và Qdrant.
