@@ -48,7 +48,7 @@ Dùng sẵn trong Spring, không thêm thư viện:
 - Tải file: multipart của Spring MVC. File lưu trên ổ đĩa, trong thư mục cấu hình được; cơ sở dữ liệu chỉ lưu đường dẫn.
 - Lọc tenant: ở tầng service theo `company_id` hoặc `supplier_id` của người đăng nhập, kèm kiểm tra quyền sở hữu khi truy cập bằng ID trên URL (NFR-10). Không dùng `@TenantId` của Hibernate, vì các bảng `contract`, `order`, `price_list_version` thuộc cả doanh nghiệp lẫn nhà cung cấp, trong khi `@TenantId` chỉ gắn một tenant cho mỗi phiên.
 
-Chưa thêm (khi làm tính năng AI): module `hibernate-vector` để ánh xạ cột kiểu `vector` của pgvector, hoặc Spring AI. Giai đoạn 1 không có tính năng nào cần.
+Chưa thêm (khi làm tính năng AI): module `hibernate-vector` để ánh xạ cột kiểu `vector` của pgvector, hoặc Spring AI. Giai đoạn 1 không có tính năng nào cần. Cập nhật 30/11/2026: tìm kiếm nhà cung cấp theo ngữ nghĩa dùng Spring AI, Ollama và Qdrant thay cho pgvector, xem ADR-009.
 
 ### Xác thực bằng JWT
 

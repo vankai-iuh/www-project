@@ -7,6 +7,31 @@ spring:
   mail:
     host: localhost
     port: 1025
+  # Tìm kiếm ngữ nghĩa (docs/dev-guides/ai-tim-kiem-ngu-nghia-qdrant.md): bỏ khối dưới nếu máy chưa cài Ollama và Qdrant.
+  http:
+    clients:
+      read-timeout: 15s
+  ai:
+    model:
+      embedding: ollama
+      chat: ollama
+    ollama:
+      base-url: http://localhost:11434
+      embedding:
+        model: bge-m3
+        keep_alive: 24h
+      chat:
+        model: qwen3:8b
+        think: false
+        temperature: 0
+        keep-alive: 24h
+    vectorstore:
+      type: qdrant
+      qdrant:
+        host: localhost
+        port: 6334
+        collection-name: supplier_profile_bge_m3
+        initialize-schema: false
 
 app:
   admin:
