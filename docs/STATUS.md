@@ -1,8 +1,8 @@
 # STATUS — Trạng thái dự án
 
 > File này là "trí nhớ chung" của team. Giữ **ngắn** (≤ 80 dòng): chỉ trạng thái hiện tại.
-> Lịch sử chi tiết nằm trong `docs/handoff/` (mới nhất: `2026-11-30-mai-van-khai-tim-kiem-ngu-nghia.md`), quyết định nằm trong `docs/decisions/`.
-> Cập nhật lần cuối: 2026-11-30, bởi: Mai Văn Khai và Claude (hướng dẫn tìm kiếm nhà cung cấp theo ngữ nghĩa với Spring AI, Ollama, Qdrant; handoff 30/11)
+> Lịch sử chi tiết nằm trong `docs/handoff/` (mới nhất: `2026-12-01-mai-van-khai-tim-kiem-ngu-nghia-cai-dat.md`), quyết định nằm trong `docs/decisions/`.
+> Cập nhật lần cuối: 2026-12-01, bởi: Mai Văn Khai và Claude (cài đặt tìm kiếm ngữ nghĩa theo bản đầy đủ trên `khai/semantic-search`, commit `bfb6a0c`; hướng dẫn bản gọn)
 
 ## Giai đoạn hiện tại
 
@@ -30,12 +30,12 @@
 |---|---|---|---|
 | Báo cáo: Danh mục chữ viết tắt, Chương 1, 3.1, 3.2.1, 3.3.1 (sơ đồ), 3.3.2, 3.4 (26 sơ đồ Activity theo tác nhân) | Mai Văn Khai | `main` (PR #10, #12 đã merge) | Sinh bằng `build_uc_section.py`, `insert_uc_diagram.py`, `insert_activity_diagrams.py`. **Chờ nhóm review bản Word** |
 | Review quyết định điểm mù Q-76 đến Q-82, NFR-14 | Cả nhóm | `main` (PR #6) | Đã đưa vào `scenario.md`, `nfr.md`, `uc-specs.md` và báo cáo (15/11). **Chờ nhóm review** |
-| Tìm kiếm nhà cung cấp theo ngữ nghĩa (mở rộng UC-12, ngoài giai đoạn 1) | Mai Văn Khai | chưa tạo nhánh, mã đang sửa trong working tree | Theo `docs/dev-guides/ai-tim-kiem-ngu-nghia-qdrant.md` (mã đã kiểm chứng trên bản sao: 389/389 test). ADR-009 đã chốt 30/11 (Qdrant; bài tập riêng, đưa vào demo; thêm model chat `qwen3:8b` tách con số, bước 11). Còn chờ câu hỏi thứ tự kết quả (đề xuất Q-95) |
+| Tìm kiếm nhà cung cấp theo ngữ nghĩa (mở rộng UC-12, ngoài giai đoạn 1) | Mai Văn Khai | `khai/semantic-search` (commit `bfb6a0c`, chưa push) | Mã theo bản đầy đủ `docs/dev-guides/ai-tim-kiem-ngu-nghia-qdrant.md` bước 2 đến 11 và Phần mở rộng A; backend 394/394, Vitest 153/153. Chưa chạy thật với Ollama, Qdrant. Bản gọn cho người mới: `ai-tim-kiem-ngu-nghia-qdrant-gon.md`. Còn chờ Q-95 (đề xuất) và xác nhận thiết kế giao diện UC-12 |
 | Duyệt sơ đồ Activity (26), Class và ERD | Mai Văn Khai | Activity: `main` (PR #12); Class, ERD: `khai/class-diagram-review` (PR #13, chờ duyệt) | Activity đã sửa thứ tự kiểm tra, guard true/false. Class: kế thừa tài khoản và tổ chức, tên quan hệ tiếng Anh, Association Class `DefaultDish`, bảng `portion_item`, Q-83, Q-84; giải thích ở `design/class/giai-thich-class-diagram.md`. **Mai Văn Khai review và duyệt ngày 19/11** |
 
 ## Tiếp theo
 
-- [ ] Chốt Q-95 (mặc định sắp theo độ phù hợp khi có từ khóa, tìm kiếm ngữ nghĩa ADR-009); máy chạy demo cài Ollama (`bge-m3`, `qwen3:8b`, khoảng 7 GB bộ nhớ khi nạp) và Qdrant nếu trình diễn tính năng này; xác nhận dòng so mật khẩu giả bị comment trong `AuthService.login` (BR-03.6)
+- [ ] Tìm kiếm ngữ nghĩa: cài Ollama (`bge-m3`, `qwen3:8b`, khoảng 7 GB bộ nhớ khi nạp), chạy Qdrant, tạo collection; chạy thử bước 8.5, 9.4, 11.6, A.4 của hướng dẫn; chốt Q-95; cập nhật thiết kế giao diện UC-12; push `khai/semantic-search` và mở pull request; xác nhận dòng so mật khẩu giả bị comment trong `AuthService.login` (BR-03.6)
 - [ ] Mở pull request `thanh/ui-redesign` vào `main`; nhóm xác nhận giao diện mới (`design/ui/he-thong-giao-dien.md` mục 9); mỗi thành viên nạp dữ liệu demo theo `development/demo-data/README.md` trước buổi demo
 - [ ] Commit `khai/dot-don-cuoi` (không đưa `server.port: 8089` của `application.yaml`), push, mở pull request; bật Mailpit, chạy backend với `mealplatform_demo` để V26, V27 chạy, thử luồng demo; sau demo: đóng gói (`development-plan.md` mục 11 bước 4), chuyển V26, V27 sang `enterprise-catering-platform`, bổ sung đặc tả cổng thông tin và gửi lại email kích hoạt (UC-01, UC-03)
 - [ ] Backlog trước demo: đối chiếu mã BIN ngân hàng với NAPAS, giới hạn 50 dòng suất của đơn, đo NFR-04; các dòng 7b, 7c, 9b còn lại ở `docs/backlog-loi-nho.md`; hướng dẫn tự code UC-21, UC-22, UC-32, UC-34, UC-37, UC-38, UC-41; thiết kế UC-41 mục 6 chưa ghi "Đã xác nhận"
