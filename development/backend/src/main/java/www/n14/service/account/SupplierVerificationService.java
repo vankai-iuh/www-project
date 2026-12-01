@@ -7,6 +7,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.regex.Pattern;
 import lombok.RequiredArgsConstructor;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.core.io.Resource;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
@@ -40,6 +41,7 @@ import www.n14.repository.supplier.KitchenRepository;
 import www.n14.repository.supplier.SupplierRepository;
 import www.n14.repository.supplier.VerificationSubmissionRepository;
 import www.n14.service.notification.EmailService;
+import www.n14.service.supplier.SupplierSearchDataChanged;
 
 /**
  * UC-06 Xác minh tài khoản nhà cung cấp. Quản trị nền tảng xem hồ sơ của mọi nhà cung cấp (API dưới /api/admin);
@@ -72,6 +74,7 @@ public class SupplierVerificationService {
     private final FileStorage files;
     private final EmailService email;
     private final Clock clock;
+    private final ApplicationEventPublisher events;
 
     /** UC-06 bước 2 (BR-06.5); rỗng thì frontend hiện câu ngoại lệ 2.1. */
     @Transactional(readOnly = true)
@@ -122,6 +125,8 @@ public class SupplierVerificationService {
         VerificationSubmission v = awaitingReview(supplierId, submissionId);
         v.verify(accounts.getReferenceById(reviewerId), clock.instant());
         notifySupplier(v, VERIFIED_EVENT, VERIFIED_SUBJECT, VERIFIED_TEMPLATE, Map.of());
+        // Phát sự kiện update vector db
+        events.publishEvent(new SupplierSearchDataChanged(supplierId));
         return new MessageResponse(VERIFIED);
     }
 

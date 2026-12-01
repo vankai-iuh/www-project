@@ -9,6 +9,8 @@ import java.util.Set;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 import lombok.RequiredArgsConstructor;
+
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -25,6 +27,7 @@ import www.n14.repository.contract.TemplatePriceItemRepository;
 import www.n14.repository.menu.MealPackageRepository;
 import www.n14.repository.supplier.SupplierRepository;
 import www.n14.service.menu.MealPackageService;
+import www.n14.service.supplier.SupplierSearchDataChanged;
 
 /**
  * UC-16 luồng 1a, BR-16.10: bảng giá mẫu của nhà cung cấp đang đăng nhập. Hồ sơ công khai (UC-11, UC-12) đọc thẳng
@@ -42,6 +45,7 @@ public class TemplatePriceService {
     private final TemplatePriceItemRepository items;
     private final MealPackageRepository packages;
     private final SupplierRepository suppliers;
+    private final ApplicationEventPublisher events;
 
     @Transactional(readOnly = true)
     public List<TemplatePriceRow> list(long supplierId) {
@@ -95,7 +99,10 @@ public class TemplatePriceService {
             }
         }
         items.flush();
-        return new TemplatePriceSaved(list(supplierId), SAVED);
+        TemplatePriceSaved result = new TemplatePriceSaved(list(supplierId), SAVED);
+        // Phát sự kiện update vector db
+        events.publishEvent(new SupplierSearchDataChanged(supplierId));
+        return result;
     }
 
     /** Số nguyên đồng, lớn hơn 0, tối đa 10.000.000 (thiết kế đợt 5 mục 2, 8 đề xuất 12). */

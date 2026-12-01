@@ -3,6 +3,7 @@ import { Controller, useForm, useWatch } from "react-hook-form";
 import { useSearchParams } from "react-router";
 import { ErrorBox } from "@/components/error-box";
 import { ProvinceWardFields } from "@/components/province-ward-fields";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Field, FieldGroup, FieldLabel } from "@/components/ui/field";
@@ -11,7 +12,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Skeleton } from "@/components/ui/skeleton";
 import { useMealTypes } from "@/lib/api/meal-types";
 import { useSupplierSearch } from "../api/search";
-import { ALL, EMPTY_FILTER, type SearchFilter } from "../search-format";
+import { ALL, EMPTY_FILTER, formatInterpretation, type SearchFilter } from "../search-format";
 import { SupplierCardItem } from "./supplier-card";
 
 const H1 = "text-[1.75rem] leading-[2.125rem] font-bold md:text-[2.125rem] md:leading-[2.5625rem]";
@@ -32,6 +33,7 @@ export function SupplierSearch({ basePath }: { basePath: string }) {
   const search = useSupplierSearch(applied.filter, applied.sendWard);
   const mealTypes = useMealTypes();
   const defaultWard = search.data?.pages[0]?.defaultWard;
+  const interpreted = search.data?.pages[0]?.interpreted;
   const seeded = useRef(false);
 
   useEffect(() => {
@@ -60,8 +62,8 @@ export function SupplierSearch({ basePath }: { basePath: string }) {
           >
             <FieldGroup>
               <Field>
-                <FieldLabel htmlFor="q">Tên nhà cung cấp</FieldLabel>
-                <Input id="q" {...form.register("q")} />
+                <FieldLabel htmlFor="q">Tên hoặc nhu cầu</FieldLabel>
+                <Input id="q" placeholder="vd suất chay cho 300 người ca tối" {...form.register("q")} />
               </Field>
               <ProvinceWardFields form={form} />
               {province && (
@@ -101,6 +103,7 @@ export function SupplierSearch({ basePath }: { basePath: string }) {
                   <Select value={field.value} onValueChange={field.onChange}>
                     <SelectTrigger id="sort" className="w-full"><SelectValue /></SelectTrigger>
                     <SelectContent>
+                      <SelectItem value="relevance">Phù hợp nhất</SelectItem>
                       <SelectItem value="price_asc">Giá tăng dần</SelectItem>
                       <SelectItem value="price_desc">Giá giảm dần</SelectItem>
                     </SelectContent>
@@ -113,6 +116,16 @@ export function SupplierSearch({ basePath }: { basePath: string }) {
         </div>
 
         <section aria-label="Kết quả" className="space-y-4">
+          {interpreted && (
+            <div aria-label="Cách hiểu câu tìm kiếm" className="flex flex-wrap items-center gap-2 rounded-2xl bg-card p-3 text-[0.9375rem] shadow-card">
+              <span>Đã hiểu:</span>
+              {formatInterpretation(interpreted).map((t) => <Badge key={t} variant="secondary">{t}</Badge>)}
+              <Button type="button" variant="ghost" size="sm"
+                onClick={() => setApplied((a) => ({ ...a, filter: { ...a.filter, interpret: false } }))}>
+                Tìm đúng nguyên văn
+              </Button>
+            </div>
+          )}
           {search.isPending && (
             <div className="grid grid-cols-1 gap-4 lg:grid-cols-2" aria-busy="true">
               {[0, 1, 2].map((i) => <Skeleton key={i} className="h-40 rounded-2xl" />)}

@@ -8,7 +8,9 @@ import java.util.Map;
 import java.util.Set;
 import java.util.function.Function;
 import java.util.stream.Collectors;
+
 import lombok.RequiredArgsConstructor;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
@@ -30,6 +32,7 @@ import www.n14.repository.menu.DishStructureItemRepository;
 import www.n14.repository.menu.MealPackageRepository;
 import www.n14.repository.menu.MealPackageRepository.PriceRow;
 import www.n14.repository.supplier.SupplierRepository;
+import www.n14.service.supplier.SupplierSearchDataChanged;
 
 /**
  * UC-28 gói suất mẫu. supplierId luôn là nhà cung cấp của tài khoản đang đăng nhập (controller lấy từ CurrentUser);
@@ -49,8 +52,11 @@ public class MealPackageService {
     private final SupplierRepository suppliers;
     private final CodeSequence codes;
     private final Clock clock;
+    private final ApplicationEventPublisher events;
 
-    /** Bước 2: sắp theo thứ tự tạo, bỏ gói đã xóa; status null là không lọc. */
+    /**
+     * Bước 2: sắp theo thứ tự tạo, bỏ gói đã xóa; status null là không lọc.
+     */
     @Transactional(readOnly = true)
     public List<PackageSummary> list(long supplierId, RecordStatus status) {
         List<MealPackage> found = packages.findForList(supplierId, status);
@@ -66,7 +72,9 @@ public class MealPackageService {
         return response(own(supplierId, id));
     }
 
-    /** Bước 3 đến 12: kiểm cơ cấu, cấp mã (BR-28.7), lưu cả cây. */
+    /**
+     * Bước 3 đến 12: kiểm cơ cấu, cấp mã (BR-28.7), lưu cả cây.
+     */
     @Transactional
     public PackageResponse create(long supplierId, PackageRequest r) {
         Built built = check(supplierId, r, Set.of(), Set.of());
@@ -76,10 +84,15 @@ public class MealPackageService {
         return response(packages.saveAndFlush(p));
     }
 
-    /** Luồng 3a: mã không đổi (BR-28.7); xóa toàn bộ phần cũ rồi tạo lại. */
+    /**
+     * Luồng 3a: mã không đổi (BR-28.7); xóa toàn bộ phần cũ rồi tạo lại.
+     */
     @Transactional
     public PackageResponse update(long supplierId, long id, PackageRequest r) {
-        return response(replaceStructure(supplierId, own(supplierId, id), r));
+        PackageResponse result = response(replaceStructure(supplierId, own(supplierId, id), r));
+        // Phát sự kiện update vector db
+        events.publishEvent(new SupplierSearchDataChanged(supplierId));
+        return result;
     }
 
     /**
@@ -103,7 +116,9 @@ public class MealPackageService {
         return packages.saveAndFlush(p);
     }
 
-    /** Câu lỗi cơ cấu đầu tiên của gói đã lưu, null khi hợp lệ (UC-16 câu 6.1); nhóm, cơ cấu món của gói coi như giữ. */
+    /**
+     * Câu lỗi cơ cấu đầu tiên của gói đã lưu, null khi hợp lệ (UC-16 câu 6.1); nhóm, cơ cấu món của gói coi như giữ.
+     */
     public static String structureError(MealPackage p) {
         Map<Long, PackageStructureValidator.Category> categories = new HashMap<>();
         Map<Long, PackageStructureValidator.Item> items = new HashMap<>();
@@ -122,7 +137,9 @@ public class MealPackageService {
         return result == null ? null : result.detail();
     }
 
-    /** Luồng 3b: gói đã dùng trong bảng giá thì 409; không thì ghi deletedAt, xóa cây cơ cấu, giữ mã. */
+    /**
+     * Luồng 3b: gói đã dùng trong bảng giá thì 409; không thì ghi deletedAt, xóa cây cơ cấu, giữ mã.
+     */
     @Transactional
     public void delete(long supplierId, long id) {
         MealPackage p = own(supplierId, id);
@@ -130,9 +147,13 @@ public class MealPackageService {
             throw new BusinessException(HttpStatus.CONFLICT, USED_IN_PRICE_LIST);
         }
         p.delete(clock.instant());
+        // Phát sự kiện update vector db
+        events.publishEvent(new SupplierSearchDataChanged(supplierId));
     }
 
-    /** Luồng 3c (BR-28.11). */
+    /**
+     * Luồng 3c (BR-28.11).
+     */
     @Transactional
     public PackageResponse deactivate(long supplierId, long id) {
         MealPackage p = own(supplierId, id);
@@ -150,9 +171,12 @@ public class MealPackageService {
     static final int MAX_ITEMS = 500;
     static final String TOO_MANY_ITEMS = "Một gói tối đa %d cơ cấu món.";
 
-    private record Built(Map<Long, DishCategory> categories, Map<Long, DishStructureItem> items) {}
+    private record Built(Map<Long, DishCategory> categories, Map<Long, DishStructureItem> items) {
+    }
 
-    /** Nhóm, cơ cấu món phải thuộc nhà cung cấp (không thì 404), rồi kiểm cơ cấu (400 kèm errors theo đường dẫn). */
+    /**
+     * Nhóm, cơ cấu món phải thuộc nhà cung cấp (không thì 404), rồi kiểm cơ cấu (400 kèm errors theo đường dẫn).
+     */
     private Built check(long supplierId, PackageRequest r, Set<Long> keptCategories, Set<Long> keptItems) {
         Set<Long> categoryIds = new HashSet<>();
         Set<Long> itemIds = new HashSet<>();
