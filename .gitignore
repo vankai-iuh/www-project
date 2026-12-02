@@ -43,8 +43,9 @@ graphify-out/.graphify_detect.json
 graphify-out/cost.json
 
 # Archify skills, cài riêng trên từng máy
-.claude/skills/archify/
-.claude/skills/archify-pr/
+.claude/skills/archify
+.claude/skills/archify-pr
+.agents/
 skills-lock.json
 
 # Sơ đồ archify sinh trên từng máy
