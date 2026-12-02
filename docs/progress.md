@@ -3,6 +3,19 @@
 > Mỗi lần thay đổi tài liệu hoặc code thì thêm **một mục ở đầu file**. File này là "ảnh chụp" tiến độ theo thời gian; trạng thái hiện tại xem `docs/STATUS.md`.
 > Mẫu: `## YYYY-MM-DD HH:MM — <người> — <tóm tắt>` · Nội dung · Mã liên quan · File · Tiến độ.
 
+## 2026-12-02, Mai Văn Khai và Claude: hồ sơ nhà cung cấp trong trang xác minh
+
+- Nội dung: trang chi tiết xác minh của quản trị nền tảng thêm mục "Hồ sơ nhà cung cấp" dùng chung thành phần với "Xem trước hồ sơ" (UC-11): ảnh đại diện, khu vực giao, năng lực, loại hình, ca phục vụ, khoảng giá, bếp, liên hệ công việc, sản lượng, thời gian chuẩn bị, chứng nhận an toàn thực phẩm, ảnh thực đơn mẫu, gói suất mẫu. Thêm API `GET /api/admin/supplier-verifications/{supplierId}/profile`, `/avatar`, `/menu-photos/{photoId}` (dựng hồ sơ bằng cùng mã với hồ sơ công khai nhưng bỏ điều kiện công khai). `PublicSupplierProfile` thêm `servesSavory`. Kiểm thử: `SupplierVerificationTests` 16/16 (thêm test hồ sơ, ảnh, phân quyền), `SupplierSearchTests` 13/13, `InvitationTests` 12/12, `SupplierSemanticSearchTests` 7/7, Vitest 153/153, `tsc -b`, ESLint qua; chưa xem giao diện trên trình duyệt, E2E chưa chạy.
+- Mã liên quan: UC-06, UC-11, UC-12.
+- File: `SupplierSearchService.java`, `SupplierVerificationController.java`, `PublicSupplierProfile.java`, `SupplierVerificationTests.java`; `supplier-verification.ts`, `verification-detail-view.tsx`, `verification-image.tsx` (mới), `supplier-verification-detail-page.tsx`, `schema.d.ts` (sửa tay); `design/api.md`.
+- Tiến độ Q-xx: 93/94 đã chốt (không đổi).
+
+## 2026-12-02, Mai Văn Khai và Claude: trang Nhà cung cấp của quản trị nền tảng
+
+- Nội dung: mục menu "Xác minh nhà cung cấp" đổi thành "Nhà cung cấp" (`/admin/suppliers`). Trang có hai tab: "Danh sách" hiện mọi nhà cung cấp như trang Doanh nghiệp (tìm theo tên hoặc mã số thuế, lọc Chờ xác minh hoặc Đã xác minh, cột ngày xác minh, bấm dòng mở hồ sơ và lịch sử xác minh), và "Xác minh nhà cung cấp" giữ đường dẫn cũ `/admin/supplier-verifications` với hàng chờ xác minh như trước. Thêm API `GET /api/admin/suppliers?q=&status=`. Thẻ "Nhà cung cấp đã xác minh" ở trang tổng quan mở danh sách lọc Đã xác minh. Kiểm thử: `SupplierVerificationTests` 15/15 (thêm test tìm, lọc và phân quyền của API mới), Vitest 153/153, `tsc -b`, ESLint qua; E2E chưa chạy.
+- Mã liên quan: UC-06.
+- File: `AdminSupplierController.java`, `AdminSupplierRow.java`, `SupplierVerificationService.java`, `SupplierRepository.java`, `CompanyLockService.java`, `SupplierVerificationTests.java`; `admin/suppliers-page.tsx` (đổi tên từ `supplier-verifications-page.tsx`), `supplier-list.tsx`, `admin-suppliers.ts`, `router.tsx`, `navigation.ts`, `dashboard-page.tsx`, `supplier-verification-detail-page.tsx`, `schema.d.ts` (sửa tay), `e2e/responsive.spec.ts`; `design/api.md`.
+
 ## 2026-12-02, Hà Chí Thanh và Claude: kiểm tra toàn bộ trên main trước buổi demo 03/12
 
 - Nội dung: chạy lại toàn bộ kiểm thử trên `main` sau khi gộp bốn nhóm của đợt rà soát, với backend đóng gói lại từ `main` và môi trường bật bằng `Run-local.ps1`. Backend 408/408 đạt; frontend `tsc -b`, `eslint` sạch, vitest 192/192, `vite build` thành công; e2e toàn bộ (desktop và mobile) 120 đạt, 2 bỏ qua có chủ đích, 8 lỗi. Cả 8 lỗi do kiểm thử tìm kiếm vẫn dùng nhãn cũ "Tên nhà cung cấp" trong khi trang tìm kiếm đã đổi thành "Tên hoặc nhu cầu"; sửa nhãn trong `e2e/supplier-search.spec.ts` và `e2e/portal.spec.ts` thì 10/10 đạt, không có lỗi ứng dụng.
