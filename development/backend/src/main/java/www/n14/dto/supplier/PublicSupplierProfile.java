@@ -10,7 +10,7 @@ import www.n14.dto.account.WardResponse;
  * pendingInvitationId chỉ có khi relation là PENDING_INVITATION.
  */
 public record PublicSupplierProfile(Long id, String displayName, boolean hasAvatar, String businessContact,
-        List<WardResponse> deliveryWards, Integer minCapacity, Integer maxCapacity, boolean servesVegetarian,
+        List<WardResponse> deliveryWards, Integer minCapacity, Integer maxCapacity, boolean servesSavory, boolean servesVegetarian,
         List<String> mealTypes, PublicKitchen kitchen, List<Long> menuPhotoIds, Instant verifiedAt,
         boolean foodSafetyCertValid, List<PublicSamplePackage> samplePackages, BigDecimal minPrice,
         BigDecimal maxPrice, Relation relation, Long pendingInvitationId) {

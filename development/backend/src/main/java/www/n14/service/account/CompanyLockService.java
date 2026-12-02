@@ -169,7 +169,7 @@ public class CompanyLockService {
     }
 
     /** Ký tự đại diện của LIKE trong từ khóa được so như chữ thường (thoát mặc định của PostgreSQL là \\). */
-    private static String likeEscape(String key) {
+    static String likeEscape(String key) {
         return key.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_");
     }
 

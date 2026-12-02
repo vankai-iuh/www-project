@@ -26,7 +26,7 @@ export default function AdminDashboardPage() {
 
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
         <StatTile icon={SealCheckIcon} value={data?.pendingVerifications} label="Hồ sơ chờ xác minh" to="/admin/supplier-verifications" />
-        <StatTile icon={StorefrontIcon} value={data?.verifiedSuppliers} label="Nhà cung cấp đã xác minh" to="/admin/supplier-verifications" />
+        <StatTile icon={StorefrontIcon} value={data?.verifiedSuppliers} label="Nhà cung cấp đã xác minh" to="/admin/suppliers?status=VERIFIED" />
         <StatTile icon={BuildingsIcon} value={data?.activeCompanies} label="Doanh nghiệp đang hoạt động" to="/admin/companies" />
         <StatTile icon={LockKeyIcon} value={data?.disabledCompanies} label="Doanh nghiệp đang bị khóa" to="/admin/companies?status=DISABLED" />
       </div>
