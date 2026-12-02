@@ -35,7 +35,7 @@ export function AppLayout() {
           <div className="flex h-16 items-center gap-2.5 px-5 lg:px-5">
             <Logo />
             <span className="hidden leading-tight lg:block">
-              <span className="block text-[0.9375rem] font-bold">Suất ăn doanh nghiệp</span>
+              <span className="block text-[0.9375rem] font-bold">E-Catering</span>
               {role && <span className="block text-[0.75rem] text-sidebar-muted">{ROLE_LABEL[role]}</span>}
             </span>
           </div>
@@ -62,7 +62,7 @@ export function AppLayout() {
       <header className="sticky top-0 z-20 flex h-14 items-center justify-between gap-3 border-b border-separator-dark bg-surface-dark/90 px-4 text-white backdrop-blur-xl md:h-16 md:border-border md:bg-background/85 md:px-6 md:text-foreground">
         <div className="flex min-w-0 items-center gap-2 font-bold whitespace-nowrap md:hidden">
           <Logo />
-          <span className="hidden sm:inline">Suất ăn doanh nghiệp</span>
+          <span className="hidden sm:inline">E-Catering</span>
         </div>
         <div className="hidden min-w-0 md:block">
           <p className="truncate text-[0.8125rem] text-muted-foreground">{greeting()}</p>

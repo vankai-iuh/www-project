@@ -2,9 +2,8 @@
 -- PostgreSQL database dump
 --
 
-
--- Dumped from database version 18.3
--- Dumped by pg_dump version 18.3
+-- Dumped from database version 17.5 (Homebrew)
+-- Dumped by pg_dump version 17.5 (Homebrew)
 
 SET statement_timeout = 0;
 SET lock_timeout = 0;
@@ -3414,6 +3413,21 @@ COPY public.address (id, street, ward_id) FROM stdin;
 18	40 Đường số 10	27475
 19	43 Đường số 11	27097
 20	46 Đường số 12	27349
+53	18 Đường số 7, KCN Tân Tạo	26824
+54	25 Đường số 3, KCX Tân Thuận	27478
+55	90 Huỳnh Tấn Phát	27475
+56	12 Lê Văn Lương	27265
+57	301 Nguyễn Văn Linh	26929
+58	45 Kinh Dương Vương	27286
+59	18 Đường số 7, KCN Tân Tạo	26824
+60	18 Đường số 7, KCN Tân Tạo	26824
+61	25 Đường số 3, KCX Tân Thuận	27478
+62	90 Huỳnh Tấn Phát	27475
+63	301 Nguyễn Văn Linh	26929
+64	301 Nguyễn Văn Linh	26929
+65	45 Kinh Dương Vương	27286
+66	45 Kinh Dương Vương	27286
+67	66 Phạm Hùng	27265
 \.
 
 
@@ -3428,6 +3442,12 @@ COPY public.company (id, legal_name, tax_code, workforce_size, status, address_i
 4	Công ty TNHH Logistics Hưng Thịnh	0310002111	150	ACTIVE	6	2026-11-03 09:00:00+07
 5	Công ty CP Công nghệ Bình Minh	0310002148	90	ACTIVE	7	2026-11-04 09:00:00+07
 6	Công ty TNHH Bao bì Tân Tiến	0310002185	300	DISABLED	8	2026-11-05 09:00:00+07
+31	Công ty CP Dệt may Hòa Bình	0311000701	420	ACTIVE	53	2026-05-05 09:00:00+07
+32	Công ty TNHH Điện tử Minh Quang	0311000802	150	ACTIVE	54	2026-10-28 09:00:00+07
+33	Công ty CP Logistics Đại Dương	0311000903	220	ACTIVE	55	2026-11-05 09:00:00+07
+34	Công ty TNHH Cơ khí Thành Công	0311001004	90	ACTIVE	56	2026-11-15 09:00:00+07
+35	Công ty CP Thực phẩm Phú Thịnh	0311001105	300	ACTIVE	57	2026-06-20 09:00:00+07
+36	Công ty TNHH Nhựa Việt Úc	0311001206	180	ACTIVE	58	2026-02-25 09:00:00+07
 \.
 
 
@@ -3447,6 +3467,24 @@ COPY public.department (id, name, company_id) FROM stdin;
 9	Chưa phân loại	4
 10	Chưa phân loại	5
 11	Chưa phân loại	6
+84	Chưa phân loại	31
+85	Sản xuất	31
+86	Văn phòng	31
+87	Chưa phân loại	32
+88	Sản xuất	32
+89	Văn phòng	32
+90	Chưa phân loại	33
+91	Sản xuất	33
+92	Văn phòng	33
+93	Chưa phân loại	34
+94	Sản xuất	34
+95	Văn phòng	34
+96	Chưa phân loại	35
+97	Sản xuất	35
+98	Văn phòng	35
+99	Chưa phân loại	36
+100	Sản xuất	36
+101	Văn phòng	36
 \.
 
 
@@ -3581,6 +3619,52 @@ COPY public.employee (id, employee_code, full_name, phone, company_id, departmen
 124	NV010	Phạm Minh Nhân	0830005010	6	11
 125	NV011	Hoàng Ngọc Quyên	0830005011	6	11
 126	NV012	Phan Văn Kiên	0830005012	6	11
+311	ADMIN-01	Lý Thanh Hải	0907000701	31	86
+312	NV001	Bùi Minh Sơn	0900007001	31	85
+313	NV002	Đỗ Quốc Bình	0900007002	31	85
+314	NV003	Hồ Văn Khoa	0900007003	31	86
+315	NV004	Ngô Ngọc Quân	0900007004	31	85
+316	NV005	Nguyễn Thu An	0900007005	31	85
+317	NV006	Trần Thị Hạnh	0900007006	31	86
+318	NV007	Lê Thanh Phúc	0900007007	31	85
+319	NV008	Phạm Hữu Vy	0900007008	31	85
+320	NV009	Hoàng Minh Giang	0900007009	31	86
+321	NV010	Phan Quốc Oanh	0900007010	31	85
+322	NV011	Vũ Văn Uyên	0900007011	31	85
+323	NV012	Đặng Ngọc Dũng	0900007012	31	86
+324	ADMIN-01	Phạm Minh Quang	0907000802	32	89
+325	NV001	Đỗ Ngọc Tâm	0900008001	32	88
+326	NV002	Hồ Thu Châu	0900008002	32	88
+327	NV003	Ngô Thị Linh	0900008003	32	89
+328	NV004	Nguyễn Thanh Sơn	0900008004	32	88
+329	NV005	Trần Hữu Bình	0900008005	32	88
+330	NV006	Lê Minh Khoa	0900008006	32	89
+331	ADMIN-01	Trịnh Bảo Ngọc	0907000903	33	92
+332	NV001	Hồ Thanh Uyên	0900009001	33	91
+333	NV002	Ngô Hữu Dũng	0900009002	33	91
+334	NV003	Nguyễn Minh Nam	0900009003	33	92
+335	NV004	Trần Quốc Tâm	0900009004	33	91
+336	NV005	Lê Văn Châu	0900009005	33	91
+337	NV006	Phạm Ngọc Linh	0900009006	33	92
+338	ADMIN-01	Đoàn Văn Thành	0907001004	34	95
+339	NV001	Ngô Quốc Vy	0900010001	34	94
+340	NV002	Nguyễn Văn Giang	0900010002	34	94
+341	NV003	Trần Ngọc Oanh	0900010003	34	95
+342	NV004	Lê Thu Uyên	0900010004	34	94
+343	ADMIN-01	Mai Thị Phương	0907001105	35	98
+344	NV001	Nguyễn Thu An	0900011001	35	97
+345	NV002	Trần Thị Hạnh	0900011002	35	97
+346	NV003	Lê Thanh Phúc	0900011003	35	98
+347	NV004	Phạm Hữu Vy	0900011004	35	97
+348	NV005	Hoàng Minh Giang	0900011005	35	97
+349	NV006	Phan Quốc Oanh	0900011006	35	98
+350	ADMIN-01	Hồ Quang Việt	0907001206	36	101
+351	NV001	Trần Hữu Bình	0900012001	36	100
+352	NV002	Lê Minh Khoa	0900012002	36	100
+353	NV003	Phạm Quốc Quân	0900012003	36	101
+354	NV004	Hoàng Văn An	0900012004	36	100
+355	NV005	Phan Ngọc Hạnh	0900012005	36	100
+356	NV006	Vũ Thu Phúc	0900012006	36	101
 \.
 
 
@@ -3602,6 +3686,7 @@ COPY public.supplier (id, legal_name, tax_code, display_name, min_capacity, max_
 11	Công ty TNHH Cơm Văn Phòng Hạnh Phúc	0810001530	Cơm Văn Phòng Hạnh Phúc	30	250	t	2028-02-15	VERIFIED	2025-02-15	\N	\N	2026-11-15 10:00:00+07	\N	\N	Hotline 028 38041110	250	24	t	com van phong hanh phuc cong ty tnhh com van phong hanh phuc
 12	Công ty TNHH Bếp Thủ Đức Xanh	0810001583	Bếp Thủ Đức Xanh	60	500	t	2028-03-15	PENDING_VERIFICATION	2025-03-15	\N	\N	\N	\N	\N	Hotline 028 38045221	500	24	t	bep thu duc xanh cong ty tnhh bep thu duc xanh
 13	Công ty TNHH Suất Ăn Đông Á	0810001636	Suất Ăn Đông Á	150	1500	f	2028-04-15	PENDING_VERIFICATION	2025-04-15	\N	\N	\N	\N	\N	Hotline 028 38049332	1500	24	t	suat an dong a cong ty tnhh suat an dong a
+14	Công ty TNHH Bếp Sen Vàng	0810001714	Bếp Sen Vàng	50	600	t	2028-09-30	PENDING_VERIFICATION	2025-09-30	\N	\N	\N	\N	\N	Hotline 028 38110714	600	24	t	bep sen vang cong ty tnhh bep sen vang
 \.
 
 
@@ -3689,6 +3774,7 @@ COPY public.user_account (id, account_type, email, password_hash, full_name, pho
 78	COMPANY	nv001.congty3@example.test	$2a$10$XXIVBHWeYMDK81ogrJf5M.F5rCtcVvH1Ae8UCRfHILagAFBC02MKa	Phạm Thị Phong	0830002001	ACTIVE	EMPLOYEE	76	\N	0	\N
 79	COMPANY	nv002.congty3@example.test	$2a$10$XXIVBHWeYMDK81ogrJf5M.F5rCtcVvH1Ae8UCRfHILagAFBC02MKa	Hoàng Minh Hòa	0830002002	ACTIVE	EMPLOYEE	77	\N	0	\N
 80	COMPANY	nv003.congty3@example.test	$2a$10$XXIVBHWeYMDK81ogrJf5M.F5rCtcVvH1Ae8UCRfHILagAFBC02MKa	Phan Ngọc Nhân	0830002003	ACTIVE	EMPLOYEE	78	\N	0	\N
+371	SUPPLIER	bep14.demo@example.test	$2a$10$6rlQ34Pl.SNbN3p3fy5UvOkrwvtlJGdr.VadHiBLce5ty.HAXgZwu	Lâm Thị Sen	0740001714	ACTIVE	\N	\N	14	0	\N
 81	COMPANY	nv004.congty3@example.test	$2a$10$XXIVBHWeYMDK81ogrJf5M.F5rCtcVvH1Ae8UCRfHILagAFBC02MKa	Nguyễn Văn Quyên	0830002004	ACTIVE	EMPLOYEE	79	\N	0	\N
 82	COMPANY	nv005.congty3@example.test	$2a$10$XXIVBHWeYMDK81ogrJf5M.F5rCtcVvH1Ae8UCRfHILagAFBC02MKa	Trần Thị Kiên	0830002005	ACTIVE	EMPLOYEE	80	\N	0	\N
 83	COMPANY	nv006.congty3@example.test	$2a$10$XXIVBHWeYMDK81ogrJf5M.F5rCtcVvH1Ae8UCRfHILagAFBC02MKa	Lê Minh Oanh	0830002006	ACTIVE	EMPLOYEE	81	\N	0	\N
@@ -3750,6 +3836,52 @@ COPY public.user_account (id, account_type, email, password_hash, full_name, pho
 139	SUPPLIER	bep12.demo@example.test	$2a$10$XXIVBHWeYMDK81ogrJf5M.F5rCtcVvH1Ae8UCRfHILagAFBC02MKa	Lâm Bảo Ngọc	0740001067	ACTIVE	\N	\N	12	0	\N
 140	SUPPLIER	bep13.demo@example.test	$2a$10$XXIVBHWeYMDK81ogrJf5M.F5rCtcVvH1Ae8UCRfHILagAFBC02MKa	Quách Văn Lợi	0740001164	ACTIVE	\N	\N	13	0	\N
 1	PLATFORM_ADMIN	admin@ecatering.local	$2a$10$6rlQ34Pl.SNbN3p3fy5UvOkrwvtlJGdr.VadHiBLce5ty.HAXgZwu	Quản trị nền tảng	\N	ACTIVE	\N	\N	\N	0	\N
+325	COMPANY	congty7.demo@example.test	$2a$10$6rlQ34Pl.SNbN3p3fy5UvOkrwvtlJGdr.VadHiBLce5ty.HAXgZwu	Lý Thanh Hải	0907000701	ACTIVE	COMPANY_ADMIN	311	\N	0	\N
+326	COMPANY	nv001.congty7@example.test	$2a$10$6rlQ34Pl.SNbN3p3fy5UvOkrwvtlJGdr.VadHiBLce5ty.HAXgZwu	Bùi Minh Sơn	0900007001	ACTIVE	EMPLOYEE	312	\N	0	\N
+327	COMPANY	nv002.congty7@example.test	$2a$10$6rlQ34Pl.SNbN3p3fy5UvOkrwvtlJGdr.VadHiBLce5ty.HAXgZwu	Đỗ Quốc Bình	0900007002	ACTIVE	EMPLOYEE	313	\N	0	\N
+328	COMPANY	nv003.congty7@example.test	$2a$10$6rlQ34Pl.SNbN3p3fy5UvOkrwvtlJGdr.VadHiBLce5ty.HAXgZwu	Hồ Văn Khoa	0900007003	ACTIVE	EMPLOYEE	314	\N	0	\N
+329	COMPANY	nv004.congty7@example.test	$2a$10$6rlQ34Pl.SNbN3p3fy5UvOkrwvtlJGdr.VadHiBLce5ty.HAXgZwu	Ngô Ngọc Quân	0900007004	ACTIVE	EMPLOYEE	315	\N	0	\N
+330	COMPANY	nv005.congty7@example.test	$2a$10$6rlQ34Pl.SNbN3p3fy5UvOkrwvtlJGdr.VadHiBLce5ty.HAXgZwu	Nguyễn Thu An	0900007005	ACTIVE	EMPLOYEE	316	\N	0	\N
+331	COMPANY	nv006.congty7@example.test	$2a$10$6rlQ34Pl.SNbN3p3fy5UvOkrwvtlJGdr.VadHiBLce5ty.HAXgZwu	Trần Thị Hạnh	0900007006	ACTIVE	EMPLOYEE	317	\N	0	\N
+332	COMPANY	nv007.congty7@example.test	$2a$10$6rlQ34Pl.SNbN3p3fy5UvOkrwvtlJGdr.VadHiBLce5ty.HAXgZwu	Lê Thanh Phúc	0900007007	ACTIVE	EMPLOYEE	318	\N	0	\N
+333	COMPANY	nv008.congty7@example.test	$2a$10$6rlQ34Pl.SNbN3p3fy5UvOkrwvtlJGdr.VadHiBLce5ty.HAXgZwu	Phạm Hữu Vy	0900007008	ACTIVE	EMPLOYEE	319	\N	0	\N
+334	COMPANY	nv009.congty7@example.test	$2a$10$6rlQ34Pl.SNbN3p3fy5UvOkrwvtlJGdr.VadHiBLce5ty.HAXgZwu	Hoàng Minh Giang	0900007009	ACTIVE	EMPLOYEE	320	\N	0	\N
+335	COMPANY	nv010.congty7@example.test	$2a$10$6rlQ34Pl.SNbN3p3fy5UvOkrwvtlJGdr.VadHiBLce5ty.HAXgZwu	Phan Quốc Oanh	0900007010	ACTIVE	EMPLOYEE	321	\N	0	\N
+336	COMPANY	nv011.congty7@example.test	$2a$10$6rlQ34Pl.SNbN3p3fy5UvOkrwvtlJGdr.VadHiBLce5ty.HAXgZwu	Vũ Văn Uyên	0900007011	DISABLED	EMPLOYEE	322	\N	0	\N
+337	COMPANY	nv012.congty7@example.test	\N	Đặng Ngọc Dũng	0900007012	PENDING_ACTIVATION	EMPLOYEE	323	\N	0	\N
+338	COMPANY	congty8.demo@example.test	$2a$10$6rlQ34Pl.SNbN3p3fy5UvOkrwvtlJGdr.VadHiBLce5ty.HAXgZwu	Phạm Minh Quang	0907000802	ACTIVE	COMPANY_ADMIN	324	\N	0	\N
+339	COMPANY	nv001.congty8@example.test	$2a$10$6rlQ34Pl.SNbN3p3fy5UvOkrwvtlJGdr.VadHiBLce5ty.HAXgZwu	Đỗ Ngọc Tâm	0900008001	ACTIVE	EMPLOYEE	325	\N	0	\N
+340	COMPANY	nv002.congty8@example.test	$2a$10$6rlQ34Pl.SNbN3p3fy5UvOkrwvtlJGdr.VadHiBLce5ty.HAXgZwu	Hồ Thu Châu	0900008002	ACTIVE	EMPLOYEE	326	\N	0	\N
+341	COMPANY	nv003.congty8@example.test	$2a$10$6rlQ34Pl.SNbN3p3fy5UvOkrwvtlJGdr.VadHiBLce5ty.HAXgZwu	Ngô Thị Linh	0900008003	ACTIVE	EMPLOYEE	327	\N	0	\N
+342	COMPANY	nv004.congty8@example.test	$2a$10$6rlQ34Pl.SNbN3p3fy5UvOkrwvtlJGdr.VadHiBLce5ty.HAXgZwu	Nguyễn Thanh Sơn	0900008004	ACTIVE	EMPLOYEE	328	\N	0	\N
+343	COMPANY	nv005.congty8@example.test	$2a$10$6rlQ34Pl.SNbN3p3fy5UvOkrwvtlJGdr.VadHiBLce5ty.HAXgZwu	Trần Hữu Bình	0900008005	ACTIVE	EMPLOYEE	329	\N	0	\N
+344	COMPANY	nv006.congty8@example.test	$2a$10$6rlQ34Pl.SNbN3p3fy5UvOkrwvtlJGdr.VadHiBLce5ty.HAXgZwu	Lê Minh Khoa	0900008006	ACTIVE	EMPLOYEE	330	\N	0	\N
+345	COMPANY	congty9.demo@example.test	$2a$10$6rlQ34Pl.SNbN3p3fy5UvOkrwvtlJGdr.VadHiBLce5ty.HAXgZwu	Trịnh Bảo Ngọc	0907000903	ACTIVE	COMPANY_ADMIN	331	\N	0	\N
+346	COMPANY	nv001.congty9@example.test	$2a$10$6rlQ34Pl.SNbN3p3fy5UvOkrwvtlJGdr.VadHiBLce5ty.HAXgZwu	Hồ Thanh Uyên	0900009001	ACTIVE	EMPLOYEE	332	\N	0	\N
+347	COMPANY	nv002.congty9@example.test	$2a$10$6rlQ34Pl.SNbN3p3fy5UvOkrwvtlJGdr.VadHiBLce5ty.HAXgZwu	Ngô Hữu Dũng	0900009002	ACTIVE	EMPLOYEE	333	\N	0	\N
+348	COMPANY	nv003.congty9@example.test	$2a$10$6rlQ34Pl.SNbN3p3fy5UvOkrwvtlJGdr.VadHiBLce5ty.HAXgZwu	Nguyễn Minh Nam	0900009003	ACTIVE	EMPLOYEE	334	\N	0	\N
+349	COMPANY	nv004.congty9@example.test	$2a$10$6rlQ34Pl.SNbN3p3fy5UvOkrwvtlJGdr.VadHiBLce5ty.HAXgZwu	Trần Quốc Tâm	0900009004	ACTIVE	EMPLOYEE	335	\N	0	\N
+350	COMPANY	nv005.congty9@example.test	$2a$10$6rlQ34Pl.SNbN3p3fy5UvOkrwvtlJGdr.VadHiBLce5ty.HAXgZwu	Lê Văn Châu	0900009005	ACTIVE	EMPLOYEE	336	\N	0	\N
+351	COMPANY	nv006.congty9@example.test	$2a$10$6rlQ34Pl.SNbN3p3fy5UvOkrwvtlJGdr.VadHiBLce5ty.HAXgZwu	Phạm Ngọc Linh	0900009006	ACTIVE	EMPLOYEE	337	\N	0	\N
+352	COMPANY	congty10.demo@example.test	$2a$10$6rlQ34Pl.SNbN3p3fy5UvOkrwvtlJGdr.VadHiBLce5ty.HAXgZwu	Đoàn Văn Thành	0907001004	ACTIVE	COMPANY_ADMIN	338	\N	0	\N
+353	COMPANY	nv001.congty10@example.test	$2a$10$6rlQ34Pl.SNbN3p3fy5UvOkrwvtlJGdr.VadHiBLce5ty.HAXgZwu	Ngô Quốc Vy	0900010001	ACTIVE	EMPLOYEE	339	\N	0	\N
+354	COMPANY	nv002.congty10@example.test	$2a$10$6rlQ34Pl.SNbN3p3fy5UvOkrwvtlJGdr.VadHiBLce5ty.HAXgZwu	Nguyễn Văn Giang	0900010002	ACTIVE	EMPLOYEE	340	\N	0	\N
+355	COMPANY	nv003.congty10@example.test	$2a$10$6rlQ34Pl.SNbN3p3fy5UvOkrwvtlJGdr.VadHiBLce5ty.HAXgZwu	Trần Ngọc Oanh	0900010003	ACTIVE	EMPLOYEE	341	\N	0	\N
+356	COMPANY	nv004.congty10@example.test	$2a$10$6rlQ34Pl.SNbN3p3fy5UvOkrwvtlJGdr.VadHiBLce5ty.HAXgZwu	Lê Thu Uyên	0900010004	ACTIVE	EMPLOYEE	342	\N	0	\N
+357	COMPANY	congty11.demo@example.test	$2a$10$6rlQ34Pl.SNbN3p3fy5UvOkrwvtlJGdr.VadHiBLce5ty.HAXgZwu	Mai Thị Phương	0907001105	ACTIVE	COMPANY_ADMIN	343	\N	0	\N
+358	COMPANY	nv001.congty11@example.test	$2a$10$6rlQ34Pl.SNbN3p3fy5UvOkrwvtlJGdr.VadHiBLce5ty.HAXgZwu	Nguyễn Thu An	0900011001	ACTIVE	EMPLOYEE	344	\N	0	\N
+359	COMPANY	nv002.congty11@example.test	$2a$10$6rlQ34Pl.SNbN3p3fy5UvOkrwvtlJGdr.VadHiBLce5ty.HAXgZwu	Trần Thị Hạnh	0900011002	ACTIVE	EMPLOYEE	345	\N	0	\N
+360	COMPANY	nv003.congty11@example.test	$2a$10$6rlQ34Pl.SNbN3p3fy5UvOkrwvtlJGdr.VadHiBLce5ty.HAXgZwu	Lê Thanh Phúc	0900011003	ACTIVE	EMPLOYEE	346	\N	0	\N
+361	COMPANY	nv004.congty11@example.test	$2a$10$6rlQ34Pl.SNbN3p3fy5UvOkrwvtlJGdr.VadHiBLce5ty.HAXgZwu	Phạm Hữu Vy	0900011004	ACTIVE	EMPLOYEE	347	\N	0	\N
+362	COMPANY	nv005.congty11@example.test	$2a$10$6rlQ34Pl.SNbN3p3fy5UvOkrwvtlJGdr.VadHiBLce5ty.HAXgZwu	Hoàng Minh Giang	0900011005	ACTIVE	EMPLOYEE	348	\N	0	\N
+363	COMPANY	nv006.congty11@example.test	$2a$10$6rlQ34Pl.SNbN3p3fy5UvOkrwvtlJGdr.VadHiBLce5ty.HAXgZwu	Phan Quốc Oanh	0900011006	ACTIVE	EMPLOYEE	349	\N	0	\N
+364	COMPANY	congty12.demo@example.test	$2a$10$6rlQ34Pl.SNbN3p3fy5UvOkrwvtlJGdr.VadHiBLce5ty.HAXgZwu	Hồ Quang Việt	0907001206	ACTIVE	COMPANY_ADMIN	350	\N	0	\N
+365	COMPANY	nv001.congty12@example.test	$2a$10$6rlQ34Pl.SNbN3p3fy5UvOkrwvtlJGdr.VadHiBLce5ty.HAXgZwu	Trần Hữu Bình	0900012001	ACTIVE	EMPLOYEE	351	\N	0	\N
+366	COMPANY	nv002.congty12@example.test	$2a$10$6rlQ34Pl.SNbN3p3fy5UvOkrwvtlJGdr.VadHiBLce5ty.HAXgZwu	Lê Minh Khoa	0900012002	ACTIVE	EMPLOYEE	352	\N	0	\N
+367	COMPANY	nv003.congty12@example.test	$2a$10$6rlQ34Pl.SNbN3p3fy5UvOkrwvtlJGdr.VadHiBLce5ty.HAXgZwu	Phạm Quốc Quân	0900012003	ACTIVE	EMPLOYEE	353	\N	0	\N
+368	COMPANY	nv004.congty12@example.test	$2a$10$6rlQ34Pl.SNbN3p3fy5UvOkrwvtlJGdr.VadHiBLce5ty.HAXgZwu	Hoàng Văn An	0900012004	ACTIVE	EMPLOYEE	354	\N	0	\N
+369	COMPANY	nv005.congty12@example.test	$2a$10$6rlQ34Pl.SNbN3p3fy5UvOkrwvtlJGdr.VadHiBLce5ty.HAXgZwu	Phan Ngọc Hạnh	0900012005	ACTIVE	EMPLOYEE	355	\N	0	\N
+370	COMPANY	nv006.congty12@example.test	$2a$10$6rlQ34Pl.SNbN3p3fy5UvOkrwvtlJGdr.VadHiBLce5ty.HAXgZwu	Vũ Thu Phúc	0900012006	ACTIVE	EMPLOYEE	356	\N	0	\N
 \.
 
 
@@ -3836,6 +3968,7 @@ COPY public.kitchen (id, code, name, supplier_id, address_id) FROM stdin;
 11	B01	Bếp chính	11	18
 12	B01	Bếp chính	12	19
 13	B01	Bếp chính	13	20
+14	B01	Bếp chính	14	67
 \.
 
 
@@ -3846,6 +3979,13 @@ COPY public.kitchen (id, code, name, supplier_id, address_id) FROM stdin;
 COPY public.partnership (id, started_at, status, company_id, supplier_id) FROM stdin;
 1	2026-10-26 09:00:00+07	ACTIVE	1	1
 2	2026-11-19 10:00:00+07	ACTIVE	2	1
+15	2026-05-11 11:00:00+07	ACTIVE	31	1
+16	2026-11-06 11:00:00+07	ACTIVE	32	1
+17	2026-11-11 11:00:00+07	ACTIVE	33	1
+18	2026-11-21 11:00:00+07	ACTIVE	34	1
+19	2026-07-02 11:00:00+07	ACTIVE	35	1
+20	2026-03-03 11:00:00+07	ACTIVE	36	1
+21	2026-02-11 11:00:00+07	ENDED	5	4
 \.
 
 
@@ -3855,6 +3995,14 @@ COPY public.partnership (id, started_at, status, company_id, supplier_id) FROM s
 
 COPY public.contract (id, contract_no, start_date, end_date, billing_cycle, payment_due_days, representative_a, representative_b, notice_days, part_b_text, status, partnership_id, contract_template_id, kitchen_id, version, representative_a_title, representative_b_title, serving_target, sent_at, sent_pdf_key, confirmed_at, confirmed_by_id, scan_file_key, scan_file_name, reject_reason, cancel_reason, created_at, termination_date, expiry_reminded_at) FROM stdin;
 1	HĐ-2026-0001	2026-11-02	2027-04-30	WEEK	7	Nguyễn Minh	Trần Hoa	30	Điều 1. Đối tượng hợp đồng. Bên B cung cấp suất ăn công nghiệp cho người lao động của Bên A theo phạm vi phục vụ, ngày phục vụ, địa chỉ giao hàng và thời hạn ghi tại Phần A. Số suất của từng ngày, từng ca là số lượng được chốt trên hệ thống khi ca đóng đặt món. Số suất dự kiến tại Phần A chỉ có giá trị tham khảo.\r\n\r\nĐiều 2. Thực đơn và đặt suất ăn. Bên B công bố thực đơn tuần trên hệ thống trước thời điểm mở đặt món của ca đầu tiên trong tuần. Người lao động của Bên A tự đặt suất ăn trên hệ thống trong thời gian mở đặt món của từng ca. Khi ca đóng đặt món, số lượng được chốt và là căn cứ để giao hàng và thanh toán.\r\n\r\nĐiều 3. Đơn giá và cơ cấu suất ăn. Đơn giá và cơ cấu suất ăn áp dụng theo bảng giá đã được hai bên xác nhận trên hệ thống tại ngày phục vụ. Mọi thay đổi về đơn giá hoặc cơ cấu suất ăn chỉ có hiệu lực khi Bên A xác nhận trên hệ thống và không áp dụng cho những ngày đã chốt số lượng. Đơn giá đã bao gồm chi phí vận chuyển đến địa chỉ giao hàng.\r\n\r\nĐiều 4. Giao nhận. Bên B giao suất ăn tại địa chỉ giao hàng ghi tại Phần A, đúng giờ giao của từng ca. Người nhận hàng của Bên A kiểm đếm và ghi nhận số suất thực nhận trên hệ thống. Suất ăn thiếu, hư hỏng hoặc không đạt chất lượng được hai bên ghi nhận ngay khi nhận và không tính tiền.\r\n\r\nĐiều 5. Chất lượng và an toàn thực phẩm. Bên B bảo đảm nguyên liệu có nguồn gốc rõ ràng, chế biến và vận chuyển theo quy định về an toàn thực phẩm, duy trì giấy chứng nhận cơ sở đủ điều kiện an toàn thực phẩm còn hiệu lực và lưu mẫu thức ăn theo quy định. Bên B chịu trách nhiệm trước pháp luật và bồi thường thiệt hại phát sinh do suất ăn không bảo đảm an toàn thực phẩm.\r\n\r\nĐiều 6. Thanh toán. Bên A thanh toán theo chu kỳ và hạn thanh toán ghi tại Phần A, căn cứ bảng kê lập trên hệ thống từ số suất thực nhận. Thuế giá trị gia tăng và các khoản phụ phí, nếu có, theo ghi chú của bảng giá đã xác nhận. Phương thức thanh toán do Bên B thông báo trên hệ thống.\r\n\r\nĐiều 7. Quyền và nghĩa vụ của Bên A. Bên A cung cấp đầy đủ, chính xác thông tin người lao động và địa điểm nhận hàng; bố trí người nhận hàng theo giờ giao; thanh toán đúng hạn; phản hồi kịp thời về chất lượng suất ăn.\r\n\r\nĐiều 8. Quyền và nghĩa vụ của Bên B. Bên B cung cấp suất ăn đúng thực đơn, cơ cấu, số lượng và thời gian đã chốt; thông báo sớm cho Bên A khi không thể giao đúng hẹn; được thanh toán đầy đủ, đúng hạn theo bảng kê đã đối soát.\r\n\r\nĐiều 9. Chấm dứt hợp đồng. Hợp đồng chấm dứt khi hết thời hạn ghi tại Phần A. Mỗi bên được chấm dứt hợp đồng trước thời hạn khi báo trước cho bên kia theo số ngày báo trước ghi tại Phần A. Các suất ăn đã chốt số lượng trước ngày chấm dứt vẫn được giao và thanh toán theo hợp đồng.\r\n\r\nĐiều 10. Giải quyết tranh chấp. Tranh chấp phát sinh được hai bên thương lượng trên tinh thần hợp tác. Trường hợp không thương lượng được, một trong hai bên có quyền đưa tranh chấp ra Tòa án nhân dân có thẩm quyền để giải quyết.\r\n\r\nĐiều 11. Điều khoản chung. Hợp đồng có hiệu lực từ ngày bắt đầu ghi tại Phần A, sau khi Bên A xác nhận trên hệ thống. Hợp đồng được lập thành hai bản giấy có giá trị pháp lý như nhau, mỗi bên giữ một bản. Các vấn đề chưa quy định trong hợp đồng thực hiện theo quy định của pháp luật hiện hành.	ACTIVE	1	1	1	0	Giám đốc	Giám đốc	Cán bộ công nhân viên Công ty An Phát	2026-10-29 10:00:00+07	\N	2026-10-30 15:00:00+07	2	\N	\N	\N	\N	2026-10-29 09:00:00+07	\N	\N
+12	HĐ-2026-0002	2026-06-01	2026-08-31	MONTH	10	Lý Thanh Hải	Trần Hoa	30	Điều 1. Đối tượng hợp đồng. Bên B cung cấp suất ăn công nghiệp cho người lao động của Bên A theo phạm vi phục vụ, ngày phục vụ, địa chỉ giao hàng và thời hạn ghi tại Phần A. Số suất của từng ngày, từng ca là số lượng được chốt trên hệ thống khi ca đóng đặt món. Số suất dự kiến tại Phần A chỉ có giá trị tham khảo.\r\n\r\nĐiều 2. Thực đơn và đặt suất ăn. Bên B công bố thực đơn tuần trên hệ thống trước thời điểm mở đặt món của ca đầu tiên trong tuần. Người lao động của Bên A tự đặt suất ăn trên hệ thống trong thời gian mở đặt món của từng ca. Khi ca đóng đặt món, số lượng được chốt và là căn cứ để giao hàng và thanh toán.\r\n\r\nĐiều 3. Đơn giá và cơ cấu suất ăn. Đơn giá và cơ cấu suất ăn áp dụng theo bảng giá đã được hai bên xác nhận trên hệ thống tại ngày phục vụ. Mọi thay đổi về đơn giá hoặc cơ cấu suất ăn chỉ có hiệu lực khi Bên A xác nhận trên hệ thống và không áp dụng cho những ngày đã chốt số lượng. Đơn giá đã bao gồm chi phí vận chuyển đến địa chỉ giao hàng.\r\n\r\nĐiều 4. Giao nhận. Bên B giao suất ăn tại địa chỉ giao hàng ghi tại Phần A, đúng giờ giao của từng ca. Người nhận hàng của Bên A kiểm đếm và ghi nhận số suất thực nhận trên hệ thống. Suất ăn thiếu, hư hỏng hoặc không đạt chất lượng được hai bên ghi nhận ngay khi nhận và không tính tiền.\r\n\r\nĐiều 5. Chất lượng và an toàn thực phẩm. Bên B bảo đảm nguyên liệu có nguồn gốc rõ ràng, chế biến và vận chuyển theo quy định về an toàn thực phẩm, duy trì giấy chứng nhận cơ sở đủ điều kiện an toàn thực phẩm còn hiệu lực và lưu mẫu thức ăn theo quy định. Bên B chịu trách nhiệm trước pháp luật và bồi thường thiệt hại phát sinh do suất ăn không bảo đảm an toàn thực phẩm.\r\n\r\nĐiều 6. Thanh toán. Bên A thanh toán theo chu kỳ và hạn thanh toán ghi tại Phần A, căn cứ bảng kê lập trên hệ thống từ số suất thực nhận. Thuế giá trị gia tăng và các khoản phụ phí, nếu có, theo ghi chú của bảng giá đã xác nhận. Phương thức thanh toán do Bên B thông báo trên hệ thống.\r\n\r\nĐiều 7. Quyền và nghĩa vụ của Bên A. Bên A cung cấp đầy đủ, chính xác thông tin người lao động và địa điểm nhận hàng; bố trí người nhận hàng theo giờ giao; thanh toán đúng hạn; phản hồi kịp thời về chất lượng suất ăn.\r\n\r\nĐiều 8. Quyền và nghĩa vụ của Bên B. Bên B cung cấp suất ăn đúng thực đơn, cơ cấu, số lượng và thời gian đã chốt; thông báo sớm cho Bên A khi không thể giao đúng hẹn; được thanh toán đầy đủ, đúng hạn theo bảng kê đã đối soát.\r\n\r\nĐiều 9. Chấm dứt hợp đồng. Hợp đồng chấm dứt khi hết thời hạn ghi tại Phần A. Mỗi bên được chấm dứt hợp đồng trước thời hạn khi báo trước cho bên kia theo số ngày báo trước ghi tại Phần A. Các suất ăn đã chốt số lượng trước ngày chấm dứt vẫn được giao và thanh toán theo hợp đồng.\r\n\r\nĐiều 10. Giải quyết tranh chấp. Tranh chấp phát sinh được hai bên thương lượng trên tinh thần hợp tác. Trường hợp không thương lượng được, một trong hai bên có quyền đưa tranh chấp ra Tòa án nhân dân có thẩm quyền để giải quyết.\r\n\r\nĐiều 11. Điều khoản chung. Hợp đồng có hiệu lực từ ngày bắt đầu ghi tại Phần A, sau khi Bên A xác nhận trên hệ thống. Hợp đồng được lập thành hai bản giấy có giá trị pháp lý như nhau, mỗi bên giữ một bản. Các vấn đề chưa quy định trong hợp đồng thực hiện theo quy định của pháp luật hiện hành.	EXPIRED	15	1	1	0	Giám đốc	Giám đốc	Cán bộ công nhân viên Công ty CP Dệt may Hòa Bình	2026-05-19 10:00:00+07	\N	2026-05-21 15:00:00+07	325	\N	\N	\N	\N	2026-05-19 08:00:00+07	\N	\N
+13	HĐ-2026-0003	2026-09-01	2027-08-31	WEEK	7	Lý Thanh Hải	Trần Hoa	30	Điều 1. Đối tượng hợp đồng. Bên B cung cấp suất ăn công nghiệp cho người lao động của Bên A theo phạm vi phục vụ, ngày phục vụ, địa chỉ giao hàng và thời hạn ghi tại Phần A. Số suất của từng ngày, từng ca là số lượng được chốt trên hệ thống khi ca đóng đặt món. Số suất dự kiến tại Phần A chỉ có giá trị tham khảo.\r\n\r\nĐiều 2. Thực đơn và đặt suất ăn. Bên B công bố thực đơn tuần trên hệ thống trước thời điểm mở đặt món của ca đầu tiên trong tuần. Người lao động của Bên A tự đặt suất ăn trên hệ thống trong thời gian mở đặt món của từng ca. Khi ca đóng đặt món, số lượng được chốt và là căn cứ để giao hàng và thanh toán.\r\n\r\nĐiều 3. Đơn giá và cơ cấu suất ăn. Đơn giá và cơ cấu suất ăn áp dụng theo bảng giá đã được hai bên xác nhận trên hệ thống tại ngày phục vụ. Mọi thay đổi về đơn giá hoặc cơ cấu suất ăn chỉ có hiệu lực khi Bên A xác nhận trên hệ thống và không áp dụng cho những ngày đã chốt số lượng. Đơn giá đã bao gồm chi phí vận chuyển đến địa chỉ giao hàng.\r\n\r\nĐiều 4. Giao nhận. Bên B giao suất ăn tại địa chỉ giao hàng ghi tại Phần A, đúng giờ giao của từng ca. Người nhận hàng của Bên A kiểm đếm và ghi nhận số suất thực nhận trên hệ thống. Suất ăn thiếu, hư hỏng hoặc không đạt chất lượng được hai bên ghi nhận ngay khi nhận và không tính tiền.\r\n\r\nĐiều 5. Chất lượng và an toàn thực phẩm. Bên B bảo đảm nguyên liệu có nguồn gốc rõ ràng, chế biến và vận chuyển theo quy định về an toàn thực phẩm, duy trì giấy chứng nhận cơ sở đủ điều kiện an toàn thực phẩm còn hiệu lực và lưu mẫu thức ăn theo quy định. Bên B chịu trách nhiệm trước pháp luật và bồi thường thiệt hại phát sinh do suất ăn không bảo đảm an toàn thực phẩm.\r\n\r\nĐiều 6. Thanh toán. Bên A thanh toán theo chu kỳ và hạn thanh toán ghi tại Phần A, căn cứ bảng kê lập trên hệ thống từ số suất thực nhận. Thuế giá trị gia tăng và các khoản phụ phí, nếu có, theo ghi chú của bảng giá đã xác nhận. Phương thức thanh toán do Bên B thông báo trên hệ thống.\r\n\r\nĐiều 7. Quyền và nghĩa vụ của Bên A. Bên A cung cấp đầy đủ, chính xác thông tin người lao động và địa điểm nhận hàng; bố trí người nhận hàng theo giờ giao; thanh toán đúng hạn; phản hồi kịp thời về chất lượng suất ăn.\r\n\r\nĐiều 8. Quyền và nghĩa vụ của Bên B. Bên B cung cấp suất ăn đúng thực đơn, cơ cấu, số lượng và thời gian đã chốt; thông báo sớm cho Bên A khi không thể giao đúng hẹn; được thanh toán đầy đủ, đúng hạn theo bảng kê đã đối soát.\r\n\r\nĐiều 9. Chấm dứt hợp đồng. Hợp đồng chấm dứt khi hết thời hạn ghi tại Phần A. Mỗi bên được chấm dứt hợp đồng trước thời hạn khi báo trước cho bên kia theo số ngày báo trước ghi tại Phần A. Các suất ăn đã chốt số lượng trước ngày chấm dứt vẫn được giao và thanh toán theo hợp đồng.\r\n\r\nĐiều 10. Giải quyết tranh chấp. Tranh chấp phát sinh được hai bên thương lượng trên tinh thần hợp tác. Trường hợp không thương lượng được, một trong hai bên có quyền đưa tranh chấp ra Tòa án nhân dân có thẩm quyền để giải quyết.\r\n\r\nĐiều 11. Điều khoản chung. Hợp đồng có hiệu lực từ ngày bắt đầu ghi tại Phần A, sau khi Bên A xác nhận trên hệ thống. Hợp đồng được lập thành hai bản giấy có giá trị pháp lý như nhau, mỗi bên giữ một bản. Các vấn đề chưa quy định trong hợp đồng thực hiện theo quy định của pháp luật hiện hành.	TERMINATING	15	1	1	0	Giám đốc	Giám đốc	Cán bộ công nhân viên Công ty CP Dệt may Hòa Bình	2026-08-20 10:00:00+07	\N	2026-08-24 15:00:00+07	325	\N	\N	\N	\N	2026-08-20 08:00:00+07	2026-12-31	\N
+14	HĐ-2026-0004	2026-12-14	2027-12-13	MONTH	15	Phạm Minh Quang	Trần Hoa	30	Điều 1. Đối tượng hợp đồng. Bên B cung cấp suất ăn công nghiệp cho người lao động của Bên A theo phạm vi phục vụ, ngày phục vụ, địa chỉ giao hàng và thời hạn ghi tại Phần A. Số suất của từng ngày, từng ca là số lượng được chốt trên hệ thống khi ca đóng đặt món. Số suất dự kiến tại Phần A chỉ có giá trị tham khảo.\r\n\r\nĐiều 2. Thực đơn và đặt suất ăn. Bên B công bố thực đơn tuần trên hệ thống trước thời điểm mở đặt món của ca đầu tiên trong tuần. Người lao động của Bên A tự đặt suất ăn trên hệ thống trong thời gian mở đặt món của từng ca. Khi ca đóng đặt món, số lượng được chốt và là căn cứ để giao hàng và thanh toán.\r\n\r\nĐiều 3. Đơn giá và cơ cấu suất ăn. Đơn giá và cơ cấu suất ăn áp dụng theo bảng giá đã được hai bên xác nhận trên hệ thống tại ngày phục vụ. Mọi thay đổi về đơn giá hoặc cơ cấu suất ăn chỉ có hiệu lực khi Bên A xác nhận trên hệ thống và không áp dụng cho những ngày đã chốt số lượng. Đơn giá đã bao gồm chi phí vận chuyển đến địa chỉ giao hàng.\r\n\r\nĐiều 4. Giao nhận. Bên B giao suất ăn tại địa chỉ giao hàng ghi tại Phần A, đúng giờ giao của từng ca. Người nhận hàng của Bên A kiểm đếm và ghi nhận số suất thực nhận trên hệ thống. Suất ăn thiếu, hư hỏng hoặc không đạt chất lượng được hai bên ghi nhận ngay khi nhận và không tính tiền.\r\n\r\nĐiều 5. Chất lượng và an toàn thực phẩm. Bên B bảo đảm nguyên liệu có nguồn gốc rõ ràng, chế biến và vận chuyển theo quy định về an toàn thực phẩm, duy trì giấy chứng nhận cơ sở đủ điều kiện an toàn thực phẩm còn hiệu lực và lưu mẫu thức ăn theo quy định. Bên B chịu trách nhiệm trước pháp luật và bồi thường thiệt hại phát sinh do suất ăn không bảo đảm an toàn thực phẩm.\r\n\r\nĐiều 6. Thanh toán. Bên A thanh toán theo chu kỳ và hạn thanh toán ghi tại Phần A, căn cứ bảng kê lập trên hệ thống từ số suất thực nhận. Thuế giá trị gia tăng và các khoản phụ phí, nếu có, theo ghi chú của bảng giá đã xác nhận. Phương thức thanh toán do Bên B thông báo trên hệ thống.\r\n\r\nĐiều 7. Quyền và nghĩa vụ của Bên A. Bên A cung cấp đầy đủ, chính xác thông tin người lao động và địa điểm nhận hàng; bố trí người nhận hàng theo giờ giao; thanh toán đúng hạn; phản hồi kịp thời về chất lượng suất ăn.\r\n\r\nĐiều 8. Quyền và nghĩa vụ của Bên B. Bên B cung cấp suất ăn đúng thực đơn, cơ cấu, số lượng và thời gian đã chốt; thông báo sớm cho Bên A khi không thể giao đúng hẹn; được thanh toán đầy đủ, đúng hạn theo bảng kê đã đối soát.\r\n\r\nĐiều 9. Chấm dứt hợp đồng. Hợp đồng chấm dứt khi hết thời hạn ghi tại Phần A. Mỗi bên được chấm dứt hợp đồng trước thời hạn khi báo trước cho bên kia theo số ngày báo trước ghi tại Phần A. Các suất ăn đã chốt số lượng trước ngày chấm dứt vẫn được giao và thanh toán theo hợp đồng.\r\n\r\nĐiều 10. Giải quyết tranh chấp. Tranh chấp phát sinh được hai bên thương lượng trên tinh thần hợp tác. Trường hợp không thương lượng được, một trong hai bên có quyền đưa tranh chấp ra Tòa án nhân dân có thẩm quyền để giải quyết.\r\n\r\nĐiều 11. Điều khoản chung. Hợp đồng có hiệu lực từ ngày bắt đầu ghi tại Phần A, sau khi Bên A xác nhận trên hệ thống. Hợp đồng được lập thành hai bản giấy có giá trị pháp lý như nhau, mỗi bên giữ một bản. Các vấn đề chưa quy định trong hợp đồng thực hiện theo quy định của pháp luật hiện hành.	CONFIRMED	16	1	1	0	Giám đốc	Giám đốc	Cán bộ công nhân viên Công ty TNHH Điện tử Minh Quang	2026-11-14 10:00:00+07	\N	2026-11-18 15:00:00+07	338	\N	\N	\N	\N	2026-11-14 08:00:00+07	\N	\N
+15	HĐ-2026-0005	2026-12-07	2027-06-06	DAY	3	Trịnh Bảo Ngọc	Trần Hoa	30	Điều 1. Đối tượng hợp đồng. Bên B cung cấp suất ăn công nghiệp cho người lao động của Bên A theo phạm vi phục vụ, ngày phục vụ, địa chỉ giao hàng và thời hạn ghi tại Phần A. Số suất của từng ngày, từng ca là số lượng được chốt trên hệ thống khi ca đóng đặt món. Số suất dự kiến tại Phần A chỉ có giá trị tham khảo.\r\n\r\nĐiều 2. Thực đơn và đặt suất ăn. Bên B công bố thực đơn tuần trên hệ thống trước thời điểm mở đặt món của ca đầu tiên trong tuần. Người lao động của Bên A tự đặt suất ăn trên hệ thống trong thời gian mở đặt món của từng ca. Khi ca đóng đặt món, số lượng được chốt và là căn cứ để giao hàng và thanh toán.\r\n\r\nĐiều 3. Đơn giá và cơ cấu suất ăn. Đơn giá và cơ cấu suất ăn áp dụng theo bảng giá đã được hai bên xác nhận trên hệ thống tại ngày phục vụ. Mọi thay đổi về đơn giá hoặc cơ cấu suất ăn chỉ có hiệu lực khi Bên A xác nhận trên hệ thống và không áp dụng cho những ngày đã chốt số lượng. Đơn giá đã bao gồm chi phí vận chuyển đến địa chỉ giao hàng.\r\n\r\nĐiều 4. Giao nhận. Bên B giao suất ăn tại địa chỉ giao hàng ghi tại Phần A, đúng giờ giao của từng ca. Người nhận hàng của Bên A kiểm đếm và ghi nhận số suất thực nhận trên hệ thống. Suất ăn thiếu, hư hỏng hoặc không đạt chất lượng được hai bên ghi nhận ngay khi nhận và không tính tiền.\r\n\r\nĐiều 5. Chất lượng và an toàn thực phẩm. Bên B bảo đảm nguyên liệu có nguồn gốc rõ ràng, chế biến và vận chuyển theo quy định về an toàn thực phẩm, duy trì giấy chứng nhận cơ sở đủ điều kiện an toàn thực phẩm còn hiệu lực và lưu mẫu thức ăn theo quy định. Bên B chịu trách nhiệm trước pháp luật và bồi thường thiệt hại phát sinh do suất ăn không bảo đảm an toàn thực phẩm.\r\n\r\nĐiều 6. Thanh toán. Bên A thanh toán theo chu kỳ và hạn thanh toán ghi tại Phần A, căn cứ bảng kê lập trên hệ thống từ số suất thực nhận. Thuế giá trị gia tăng và các khoản phụ phí, nếu có, theo ghi chú của bảng giá đã xác nhận. Phương thức thanh toán do Bên B thông báo trên hệ thống.\r\n\r\nĐiều 7. Quyền và nghĩa vụ của Bên A. Bên A cung cấp đầy đủ, chính xác thông tin người lao động và địa điểm nhận hàng; bố trí người nhận hàng theo giờ giao; thanh toán đúng hạn; phản hồi kịp thời về chất lượng suất ăn.\r\n\r\nĐiều 8. Quyền và nghĩa vụ của Bên B. Bên B cung cấp suất ăn đúng thực đơn, cơ cấu, số lượng và thời gian đã chốt; thông báo sớm cho Bên A khi không thể giao đúng hẹn; được thanh toán đầy đủ, đúng hạn theo bảng kê đã đối soát.\r\n\r\nĐiều 9. Chấm dứt hợp đồng. Hợp đồng chấm dứt khi hết thời hạn ghi tại Phần A. Mỗi bên được chấm dứt hợp đồng trước thời hạn khi báo trước cho bên kia theo số ngày báo trước ghi tại Phần A. Các suất ăn đã chốt số lượng trước ngày chấm dứt vẫn được giao và thanh toán theo hợp đồng.\r\n\r\nĐiều 10. Giải quyết tranh chấp. Tranh chấp phát sinh được hai bên thương lượng trên tinh thần hợp tác. Trường hợp không thương lượng được, một trong hai bên có quyền đưa tranh chấp ra Tòa án nhân dân có thẩm quyền để giải quyết.\r\n\r\nĐiều 11. Điều khoản chung. Hợp đồng có hiệu lực từ ngày bắt đầu ghi tại Phần A, sau khi Bên A xác nhận trên hệ thống. Hợp đồng được lập thành hai bản giấy có giá trị pháp lý như nhau, mỗi bên giữ một bản. Các vấn đề chưa quy định trong hợp đồng thực hiện theo quy định của pháp luật hiện hành.	SENT	17	1	1	0	Giám đốc	Giám đốc	Cán bộ công nhân viên Công ty CP Logistics Đại Dương	2026-11-27 10:00:00+07	\N	\N	\N	\N	\N	\N	\N	2026-11-27 08:00:00+07	\N	\N
+16	HĐ-2026-0006	2026-08-03	2027-02-02	MONTH	10	Mai Thị Phương	Trần Hoa	30	Điều 1. Đối tượng hợp đồng. Bên B cung cấp suất ăn công nghiệp cho người lao động của Bên A theo phạm vi phục vụ, ngày phục vụ, địa chỉ giao hàng và thời hạn ghi tại Phần A. Số suất của từng ngày, từng ca là số lượng được chốt trên hệ thống khi ca đóng đặt món. Số suất dự kiến tại Phần A chỉ có giá trị tham khảo.\r\n\r\nĐiều 2. Thực đơn và đặt suất ăn. Bên B công bố thực đơn tuần trên hệ thống trước thời điểm mở đặt món của ca đầu tiên trong tuần. Người lao động của Bên A tự đặt suất ăn trên hệ thống trong thời gian mở đặt món của từng ca. Khi ca đóng đặt món, số lượng được chốt và là căn cứ để giao hàng và thanh toán.\r\n\r\nĐiều 3. Đơn giá và cơ cấu suất ăn. Đơn giá và cơ cấu suất ăn áp dụng theo bảng giá đã được hai bên xác nhận trên hệ thống tại ngày phục vụ. Mọi thay đổi về đơn giá hoặc cơ cấu suất ăn chỉ có hiệu lực khi Bên A xác nhận trên hệ thống và không áp dụng cho những ngày đã chốt số lượng. Đơn giá đã bao gồm chi phí vận chuyển đến địa chỉ giao hàng.\r\n\r\nĐiều 4. Giao nhận. Bên B giao suất ăn tại địa chỉ giao hàng ghi tại Phần A, đúng giờ giao của từng ca. Người nhận hàng của Bên A kiểm đếm và ghi nhận số suất thực nhận trên hệ thống. Suất ăn thiếu, hư hỏng hoặc không đạt chất lượng được hai bên ghi nhận ngay khi nhận và không tính tiền.\r\n\r\nĐiều 5. Chất lượng và an toàn thực phẩm. Bên B bảo đảm nguyên liệu có nguồn gốc rõ ràng, chế biến và vận chuyển theo quy định về an toàn thực phẩm, duy trì giấy chứng nhận cơ sở đủ điều kiện an toàn thực phẩm còn hiệu lực và lưu mẫu thức ăn theo quy định. Bên B chịu trách nhiệm trước pháp luật và bồi thường thiệt hại phát sinh do suất ăn không bảo đảm an toàn thực phẩm.\r\n\r\nĐiều 6. Thanh toán. Bên A thanh toán theo chu kỳ và hạn thanh toán ghi tại Phần A, căn cứ bảng kê lập trên hệ thống từ số suất thực nhận. Thuế giá trị gia tăng và các khoản phụ phí, nếu có, theo ghi chú của bảng giá đã xác nhận. Phương thức thanh toán do Bên B thông báo trên hệ thống.\r\n\r\nĐiều 7. Quyền và nghĩa vụ của Bên A. Bên A cung cấp đầy đủ, chính xác thông tin người lao động và địa điểm nhận hàng; bố trí người nhận hàng theo giờ giao; thanh toán đúng hạn; phản hồi kịp thời về chất lượng suất ăn.\r\n\r\nĐiều 8. Quyền và nghĩa vụ của Bên B. Bên B cung cấp suất ăn đúng thực đơn, cơ cấu, số lượng và thời gian đã chốt; thông báo sớm cho Bên A khi không thể giao đúng hẹn; được thanh toán đầy đủ, đúng hạn theo bảng kê đã đối soát.\r\n\r\nĐiều 9. Chấm dứt hợp đồng. Hợp đồng chấm dứt khi hết thời hạn ghi tại Phần A. Mỗi bên được chấm dứt hợp đồng trước thời hạn khi báo trước cho bên kia theo số ngày báo trước ghi tại Phần A. Các suất ăn đã chốt số lượng trước ngày chấm dứt vẫn được giao và thanh toán theo hợp đồng.\r\n\r\nĐiều 10. Giải quyết tranh chấp. Tranh chấp phát sinh được hai bên thương lượng trên tinh thần hợp tác. Trường hợp không thương lượng được, một trong hai bên có quyền đưa tranh chấp ra Tòa án nhân dân có thẩm quyền để giải quyết.\r\n\r\nĐiều 11. Điều khoản chung. Hợp đồng có hiệu lực từ ngày bắt đầu ghi tại Phần A, sau khi Bên A xác nhận trên hệ thống. Hợp đồng được lập thành hai bản giấy có giá trị pháp lý như nhau, mỗi bên giữ một bản. Các vấn đề chưa quy định trong hợp đồng thực hiện theo quy định của pháp luật hiện hành.	CANCELLED	19	1	1	0	Giám đốc	Giám đốc	Cán bộ công nhân viên Công ty CP Thực phẩm Phú Thịnh	2026-07-15 10:00:00+07	\N	2026-07-20 15:00:00+07	357	\N	\N	\N	Doanh nghiệp đổi địa điểm nhà ăn trước ngày bắt đầu.	2026-07-15 08:00:00+07	\N	\N
+17	HĐ-2026-0007	2026-12-14	2027-12-13	WEEK	7	Mai Thị Phương	Trần Hoa	30	Điều 1. Đối tượng hợp đồng. Bên B cung cấp suất ăn công nghiệp cho người lao động của Bên A theo phạm vi phục vụ, ngày phục vụ, địa chỉ giao hàng và thời hạn ghi tại Phần A. Số suất của từng ngày, từng ca là số lượng được chốt trên hệ thống khi ca đóng đặt món. Số suất dự kiến tại Phần A chỉ có giá trị tham khảo.\r\n\r\nĐiều 2. Thực đơn và đặt suất ăn. Bên B công bố thực đơn tuần trên hệ thống trước thời điểm mở đặt món của ca đầu tiên trong tuần. Người lao động của Bên A tự đặt suất ăn trên hệ thống trong thời gian mở đặt món của từng ca. Khi ca đóng đặt món, số lượng được chốt và là căn cứ để giao hàng và thanh toán.\r\n\r\nĐiều 3. Đơn giá và cơ cấu suất ăn. Đơn giá và cơ cấu suất ăn áp dụng theo bảng giá đã được hai bên xác nhận trên hệ thống tại ngày phục vụ. Mọi thay đổi về đơn giá hoặc cơ cấu suất ăn chỉ có hiệu lực khi Bên A xác nhận trên hệ thống và không áp dụng cho những ngày đã chốt số lượng. Đơn giá đã bao gồm chi phí vận chuyển đến địa chỉ giao hàng.\r\n\r\nĐiều 4. Giao nhận. Bên B giao suất ăn tại địa chỉ giao hàng ghi tại Phần A, đúng giờ giao của từng ca. Người nhận hàng của Bên A kiểm đếm và ghi nhận số suất thực nhận trên hệ thống. Suất ăn thiếu, hư hỏng hoặc không đạt chất lượng được hai bên ghi nhận ngay khi nhận và không tính tiền.\r\n\r\nĐiều 5. Chất lượng và an toàn thực phẩm. Bên B bảo đảm nguyên liệu có nguồn gốc rõ ràng, chế biến và vận chuyển theo quy định về an toàn thực phẩm, duy trì giấy chứng nhận cơ sở đủ điều kiện an toàn thực phẩm còn hiệu lực và lưu mẫu thức ăn theo quy định. Bên B chịu trách nhiệm trước pháp luật và bồi thường thiệt hại phát sinh do suất ăn không bảo đảm an toàn thực phẩm.\r\n\r\nĐiều 6. Thanh toán. Bên A thanh toán theo chu kỳ và hạn thanh toán ghi tại Phần A, căn cứ bảng kê lập trên hệ thống từ số suất thực nhận. Thuế giá trị gia tăng và các khoản phụ phí, nếu có, theo ghi chú của bảng giá đã xác nhận. Phương thức thanh toán do Bên B thông báo trên hệ thống.\r\n\r\nĐiều 7. Quyền và nghĩa vụ của Bên A. Bên A cung cấp đầy đủ, chính xác thông tin người lao động và địa điểm nhận hàng; bố trí người nhận hàng theo giờ giao; thanh toán đúng hạn; phản hồi kịp thời về chất lượng suất ăn.\r\n\r\nĐiều 8. Quyền và nghĩa vụ của Bên B. Bên B cung cấp suất ăn đúng thực đơn, cơ cấu, số lượng và thời gian đã chốt; thông báo sớm cho Bên A khi không thể giao đúng hẹn; được thanh toán đầy đủ, đúng hạn theo bảng kê đã đối soát.\r\n\r\nĐiều 9. Chấm dứt hợp đồng. Hợp đồng chấm dứt khi hết thời hạn ghi tại Phần A. Mỗi bên được chấm dứt hợp đồng trước thời hạn khi báo trước cho bên kia theo số ngày báo trước ghi tại Phần A. Các suất ăn đã chốt số lượng trước ngày chấm dứt vẫn được giao và thanh toán theo hợp đồng.\r\n\r\nĐiều 10. Giải quyết tranh chấp. Tranh chấp phát sinh được hai bên thương lượng trên tinh thần hợp tác. Trường hợp không thương lượng được, một trong hai bên có quyền đưa tranh chấp ra Tòa án nhân dân có thẩm quyền để giải quyết.\r\n\r\nĐiều 11. Điều khoản chung. Hợp đồng có hiệu lực từ ngày bắt đầu ghi tại Phần A, sau khi Bên A xác nhận trên hệ thống. Hợp đồng được lập thành hai bản giấy có giá trị pháp lý như nhau, mỗi bên giữ một bản. Các vấn đề chưa quy định trong hợp đồng thực hiện theo quy định của pháp luật hiện hành.	REJECTED	19	1	1	0	Giám đốc	Giám đốc	Cán bộ công nhân viên Công ty CP Thực phẩm Phú Thịnh	2026-11-24 10:00:00+07	\N	\N	\N	\N	\N	Đề nghị đổi chu kỳ thanh toán sang theo tháng và sửa người nhận hàng.	\N	2026-11-24 08:00:00+07	\N	\N
+18	HĐ-2026-0008	2026-04-01	2027-03-31	MONTH	10	Hồ Quang Việt	Trần Hoa	30	Điều 1. Đối tượng hợp đồng. Bên B cung cấp suất ăn công nghiệp cho người lao động của Bên A theo phạm vi phục vụ, ngày phục vụ, địa chỉ giao hàng và thời hạn ghi tại Phần A. Số suất của từng ngày, từng ca là số lượng được chốt trên hệ thống khi ca đóng đặt món. Số suất dự kiến tại Phần A chỉ có giá trị tham khảo.\r\n\r\nĐiều 2. Thực đơn và đặt suất ăn. Bên B công bố thực đơn tuần trên hệ thống trước thời điểm mở đặt món của ca đầu tiên trong tuần. Người lao động của Bên A tự đặt suất ăn trên hệ thống trong thời gian mở đặt món của từng ca. Khi ca đóng đặt món, số lượng được chốt và là căn cứ để giao hàng và thanh toán.\r\n\r\nĐiều 3. Đơn giá và cơ cấu suất ăn. Đơn giá và cơ cấu suất ăn áp dụng theo bảng giá đã được hai bên xác nhận trên hệ thống tại ngày phục vụ. Mọi thay đổi về đơn giá hoặc cơ cấu suất ăn chỉ có hiệu lực khi Bên A xác nhận trên hệ thống và không áp dụng cho những ngày đã chốt số lượng. Đơn giá đã bao gồm chi phí vận chuyển đến địa chỉ giao hàng.\r\n\r\nĐiều 4. Giao nhận. Bên B giao suất ăn tại địa chỉ giao hàng ghi tại Phần A, đúng giờ giao của từng ca. Người nhận hàng của Bên A kiểm đếm và ghi nhận số suất thực nhận trên hệ thống. Suất ăn thiếu, hư hỏng hoặc không đạt chất lượng được hai bên ghi nhận ngay khi nhận và không tính tiền.\r\n\r\nĐiều 5. Chất lượng và an toàn thực phẩm. Bên B bảo đảm nguyên liệu có nguồn gốc rõ ràng, chế biến và vận chuyển theo quy định về an toàn thực phẩm, duy trì giấy chứng nhận cơ sở đủ điều kiện an toàn thực phẩm còn hiệu lực và lưu mẫu thức ăn theo quy định. Bên B chịu trách nhiệm trước pháp luật và bồi thường thiệt hại phát sinh do suất ăn không bảo đảm an toàn thực phẩm.\r\n\r\nĐiều 6. Thanh toán. Bên A thanh toán theo chu kỳ và hạn thanh toán ghi tại Phần A, căn cứ bảng kê lập trên hệ thống từ số suất thực nhận. Thuế giá trị gia tăng và các khoản phụ phí, nếu có, theo ghi chú của bảng giá đã xác nhận. Phương thức thanh toán do Bên B thông báo trên hệ thống.\r\n\r\nĐiều 7. Quyền và nghĩa vụ của Bên A. Bên A cung cấp đầy đủ, chính xác thông tin người lao động và địa điểm nhận hàng; bố trí người nhận hàng theo giờ giao; thanh toán đúng hạn; phản hồi kịp thời về chất lượng suất ăn.\r\n\r\nĐiều 8. Quyền và nghĩa vụ của Bên B. Bên B cung cấp suất ăn đúng thực đơn, cơ cấu, số lượng và thời gian đã chốt; thông báo sớm cho Bên A khi không thể giao đúng hẹn; được thanh toán đầy đủ, đúng hạn theo bảng kê đã đối soát.\r\n\r\nĐiều 9. Chấm dứt hợp đồng. Hợp đồng chấm dứt khi hết thời hạn ghi tại Phần A. Mỗi bên được chấm dứt hợp đồng trước thời hạn khi báo trước cho bên kia theo số ngày báo trước ghi tại Phần A. Các suất ăn đã chốt số lượng trước ngày chấm dứt vẫn được giao và thanh toán theo hợp đồng.\r\n\r\nĐiều 10. Giải quyết tranh chấp. Tranh chấp phát sinh được hai bên thương lượng trên tinh thần hợp tác. Trường hợp không thương lượng được, một trong hai bên có quyền đưa tranh chấp ra Tòa án nhân dân có thẩm quyền để giải quyết.\r\n\r\nĐiều 11. Điều khoản chung. Hợp đồng có hiệu lực từ ngày bắt đầu ghi tại Phần A, sau khi Bên A xác nhận trên hệ thống. Hợp đồng được lập thành hai bản giấy có giá trị pháp lý như nhau, mỗi bên giữ một bản. Các vấn đề chưa quy định trong hợp đồng thực hiện theo quy định của pháp luật hiện hành.	TERMINATED	20	1	1	0	Giám đốc	Giám đốc	Cán bộ công nhân viên Công ty TNHH Nhựa Việt Úc	2026-03-16 10:00:00+07	\N	2026-03-18 15:00:00+07	364	\N	\N	\N	\N	2026-03-16 08:00:00+07	2026-10-31	\N
+19	HĐ-2026-0009	2027-01-04	2027-12-31	QUARTER	15	Hồ Quang Việt	Trần Hoa	30	Điều 1. Đối tượng hợp đồng. Bên B cung cấp suất ăn công nghiệp cho người lao động của Bên A theo phạm vi phục vụ, ngày phục vụ, địa chỉ giao hàng và thời hạn ghi tại Phần A. Số suất của từng ngày, từng ca là số lượng được chốt trên hệ thống khi ca đóng đặt món. Số suất dự kiến tại Phần A chỉ có giá trị tham khảo.\r\n\r\nĐiều 2. Thực đơn và đặt suất ăn. Bên B công bố thực đơn tuần trên hệ thống trước thời điểm mở đặt món của ca đầu tiên trong tuần. Người lao động của Bên A tự đặt suất ăn trên hệ thống trong thời gian mở đặt món của từng ca. Khi ca đóng đặt món, số lượng được chốt và là căn cứ để giao hàng và thanh toán.\r\n\r\nĐiều 3. Đơn giá và cơ cấu suất ăn. Đơn giá và cơ cấu suất ăn áp dụng theo bảng giá đã được hai bên xác nhận trên hệ thống tại ngày phục vụ. Mọi thay đổi về đơn giá hoặc cơ cấu suất ăn chỉ có hiệu lực khi Bên A xác nhận trên hệ thống và không áp dụng cho những ngày đã chốt số lượng. Đơn giá đã bao gồm chi phí vận chuyển đến địa chỉ giao hàng.\r\n\r\nĐiều 4. Giao nhận. Bên B giao suất ăn tại địa chỉ giao hàng ghi tại Phần A, đúng giờ giao của từng ca. Người nhận hàng của Bên A kiểm đếm và ghi nhận số suất thực nhận trên hệ thống. Suất ăn thiếu, hư hỏng hoặc không đạt chất lượng được hai bên ghi nhận ngay khi nhận và không tính tiền.\r\n\r\nĐiều 5. Chất lượng và an toàn thực phẩm. Bên B bảo đảm nguyên liệu có nguồn gốc rõ ràng, chế biến và vận chuyển theo quy định về an toàn thực phẩm, duy trì giấy chứng nhận cơ sở đủ điều kiện an toàn thực phẩm còn hiệu lực và lưu mẫu thức ăn theo quy định. Bên B chịu trách nhiệm trước pháp luật và bồi thường thiệt hại phát sinh do suất ăn không bảo đảm an toàn thực phẩm.\r\n\r\nĐiều 6. Thanh toán. Bên A thanh toán theo chu kỳ và hạn thanh toán ghi tại Phần A, căn cứ bảng kê lập trên hệ thống từ số suất thực nhận. Thuế giá trị gia tăng và các khoản phụ phí, nếu có, theo ghi chú của bảng giá đã xác nhận. Phương thức thanh toán do Bên B thông báo trên hệ thống.\r\n\r\nĐiều 7. Quyền và nghĩa vụ của Bên A. Bên A cung cấp đầy đủ, chính xác thông tin người lao động và địa điểm nhận hàng; bố trí người nhận hàng theo giờ giao; thanh toán đúng hạn; phản hồi kịp thời về chất lượng suất ăn.\r\n\r\nĐiều 8. Quyền và nghĩa vụ của Bên B. Bên B cung cấp suất ăn đúng thực đơn, cơ cấu, số lượng và thời gian đã chốt; thông báo sớm cho Bên A khi không thể giao đúng hẹn; được thanh toán đầy đủ, đúng hạn theo bảng kê đã đối soát.\r\n\r\nĐiều 9. Chấm dứt hợp đồng. Hợp đồng chấm dứt khi hết thời hạn ghi tại Phần A. Mỗi bên được chấm dứt hợp đồng trước thời hạn khi báo trước cho bên kia theo số ngày báo trước ghi tại Phần A. Các suất ăn đã chốt số lượng trước ngày chấm dứt vẫn được giao và thanh toán theo hợp đồng.\r\n\r\nĐiều 10. Giải quyết tranh chấp. Tranh chấp phát sinh được hai bên thương lượng trên tinh thần hợp tác. Trường hợp không thương lượng được, một trong hai bên có quyền đưa tranh chấp ra Tòa án nhân dân có thẩm quyền để giải quyết.\r\n\r\nĐiều 11. Điều khoản chung. Hợp đồng có hiệu lực từ ngày bắt đầu ghi tại Phần A, sau khi Bên A xác nhận trên hệ thống. Hợp đồng được lập thành hai bản giấy có giá trị pháp lý như nhau, mỗi bên giữ một bản. Các vấn đề chưa quy định trong hợp đồng thực hiện theo quy định của pháp luật hiện hành.	DRAFT	20	1	1	0	Giám đốc	Giám đốc	Cán bộ công nhân viên Công ty TNHH Nhựa Việt Úc	\N	\N	\N	\N	\N	\N	\N	\N	2026-11-30 09:05:12.032419+07	\N	\N
 \.
 
 
@@ -3863,7 +4011,7 @@ COPY public.contract (id, contract_no, start_date, end_date, billing_cycle, paym
 --
 
 COPY public.contract_number_counter (supplier_id, year, last_no) FROM stdin;
-1	2026	1
+1	2026	9
 \.
 
 
@@ -3886,6 +4034,14 @@ COPY public.meal_type (id, name, default_open_time, default_close_time, default_
 COPY public.contract_scope (id, serving_weekdays, expected_min, expected_max, contract_id, meal_type_id) FROM stdin;
 1	MON,TUE,WED,THU,FRI	40	60	1	2
 2	MON,TUE,WED,THU,FRI	10	25	1	3
+13	MON,TUE,WED,THU,FRI	150	200	12	2
+14	MON,TUE,WED,THU,FRI	150	200	13	2
+15	MON,TUE,WED,THU,FRI	80	120	14	2
+16	MON,TUE,WED,THU,FRI	100	150	15	2
+17	MON,TUE,WED,THU,FRI	200	260	16	2
+18	MON,TUE,WED,THU,FRI	200	260	17	2
+19	MON,TUE,WED,THU,FRI	120	160	18	2
+20	MON,TUE,WED,THU,FRI	120	160	19	2
 \.
 
 
@@ -3894,6 +4050,11 @@ COPY public.contract_scope (id, serving_weekdays, expected_min, expected_max, co
 --
 
 COPY public.contract_termination_request (id, kind, requested_by, reason, termination_date, status, response_reason, created_at, responded_at, contract_id, requested_by_account_id, responded_by_account_id) FROM stdin;
+6	CANCEL	COMPANY	Ban giám đốc lùi kế hoạch mở bếp ăn sang quý II/2027.	\N	OPEN	\N	2026-11-28 10:00:00+07	\N	14	338	\N
+7	CANCEL	COMPANY	Doanh nghiệp đổi địa điểm nhà ăn trước ngày bắt đầu.	\N	ACCEPTED	\N	2026-07-28 10:00:00+07	2026-07-29 09:00:00+07	16	357	3
+8	UNILATERAL	SUPPLIER	Bếp tạm ngừng phục vụ để nâng cấp dây chuyền chế biến.	2026-10-31	ACCEPTED	\N	2026-09-20 10:00:00+07	\N	18	3	\N
+9	AGREEMENT	COMPANY	Công ty chuyển nhà máy ra Bình Dương.	2026-11-30	REJECTED	Đề nghị giữ hợp đồng đến hết năm để bếp sắp xếp nhân sự.	2026-10-20 10:00:00+07	2026-10-22 09:00:00+07	13	325	3
+10	UNILATERAL	COMPANY	Công ty chuyển nhà máy ra Bình Dương từ tháng 01/2027.	2026-12-31	ACCEPTED	\N	2026-11-25 10:00:00+07	\N	13	325	\N
 \.
 
 
@@ -4007,6 +4168,10 @@ COPY public.dish_category (id, name, status, supplier_id) FROM stdin;
 54	Món chay	ACTIVE	13
 55	Canh	ACTIVE	13
 56	Tráng miệng	ACTIVE	13
+57	Món mặn	ACTIVE	14
+58	Món chay	ACTIVE	14
+59	Canh	ACTIVE	14
+60	Tráng miệng	ACTIVE	14
 \.
 
 
@@ -4036,6 +4201,7 @@ COPY public.dish_structure_item (id, display_name, status, dish_category_id) FRO
 COPY public.meal_shift (id, open_day_offset, open_time, close_time, delivery_time, contract_id, meal_type_id, close_day_offset) FROM stdin;
 1	-1	14:00:00	09:30:00	11:00:00	1	2	0
 2	-1	14:00:00	15:00:00	17:30:00	1	3	0
+4	-1	14:00:00	09:30:00	11:30:00	13	2	0
 \.
 
 
@@ -4047,6 +4213,7 @@ COPY public.serving_menu (id, name, package_code, applicable_weekdays, meal_shif
 1	Suất thường	G00001	MON,TUE,WED,THU,FRI	1	\N
 2	Suất cao cấp	G00002	MON,WED,FRI	1	\N
 3	Suất thường	G00001	MON,TUE,WED,THU,FRI	2	\N
+5	Suất thường	G00001	MON,TUE,WED,THU,FRI	4	\N
 \.
 
 
@@ -4072,6 +4239,14 @@ COPY public.default_dish (id, serving_menu_id, dish_structure_item_id, dish_id) 
 
 COPY public.delivery_address (id, point_name, receiver_name, receiver_phone, note, contract_id, address_id) FROM stdin;
 1	Nhà ăn tầng 1	Nguyễn Minh	0909123456	Giao tại cổng số 2, gọi trước 10 phút.	1	3
+12	Nhà ăn xưởng may số 2	Lý Thanh Hải	0907000701	Giao tại cửa sau, gọi trước 15 phút.	12	59
+13	Nhà ăn xưởng may số 2	Lý Thanh Hải	0907000701	Giao tại cửa sau, gọi trước 15 phút.	13	60
+14	Căn tin nhà máy	Phạm Minh Quang	0907000802	Giao tại cửa sau, gọi trước 15 phút.	14	61
+15	Phòng ăn kho A	Trịnh Bảo Ngọc	0907000903	Giao tại cửa sau, gọi trước 15 phút.	15	62
+16	Nhà ăn khu B	Mai Thị Phương	0907001105	Giao tại cửa sau, gọi trước 15 phút.	16	63
+17	Nhà ăn khu C	Mai Thị Phương	0907001105	Giao tại cửa sau, gọi trước 15 phút.	17	64
+18	Nhà ăn xưởng ép	Hồ Quang Việt	0907001206	Giao tại cửa sau, gọi trước 15 phút.	18	65
+19	Nhà ăn xưởng ép	Hồ Quang Việt	0907001206	Giao tại cửa sau, gọi trước 15 phút.	19	66
 \.
 
 
@@ -4129,8 +4304,8 @@ COPY public.dish_dish_category (dish_id, dish_category_id) FROM stdin;
 --
 
 COPY public.document_number_counter (supplier_id, prefix, year, last_no) FROM stdin;
-1	BK	2026	3
-1	PM	2026	3
+1	BK	2026	6
+1	PM	2026	6
 \.
 
 
@@ -4146,6 +4321,15 @@ COPY public.invitation (id, contact_name, contact_phone, contact_email, request_
 5	Đặng Ngọc Lan	0940000004	congty5.demo@example.test	f	t	Cần 90 suất trưa tại Thủ Đức.	DECLINED	5	1	2026-11-10 08:00:00+07	2026-11-11 09:00:00+07	Khu vực Thủ Đức nằm ngoài phạm vi giao hàng hiện tại.	0
 6	Nguyễn Minh	0909123456	congty.demo@example.test	t	t	Tìm thêm nhà cung cấp suất ăn tối.	SENT	1	2	2026-11-26 09:00:00+07	\N	\N	0
 7	Nguyễn Minh	0909123456	congty.demo@example.test	f	t	Báo giá suất ăn trưa.	DECLINED	1	3	2026-10-20 09:00:00+07	2026-10-21 09:00:00+07	Đã đủ công suất trong quý này.	0
+20	Lý Thanh Hải	0907000701	congty7.demo@example.test	t	t	Cần suất ăn trưa cho khoảng 180 công nhân ca ngày.	ACCEPTED	31	1	2026-05-10 09:00:00+07	2026-05-11 11:00:00+07	\N	0
+21	Phạm Minh Quang	0907000802	congty8.demo@example.test	t	t	Nhà máy mới cần suất ăn trưa từ tháng 12.	ACCEPTED	32	1	2026-11-05 09:00:00+07	2026-11-06 11:00:00+07	\N	0
+22	Trịnh Bảo Ngọc	0907000903	congty9.demo@example.test	t	t	Cần suất trưa cho kho Quận 7.	ACCEPTED	33	1	2026-11-10 09:00:00+07	2026-11-11 11:00:00+07	\N	0
+23	Đoàn Văn Thành	0907001004	congty10.demo@example.test	t	t	Xin báo giá suất ăn trưa cho xưởng cơ khí.	ACCEPTED	34	1	2026-11-20 09:00:00+07	2026-11-21 11:00:00+07	\N	0
+24	Mai Thị Phương	0907001105	congty11.demo@example.test	t	t	Cần suất ăn trưa cho nhân viên nhà máy.	ACCEPTED	35	1	2026-07-01 09:00:00+07	2026-07-02 11:00:00+07	\N	0
+25	Hồ Quang Việt	0907001206	congty12.demo@example.test	t	t	Cần suất trưa cho xưởng ép nhựa.	ACCEPTED	36	1	2026-03-02 09:00:00+07	2026-03-03 11:00:00+07	\N	0
+26	Đặng Ngọc Lan	0940000004	congty5.demo@example.test	t	t	Cần suất ăn ca đêm cho kho Thủ Đức.	ACCEPTED	5	4	2026-02-10 09:00:00+07	2026-02-11 11:00:00+07	\N	0
+27	Phạm Minh Quang	0907000802	congty8.demo@example.test	t	t	Tham khảo thêm nhà cung cấp suất trưa.	CANCELLED	32	5	2026-11-01 09:00:00+07	\N	\N	0
+28	Đoàn Văn Thành	0907001004	congty10.demo@example.test	f	t	Xin báo giá suất ăn trưa.	VIEWED	34	6	2026-11-26 09:00:00+07	\N	\N	0
 \.
 
 
@@ -4160,6 +4344,11 @@ COPY public.weekly_menu (id, week_start_date, status, contract_id, version, crea
 4	2026-11-23	PUBLISHED	1	0	2026-11-16 09:00:00+07	2026-11-19 16:00:00+07
 5	2026-11-30	PUBLISHED	1	0	2026-11-23 09:00:00+07	2026-11-26 16:00:00+07
 6	2026-12-07	DRAFT	1	0	2026-11-30 09:00:00+07	\N
+8	2026-11-02	PUBLISHED	13	0	2026-10-26 09:00:00+07	2026-10-29 16:00:00+07
+9	2026-11-09	PUBLISHED	13	0	2026-11-02 09:00:00+07	2026-11-05 16:00:00+07
+10	2026-11-16	PUBLISHED	13	0	2026-11-09 09:00:00+07	2026-11-12 16:00:00+07
+11	2026-11-23	PUBLISHED	13	0	2026-11-16 09:00:00+07	2026-11-19 16:00:00+07
+12	2026-11-30	PUBLISHED	13	0	2026-11-23 09:00:00+07	2026-11-26 16:00:00+07
 \.
 
 
@@ -4228,6 +4417,31 @@ COPY public.shift_day (id, service_date, opened, closed, weekly_menu_id, meal_sh
 58	2026-12-10	f	f	6	2	2026-12-09 14:00:00+07	2026-12-10 15:00:00+07	2026-12-10 17:30:00+07
 59	2026-12-11	f	f	6	1	2026-12-10 14:00:00+07	2026-12-11 09:30:00+07	2026-12-11 11:00:00+07
 60	2026-12-11	f	f	6	2	2026-12-10 14:00:00+07	2026-12-11 15:00:00+07	2026-12-11 17:30:00+07
+62	2026-11-02	t	t	8	4	2026-11-01 14:00:00+07	2026-11-02 09:30:00+07	2026-11-02 11:30:00+07
+63	2026-11-03	t	t	8	4	2026-11-02 14:00:00+07	2026-11-03 09:30:00+07	2026-11-03 11:30:00+07
+64	2026-11-04	t	t	8	4	2026-11-03 14:00:00+07	2026-11-04 09:30:00+07	2026-11-04 11:30:00+07
+65	2026-11-05	t	t	8	4	2026-11-04 14:00:00+07	2026-11-05 09:30:00+07	2026-11-05 11:30:00+07
+66	2026-11-06	t	t	8	4	2026-11-05 14:00:00+07	2026-11-06 09:30:00+07	2026-11-06 11:30:00+07
+67	2026-11-09	t	t	9	4	2026-11-08 14:00:00+07	2026-11-09 09:30:00+07	2026-11-09 11:30:00+07
+68	2026-11-10	t	t	9	4	2026-11-09 14:00:00+07	2026-11-10 09:30:00+07	2026-11-10 11:30:00+07
+69	2026-11-11	t	t	9	4	2026-11-10 14:00:00+07	2026-11-11 09:30:00+07	2026-11-11 11:30:00+07
+70	2026-11-12	t	t	9	4	2026-11-11 14:00:00+07	2026-11-12 09:30:00+07	2026-11-12 11:30:00+07
+71	2026-11-13	t	t	9	4	2026-11-12 14:00:00+07	2026-11-13 09:30:00+07	2026-11-13 11:30:00+07
+72	2026-11-16	t	t	10	4	2026-11-15 14:00:00+07	2026-11-16 09:30:00+07	2026-11-16 11:30:00+07
+73	2026-11-17	t	t	10	4	2026-11-16 14:00:00+07	2026-11-17 09:30:00+07	2026-11-17 11:30:00+07
+74	2026-11-18	t	t	10	4	2026-11-17 14:00:00+07	2026-11-18 09:30:00+07	2026-11-18 11:30:00+07
+75	2026-11-19	t	t	10	4	2026-11-18 14:00:00+07	2026-11-19 09:30:00+07	2026-11-19 11:30:00+07
+76	2026-11-20	t	t	10	4	2026-11-19 14:00:00+07	2026-11-20 09:30:00+07	2026-11-20 11:30:00+07
+77	2026-11-23	t	t	11	4	2026-11-22 14:00:00+07	2026-11-23 09:30:00+07	2026-11-23 11:30:00+07
+78	2026-11-24	t	t	11	4	2026-11-23 14:00:00+07	2026-11-24 09:30:00+07	2026-11-24 11:30:00+07
+79	2026-11-25	t	t	11	4	2026-11-24 14:00:00+07	2026-11-25 09:30:00+07	2026-11-25 11:30:00+07
+80	2026-11-26	t	t	11	4	2026-11-25 14:00:00+07	2026-11-26 09:30:00+07	2026-11-26 11:30:00+07
+81	2026-11-27	t	t	11	4	2026-11-26 14:00:00+07	2026-11-27 09:30:00+07	2026-11-27 11:30:00+07
+82	2026-11-30	f	f	12	4	2026-11-29 14:00:00+07	2026-11-30 09:30:00+07	2026-11-30 11:30:00+07
+83	2026-12-01	f	f	12	4	2026-11-30 14:00:00+07	2026-12-01 09:30:00+07	2026-12-01 11:30:00+07
+84	2026-12-02	f	f	12	4	2026-12-01 14:00:00+07	2026-12-02 09:30:00+07	2026-12-02 11:30:00+07
+85	2026-12-03	f	f	12	4	2026-12-02 14:00:00+07	2026-12-03 09:30:00+07	2026-12-03 11:30:00+07
+86	2026-12-04	f	f	12	4	2026-12-03 14:00:00+07	2026-12-04 09:30:00+07	2026-12-04 11:30:00+07
 \.
 
 
@@ -4239,6 +4453,9 @@ COPY public.statement (id, period_start, period_end, total_amount, due_date, sta
 1	2026-11-02	2026-11-08	11550000	2026-11-15	PAID	f	1	1	BK-2026-00001	2026-11-09 08:30:00+07	3	2026-11-09 09:00:00+07	3	11550000	0
 2	2026-11-09	2026-11-15	11480000	2026-11-22	PAID	f	1	1	BK-2026-00002	2026-11-16 08:30:00+07	3	2026-11-16 09:00:00+07	3	11480000	0
 3	2026-11-16	2026-11-22	11435000	2026-11-29	PARTIALLY_PAID	f	1	1	BK-2026-00003	2026-11-23 08:30:00+07	3	2026-11-23 09:00:00+07	3	5718000	0
+4	2026-11-02	2026-11-08	27136000	2026-11-15	PAID	f	13	1	BK-2026-00004	2026-11-09 08:45:00+07	3	2026-11-09 09:15:00+07	3	27136000	0
+5	2026-11-09	2026-11-15	26880000	2026-11-22	UNPAID	t	13	1	BK-2026-00005	2026-11-16 08:45:00+07	3	2026-11-16 09:15:00+07	3	0	0
+6	2026-11-16	2026-11-22	26912000	2026-11-29	DRAFT	f	13	1	BK-2026-00006	2026-11-23 08:45:00+07	3	\N	\N	0	0
 \.
 
 
@@ -4287,6 +4504,26 @@ COPY public.meal_order (id, order_code, service_date, type, status, delivery_add
 28	HĐ-2026-0001-20261119-02	2026-11-19	REGULAR	COMPLETED	Nhà ăn tầng 1, Lô B3, KCX Tân Thuận, Phường Tân Thuận, Thành phố Hồ Chí Minh	2026-11-19 17:20:00+07	f	1	28	3	2	Nguyễn Minh	0909123456	Giao tại cổng số 2, gọi trước 10 phút.	2026-11-19 17:30:00+07	2026-11-19 16:45:00+07	2026-11-19 17:45:00+07	COMPANY	2	\N	\N	525000	0
 29	HĐ-2026-0001-20261120-01	2026-11-20	REGULAR	COMPLETED	Nhà ăn tầng 1, Lô B3, KCX Tân Thuận, Phường Tân Thuận, Thành phố Hồ Chí Minh	2026-11-20 10:52:00+07	f	1	29	3	1	Nguyễn Minh	0909123456	Giao tại cổng số 2, gọi trước 10 phút.	2026-11-20 11:00:00+07	2026-11-20 10:15:00+07	2026-11-20 11:20:00+07	COMPANY	2	\N	\N	1790000	0
 30	HĐ-2026-0001-20261120-02	2026-11-20	REGULAR	COMPLETED	Nhà ăn tầng 1, Lô B3, KCX Tân Thuận, Phường Tân Thuận, Thành phố Hồ Chí Minh	2026-11-20 17:20:00+07	f	1	30	3	2	Nguyễn Minh	0909123456	Giao tại cổng số 2, gọi trước 10 phút.	2026-11-20 17:30:00+07	2026-11-20 16:45:00+07	2026-11-20 17:45:00+07	COMPANY	2	\N	\N	490000	0
+56	HĐ-2026-0003-20261123-01	2026-11-23	REGULAR	COMPLETED	Nhà ăn xưởng may số 2, 18 Đường số 7, KCN Tân Tạo	2026-11-23 11:17:00+07	f	13	77	\N	1	Lý Thanh Hải	0907000701	\N	2026-11-23 11:30:00+07	2026-11-23 10:45:00+07	2026-11-23 11:50:00+07	COMPANY	325	\N	\N	4864000	0
+57	HĐ-2026-0003-20261124-01	2026-11-24	REGULAR	COMPLETED	Nhà ăn xưởng may số 2, 18 Đường số 7, KCN Tân Tạo	2026-11-24 11:17:00+07	f	13	78	\N	1	Lý Thanh Hải	0907000701	\N	2026-11-24 11:30:00+07	2026-11-24 10:45:00+07	2026-11-24 11:50:00+07	COMPANY	325	\N	\N	6400000	0
+58	HĐ-2026-0003-20261125-01	2026-11-25	REGULAR	COMPLETED	Nhà ăn xưởng may số 2, 18 Đường số 7, KCN Tân Tạo	2026-11-25 11:17:00+07	f	13	79	\N	1	Lý Thanh Hải	0907000701	\N	2026-11-25 11:30:00+07	2026-11-25 10:45:00+07	2026-11-25 11:50:00+07	COMPANY	325	\N	\N	4864000	0
+59	HĐ-2026-0003-20261126-01	2026-11-26	REGULAR	DELIVERED	Nhà ăn xưởng may số 2, 18 Đường số 7, KCN Tân Tạo	2026-11-26 11:17:00+07	f	13	80	\N	1	Lý Thanh Hải	0907000701	\N	2026-11-26 11:30:00+07	2026-11-26 10:45:00+07	\N	\N	\N	\N	\N	6272000	0
+60	HĐ-2026-0003-20261127-01	2026-11-27	REGULAR	DELIVERING	Nhà ăn xưởng may số 2, 18 Đường số 7, KCN Tân Tạo	\N	f	13	81	\N	1	Lý Thanh Hải	0907000701	\N	2026-11-27 11:30:00+07	2026-11-27 10:45:00+07	\N	\N	\N	\N	\N	4864000	0
+41	HĐ-2026-0003-20261102-01	2026-11-02	REGULAR	COMPLETED	Nhà ăn xưởng may số 2, 18 Đường số 7, KCN Tân Tạo	2026-11-02 11:17:00+07	f	13	62	4	1	Lý Thanh Hải	0907000701	\N	2026-11-02 11:30:00+07	2026-11-02 10:45:00+07	2026-11-02 11:50:00+07	COMPANY	325	\N	\N	4736000	0
+42	HĐ-2026-0003-20261103-01	2026-11-03	REGULAR	COMPLETED	Nhà ăn xưởng may số 2, 18 Đường số 7, KCN Tân Tạo	2026-11-03 11:17:00+07	f	13	63	4	1	Lý Thanh Hải	0907000701	\N	2026-11-03 11:30:00+07	2026-11-03 10:45:00+07	2026-11-03 11:50:00+07	COMPANY	325	\N	\N	6272000	0
+43	HĐ-2026-0003-20261104-01	2026-11-04	REGULAR	COMPLETED	Nhà ăn xưởng may số 2, 18 Đường số 7, KCN Tân Tạo	2026-11-04 11:17:00+07	f	13	64	4	1	Lý Thanh Hải	0907000701	\N	2026-11-04 11:30:00+07	2026-11-04 10:45:00+07	2026-11-04 11:50:00+07	COMPANY	325	\N	\N	4864000	0
+44	HĐ-2026-0003-20261105-01	2026-11-05	REGULAR	COMPLETED	Nhà ăn xưởng may số 2, 18 Đường số 7, KCN Tân Tạo	2026-11-05 11:17:00+07	f	13	65	4	1	Lý Thanh Hải	0907000701	\N	2026-11-05 11:30:00+07	2026-11-05 10:45:00+07	2026-11-05 11:50:00+07	COMPANY	325	\N	\N	6400000	0
+45	HĐ-2026-0003-20261106-01	2026-11-06	REGULAR	COMPLETED	Nhà ăn xưởng may số 2, 18 Đường số 7, KCN Tân Tạo	2026-11-06 11:17:00+07	f	13	66	4	1	Lý Thanh Hải	0907000701	\N	2026-11-06 11:30:00+07	2026-11-06 10:45:00+07	2026-11-06 11:50:00+07	COMPANY	325	\N	\N	4864000	0
+46	HĐ-2026-0003-20261109-01	2026-11-09	REGULAR	COMPLETED	Nhà ăn xưởng may số 2, 18 Đường số 7, KCN Tân Tạo	2026-11-09 11:17:00+07	f	13	67	5	1	Lý Thanh Hải	0907000701	\N	2026-11-09 11:30:00+07	2026-11-09 10:45:00+07	2026-11-09 11:50:00+07	COMPANY	325	\N	\N	4736000	0
+47	HĐ-2026-0003-20261110-01	2026-11-10	REGULAR	COMPLETED	Nhà ăn xưởng may số 2, 18 Đường số 7, KCN Tân Tạo	2026-11-10 11:17:00+07	f	13	68	5	1	Lý Thanh Hải	0907000701	\N	2026-11-10 11:30:00+07	2026-11-10 10:45:00+07	2026-11-10 11:50:00+07	COMPANY	325	\N	\N	6272000	0
+48	HĐ-2026-0003-20261111-01	2026-11-11	REGULAR	COMPLETED	Nhà ăn xưởng may số 2, 18 Đường số 7, KCN Tân Tạo	2026-11-11 11:17:00+07	f	13	69	5	1	Lý Thanh Hải	0907000701	\N	2026-11-11 11:30:00+07	2026-11-11 10:45:00+07	2026-11-11 11:50:00+07	COMPANY	325	\N	\N	4864000	0
+49	HĐ-2026-0003-20261112-01	2026-11-12	REGULAR	COMPLETED	Nhà ăn xưởng may số 2, 18 Đường số 7, KCN Tân Tạo	2026-11-12 11:17:00+07	f	13	70	5	1	Lý Thanh Hải	0907000701	\N	2026-11-12 11:30:00+07	2026-11-12 10:45:00+07	2026-11-12 11:50:00+07	COMPANY	325	\N	\N	6272000	0
+50	HĐ-2026-0003-20261113-01	2026-11-13	REGULAR	COMPLETED	Nhà ăn xưởng may số 2, 18 Đường số 7, KCN Tân Tạo	2026-11-13 11:17:00+07	f	13	71	5	1	Lý Thanh Hải	0907000701	\N	2026-11-13 11:30:00+07	2026-11-13 10:45:00+07	2026-11-13 11:50:00+07	SUPPLIER	\N	\N	Doanh nghiệp không xác nhận sau 24 giờ, bếp hoàn thành theo số đã giao.	4736000	0
+51	HĐ-2026-0003-20261116-01	2026-11-16	REGULAR	COMPLETED	Nhà ăn xưởng may số 2, 18 Đường số 7, KCN Tân Tạo	2026-11-16 11:17:00+07	f	13	72	6	1	Lý Thanh Hải	0907000701	\N	2026-11-16 11:30:00+07	2026-11-16 10:45:00+07	2026-11-16 11:50:00+07	COMPANY	325	\N	\N	4864000	0
+52	HĐ-2026-0003-20261117-01	2026-11-17	REGULAR	COMPLETED	Nhà ăn xưởng may số 2, 18 Đường số 7, KCN Tân Tạo	2026-11-17 11:17:00+07	f	13	73	6	1	Lý Thanh Hải	0907000701	\N	2026-11-17 11:30:00+07	2026-11-17 10:45:00+07	2026-11-17 11:50:00+07	COMPANY	325	\N	\N	6272000	0
+53	HĐ-2026-0003-20261118-01	2026-11-18	REGULAR	COMPLETED	Nhà ăn xưởng may số 2, 18 Đường số 7, KCN Tân Tạo	2026-11-18 11:17:00+07	f	13	74	6	1	Lý Thanh Hải	0907000701	\N	2026-11-18 11:30:00+07	2026-11-18 10:45:00+07	2026-11-18 11:50:00+07	COMPANY	325	Xe giao trễ 10 phút do kẹt xe.	\N	4768000	0
+54	HĐ-2026-0003-20261119-01	2026-11-19	REGULAR	COMPLETED	Nhà ăn xưởng may số 2, 18 Đường số 7, KCN Tân Tạo	2026-11-19 11:17:00+07	f	13	75	6	1	Lý Thanh Hải	0907000701	\N	2026-11-19 11:30:00+07	2026-11-19 10:45:00+07	2026-11-19 11:50:00+07	COMPANY	325	\N	\N	6272000	0
+55	HĐ-2026-0003-20261120-01	2026-11-20	REGULAR	COMPLETED	Nhà ăn xưởng may số 2, 18 Đường số 7, KCN Tân Tạo	2026-11-20 11:17:00+07	f	13	76	6	1	Lý Thanh Hải	0907000701	\N	2026-11-20 11:30:00+07	2026-11-20 10:45:00+07	2026-11-20 11:50:00+07	COMPANY	325	\N	\N	4736000	0
 \.
 
 
@@ -4297,6 +4534,15 @@ COPY public.meal_order (id, order_code, service_date, type, status, delivery_add
 COPY public.price_list_version (id, version_no, proposed_effective_date, effective_date, note, adjustment_reason, reject_reason, status, partnership_id, version, created_at, sent_at, responded_at, confirmed_by_id, structure_changed, source_version_id) FROM stdin;
 1	1	2026-11-02	2026-11-02	Bảng giá áp dụng từ tháng 11/2026.	\N	\N	ACTIVE	1	0	2026-10-27 08:30:00+07	2026-10-27 09:00:00+07	2026-10-28 14:00:00+07	2	f	\N
 2	1	2026-12-07	\N	Bảng giá đề xuất cho Sao Việt.	\N	\N	PENDING	2	0	2026-11-24 09:00:00+07	2026-11-24 10:00:00+07	\N	\N	f	\N
+21	1	2026-06-01	2026-06-01	Bảng giá suất trưa năm 2026.	\N	\N	SUPERSEDED	15	0	2026-05-15 09:00:00+07	2026-05-15 10:00:00+07	2026-05-18 14:00:00+07	325	f	\N
+22	2	2026-09-01	2026-09-01	Bảng giá điều chỉnh từ tháng 9/2026.	Điều chỉnh theo giá nguyên liệu quý III/2026.	\N	ACTIVE	15	0	2026-08-10 09:00:00+07	2026-08-10 10:00:00+07	2026-08-14 14:00:00+07	325	f	21
+23	3	2027-01-04	\N	Đề xuất giá năm 2027.	Giá thịt heo và gạo tăng khoảng 12%.	Mức tăng vượt ngân sách năm 2027, đề nghị giữ giá đến hết quý I/2027.	REJECTED	15	0	2026-11-20 09:00:00+07	2026-11-20 10:00:00+07	2026-11-22 15:00:00+07	\N	f	22
+24	1	2026-12-14	2026-12-14	Bảng giá áp dụng từ khi mở bếp ăn.	\N	\N	CONFIRMED	16	0	2026-11-10 09:00:00+07	2026-11-10 10:00:00+07	2026-11-12 14:00:00+07	338	f	\N
+25	1	2026-11-23	2026-11-23	Bảng giá suất trưa kho Quận 7.	\N	\N	ACTIVE	17	0	2026-11-16 09:00:00+07	2026-11-16 10:00:00+07	2026-11-18 14:00:00+07	345	f	\N
+26	1	2026-12-07	\N	Bảng giá suất trưa xưởng cơ khí.	\N	\N	CANCELLED	18	0	2026-11-21 09:00:00+07	2026-11-21 10:00:00+07	\N	\N	f	\N
+27	2	2026-12-14	\N	Bảng giá lập lại, đơn giá đã sửa.	Bản trước ghi nhầm đơn giá.	\N	DRAFT	18	0	2026-11-30 10:05:12.032419+07	\N	\N	\N	f	26
+28	1	2026-08-03	2026-08-03	Bảng giá suất trưa nhà máy Phú Thịnh.	\N	\N	ACTIVE	19	0	2026-07-10 09:00:00+07	2026-07-10 10:00:00+07	2026-07-12 14:00:00+07	357	f	\N
+29	1	2026-04-01	2026-04-01	Bảng giá suất trưa xưởng ép nhựa.	\N	\N	ACTIVE	20	0	2026-03-10 09:00:00+07	2026-03-10 10:00:00+07	2026-03-12 14:00:00+07	364	f	\N
 \.
 
 
@@ -4308,6 +4554,17 @@ COPY public.price_list_package (id, unit_price, price_list_version_id) FROM stdi
 1	35000	1
 2	45000	1
 3	33000	2
+26	30000	21
+27	32000	22
+28	36000	23
+29	34000	24
+30	44000	24
+31	33000	25
+32	29000	26
+33	31000	27
+34	33000	28
+35	43000	28
+36	30000	29
 \.
 
 
@@ -4345,6 +4602,19 @@ COPY public.meal_package (id, code, name, status, supplier_id, price_list_packag
 27	G00002	Suất đặc biệt	ACTIVE	12	\N	\N
 28	G00001	Suất phổ thông	ACTIVE	13	\N	\N
 29	G00002	Suất đặc biệt	ACTIVE	13	\N	\N
+52	G00001	Suất thường	ACTIVE	\N	26	\N
+53	G00001	Suất thường	ACTIVE	\N	27	\N
+54	G00001	Suất thường	ACTIVE	\N	28	\N
+55	G00001	Suất thường	ACTIVE	\N	29	\N
+56	G00002	Suất cao cấp	ACTIVE	\N	30	\N
+57	G00001	Suất thường	ACTIVE	\N	31	\N
+58	G00001	Suất thường	ACTIVE	\N	32	\N
+59	G00001	Suất thường	ACTIVE	\N	33	\N
+60	G00001	Suất thường	ACTIVE	\N	34	\N
+61	G00002	Suất cao cấp	ACTIVE	\N	35	\N
+62	G00001	Suất thường	ACTIVE	\N	36	\N
+63	G00001	Suất phổ thông	ACTIVE	14	\N	\N
+64	G00002	Suất đặc biệt	ACTIVE	14	\N	\N
 \.
 
 
@@ -4360,6 +4630,26 @@ COPY public.portion (id, name, meal_package_id) FROM stdin;
 5	Phần chay	3
 6	Phần mặn	4
 7	Phần mặn	5
+48	Phần mặn	52
+49	Phần chay	52
+50	Phần mặn	53
+51	Phần chay	53
+52	Phần mặn	54
+53	Phần chay	54
+54	Phần mặn	55
+55	Phần chay	55
+56	Phần mặn	56
+57	Phần mặn	57
+58	Phần chay	57
+59	Phần mặn	58
+60	Phần chay	58
+61	Phần mặn	59
+62	Phần chay	59
+63	Phần mặn	60
+64	Phần chay	60
+65	Phần mặn	61
+66	Phần mặn	62
+67	Phần chay	62
 \.
 
 
@@ -11738,6 +12028,256 @@ COPY public.menu_cell (id, package_code, hidden, shift_day_id, dish_structure_it
 706	G00001	f	60	8	\N	3
 707	G00001	f	60	9	\N	3
 708	G00001	f	60	10	\N	3
+719	G00001	f	62	1	1	5
+720	G00001	f	62	2	2	5
+721	G00001	f	62	3	13	5
+722	G00001	f	62	4	14	5
+723	G00001	f	62	5	19	5
+724	G00001	f	62	6	19	5
+725	G00001	f	62	7	21	5
+726	G00001	f	62	8	26	5
+727	G00001	f	62	9	29	5
+728	G00001	f	62	10	34	5
+729	G00001	f	63	1	3	5
+730	G00001	f	63	2	4	5
+731	G00001	f	63	3	15	5
+732	G00001	f	63	4	16	5
+733	G00001	f	63	5	19	5
+734	G00001	f	63	6	20	5
+735	G00001	f	63	7	22	5
+736	G00001	f	63	8	27	5
+737	G00001	f	63	9	30	5
+738	G00001	f	63	10	35	5
+739	G00001	f	64	1	5	5
+740	G00001	f	64	2	6	5
+741	G00001	f	64	3	17	5
+742	G00001	f	64	4	18	5
+743	G00001	f	64	5	19	5
+744	G00001	f	64	6	19	5
+745	G00001	f	64	7	23	5
+746	G00001	f	64	8	28	5
+747	G00001	f	64	9	31	5
+748	G00001	f	64	10	36	5
+749	G00001	f	65	1	7	5
+750	G00001	f	65	2	8	5
+751	G00001	f	65	3	13	5
+752	G00001	f	65	4	14	5
+753	G00001	f	65	5	19	5
+754	G00001	f	65	6	20	5
+755	G00001	f	65	7	24	5
+756	G00001	f	65	8	26	5
+757	G00001	f	65	9	32	5
+758	G00001	f	65	10	34	5
+759	G00001	f	66	1	9	5
+760	G00001	f	66	2	10	5
+761	G00001	f	66	3	15	5
+762	G00001	f	66	4	16	5
+763	G00001	f	66	5	19	5
+764	G00001	f	66	6	19	5
+765	G00001	f	66	7	25	5
+766	G00001	f	66	8	27	5
+767	G00001	f	66	9	33	5
+768	G00001	f	66	10	35	5
+769	G00001	f	67	1	11	5
+770	G00001	f	67	2	12	5
+771	G00001	f	67	3	17	5
+772	G00001	f	67	4	18	5
+773	G00001	f	67	5	19	5
+774	G00001	f	67	6	20	5
+775	G00001	f	67	7	21	5
+776	G00001	f	67	8	28	5
+777	G00001	f	67	9	29	5
+778	G00001	f	67	10	36	5
+779	G00001	f	68	1	1	5
+780	G00001	f	68	2	2	5
+781	G00001	f	68	3	13	5
+782	G00001	f	68	4	14	5
+783	G00001	f	68	5	19	5
+784	G00001	f	68	6	19	5
+785	G00001	f	68	7	22	5
+786	G00001	f	68	8	26	5
+787	G00001	f	68	9	30	5
+788	G00001	f	68	10	34	5
+789	G00001	f	69	1	3	5
+790	G00001	f	69	2	4	5
+791	G00001	f	69	3	15	5
+792	G00001	f	69	4	16	5
+793	G00001	f	69	5	19	5
+794	G00001	f	69	6	20	5
+795	G00001	f	69	7	23	5
+796	G00001	f	69	8	27	5
+797	G00001	f	69	9	31	5
+798	G00001	f	69	10	35	5
+799	G00001	f	70	1	5	5
+800	G00001	f	70	2	6	5
+801	G00001	f	70	3	17	5
+802	G00001	f	70	4	18	5
+803	G00001	f	70	5	19	5
+804	G00001	f	70	6	19	5
+805	G00001	f	70	7	24	5
+806	G00001	f	70	8	28	5
+807	G00001	f	70	9	32	5
+808	G00001	f	70	10	36	5
+809	G00001	f	71	1	7	5
+810	G00001	f	71	2	8	5
+811	G00001	f	71	3	13	5
+812	G00001	f	71	4	14	5
+813	G00001	f	71	5	19	5
+814	G00001	f	71	6	20	5
+815	G00001	f	71	7	25	5
+816	G00001	f	71	8	26	5
+817	G00001	f	71	9	33	5
+818	G00001	f	71	10	34	5
+819	G00001	f	72	1	9	5
+820	G00001	f	72	2	10	5
+821	G00001	f	72	3	15	5
+822	G00001	f	72	4	16	5
+823	G00001	f	72	5	19	5
+824	G00001	f	72	6	19	5
+825	G00001	f	72	7	21	5
+826	G00001	f	72	8	27	5
+827	G00001	f	72	9	29	5
+828	G00001	f	72	10	35	5
+829	G00001	f	73	1	11	5
+830	G00001	f	73	2	12	5
+831	G00001	f	73	3	17	5
+832	G00001	f	73	4	18	5
+833	G00001	f	73	5	19	5
+834	G00001	f	73	6	20	5
+835	G00001	f	73	7	22	5
+836	G00001	f	73	8	28	5
+837	G00001	f	73	9	30	5
+838	G00001	f	73	10	36	5
+839	G00001	f	74	1	1	5
+840	G00001	f	74	2	2	5
+841	G00001	f	74	3	13	5
+842	G00001	f	74	4	14	5
+843	G00001	f	74	5	19	5
+844	G00001	f	74	6	19	5
+845	G00001	f	74	7	23	5
+846	G00001	f	74	8	26	5
+847	G00001	f	74	9	31	5
+848	G00001	f	74	10	34	5
+849	G00001	f	75	1	3	5
+850	G00001	f	75	2	4	5
+851	G00001	f	75	3	15	5
+852	G00001	f	75	4	16	5
+853	G00001	f	75	5	19	5
+854	G00001	f	75	6	20	5
+855	G00001	f	75	7	24	5
+856	G00001	f	75	8	27	5
+857	G00001	f	75	9	32	5
+858	G00001	f	75	10	35	5
+859	G00001	f	76	1	5	5
+860	G00001	f	76	2	6	5
+861	G00001	f	76	3	17	5
+862	G00001	f	76	4	18	5
+863	G00001	f	76	5	19	5
+864	G00001	f	76	6	19	5
+865	G00001	f	76	7	25	5
+866	G00001	f	76	8	28	5
+867	G00001	f	76	9	33	5
+868	G00001	f	76	10	36	5
+869	G00001	f	77	1	7	5
+870	G00001	f	77	2	8	5
+871	G00001	f	77	3	13	5
+872	G00001	f	77	4	14	5
+873	G00001	f	77	5	19	5
+874	G00001	f	77	6	20	5
+875	G00001	f	77	7	21	5
+876	G00001	f	77	8	26	5
+877	G00001	f	77	9	29	5
+878	G00001	f	77	10	34	5
+879	G00001	f	78	1	9	5
+880	G00001	f	78	2	10	5
+881	G00001	f	78	3	15	5
+882	G00001	f	78	4	16	5
+883	G00001	f	78	5	19	5
+884	G00001	f	78	6	19	5
+885	G00001	f	78	7	22	5
+886	G00001	f	78	8	27	5
+887	G00001	f	78	9	30	5
+888	G00001	f	78	10	35	5
+889	G00001	f	79	1	11	5
+890	G00001	f	79	2	12	5
+891	G00001	f	79	3	17	5
+892	G00001	f	79	4	18	5
+893	G00001	f	79	5	19	5
+894	G00001	f	79	6	20	5
+895	G00001	f	79	7	23	5
+896	G00001	f	79	8	28	5
+897	G00001	f	79	9	31	5
+898	G00001	f	79	10	36	5
+899	G00001	f	80	1	1	5
+900	G00001	f	80	2	2	5
+901	G00001	f	80	3	13	5
+902	G00001	f	80	4	14	5
+903	G00001	f	80	5	19	5
+904	G00001	f	80	6	19	5
+905	G00001	f	80	7	24	5
+906	G00001	f	80	8	26	5
+907	G00001	f	80	9	32	5
+908	G00001	f	80	10	34	5
+909	G00001	f	81	1	3	5
+910	G00001	f	81	2	4	5
+911	G00001	f	81	3	15	5
+912	G00001	f	81	4	16	5
+913	G00001	f	81	5	19	5
+914	G00001	f	81	6	20	5
+915	G00001	f	81	7	25	5
+916	G00001	f	81	8	27	5
+917	G00001	f	81	9	33	5
+918	G00001	f	81	10	35	5
+919	G00001	f	82	1	5	5
+920	G00001	f	82	2	6	5
+921	G00001	f	82	3	17	5
+922	G00001	f	82	4	18	5
+923	G00001	f	82	5	19	5
+924	G00001	f	82	6	19	5
+925	G00001	f	82	7	21	5
+926	G00001	f	82	8	28	5
+927	G00001	f	82	9	29	5
+928	G00001	f	82	10	36	5
+929	G00001	f	83	1	7	5
+930	G00001	f	83	2	8	5
+931	G00001	f	83	3	13	5
+932	G00001	f	83	4	14	5
+933	G00001	f	83	5	19	5
+934	G00001	f	83	6	20	5
+935	G00001	f	83	7	22	5
+936	G00001	f	83	8	26	5
+937	G00001	f	83	9	30	5
+938	G00001	f	83	10	34	5
+939	G00001	f	84	1	9	5
+940	G00001	f	84	2	10	5
+941	G00001	f	84	3	15	5
+942	G00001	f	84	4	16	5
+943	G00001	f	84	5	19	5
+944	G00001	f	84	6	19	5
+945	G00001	f	84	7	23	5
+946	G00001	f	84	8	27	5
+947	G00001	f	84	9	31	5
+948	G00001	f	84	10	35	5
+949	G00001	f	85	1	11	5
+950	G00001	f	85	2	12	5
+951	G00001	f	85	3	17	5
+952	G00001	f	85	4	18	5
+953	G00001	f	85	5	19	5
+954	G00001	f	85	6	20	5
+955	G00001	f	85	7	24	5
+956	G00001	f	85	8	28	5
+957	G00001	f	85	9	32	5
+958	G00001	f	85	10	36	5
+959	G00001	f	86	1	1	5
+960	G00001	f	86	2	2	5
+961	G00001	f	86	3	13	5
+962	G00001	f	86	4	14	5
+963	G00001	f	86	5	19	5
+964	G00001	f	86	6	19	5
+965	G00001	f	86	7	25	5
+966	G00001	f	86	8	26	5
+967	G00001	f	86	9	33	5
+968	G00001	f	86	10	34	5
 \.
 
 
@@ -12281,6 +12821,7 @@ COPY public.order_line (id, package_code, package_name, portion_name, dish_code,
 504	G00001	Suất thường	Phần chay	M00014	Nấm kho tiêu	\N	5	\N	\N	\N	37	DISH
 505	G00001	Suất thường	Phần chay	M00019	Cơm trắng	\N	9	\N	\N	\N	37	DISH
 506	G00001	Suất thường	Phần chay	M00026	Canh rau củ chay	\N	9	\N	\N	\N	37	DISH
+696	G00001	Suất thường	Phần mặn	M00019	Cơm trắng	\N	160	\N	\N	\N	52	DISH
 507	G00001	Suất thường	Phần chay	M00034	Rau củ xào thập cẩm	\N	9	\N	\N	\N	37	DISH
 508	G00001	Suất thường	Phần mặn	M00001	Gà kho gừng	\N	20	\N	\N	\N	37	DISH
 509	G00001	Suất thường	Phần mặn	M00002	Cá basa kho tộ	\N	20	\N	\N	\N	37	DISH
@@ -12329,6 +12870,245 @@ COPY public.order_line (id, package_code, package_name, portion_name, dish_code,
 552	G00001	Suất thường	Phần mặn	M00019	Cơm trắng	\N	10	\N	\N	\N	40	DISH
 553	G00001	Suất thường	Phần mặn	M00023	Canh rau ngót thịt bằm	\N	10	\N	\N	\N	40	DISH
 554	G00001	Suất thường	Phần mặn	M00031	Bắp cải xào cà chua	\N	10	\N	\N	\N	40	DISH
+555	G00001	Suất thường	Phần mặn	\N	\N	32000	120	120	120	\N	41	PORTION
+556	G00001	Suất thường	Phần chay	\N	\N	32000	28	28	28	\N	41	PORTION
+557	G00001	Suất thường	Phần chay	M00013	Đậu hũ sốt cà chua	\N	12	\N	\N	\N	41	DISH
+558	G00001	Suất thường	Phần chay	M00014	Nấm kho tiêu	\N	16	\N	\N	\N	41	DISH
+559	G00001	Suất thường	Phần chay	M00019	Cơm trắng	\N	28	\N	\N	\N	41	DISH
+560	G00001	Suất thường	Phần chay	M00026	Canh rau củ chay	\N	28	\N	\N	\N	41	DISH
+561	G00001	Suất thường	Phần chay	M00034	Rau củ xào thập cẩm	\N	28	\N	\N	\N	41	DISH
+562	G00001	Suất thường	Phần mặn	M00001	Gà kho gừng	\N	60	\N	\N	\N	41	DISH
+563	G00001	Suất thường	Phần mặn	M00002	Cá basa kho tộ	\N	60	\N	\N	\N	41	DISH
+564	G00001	Suất thường	Phần mặn	M00019	Cơm trắng	\N	120	\N	\N	\N	41	DISH
+565	G00001	Suất thường	Phần mặn	M00021	Canh chua cá	\N	120	\N	\N	\N	41	DISH
+566	G00001	Suất thường	Phần mặn	M00029	Rau muống xào tỏi	\N	120	\N	\N	\N	41	DISH
+567	G00001	Suất thường	Phần mặn	\N	\N	32000	160	160	160	\N	42	PORTION
+568	G00001	Suất thường	Phần chay	\N	\N	32000	36	36	36	\N	42	PORTION
+569	G00001	Suất thường	Phần chay	M00015	Chả chay kho	\N	20	\N	\N	\N	42	DISH
+570	G00001	Suất thường	Phần chay	M00016	Đậu hũ non chiên sả	\N	16	\N	\N	\N	42	DISH
+571	G00001	Suất thường	Phần chay	M00020	Cơm gạo lứt	\N	36	\N	\N	\N	42	DISH
+572	G00001	Suất thường	Phần chay	M00027	Canh nấm chay	\N	36	\N	\N	\N	42	DISH
+573	G00001	Suất thường	Phần chay	M00035	Bông cải xào nấm	\N	36	\N	\N	\N	42	DISH
+574	G00001	Suất thường	Phần mặn	M00003	Thịt kho trứng	\N	80	\N	\N	\N	42	DISH
+575	G00001	Suất thường	Phần mặn	M00004	Sườn ram mặn	\N	80	\N	\N	\N	42	DISH
+576	G00001	Suất thường	Phần mặn	M00019	Cơm trắng	\N	160	\N	\N	\N	42	DISH
+577	G00001	Suất thường	Phần mặn	M00022	Canh bí đỏ thịt bằm	\N	160	\N	\N	\N	42	DISH
+578	G00001	Suất thường	Phần mặn	M00030	Cải thìa xào nấm	\N	160	\N	\N	\N	42	DISH
+579	G00001	Suất thường	Phần mặn	\N	\N	32000	124	124	124	\N	43	PORTION
+580	G00001	Suất thường	Phần chay	\N	\N	32000	28	28	28	\N	43	PORTION
+581	G00001	Suất thường	Phần chay	M00017	Mì căn xào sả ớt	\N	12	\N	\N	\N	43	DISH
+582	G00001	Suất thường	Phần chay	M00018	Gà chay rim	\N	16	\N	\N	\N	43	DISH
+583	G00001	Suất thường	Phần chay	M00019	Cơm trắng	\N	28	\N	\N	\N	43	DISH
+584	G00001	Suất thường	Phần chay	M00028	Canh bí đao chay	\N	28	\N	\N	\N	43	DISH
+585	G00001	Suất thường	Phần chay	M00036	Giá đỗ xào hẹ	\N	28	\N	\N	\N	43	DISH
+586	G00001	Suất thường	Phần mặn	M00005	Cá thu sốt cà	\N	64	\N	\N	\N	43	DISH
+587	G00001	Suất thường	Phần mặn	M00006	Gà chiên nước mắm	\N	60	\N	\N	\N	43	DISH
+588	G00001	Suất thường	Phần mặn	M00019	Cơm trắng	\N	124	\N	\N	\N	43	DISH
+589	G00001	Suất thường	Phần mặn	M00023	Canh rau ngót thịt bằm	\N	124	\N	\N	\N	43	DISH
+590	G00001	Suất thường	Phần mặn	M00031	Bắp cải xào cà chua	\N	124	\N	\N	\N	43	DISH
+591	G00001	Suất thường	Phần mặn	\N	\N	32000	160	160	160	\N	44	PORTION
+592	G00001	Suất thường	Phần chay	\N	\N	32000	40	40	40	\N	44	PORTION
+593	G00001	Suất thường	Phần chay	M00013	Đậu hũ sốt cà chua	\N	20	\N	\N	\N	44	DISH
+594	G00001	Suất thường	Phần chay	M00014	Nấm kho tiêu	\N	20	\N	\N	\N	44	DISH
+595	G00001	Suất thường	Phần chay	M00020	Cơm gạo lứt	\N	40	\N	\N	\N	44	DISH
+596	G00001	Suất thường	Phần chay	M00026	Canh rau củ chay	\N	40	\N	\N	\N	44	DISH
+597	G00001	Suất thường	Phần chay	M00034	Rau củ xào thập cẩm	\N	40	\N	\N	\N	44	DISH
+598	G00001	Suất thường	Phần mặn	M00007	Tôm rim thịt	\N	80	\N	\N	\N	44	DISH
+599	G00001	Suất thường	Phần mặn	M00008	Bò kho	\N	80	\N	\N	\N	44	DISH
+600	G00001	Suất thường	Phần mặn	M00019	Cơm trắng	\N	160	\N	\N	\N	44	DISH
+601	G00001	Suất thường	Phần mặn	M00024	Canh khổ qua nhồi thịt	\N	160	\N	\N	\N	44	DISH
+602	G00001	Suất thường	Phần mặn	M00032	Su su xào trứng	\N	160	\N	\N	\N	44	DISH
+603	G00001	Suất thường	Phần mặn	\N	\N	32000	124	124	124	\N	45	PORTION
+604	G00001	Suất thường	Phần chay	\N	\N	32000	28	28	28	\N	45	PORTION
+605	G00001	Suất thường	Phần chay	M00015	Chả chay kho	\N	16	\N	\N	\N	45	DISH
+606	G00001	Suất thường	Phần chay	M00016	Đậu hũ non chiên sả	\N	12	\N	\N	\N	45	DISH
+607	G00001	Suất thường	Phần chay	M00019	Cơm trắng	\N	28	\N	\N	\N	45	DISH
+608	G00001	Suất thường	Phần chay	M00027	Canh nấm chay	\N	28	\N	\N	\N	45	DISH
+609	G00001	Suất thường	Phần chay	M00035	Bông cải xào nấm	\N	28	\N	\N	\N	45	DISH
+610	G00001	Suất thường	Phần mặn	M00009	Vịt kho gừng	\N	60	\N	\N	\N	45	DISH
+611	G00001	Suất thường	Phần mặn	M00010	Cá lóc kho tiêu	\N	64	\N	\N	\N	45	DISH
+612	G00001	Suất thường	Phần mặn	M00019	Cơm trắng	\N	124	\N	\N	\N	45	DISH
+613	G00001	Suất thường	Phần mặn	M00025	Canh cải thịt bằm	\N	124	\N	\N	\N	45	DISH
+614	G00001	Suất thường	Phần mặn	M00033	Đậu que xào thịt bò	\N	124	\N	\N	\N	45	DISH
+615	G00001	Suất thường	Phần mặn	\N	\N	32000	116	116	116	\N	46	PORTION
+616	G00001	Suất thường	Phần chay	\N	\N	32000	32	32	32	\N	46	PORTION
+617	G00001	Suất thường	Phần chay	M00017	Mì căn xào sả ớt	\N	20	\N	\N	\N	46	DISH
+618	G00001	Suất thường	Phần chay	M00018	Gà chay rim	\N	12	\N	\N	\N	46	DISH
+619	G00001	Suất thường	Phần chay	M00020	Cơm gạo lứt	\N	32	\N	\N	\N	46	DISH
+620	G00001	Suất thường	Phần chay	M00028	Canh bí đao chay	\N	32	\N	\N	\N	46	DISH
+621	G00001	Suất thường	Phần chay	M00036	Giá đỗ xào hẹ	\N	32	\N	\N	\N	46	DISH
+622	G00001	Suất thường	Phần mặn	M00011	Thịt heo quay	\N	56	\N	\N	\N	46	DISH
+623	G00001	Suất thường	Phần mặn	M00012	Chả cá thì là	\N	60	\N	\N	\N	46	DISH
+624	G00001	Suất thường	Phần mặn	M00019	Cơm trắng	\N	116	\N	\N	\N	46	DISH
+625	G00001	Suất thường	Phần mặn	M00021	Canh chua cá	\N	116	\N	\N	\N	46	DISH
+626	G00001	Suất thường	Phần mặn	M00029	Rau muống xào tỏi	\N	116	\N	\N	\N	46	DISH
+627	G00001	Suất thường	Phần mặn	\N	\N	32000	156	156	156	\N	47	PORTION
+628	G00001	Suất thường	Phần chay	\N	\N	32000	40	40	40	\N	47	PORTION
+629	G00001	Suất thường	Phần chay	M00013	Đậu hũ sốt cà chua	\N	16	\N	\N	\N	47	DISH
+630	G00001	Suất thường	Phần chay	M00014	Nấm kho tiêu	\N	24	\N	\N	\N	47	DISH
+631	G00001	Suất thường	Phần chay	M00019	Cơm trắng	\N	40	\N	\N	\N	47	DISH
+632	G00001	Suất thường	Phần chay	M00026	Canh rau củ chay	\N	40	\N	\N	\N	47	DISH
+633	G00001	Suất thường	Phần chay	M00034	Rau củ xào thập cẩm	\N	40	\N	\N	\N	47	DISH
+634	G00001	Suất thường	Phần mặn	M00001	Gà kho gừng	\N	80	\N	\N	\N	47	DISH
+635	G00001	Suất thường	Phần mặn	M00002	Cá basa kho tộ	\N	76	\N	\N	\N	47	DISH
+636	G00001	Suất thường	Phần mặn	M00019	Cơm trắng	\N	156	\N	\N	\N	47	DISH
+637	G00001	Suất thường	Phần mặn	M00022	Canh bí đỏ thịt bằm	\N	156	\N	\N	\N	47	DISH
+638	G00001	Suất thường	Phần mặn	M00030	Cải thìa xào nấm	\N	156	\N	\N	\N	47	DISH
+639	G00001	Suất thường	Phần mặn	\N	\N	32000	124	124	124	\N	48	PORTION
+640	G00001	Suất thường	Phần chay	\N	\N	32000	28	28	28	\N	48	PORTION
+641	G00001	Suất thường	Phần chay	M00015	Chả chay kho	\N	12	\N	\N	\N	48	DISH
+642	G00001	Suất thường	Phần chay	M00016	Đậu hũ non chiên sả	\N	16	\N	\N	\N	48	DISH
+643	G00001	Suất thường	Phần chay	M00020	Cơm gạo lứt	\N	28	\N	\N	\N	48	DISH
+644	G00001	Suất thường	Phần chay	M00027	Canh nấm chay	\N	28	\N	\N	\N	48	DISH
+645	G00001	Suất thường	Phần chay	M00035	Bông cải xào nấm	\N	28	\N	\N	\N	48	DISH
+646	G00001	Suất thường	Phần mặn	M00003	Thịt kho trứng	\N	64	\N	\N	\N	48	DISH
+647	G00001	Suất thường	Phần mặn	M00004	Sườn ram mặn	\N	60	\N	\N	\N	48	DISH
+648	G00001	Suất thường	Phần mặn	M00019	Cơm trắng	\N	124	\N	\N	\N	48	DISH
+649	G00001	Suất thường	Phần mặn	M00023	Canh rau ngót thịt bằm	\N	124	\N	\N	\N	48	DISH
+650	G00001	Suất thường	Phần mặn	M00031	Bắp cải xào cà chua	\N	124	\N	\N	\N	48	DISH
+651	G00001	Suất thường	Phần mặn	\N	\N	32000	152	152	152	\N	49	PORTION
+652	G00001	Suất thường	Phần chay	\N	\N	32000	44	44	44	\N	49	PORTION
+653	G00001	Suất thường	Phần chay	M00017	Mì căn xào sả ớt	\N	24	\N	\N	\N	49	DISH
+654	G00001	Suất thường	Phần chay	M00018	Gà chay rim	\N	20	\N	\N	\N	49	DISH
+655	G00001	Suất thường	Phần chay	M00019	Cơm trắng	\N	44	\N	\N	\N	49	DISH
+656	G00001	Suất thường	Phần chay	M00028	Canh bí đao chay	\N	44	\N	\N	\N	49	DISH
+657	G00001	Suất thường	Phần chay	M00036	Giá đỗ xào hẹ	\N	44	\N	\N	\N	49	DISH
+658	G00001	Suất thường	Phần mặn	M00005	Cá thu sốt cà	\N	72	\N	\N	\N	49	DISH
+659	G00001	Suất thường	Phần mặn	M00006	Gà chiên nước mắm	\N	80	\N	\N	\N	49	DISH
+660	G00001	Suất thường	Phần mặn	M00019	Cơm trắng	\N	152	\N	\N	\N	49	DISH
+661	G00001	Suất thường	Phần mặn	M00024	Canh khổ qua nhồi thịt	\N	152	\N	\N	\N	49	DISH
+662	G00001	Suất thường	Phần mặn	M00032	Su su xào trứng	\N	152	\N	\N	\N	49	DISH
+663	G00001	Suất thường	Phần mặn	\N	\N	32000	120	120	120	\N	50	PORTION
+664	G00001	Suất thường	Phần chay	\N	\N	32000	28	28	28	\N	50	PORTION
+665	G00001	Suất thường	Phần chay	M00013	Đậu hũ sốt cà chua	\N	16	\N	\N	\N	50	DISH
+666	G00001	Suất thường	Phần chay	M00014	Nấm kho tiêu	\N	12	\N	\N	\N	50	DISH
+667	G00001	Suất thường	Phần chay	M00020	Cơm gạo lứt	\N	28	\N	\N	\N	50	DISH
+668	G00001	Suất thường	Phần chay	M00026	Canh rau củ chay	\N	28	\N	\N	\N	50	DISH
+669	G00001	Suất thường	Phần chay	M00034	Rau củ xào thập cẩm	\N	28	\N	\N	\N	50	DISH
+670	G00001	Suất thường	Phần mặn	M00007	Tôm rim thịt	\N	60	\N	\N	\N	50	DISH
+671	G00001	Suất thường	Phần mặn	M00008	Bò kho	\N	60	\N	\N	\N	50	DISH
+672	G00001	Suất thường	Phần mặn	M00019	Cơm trắng	\N	120	\N	\N	\N	50	DISH
+673	G00001	Suất thường	Phần mặn	M00025	Canh cải thịt bằm	\N	120	\N	\N	\N	50	DISH
+674	G00001	Suất thường	Phần mặn	M00033	Đậu que xào thịt bò	\N	120	\N	\N	\N	50	DISH
+675	G00001	Suất thường	Phần mặn	\N	\N	32000	124	124	124	\N	51	PORTION
+676	G00001	Suất thường	Phần chay	\N	\N	32000	28	28	28	\N	51	PORTION
+677	G00001	Suất thường	Phần chay	M00015	Chả chay kho	\N	8	\N	\N	\N	51	DISH
+678	G00001	Suất thường	Phần chay	M00016	Đậu hũ non chiên sả	\N	20	\N	\N	\N	51	DISH
+679	G00001	Suất thường	Phần chay	M00019	Cơm trắng	\N	28	\N	\N	\N	51	DISH
+680	G00001	Suất thường	Phần chay	M00027	Canh nấm chay	\N	28	\N	\N	\N	51	DISH
+681	G00001	Suất thường	Phần chay	M00035	Bông cải xào nấm	\N	28	\N	\N	\N	51	DISH
+682	G00001	Suất thường	Phần mặn	M00009	Vịt kho gừng	\N	64	\N	\N	\N	51	DISH
+683	G00001	Suất thường	Phần mặn	M00010	Cá lóc kho tiêu	\N	60	\N	\N	\N	51	DISH
+684	G00001	Suất thường	Phần mặn	M00019	Cơm trắng	\N	124	\N	\N	\N	51	DISH
+685	G00001	Suất thường	Phần mặn	M00021	Canh chua cá	\N	124	\N	\N	\N	51	DISH
+686	G00001	Suất thường	Phần mặn	M00029	Rau muống xào tỏi	\N	124	\N	\N	\N	51	DISH
+687	G00001	Suất thường	Phần mặn	\N	\N	32000	160	160	160	\N	52	PORTION
+688	G00001	Suất thường	Phần chay	\N	\N	32000	36	36	36	\N	52	PORTION
+689	G00001	Suất thường	Phần chay	M00017	Mì căn xào sả ớt	\N	20	\N	\N	\N	52	DISH
+690	G00001	Suất thường	Phần chay	M00018	Gà chay rim	\N	16	\N	\N	\N	52	DISH
+691	G00001	Suất thường	Phần chay	M00020	Cơm gạo lứt	\N	36	\N	\N	\N	52	DISH
+692	G00001	Suất thường	Phần chay	M00028	Canh bí đao chay	\N	36	\N	\N	\N	52	DISH
+693	G00001	Suất thường	Phần chay	M00036	Giá đỗ xào hẹ	\N	36	\N	\N	\N	52	DISH
+694	G00001	Suất thường	Phần mặn	M00011	Thịt heo quay	\N	80	\N	\N	\N	52	DISH
+695	G00001	Suất thường	Phần mặn	M00012	Chả cá thì là	\N	80	\N	\N	\N	52	DISH
+697	G00001	Suất thường	Phần mặn	M00022	Canh bí đỏ thịt bằm	\N	160	\N	\N	\N	52	DISH
+698	G00001	Suất thường	Phần mặn	M00030	Cải thìa xào nấm	\N	160	\N	\N	\N	52	DISH
+699	G00001	Suất thường	Phần mặn	\N	\N	32000	120	120	117	3 suất bị đổ canh khi vận chuyển, hai bên thống nhất không tính tiền.	53	PORTION
+700	G00001	Suất thường	Phần chay	\N	\N	32000	32	32	32	\N	53	PORTION
+701	G00001	Suất thường	Phần chay	M00013	Đậu hũ sốt cà chua	\N	20	\N	\N	\N	53	DISH
+702	G00001	Suất thường	Phần chay	M00014	Nấm kho tiêu	\N	12	\N	\N	\N	53	DISH
+703	G00001	Suất thường	Phần chay	M00019	Cơm trắng	\N	32	\N	\N	\N	53	DISH
+704	G00001	Suất thường	Phần chay	M00026	Canh rau củ chay	\N	32	\N	\N	\N	53	DISH
+705	G00001	Suất thường	Phần chay	M00034	Rau củ xào thập cẩm	\N	32	\N	\N	\N	53	DISH
+706	G00001	Suất thường	Phần mặn	M00001	Gà kho gừng	\N	56	\N	\N	\N	53	DISH
+707	G00001	Suất thường	Phần mặn	M00002	Cá basa kho tộ	\N	64	\N	\N	\N	53	DISH
+708	G00001	Suất thường	Phần mặn	M00019	Cơm trắng	\N	120	\N	\N	\N	53	DISH
+709	G00001	Suất thường	Phần mặn	M00023	Canh rau ngót thịt bằm	\N	120	\N	\N	\N	53	DISH
+710	G00001	Suất thường	Phần mặn	M00031	Bắp cải xào cà chua	\N	120	\N	\N	\N	53	DISH
+711	G00001	Suất thường	Phần mặn	\N	\N	32000	160	160	160	\N	54	PORTION
+712	G00001	Suất thường	Phần chay	\N	\N	32000	36	36	36	\N	54	PORTION
+713	G00001	Suất thường	Phần chay	M00015	Chả chay kho	\N	16	\N	\N	\N	54	DISH
+714	G00001	Suất thường	Phần chay	M00016	Đậu hũ non chiên sả	\N	20	\N	\N	\N	54	DISH
+715	G00001	Suất thường	Phần chay	M00020	Cơm gạo lứt	\N	36	\N	\N	\N	54	DISH
+716	G00001	Suất thường	Phần chay	M00027	Canh nấm chay	\N	36	\N	\N	\N	54	DISH
+717	G00001	Suất thường	Phần chay	M00035	Bông cải xào nấm	\N	36	\N	\N	\N	54	DISH
+718	G00001	Suất thường	Phần mặn	M00003	Thịt kho trứng	\N	84	\N	\N	\N	54	DISH
+719	G00001	Suất thường	Phần mặn	M00004	Sườn ram mặn	\N	76	\N	\N	\N	54	DISH
+720	G00001	Suất thường	Phần mặn	M00019	Cơm trắng	\N	160	\N	\N	\N	54	DISH
+721	G00001	Suất thường	Phần mặn	M00024	Canh khổ qua nhồi thịt	\N	160	\N	\N	\N	54	DISH
+722	G00001	Suất thường	Phần mặn	M00032	Su su xào trứng	\N	160	\N	\N	\N	54	DISH
+723	G00001	Suất thường	Phần mặn	\N	\N	32000	116	116	116	\N	55	PORTION
+724	G00001	Suất thường	Phần chay	\N	\N	32000	32	32	32	\N	55	PORTION
+725	G00001	Suất thường	Phần chay	M00017	Mì căn xào sả ớt	\N	12	\N	\N	\N	55	DISH
+726	G00001	Suất thường	Phần chay	M00018	Gà chay rim	\N	20	\N	\N	\N	55	DISH
+727	G00001	Suất thường	Phần chay	M00019	Cơm trắng	\N	32	\N	\N	\N	55	DISH
+728	G00001	Suất thường	Phần chay	M00028	Canh bí đao chay	\N	32	\N	\N	\N	55	DISH
+729	G00001	Suất thường	Phần chay	M00036	Giá đỗ xào hẹ	\N	32	\N	\N	\N	55	DISH
+730	G00001	Suất thường	Phần mặn	M00005	Cá thu sốt cà	\N	60	\N	\N	\N	55	DISH
+731	G00001	Suất thường	Phần mặn	M00006	Gà chiên nước mắm	\N	56	\N	\N	\N	55	DISH
+732	G00001	Suất thường	Phần mặn	M00019	Cơm trắng	\N	116	\N	\N	\N	55	DISH
+733	G00001	Suất thường	Phần mặn	M00025	Canh cải thịt bằm	\N	116	\N	\N	\N	55	DISH
+734	G00001	Suất thường	Phần mặn	M00033	Đậu que xào thịt bò	\N	116	\N	\N	\N	55	DISH
+735	G00001	Suất thường	Phần mặn	\N	\N	32000	120	120	120	\N	56	PORTION
+736	G00001	Suất thường	Phần chay	\N	\N	32000	32	32	32	\N	56	PORTION
+737	G00001	Suất thường	Phần chay	M00013	Đậu hũ sốt cà chua	\N	24	\N	\N	\N	56	DISH
+738	G00001	Suất thường	Phần chay	M00014	Nấm kho tiêu	\N	8	\N	\N	\N	56	DISH
+739	G00001	Suất thường	Phần chay	M00020	Cơm gạo lứt	\N	32	\N	\N	\N	56	DISH
+740	G00001	Suất thường	Phần chay	M00026	Canh rau củ chay	\N	32	\N	\N	\N	56	DISH
+741	G00001	Suất thường	Phần chay	M00034	Rau củ xào thập cẩm	\N	32	\N	\N	\N	56	DISH
+742	G00001	Suất thường	Phần mặn	M00007	Tôm rim thịt	\N	56	\N	\N	\N	56	DISH
+743	G00001	Suất thường	Phần mặn	M00008	Bò kho	\N	64	\N	\N	\N	56	DISH
+744	G00001	Suất thường	Phần mặn	M00019	Cơm trắng	\N	120	\N	\N	\N	56	DISH
+745	G00001	Suất thường	Phần mặn	M00021	Canh chua cá	\N	120	\N	\N	\N	56	DISH
+746	G00001	Suất thường	Phần mặn	M00029	Rau muống xào tỏi	\N	120	\N	\N	\N	56	DISH
+747	G00001	Suất thường	Phần mặn	\N	\N	32000	164	164	164	\N	57	PORTION
+748	G00001	Suất thường	Phần chay	\N	\N	32000	36	36	36	\N	57	PORTION
+749	G00001	Suất thường	Phần chay	M00015	Chả chay kho	\N	20	\N	\N	\N	57	DISH
+750	G00001	Suất thường	Phần chay	M00016	Đậu hũ non chiên sả	\N	16	\N	\N	\N	57	DISH
+751	G00001	Suất thường	Phần chay	M00019	Cơm trắng	\N	36	\N	\N	\N	57	DISH
+752	G00001	Suất thường	Phần chay	M00027	Canh nấm chay	\N	36	\N	\N	\N	57	DISH
+753	G00001	Suất thường	Phần chay	M00035	Bông cải xào nấm	\N	36	\N	\N	\N	57	DISH
+754	G00001	Suất thường	Phần mặn	M00009	Vịt kho gừng	\N	80	\N	\N	\N	57	DISH
+755	G00001	Suất thường	Phần mặn	M00010	Cá lóc kho tiêu	\N	84	\N	\N	\N	57	DISH
+756	G00001	Suất thường	Phần mặn	M00019	Cơm trắng	\N	164	\N	\N	\N	57	DISH
+757	G00001	Suất thường	Phần mặn	M00022	Canh bí đỏ thịt bằm	\N	164	\N	\N	\N	57	DISH
+758	G00001	Suất thường	Phần mặn	M00030	Cải thìa xào nấm	\N	164	\N	\N	\N	57	DISH
+759	G00001	Suất thường	Phần mặn	\N	\N	32000	120	120	120	\N	58	PORTION
+760	G00001	Suất thường	Phần chay	\N	\N	32000	32	32	32	\N	58	PORTION
+761	G00001	Suất thường	Phần chay	M00017	Mì căn xào sả ớt	\N	12	\N	\N	\N	58	DISH
+762	G00001	Suất thường	Phần chay	M00018	Gà chay rim	\N	20	\N	\N	\N	58	DISH
+763	G00001	Suất thường	Phần chay	M00020	Cơm gạo lứt	\N	32	\N	\N	\N	58	DISH
+764	G00001	Suất thường	Phần chay	M00028	Canh bí đao chay	\N	32	\N	\N	\N	58	DISH
+765	G00001	Suất thường	Phần chay	M00036	Giá đỗ xào hẹ	\N	32	\N	\N	\N	58	DISH
+766	G00001	Suất thường	Phần mặn	M00011	Thịt heo quay	\N	64	\N	\N	\N	58	DISH
+767	G00001	Suất thường	Phần mặn	M00012	Chả cá thì là	\N	56	\N	\N	\N	58	DISH
+768	G00001	Suất thường	Phần mặn	M00019	Cơm trắng	\N	120	\N	\N	\N	58	DISH
+769	G00001	Suất thường	Phần mặn	M00023	Canh rau ngót thịt bằm	\N	120	\N	\N	\N	58	DISH
+770	G00001	Suất thường	Phần mặn	M00031	Bắp cải xào cà chua	\N	120	\N	\N	\N	58	DISH
+771	G00001	Suất thường	Phần mặn	\N	\N	32000	160	160	\N	\N	59	PORTION
+772	G00001	Suất thường	Phần chay	\N	\N	32000	36	36	\N	\N	59	PORTION
+773	G00001	Suất thường	Phần chay	M00013	Đậu hũ sốt cà chua	\N	16	\N	\N	\N	59	DISH
+774	G00001	Suất thường	Phần chay	M00014	Nấm kho tiêu	\N	20	\N	\N	\N	59	DISH
+775	G00001	Suất thường	Phần chay	M00019	Cơm trắng	\N	36	\N	\N	\N	59	DISH
+776	G00001	Suất thường	Phần chay	M00026	Canh rau củ chay	\N	36	\N	\N	\N	59	DISH
+777	G00001	Suất thường	Phần chay	M00034	Rau củ xào thập cẩm	\N	36	\N	\N	\N	59	DISH
+778	G00001	Suất thường	Phần mặn	M00001	Gà kho gừng	\N	80	\N	\N	\N	59	DISH
+779	G00001	Suất thường	Phần mặn	M00002	Cá basa kho tộ	\N	80	\N	\N	\N	59	DISH
+780	G00001	Suất thường	Phần mặn	M00019	Cơm trắng	\N	160	\N	\N	\N	59	DISH
+781	G00001	Suất thường	Phần mặn	M00024	Canh khổ qua nhồi thịt	\N	160	\N	\N	\N	59	DISH
+782	G00001	Suất thường	Phần mặn	M00032	Su su xào trứng	\N	160	\N	\N	\N	59	DISH
+783	G00001	Suất thường	Phần mặn	\N	\N	32000	124	\N	\N	\N	60	PORTION
+784	G00001	Suất thường	Phần chay	\N	\N	32000	28	\N	\N	\N	60	PORTION
+785	G00001	Suất thường	Phần chay	M00015	Chả chay kho	\N	20	\N	\N	\N	60	DISH
+786	G00001	Suất thường	Phần chay	M00016	Đậu hũ non chiên sả	\N	8	\N	\N	\N	60	DISH
+787	G00001	Suất thường	Phần chay	M00020	Cơm gạo lứt	\N	28	\N	\N	\N	60	DISH
+788	G00001	Suất thường	Phần chay	M00027	Canh nấm chay	\N	28	\N	\N	\N	60	DISH
+789	G00001	Suất thường	Phần chay	M00035	Bông cải xào nấm	\N	28	\N	\N	\N	60	DISH
+790	G00001	Suất thường	Phần mặn	M00003	Thịt kho trứng	\N	60	\N	\N	\N	60	DISH
+791	G00001	Suất thường	Phần mặn	M00004	Sườn ram mặn	\N	64	\N	\N	\N	60	DISH
+792	G00001	Suất thường	Phần mặn	M00019	Cơm trắng	\N	124	\N	\N	\N	60	DISH
+793	G00001	Suất thường	Phần mặn	M00025	Canh cải thịt bằm	\N	124	\N	\N	\N	60	DISH
+794	G00001	Suất thường	Phần mặn	M00033	Đậu que xào thịt bò	\N	124	\N	\N	\N	60	DISH
 \.
 
 
@@ -12350,6 +13130,9 @@ COPY public.payment (id, code, requested_amount, amount, paid_date, transaction_
 1	PM-2026-00001	11550000	11550000	2026-11-12	FT2611001234	RECORDED	\N	1	1	1	MANUAL	2026-11-11 10:00:00+07	2	2026-11-12 15:00:00+07	3	\N	\N	0
 2	PM-2026-00002	11480000	11480000	2026-11-19	FT2611002468	RECORDED	\N	2	1	1	MANUAL	2026-11-18 10:00:00+07	2	2026-11-19 15:00:00+07	3	\N	\N	0
 3	PM-2026-00003	11435000	5718000	2026-11-26	FT2611003702	RECORDED	\N	3	1	1	MANUAL	2026-11-25 10:00:00+07	2	2026-11-26 15:00:00+07	3	\N	\N	0
+4	PM-2026-00004	27136000	26136000	2026-11-12	FT2611009001	VOIDED	Ghi nhầm số tiền, thực nhận đủ theo sao kê.	4	1	1	MANUAL	2026-11-11 10:00:00+07	325	2026-11-12 15:00:00+07	3	2026-11-12 16:00:00+07	3	0
+5	PM-2026-00005	27136000	27136000	2026-11-12	FT2611009001	RECORDED	\N	4	1	1	MANUAL	2026-11-12 16:30:00+07	3	2026-11-12 16:30:00+07	3	\N	\N	0
+6	PM-2026-00006	26880000	\N	\N	\N	PENDING	\N	5	1	\N	\N	2026-11-27 14:00:00+07	325	\N	\N	\N	\N	0
 \.
 
 
@@ -12407,6 +13190,88 @@ COPY public.portion_dish_group (id, role, selection_quantity, portion_id, dish_c
 28	SIDE	1	7	6
 29	SIDE	1	7	4
 30	SIDE	1	7	3
+195	MAIN	1	48	1
+196	SIDE	1	48	6
+197	SIDE	1	48	4
+198	SIDE	1	48	3
+199	MAIN	1	49	2
+200	SIDE	1	49	7
+201	SIDE	1	49	5
+202	SIDE	1	49	3
+203	MAIN	1	50	1
+204	SIDE	1	50	6
+205	SIDE	1	50	4
+206	SIDE	1	50	3
+207	MAIN	1	51	2
+208	SIDE	1	51	7
+209	SIDE	1	51	5
+210	SIDE	1	51	3
+211	MAIN	1	52	1
+212	SIDE	1	52	6
+213	SIDE	1	52	4
+214	SIDE	1	52	3
+215	MAIN	1	53	2
+216	SIDE	1	53	7
+217	SIDE	1	53	5
+218	SIDE	1	53	3
+219	MAIN	1	54	1
+220	SIDE	1	54	6
+221	SIDE	1	54	4
+222	SIDE	1	54	3
+223	MAIN	1	55	2
+224	SIDE	1	55	7
+225	SIDE	1	55	5
+226	SIDE	1	55	3
+227	MAIN	2	56	1
+228	SIDE	1	56	6
+229	SIDE	1	56	4
+230	SIDE	1	56	3
+231	SIDE	1	56	8
+232	MAIN	1	57	1
+233	SIDE	1	57	6
+234	SIDE	1	57	4
+235	SIDE	1	57	3
+236	MAIN	1	58	2
+237	SIDE	1	58	7
+238	SIDE	1	58	5
+239	SIDE	1	58	3
+240	MAIN	1	59	1
+241	SIDE	1	59	6
+242	SIDE	1	59	4
+243	SIDE	1	59	3
+244	MAIN	1	60	2
+245	SIDE	1	60	7
+246	SIDE	1	60	5
+247	SIDE	1	60	3
+248	MAIN	1	61	1
+249	SIDE	1	61	6
+250	SIDE	1	61	4
+251	SIDE	1	61	3
+252	MAIN	1	62	2
+253	SIDE	1	62	7
+254	SIDE	1	62	5
+255	SIDE	1	62	3
+256	MAIN	1	63	1
+257	SIDE	1	63	6
+258	SIDE	1	63	4
+259	SIDE	1	63	3
+260	MAIN	1	64	2
+261	SIDE	1	64	7
+262	SIDE	1	64	5
+263	SIDE	1	64	3
+264	MAIN	2	65	1
+265	SIDE	1	65	6
+266	SIDE	1	65	4
+267	SIDE	1	65	3
+268	SIDE	1	65	8
+269	MAIN	1	66	1
+270	SIDE	1	66	6
+271	SIDE	1	66	4
+272	SIDE	1	66	3
+273	MAIN	1	67	2
+274	SIDE	1	67	7
+275	SIDE	1	67	5
+276	SIDE	1	67	3
 \.
 
 
@@ -12452,6 +13317,108 @@ COPY public.portion_item (portion_dish_group_id, dish_structure_item_id) FROM st
 28	9
 29	7
 30	5
+195	1
+195	2
+196	9
+197	7
+198	5
+199	3
+199	4
+200	10
+201	8
+202	6
+203	1
+203	2
+204	9
+205	7
+206	5
+207	3
+207	4
+208	10
+209	8
+210	6
+211	1
+211	2
+212	9
+213	7
+214	5
+215	3
+215	4
+216	10
+217	8
+218	6
+219	1
+219	2
+220	9
+221	7
+222	5
+223	3
+223	4
+224	10
+225	8
+226	6
+227	1
+227	2
+228	9
+229	7
+230	5
+231	11
+232	1
+232	2
+233	9
+234	7
+235	5
+236	3
+236	4
+237	10
+238	8
+239	6
+240	1
+240	2
+241	9
+242	7
+243	5
+244	3
+244	4
+245	10
+246	8
+247	6
+248	1
+248	2
+249	9
+250	7
+251	5
+252	3
+252	4
+253	10
+254	8
+255	6
+256	1
+256	2
+257	9
+258	7
+259	5
+260	3
+260	4
+261	10
+262	8
+263	6
+264	1
+264	2
+265	9
+266	7
+267	5
+268	11
+269	1
+269	2
+270	9
+271	7
+272	5
+273	3
+273	4
+274	10
+275	8
+276	6
 \.
 
 
@@ -12482,6 +13449,7 @@ COPY public.supplier_code_counter (supplier_id, prefix, last_no) FROM stdin;
 11	G	2
 12	G	2
 13	G	2
+14	G	2
 \.
 
 
@@ -12519,6 +13487,9 @@ COPY public.supplier_meal_type (supplier_id, meal_type_id) FROM stdin;
 13	2
 13	3
 13	1
+14	2
+14	3
+14	1
 \.
 
 
@@ -12588,6 +13559,9 @@ COPY public.supplier_ward (supplier_id, ward_id) FROM stdin;
 13	26824
 13	27013
 13	25760
+14	26824
+14	27013
+14	25760
 \.
 
 
@@ -12622,6 +13596,8 @@ COPY public.template_price_item (id, sample_price, supplier_id, meal_package_id)
 24	43000	12	27
 25	29000	13	28
 26	41000	13	29
+27	29000	14	63
+28	41000	14	64
 \.
 
 
@@ -12642,7 +13618,9 @@ COPY public.verification_submission (id, submitted_at, status, reason, reviewed_
 10	2026-11-12 09:00:00+07	VERIFIED	\N	2026-11-14 10:00:00+07	10	137	registration/demo-license-9.pdf	giay-phep-kinh-doanh.pdf	0
 11	2026-11-13 09:00:00+07	VERIFIED	\N	2026-11-15 10:00:00+07	11	138	registration/demo-license-10.pdf	giay-phep-kinh-doanh.pdf	0
 12	2026-11-14 09:00:00+07	SUBMITTED	\N	\N	12	139	registration/demo-license-11.pdf	giay-phep-kinh-doanh.pdf	0
-13	2026-11-15 09:00:00+07	SUBMITTED	\N	\N	13	140	registration/demo-license-12.pdf	giay-phep-kinh-doanh.pdf	0
+13	2026-11-15 09:00:00+07	NEEDS_INFO	Bản scan giấy phép kinh doanh bị mờ, đề nghị tải lại bản rõ nét.	2026-11-18 10:00:00+07	13	1	registration/demo-license-12.pdf	giay-phep-kinh-doanh.pdf	0
+14	2026-11-25 09:00:00+07	RESUBMITTED	\N	\N	13	140	registration/demo-license-12.pdf	giay-phep-kinh-doanh.pdf	0
+15	2026-11-24 09:00:00+07	NEEDS_INFO	Giấy chứng nhận an toàn thực phẩm chưa có trong hồ sơ, đề nghị bổ sung.	2026-11-26 10:00:00+07	14	1	registration/demo-license-12.pdf	giay-phep-kinh-doanh.pdf	0
 \.
 
 
@@ -12657,7 +13635,7 @@ SELECT pg_catalog.setval('public.account_token_id_seq', 2, true);
 -- Name: address_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.address_id_seq', 20, true);
+SELECT pg_catalog.setval('public.address_id_seq', 67, true);
 
 
 --
@@ -12671,7 +13649,7 @@ SELECT pg_catalog.setval('public.bank_id_seq', 31, true);
 -- Name: company_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.company_id_seq', 6, true);
+SELECT pg_catalog.setval('public.company_id_seq', 36, true);
 
 
 --
@@ -12685,14 +13663,14 @@ SELECT pg_catalog.setval('public.company_lock_log_id_seq', 1, true);
 -- Name: contract_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.contract_id_seq', 1, true);
+SELECT pg_catalog.setval('public.contract_id_seq', 19, true);
 
 
 --
 -- Name: contract_scope_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.contract_scope_id_seq', 2, true);
+SELECT pg_catalog.setval('public.contract_scope_id_seq', 20, true);
 
 
 --
@@ -12706,7 +13684,7 @@ SELECT pg_catalog.setval('public.contract_template_id_seq', 1, true);
 -- Name: contract_termination_request_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.contract_termination_request_id_seq', 1, false);
+SELECT pg_catalog.setval('public.contract_termination_request_id_seq', 10, true);
 
 
 --
@@ -12720,21 +13698,21 @@ SELECT pg_catalog.setval('public.default_dish_id_seq', 8, true);
 -- Name: delivery_address_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.delivery_address_id_seq', 1, true);
+SELECT pg_catalog.setval('public.delivery_address_id_seq', 19, true);
 
 
 --
 -- Name: department_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.department_id_seq', 11, true);
+SELECT pg_catalog.setval('public.department_id_seq', 101, true);
 
 
 --
 -- Name: dish_category_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.dish_category_id_seq', 56, true);
+SELECT pg_catalog.setval('public.dish_category_id_seq', 60, true);
 
 
 --
@@ -12755,35 +13733,35 @@ SELECT pg_catalog.setval('public.dish_structure_item_id_seq', 11, true);
 -- Name: employee_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.employee_id_seq', 126, true);
+SELECT pg_catalog.setval('public.employee_id_seq', 356, true);
 
 
 --
 -- Name: invitation_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.invitation_id_seq', 7, true);
+SELECT pg_catalog.setval('public.invitation_id_seq', 28, true);
 
 
 --
 -- Name: kitchen_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.kitchen_id_seq', 13, true);
+SELECT pg_catalog.setval('public.kitchen_id_seq', 14, true);
 
 
 --
 -- Name: meal_order_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.meal_order_id_seq', 40, true);
+SELECT pg_catalog.setval('public.meal_order_id_seq', 60, true);
 
 
 --
 -- Name: meal_package_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.meal_package_id_seq', 29, true);
+SELECT pg_catalog.setval('public.meal_package_id_seq', 64, true);
 
 
 --
@@ -12797,7 +13775,7 @@ SELECT pg_catalog.setval('public.meal_registration_id_seq', 1274, true);
 -- Name: meal_shift_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.meal_shift_id_seq', 2, true);
+SELECT pg_catalog.setval('public.meal_shift_id_seq', 4, true);
 
 
 --
@@ -12818,7 +13796,7 @@ SELECT pg_catalog.setval('public.menu_cell_history_id_seq', 1, false);
 -- Name: menu_cell_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.menu_cell_id_seq', 708, true);
+SELECT pg_catalog.setval('public.menu_cell_id_seq', 968, true);
 
 
 --
@@ -12832,21 +13810,21 @@ SELECT pg_catalog.setval('public.notification_outbox_id_seq', 13, true);
 -- Name: order_line_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.order_line_id_seq', 554, true);
+SELECT pg_catalog.setval('public.order_line_id_seq', 794, true);
 
 
 --
 -- Name: partnership_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.partnership_id_seq', 2, true);
+SELECT pg_catalog.setval('public.partnership_id_seq', 21, true);
 
 
 --
 -- Name: payment_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.payment_id_seq', 3, true);
+SELECT pg_catalog.setval('public.payment_id_seq', 6, true);
 
 
 --
@@ -12867,28 +13845,28 @@ SELECT pg_catalog.setval('public.pending_registration_id_seq', 2, true);
 -- Name: portion_dish_group_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.portion_dish_group_id_seq', 30, true);
+SELECT pg_catalog.setval('public.portion_dish_group_id_seq', 276, true);
 
 
 --
 -- Name: portion_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.portion_id_seq', 7, true);
+SELECT pg_catalog.setval('public.portion_id_seq', 67, true);
 
 
 --
 -- Name: price_list_package_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.price_list_package_id_seq', 3, true);
+SELECT pg_catalog.setval('public.price_list_package_id_seq', 36, true);
 
 
 --
 -- Name: price_list_version_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.price_list_version_id_seq', 2, true);
+SELECT pg_catalog.setval('public.price_list_version_id_seq', 29, true);
 
 
 --
@@ -12909,28 +13887,28 @@ SELECT pg_catalog.setval('public.refresh_token_id_seq', 203, true);
 -- Name: serving_menu_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.serving_menu_id_seq', 3, true);
+SELECT pg_catalog.setval('public.serving_menu_id_seq', 5, true);
 
 
 --
 -- Name: shift_day_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.shift_day_id_seq', 60, true);
+SELECT pg_catalog.setval('public.shift_day_id_seq', 86, true);
 
 
 --
 -- Name: statement_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.statement_id_seq', 3, true);
+SELECT pg_catalog.setval('public.statement_id_seq', 6, true);
 
 
 --
 -- Name: supplier_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.supplier_id_seq', 13, true);
+SELECT pg_catalog.setval('public.supplier_id_seq', 14, true);
 
 
 --
@@ -12944,21 +13922,21 @@ SELECT pg_catalog.setval('public.supplier_menu_photo_id_seq', 1, false);
 -- Name: template_price_item_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.template_price_item_id_seq', 26, true);
+SELECT pg_catalog.setval('public.template_price_item_id_seq', 28, true);
 
 
 --
 -- Name: user_account_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.user_account_id_seq', 140, true);
+SELECT pg_catalog.setval('public.user_account_id_seq', 371, true);
 
 
 --
 -- Name: verification_submission_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.verification_submission_id_seq', 13, true);
+SELECT pg_catalog.setval('public.verification_submission_id_seq', 15, true);
 
 
 --
@@ -12972,11 +13950,10 @@ SELECT pg_catalog.setval('public.ward_id_seq', 32248, true);
 -- Name: weekly_menu_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.weekly_menu_id_seq', 6, true);
+SELECT pg_catalog.setval('public.weekly_menu_id_seq', 12, true);
 
 
 --
 -- PostgreSQL database dump complete
 --
-
 
