@@ -38,6 +38,9 @@ public class NotificationOutbox {
     /** File đính kèm đọc khi gửi (thiết kế đợt 5 mục 8, đề xuất 14). */
     private String attachmentFileKey;
     private String attachmentName;
+    /** V29: gửi thay một tổ chức; null là email của nền tảng. */
+    private String senderName;
+    private String replyTo;
 
     /** UC-41 (V22): thông báo trong hệ thống khi email có liên kết tới một trang của ứng dụng. */
     private boolean inApp;
@@ -63,6 +66,12 @@ public class NotificationOutbox {
     public NotificationOutbox attach(String fileKey, String name) {
         this.attachmentFileKey = fileKey;
         this.attachmentName = name;
+        return this;
+    }
+
+    public NotificationOutbox onBehalf(String senderName, String replyTo) {
+        this.senderName = senderName;
+        this.replyTo = replyTo;
         return this;
     }
 
