@@ -1,16 +1,15 @@
 import { useState } from "react";
 import { Link } from "react-router";
-import { toast } from "sonner";
 import { ConfirmDialog } from "@/components/confirm-dialog";
 import { ReasonDialog } from "@/components/reason-dialog";
 import { Button } from "@/components/ui/button";
-import { ApiError } from "@/lib/api/client";
 import { formatDate, formatDateTime, todayIso } from "@/lib/format";
 import {
   useActivatePriceList, useConfirmPriceList, useRejectPriceList, useWithdrawPriceList,
-  type ActionResult, type PriceListDetail, type Side,
+  type PriceListDetail, type Side,
 } from "../api/price-lists";
 import { dong, MSG, portionLines, versionLabel } from "../price-list-schema";
+import { runAction as run } from "../run-action";
 import { PriceListDiffBlock } from "./price-list-diff";
 import { PriceListBadge } from "./status-badge";
 
@@ -32,14 +31,6 @@ export function PriceListView({ side, detail: d }: { side: Side; detail: PriceLi
   const no = d.versionNo;
   const back = side === "supplier" ? `/supplier/customers/${d.partnershipId}` : `/company/partners/${d.partnershipId}`;
 
-  // 409 (trạng thái đã đổi): toast lỗi, hook đã tải lại chi tiết; lỗi khác ném tiếp để hộp thoại hiện câu lỗi.
-  const run = async (call: () => Promise<ActionResult>) => {
-    try {
-      toast.success((await call()).message);
-    } catch (e) {
-      if (e instanceof ApiError && e.status === 409) toast.error(e.message); else throw e;
-    }
-  };
   const canActivate = d.status === "CONFIRMED" && !!d.effectiveDate && d.effectiveDate <= todayIso();
 
   return (

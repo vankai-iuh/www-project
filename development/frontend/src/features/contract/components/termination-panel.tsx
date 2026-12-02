@@ -13,6 +13,7 @@ import { formatDate, formatDateTime, todayIso } from "@/lib/format";
 import { useRequestTermination, useTerminationAction, type ContractDetail, type ContractResult, type Termination } from "../api/contracts";
 import type { Side } from "../api/price-lists";
 import { KIND_LABEL, SIDE_LABEL, statusLabel, terminationState, validateTermination } from "../termination-rules";
+import { runAction as run } from "../run-action";
 
 const card = "space-y-3 rounded-2xl bg-card p-4 shadow-card md:p-5";
 const text = "text-[0.9375rem]";
@@ -29,14 +30,6 @@ export function TerminationPanel({ side, detail: d }: { side: Side; detail: Cont
   const [dialog, setDialog] = useState<"terminate" | "cancel" | "accept" | "reject" | "withdraw" | "notice">();
   if (!open && !request && !notice && d.terminationRequests.length === 0) return null;
 
-  // 409 (trạng thái đã đổi): toast lỗi và đóng hộp, hook đã tải lại chi tiết; lỗi khác ném tiếp để hộp thoại hiện câu lỗi.
-  const run = async (call: () => Promise<ContractResult>) => {
-    try {
-      toast.success((await call()).message);
-    } catch (e) {
-      if (e instanceof ApiError && e.status === 409) toast.error(e.message); else throw e;
-    }
-  };
   const close = () => setDialog(undefined);
   const theirs = open && open.side !== mine;
   const cancel = open?.kind === "CANCEL";
