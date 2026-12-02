@@ -97,7 +97,7 @@ public class SupplierSearchService {
      * công ty, BR-12.2), chuỗi rỗng là mọi khu vực.
      */
     @Transactional(readOnly = true)
-    public SupplierSearchResponse search(CurrentUser user, String q, String wardId, Integer minCapacity,
+    public SupplierSearchResponse search(CurrentUser user, String q, String wardId, Long provinceId, Integer minCapacity,
             Boolean vegetarian, Long mealTypeId, BigDecimal maxPrice, String sort, Boolean interpret, int page) {
         boolean badSort = sort != null && !sort.equals(SORT_ASC) && !sort.equals(SORT_DESC)
                 && !sort.equals(SORT_RELEVANCE);
@@ -125,9 +125,10 @@ public class SupplierSearchService {
         } else {
             ward = parseId(wardId);
         }
-        Page<SearchRow> rows = key != null && index.available()
-                ? semanticPage(key, q.strip(), ward, minCapacity, vegetarian, mealTypeId, maxPrice, sort, page)
-                : suppliers.search(key, ward, minCapacity, vegetarian, mealTypeId, maxPrice,
+        // "Tìm đúng nguyên văn" (interpret=false) chỉ khớp chữ, không lấy thêm kết quả gần nghĩa.
+        Page<SearchRow> rows = key != null && index.available() && !Boolean.FALSE.equals(interpret)
+                ? semanticPage(key, q.strip(), ward, provinceId, minCapacity, vegetarian, mealTypeId, maxPrice, sort, page)
+                : suppliers.search(key, ward, provinceId, minCapacity, vegetarian, mealTypeId, maxPrice,
                         SORT_DESC.equals(sort), PageRequest.of(page, PAGE_SIZE));
         List<Long> ids = rows.map(SearchRow::getId).toList();
         Map<Long, List<String>> wardNames = group(ids.isEmpty() ? List.of() : suppliers.findDeliveryWardNames(ids));
@@ -151,14 +152,14 @@ public class SupplierSearchService {
      * Tìm kiếm ngữ nghĩa, bước 9: ứng viên là khớp tên (thứ tự như tìm kiếm cũ) rồi gần nghĩa (điểm giảm dần), lọc
      * bằng cùng SEARCH_WHERE, phân trang trong bộ nhớ. Tối đa 2 x candidateLimit ứng viên.
      */
-    private Page<SearchRow> semanticPage(String key, String query, Long ward, Integer minCapacity, Boolean vegetarian,
+    private Page<SearchRow> semanticPage(String key, String query, Long ward, Long provinceId, Integer minCapacity, Boolean vegetarian,
             Long mealTypeId, BigDecimal maxPrice, String sort, int page) {
-        List<Long> byName = suppliers.search(key, ward, minCapacity, vegetarian, mealTypeId, maxPrice, false,
+        List<Long> byName = suppliers.search(key, ward, provinceId, minCapacity, vegetarian, mealTypeId, maxPrice, false,
                 PageRequest.of(0, ai.candidateLimit())).map(SearchRow::getId).toList();
         Map<Long, Double> byMeaning = semanticCandidates(query);
         List<Long> order = Stream.concat(byName.stream(), byMeaning.keySet().stream()).distinct().toList();
         Map<Long, SearchRow> found = order.isEmpty() ? Map.of()
-                : suppliers.searchAmong(order, null, ward, minCapacity, vegetarian, mealTypeId, maxPrice).stream()
+                : suppliers.searchAmong(order, null, ward, provinceId, minCapacity, vegetarian, mealTypeId, maxPrice).stream()
                         .collect(Collectors.toMap(SearchRow::getId, Function.identity()));
         List<SearchRow> ranked = new ArrayList<>(order.stream().map(found::get).filter(Objects::nonNull).toList());
         if (SORT_ASC.equals(sort) || SORT_DESC.equals(sort)) {

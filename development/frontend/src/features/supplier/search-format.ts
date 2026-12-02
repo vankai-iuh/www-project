@@ -36,6 +36,7 @@ export function toSearchQuery(f: SearchFilter, sendWard: boolean, page: number) 
   return {
     q: f.q.trim() || undefined,
     wardId: sendWard ? f.wardId : undefined,
+    provinceId: positive(f.province),
     minCapacity: positive(f.minCapacity),
     vegetarian: f.vegetarian || undefined,
     mealTypeId: f.mealTypeId === ALL ? undefined : Number(f.mealTypeId),
