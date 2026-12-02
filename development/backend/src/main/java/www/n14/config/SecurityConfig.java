@@ -6,6 +6,7 @@ import javax.crypto.SecretKey;
 import javax.crypto.spec.SecretKeySpec;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.security.authentication.DisabledException;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
@@ -13,6 +14,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.oauth2.jose.jws.MacAlgorithm;
 import org.springframework.security.oauth2.jwt.JwtDecoder;
 import org.springframework.security.oauth2.jwt.JwtEncoder;
+import org.springframework.security.oauth2.jwt.JwtException;
 import org.springframework.security.oauth2.jwt.NimbusJwtDecoder;
 import org.springframework.security.oauth2.jwt.NimbusJwtEncoder;
 import org.springframework.security.oauth2.server.resource.web.BearerTokenResolver;
@@ -56,7 +58,7 @@ public class SecurityConfig {
             throws Exception {
         return http
                 .csrf(csrf -> csrf.disable())
-                .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+                .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS)) // Không sử dụng http session, nên ở mỗi request sẽ khởi tạo lại Current User lấy từ DB
                 .authorizeHttpRequests(a -> a
                         .requestMatchers("/api/account/auth/**", "/api/public/**",
                                 "/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html",
@@ -75,24 +77,25 @@ public class SecurityConfig {
     }
 
     /**
-     * API công khai đọc người gọi nếu có (UC-12: khu vực mặc định, quan hệ hợp tác) nhưng token sai, hết hạn hoặc
-     * tài khoản không còn hoạt động thì xem như khách thay vì 401. API khác giữ cách xử lý mặc định.
+     * API công khai đọc người gọi nếu có (UC-12: quan hệ hợp tác, lời mời đang chờ). Tài khoản không còn hoạt động
+     * thì xem như khách. Token hết hạn hoặc sai thì vẫn trả 401 như API khác, để frontend làm mới token rồi gửi lại;
+     * nếu xem như khách, người đã đăng nhập sẽ thấy giao diện của khách tới khi một API khác trả 401.
      */
     private static BearerTokenResolver optionalOnPublic(CurrentUserConverter currentUser, JwtDecoder jwtDecoder) {
         DefaultBearerTokenResolver standard = new DefaultBearerTokenResolver();
         return request -> {
-            if (!request.getRequestURI().startsWith("/api/public/")) {
-                return standard.resolve(request);
+            String token = standard.resolve(request);
+            if (token == null || !request.getRequestURI().startsWith("/api/public/")) {
+                return token;
             }
             try {
-                String token = standard.resolve(request);
-                if (token != null) {
-                    currentUser.convert(jwtDecoder.decode(token));
-                }
-                return token;
-            } catch (RuntimeException invalid) {
+                currentUser.convert(jwtDecoder.decode(token));
+            } catch (DisabledException inactive) {
                 return null;
+            } catch (JwtException expiredOrInvalid) {
+                // Trả token để bộ xác thực mặc định từ chối với 401.
             }
+            return token;
         };
     }
 }
