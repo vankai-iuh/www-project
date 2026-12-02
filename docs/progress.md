@@ -3,6 +3,13 @@
 > Mỗi lần thay đổi tài liệu hoặc code thì thêm **một mục ở đầu file**. File này là "ảnh chụp" tiến độ theo thời gian; trạng thái hiện tại xem `docs/STATUS.md`.
 > Mẫu: `## YYYY-MM-DD HH:MM — <người> — <tóm tắt>` · Nội dung · Mã liên quan · File · Tiến độ.
 
+## 2026-12-03, Mai Văn Khai và Claude: README gốc và viết lại README của development
+
+- Nội dung: thêm `README.md` ở thư mục gốc (giới thiệu đề tài, thành viên, bảng điều hướng tới `analysis/`, `design/`, `development/`, `docs/`, tài liệu theo nhu cầu, chạy nhanh, quy ước). Viết lại `development/README.md` như mã nguồn chính thức của nhóm: bỏ cách gọi "dự án tham khảo" và nhật ký chạy thử ngày 19/11, thay bằng chức năng theo module, công nghệ, cấu trúc, cài đặt, dữ liệu demo, kiểm thử và lưu ý khi chạy. Thêm hai mục tùy chọn: tìm kiếm ngữ nghĩa bằng AI (Ollama `bge-m3`, `qwen3:8b`, Qdrant, cách cài, đồng bộ vector, tự quay về tìm kiếm thường) và mở truy cập từ bên ngoài bằng ngrok (chuyển tiếp cổng 5173, `app.mail.link-base-url`, lưu ý bảo mật).
+- Mã liên quan: ADR-004, ADR-009.
+- File: `README.md` (mới), `development/README.md`.
+- Tiến độ Q-xx: 93/94 đã chốt (không đổi).
+
 ## 2026-12-03, Mai Văn Khai và Claude: thêm bản báo cáo đặc tả hoàn chỉnh
 
 - Nội dung: thêm bản báo cáo đặc tả hệ thống hoàn chỉnh của nhóm (bản final, khoảng 14 MB) vào `analysis/report/`, đặt cạnh bản làm việc `DacTaHeThong - Nhom 14.docx`.
