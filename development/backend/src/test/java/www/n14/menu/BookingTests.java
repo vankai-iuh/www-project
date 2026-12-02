@@ -3,6 +3,7 @@ package www.n14.menu;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.hamcrest.Matchers.contains;
 import static org.hamcrest.Matchers.containsInAnyOrder;
+import static org.hamcrest.Matchers.hasItem;
 import static org.hamcrest.Matchers.hasSize;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
@@ -140,6 +141,46 @@ class BookingTests extends OrderFixture {
         as(employee, get("/api/employee/menu").param("from", monday.toString()))
                 .andExpect(jsonPath(path + ".selectable").value(false))
                 .andExpect(jsonPath(path + ".groups", hasSize(0)));
+    }
+
+    @Test
+    @DisplayName("BR-32.13 thực đơn theo tuần Thứ Hai đến Chủ Nhật chứa from, không trước tuần hiện tại")
+    void menuWeekRange() throws Exception {
+        as(employee, get("/api/employee/menu").param("from", monday.plusDays(2).toString()))
+                .andExpect(jsonPath("$.from").value(monday.toString()))
+                .andExpect(jsonPath("$.to").value(monday.plusDays(6).toString()));
+        as(employee, get("/api/employee/menu").param("from", monday.minusWeeks(3).toString()))
+                .andExpect(jsonPath("$.from").value(monday.minusWeeks(1).toString()));
+        as(employee, get("/api/employee/menu")).andExpect(jsonPath("$.from").value(monday.minusWeeks(1).toString()));
+    }
+
+    @Test
+    @DisplayName("BR-32.14 Suất đã đặt: chỉ lượt của mình, gồm cả lượt đã hủy, không có giá; khoảng ngày sai là 400")
+    void myBookings() throws Exception {
+        openFor(monday);
+        String id = String.valueOf(((Number) com.jayway.jsonpath.JsonPath.read(book(employee, monday, dishM03)
+                .andReturn().getResponse().getContentAsString(), "$.booking.id")).longValue());
+        as(employee, delete("/api/employee/bookings/{id}", id)).andExpect(status().isOk());
+        book(employee, monday, dishM01).andExpect(status().isCreated());
+        book(bearer(employeeAccount("hoa@anphat.vn", "NV003")), monday, dishM01).andExpect(status().isCreated());
+        String body = as(employee, get("/api/employee/bookings")).andExpect(status().isOk())
+                .andExpect(jsonPath("$", hasSize(2)))
+                .andExpect(jsonPath("$[0].status").value("PLACED"))
+                .andExpect(jsonPath("$[0].weekday").value("Thứ Hai"))
+                .andExpect(jsonPath("$[0].mealTypeName").value("Trưa"))
+                .andExpect(jsonPath("$[0].supplierName").value("Phúc Lộc"))
+                .andExpect(jsonPath("$[0].packageName").value("Suất thường"))
+                .andExpect(jsonPath("$[0].portionName").value("Phần mặn"))
+                .andExpect(jsonPath("$[1].status").value("CANCELLED"))
+                .andExpect(jsonPath("$[1].dishes", hasItem("Cá basa sốt cà")))
+                .andReturn().getResponse().getContentAsString();
+        assertThat(body).doesNotContain("35000").doesNotContain("price");
+        as(employee, get("/api/employee/bookings").param("from", monday.plusDays(1).toString())
+                .param("to", monday.plusDays(5).toString())).andExpect(jsonPath("$", hasSize(0)));
+        as(employee, get("/api/employee/bookings").param("from", monday.toString()).param("to", monday.minusDays(1).toString()))
+                .andExpect(status().isBadRequest()).andExpect(jsonPath("$.detail").value("Khoảng ngày không hợp lệ, tối đa 92 ngày."));
+        as(employee, get("/api/employee/bookings").param("from", monday.toString()).param("to", monday.plusDays(92).toString()))
+                .andExpect(status().isBadRequest());
     }
 
     @Test

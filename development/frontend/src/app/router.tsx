@@ -40,6 +40,7 @@ import { SupplierInvitationsPage, SupplierInvitationDetailPage } from "./routes/
 import { SuppliersPage, SupplierProfilePublicPage } from "./routes/public/suppliers-page";
 import SetPasswordPage from "./routes/public/set-password-page";
 import SupplierVerificationDetailPage from "./routes/admin/supplier-verification-detail-page";
+import EmployeeBookingsPage from "./routes/employee/bookings-page";
 import EmployeeMenuPage from "./routes/employee/menu-page";
 import { OrderPage, OrdersPage } from "./routes/orders-page";
 import { PaymentMethodsPage, StatementPage, StatementsPage } from "./routes/statements-page";
@@ -131,7 +132,10 @@ export const router = createBrowserRouter([
           { path: "/company/employees", element: <EmployeesPage /> },
         ],
       },
-      { element: <RequireRole role="EMPLOYEE" />, children: [{ path: "/employee/menu", element: <EmployeeMenuPage /> }] },
+      { element: <RequireRole role="EMPLOYEE" />, children: [
+        { path: "/employee/menu", element: <EmployeeMenuPage /> },
+        { path: "/employee/bookings", element: <EmployeeBookingsPage /> },
+      ] },
     ],
   },
 ]);

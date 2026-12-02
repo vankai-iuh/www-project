@@ -31,6 +31,8 @@ test("T7-20 T7-23 T7-29 T7-30 T7-26 xem thực đơn, đặt, đổi, hủy, đ�
   await loginAs(page, companyEmail, PASSWORD, /\/company$/);
   await page.goto("/employee/menu");
   await expect(page.getByRole("heading", { name: "Thực đơn", exact: true })).toBeVisible();
+  // Thực đơn hiện theo tuần Thứ Hai đến Chủ Nhật (BR-32.13): hôm nay Chủ Nhật thì ngày mai ở tuần sau.
+  if (new Date(`${tomorrow}T00:00:00Z`).getUTCDay() === 1) await page.getByRole("button", { name: "Tuần sau" }).click();
   await page.getByRole("button", { name: new RegExp(ddmmyyyy(tomorrow).slice(0, 5)) }).click();
   const card = page.getByRole("region", { name: `Ca ${meal} ${displayName}` });
 
@@ -70,7 +72,7 @@ test("T7-20 T7-23 T7-29 T7-30 T7-26 xem thực đơn, đặt, đổi, hủy, đ�
     await card.getByRole("button", { name: "Chọn món" }).click();
     const com = await bearer(request, companyEmail);
     const menu = await ok(request.get(`/api/employee/menu?from=${tomorrow}`, { headers: com }));
-    const shift = menu.days[0].shifts[0];
+    const shift = menu.days.find((d: { date: string }) => d.date === tomorrow).shifts[0];
     await ok(request.post("/api/employee/bookings", {
       headers: com, data: { shiftDayId: shift.shiftDayId, servingMenuId: shift.menus[0].servingMenuId, portionName: "Phần mặn", dishIds: [] },
     }));

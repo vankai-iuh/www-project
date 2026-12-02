@@ -42,6 +42,10 @@ public final class OrderViews {
 
     public record OrderResult(OrderDetail order, String message) {}
 
+    /** BR-38.7: một nhân viên đã đặt trong đơn (chỉ Admin doanh nghiệp xem). */
+    public record OrderRegistration(String employeeCode, String fullName, String departmentName, String packageCode,
+            String packageName, String portionName, List<String> dishes) {}
+
     public record DeliverLine(@NotNull Long lineId, @NotNull @Min(0) Integer deliveredQty) {}
 
     public record DeliverRequest(@Size(max = MAX_LINES) List<@Valid @NotNull DeliverLine> lines, @Size(max = 1000) String note) {}
