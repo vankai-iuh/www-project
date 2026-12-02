@@ -3,6 +3,13 @@
 > Mỗi lần thay đổi tài liệu hoặc code thì thêm **một mục ở đầu file**. File này là "ảnh chụp" tiến độ theo thời gian; trạng thái hiện tại xem `docs/STATUS.md`.
 > Mẫu: `## YYYY-MM-DD HH:MM — <người> — <tóm tắt>` · Nội dung · Mã liên quan · File · Tiến độ.
 
+## 2026-12-02, Hà Chí Thanh và Claude: sửa lỗi giao diện quản lý nhân viên (nhóm 3 của đợt rà soát)
+
+- Nội dung: (1) "Gửi lại email đặt mật khẩu" chạy ngay không qua hộp xác nhận nên bấm lặp được và gửi nhiều thư; nay mục menu của dòng đó bị khóa và hiện "Đang gửi lại email…" cho tới khi xong. (2) Lọc theo phòng ban không có nhân viên thì trang báo sai "Chưa có nhân viên nào."; nay báo "Không có nhân viên phù hợp." khi đang lọc hoặc tìm kiếm. (3) Lỗi tải danh sách phòng ban trước đây bị bỏ qua (ô lọc chỉ còn "Tất cả"); nay hiện câu lỗi kèm nút Thử lại. (4) Hộp thoại thêm, sửa nhân viên đóng được bằng Esc, bấm ra ngoài hoặc nút Hủy khi đang lưu, làm mất câu lỗi của lần lưu; nay khóa trong lúc lưu. Tách bảng (máy tính) và thẻ (điện thoại) thành `EmployeeTable`, `EmployeeCards`. Thêm 6 kiểm thử thành phần; chạy lại trên mã cũ thì 4 kiểm thử hành vi mới thất bại đúng như mong đợi. Kiểm tra: `tsc -b`, `eslint` sạch; vitest 41 file, 192/192 đạt; e2e nhân viên và đặt món của nhân viên 10/10 đạt trên desktop và mobile.
+- Mã liên quan: UC-04.
+- File: `development/frontend/src/features/account/components/employee-list.tsx`, `employee-actions.tsx`, `employee-form-dialog.tsx`, `employee-rows.tsx` (mới) và hai file kiểm thử tương ứng.
+- Tiến độ Q-xx: 93/94 đã chốt (không đổi).
+
 ## 2026-12-02, Hà Chí Thanh và Claude: sửa lỗi giao diện hợp đồng (nhóm 2 của đợt rà soát)
 
 - Nội dung: (1) Lỗi trùng thời hạn nhận theo `errors.startDate` của backend thay vì so khớp đầu câu thông báo; câu lỗi đã nằm dưới một ô thì không lặp ở khung báo chung. (2) Gửi hợp đồng thất bại thì hộp thoại "Gửi hợp đồng" giữ mở và hiện câu lỗi (trước đây đóng lại như đã gửi), lỗi theo trường vẫn tô ô; riêng lỗi trạng thái đã đổi thì đóng hộp và báo. (3) Khi doanh nghiệp xác nhận, chỉ lỗi của trường bản scan mới hiện dưới ô chọn file; lỗi khác hiện trong hộp thoại. (4) Nút "Chuyển hiệu lực" ẩn khi đã quá ngày kết thúc, khớp điều kiện của backend. (5) Xóa dòng phạm vi phục vụ đã nhập thì hỏi xác nhận; dòng trống xóa ngay. Tách phần phạm vi phục vụ thành `ContractScopeRows`, gộp ba bản hàm xử lý kết quả thao tác thành `runAction` dùng chung. Thêm 13 kiểm thử. Kiểm tra: `tsc -b`, `eslint` sạch; vitest 39 file, 186/186 đạt; e2e hợp đồng, bảng giá, chấm dứt hợp đồng 10/10 đạt trên desktop và mobile.
