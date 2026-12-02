@@ -69,7 +69,10 @@ export function ServingMenuForm(props: Props) {
       const err = e instanceof ApiError ? e : new ApiError(undefined);
       const fields = Object.entries(err.errors).filter(([k]) => ["packageCode", "name", "weekdays"].includes(k));
       fields.forEach(([k, message]) => form.setError(k as keyof ServingMenuFormValues, { message }, { shouldFocus: true }));
-      if (fields.length === 0) setProblem(err.message);
+      if (fields.length === 0) {
+        setProblem(err.message);
+        toast.error(err.message); // khung lỗi ở đầu biểu mẫu có thể nằm ngoài màn hình khi bấm Lưu ở cuối trang
+      }
     }
   });
 

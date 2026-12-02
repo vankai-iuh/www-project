@@ -63,18 +63,22 @@ export const shiftSchema = z.object({
 });
 export type ShiftFormValues = z.infer<typeof shiftSchema>;
 
-/** UC-27 bước 3 đến 5. defaults: khóa "i<id cơ cấu món>" (tránh RHF hiểu số là chỉ số mảng), giá trị id món hoặc rỗng. */
+/**
+ * UC-27 bước 3 đến 5. defaults: khóa "i<id cơ cấu món>" (tránh RHF hiểu số là chỉ số mảng), giá trị id món hoặc rỗng.
+ * Dòng chưa chạm tới có giá trị undefined (gói vừa chọn, ô món mặc định chưa có giá trị ban đầu) nên phải nhận undefined,
+ * nếu không bước kiểm báo lỗi ở ô không hiện thông báo và nút Lưu như không hoạt động.
+ */
 export const servingMenuSchema = z.object({
   packageCode: z.string().min(1, "Vui lòng chọn gói."),
   name: z.string().trim().min(1, SHIFT_MSG.name).max(100, "Tên thực đơn phục vụ tối đa 100 ký tự."),
   weekdays: z.array(z.string()).min(1, SHIFT_MSG.noDay),
-  defaults: z.record(z.string(), z.string()),
+  defaults: z.record(z.string(), z.string().optional()),
 });
 export type ServingMenuFormValues = z.infer<typeof servingMenuSchema>;
 
 export const toServingMenuRequest = (v: ServingMenuFormValues) => ({
   packageCode: v.packageCode, name: v.name.trim(), weekdays: WEEKDAYS.filter((d) => v.weekdays.includes(d)),
-  defaults: Object.entries(v.defaults).filter(([, dish]) => dish !== "")
+  defaults: Object.entries(v.defaults).filter(([, dish]) => !!dish)
     .map(([k, dish]) => ({ structureItemId: Number(k.slice(1)), dishId: Number(dish) })),
 });
 
