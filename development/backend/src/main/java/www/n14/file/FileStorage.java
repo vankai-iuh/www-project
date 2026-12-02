@@ -142,6 +142,14 @@ public class FileStorage {
                 .body(new FileSystemResource(path));
     }
 
+    /**
+     * Đọc file đã lưu cho nội bộ hệ thống (vd đính kèm email trong hàng đợi). Mọi chỗ đọc file đi qua lớp này để khi đổi
+     * nơi lưu (S3, Cloudinary) chỉ cần sửa FileStorage. File không còn thì lỗi khi đọc nội dung, bên gọi xử lý như lỗi gửi.
+     */
+    public Resource read(String key) {
+        return new FileSystemResource(resolve(key));
+    }
+
     /** Xóa file khi giao dịch hiện tại commit, để rollback không làm mất file còn được tham chiếu. */
     public void deleteAfterCommit(List<String> keys) {
         if (!TransactionSynchronizationManager.isSynchronizationActive()) {
@@ -151,7 +159,7 @@ public class FileStorage {
         afterCompletion(status -> status == TransactionSynchronization.STATUS_COMMITTED, keys);
     }
 
-    public Path resolve(String key) {
+    private Path resolve(String key) {
         Path path = root.resolve(key).normalize();
         if (!path.startsWith(root)) {
             throw new IllegalArgumentException("Storage key outside root");   // chặn path traversal
