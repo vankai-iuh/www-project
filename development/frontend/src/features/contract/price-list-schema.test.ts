@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { diffLines, diffSummary, formatPrice, parsePrice, reformatPrice, validateTemplatePrices, type GroupDiff, type PackageDiff } from "./price-list-schema";
+import { diffLines, diffSummary, formatPrice, parsePrice, reformatPrice, SEND_MSG, validateBeforeSend, validateTemplatePrices, type GroupDiff, type PackageDiff } from "./price-list-schema";
 
 test("giá mẫu: trống, 0, quá 10.000.000 bị chặn; bỏ chọn thì không kiểm", () => {
   const { errors, items } = validateTemplatePrices([
@@ -49,4 +49,45 @@ test("dòng so sánh: nhóm thêm, bỏ; gói không đổi hoặc thêm mới k
 test("dòng tóm tắt theo cờ đổi cơ cấu", () => {
   expect(diffSummary({ baseVersionNo: 1, structureChanged: true, packages: [] })).toBe("Phiên bản này đổi cơ cấu suất.");
   expect(diffSummary({ baseVersionNo: 1, structureChanged: false, packages: [] })).toBe("Phiên bản này chỉ đổi giá.");
+});
+
+const draft = (o: Partial<Parameters<typeof validateBeforeSend>[0]> = {}) => ({
+  proposedEffectiveDate: "2030-01-15", adjustmentReason: "", requiresReason: false,
+  prices: [{ itemId: 11, unitPrice: 35000 }], ...o,
+});
+
+test("kiểm trước khi gửi: đủ thông tin thì không lỗi, không khung báo", () => {
+  expect(validateBeforeSend(draft(), "2030-01-15")).toEqual({ errors: {}, banner: undefined });
+});
+
+test("kiểm trước khi gửi: đơn giá trống, 0, quá 10.000.000 lỗi theo itemId kèm khung báo gói", () => {
+  const r = validateBeforeSend(draft({ prices: [
+    { itemId: 1, unitPrice: null }, { itemId: 2, unitPrice: 0 }, { itemId: 3, unitPrice: 10_000_001 }, { itemId: 4, unitPrice: 10_000_000 },
+  ] }), "2030-01-01");
+  expect(r.errors).toEqual({ "packages.1": SEND_MSG.price, "packages.2": SEND_MSG.price, "packages.3": SEND_MSG.price });
+  expect(r.banner).toBe(SEND_MSG.checkPackages);
+});
+
+test("kiểm trước khi gửi: không còn gói nào", () => {
+  const r = validateBeforeSend(draft({ prices: [] }), "2030-01-01");
+  expect(r.errors).toEqual({ packages: SEND_MSG.noPackage });
+  expect(r.banner).toBe(SEND_MSG.checkPackages);
+});
+
+test("kiểm trước khi gửi: ngày trống, ngày quá khứ; hôm nay hợp lệ", () => {
+  expect(validateBeforeSend(draft({ proposedEffectiveDate: null }), "2030-01-01").errors).toEqual({ proposedEffectiveDate: SEND_MSG.dateRequired });
+  expect(validateBeforeSend(draft({ proposedEffectiveDate: "2029-12-31" }), "2030-01-01").errors).toEqual({ proposedEffectiveDate: SEND_MSG.datePast });
+  expect(validateBeforeSend(draft({ proposedEffectiveDate: "2030-01-01" }), "2030-01-01").errors).toEqual({});
+});
+
+test("kiểm trước khi gửi: lý do chỉ bắt buộc khi requiresReason, khoảng trắng coi như trống", () => {
+  expect(validateBeforeSend(draft({ requiresReason: true, adjustmentReason: "  " }), "2030-01-01").errors).toEqual({ adjustmentReason: SEND_MSG.reason });
+  expect(validateBeforeSend(draft({ requiresReason: true, adjustmentReason: "Giảm giá" }), "2030-01-01").errors).toEqual({});
+  expect(validateBeforeSend(draft({ requiresReason: false }), "2030-01-01").errors).toEqual({});
+});
+
+test("kiểm trước khi gửi: lỗi ngày, lý do không bật khung báo gói", () => {
+  const r = validateBeforeSend(draft({ proposedEffectiveDate: null, requiresReason: true }), "2030-01-01");
+  expect(Object.keys(r.errors)).toEqual(["proposedEffectiveDate", "adjustmentReason"]);
+  expect(r.banner).toBeUndefined();
 });
