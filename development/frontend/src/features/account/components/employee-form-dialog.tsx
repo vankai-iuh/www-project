@@ -42,8 +42,10 @@ export function EmployeeFormDialog({ employee, onClose }: { employee?: EmployeeR
     }
   });
 
+  // Đang lưu thì không đóng được (Esc, bấm ra ngoài, nút Hủy) để không mất kết quả hay câu lỗi của lần lưu.
+  const saving = form.formState.isSubmitting;
   return (
-    <Dialog open onOpenChange={(o) => !o && onClose()}>
+    <Dialog open onOpenChange={(o) => !o && !saving && onClose()}>
       <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-xl">
         <DialogHeader>
           <DialogTitle>{employee ? "Sửa nhân viên" : "Thêm nhân viên"}</DialogTitle>
@@ -60,8 +62,8 @@ export function EmployeeFormDialog({ employee, onClose }: { employee?: EmployeeR
           </FieldGroup>
           <datalist id="department-options">{departments.data?.map((d) => <option key={d.id} value={d.name} />)}</datalist>
           <DialogFooter>
-            <Button type="button" variant="outline" onClick={onClose}>Hủy</Button>
-            <Button type="submit" disabled={form.formState.isSubmitting}>{form.formState.isSubmitting ? "Đang lưu…" : "Lưu"}</Button>
+            <Button type="button" variant="outline" disabled={saving} onClick={onClose}>Hủy</Button>
+            <Button type="submit" disabled={saving}>{saving ? "Đang lưu…" : "Lưu"}</Button>
           </DialogFooter>
         </form>
       </DialogContent>
