@@ -2438,7 +2438,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** UC-32 bước 1, 2 Thực đơn 7 ngày của nhân viên */
+        /** UC-32 bước 1, 2 Thực đơn tuần của nhân viên */
         get: operations["menu"];
         put?: never;
         post?: never;
@@ -2771,6 +2771,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/admin/suppliers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Danh sách nhà cung cấp, tìm theo tên hoặc mã số thuế */
+        get: operations["list_17"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/admin/supplier-verifications": {
         parameters: {
             query?: never;
@@ -2779,7 +2796,7 @@ export interface paths {
             cookie?: never;
         };
         /** UC-06 Danh sách nhà cung cấp chờ xác minh */
-        get: operations["list_17"];
+        get: operations["list_18"];
         put?: never;
         post?: never;
         delete?: never;
@@ -2822,6 +2839,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/admin/supplier-verifications/{supplierId}/profile": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** UC-06 Hồ sơ nhà cung cấp như Xem trước hồ sơ, kể cả khi chưa công khai */
+        get: operations["profile_2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/supplier-verifications/{supplierId}/menu-photos/{photoId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** UC-06 Ảnh thực đơn mẫu của nhà cung cấp */
+        get: operations["menuPhoto_2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/admin/supplier-verifications/{supplierId}/food-safety-cert": {
         parameters: {
             query?: never;
@@ -2831,6 +2882,23 @@ export interface paths {
         };
         /** UC-06 Tải giấy chứng nhận an toàn thực phẩm */
         get: operations["foodSafetyCert_1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/supplier-verifications/{supplierId}/avatar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** UC-06 Ảnh đại diện của nhà cung cấp */
+        get: operations["avatar_2"];
         put?: never;
         post?: never;
         delete?: never;
@@ -2898,7 +2966,7 @@ export interface paths {
             cookie?: never;
         };
         /** UC-42 Danh sách doanh nghiệp, tìm theo tên hoặc mã số thuế */
-        get: operations["list_18"];
+        get: operations["list_19"];
         put?: never;
         post?: never;
         delete?: never;
@@ -2932,7 +3000,7 @@ export interface paths {
             cookie?: never;
         };
         /** UC-41 luồng 1b Danh sách thông báo và số chưa đọc */
-        get: operations["list_19"];
+        get: operations["list_20"];
         put?: never;
         post?: never;
         delete?: never;
@@ -3613,29 +3681,6 @@ export interface components {
             servingMenuId: number;
             portionName: string;
             dishIds?: number[];
-        };
-        MyBooking: {
-            /** Format: int64 */
-            id?: number;
-            /** Format: date */
-            serviceDate?: string;
-            weekday?: string;
-            mealTypeName?: string;
-            supplierName?: string;
-            /** @enum {string} */
-            status?: "PLACED" | "LOCKED" | "CANCELLED";
-            packageName?: string;
-            portionName?: string;
-            dishes?: string[];
-        };
-        OrderRegistration: {
-            employeeCode?: string;
-            fullName?: string;
-            departmentName?: string;
-            packageCode?: string;
-            packageName?: string;
-            portionName?: string;
-            dishes?: string[];
         };
         BookingResult: {
             booking?: components["schemas"]["BookingView"];
@@ -4649,6 +4694,7 @@ export interface components {
             minCapacity?: number;
             /** Format: int32 */
             maxCapacity?: number;
+            servesSavory?: boolean;
             servesVegetarian?: boolean;
             mealTypes?: string[];
             kitchen?: components["schemas"]["PublicKitchen"];
@@ -4727,6 +4773,29 @@ export interface components {
             booking?: components["schemas"]["BookingView"];
             menus?: components["schemas"]["MenuPackage"][];
         };
+        MyBooking: {
+            /** Format: int64 */
+            id?: number;
+            /** Format: date */
+            serviceDate?: string;
+            weekday?: string;
+            mealTypeName?: string;
+            supplierName?: string;
+            /** @enum {string} */
+            status?: "PLACED" | "LOCKED" | "CANCELLED";
+            packageName?: string;
+            portionName?: string;
+            dishes?: string[];
+        };
+        OrderRegistration: {
+            employeeCode?: string;
+            fullName?: string;
+            departmentName?: string;
+            packageCode?: string;
+            packageName?: string;
+            portionName?: string;
+            dishes?: string[];
+        };
         InvitationPrefill: {
             supplier?: components["schemas"]["PrefillSupplier"];
             company?: components["schemas"]["PrefillCompany"];
@@ -4755,6 +4824,16 @@ export interface components {
             pendingPriceLists?: number;
             /** Format: int64 */
             pendingContracts?: number;
+        };
+        AdminSupplierRow: {
+            /** Format: int64 */
+            id?: number;
+            legalName?: string;
+            taxCode?: string;
+            /** Format: date-time */
+            verifiedAt?: string;
+            /** @enum {string} */
+            status?: "PENDING_VERIFICATION" | "VERIFIED";
         };
         PendingVerificationResponse: {
             /** Format: int64 */
@@ -7192,6 +7271,29 @@ export interface operations {
             };
         };
     };
+    bookings: {
+        parameters: {
+            query?: {
+                from?: string;
+                to?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["MyBooking"][];
+                };
+            };
+        };
+    };
     place: {
         parameters: {
             query?: never;
@@ -8849,51 +8951,6 @@ export interface operations {
             };
         };
     };
-    bookings: {
-        parameters: {
-            query?: {
-                from?: string;
-                to?: string;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["MyBooking"][];
-                };
-            };
-        };
-    };
-    registrations: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["OrderRegistration"][];
-                };
-            };
-        };
-    };
     dishImage: {
         parameters: {
             query?: never;
@@ -9113,6 +9170,28 @@ export interface operations {
             };
         };
     };
+    registrations: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["OrderRegistration"][];
+                };
+            };
+        };
+    };
     ledger_1: {
         parameters: {
             query: {
@@ -9289,6 +9368,29 @@ export interface operations {
     };
     list_17: {
         parameters: {
+            query?: {
+                q?: string;
+                status?: "PENDING_VERIFICATION" | "VERIFIED";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["AdminSupplierRow"][];
+                };
+            };
+        };
+    };
+    list_18: {
+        parameters: {
             query?: never;
             header?: never;
             path?: never;
@@ -9352,7 +9454,74 @@ export interface operations {
             };
         };
     };
+    profile_2: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                supplierId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PublicSupplierProfile"];
+                };
+            };
+        };
+    };
+    menuPhoto_2: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                supplierId: number;
+                photoId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": string;
+                };
+            };
+        };
+    };
     foodSafetyCert_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                supplierId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": string;
+                };
+            };
+        };
+    };
+    avatar_2: {
         parameters: {
             query?: never;
             header?: never;
@@ -9436,7 +9605,7 @@ export interface operations {
             };
         };
     };
-    list_18: {
+    list_19: {
         parameters: {
             query?: {
                 q?: string;
@@ -9481,7 +9650,7 @@ export interface operations {
             };
         };
     };
-    list_19: {
+    list_20: {
         parameters: {
             query?: never;
             header?: never;

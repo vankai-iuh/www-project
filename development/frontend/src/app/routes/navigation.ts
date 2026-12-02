@@ -1,6 +1,6 @@
 import {
   BuildingsIcon, CalendarBlankIcon, GlobeIcon, CookingPotIcon, FileTextIcon, ForkKnifeIcon, HouseIcon, IdentificationCardIcon,
-  PackageIcon, ReceiptIcon, SealCheckIcon, StorefrontIcon, UserCircleIcon, UsersIcon, type Icon,
+  PackageIcon, ReceiptIcon, StorefrontIcon, UserCircleIcon, UsersIcon, type Icon,
 } from "@phosphor-icons/react";
 import type { Role } from "@/lib/auth/session";
 
@@ -40,7 +40,7 @@ export const NAVIGATION: Record<Role, NavItem[]> = {
   ],
   PLATFORM_ADMIN: [
     { to: "/admin", label: "Tổng quan", icon: HouseIcon, end: true },
-    { to: "/admin/supplier-verifications", label: "Xác minh nhà cung cấp", tabLabel: "Xác minh", icon: SealCheckIcon },
+    { to: "/admin/suppliers", label: "Nhà cung cấp", icon: StorefrontIcon, also: "/admin/supplier-verifications" },
     { to: "/admin/companies", label: "Doanh nghiệp", icon: BuildingsIcon },
     { to: "/admin/portal-content", label: "Trang giới thiệu", tabLabel: "Giới thiệu", icon: GlobeIcon },
     account,

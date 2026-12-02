@@ -185,6 +185,36 @@ class SupplierVerificationTests extends IntegrationTest {
     }
 
     @Test
+    void adminSeesProfilePreviewAndImagesOfSupplierNotYetPublic() throws Exception {
+        long supplier = registeredSupplier("0301234567", "tam@phucloc.vn", true);
+        long other = registeredSupplier("0307654321", "lan@bepxanh.vn", false);
+        mvc.perform(get("/api/public/suppliers/{id}", supplier)).andExpect(status().isNotFound());
+
+        as(admin, get(BASE + "/{id}/profile", supplier)).andExpect(status().isOk())
+                .andExpect(jsonPath("$.id").value(supplier))
+                .andExpect(jsonPath("$.kitchen.address").value(org.hamcrest.Matchers.containsString("45 Hậu Giang")))
+                .andExpect(jsonPath("$.servesSavory").isBoolean())
+                .andExpect(jsonPath("$.foodSafetyCertValid").value(true))
+                .andExpect(jsonPath("$.hasAvatar").value(false))
+                .andExpect(jsonPath("$.relation").value("GUEST"));
+        as(admin, get(BASE + "/{id}/profile", 999_999)).andExpect(status().isNotFound())
+                .andExpect(jsonPath("$.detail").value("Không tìm thấy nhà cung cấp."));
+
+        as(admin, get(BASE + "/{id}/avatar", supplier)).andExpect(status().isNotFound())
+                .andExpect(jsonPath("$.detail").value(FILE_NOT_FOUND));
+        jdbc.update("update supplier set avatar_file_key = food_safety_cert_file_key, avatar_file_name = 'a.png' "
+                + "where id = ?", supplier);
+        as(admin, get(BASE + "/{id}/avatar", supplier)).andExpect(status().isOk())
+                .andExpect(header().string(HttpHeaders.CONTENT_TYPE, "image/png"));
+
+        long photo = jdbc.queryForObject("insert into supplier_menu_photo (supplier_id, file_key, file_name, sort_order, created_at) "
+                + "select id, avatar_file_key, 'm.png', 0, now() from supplier where id = ? returning id", Long.class, supplier);
+        as(admin, get(BASE + "/{s}/menu-photos/{p}", supplier, photo)).andExpect(status().isOk());
+        // Ảnh của nhà cung cấp này không đọc được qua đường dẫn của nhà cung cấp khác.
+        as(admin, get(BASE + "/{s}/menu-photos/{p}", other, photo)).andExpect(status().isNotFound());
+    }
+
+    @Test
     void supplierWithoutFoodSafetyCertHasNullCertAndNoFile() throws Exception {
         long supplier = registeredSupplier("0301234567", "tam@phucloc.vn", false);
         as(admin, get(BASE + "/{id}", supplier)).andExpect(status().isOk())
@@ -449,6 +479,29 @@ class SupplierVerificationTests extends IntegrationTest {
     }
 
     @Test
+    void supplierListSearchesByNameOrTaxCodeAndFiltersStatus() throws Exception {
+        long pending = pendingSupplier("0300000001");
+        long verified = pendingSupplier("0300000002");
+        jdbc.update("update supplier set status = 'VERIFIED', verified_at = ?, legal_name = 'Công ty Phúc_Lộc' "
+                + "where id = ?", Timestamp.from(Instant.parse("2026-11-01T02:00:00Z")), verified);
+        as(admin, get("/api/admin/suppliers")).andExpect(status().isOk()).andExpect(jsonPath("$.length()").value(2))
+                .andExpect(jsonPath("$[0].id").value(pending))
+                .andExpect(jsonPath("$[0].status").value("PENDING_VERIFICATION"))
+                .andExpect(jsonPath("$[0].verifiedAt").doesNotExist())
+                .andExpect(jsonPath("$[1].legalName").value("Công ty Phúc_Lộc"))
+                .andExpect(jsonPath("$[1].taxCode").value("0300000002"))
+                .andExpect(jsonPath("$[1].verifiedAt").value("2026-11-01T02:00:00Z"));
+        as(admin, get("/api/admin/suppliers").param("q", "phúc")).andExpect(jsonPath("$.length()").value(1))
+                .andExpect(jsonPath("$[0].id").value(verified));
+        as(admin, get("/api/admin/suppliers").param("q", "000001")).andExpect(jsonPath("$.length()").value(1))
+                .andExpect(jsonPath("$[0].id").value(pending));
+        as(admin, get("/api/admin/suppliers").param("q", "_")).andExpect(jsonPath("$.length()").value(1))
+                .andExpect(jsonPath("$[0].id").value(verified));   // ký tự đại diện so như chữ
+        as(admin, get("/api/admin/suppliers").param("status", "VERIFIED")).andExpect(jsonPath("$.length()").value(1))
+                .andExpect(jsonPath("$[0].id").value(verified));
+    }
+
+    @Test
     void onlyPlatformAdminCanUseVerificationAndDashboardApis() throws Exception {
         long supplier = pendingSupplier("0300000001");
         long submissionId = submission(supplier, "SUBMITTED", clock.instant());
@@ -457,10 +510,12 @@ class SupplierVerificationTests extends IntegrationTest {
                 () -> get(BASE), () -> get(BASE + "/{s}", supplier),
                 () -> get(BASE + "/{s}/submissions/{v}/business-license", supplier, submissionId),
                 () -> get(BASE + "/{s}/food-safety-cert", supplier),
+                () -> get(BASE + "/{s}/profile", supplier), () -> get(BASE + "/{s}/avatar", supplier),
+                () -> get(BASE + "/{s}/menu-photos/{p}", supplier, 1),
                 () -> post(BASE + "/{s}/submissions/{v}/verify", supplier, submissionId),
                 () -> post(BASE + "/{s}/submissions/{v}/reject", supplier, submissionId)
                         .contentType(MediaType.APPLICATION_JSON).content("{\"reason\":\"x\"}"),
-                () -> get("/api/admin/dashboard"));
+                () -> get("/api/admin/dashboard"), () -> get("/api/admin/suppliers"));
         String company = bearer(companyAccount("lan@anphat.vn", "COMPANY_ADMIN", "ACTIVE", "ACTIVE"));
         String supplierAdmin = bearer(supplierAccount("tam@phucloc.vn"));
         for (Supplier<MockHttpServletRequestBuilder> request : requests) {

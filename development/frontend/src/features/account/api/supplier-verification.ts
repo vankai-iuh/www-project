@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useEffect, useState } from "react";
 import { api, toError } from "@/lib/api/client";
 import type { components } from "@/lib/api/schema";
 import { openFile } from "@/lib/open-file";
@@ -6,6 +7,7 @@ import type { PendingVerification } from "./admin-dashboard";
 
 export type VerificationDetail = components["schemas"]["SupplierVerificationDetailResponse"];
 export type VerificationSubmission = components["schemas"]["Submission"];
+export type VerificationProfile = components["schemas"]["PublicSupplierProfile"];
 
 export function useVerificationList() {
   return useQuery({
@@ -28,6 +30,43 @@ export function useVerificationDetail(supplierId: number) {
       return data;
     },
   });
+}
+
+/** Hồ sơ như "Xem trước hồ sơ" (UC-11) để quản trị đánh giá trước khi xác minh, kể cả khi chưa công khai. */
+export function useVerificationProfile(supplierId: number) {
+  return useQuery({
+    queryKey: ["supplier-verification-profile", supplierId],
+    enabled: Number.isInteger(supplierId) && supplierId > 0,
+    queryFn: async () => {
+      const { data, error } = await api.GET("/api/admin/supplier-verifications/{supplierId}/profile", { params: { path: { supplierId } } });
+      if (error) throw toError(error);
+      return data;
+    },
+  });
+}
+
+/** Ảnh đại diện (photoId null) hoặc ảnh thực đơn mẫu; API cần token nên tải thành blob rồi tạo URL tạm. */
+export function useVerificationImage(supplierId: number, photoId: number | null) {
+  const [url, setUrl] = useState<string>();
+  useEffect(() => {
+    let created: string | undefined;
+    let cancelled = false;
+    const request = photoId === null
+      ? api.GET("/api/admin/supplier-verifications/{supplierId}/avatar", { params: { path: { supplierId } }, parseAs: "blob" })
+      : api.GET("/api/admin/supplier-verifications/{supplierId}/menu-photos/{photoId}", {
+          params: { path: { supplierId, photoId } }, parseAs: "blob",
+        });
+    request.then(({ data }) => {
+      if (cancelled || !(data instanceof Blob)) return;
+      created = URL.createObjectURL(data);
+      setUrl(created);
+    });
+    return () => {
+      cancelled = true;
+      if (created) URL.revokeObjectURL(created);
+    };
+  }, [supplierId, photoId]);
+  return url;
 }
 
 /** Xử lý xong thì làm mới danh sách, chi tiết, tổng quan. Lỗi 409 (NFR-14) cũng làm mới chi tiết. */
