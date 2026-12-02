@@ -6,9 +6,12 @@ import type { EmployeeRow } from "../api/employees";
 export type EmployeeAction = "edit" | "role" | "disable" | "enable" | "resend";
 
 /** Menu thao tác của một dòng (UC-04 mục 5.1 bước 3); dòng của chính mình không có "Vô hiệu hóa" và "Hạ quyền Admin". */
-export function EmployeeActions({ row, onAction }: { row: EmployeeRow; onAction: (a: EmployeeAction, row: EmployeeRow) => void }) {
+export function EmployeeActions({ row, onAction, resending = false }: {
+  row: EmployeeRow; onAction: (a: EmployeeAction, row: EmployeeRow) => void; resending?: boolean;
+}) {
   const admin = row.role === "COMPANY_ADMIN";
-  const item = (a: EmployeeAction, label: string) => <DropdownMenuItem onSelect={() => onAction(a, row)}>{label}</DropdownMenuItem>;
+  const item = (a: EmployeeAction, label: string, disabled = false) =>
+    <DropdownMenuItem disabled={disabled} onSelect={() => onAction(a, row)}>{label}</DropdownMenuItem>;
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
@@ -22,7 +25,7 @@ export function EmployeeActions({ row, onAction }: { row: EmployeeRow; onAction:
         {admin && !row.self && item("role", "Hạ quyền Admin")}
         {row.status !== "DISABLED" && !row.self && item("disable", "Vô hiệu hóa")}
         {row.status === "DISABLED" && item("enable", "Kích hoạt lại")}
-        {row.status === "PENDING_ACTIVATION" && item("resend", "Gửi lại email đặt mật khẩu")}
+        {row.status === "PENDING_ACTIVATION" && item("resend", resending ? "Đang gửi lại email…" : "Gửi lại email đặt mật khẩu", resending)}
       </DropdownMenuContent>
     </DropdownMenu>
   );
