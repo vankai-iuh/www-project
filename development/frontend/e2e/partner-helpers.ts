@@ -113,7 +113,7 @@ export async function createPublicSupplier(page: Page, request: APIRequestContex
 export async function sendInvitation(page: Page, supplierName: string) {
   await open(page, "/company/suppliers", "Tìm nhà cung cấp");
   await openFilters(page);
-  await page.getByLabel("Tên nhà cung cấp").fill(supplierName);
+  await page.getByLabel("Tên hoặc nhu cầu").fill(supplierName);
   await page.getByRole("button", { name: "Tìm", exact: true }).click();
   await page.getByRole("link", { name: new RegExp(supplierName) }).click();
   await expect(page.getByRole("heading", { name: supplierName }).first()).toBeVisible();

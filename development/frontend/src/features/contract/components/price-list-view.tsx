@@ -10,7 +10,7 @@ import {
   useActivatePriceList, useConfirmPriceList, useRejectPriceList, useWithdrawPriceList,
   type ActionResult, type PriceListDetail, type Side,
 } from "../api/price-lists";
-import { dong, MSG, portionLines } from "../price-list-schema";
+import { dong, MSG, portionLines, versionLabel } from "../price-list-schema";
 import { PriceListDiffBlock } from "./price-list-diff";
 import { PriceListBadge } from "./status-badge";
 
@@ -46,6 +46,7 @@ export function PriceListView({ side, detail: d }: { side: Side; detail: PriceLi
     <div className="space-y-4">
       <div className="flex flex-wrap items-center gap-3">
         <Link to={back} className="text-[0.9375rem] text-status-info underline-offset-4 hover:underline">Quay về đối tác</Link>
+        {side === "supplier" && <span className="text-[0.9375rem] font-semibold">{versionLabel(no)}</span>}
         <PriceListBadge status={d.status} />
       </div>
       {d.status === "REJECTED" && <p role="status" className="rounded-lg bg-status-danger-bg px-3.5 py-3 text-[0.9375rem] text-destructive">Lý do từ chối: {d.rejectReason}</p>}
