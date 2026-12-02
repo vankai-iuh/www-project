@@ -3,6 +3,13 @@
 > Mỗi lần thay đổi tài liệu hoặc code thì thêm **một mục ở đầu file**. File này là "ảnh chụp" tiến độ theo thời gian; trạng thái hiện tại xem `docs/STATUS.md`.
 > Mẫu: `## YYYY-MM-DD HH:MM — <người> — <tóm tắt>` · Nội dung · Mã liên quan · File · Tiến độ.
 
+## 2026-12-02, Hà Chí Thanh và Claude: sửa lỗi giao diện hợp đồng (nhóm 2 của đợt rà soát)
+
+- Nội dung: (1) Lỗi trùng thời hạn nhận theo `errors.startDate` của backend thay vì so khớp đầu câu thông báo; câu lỗi đã nằm dưới một ô thì không lặp ở khung báo chung. (2) Gửi hợp đồng thất bại thì hộp thoại "Gửi hợp đồng" giữ mở và hiện câu lỗi (trước đây đóng lại như đã gửi), lỗi theo trường vẫn tô ô; riêng lỗi trạng thái đã đổi thì đóng hộp và báo. (3) Khi doanh nghiệp xác nhận, chỉ lỗi của trường bản scan mới hiện dưới ô chọn file; lỗi khác hiện trong hộp thoại. (4) Nút "Chuyển hiệu lực" ẩn khi đã quá ngày kết thúc, khớp điều kiện của backend. (5) Xóa dòng phạm vi phục vụ đã nhập thì hỏi xác nhận; dòng trống xóa ngay. Tách phần phạm vi phục vụ thành `ContractScopeRows`, gộp ba bản hàm xử lý kết quả thao tác thành `runAction` dùng chung. Thêm 13 kiểm thử. Kiểm tra: `tsc -b`, `eslint` sạch; vitest 39 file, 186/186 đạt; e2e hợp đồng, bảng giá, chấm dứt hợp đồng 10/10 đạt trên desktop và mobile.
+- Mã liên quan: UC-18, UC-19, UC-21.
+- File: `development/frontend/src/features/contract/components/contract-editor.tsx`, `contract-view.tsx`, `contract-scope-rows.tsx` (mới), `price-list-view.tsx`, `termination-panel.tsx`, `run-action.ts` (mới), `src/testing/contract-detail.ts` (mới) và các file kiểm thử tương ứng.
+- Tiến độ Q-xx: 93/94 đã chốt (không đổi).
+
 ## 2026-12-02, Hà Chí Thanh và Claude: sửa lỗi giao diện bảng giá (nhóm 1 của đợt rà soát)
 
 - Nội dung: rà soát giao diện bảng giá và sửa các lỗi sau. (1) Sau lỗi 409, trang chi tiết bảng giá không tự tải lại vì khóa làm mới thiếu `price-list` (khóa `price-lists` không khớp tiền tố); đã thêm. (2) Khi đang thêm hoặc bỏ gói, các nút Lưu nháp, Gửi, Thêm gói, Bỏ gói chưa bị khóa; đã khóa. (3) Hộp thoại "Vẫn gửi" đóng lại dù gửi thất bại; nay giữ mở và hiện câu lỗi. (4) Bấm "Sửa cơ cấu" khi còn giá chưa lưu thì mất giá vừa nhập; nay lưu nháp trước rồi mới chuyển trang. (5) Kiểm trước khi gửi ở phía giao diện (ngày áp dụng, ngày quá khứ, lý do điều chỉnh, đơn giá từ 1 đến 10.000.000, có ít nhất một gói) với đúng câu thông báo của backend, báo mọi lỗi một lần và không gọi API khi chắc chắn bị từ chối; ô ngày chặn chọn ngày đã qua. (6) Bảng giá mẫu khớp ô nhập theo mã gói thay vì vị trí dòng, tránh lệch giá khi danh sách tải lại. (7) Ô giá giới hạn 10 ký tự; trang xem phía nhà cung cấp hiện nhãn phiên bản. Thêm 20 kiểm thử đơn vị và thành phần. Kiểm tra: `tsc -b`, `eslint` sạch; vitest 36 file, 173/173 đạt.
