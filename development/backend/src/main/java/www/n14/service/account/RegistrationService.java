@@ -56,8 +56,10 @@ import www.n14.security.SecureTokens;
 import www.n14.service.notification.EmailService;
 
 /**
- * UC-01 Đăng ký tài khoản doanh nghiệp, UC-02 Đăng ký tài khoản nhà cung cấp (hướng dẫn uc-01, uc-02).
- * Phần chung (bản chờ, email, token, gửi lại, hủy) dùng cho cả hai; rẽ nhánh theo loại tổ chức ở phần kiểm
+ * UC-01 Đăng ký tài khoản doanh nghiệp, UC-02 Đăng ký tài khoản nhà cung cấp
+ * (hướng dẫn uc-01, uc-02).
+ * Phần chung (bản chờ, email, token, gửi lại, hủy) dùng cho cả hai; rẽ nhánh
+ * theo loại tổ chức ở phần kiểm
  * mã số thuế và phần tạo tổ chức lúc kích hoạt.
  */
 @Slf4j
@@ -67,17 +69,15 @@ public class RegistrationService {
 
     static final String CHECK_EMAIL = "Vui lòng kiểm tra email để kích hoạt tài khoản.";
     static final String ACTIVATED = "Kích hoạt tài khoản thành công.";
-    static final String SUPPLIER_ACTIVATED =
-            "Tài khoản đang chờ xác minh. Bạn có thể chuẩn bị hồ sơ, ngân hàng món và gói suất trong lúc chờ.";
-    static final String TAX_CODE_TAKEN =
-            "Mã số thuế đã được đăng ký. Vui lòng liên hệ quản trị nền tảng để xác minh quyền sở hữu.";
+    static final String SUPPLIER_ACTIVATED = "Tài khoản đang chờ xác minh. Bạn có thể chuẩn bị hồ sơ, ngân hàng món và gói suất trong lúc chờ.";
+    static final String TAX_CODE_TAKEN = "Mã số thuế đã được đăng ký. Vui lòng liên hệ quản trị nền tảng để xác minh quyền sở hữu.";
     static final String EMAIL_TAKEN = "Email đã được sử dụng.";
     static final String TAX_CODE_PENDING = "Mã số thuế đang chờ kích hoạt. Link kích hoạt đã gửi tới %s.";
     static final String LINK_INVALID = "Link kích hoạt không còn hiệu lực.";
     static final String RESEND_TOO_SOON = "Vui lòng đợi %d giây rồi gửi lại.";
     static final String WARD_NOT_FOUND = "Vui lòng chọn Phường/Xã.";
-    static final String FILE_INVALID = "Chỉ chấp nhận file PDF, JPG, PNG, tối đa 5 MB.";   // UC-02 ngoại lệ 4.3
-    static final String EXPIRY_BEFORE_ISSUE = "Ngày hết hạn phải sau ngày cấp.";        // UC-02 ngoại lệ 4.4
+    static final String FILE_INVALID = "Chỉ chấp nhận file PDF, JPG, PNG, tối đa 5 MB."; // UC-02 ngoại lệ 4.3
+    static final String EXPIRY_BEFORE_ISSUE = "Ngày hết hạn phải sau ngày cấp."; // UC-02 ngoại lệ 4.4
 
     static final String ACTIVATION_EVENT = "ACCOUNT_ACTIVATION";
     private static final String ACTIVATION_TEMPLATE = "account-activation";
@@ -90,9 +90,9 @@ public class RegistrationService {
     static final String VERIFICATION_SUBJECT = "Yêu cầu xác minh nhà cung cấp mới";
     static final String VERIFICATION_TEMPLATE = "supplier-verification-request";
     private static final String FILE_CATEGORY = "registration";
-    static final long MAX_FILE_BYTES = 5L * 1024 * 1024;           // BR-02.7
-    static final Duration LINK_VALIDITY = Duration.ofHours(24);   // BR-01.7
-    static final Duration PENDING_LIFETIME = Duration.ofDays(7);  // BR-01.8, BR-02.1
+    static final long MAX_FILE_BYTES = 5L * 1024 * 1024; // BR-02.7
+    static final Duration LINK_VALIDITY = Duration.ofHours(24); // BR-01.7
+    static final Duration PENDING_LIFETIME = Duration.ofDays(7); // BR-01.8, BR-02.1
     static final Duration RESEND_COOLDOWN = Duration.ofSeconds(60); // chặn dội email qua API công khai
 
     private final UserAccountRepository accounts;
@@ -112,7 +112,10 @@ public class RegistrationService {
     private final PasswordEncoder passwordEncoder;
     private final Clock clock;
 
-    /** UC-01 bước 4, 5: kiểm theo thứ tự ngoại lệ 4.2, 4.4, 4.3; lưu bản đăng ký, tài khoản chờ, gửi link. */
+    /**
+     * UC-01 bước 4, 5: kiểm theo thứ tự ngoại lệ 4.2, 4.4, 4.3; lưu bản đăng ký,
+     * tài khoản chờ, gửi link.
+     */
     @Transactional
     public RegistrationResponse register(CompanyRegistrationRequest r) {
         if (companies.existsByTaxCodeAndStatusNot(r.taxCode(), CompanyStatus.DISABLED)) {
@@ -126,8 +129,10 @@ public class RegistrationService {
     }
 
     /**
-     * UC-02 bước 4, 5: sau kiểm trường (4.1, ở DTO) là file (4.3), ngày ATTP (4.4), mã số thuế (4.2, 4.6),
-     * email (4.5). Chỉ lưu file khi mọi kiểm tra đạt; giao dịch rollback thì FileStorage xóa file.
+     * UC-02 bước 4, 5: sau kiểm trường (4.1, ở DTO) là file (4.3), ngày ATTP (4.4),
+     * mã số thuế (4.2, 4.6),
+     * email (4.5). Chỉ lưu file khi mọi kiểm tra đạt; giao dịch rollback thì
+     * FileStorage xóa file.
      */
     @Transactional
     public RegistrationResponse register(SupplierRegistrationRequest r) {
@@ -159,9 +164,12 @@ public class RegistrationService {
     }
 
     /**
-     * UC-01, UC-02 bước 7. noRollbackFor: ở ngoại lệ 7.2 bản đăng ký bị hủy và việc hủy phải được ghi.
-     * shortcut: hai bản đăng ký cùng mã số thuế kích hoạt đúng cùng lúc thì bản sau vướng chỉ mục
-     * ux_company_tax_code_active hoặc ux_supplier_tax_code và nhận câu 409 chung thay vì câu 7.2;
+     * UC-01, UC-02 bước 7. noRollbackFor: ở ngoại lệ 7.2 bản đăng ký bị hủy và việc
+     * hủy phải được ghi.
+     * shortcut: hai bản đăng ký cùng mã số thuế kích hoạt đúng cùng lúc thì bản sau
+     * vướng chỉ mục
+     * ux_company_tax_code_active hoặc ux_supplier_tax_code và nhận câu 409 chung
+     * thay vì câu 7.2;
      * đổi khi có báo cáo thực tế.
      */
     @Transactional(noRollbackFor = BusinessException.class)
@@ -185,7 +193,8 @@ public class RegistrationService {
         }
         RegistrationForm form = registration.getFormData();
         Ward ward = wards.findById(form.wardId()).orElseThrow();
-        // Liên kết lười trỏ tới proxy của lớp cha UserAccount; bóc proxy để có lớp con đúng loại.
+        // Liên kết lười trỏ tới proxy của lớp cha UserAccount; bóc proxy để có lớp con
+        // đúng loại.
         UserAccount account = (UserAccount) Hibernate.unproxy(registration.getUserAccount());
         if (supplier) {
             activateSupplier(registration.getTaxCode(), form, ward, (SupplierUserAccount) account, now);
@@ -197,7 +206,10 @@ public class RegistrationService {
         return supplier ? SUPPLIER_ACTIVATED : ACTIVATED;
     }
 
-    /** Luồng 6a và nút "Gửi lại link" của UC-01 ngoại lệ 4.4, 7.1, UC-02 ngoại lệ 4.6. Chỉ gửi tới email đã khai. */
+    /**
+     * Luồng 6a và nút "Gửi lại link" của UC-01 ngoại lệ 4.4, 7.1, UC-02 ngoại lệ
+     * 4.6. Chỉ gửi tới email đã khai.
+     */
     @Transactional
     public void resend(long registrationId) {
         PendingRegistration registration = registrations.findForUpdate(registrationId)
@@ -206,7 +218,8 @@ public class RegistrationService {
         Instant now = Instant.now(clock);
         var lastSent = tokens.latestExpiry(registration.getUserAccount().getId(), TokenPurpose.ACTIVATION)
                 .map(expiry -> expiry.minus(LINK_VALIDITY));
-        // Làm tròn lên theo mili giây: thời điểm gửi lưu trong cơ sở dữ liệu chỉ tới micro giây, cắt theo giây
+        // Làm tròn lên theo mili giây: thời điểm gửi lưu trong cơ sở dữ liệu chỉ tới
+        // micro giây, cắt theo giây
         // sẽ báo "44 giây" thay cho 45 khi lệch vài trăm nano giây.
         long wait = lastSent.map(sent -> (Duration.between(now, sent.plus(RESEND_COOLDOWN)).toMillis() + 999) / 1000)
                 .orElse(0L);
@@ -219,7 +232,10 @@ public class RegistrationService {
                 registration.getFormData().legalName(), now);
     }
 
-    /** Luồng 6b: bản đăng ký quá 7 ngày chưa kích hoạt thì hủy; mã số thuế và email dùng lại được. */
+    /**
+     * Luồng 6b: bản đăng ký quá 7 ngày chưa kích hoạt thì hủy; mã số thuế và email
+     * dùng lại được.
+     */
     @Transactional
     public int cancelExpired() {
         var expired = registrations.findByStatusAndCreatedAtBefore(RegistrationStatus.PENDING,
@@ -228,9 +244,13 @@ public class RegistrationService {
         return expired.size();
     }
 
-    /** Ngoại lệ bản chờ cùng loại (UC-01 4.4, UC-02 4.6), email (UC-01 4.3, UC-02 4.5), Phường/Xã. */
+    /**
+     * Ngoại lệ bản chờ cùng loại (UC-01 4.4, UC-02 4.6), email (UC-01 4.3, UC-02
+     * 4.5), Phường/Xã.
+     */
     private void checkPendingEmailAndWard(OrganizationType type, String taxCode, String emailAddress, Long wardId) {
-        var pending = registrations.findByOrganizationTypeAndTaxCodeAndStatus(type, taxCode, RegistrationStatus.PENDING);
+        var pending = registrations.findByOrganizationTypeAndTaxCodeAndStatus(type, taxCode,
+                RegistrationStatus.PENDING);
         if (pending.isPresent()) {
             String masked = maskEmail(pending.get().getUserAccount().getEmail());
             throw new BusinessException(HttpStatus.CONFLICT, TAX_CODE_PENDING.formatted(masked),
@@ -248,12 +268,16 @@ public class RegistrationService {
             UserAccount account) {
         Instant now = Instant.now(clock);
         accounts.save(account);
-        PendingRegistration registration = registrations.save(new PendingRegistration(type, taxCode, form, account, now));
+        PendingRegistration registration = registrations
+                .save(new PendingRegistration(type, taxCode, form, account, now));
         sendActivationLink(account, type, form.legalName(), now);
         return new RegistrationResponse(CHECK_EMAIL, registration.getId());
     }
 
-    /** UC-01 bước 7: doanh nghiệp, phòng ban mặc định, hồ sơ nhân viên tạm của Admin (BR-01.5). */
+    /**
+     * UC-01 bước 7: doanh nghiệp, phòng ban mặc định, hồ sơ nhân viên tạm của Admin
+     * (BR-01.5).
+     */
     private void activateCompany(String taxCode, RegistrationForm form, Ward ward, CompanyUserAccount account) {
         Company company = companies.saveAndFlush(new Company(form.legalName(), taxCode,
                 new Address(form.address(), ward), form.workforceSize(), clock.instant()));
@@ -263,7 +287,10 @@ public class RegistrationService {
         account.activateAsAdmin(employee);
     }
 
-    /** UC-02 bước 7: nhà cung cấp chờ xác minh, bếp B01, nhóm món mặc định, lần gửi xác minh, báo quản trị. */
+    /**
+     * UC-02 bước 7: nhà cung cấp chờ xác minh, bếp B01, nhóm món mặc định, lần gửi
+     * xác minh, báo quản trị.
+     */
     private void activateSupplier(String taxCode, RegistrationForm form, Ward ward, SupplierUserAccount account,
             Instant now) {
         Supplier supplier = suppliers.saveAndFlush(new Supplier(form.legalName(), taxCode, form.foodSafetyCert(),
@@ -273,7 +300,8 @@ public class RegistrationService {
         VerificationSubmission submission = submissions.save(
                 VerificationSubmission.first(supplier, form.businessLicense(), now));
         account.activateAsAdmin(supplier);
-        // BR-02.11. shortcut: chỉ báo qua email; thông báo trong hệ thống (chuông, UC-41) thêm khi làm 0.6 cách B.
+        // BR-02.11. shortcut: chỉ báo qua email; thông báo trong hệ thống (chuông,
+        // UC-41) thêm khi làm 0.6 cách B.
         for (PlatformAdminAccount admin : accounts.findPlatformAdmins(AccountStatus.ACTIVE)) {
             email.enqueue(VERIFICATION_EVENT, admin, VERIFICATION_SUBJECT, VERIFICATION_TEMPLATE,
                     Map.of("legalName", supplier.getLegalName(), "taxCode", taxCode),
@@ -281,7 +309,10 @@ public class RegistrationService {
         }
     }
 
-    /** UC-02 ngoại lệ 4.3: đúng PDF, JPG, PNG theo byte đầu và không quá 5 MB (BR-02.7). */
+    /**
+     * UC-02 ngoại lệ 4.3: đúng PDF, JPG, PNG theo byte đầu và không quá 5 MB
+     * (BR-02.7).
+     */
     private boolean acceptable(MultipartFile file) {
         return file.getSize() <= MAX_FILE_BYTES && files.detect(file) != null;
     }
@@ -297,15 +328,32 @@ public class RegistrationService {
 
     private void sendActivationLink(UserAccount account, OrganizationType type, String organizationName, Instant now) {
         String raw = SecureTokens.newToken();
-        AccountToken token = tokens.save(new AccountToken(SecureTokens.sha256(raw), TokenPurpose.ACTIVATION,
-                now.plus(LINK_VALIDITY), account));
-        email.enqueue(ACTIVATION_EVENT, account, ACTIVATION_SUBJECT.get(type), ACTIVATION_TEMPLATE,
-                Map.of("organizationKind", ORGANIZATION_KIND.get(type), "organizationName", organizationName,
-                        "link", email.link("/activate", raw)),
-                ACTIVATION_EVENT + ":" + token.getId());
+        // Tạo token cho activation có hạn 24h
+        AccountToken token = tokens.save(
+            new AccountToken(SecureTokens.sha256(raw), 
+            TokenPurpose.ACTIVATION,
+            now.plus(LINK_VALIDITY), account)
+        );
+
+        // Lưu mail kích hoạt vào Notification Outbox để tính năng @Scheduled outbox chạy 5s/1 lần quét sẽ send thông báo
+        email.enqueue(
+            ACTIVATION_EVENT,
+            account,
+            ACTIVATION_SUBJECT.get(type),
+            ACTIVATION_TEMPLATE,
+            Map.of(
+                "organizationKind", ORGANIZATION_KIND.get(type), 
+                "organizationName", organizationName,
+                "link", email.link("/activate", raw)
+            ),
+            ACTIVATION_EVENT + ":" + token.getId()
+        );
     }
 
-    /** "lan@anphat.vn" thành "l***@anphat.vn" (UC-01 ngoại lệ 4.4, UC-02 ngoại lệ 4.6). */
+    /**
+     * "lan@anphat.vn" thành "l***@anphat.vn" (UC-01 ngoại lệ 4.4, UC-02 ngoại lệ
+     * 4.6).
+     */
     static String maskEmail(String address) {
         int at = address.indexOf('@');
         return at <= 0 ? "***" : address.charAt(0) + "***" + address.substring(at);
