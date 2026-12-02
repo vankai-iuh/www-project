@@ -39,7 +39,7 @@ test("khách mở trang chủ, đi tới hai trang giới thiệu, tìm nhanh sa
   await quick.getByRole("button", { name: "Tìm" }).click();
   await expect(page).toHaveURL(/\/suppliers\?q=Ph%C3%BAc\+L%E1%BB%99c$/);
   await expect(page.getByRole("heading", { name: "Tìm nhà cung cấp" })).toBeVisible();
-  await expect(page.getByLabel("Tên nhà cung cấp")).toHaveValue("Phúc Lộc");
+  await expect(page.getByLabel("Tên hoặc nhu cầu")).toHaveValue("Phúc Lộc");
 });
 
 test("quản trị sửa tiêu đề trang chủ, khách thấy ngay; trả lại nội dung cũ", async ({ page, browser }) => {

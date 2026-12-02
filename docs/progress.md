@@ -3,6 +3,13 @@
 > Mỗi lần thay đổi tài liệu hoặc code thì thêm **một mục ở đầu file**. File này là "ảnh chụp" tiến độ theo thời gian; trạng thái hiện tại xem `docs/STATUS.md`.
 > Mẫu: `## YYYY-MM-DD HH:MM — <người> — <tóm tắt>` · Nội dung · Mã liên quan · File · Tiến độ.
 
+## 2026-12-02, Hà Chí Thanh và Claude: kiểm tra toàn bộ trên main trước buổi demo 03/12
+
+- Nội dung: chạy lại toàn bộ kiểm thử trên `main` sau khi gộp bốn nhóm của đợt rà soát, với backend đóng gói lại từ `main` và môi trường bật bằng `Run-local.ps1`. Backend 408/408 đạt; frontend `tsc -b`, `eslint` sạch, vitest 192/192, `vite build` thành công; e2e toàn bộ (desktop và mobile) 120 đạt, 2 bỏ qua có chủ đích, 8 lỗi. Cả 8 lỗi do kiểm thử tìm kiếm vẫn dùng nhãn cũ "Tên nhà cung cấp" trong khi trang tìm kiếm đã đổi thành "Tên hoặc nhu cầu"; sửa nhãn trong `e2e/supplier-search.spec.ts` và `e2e/portal.spec.ts` thì 10/10 đạt, không có lỗi ứng dụng.
+- Mã liên quan: UC-12.
+- File: `development/frontend/e2e/supplier-search.spec.ts`, `development/frontend/e2e/portal.spec.ts`.
+- Tiến độ Q-xx: 93/94 đã chốt (không đổi).
+
 ## 2026-12-02, Hà Chí Thanh và Claude: gia cố backend nhân viên, lưu file, hợp đồng (nhóm 4 của đợt rà soát)
 
 - Nội dung: (1) Thêm cùng lúc nhiều nhân viên vào cùng một phòng ban mới làm một số yêu cầu lỗi do trùng chỉ mục `ux_department_company_name`; nay tạo phòng ban bằng câu chèn bỏ qua khi trùng rồi đọc lại. (2) "Kích hoạt lại" và "Gửi lại email đặt mật khẩu" khóa dòng doanh nghiệp như "Vô hiệu hóa": bấm hai lần cùng lúc chỉ thành công một lần và chỉ còn một link dùng được. Hai lỗi (1), (2) được tái hiện bằng `EmployeeConcurrencyTests` trước khi sửa. Mục "link đặt mật khẩu dùng được hai lần" trong bản rà soát là sai: truy vấn token đã khóa dòng (`PESSIMISTIC_WRITE`), không cần sửa. (3) Đọc file đính kèm email qua `FileStorage.read`, `FileStorage.resolve` chuyển thành riêng tư: khi đổi nơi lưu sang S3 hoặc Cloudinary chỉ cần sửa `FileStorage`. (4) Tách phần kiểm dữ liệu hợp đồng khi lưu và gửi thành `ContractValidator` (không đổi hành vi, câu thông báo), `ContractService` còn 644 dòng. (5) Thêm kiểm thử cấp số hợp đồng khi năm hợp đồng được tạo cùng lúc (BR-18.9); xác nhận bảng giá và xác nhận, thu hồi hợp đồng cùng lúc đã có kiểm thử từ trước. (6) Cấu hình Vite dùng `import.meta.dirname` thay `__dirname`, hết cảnh báo khi chạy Vite và Vitest. Kiểm tra: backend 408/408 đạt (thêm 7); frontend `tsc -b`, `eslint` sạch, vitest 192/192, `vite build` thành công. Chưa chạy e2e với backend mới vì máy chủ backend đang chạy là bản đóng gói dùng cho demo.

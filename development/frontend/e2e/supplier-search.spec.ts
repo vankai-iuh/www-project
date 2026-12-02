@@ -9,7 +9,7 @@ test("khách tìm theo tên, mở hồ sơ, bấm mời thì thấy câu 6b.2", 
 
   await open(page, "/suppliers", "Tìm nhà cung cấp");
   await openFilters(page);
-  await page.getByLabel("Tên nhà cung cấp").fill(name);
+  await page.getByLabel("Tên hoặc nhu cầu").fill(name);
   await page.getByRole("button", { name: "Tìm", exact: true }).click();
   const card = page.getByRole("link", { name: new RegExp(name) });
   await expect(card).toContainText("Đã xác minh");
@@ -28,7 +28,7 @@ test("khách tìm theo tên, mở hồ sơ, bấm mời thì thấy câu 6b.2", 
 test("tìm không khớp thì hiện câu 4.1; hồ sơ không tồn tại hiện câu 6.1", async ({ page }) => {
   await open(page, "/suppliers", "Tìm nhà cung cấp");
   await openFilters(page);
-  await page.getByLabel("Tên nhà cung cấp").fill(`khong-co-${unique()}`);
+  await page.getByLabel("Tên hoặc nhu cầu").fill(`khong-co-${unique()}`);
   await page.getByRole("button", { name: "Tìm", exact: true }).click();
   await expect(page.getByText("Không tìm thấy nhà cung cấp phù hợp. Hãy thử nới rộng bộ lọc.")).toBeVisible();
 
@@ -51,7 +51,7 @@ test("Admin doanh nghiệp không có khu vực mặc định, tìm theo tên kh
   await expect(page.getByRole("combobox", { name: "Phường/Xã" })).toHaveText("Chọn Tỉnh/Thành phố trước");
 
   await openFilters(page);
-  await page.getByLabel("Tên nhà cung cấp").fill(`bep khong dau ${unaccented}`);
+  await page.getByLabel("Tên hoặc nhu cầu").fill(`bep khong dau ${unaccented}`);
   await page.getByRole("button", { name: "Tìm", exact: true }).click();
   await expect(page.getByRole("link", { name: new RegExp(name) })).toBeVisible();
 });
