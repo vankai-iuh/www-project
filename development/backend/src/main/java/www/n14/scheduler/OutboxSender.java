@@ -8,7 +8,6 @@ import java.time.Instant;
 
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.core.io.FileSystemResource;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.mail.MailException;
@@ -88,8 +87,7 @@ public class OutboxSender {
             // Gửi mail với file đính kèm
             if (attachment) {
                 // File thiếu trên đĩa làm send ném MailException: ghi lỗi, thử lại như lỗi SMTP.
-                helper.addAttachment(email.getAttachmentName(),
-                        new FileSystemResource(files.resolve(email.getAttachmentFileKey())));
+                helper.addAttachment(email.getAttachmentName(), files.read(email.getAttachmentFileKey()));
             }
             mailSender.send(message);
             return null;
