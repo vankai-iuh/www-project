@@ -3,6 +3,13 @@
 > Mỗi lần thay đổi tài liệu hoặc code thì thêm **một mục ở đầu file**. File này là "ảnh chụp" tiến độ theo thời gian; trạng thái hiện tại xem `docs/STATUS.md`.
 > Mẫu: `## YYYY-MM-DD HH:MM — <người> — <tóm tắt>` · Nội dung · Mã liên quan · File · Tiến độ.
 
+## 2026-12-02, Hà Chí Thanh và Claude: sửa lỗi giao diện bảng giá (nhóm 1 của đợt rà soát)
+
+- Nội dung: rà soát giao diện bảng giá và sửa các lỗi sau. (1) Sau lỗi 409, trang chi tiết bảng giá không tự tải lại vì khóa làm mới thiếu `price-list` (khóa `price-lists` không khớp tiền tố); đã thêm. (2) Khi đang thêm hoặc bỏ gói, các nút Lưu nháp, Gửi, Thêm gói, Bỏ gói chưa bị khóa; đã khóa. (3) Hộp thoại "Vẫn gửi" đóng lại dù gửi thất bại; nay giữ mở và hiện câu lỗi. (4) Bấm "Sửa cơ cấu" khi còn giá chưa lưu thì mất giá vừa nhập; nay lưu nháp trước rồi mới chuyển trang. (5) Kiểm trước khi gửi ở phía giao diện (ngày áp dụng, ngày quá khứ, lý do điều chỉnh, đơn giá từ 1 đến 10.000.000, có ít nhất một gói) với đúng câu thông báo của backend, báo mọi lỗi một lần và không gọi API khi chắc chắn bị từ chối; ô ngày chặn chọn ngày đã qua. (6) Bảng giá mẫu khớp ô nhập theo mã gói thay vì vị trí dòng, tránh lệch giá khi danh sách tải lại. (7) Ô giá giới hạn 10 ký tự; trang xem phía nhà cung cấp hiện nhãn phiên bản. Thêm 20 kiểm thử đơn vị và thành phần. Kiểm tra: `tsc -b`, `eslint` sạch; vitest 36 file, 173/173 đạt.
+- Mã liên quan: UC-16, UC-17.
+- File: `development/frontend/src/features/contract/api/price-lists.ts`, `components/price-list-editor.tsx`, `components/price-list-view.tsx`, `components/template-price-form.tsx`, `price-list-schema.ts` và các file `*.test.ts(x)` tương ứng.
+- Tiến độ Q-xx: 93/94 đã chốt (không đổi).
+
 ## 2026-12-02, Mai Văn Khai và Claude: handoff phiên chuẩn bị demo 03/12
 
 - Nội dung: tạo handoff tổng hợp phiên 01 đến 02/12 (tìm kiếm, xác thực, email gửi thay tổ chức, thực đơn theo tuần, Suất đã đặt, danh sách nhân viên đặt, hướng dẫn bảng kê, hướng dẫn demo và dữ liệu tiền kiểm), cập nhật `docs/STATUS.md`. Bổ sung ghi nhận phần chưa có mục riêng: phân tích cơ chế cấp token và ba sơ đồ sequence vẽ bằng Archify (kích hoạt tài khoản, xác thực và token, tạo món) trong `.archify/`, không thay đổi mã.
