@@ -12,7 +12,7 @@ import { ForCompaniesPage, ForSuppliersPage, HomePage } from "./routes/public/po
 import PortalContentPage from "./routes/admin/portal-content-page";
 import MealTypeCreatePage from "./routes/admin/meal-type-create-page";
 import AdminDashboardPage from "./routes/admin/dashboard-page";
-import SupplierVerificationsPage from "./routes/admin/supplier-verifications-page";
+import AdminSuppliersPage from "./routes/admin/suppliers-page";
 import { CompaniesPage, CompanyDetailPage } from "./routes/admin/companies-page";
 import TemplatePricesPage from "./routes/supplier/template-prices-page";
 import { SupplierCustomersPage, SupplierCustomerDetailPage } from "./routes/supplier/customers-page";
@@ -74,7 +74,8 @@ export const router = createBrowserRouter([
         element: <RequireRole role="PLATFORM_ADMIN" />,
         children: [
           { path: "/admin", element: <AdminDashboardPage /> },
-          { path: "/admin/supplier-verifications", element: <SupplierVerificationsPage /> },
+          { path: "/admin/suppliers", element: <AdminSuppliersPage tab="list" /> },
+          { path: "/admin/supplier-verifications", element: <AdminSuppliersPage tab="verification" /> },
           { path: "/admin/supplier-verifications/:supplierId", element: <SupplierVerificationDetailPage /> },
           { path: "/admin/companies", element: <CompaniesPage /> },
           { path: "/admin/companies/:id", element: <CompanyDetailPage /> },

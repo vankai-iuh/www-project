@@ -4,6 +4,7 @@ import java.time.Clock;
 import java.time.Instant;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.regex.Pattern;
 import lombok.RequiredArgsConstructor;
@@ -15,6 +16,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
+import www.n14.dto.account.AdminSupplierRow;
 import www.n14.dto.account.MessageResponse;
 import www.n14.dto.account.PendingVerificationResponse;
 import www.n14.dto.account.ResubmitVerificationRequest;
@@ -75,6 +77,15 @@ public class SupplierVerificationService {
     private final EmailService email;
     private final Clock clock;
     private final ApplicationEventPublisher events;
+
+    /** Trang Nhà cung cấp: tìm theo tên pháp lý (không phân biệt hoa thường) hoặc mã số thuế, lọc trạng thái. */
+    @Transactional(readOnly = true)
+    public List<AdminSupplierRow> list(String q, SupplierStatus status) {
+        // shortcut: chưa phân trang như danh sách doanh nghiệp; thêm Pageable khi số nhà cung cấp lên hàng nghìn.
+        String pattern = q == null || q.isBlank() ? null
+                : "%" + CompanyLockService.likeEscape(q.strip().toLowerCase(Locale.ROOT)) + "%";
+        return suppliers.adminSearch(pattern, status).stream().map(AdminSupplierRow::from).toList();
+    }
 
     /** UC-06 bước 2 (BR-06.5); rỗng thì frontend hiện câu ngoại lệ 2.1. */
     @Transactional(readOnly = true)

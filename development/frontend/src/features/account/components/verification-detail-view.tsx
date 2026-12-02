@@ -36,10 +36,12 @@ type Props = {
   onReject: (submissionId: number, reason: string) => Promise<unknown>;
   onOpenLicense: (submissionId: number) => void;
   onOpenCert: () => void;
+  /** Hồ sơ như "Xem trước hồ sơ" của nhà cung cấp; trang gọi dựng vì thành phần hiển thị thuộc feature supplier. */
+  profile?: React.ReactNode;
 };
 
 /** Nội dung trang chi tiết xác minh (design/ui/UC-06-xac-minh-nha-cung-cap.md mục 3). */
-export function VerificationDetailView({ detail, busy, fileBusy, onVerify, onReject, onOpenLicense, onOpenCert }: Props) {
+export function VerificationDetailView({ detail, busy, fileBusy, onVerify, onReject, onOpenLicense, onOpenCert, profile }: Props) {
   const [confirming, setConfirming] = useState(false);
   const [rejecting, setRejecting] = useState(false);
   const submissions = detail.submissions ?? [];
@@ -97,6 +99,13 @@ export function VerificationDetailView({ detail, busy, fileBusy, onVerify, onRej
           </dl>
         </section>
       </div>
+
+      {profile && (
+        <section aria-label="Hồ sơ nhà cung cấp" className="space-y-3">
+          <h2 className="text-[1.0625rem] font-semibold">Hồ sơ nhà cung cấp</h2>
+          {profile}
+        </section>
+      )}
 
       <section className="rounded-2xl bg-card p-4 shadow-card">
         <h2 className="mb-3 text-[1.0625rem] font-semibold">Lịch sử các lần gửi</h2>

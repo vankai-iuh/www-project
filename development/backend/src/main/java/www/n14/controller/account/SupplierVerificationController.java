@@ -17,8 +17,10 @@ import www.n14.dto.account.MessageResponse;
 import www.n14.dto.account.PendingVerificationResponse;
 import www.n14.dto.account.RejectVerificationRequest;
 import www.n14.dto.account.SupplierVerificationDetailResponse;
+import www.n14.dto.supplier.PublicSupplierProfile;
 import www.n14.security.CurrentUser;
 import www.n14.service.account.SupplierVerificationService;
+import www.n14.service.supplier.SupplierSearchService;
 
 /** UC-06; /api/admin/** chỉ cho PLATFORM_ADMIN (SecurityConfig). */
 @Tag(name = "account")
@@ -28,6 +30,7 @@ import www.n14.service.account.SupplierVerificationService;
 public class SupplierVerificationController {
 
     private final SupplierVerificationService service;
+    private final SupplierSearchService search;
 
     @Operation(summary = "UC-06 Danh sách nhà cung cấp chờ xác minh")
     @GetMapping
@@ -39,6 +42,24 @@ public class SupplierVerificationController {
     @GetMapping("/{supplierId}")
     public SupplierVerificationDetailResponse detail(@PathVariable long supplierId) {
         return service.detail(supplierId);
+    }
+
+    @Operation(summary = "UC-06 Hồ sơ nhà cung cấp như Xem trước hồ sơ, kể cả khi chưa công khai")
+    @GetMapping("/{supplierId}/profile")
+    public PublicSupplierProfile profile(@PathVariable long supplierId) {
+        return search.adminProfile(supplierId);
+    }
+
+    @Operation(summary = "UC-06 Ảnh đại diện của nhà cung cấp")
+    @GetMapping("/{supplierId}/avatar")
+    public ResponseEntity<Resource> avatar(@PathVariable long supplierId) {
+        return search.adminAvatar(supplierId);
+    }
+
+    @Operation(summary = "UC-06 Ảnh thực đơn mẫu của nhà cung cấp")
+    @GetMapping("/{supplierId}/menu-photos/{photoId}")
+    public ResponseEntity<Resource> menuPhoto(@PathVariable long supplierId, @PathVariable long photoId) {
+        return search.adminMenuPhoto(supplierId, photoId);
     }
 
     @Operation(summary = "UC-06 Tải giấy chứng nhận đăng ký kinh doanh của một lần gửi")

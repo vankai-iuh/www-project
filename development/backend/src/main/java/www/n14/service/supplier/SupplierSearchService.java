@@ -71,6 +71,7 @@ import www.n14.security.CurrentUser;
 public class SupplierSearchService {
 
     public static final String NOT_PUBLIC = "Nhà cung cấp hiện không công khai.";   // ngoại lệ 6.1
+    static final String SUPPLIER_NOT_FOUND = "Không tìm thấy nhà cung cấp.";
     static final int PAGE_SIZE = 20;                                               // thiết kế đợt 4, đề xuất 3
     static final String SORT_ASC = "price_asc";
     static final int MAX_QUERY = 255;   // tên hiển thị, tên pháp lý tối đa 255
@@ -199,6 +200,17 @@ public class SupplierSearchService {
                     InvitationStatus.PENDING).map(Invitation::getId).orElse(null);
             relation = pendingId == null ? Relation.NONE : Relation.PENDING_INVITATION;
         }
+        return toProfile(s, relation, pendingId);
+    }
+
+    /** UC-06: quản trị nền tảng xem hồ sơ như "Xem trước hồ sơ" (UC-11), kể cả khi chưa công khai. */
+    @Transactional(readOnly = true)
+    public PublicSupplierProfile adminProfile(long supplierId) {
+        return toProfile(adminFind(supplierId), Relation.GUEST, null);
+    }
+
+    private PublicSupplierProfile toProfile(Supplier s, Relation relation, Long pendingId) {
+        long supplierId = s.getId();
         PublicKitchen kitchen = kitchens.findBySupplierIdAndCode(supplierId, Kitchen.FIRST_CODE)
                 .map(k -> new PublicKitchen(k.getName(), k.getAddress().fullText(), k.getAddress().getWard().getName(),
                         s.getDailyOutput(), s.getPreparationLeadTimeHours() == null ? null
@@ -225,7 +237,8 @@ public class SupplierSearchService {
         BigDecimal maxPrice = prices.stream().map(SamplePriceRow::getSamplePrice).max(Comparator.naturalOrder())
                 .orElse(null);
         return new PublicSupplierProfile(s.getId(), s.getDisplayName(), s.getAvatarFileKey() != null,
-                s.getBusinessContact(), deliveryWards, s.getMinCapacity(), s.getMaxCapacity(), s.isServesVegetarian(),
+                s.getBusinessContact(), deliveryWards, s.getMinCapacity(), s.getMaxCapacity(), s.isServesSavory(),
+                s.isServesVegetarian(),
                 served, kitchen, photoIds, s.getVerifiedAt(), certValid, samples, minPrice, maxPrice, relation,
                 pendingId);
     }
@@ -234,6 +247,16 @@ public class SupplierSearchService {
     public ResponseEntity<Resource> avatar(CurrentUser user, long supplierId) {
         Supplier s = suppliers.findById(supplierId).orElseThrow(SupplierSearchService::notPublic);
         requireReadable(user, s);
+        return avatarOf(s);
+    }
+
+    /** UC-06: ảnh đại diện cho quản trị nền tảng, không cần hồ sơ công khai. */
+    @Transactional(readOnly = true)
+    public ResponseEntity<Resource> adminAvatar(long supplierId) {
+        return avatarOf(adminFind(supplierId));
+    }
+
+    private ResponseEntity<Resource> avatarOf(Supplier s) {
         if (s.getAvatarFileKey() == null) {
             throw new BusinessException(HttpStatus.NOT_FOUND, FileStorage.NOT_FOUND);
         }
@@ -244,6 +267,17 @@ public class SupplierSearchService {
     public ResponseEntity<Resource> menuPhoto(CurrentUser user, long supplierId, long photoId) {
         Supplier s = suppliers.findById(supplierId).orElseThrow(SupplierSearchService::notPublic);
         requireReadable(user, s);
+        return menuPhotoOf(supplierId, photoId);
+    }
+
+    /** UC-06: ảnh thực đơn mẫu cho quản trị nền tảng. */
+    @Transactional(readOnly = true)
+    public ResponseEntity<Resource> adminMenuPhoto(long supplierId, long photoId) {
+        adminFind(supplierId);
+        return menuPhotoOf(supplierId, photoId);
+    }
+
+    private ResponseEntity<Resource> menuPhotoOf(long supplierId, long photoId) {
         SupplierMenuPhoto p = menuPhotos.findByIdAndSupplierId(photoId, supplierId)
                 .orElseThrow(() -> new BusinessException(HttpStatus.NOT_FOUND, FileStorage.NOT_FOUND));
         return files.inline(new StoredFile(p.getFileKey(), p.getFileName()));
@@ -307,6 +341,11 @@ public class SupplierSearchService {
     /** Ký tự đại diện của LIKE trong từ khóa được so như chữ thường (thoát mặc định của PostgreSQL là \). */
     private static String likeEscape(String key) {
         return key.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_");
+    }
+
+    private Supplier adminFind(long supplierId) {
+        return suppliers.findById(supplierId)
+                .orElseThrow(() -> new BusinessException(HttpStatus.NOT_FOUND, SUPPLIER_NOT_FOUND));
     }
 
     private static BusinessException notPublic() {

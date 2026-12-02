@@ -28,6 +28,14 @@ public interface SupplierRepository extends JpaRepository<Supplier, Long> {
      */
     boolean existsByTaxCodeAndIdNot(String taxCode, Long id);
 
+    /** Trang Nhà cung cấp của quản trị nền tảng: pattern như CompanyRepository.search; null là không lọc. */
+    @Query("""
+            select s from Supplier s
+            where (:pattern is null or lower(s.legalName) like :pattern escape '\\' or s.taxCode like :pattern escape '\\')
+              and (:status is null or s.status = :status)
+            order by s.legalName, s.id""")
+    List<Supplier> adminSearch(String pattern, SupplierStatus status);
+
     /**
      * Khóa dòng nhà cung cấp tới hết giao dịch khi sửa hồ sơ (UC-11): hai yêu cầu cùng lúc chạy lần lượt, nên
      * giới hạn 10 ảnh và "gửi lại chỉ một lần" kiểm trên dữ liệu mới nhất (NFR-14).
