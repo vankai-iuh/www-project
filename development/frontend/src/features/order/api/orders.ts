@@ -49,6 +49,15 @@ export const useOrder = (side: Side, id: number) =>
       : api.GET("/api/company/orders/{id}", { params: { path: { id } } })),
   });
 
+/** BR-38.7: nhân viên đã đặt trong đơn, chỉ Admin doanh nghiệp; enabled false thì chưa tải. */
+export type OrderRegistration = Req<S["OrderRegistration"]>;
+export const useOrderRegistrations = (id: number, enabled: boolean) =>
+  useQuery({
+    queryKey: [...KEY, "company", "registrations", id],
+    queryFn: () => unwrap<OrderRegistration[]>(api.GET("/api/company/orders/{id}/registrations", { params: { path: { id } } })),
+    enabled,
+  });
+
 function useWrite<V>(fn: (v: V) => Promise<Result>) {
   const qc = useQueryClient();
   return useMutation({ mutationFn: fn, onSettled: () => qc.invalidateQueries({ queryKey: KEY }) });

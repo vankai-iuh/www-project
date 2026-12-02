@@ -12,7 +12,10 @@ import org.springframework.security.oauth2.jwt.JwtEncoderParameters;
 import org.springframework.stereotype.Service;
 import www.n14.config.JwtProperties;
 
-/** Cấp access token hạn ngắn (ADR-004). Token chỉ mang id tài khoản; vai trò đọc lại từ cơ sở dữ liệu. */
+/**
+ * Cấp access token hạn ngắn (ADR-004). Token chỉ mang id tài khoản; vai trò đọc
+ * lại từ cơ sở dữ liệu.
+ */
 @Service
 @RequiredArgsConstructor
 public class JwtService {
@@ -21,6 +24,7 @@ public class JwtService {
     private final Clock clock;
     private final JwtProperties jwt;
 
+    /** Cấp access token chỉ mang id tài khoản, hết hạn sau app.jwt.access-token-minutes. */
     public String issueAccessToken(long accountId) {
         Instant now = Instant.now(clock);
         JwtClaimsSet claims = JwtClaimsSet.builder()

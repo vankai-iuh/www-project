@@ -4,6 +4,7 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import java.time.LocalDate;
+import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.core.io.Resource;
 import org.springframework.http.HttpStatus;
@@ -21,6 +22,7 @@ import org.springframework.web.bind.annotation.RestController;
 import www.n14.dto.account.MessageResponse;
 import www.n14.dto.order.BookingResults.BookingRequest;
 import www.n14.dto.order.BookingResults.BookingResult;
+import www.n14.dto.order.BookingResults.MyBooking;
 import www.n14.dto.order.EmployeeMenu;
 import www.n14.security.CurrentUser;
 import www.n14.service.menu.DishService;
@@ -36,7 +38,7 @@ public class EmployeeMenuController {
     private final BookingService service;
     private final DishService dishes;
 
-    @Operation(summary = "UC-32 bước 1, 2 Thực đơn 7 ngày của nhân viên")
+    @Operation(summary = "UC-32 bước 1, 2 Thực đơn tuần của nhân viên")
     @GetMapping("/menu")
     public EmployeeMenu menu(@RequestParam(required = false) LocalDate from) {
         CurrentUser user = CurrentUser.get();
@@ -47,6 +49,13 @@ public class EmployeeMenuController {
     @GetMapping("/dishes/{id}/image")
     public ResponseEntity<Resource> dishImage(@PathVariable long id) {
         return dishes.menuImage(CurrentUser.get().companyId(), id);
+    }
+
+    @Operation(summary = "UC-32 luồng 1a Suất đã đặt của nhân viên")
+    @GetMapping("/bookings")
+    public List<MyBooking> bookings(@RequestParam(required = false) LocalDate from,
+            @RequestParam(required = false) LocalDate to) {
+        return service.bookings(CurrentUser.get().accountId(), from, to);
     }
 
     @Operation(summary = "UC-32 bước 5 đến 7 Đặt món")

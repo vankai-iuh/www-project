@@ -55,7 +55,7 @@ export function EmployeeFormDialog({ employee, onClose }: { employee?: EmployeeR
             <TextInput control={form.control} name="employeeCode" label="Mã NV" props={{ maxLength: 30 }} />
             <TextInput control={form.control} name="fullName" label="Họ tên" props={{ autoComplete: "off" }} />
             <TextInput control={form.control} name="departmentName" label="Phòng ban" props={{ list: "department-options", maxLength: 100, autoComplete: "off" }} />
-            <TextInput control={form.control} name="email" label="Email" props={{ type: "email", readOnly: !!employee, autoComplete: "off" }} />
+            <TextInput control={form.control} name="email" label="Email" props={{ type: "email", readOnly: !!employee, autoComplete: "off", disabled: !!employee }} />
             <TextInput control={form.control} name="phone" label="Số điện thoại" props={{ type: "tel", inputMode: "tel", autoComplete: "off" }} />
           </FieldGroup>
           <datalist id="department-options">{departments.data?.map((d) => <option key={d.id} value={d.name} />)}</datalist>

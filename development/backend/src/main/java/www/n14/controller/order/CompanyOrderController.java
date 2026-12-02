@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import www.n14.dto.order.OrderViews.OrderDetail;
+import www.n14.dto.order.OrderViews.OrderRegistration;
 import www.n14.dto.order.OrderViews.OrderResult;
 import www.n14.dto.order.OrderViews.OrderRow;
 import www.n14.dto.order.OrderViews.ReceiveRequest;
@@ -39,6 +40,12 @@ public class CompanyOrderController {
     @GetMapping("/{id}")
     public OrderDetail detail(@PathVariable long id) {
         return service.companyOrder(CurrentUser.get().companyId(), id);
+    }
+
+    @Operation(summary = "UC-38 luồng 2a Danh sách nhân viên đặt trong đơn")
+    @GetMapping("/{id}/registrations")
+    public List<OrderRegistration> registrations(@PathVariable long id) {
+        return service.companyOrderRegistrations(CurrentUser.get().companyId(), id);
     }
 
     @Operation(summary = "UC-38 bước 3 đến 5, luồng 1a Xác nhận nhận hàng")

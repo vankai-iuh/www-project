@@ -23,6 +23,7 @@ import www.n14.dto.order.OrderViews.DeliverLine;
 import www.n14.dto.order.OrderViews.DeliverRequest;
 import www.n14.dto.order.OrderViews.DishCount;
 import www.n14.dto.order.OrderViews.OrderDetail;
+import www.n14.dto.order.OrderViews.OrderRegistration;
 import www.n14.dto.order.OrderViews.OrderResult;
 import www.n14.dto.order.OrderViews.OrderRow;
 import www.n14.dto.order.OrderViews.PortionLine;
@@ -41,6 +42,7 @@ import www.n14.entity.order.OrderStatus;
 import www.n14.exception.BusinessException;
 import www.n14.repository.account.UserAccountRepository;
 import www.n14.repository.order.MealOrderRepository;
+import www.n14.repository.order.MealRegistrationRepository;
 import www.n14.entity.payment.StatementStatus;
 import www.n14.service.notification.EmailService;
 import www.n14.service.payment.StatementService;
@@ -78,6 +80,7 @@ public class DeliveryService {
     private static final DateTimeFormatter TIME = DateTimeFormatter.ofPattern("HH:mm").withZone(SchedulingConfig.ZONE);
 
     private final MealOrderRepository orders;
+    private final MealRegistrationRepository registrations;
     private final UserAccountRepository accounts;
     private final EmailService email;
     private final StatementService statements;
@@ -108,6 +111,18 @@ public class DeliveryService {
     @Transactional(readOnly = true)
     public OrderDetail companyOrder(long companyId, long id) {
         return detail(orders.findById(id).filter(o -> ofCompany(o, companyId)).orElseThrow(DeliveryService::notFound));
+    }
+
+    /** Luồng 2a, BR-38.7: đơn của doanh nghiệp khác là 404. */
+    @Transactional(readOnly = true)
+    public List<OrderRegistration> companyOrderRegistrations(long companyId, long id) {
+        orders.findById(id).filter(o -> ofCompany(o, companyId)).orElseThrow(DeliveryService::notFound);
+        return registrations.findForOrder(id).stream()
+                .map(r -> new OrderRegistration(r.getEmployee().getEmployeeCode(), r.getEmployee().getFullName(),
+                        r.getEmployee().getDepartment().getName(), r.getPortion().getMealPackage().getCode(),
+                        r.getPortion().getMealPackage().getName(),
+                        r.getPortion().getName(), r.getDishes().stream().map(d -> d.getName()).toList()))
+                .toList();
     }
 
     // ---- UC-37 ----

@@ -34,9 +34,12 @@ public class AuthService {
     static final String ORG_LOCKED = "Tài khoản của tổ chức đã bị khóa. Vui lòng liên hệ quản trị nền tảng.";
     static final String SESSION_EXPIRED = "Phiên làm việc đã hết hạn. Vui lòng đăng nhập lại.";
 
-    private static final int MAX_FAILED = 5;                          // BR-03.5
+    private static final int MAX_FAILED = 5; // BR-03.5
     private static final Duration LOCK_DURATION = Duration.ofMinutes(15);
-    /** Tải lại trang khi yêu cầu làm mới đang chạy thì trình duyệt mất cookie mới; cho dùng lại cookie cũ trong khoảng này. */
+    /**
+     * Tải lại trang khi yêu cầu làm mới đang chạy thì trình duyệt mất cookie mới;
+     * cho dùng lại cookie cũ trong khoảng này.
+     */
     static final Duration ROTATION_GRACE = Duration.ofSeconds(10);
 
     private final UserAccountRepository accounts;
@@ -47,17 +50,24 @@ public class AuthService {
     private final Clock clock;
     private final JwtProperties jwt;
 
-    /** Hai token cấp cho người dùng; refresh token gốc chỉ trả về để đặt cookie, cơ sở dữ liệu giữ bản băm. */
+    /**
+     * Hai token cấp cho người dùng; refresh token gốc chỉ trả về để đặt cookie, cơ
+     * sở dữ liệu giữ bản băm.
+     */
     public record Tokens(String accessToken, String refreshToken) {
     }
 
-    /** noRollbackFor: lần sai mật khẩu vẫn được ghi dù phương thức ném lỗi. Dòng tài khoản bị khóa từ lúc đọc (BR-03.5). */
+    /**
+     * noRollbackFor: lần sai mật khẩu vẫn được ghi dù phương thức ném lỗi. Dòng tài
+     * khoản bị khóa từ lúc đọc (BR-03.5).
+     */
     @Transactional(noRollbackFor = BusinessException.class)
     public Tokens login(String email, String password) {
         Instant now = Instant.now(clock);
         UserAccount account = accounts.findByEmailForLogin(email.strip()).orElse(null);
         if (account == null) {
-            // passwordEncoder.matches(password, dummyHash);           // cùng thời gian phản hồi như khi có tài khoản (BR-03.6)
+            // passwordEncoder.matches(password, dummyHash); // cùng thời gian phản hồi như
+            // khi có tài khoản (BR-03.6)
             throw new BusinessException(HttpStatus.UNAUTHORIZED, WRONG_CREDENTIALS);
         }
         if (account.getLockedUntil() != null && account.getLockedUntil().isAfter(now)) {
@@ -74,8 +84,10 @@ public class AuthService {
         account.setFailedLoginCount(0);
         account.setLockedUntil(null);
         if (account.getStatus() == AccountStatus.PENDING_ACTIVATION) {
-            // Đã đúng mật khẩu nên trả mã bản đăng ký để hiện nút gửi lại link (UC-01 luồng 6a) mà không lộ email nào đang chờ.
-            Map<String, Object> props = registrations.findByUserAccountIdAndStatus(account.getId(), RegistrationStatus.PENDING)
+            // Đã đúng mật khẩu nên trả mã bản đăng ký để hiện nút gửi lại link (UC-01 luồng
+            // 6a) mà không lộ email nào đang chờ.
+            Map<String, Object> props = registrations
+                    .findByUserAccountIdAndStatus(account.getId(), RegistrationStatus.PENDING)
                     .<Map<String, Object>>map(p -> Map.of("registrationId", p.getId())).orElse(Map.of());
             throw new BusinessException(HttpStatus.FORBIDDEN, NOT_ACTIVATED, props);
         }
@@ -89,8 +101,10 @@ public class AuthService {
     }
 
     /**
-     * Xoay vòng: thu hồi token cũ, cấp token mới. Token cũ dùng lại thì bị từ chối, trừ khi vừa xoay vòng trong
-     * ROTATION_GRACE và phiên nối tiếp chưa bị thu hồi (không đăng xuất, đổi mật khẩu, khóa tài khoản).
+     * Xoay vòng: thu hồi token cũ, cấp token mới. Token cũ dùng lại thì bị từ chối,
+     * trừ khi vừa xoay vòng trong
+     * ROTATION_GRACE và phiên nối tiếp chưa bị thu hồi (không đăng xuất, đổi mật
+     * khẩu, khóa tài khoản).
      */
     @Transactional(noRollbackFor = BusinessException.class)
     public Tokens refresh(String rawRefreshToken) {
@@ -133,11 +147,19 @@ public class AuthService {
         return issue(account, now, null);
     }
 
-    /** rotated: token vừa dùng để làm mới; lần đầu thì thu hồi và nối sang token mới, lần dùng lại trong hạn thì giữ nguyên. */
+    /**
+     * rotated: token vừa dùng để làm mới; lần đầu thì thu hồi và nối sang token
+     * mới, lần dùng lại trong hạn thì giữ nguyên.
+     */
     private Tokens issue(UserAccount account, Instant now, RefreshToken rotated) {
         String raw = SecureTokens.newToken();
-        RefreshToken saved = refreshTokens.save(new RefreshToken(SecureTokens.sha256(raw), account, now,
-                now.plus(Duration.ofHours(jwt.refreshMaxHours()))));
+        RefreshToken saved = refreshTokens.save(
+            new RefreshToken(
+                SecureTokens.sha256(raw), // Băm token
+                account,
+                now,
+                now.plus(Duration.ofHours(jwt.refreshMaxHours())) // thời gian refresh token hết hạn từ lúc tạo + 12h
+            ));
         if (rotated != null && rotated.getRevokedAt() == null) {
             rotated.setRevokedAt(now);
             rotated.setReplacedBy(saved);
@@ -145,7 +167,9 @@ public class AuthService {
         return new Tokens(jwtService.issueAccessToken(account.getId()), raw);
     }
 
-    /** Băm BCrypt của một chuỗi ngẫu nhiên, chỉ dùng để so khi email không tồn tại. */
+    /**
+     * Băm BCrypt của một chuỗi ngẫu nhiên, chỉ dùng để so khi email không tồn tại.
+     */
     private String dummyHash;
 
     @PostConstruct

@@ -32,10 +32,25 @@ public class EmailService {
         enqueue(eventType, to, subject, template, variables, dedupeKey, null, null);
     }
 
+    /** Tổ chức mà email được gửi thay: tên hiển thị "<name> qua <nền tảng>", Reply-To là replyTo. */
+    public record OnBehalf(String name, String replyTo) {}
+
+    /** Như trên, gửi thay một tổ chức (vd lời mời hợp tác của doanh nghiệp). */
+    @Transactional(propagation = Propagation.MANDATORY)
+    public void enqueue(String eventType, UserAccount to, String subject, String template,
+            Map<String, Object> variables, String dedupeKey, OnBehalf sender) {
+        save(eventType, to, subject, template, variables, dedupeKey, null, null, sender);
+    }
+
     /** Như trên, kèm một file đã lưu (FileStorage) đọc lúc gửi; attachmentKey null là không đính kèm. */
     @Transactional(propagation = Propagation.MANDATORY)
     public void enqueue(String eventType, UserAccount to, String subject, String template,
             Map<String, Object> variables, String dedupeKey, String attachmentKey, String attachmentName) {
+        save(eventType, to, subject, template, variables, dedupeKey, attachmentKey, attachmentName, null);
+    }
+
+    private void save(String eventType, UserAccount to, String subject, String template, Map<String, Object> variables,
+            String dedupeKey, String attachmentKey, String attachmentName, OnBehalf sender) {
         if (outbox.existsByDedupeKey(dedupeKey)) {
             return;
         }
@@ -44,7 +59,8 @@ public class EmailService {
         context.setVariable("fullName", to.getFullName());
         String body = templates.process("mail/" + template, context);
         outbox.save(new NotificationOutbox(eventType, to, subject, body, dedupeKey).attach(attachmentKey, attachmentName)
-                .inApp(appPath(variables.get("link"))));
+                .inApp(appPath(variables.get("link")))
+                .onBehalf(sender == null ? null : sender.name(), sender == null ? null : sender.replyTo()));
     }
 
     /** UC-41: liên kết tới một trang của ứng dụng thành thông báo trong hệ thống; liên kết chứa token thì không (bảo mật). */

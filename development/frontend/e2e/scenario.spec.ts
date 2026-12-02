@@ -58,7 +58,7 @@ test("kịch bản GĐ1 đến GĐ12: đăng ký, hợp tác, bảng giá, hợp
   let shiftDayId = 0;
   for (const s of staff) {
     const emp = await bearer(request, s.email);
-    const shift = (await ok(request.get(`/api/employee/menu?from=${tomorrow}`, { headers: emp }))).days[0].shifts[0];
+    const shift = (await ok(request.get(`/api/employee/menu?from=${tomorrow}`, { headers: emp }))).days.find((d: { date: string }) => d.date === tomorrow).shifts[0];
     shiftDayId = shift.shiftDayId;
     await ok(request.post("/api/employee/bookings", { headers: emp,
       data: { shiftDayId, servingMenuId: shift.menus[0].servingMenuId, portionName: "Phần mặn", dishIds: [] } }));

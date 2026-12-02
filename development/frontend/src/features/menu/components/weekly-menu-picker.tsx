@@ -10,7 +10,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { ApiError } from "@/lib/api/client";
 import { todayIso } from "@/lib/format";
 import { useCreateWeeklyMenu, useWeeklyContracts, useWeeklyMenus } from "../api/weekly-menus";
-import { addDays, mondayOf, weekLabel } from "../week";
+import { addDays, mondayOf, weekLabel } from "@/lib/week";
 
 const card = "rounded-2xl bg-card p-4 shadow-card md:p-5";
 
