@@ -92,6 +92,18 @@ class SupplierSemanticSearchTests extends IntegrationTest {
     }
 
     @Test
+    void interpretFalseMatchesTextOnlyWithoutMeaningCandidates() throws Exception {
+        long byName = supplier("Bếp Chay Tối", true);
+        long byMeaning = supplier("An Lạc", true);
+        when(store.similaritySearch(any(SearchRequest.class))).thenReturn(List.of(hit(byMeaning, 0.9)));
+
+        mvc.perform(get(SEARCH).param("q", "chay").param("interpret", "false"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.items[*].id").value(contains((int) byName)));
+        verify(store, never()).similaritySearch(any(SearchRequest.class));
+    }
+
+    @Test
     void vectorStoreFailureFallsBackToNameMatch() throws Exception {
         long byName = supplier("Bếp Chay Tối", true);
         supplier("An Lạc", true);

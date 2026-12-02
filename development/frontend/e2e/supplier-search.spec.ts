@@ -37,7 +37,7 @@ test("tìm không khớp thì hiện câu 4.1; hồ sơ không tồn tại hiệ
   await expect(page.getByRole("link", { name: "Quay lại tìm kiếm" }).first()).toBeVisible();
 });
 
-test("Admin doanh nghiệp thấy khu vực mặc định, tìm theo tên không dấu, /suppliers chuyển sang /company/suppliers", async ({ page, request }) => {
+test("Admin doanh nghiệp không có khu vực mặc định, tìm theo tên không dấu, /suppliers chuyển sang /company/suppliers", async ({ page, request }) => {
   const unaccented = unique();
   const name = `Bếp Không Dấu ${unaccented}`;
   await createPublicSupplier(page, request, name);
@@ -47,17 +47,11 @@ test("Admin doanh nghiệp thấy khu vực mặc định, tìm theo tên không
   await open(page, "/suppliers", "Tìm nhà cung cấp");
   await expect(page).toHaveURL(/\/company\/suppliers$/);
   await openFilters(page);
-  await expect(page.getByRole("combobox", { name: "Tỉnh/Thành phố" })).toHaveText("Thành phố Hồ Chí Minh");
-  await expect(page.getByRole("combobox", { name: "Phường/Xã" })).toHaveText("Phường Tân Thuận");
+  await expect(page.getByRole("combobox", { name: "Tỉnh/Thành phố" })).toHaveText("Chọn Tỉnh/Thành phố");
+  await expect(page.getByRole("combobox", { name: "Phường/Xã" })).toHaveText("Chọn Tỉnh/Thành phố trước");
 
   await openFilters(page);
   await page.getByLabel("Tên nhà cung cấp").fill(`bep khong dau ${unaccented}`);
-  await page.getByRole("button", { name: "Tìm", exact: true }).click();
-  await expect(page.getByRole("link", { name: new RegExp(name) })).toBeVisible();
-
-  await openFilters(page);
-  // Xóa khu vực thì tìm mọi khu vực (gửi wardId rỗng).
-  await page.getByRole("button", { name: "Xóa khu vực" }).click();
   await page.getByRole("button", { name: "Tìm", exact: true }).click();
   await expect(page.getByRole("link", { name: new RegExp(name) })).toBeVisible();
 });

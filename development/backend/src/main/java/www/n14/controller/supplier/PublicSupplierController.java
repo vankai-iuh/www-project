@@ -28,11 +28,12 @@ public class PublicSupplierController {
     @Operation(summary = "UC-12 Tìm nhà cung cấp; wardId rỗng là mọi khu vực, không gửi là khu vực mặc định")
     @GetMapping
     public SupplierSearchResponse search(@RequestParam(required = false) String q,
-            @RequestParam(required = false) String wardId, @RequestParam(required = false) Integer minCapacity,
+            @RequestParam(required = false) String wardId, @RequestParam(required = false) Long provinceId,
+            @RequestParam(required = false) Integer minCapacity,
             @RequestParam(required = false) Boolean vegetarian, @RequestParam(required = false) Long mealTypeId,
             @RequestParam(required = false) BigDecimal maxPrice, @RequestParam(required = false) String sort,
             @RequestParam(required = false) Boolean interpret, @RequestParam(defaultValue = "0") int page) {
-        return search.search(caller(), q, wardId, minCapacity, vegetarian, mealTypeId, maxPrice, sort, interpret,
+        return search.search(caller(), q, wardId, provinceId, minCapacity, vegetarian, mealTypeId, maxPrice, sort, interpret,
                 page);
     }
 
