@@ -33,15 +33,17 @@ export function SentInvitationList({ highlight }: { highlight?: number }) {
             <li
               key={i.id}
               aria-current={i.id === highlight ? "true" : undefined}
-              className={`flex flex-wrap items-center gap-3 rounded-2xl bg-card p-4 shadow-card ${i.id === highlight ? "ring-2 ring-ring" : ""}`}
+              className={`flex flex-col gap-3 rounded-2xl bg-card p-4 shadow-card sm:flex-row sm:items-center ${i.id === highlight ? "ring-2 ring-ring" : ""}`}
             >
               <div className="min-w-0 flex-1 space-y-1">
-                <Link to={`/company/suppliers/${i.supplierId}`} className="font-semibold underline-offset-4 hover:underline">{i.supplierName}</Link>
+                <Link to={`/company/suppliers/${i.supplierId}`} className="block break-words font-semibold underline-offset-4 hover:underline">{i.supplierName}</Link>
                 <p className="text-[0.8125rem] text-muted-foreground">Gửi ngày {formatDate(i.createdAt)}</p>
                 {i.status === "DECLINED" && i.declineReason && <p className="text-[0.9375rem]">Lý do từ chối: {i.declineReason}</p>}
               </div>
-              <InvitationBadge status={i.status} />
-              {(i.status === "SENT" || i.status === "VIEWED") && <Button type="button" variant="outline" onClick={() => setCancelling(i)}>Hủy</Button>}
+              <div className="flex flex-wrap items-center gap-2 sm:shrink-0">
+                <InvitationBadge status={i.status} />
+                {(i.status === "SENT" || i.status === "VIEWED") && <Button type="button" variant="outline" onClick={() => setCancelling(i)}>Hủy</Button>}
+              </div>
             </li>
           ))}
         </ul>
