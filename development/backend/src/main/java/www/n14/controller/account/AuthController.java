@@ -23,7 +23,10 @@ import www.n14.service.account.ProfileService;
 import www.n14.dto.account.TokenResponse;
 import www.n14.service.account.AuthService;
 
-/** UC-03. Refresh token chỉ nằm trong cookie HttpOnly gửi tới /api/account/auth (ADR-004). */
+/**
+ * UC-03. Refresh token chỉ nằm trong cookie HttpOnly gửi tới /api/account/auth
+ * (ADR-004).
+ */
 @Tag(name = "account")
 @RestController
 @RequestMapping("/api/account/auth")
@@ -57,7 +60,8 @@ public class AuthController {
     }
 
     /**
-     * UC-41 luồng 3a. Nằm dưới /api/account/auth để nhận cookie refresh token (giữ phiên đang dùng, thu hồi phiên khác);
+     * UC-41 luồng 3a. Nằm dưới /api/account/auth để nhận cookie refresh token (giữ
+     * phiên đang dùng, thu hồi phiên khác);
      * nhóm này mở cho khách nên tự đòi người dùng đã đăng nhập.
      */
     @Operation(summary = "UC-41 luồng 3a Đổi mật khẩu")
@@ -71,7 +75,10 @@ public class AuthController {
 
     private ResponseEntity<TokenResponse> withCookie(AuthService.Tokens tokens) {
         return ResponseEntity.ok()
-                .header(HttpHeaders.SET_COOKIE, cookie(tokens.refreshToken(), Duration.ofHours(jwt.refreshMaxHours())))
+                .header(
+                    HttpHeaders.SET_COOKIE, 
+                    cookie(tokens.refreshToken(), Duration.ofHours(jwt.refreshMaxHours()))
+                )
                 .body(new TokenResponse(tokens.accessToken()));
     }
 

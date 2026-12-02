@@ -40,9 +40,9 @@ springdoc:
 
 app:
   jwt:
-    access-token-minutes: 15
-    refresh-idle-minutes: 30
-    refresh-max-hours: 12
+    access-token-minutes: 15 # Token có hạn là 15 phút
+    refresh-idle-minutes: 30 # Refresh Token có thời gian không hoạt động tối đa là 30 phút
+    refresh-max-hours: 12 # Hạn refresh token, tính lại từ mỗi lần làm mới (không giới hạn tổng thời gian phiên)
     cookie-secure: false
   payment:
     # BR-22.17: nút "Xác nhận đã thanh toán" mô phỏng tiền về; chỉ bật ở môi trường demo.

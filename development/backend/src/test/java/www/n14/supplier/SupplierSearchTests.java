@@ -11,6 +11,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+import java.time.Duration;
 import java.util.List;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -96,6 +97,19 @@ class SupplierSearchTests extends IntegrationTest {
     }
 
     @Test
+    void expiredTokenOnPublicApiIs401ButInactiveAccountIsGuest() throws Exception {
+        long account = companyAccount("hai@anphat.vn", "COMPANY_ADMIN", "ACTIVE", "ACTIVE");
+        clock.advance(Duration.ofHours(-1));          // token cấp cách đây 1 giờ, hạn 15 phút
+        String expired = bearer(account);
+        clock.reset();
+        mvc.perform(get(SEARCH).header(HttpHeaders.AUTHORIZATION, expired)).andExpect(status().isUnauthorized());
+
+        String valid = bearer(account);
+        jdbc.update("update user_account set status = 'DISABLED' where id = ?", account);
+        mvc.perform(get(SEARCH).header(HttpHeaders.AUTHORIZATION, valid)).andExpect(status().isOk());
+    }
+
+    @Test
     void filtersCapacityVegetarianMealTypeAndPrice() throws Exception {
         long big = supplier("Lớn", "Công ty Lớn", otherWard, 800, true, dinner);
         long small = supplier("Nhỏ", "Công ty Nhỏ", otherWard, 100, false, lunch);
@@ -112,6 +126,22 @@ class SupplierSearchTests extends IntegrationTest {
         mvc.perform(get(SEARCH).param("minCapacity", "abc"))
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.detail").value("Giá trị không hợp lệ."));
+    }
+
+    @Test
+    void provinceWithoutWardKeepsOnlySuppliersDeliveringInThatProvince() throws Exception {
+        supplier("Bếp Sài Gòn", "Công ty Bếp Sài Gòn", otherWard, 500, false, lunch);
+        long anGiangWard = ward("Phường Long Xuyên", "An Giang");
+        long anGiang = jdbc.queryForObject("select province_id from ward where id = ?", Long.class, anGiangWard);
+        long emptyProvince = jdbc.queryForObject("select province_id from ward where id = ?", Long.class,
+                ward("Phường Rạch Giá", "Kiên Giang"));
+        long ag = supplier("Bếp An Giang", "Công ty Bếp An Giang", anGiangWard, 500, false, lunch);
+
+        mvc.perform(get(SEARCH).param("wardId", "").param("provinceId", String.valueOf(anGiang)))
+                .andExpect(jsonPath("$.items[*].id").value(contains((int) ag)));
+        mvc.perform(get(SEARCH).param("wardId", "").param("provinceId", String.valueOf(emptyProvince)))
+                .andExpect(jsonPath("$.items").isEmpty());
+        mvc.perform(get(SEARCH).param("wardId", "")).andExpect(jsonPath("$.totalItems").value(2));
     }
 
     @Test
@@ -207,10 +237,9 @@ class SupplierSearchTests extends IntegrationTest {
                 .andExpect(content().string(not(containsString("Công ty Phúc Lộc"))));
         mvc.perform(get(SEARCH + "/{id}", id).header(HttpHeaders.AUTHORIZATION, company))
                 .andExpect(jsonPath("$.relation").value("NONE"));
-        // Token sai trên API công khai: xem như khách, không 401.
+        // Token sai hoặc hết hạn trên API công khai: 401 để frontend làm mới token (khách không gửi token).
         mvc.perform(get(SEARCH + "/{id}", id).header(HttpHeaders.AUTHORIZATION, "Bearer abc.def.ghi"))
-                .andExpect(status().isOk())
-                .andExpect(jsonPath("$.relation").value("GUEST"));
+                .andExpect(status().isUnauthorized());
     }
 
     @Test

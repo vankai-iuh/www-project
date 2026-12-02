@@ -109,7 +109,8 @@ public class InvitationService {
             email.enqueue(RECEIVED_EVENT, to, "Lời mời hợp tác mới từ " + companyName, "invitation-received",
                     Map.of("companyName", companyName,
                             "link", email.page("/supplier/invitations/" + invitation.getId())),
-                    RECEIVED_EVENT + ":" + invitation.getId() + ":" + to.getId());
+                    RECEIVED_EVENT + ":" + invitation.getId() + ":" + to.getId(),
+                    new EmailService.OnBehalf(companyName, invitation.getContactEmail()));
         }
         return new InvitationCreated(invitation.getId(), SENT_MESSAGE.formatted(s.getDisplayName()));
     }
@@ -132,7 +133,8 @@ public class InvitationService {
         String companyName = i.getCompany().getLegalName();
         for (SupplierUserAccount to : activeSupplierAccounts(i.getSupplier().getId())) {
             email.enqueue(CANCELLED_EVENT, to, companyName + " đã hủy lời mời hợp tác", "invitation-cancelled",
-                    Map.of("companyName", companyName), CANCELLED_EVENT + ":" + i.getId() + ":" + to.getId());
+                    Map.of("companyName", companyName), CANCELLED_EVENT + ":" + i.getId() + ":" + to.getId(),
+                    new EmailService.OnBehalf(companyName, i.getContactEmail()));
         }
         return sentRow(i);
     }
@@ -224,9 +226,12 @@ public class InvitationService {
         Map<String, Object> variables = new HashMap<>(extra);
         variables.put("supplierName", supplierName);
         variables.put("link", email.page("/company/invitations?highlight=" + i.getId()));
+        // Giai đoạn 1 NCC có một tài khoản Admin NCC (ADR-006): Reply-To là email tài khoản đó.
+        String replyTo = activeSupplierAccounts(i.getSupplier().getId()).stream().findFirst()
+                .map(SupplierUserAccount::getEmail).orElse(null);
         for (CompanyUserAccount to : accounts.findActiveCompanyAdmins(i.getCompany().getId())) {
             email.enqueue(event, to, supplierName + subjectSuffix, template, variables,
-                    event + ":" + i.getId() + ":" + to.getId());
+                    event + ":" + i.getId() + ":" + to.getId(), new EmailService.OnBehalf(supplierName, replyTo));
         }
     }
 

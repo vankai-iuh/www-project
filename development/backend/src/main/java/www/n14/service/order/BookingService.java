@@ -1,9 +1,12 @@
 package www.n14.service.order;
 
 import java.time.Clock;
+import java.time.DayOfWeek;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
+import java.time.temporal.ChronoUnit;
+import java.time.temporal.TemporalAdjusters;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
@@ -22,6 +25,7 @@ import www.n14.config.SchedulingConfig;
 import www.n14.dto.account.MessageResponse;
 import www.n14.dto.order.BookingResults.BookingRequest;
 import www.n14.dto.order.BookingResults.BookingResult;
+import www.n14.dto.order.BookingResults.MyBooking;
 import www.n14.dto.order.EmployeeMenu;
 import www.n14.dto.order.EmployeeMenu.BookingView;
 import www.n14.dto.order.EmployeeMenu.DishRef;
@@ -80,6 +84,8 @@ public class BookingService {
     static final String SAVED = "Đã lưu lựa chọn.";                                                         // 3a, đề xuất
     static final String CANCELLED = "Đã hủy đặt món bữa %s %s.";                                            // 3b, đề xuất
     static final int DAYS = 7;
+    static final String RANGE_INVALID = "Khoảng ngày không hợp lệ, tối đa 92 ngày.";                       // 1a.2.1
+    static final int MAX_RANGE_DAYS = 92;
     private static final DateTimeFormatter DATE = DateTimeFormatter.ofPattern("dd/MM/yyyy");
     private static final DateTimeFormatter TIME = DateTimeFormatter.ofPattern("HH:mm").withZone(SchedulingConfig.ZONE);
     private static final List<String> WEEKDAYS =
@@ -95,12 +101,13 @@ public class BookingService {
 
     // ---- xem thực đơn ----
 
-    /** Bước 2, BR-32.13: các ngày có ca trong 7 ngày từ from (không trước hôm nay). */
+    /** Bước 2, BR-32.13: các ngày có ca trong tuần Thứ Hai đến Chủ Nhật chứa from (không trước tuần hiện tại). */
     @Transactional(readOnly = true)
     public EmployeeMenu menu(long companyId, long accountId, LocalDate requested) {
         Instant now = clock.instant();
-        LocalDate today = LocalDate.now(clock);
-        LocalDate from = requested == null || requested.isBefore(today) ? today : requested;
+        LocalDate thisWeek = LocalDate.now(clock).with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY));
+        LocalDate asked = requested == null ? thisWeek : requested.with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY));
+        LocalDate from = asked.isBefore(thisWeek) ? thisWeek : asked;
         LocalDate to = from.plusDays(DAYS - 1);
         long employeeId = employee(accountId).getId();
         Map<Long, MealRegistration> booked = registrations.findActiveBetween(employeeId, from, to).stream()
@@ -118,6 +125,23 @@ public class BookingService {
         List<MenuDay> days = byDate.entrySet().stream()
                 .map(e -> new MenuDay(e.getKey(), weekday(e.getKey()), e.getValue())).toList();
         return new EmployeeMenu(from, to, days);
+    }
+
+    /** Luồng 1a, BR-32.14: "Suất đã đặt" của chính nhân viên, mặc định 30 ngày trước tới 13 ngày sau hôm nay. */
+    @Transactional(readOnly = true)
+    public List<MyBooking> bookings(long accountId, LocalDate from, LocalDate to) {
+        LocalDate today = LocalDate.now(clock);
+        LocalDate start = from == null ? today.minusDays(30) : from;
+        LocalDate end = to == null ? today.plusDays(13) : to;
+        if (end.isBefore(start) || ChronoUnit.DAYS.between(start, end) >= MAX_RANGE_DAYS) {
+            throw new BusinessException(HttpStatus.BAD_REQUEST, RANGE_INVALID);
+        }
+        return registrations.findForEmployee(employee(accountId).getId(), start, end).stream()
+                .map(r -> new MyBooking(r.getId(), r.getServiceDate(), weekday(r.getServiceDate()), r.getMealType().getName(),
+                        supplierName(r.getShiftDay().getWeeklyMenu().getContract()), r.getStatus(),
+                        r.getPortion().getMealPackage().getName(), r.getPortion().getName(),
+                        r.getDishes().stream().map(Dish::getName).toList()))
+                .toList();
     }
 
     // ---- đặt, đổi, hủy ----

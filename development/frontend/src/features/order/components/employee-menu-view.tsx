@@ -10,15 +10,16 @@ import { formatDate, todayIso } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { DishThumb } from "@/components/dish-thumb";
 import { useEmployeeMenu, type DishRef, type MenuDay, type MenuShift } from "../api/bookings";
-import { addDays, bookingSummary, NO_SHIFT, stateLabel } from "../booking-rules";
+import { bookingSummary, NO_SHIFT, stateLabel } from "../booking-rules";
+import { addDays, mondayOf, weekLabel } from "@/lib/week";
 import { BookingDialog } from "./booking-dialog";
 
 const card = "rounded-2xl bg-card p-4 shadow-card md:p-5";
 
-/** Thực đơn 7 ngày và đặt món của nhân viên (UC-32 bước 1 đến 4; design/ui/dot-7-dat-mon-giao-nhan.md mục 3.1). */
+/** Thực đơn tuần (Thứ Hai đến Chủ Nhật, BR-32.13) và đặt món của nhân viên (UC-32 bước 1 đến 4; design/ui/dot-7-dat-mon-giao-nhan.md mục 3.1). */
 export function EmployeeMenuView() {
-  const today = todayIso();
-  const [from, setFrom] = useState(today);
+  const thisWeek = mondayOf(todayIso());
+  const [from, setFrom] = useState(thisWeek);
   const { data, isPending, error, refetch } = useEmployeeMenu(from);
   const [picked, setPicked] = useState<string>();
   const [open, setOpen] = useState<number>();
@@ -33,10 +34,10 @@ export function EmployeeMenuView() {
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="text-[0.9375rem] text-muted-foreground">
-          {data ? `Từ ${formatDate(data.from)} đến ${formatDate(data.to)}` : " "}
+          {data ? weekLabel(data.from) : " "}
         </p>
         <div className="flex gap-2">
-          <Button type="button" variant="outline" size="sm" disabled={from <= today} onClick={() => go(-7)}>Tuần trước</Button>
+          <Button type="button" variant="outline" size="sm" disabled={from <= thisWeek} onClick={() => go(-7)}>Tuần trước</Button>
           <Button type="button" variant="outline" size="sm" onClick={() => go(7)}>Tuần sau</Button>
         </div>
       </div>

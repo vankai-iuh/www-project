@@ -3,6 +3,104 @@
 > Mỗi lần thay đổi tài liệu hoặc code thì thêm **một mục ở đầu file**. File này là "ảnh chụp" tiến độ theo thời gian; trạng thái hiện tại xem `docs/STATUS.md`.
 > Mẫu: `## YYYY-MM-DD HH:MM — <người> — <tóm tắt>` · Nội dung · Mã liên quan · File · Tiến độ.
 
+## 2026-12-02, Mai Văn Khai và Claude: handoff phiên chuẩn bị demo 03/12
+
+- Nội dung: tạo handoff tổng hợp phiên 01 đến 02/12 (tìm kiếm, xác thực, email gửi thay tổ chức, thực đơn theo tuần, Suất đã đặt, danh sách nhân viên đặt, hướng dẫn bảng kê, hướng dẫn demo và dữ liệu tiền kiểm), cập nhật `docs/STATUS.md`. Bổ sung ghi nhận phần chưa có mục riêng: phân tích cơ chế cấp token và ba sơ đồ sequence vẽ bằng Archify (kích hoạt tài khoản, xác thực và token, tạo món) trong `.archify/`, không thay đổi mã.
+- Mã liên quan: UC-03, UC-12, UC-13, UC-14, UC-22, UC-25, UC-32, UC-38.
+- File: `docs/handoff/2026-12-02-mai-van-khai-chuan-bi-demo.md`, `docs/STATUS.md`.
+- Tiến độ Q-xx: 93/94 đã chốt (không đổi).
+
+## 2026-12-02, Mai Văn Khai và Claude: hướng dẫn demo chi tiết và dữ liệu tiền kiểm cho buổi demo 03/12/2026
+
+- Nội dung: thêm `docs/huong-dan-demo.md`: tổng quan dữ liệu tiền kiểm, lịch ca ngày 03/12, hộp thư thật của từng thành viên (bảng tài khoản đổi email, ai nhận thư nào), các bước chuẩn bị máy trình chiếu, hướng dẫn thao tác từng bước kèm dữ liệu mẫu cho 5 task và việc cần làm của từng thành viên. Thêm `development/demo-data/pretest-demo.sql` (chạy sau khi nạp gói demo, nhận 5 Gmail của thành viên): đổi 10 tài khoản nhận thư sang bí danh dấu cộng; hoàn thành 2 đơn An Phát 27/11 để kỳ 23/11 đến 29/11 có 10 đơn chờ lập bảng kê; sinh lượt đặt và đơn tuần 30/11 theo tuần trước (chép theo cơ cấu món, khoảng 1/12 nhân viên nghỉ mỗi ngày) với đủ trạng thái hoàn thành, nhận thiếu có lý do, nhà cung cấp hoàn thành, đã giao, đang giao; lượt đặt 03/12 để tác vụ chốt đơn tạo đơn lúc 09:30 và 15:00; NV001 trống ca 03/12 và có một lượt đã hủy; điền sẵn thực đơn tuần 07/12, chừa 3 dòng Trưa Thứ Hai cho task 4. Script từ chối chạy khi cơ sở dữ liệu không phải bản vừa nạp hoặc thiếu, sai địa chỉ Gmail. Đã kiểm trên cơ sở dữ liệu tạm dựng từ `demo-full.sql` (đã xóa sau khi kiểm): script chạy trọn, mọi lượt đặt đủ món theo cơ cấu, backend khởi động và các API thực đơn, Suất đã đặt, đơn hàng, danh sách nhân viên đặt, kỳ chờ lập bảng kê trả đúng dữ liệu. Chưa chạy giao diện và chưa gửi thư thật. Liên kết từ `docs/demo-plan.md` và `development/demo-data/README.md`.
+- Mã liên quan: UC-01 đến UC-42 của giai đoạn 1 theo `docs/demo-plan.md`.
+- File: `docs/huong-dan-demo.md`, `development/demo-data/pretest-demo.sql`, `docs/demo-plan.md`, `development/demo-data/README.md`.
+- Tiến độ Q-xx: 93/94 đã chốt (không đổi).
+
+## 2026-12-02, Mai Văn Khai và Claude: bổ sung cơ chế tự động vào hướng dẫn lập bảng kê
+
+- Nội dung: thêm mục 4 vào hướng dẫn lập bảng kê: chu kỳ Tuần, Tháng, Quý không có tác vụ theo lịch tự lập bảng kê (BR-22.1); chu kỳ Ngày tự lập và gửi bảng kê theo sự kiện đơn hoàn thành (`StatementService.onOrderCompleted`, gọi từ xác nhận nhận hàng và đánh dấu hoàn thành); tác vụ theo lịch `remindOverdueStatements` quét mỗi phút, đánh dấu quá hạn và nhắc doanh nghiệp ngày đầu quá hạn rồi cứ 7 ngày một lần (BR-22.8). Nội dung lấy theo mã nguồn hiện tại.
+- Mã liên quan: UC-22, UC-37, UC-38, BR-22.1, BR-22.5, BR-22.8, BR-22.15, BR-37.7.
+- File: `docs/huong-dan-lap-bang-ke-thu-cong.md`.
+- Tiến độ Q-xx: 93/94 đã chốt (không đổi).
+
+## 2026-12-02, Mai Văn Khai và Claude: hướng dẫn lập bảng kê thủ công
+
+- Nội dung: thêm tài liệu hướng dẫn NCC lập bảng kê thủ công cho hợp đồng chu kỳ Tuần, Tháng, Quý: điều kiện có kỳ chờ lập, bốn bước (chọn kỳ, lập nháp, chỉnh hạn, gửi) và lưu ý khi tự kiểm thử. Nội dung lấy theo mã nguồn hiện tại.
+- Mã liên quan: UC-22, BR-22.1, BR-22.2, BR-22.5, BR-22.16.
+- File: `docs/huong-dan-lap-bang-ke-thu-cong.md`.
+- Tiến độ Q-xx: 93/94 đã chốt (không đổi).
+
+## 2026-12-02, Mai Văn Khai và Claude: danh sách nhân viên đặt hiển thị theo từng dòng suất trong chi tiết đơn
+
+- Nội dung: theo yêu cầu, bỏ khối "Danh sách nhân viên đặt" chung ở cuối chi tiết đơn của doanh nghiệp. Mỗi khối dòng suất (vd "Suất thường · Phần mặn", "30 suất, giao 30, nhận 30") nay có "30 suất" là liên kết và nút "Xem" bên dưới; bấm thì mở bảng nhân viên đặt của đúng dòng đó (Mã NV, Họ tên, Phòng ban, Món). `OrderRegistration` thêm `packageCode` để ghép đúng dòng theo mã gói và tên phần như khi chốt đơn. Sửa luồng 2a của UC-38 và thiết kế giao diện đợt 7. Kết quả: DeliveryTests 15/15, 153/153 Vitest, `tsc -b` và ESLint qua; e2e chưa chạy.
+- Mã liên quan: UC-38, BR-38.7.
+- File: `development/backend/src/main/java/www/n14/dto/order/OrderViews.java`, `development/backend/src/main/java/www/n14/service/order/DeliveryService.java`, `development/backend/src/test/java/www/n14/menu/DeliveryTests.java`, `development/frontend/src/features/order/components/order-detail.tsx`, `development/frontend/src/lib/api/schema.d.ts`, `analysis/uc/uc-specs.md`, `design/ui/dot-7-dat-mon-giao-nhan.md`.
+- Tiến độ Q-xx: 93/94 đã chốt (không đổi).
+
+## 2026-12-01, Mai Văn Khai và Claude: Suất đã đặt của nhân viên và danh sách nhân viên đặt trong đơn
+
+- Nội dung: bổ sung hai cách xem lượt đặt món mà trước đây chưa ai xem được. (1) Nhân viên xem "Suất đã đặt" của chính mình: `GET /api/employee/bookings?from=&to=` (mặc định 30 ngày trước tới 13 ngày sau hôm nay, tối đa 92 ngày, gồm cả lượt đã chốt và đã hủy, không có giá), trang `/employee/bookings`, mục "Suất đã đặt" trên thanh điều hướng nhân viên và nút trên trang Thực đơn (Admin doanh nghiệp dùng nút này). (2) Admin doanh nghiệp xem danh sách nhân viên đã đặt trong một đơn: `GET /api/company/orders/{id}/registrations` (mã NV, họ tên, phòng ban, gói, phần, món; 404 đơn của doanh nghiệp khác, NCC 403), nút "Danh sách nhân viên đặt" ở chi tiết đơn. Đặc tả: thêm BR-32.14, luồng 1a và ngoại lệ 1a.2.1 của UC-32; BR-38.7 và luồng 2a của UC-38. Chuyển `features/menu/week.ts` sang `lib/week.ts` để module order dùng chung mà không vi phạm quy tắc import giữa các feature (lỗi ESLint có từ lần sửa thực đơn tuần). Kiểu API thêm tay vào `schema.d.ts`, cần chạy lại `npm run gen:api` khi backend mới chạy. Kết quả: 404/404 test backend, 153/153 Vitest, `tsc -b` và ESLint qua; e2e chưa chạy.
+- Mã liên quan: UC-32, UC-38, BR-32.14, BR-38.7.
+- File: `analysis/uc/uc-specs.md`, `design/api.md`, `design/ui/dot-7-dat-mon-giao-nhan.md`, `development/backend/src/main/java/www/n14/dto/order/BookingResults.java`, `development/backend/src/main/java/www/n14/dto/order/OrderViews.java`, `development/backend/src/main/java/www/n14/repository/order/MealRegistrationRepository.java`, `development/backend/src/main/java/www/n14/service/order/BookingService.java`, `development/backend/src/main/java/www/n14/service/order/DeliveryService.java`, `development/backend/src/main/java/www/n14/controller/order/EmployeeMenuController.java`, `development/backend/src/main/java/www/n14/controller/order/CompanyOrderController.java`, `development/backend/src/test/java/www/n14/menu/BookingTests.java`, `development/backend/src/test/java/www/n14/menu/DeliveryTests.java`, `development/frontend/src/features/order/api/bookings.ts`, `development/frontend/src/features/order/api/orders.ts`, `development/frontend/src/features/order/components/my-bookings-view.tsx`, `development/frontend/src/features/order/components/order-detail.tsx`, `development/frontend/src/features/order/components/employee-menu-view.tsx`, `development/frontend/src/app/routes/employee/bookings-page.tsx`, `development/frontend/src/app/routes/employee/menu-page.tsx`, `development/frontend/src/app/router.tsx`, `development/frontend/src/app/routes/navigation.ts`, `development/frontend/src/lib/week.ts`, `development/frontend/src/lib/week.test.ts`, `development/frontend/src/features/menu/components/weekly-menu-grid.tsx`, `development/frontend/src/features/menu/components/weekly-menu-picker.tsx`, `development/frontend/src/lib/api/schema.d.ts`.
+- Tiến độ Q-xx: 93/94 đã chốt (không đổi).
+
+## 2026-12-01, Mai Văn Khai và Claude: email chấp nhận, từ chối lời mời gửi thay NCC, Reply-To là email tài khoản NCC
+
+- Nội dung: email "đã chấp nhận lời mời hợp tác" và "đã từ chối lời mời hợp tác" gửi tới Admin doanh nghiệp nay có tên hiển thị "<tên hiển thị NCC> qua E-Catering" và Reply-To là email tài khoản Admin NCC đang hoạt động (giai đoạn 1 mỗi NCC một tài khoản). Mở rộng test `invitationEmailIsSentOnBehalfOfCompany` cho chiều chấp nhận. Kết quả: InvitationTests 12/12 qua.
+- Mã liên quan: UC-14, BR-14.2, BR-14.3.
+- File: `development/backend/src/main/java/www/n14/service/supplier/InvitationService.java`, `development/backend/src/test/java/www/n14/supplier/InvitationTests.java`.
+- Tiến độ Q-xx: 93/94 đã chốt (không đổi).
+
+## 2026-12-01, Mai Văn Khai và Claude: email lời mời hợp tác gửi thay doanh nghiệp (tên hiển thị và Reply-To)
+
+- Nội dung: email "Lời mời hợp tác mới" và "đã hủy lời mời hợp tác" gửi tới NCC nay có tên hiển thị "<tên pháp lý doanh nghiệp> qua E-Catering", địa chỉ vẫn là `app.mail.from` của nền tảng (không giả tên miền doanh nghiệp, tránh lỗi SPF, DKIM, DMARC), Reply-To là email liên hệ doanh nghiệp nhập trong lời mời. Thêm migration V29 (`notification_outbox.sender_name`, `reply_to`), `EmailService.OnBehalf` và hàm `enqueue` tương ứng, `OutboxSender` đặt tên hiển thị và Reply-To, `MailProperties.platformName` (mặc định "E-Catering"). Email khác giữ nguyên. Lưu ý: khi gửi qua Gmail SMTP, Gmail thay địa chỉ người gửi bằng tài khoản đăng nhập; tên hiển thị và Reply-To chưa kiểm tra trên Gmail thật. Thêm test `invitationEmailIsSentOnBehalfOfCompany`. Kết quả: 402/402 test backend qua.
+- Mã liên quan: UC-13, BR-13.
+- File: `development/backend/src/main/resources/db/migration/V29__outbox_on_behalf.sql`, `development/backend/src/main/java/www/n14/entity/notification/NotificationOutbox.java`, `development/backend/src/main/java/www/n14/service/notification/EmailService.java`, `development/backend/src/main/java/www/n14/scheduler/OutboxSender.java`, `development/backend/src/main/java/www/n14/config/MailProperties.java`, `development/backend/src/main/java/www/n14/service/supplier/InvitationService.java`, `development/backend/src/test/java/www/n14/supplier/InvitationTests.java`.
+- Tiến độ Q-xx: 93/94 đã chốt (không đổi).
+
+## 2026-12-01, Mai Văn Khai và Claude: thực đơn của nhân viên hiển thị theo tuần Thứ Hai đến Chủ Nhật
+
+- Nội dung: theo yêu cầu, `GET /api/employee/menu?from=` không còn trả 7 ngày tính từ hôm nay mà trả tuần ISO chứa `from`: `from` làm tròn về Thứ Hai, mặc định và tối thiểu là tuần hiện tại, `to` là Chủ Nhật. Ngày đã qua trong tuần hiện ở trạng thái đã đóng. Trang thực đơn hiện nhãn "Tuần N/YYYY (Thứ Hai đến Chủ Nhật)", nút "Tuần trước", "Tuần sau" chuyển theo tuần, dùng lại `features/menu/week.ts`. Hệ quả: Chủ Nhật nhân viên phải bấm "Tuần sau" mới thấy ca Thứ Hai đã mở. Sửa BR-32.13, bước 2 và luồng 2.1 của UC-32, ghi chú sửa Q-80 trong kịch bản, cập nhật API và thiết kế giao diện đợt 7. Thêm test `menuWeekRange`; bốn e2e lấy đúng ngày mai thay vì ngày đầu danh sách. Kết quả: BookingTests 21/21, Vitest order và menu 43/43, `tsc -b` qua; e2e chưa chạy.
+- Mã liên quan: UC-32, BR-32.13, Q-80.
+- File: `development/backend/src/main/java/www/n14/service/order/BookingService.java`, `development/backend/src/test/java/www/n14/menu/BookingTests.java`, `development/frontend/src/features/order/components/employee-menu-view.tsx`, `development/frontend/e2e/employee-menu.spec.ts`, `development/frontend/e2e/delivery.spec.ts`, `development/frontend/e2e/statements.spec.ts`, `development/frontend/e2e/scenario.spec.ts`, `analysis/uc/uc-specs.md`, `analysis/scenario.md`, `design/api.md`, `design/ui/dot-7-dat-mon-giao-nhan.md`.
+- Tiến độ Q-xx: 93/94 đã chốt (không đổi; Q-80 được sửa một phần).
+
+## 2026-12-01, Mai Văn Khai và Claude: API công khai trả 401 khi token hết hạn để frontend làm mới token
+
+- Nội dung: `SecurityConfig.optionalOnPublic` trước đây coi token sai hoặc hết hạn trên `/api/public/**` là khách, nên Admin doanh nghiệp ở trang tìm và hồ sơ nhà cung cấp quá 15 phút thấy giao diện của khách (mất lời mời đang chờ, hồ sơ chỉ hiển thị cho đối tác báo không tìm thấy) và frontend không làm mới token. Nay chỉ tài khoản không còn hoạt động mới xem như khách; token sai hoặc hết hạn trả 401 như API khác, `authFetch` làm mới rồi gửi lại. Thêm test `expiredTokenOnPublicApiIs401ButInactiveAccountIsGuest`, sửa kỳ vọng trong `profileHidesInternalDataAndShowsSamplePackages` (token sai nay là 401). Kết quả: 400/400 test backend qua.
+- Mã liên quan: UC-03, UC-12, NFR-01, Q-64.
+- File: `development/backend/src/main/java/www/n14/config/SecurityConfig.java`, `development/backend/src/test/java/www/n14/supplier/SupplierSearchTests.java`.
+- Tiến độ Q-xx: 93/94 đã chốt (không đổi).
+
+## 2026-12-01, Mai Văn Khai và Claude: bổ sung quy trình và dữ liệu mẫu cho kế hoạch tự test
+
+- Nội dung: thêm mục 2 vào `docs/ke-hoach-tu-test.md`: cách chạy một bước (mỗi vai trò một hồ sơ trình duyệt vì refresh token dùng chung cookie), bảng đường đi trên giao diện theo bước, bảng dữ liệu nhập mẫu (mã số thuế, email, địa chỉ, món, lý do, ngày hợp đồng không trùng dữ liệu demo), mẫu nhật ký kết quả. Thêm C10 đến C12 kiểm thay đổi tìm kiếm nhà cung cấp ngày 01/12/2026. Sửa A1.2 (mật khẩu đặt lúc đăng ký, trang kích hoạt không có ô mật khẩu). Đổi số mục "Sau khi test" thành 3.
+- Mã liên quan: UC-01, UC-02, UC-12.
+- File: `docs/ke-hoach-tu-test.md`.
+- Tiến độ Q-xx: 93/94 đã chốt (không đổi).
+
+## 2026-12-01, Mai Văn Khai và Claude: lọc nhà cung cấp theo Tỉnh/Thành phố khi chưa chọn Phường/Xã
+
+- Nội dung: trước đây ô Tỉnh/Thành phố chỉ lọc danh sách Phường/Xã trên giao diện, không gửi lên backend; chọn tỉnh mà để trống Phường/Xã thì tìm mọi khu vực (vd chọn An Giang vẫn ra nhà cung cấp ở TP. Hồ Chí Minh). Thêm tham số `provinceId` cho `GET /api/public/suppliers`: `SEARCH_WHERE` lọc nhà cung cấp có ít nhất một Phường/Xã giao hàng thuộc tỉnh đó; truyền qua `PublicSupplierController`, `SupplierSearchService` (cả nhánh tìm gần nghĩa), `SupplierRepository.search`, `searchAmong`; frontend `toSearchQuery` gửi `provinceId` khi đã chọn tỉnh; thêm `provinceId` vào `schema.d.ts` bằng tay (chưa sinh lại từ OpenAPI). Thêm test `provinceWithoutWardKeepsOnlySuppliersDeliveringInThatProvince`. Kết quả: 23/23 test bốn lớp tìm kiếm qua, `tsc -b` và Vitest supplier 26/26 qua.
+- Mã liên quan: UC-12, BR-12.2.
+- File: `SupplierRepository.java`, `SupplierSearchService.java`, `PublicSupplierController.java`, `SupplierSearchTests.java`, `frontend/src/features/supplier/search-format.ts`, `frontend/src/lib/api/schema.d.ts`.
+- Tiến độ Q-xx: 93/94 đã chốt (không đổi).
+
+## 2026-12-01, Mai Văn Khai và Claude: "Tìm đúng nguyên văn" chỉ khớp chữ, bỏ khu vực mặc định ở trang tìm nhà cung cấp
+
+- Nội dung: `SupplierSearchService.search` khi `interpret=false` không vào nhánh tìm gần nghĩa (Qdrant), chỉ khớp chữ bằng SQL như khi Spring AI tắt; thêm test `interpretFalseMatchesTextOnlyWithoutMeaningCandidates`. Trang `/company/suppliers` không còn tự điền Tỉnh/Thành phố, Phường/Xã của công ty: lần tải đầu gửi `wardId` rỗng (mọi khu vực); backend giữ nguyên xử lý BR-12.2 khi không gửi `wardId`. Sửa E2E `supplier-search.spec.ts` theo hành vi mới. Tạo cơ sở dữ liệu `mealplatform_test` để chạy test backend. Kết quả: 22/22 test của bốn lớp tìm kiếm qua, `tsc -b` và Vitest phần supplier (26/26) qua; chưa chạy E2E.
+- Mã liên quan: UC-12, BR-12.2 (trang doanh nghiệp không còn áp khu vực mặc định, lệch đặc tả theo yêu cầu), ADR-009.
+- File: `development/backend/src/main/java/www/n14/service/supplier/SupplierSearchService.java`, `development/backend/src/test/java/www/n14/supplier/SupplierSemanticSearchTests.java`, `development/frontend/src/features/supplier/components/supplier-search.tsx`, `development/frontend/e2e/supplier-search.spec.ts`.
+- Tiến độ Q-xx: 93/94 đã chốt (không đổi).
+
+## 2026-12-01, Mai Văn Khai và Claude: rà soát kế hoạch tự test trên cơ sở dữ liệu mealplatform
+
+- Nội dung: rà kế hoạch tự test, đối chiếu với README gói dữ liệu, cấu hình local và mã. Sửa: bước 0.1 ghi lệnh nạp Cách 2 vào `mealplatform` cổng 5678 (không đặt `STORAGE_DIR`; Cách 1 vẫn dùng được vì Flyway tự chạy V28 khi khởi động); bước 0.3 kiểm `link-base-url` (ngrok) và email đăng nhập Sao Việt sau khi đổi sang Gmail; thêm bước 0.6 (không chạy E2E, không đặt `SPRING_DATASOURCE_URL` khi chạy test backend); lịch chạy đổi ngày ví dụ; A5.3 và B13 số bảng kê cấp lúc gửi; A5.6 hủy hợp đồng là đề xuất, bếp phải chấp nhận; ràng buộc thứ tự C6 trước B8; bước nạp lại sau test và đồng bộ chỉ mục vector. Ghi lỗi dữ liệu demo bảng kê nháp mang sẵn số vào backlog.
+- Mã liên quan: UC-18, UC-22, UC-12.
+- File: `docs/ke-hoach-tu-test.md`, `docs/backlog-loi-nho.md`.
+- Tiến độ Q-xx: 93/94 đã chốt (không đổi).
+
 ## 2026-12-01, Mai Văn Khai và Claude: handoff phiên cài đặt tìm kiếm ngữ nghĩa
 
 - Nội dung: tạo handoff, cập nhật `docs/STATUS.md` (task tìm kiếm ngữ nghĩa đã có nhánh `khai/semantic-search`, commit `bfb6a0c`; việc tiếp theo chạy thử với Ollama, Qdrant, chốt Q-95, xác nhận thiết kế giao diện UC-12).
@@ -106,6 +204,29 @@
 - Nội dung: hướng dẫn mở rộng sau giai đoạn 1 cho ô từ khóa của UC-12: embedding bằng Voyage AI (`voyage-4`, 1024 chiều), lưu vector trong Qdrant, đồng bộ bằng tác vụ theo lịch so bản băm văn bản, ghép kết quả khớp tên với kết quả gần nghĩa rồi lọc bằng SQL hiện có, tự quay về khớp tên khi Qdrant hoặc Voyage lỗi. Văn bản gửi đi chỉ gồm dữ liệu hồ sơ công khai. Còn mở: ADR mới thay hướng pgvector của ADR-004, câu hỏi nghiệp vụ về thứ tự kết quả khi có từ khóa (BR-12.4).
 - Mã liên quan: UC-12, ADR-004, ADR-006.
 - File: `docs/dev-guides/ai-tim-kiem-ngu-nghia-qdrant.md` (mới), `docs/dev-guides/README.md`.
+- Tiến độ Q-xx: 93/94 đã chốt (không đổi).
+
+## 2026-11-30, Mai Văn Khai và Claude: kế hoạch tự kiểm thử toàn luồng trước buổi demo
+
+- Nội dung: checklist ba phần: luồng chính theo năm task của kế hoạch demo, 20 bước kiểm các trường hợp có sẵn trong dữ liệu (hợp đồng, bảng giá, đơn, bảng kê, xác minh, tài khoản), 9 bước kiểm tình huống lỗi và phân quyền; kèm bước chuẩn bị và lịch chia hai buổi theo giờ mở, đóng ca.
+- Mã liên quan: 26 UC giai đoạn 1.
+- File: `docs/ke-hoach-tu-test.md` (mới).
+- Tiến độ Q-xx: 93/94 đã chốt (không đổi).
+
+## 2026-11-30, Mai Văn Khai và Claude: file SQL dựng cơ sở dữ liệu demo đầy đủ, thêm dữ liệu nhiều trường hợp
+
+- Nội dung: thêm `demo-full.sql` (cấu trúc bảng, lịch sử Flyway đến V27, toàn bộ dữ liệu), dựng một cơ sở dữ liệu trống bằng một lệnh `psql`, không cần chạy backend trước. Bổ sung dữ liệu: 6 doanh nghiệp mới (congty7 đến congty12) hợp tác với Bếp Phúc Lộc để có hợp đồng ở đủ 9 trạng thái, bảng giá đủ 7 trạng thái, yêu cầu chấm dứt và hủy hợp đồng (đang mở, đã chấp nhận, bị từ chối), 20 đơn hàng của Hòa Bình (có đơn nhận thiếu, đơn do bếp hoàn thành, đơn đang giao, đã giao), bảng kê đã thanh toán có lần thu bị hủy, bảng kê quá hạn có phiếu chờ xác nhận, bảng kê nháp; lời mời đã hủy, quan hệ hợp tác đã kết thúc; hồ sơ xác minh cần bổ sung (nhà cung cấp mới bep14) và đã gửi lại (Suất Ăn Đông Á); nhân viên bị vô hiệu hóa, chưa kích hoạt. `demo-data.sql` xuất lại từ cùng cơ sở dữ liệu nên hai script nạp cũng có các trường hợp mới. Dữ liệu dùng trong `docs/demo-plan.md` giữ nguyên.
+- Mã liên quan: UC-04, UC-06, UC-11, UC-14, UC-16 đến UC-19, UC-21, UC-22, UC-37, UC-38.
+- Kiểm tra: dựng từ `demo-full.sql` vào cơ sở dữ liệu trống, backend khởi động được (Flyway hợp lệ), đăng nhập được; nạp `demo-data.sql` bằng `load-demo-data.sh` đạt; chạy backend trên bản sao, các API danh sách và chi tiết hợp đồng, bảng giá, đối tác, bảng kê, sổ đối soát, thực đơn tuần, đơn hàng của nhà cung cấp, doanh nghiệp, nhân viên, quản trị đều trả 200; tác vụ hẹn giờ chạy không lỗi, trạng thái hợp đồng không bị đổi. Chưa mở giao diện để xem từng màn hình.
+- File: `development/demo-data/{demo-full.sql (mới),demo-data.sql,README.md}`.
+- Tiến độ Q-xx: 93/94 đã chốt (không đổi).
+
+## 2026-11-29, Mai Văn Khai và Claude: kế hoạch demo 5 task cho 5 thành viên, email demo qua Gmail thật
+
+- Nội dung: chia buổi demo thành 5 đoạn nối tiếp theo GĐ1 đến GĐ12, GĐ14 của kịch bản, mỗi thành viên một đoạn (4 đến 6 use case, đủ 26 use case giai đoạn 1); mỗi task ghi tài khoản, các bước thao tác, trạng thái giao cho task sau. Email khi demo gửi tới Gmail thật qua SMTP Gmail với mật khẩu ứng dụng (chỉ đổi `application-local.yaml`, không sửa mã), dùng bí danh dấu cộng; lệnh SQL đổi email hai tài khoản demo (Bếp Thủ Đức Xanh, Sao Việt) để thư xác minh, lời mời, hợp đồng hiện trong Gmail. Kiểm thử E2E vẫn dùng Mailpit.
+- Mã liên quan: UC-01 đến UC-04, UC-06, UC-11 đến UC-14, UC-16 đến UC-19, UC-21, UC-22, UC-25 đến UC-29, UC-32, UC-34, UC-37, UC-38, UC-41, UC-42.
+- Kiểm tra: chưa chạy thử luồng và chưa gửi thử email Gmail; các điểm cần xác nhận ở `docs/demo-plan.md` mục 6.
+- File: `docs/demo-plan.md` (mới), `docs/STATUS.md`.
 - Tiến độ Q-xx: 93/94 đã chốt (không đổi).
 
 ## 2026-11-29, Hà Chí Thanh và Claude: gói dữ liệu demo dùng chung cho cả nhóm (nhánh thanh/ui-redesign)

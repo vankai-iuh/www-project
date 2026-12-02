@@ -55,6 +55,9 @@ public interface SupplierRepository extends JpaRepository<Supplier, Long> {
             and (cast(:q as text) is null or s.search_text like '%' || cast(:q as text) || '%')
             and (cast(:wardId as bigint) is null or exists (select 1 from supplier_ward w
                  where w.supplier_id = s.id and w.ward_id = cast(:wardId as bigint)))
+            and (cast(:provinceId as bigint) is null or exists (select 1 from supplier_ward w
+                 join ward wd on wd.id = w.ward_id
+                 where w.supplier_id = s.id and wd.province_id = cast(:provinceId as bigint)))
             and (cast(:minCapacity as integer) is null or s.max_capacity >= cast(:minCapacity as integer))
             and (cast(:vegetarian as boolean) is not true or s.serves_vegetarian)
             and (cast(:mealTypeId as bigint) is null or exists (select 1 from supplier_meal_type m
@@ -98,7 +101,7 @@ public interface SupplierRepository extends JpaRepository<Supplier, Long> {
                                 from template_price_item t join meal_package mp on mp.id = t.meal_package_id
                                 where t.supplier_id = s.id and mp.deleted_at is null) p
             """ + SEARCH_WHERE + " and s.id in (:ids)", nativeQuery = true)
-    List<SearchRow> searchAmong(Collection<Long> ids, String q, Long wardId, Integer minCapacity, Boolean vegetarian,
+    List<SearchRow> searchAmong(Collection<Long> ids, String q, Long wardId, Long provinceId, Integer minCapacity, Boolean vegetarian,
             Long mealTypeId, BigDecimal maxPrice);
 
     /**
@@ -119,7 +122,7 @@ public interface SupplierRepository extends JpaRepository<Supplier, Long> {
             """,
             countQuery = "select count(*) from supplier s" + SEARCH_WHERE,
             nativeQuery = true)
-    Page<SearchRow> search(String q, Long wardId, Integer minCapacity, Boolean vegetarian, Long mealTypeId,
+    Page<SearchRow> search(String q, Long wardId, Long provinceId, Integer minCapacity, Boolean vegetarian, Long mealTypeId,
                            BigDecimal maxPrice, boolean desc, Pageable page);
 
     /**
