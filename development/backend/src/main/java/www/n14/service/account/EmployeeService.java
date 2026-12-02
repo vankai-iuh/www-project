@@ -167,9 +167,13 @@ public class EmployeeService {
         return EmployeeRow.from(account, currentAccountId);
     }
 
-    /** UC-04 luồng 3d (BR-04.13): ACTIVE và link đặt mật khẩu mới; link cũ hết hiệu lực. */
+    /**
+     * UC-04 luồng 3d (BR-04.13): ACTIVE và link đặt mật khẩu mới; link cũ hết hiệu lực. Khóa dòng doanh nghiệp như
+     * disable để hai lần bấm cùng lúc chỉ một lần thành công và chỉ gửi một link.
+     */
     @Transactional
     public EmployeeResult enable(long companyId, long currentAccountId, long employeeId) {
+        companies.findForUpdate(companyId).orElseThrow();
         CompanyUserAccount account = own(companyId, employeeId);
         if (account.getStatus() != AccountStatus.DISABLED) {
             throw new BusinessException(HttpStatus.CONFLICT, STATE_CHANGED);
@@ -184,9 +188,10 @@ public class EmployeeService {
                 ENABLED.formatted(e.getFullName(), e.getEmployeeCode()));
     }
 
-    /** BR-04.9: gửi lại link cho tài khoản chưa đặt mật khẩu. */
+    /** BR-04.9: gửi lại link cho tài khoản chưa đặt mật khẩu; khóa như enable để chỉ còn một link dùng được. */
     @Transactional
     public void resendSetup(long companyId, long employeeId) {
+        companies.findForUpdate(companyId).orElseThrow();
         CompanyUserAccount account = own(companyId, employeeId);
         if (account.getStatus() != AccountStatus.PENDING_ACTIVATION) {
             throw new BusinessException(HttpStatus.CONFLICT, STATE_CHANGED);
@@ -234,10 +239,15 @@ public class EmployeeService {
                 .orElseThrow(() -> new BusinessException(HttpStatus.NOT_FOUND, NOT_FOUND));
     }
 
-    /** Tên phòng ban so không phân biệt hoa thường; chưa có thì tạo cho doanh nghiệp (đề xuất 2). */
+    /**
+     * Tên phòng ban so không phân biệt hoa thường; chưa có thì tạo cho doanh nghiệp (đề xuất 2). Tạo bằng câu chèn bỏ
+     * qua khi trùng để hai nhân viên cùng phòng ban mới thêm cùng lúc không làm một yêu cầu lỗi.
+     */
     private Department department(long companyId, String name) {
-        return departments.findByName(companyId, name)
-                .orElseGet(() -> departments.save(new Department(name, companies.getReferenceById(companyId))));
+        return departments.findByName(companyId, name).orElseGet(() -> {
+            departments.insertIfAbsent(companyId, name);
+            return departments.findByName(companyId, name).orElseThrow();
+        });
     }
 
     private static void requireNotSelf(CompanyUserAccount account, long currentAccountId) {
