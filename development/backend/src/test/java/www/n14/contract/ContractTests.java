@@ -27,6 +27,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.Callable;
+import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
@@ -40,6 +41,7 @@ import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.mail.javamail.JavaMailSenderImpl;
 import org.springframework.mock.web.MockMultipartFile;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
+import org.springframework.test.web.servlet.MvcResult;
 import org.springframework.test.web.servlet.ResultActions;
 import org.springframework.test.web.servlet.request.AbstractMockHttpServletRequestBuilder;
 import tools.jackson.databind.json.JsonMapper;
@@ -530,5 +532,37 @@ class ContractTests extends IntegrationTest {
         pool.shutdown();
         assertThat(statuses).containsExactlyInAnyOrder(200, 409);
         assertThat(outbox("CONTRACT_CONFIRMED") + outbox("CONTRACT_WITHDRAWN")).isEqualTo(1);
+    }
+
+    @Test
+    void contractsCreatedAtOnceGetDistinctConsecutiveNumbers() throws Exception {   // BR-18.9
+        int n = 5;
+        List<Long> pairs = new ArrayList<>(List.of(partnershipId));
+        for (int i = 1; i < n; i++) {
+            long other = companyOf(companyAccount("admin" + i + "@congty" + i + ".vn", "COMPANY_ADMIN", "ACTIVE", "ACTIVE"));
+            pairs.add(partnership(other, supplierId));
+        }
+        pairs.forEach(p -> confirmedPriceList(p, today()));
+        CountDownLatch go = new CountDownLatch(1);
+        ExecutorService pool = Executors.newFixedThreadPool(n);
+        List<Future<MvcResult>> results = new ArrayList<>();
+        for (long pair : pairs) {
+            results.add(pool.submit(() -> {
+                go.await();
+                return send(supplier, post("/api/supplier/partners/{p}/contracts", pair), Map.of("templateId", templateId))
+                        .andReturn();
+            }));
+        }
+        go.countDown();
+        List<String> numbers = new ArrayList<>();
+        for (Future<MvcResult> f : results) {
+            MvcResult r = f.get();
+            assertThat(r.getResponse().getStatus()).isEqualTo(201);
+            numbers.add(JsonPath.read(r.getResponse().getContentAsString(), "$.contract.contractNo"));
+        }
+        pool.shutdown();
+        int year = today().getYear();
+        assertThat(numbers).containsExactlyInAnyOrder(
+                java.util.stream.IntStream.rangeClosed(1, n).mapToObj(i -> "HĐ-%d-%04d".formatted(year, i)).toArray(String[]::new));
     }
 }
