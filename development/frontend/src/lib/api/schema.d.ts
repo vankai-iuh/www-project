@@ -1261,7 +1261,8 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get?: never;
+        /** UC-32 luồng 1a Suất đã đặt của nhân viên */
+        get: operations["bookings"];
         put?: never;
         /** UC-32 bước 5 đến 7 Đặt món */
         post: operations["place"];
@@ -2617,6 +2618,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/company/orders/{id}/registrations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** UC-38 luồng 2a Danh sách nhân viên đặt trong đơn */
+        get: operations["registrations"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/company/ledger": {
         parameters: {
             query?: never;
@@ -3595,6 +3613,29 @@ export interface components {
             servingMenuId: number;
             portionName: string;
             dishIds?: number[];
+        };
+        MyBooking: {
+            /** Format: int64 */
+            id?: number;
+            /** Format: date */
+            serviceDate?: string;
+            weekday?: string;
+            mealTypeName?: string;
+            supplierName?: string;
+            /** @enum {string} */
+            status?: "PLACED" | "LOCKED" | "CANCELLED";
+            packageName?: string;
+            portionName?: string;
+            dishes?: string[];
+        };
+        OrderRegistration: {
+            employeeCode?: string;
+            fullName?: string;
+            departmentName?: string;
+            packageCode?: string;
+            packageName?: string;
+            portionName?: string;
+            dishes?: string[];
         };
         BookingResult: {
             booking?: components["schemas"]["BookingView"];
@@ -8633,6 +8674,7 @@ export interface operations {
             query?: {
                 q?: string;
                 wardId?: string;
+                provinceId?: number;
                 minCapacity?: number;
                 vegetarian?: boolean;
                 mealTypeId?: number;
@@ -8803,6 +8845,51 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["EmployeeMenu"];
+                };
+            };
+        };
+    };
+    bookings: {
+        parameters: {
+            query?: {
+                from?: string;
+                to?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["MyBooking"][];
+                };
+            };
+        };
+    };
+    registrations: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["OrderRegistration"][];
                 };
             };
         };

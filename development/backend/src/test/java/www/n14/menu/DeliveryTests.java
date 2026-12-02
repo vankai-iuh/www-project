@@ -1,6 +1,8 @@
 package www.n14.menu;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.hamcrest.Matchers.contains;
+import static org.hamcrest.Matchers.hasSize;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
@@ -100,6 +102,22 @@ class DeliveryTests extends OrderFixture {
         as(supplier, get("/api/supplier/orders").param("date", monday.toString()))
                 .andExpect(jsonPath("$.orders[0].id").value(order)).andExpect(jsonPath("$.overdue.length()").value(0));
         as(company, get("/api/company/orders").param("date", monday.toString())).andExpect(jsonPath("$[0].id").value(order));
+    }
+
+    @Test
+    @DisplayName("BR-38.7 danh sách nhân viên đặt trong đơn: chỉ Admin doanh nghiệp của đơn, nhà cung cấp 403, doanh nghiệp khác 404")
+    void registrations() throws Exception {
+        String path = "/api/company/orders/{id}/registrations";
+        as(company, get(path, order)).andExpect(status().isOk())
+                .andExpect(jsonPath("$", hasSize(3)))
+                .andExpect(jsonPath("$[?(@.employeeCode == 'NV002')].fullName").value(contains("Phạm Văn Minh")))
+                .andExpect(jsonPath("$[?(@.employeeCode == 'NV002')].packageName").value(contains("Suất thường")))
+                .andExpect(jsonPath("$[?(@.employeeCode == 'NV002')].packageCode").value(contains("P01")))
+                .andExpect(jsonPath("$[?(@.employeeCode == 'NV002')].portionName").value(contains("Phần mặn")))
+                .andExpect(jsonPath("$[?(@.employeeCode == 'NV002')].departmentName").isNotEmpty());
+        as(supplier, get(path, order)).andExpect(status().isForbidden());
+        String other = bearer(companyAccount("binh@khac.vn", "COMPANY_ADMIN", "ACTIVE", "ACTIVE"));
+        as(other, get(path, order)).andExpect(status().isNotFound());
     }
 
     @Test

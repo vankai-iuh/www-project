@@ -78,7 +78,7 @@ Tác vụ `WeeklyMenuReminderJob` quét mỗi phút; từ 17:00 Thứ Sáu, vớ
 
 ### 3.1. Bố cục trang `/employee/menu` (ưu tiên điện thoại, BR-32.13)
 
-- Đầu trang: khoảng ngày đang xem (mặc định từ hôm nay tới 6 ngày sau), nút "Tuần trước", "Tuần sau" (lùi, tiến 7 ngày; không lùi trước hôm nay).
+- Đầu trang: tuần đang xem dạng "Tuần 49/2026 (30/11/2026 đến 06/12/2026)", mặc định tuần hiện tại, nút "Tuần trước", "Tuần sau" (lùi, tiến một tuần; không lùi trước tuần hiện tại; BR-32.13).
 - Hàng thẻ ngày cuộn ngang; mỗi thẻ ghi thứ, ngày và số ca đang mở. Mặc định chọn ngày đầu tiên có ca đang mở, không có thì ngày đầu tiên có ca.
 - Mỗi ca của ngày là một thẻ: loại bữa, tên nhà cung cấp, "Giao tại: <địa chỉ giao hàng>", tình trạng ca, lượt đặt hiện có ("Đã đặt Suất thường, Phần mặn: Cá basa sốt cà, ...").
 - Ca đang mở: bấm thẻ mở khung chọn (trang con trên điện thoại, hộp thoại trên máy tính): chọn gói (chỉ tên, không giá, BR-32.2), chọn phần, mỗi nhóm có lựa chọn hiện ô chọn "Chọn 1 trong 2" (hoặc "Chọn từ 1 tới n trong m"), nhóm đi kèm hiện danh sách món. Nút "Đặt món"; với lượt `PLACED` thì nút "Lưu" và "Hủy đặt món" (`ConfirmDialog`).
@@ -95,6 +95,12 @@ Tác vụ `WeeklyMenuReminderJob` quét mỗi phút; từ 17:00 Thứ Sáu, vớ
 - Đổi lượt đặt (luồng 3a) giữ nguyên dòng, cập nhật gói, phần, món, `placed_at`. Hủy (luồng 3b) chuyển `CANCELLED`; đặt lại sau khi hủy tạo lượt mới (Q-83).
 - Đổi sang ca khác (khác ngày hay khác loại bữa) không cho; muốn thì hủy rồi đặt mới.
 - Nhân viên bị vô hiệu hóa (UC-04): các lượt `PLACED` của ca chưa chốt chuyển `CANCELLED` trong cùng giao dịch (`EmployeeService.cancelOpenBookings`, đang là hàm rỗng).
+
+### 3.3. Trang `/employee/bookings` Suất đã đặt (luồng 1a, BR-32.14; bổ sung 01/12/2026)
+
+- Vào từ mục "Suất đã đặt" trên thanh điều hướng của nhân viên và nút "Suất đã đặt" trên trang Thực đơn (Admin doanh nghiệp dùng nút này).
+- Đầu trang: hai ô "Từ ngày", "Đến ngày", mặc định 30 ngày trước tới 13 ngày sau hôm nay; khoảng sai hoặc dài hơn 92 ngày thì hiện câu lỗi 1a.2.1.
+- Mỗi thẻ, mới nhất trước: thứ, ngày phục vụ, loại bữa, huy hiệu trạng thái (Đã đặt, Đã chốt, Đã hủy), tên NCC, gói, phần và các món. Không có giá. Không có lượt nào thì hiện "Chưa có suất nào trong khoảng ngày này."
 
 ## 4. Lượt 7b: UC-34 Chốt đơn
 
@@ -133,6 +139,7 @@ Ngày của ca không bao giờ mở (thực đơn tuần chưa công bố tới
 - `/company/orders/:id`: bảng gói và phần với số suất, số giao, ô "Số thực nhận" (mặc định bằng số giao); ô "Lý do chênh lệch" bắt buộc khi có dòng nhỏ hơn số giao; nút "Xác nhận nhận hàng". Đơn `DELIVERING` (luồng 1a) ghi chú "Nhà cung cấp chưa bấm Đã giao; giờ giao sẽ ghi bằng thời điểm xác nhận." và số giao lấy bằng số suất.
 - `COMPLETED`: giá trị đơn bằng tổng (số nhận nhân đơn giá đã lưu) (BR-38.4), người và thời điểm xác nhận, hoặc "Nhà cung cấp đánh dấu hoàn thành". Chu kỳ Ngày: hiện số tiền cần thanh toán và câu 5a.1; tạo bảng kê làm ở đợt 8.
 - Nhà cung cấp đánh dấu hoàn thành thì giá trị đơn tính bằng số giao (BR-37.5).
+- Luồng 2a (BR-38.7, bổ sung 01/12/2026, sửa 02/12/2026): mỗi khối dòng suất (vd "Suất thường · Phần mặn", "30 suất, giao 30, nhận 30") có "30 suất" là liên kết và nút "Xem" bên dưới khối; bấm một trong hai thì mở hoặc ẩn bảng nhân viên đặt của đúng dòng đó: Mã NV, Họ tên, Phòng ban, Món, sắp theo mã nhân viên. Danh sách của đơn tải một lần khi mở dòng đầu tiên. Phiếu giao nhận của NCC không có phần này.
 
 Tác vụ `OverdueOrderJob` lúc 08:00 hằng ngày (quét mỗi phút, khóa chống trùng theo ngày): đơn `CLOSED`, `DELIVERING`, `DELIVERED` có ngày phục vụ trước hôm nay thì gửi một email tổng hợp cho nhà cung cấp và Admin doanh nghiệp của hợp đồng "Còn <n> đơn chưa hoàn thành: <mã đơn, ...>." (đề xuất) (BR-37.9). Không tự hoàn thành đơn.
 
@@ -192,7 +199,7 @@ Mã ca `T7-xx` ghi trong `@DisplayName` của test backend hoặc tên test Vite
 | Mã | Tình huống | Loại | Kết quả mong đợi |
 |---|---|---|---|
 | T7-20 | Xem thực đơn: ca của hai nhà cung cấp, ca chưa mở, đang mở, đã đóng; không có trường giá | B, E | 200 đúng tình trạng; JSON không có giá (BR-32.2) |
-| T7-21 | Không có ca nào trong 7 ngày | B, E | Danh sách rỗng; trang hiện "Không có ca nào đang mở hoặc sắp mở." |
+| T7-21 | Không có ca nào trong tuần | B, E | Danh sách rỗng; trang hiện "Không có ca nào đang mở hoặc sắp mở." |
 | T7-22 | Thực đơn tuần `DRAFT` hoặc hợp đồng của doanh nghiệp khác | B | Không xuất hiện |
 | T7-23 | Đặt đúng cơ cấu | B, E | 201 `PLACED`, câu "Đã đặt <gói>, <phần>, <các món> cho bữa <loại bữa> <thứ, dd/MM/yyyy>." |
 | T7-24 | Đặt khi ca đã đóng, kể cả đúng giờ đóng (09:00:00) | B | 409 "Ca đã đóng đặt món lúc <giờ đóng>. Không thể đặt hoặc sửa." |
@@ -268,9 +275,10 @@ Cập nhật `design/tools/domain_model.py`, `design/database/schema.sql`, ảnh
 
 | Phương thức | Đường dẫn | Request | Response, lỗi |
 |---|---|---|---|
-| GET | `/api/employee/menu?from=` | `from` mặc định hôm nay, không trước hôm nay | 200 `EmployeeMenu { from, to, days: { date, weekday, shifts: MenuShift[] }[] }` gồm mọi ngày có ca trong 7 ngày |
+| GET | `/api/employee/menu?from=` | `from` làm tròn về Thứ Hai, mặc định và không trước tuần hiện tại | 200 `EmployeeMenu { from, to, days: { date, weekday, shifts: MenuShift[] }[] }`, `from` là Thứ Hai, `to` là Chủ Nhật, gồm mọi ngày có ca trong tuần |
 | POST | `/api/employee/bookings` | `BookingRequest { shiftDayId, servingMenuId, portionName, dishIds: number[] }` | 201 `{ booking: BookingView, message }`. 400 T7-28; 404 T7-32; 409 T7-24, T7-25, T7-26 |
 | PUT | `/api/employee/bookings/{id}` | `BookingRequest` (`shiftDayId` phải trùng) | 200 `{ booking, message: "Đã lưu lựa chọn." (đề xuất) }`. Như trên |
+| GET | `/api/employee/bookings?from=&to=` | mặc định 30 ngày trước tới 13 ngày sau hôm nay | 200 `MyBooking[] { id, serviceDate, weekday, mealTypeName, supplierName, status, packageName, portionName, dishes: string[] }`, mới nhất trước, gồm cả `LOCKED`, `CANCELLED`. 400 "Khoảng ngày không hợp lệ, tối đa 92 ngày." |
 | DELETE | `/api/employee/bookings/{id}` | | 200 `{ message: "Đã hủy đặt món bữa <loại bữa> <dd/MM/yyyy>." (đề xuất) }`. 409 T7-24 |
 
 `MenuShift { shiftDayId, mealTypeName, supplierName, deliveryAddress, openAt, closeAt, state: "NOT_OPEN" | "OPEN" | "CLOSED", booking: BookingView | null, menus: { servingMenuId, packageName, portions: { name, selectable, groups: { categoryName, role, choose: number, fixed: boolean, dishes: { id, name }[] }[] }[] }[] }`. `BookingView { id, status, packageName, portionName, dishes: { id, name }[] }`. Không có trường giá.
@@ -291,6 +299,7 @@ Cập nhật `design/tools/domain_model.py`, `design/database/schema.sql`, ảnh
 |---|---|---|---|
 | GET | `/api/company/orders?date=` | | 200 `OrderRow[]` |
 | GET | `/api/company/orders/{id}` | | 200 `OrderDetail`. 404 |
+| GET | `/api/company/orders/{id}/registrations` | | 200 `OrderRegistration[] { employeeCode, fullName, departmentName, packageCode, packageName, portionName, dishes: string[] }` theo mã nhân viên (BR-38.7). 404 đơn của doanh nghiệp khác; NCC 403 |
 | POST | `/api/company/orders/{id}/receive` | `{ lines: { lineId, acceptedQty }[], note }` | 200 `{ order, message }`. 400 T7-59; 409 T7-60, T7-52 |
 
 `OrderRow { id, orderCode, serviceDate, mealTypeName, companyName, supplierName, deliveryAddress, expectedDeliveryAt, totalPortions, status }`. `OrderDetail` thêm `receiverName, receiverPhone, deliveryInstruction, dispatchedAt, deliveredAt, deliveredTimeByCompany, completedAt, completedBy, confirmedByName, deliveryNote, receiptNote, billingCycle, awaitingPayment, totalAmount, completeAfter, portions: { lineId, packageCode, packageName, portionName, orderedQty, deliveredQty, acceptedQty, unitPrice, dishes: { dishCode, dishName, qty }[] }[]`. `unitPrice`, `totalAmount` chỉ trả cho nhà cung cấp và Admin doanh nghiệp.

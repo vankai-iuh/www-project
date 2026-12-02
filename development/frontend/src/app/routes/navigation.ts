@@ -12,10 +12,14 @@ const account: NavItem = { to: "/account", label: "Tài khoản", icon: UserCirc
 
 /** Menu theo vai trò chính (design/ui/khung-dieu-huong.md mục 1, sitemap mục 6). */
 export const NAVIGATION: Record<Role, NavItem[]> = {
-  EMPLOYEE: [{ to: "/employee/menu", label: "Thực đơn", icon: ForkKnifeIcon }, account],
+  EMPLOYEE: [
+    { to: "/employee/menu", label: "Thực đơn", icon: ForkKnifeIcon },
+    { to: "/employee/bookings", label: "Suất đã đặt", icon: ReceiptIcon },
+    account,
+  ],
   COMPANY_ADMIN: [
     { to: "/company", label: "Tổng quan", icon: HouseIcon, end: true },
-    { to: "/employee/menu", label: "Đặt món", icon: ForkKnifeIcon },
+    { to: "/employee/menu", label: "Đặt món", icon: ForkKnifeIcon, also: "/employee/bookings" },
     { to: "/company/suppliers", label: "Nhà cung cấp", icon: StorefrontIcon, also: ["/company/invitations", "/company/partners"] },
     { to: "/company/contracts", label: "Hợp đồng và bảng giá", tabLabel: "Hợp đồng", icon: FileTextIcon, also: "/company/price-lists" },
     { to: "/company/orders", label: "Đơn hàng", icon: PackageIcon },

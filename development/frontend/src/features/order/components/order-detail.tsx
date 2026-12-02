@@ -5,9 +5,12 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Textarea } from "@/components/ui/textarea";
 import { formatDate, formatDateTime, formatMoney, formatTime } from "@/lib/format";
-import { useComplete, useDeliver, useDispatch, useReceive, type OrderDetail, type PortionLine, type Side } from "../api/orders";
+import {
+  useComplete, useDeliver, useDispatch, useOrderRegistrations, useReceive, type OrderDetail, type PortionLine, type Side,
+} from "../api/orders";
 import {
   AWAITING_PAYMENT, canComplete, checkDelivered, checkReceived, deliveredOrOrdered, orderValue, STATUS_BADGE, STATUS_LABEL,
 } from "../order-rules";
@@ -22,6 +25,36 @@ export function OrderDetailView({ side, order }: { side: Side; order: OrderDetai
       <OrderHeader side={side} order={order} />
       {side === "supplier" ? <SupplierActions key={order.status} order={order} /> : <CompanyActions key={order.status} order={order} />}
       {order.status === "COMPLETED" && <Completed side={side} order={order} />}
+    </div>
+  );
+}
+
+/** UC-38 luồng 2a, BR-38.7: nhân viên đã đặt trong một dòng suất; tải danh sách của đơn khi Admin mở lần đầu. */
+function PortionRegistrations({ orderId, p }: { orderId: number; p: PortionLine }) {
+  const { data, isPending, error } = useOrderRegistrations(orderId, true);
+  const rows = data?.filter((r) => r.packageCode === p.packageCode && r.portionName === p.portionName);
+  return (
+    <div id={`dang-ky-${p.lineId}`} aria-label={`Nhân viên đặt ${p.packageName} · ${p.portionName}`} className="space-y-2">
+      {isPending && <p className="text-[0.9375rem] text-muted-foreground">Đang tải…</p>}
+      {error && <p role="alert" className={alertBox}>{error.message}</p>}
+      {rows && rows.length === 0 && <p className="text-[0.9375rem]">Không có lượt đặt của nhân viên.</p>}
+      {rows && rows.length > 0 && (
+        <Table>
+          <TableHeader>
+            <TableRow><TableHead>Mã NV</TableHead><TableHead>Họ tên</TableHead><TableHead>Phòng ban</TableHead><TableHead>Món</TableHead></TableRow>
+          </TableHeader>
+          <TableBody>
+            {rows.map((r) => (
+              <TableRow key={r.employeeCode}>
+                <TableCell>{r.employeeCode}</TableCell>
+                <TableCell>{r.fullName}</TableCell>
+                <TableCell>{r.departmentName}</TableCell>
+                <TableCell className="whitespace-normal">{r.dishes.join(", ")}</TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      )}
     </div>
   );
 }
@@ -59,13 +92,21 @@ function OrderHeader({ side, order: o }: { side: Side; order: OrderDetail }) {
 }
 
 /** Một dòng suất: gói, phần, số suất, số phần theo món, và ô nhập khi có. */
-function PortionBlock({ p, children }: { p: PortionLine; children?: React.ReactNode }) {
+/** orderId có (doanh nghiệp) thì "<n> suất" và nút "Xem" mở danh sách nhân viên đặt của dòng (BR-38.7). */
+function PortionBlock({ p, orderId, children }: { p: PortionLine; orderId?: number; children?: React.ReactNode }) {
+  const [open, setOpen] = useState(false);
+  const toggle = () => setOpen((o) => !o);
   return (
     <div className="space-y-2 border-b border-border pb-3 last:border-b-0 last:pb-0">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <span className="font-semibold">{p.packageName} · {p.portionName}</span>
         <span className="text-[0.9375rem]">
-          {p.orderedQty} suất
+          {orderId === undefined ? `${p.orderedQty} suất` : (
+            <button type="button" className="text-primary underline-offset-4 hover:underline" aria-expanded={open}
+              aria-controls={`dang-ky-${p.lineId}`} onClick={toggle}>
+              {p.orderedQty} suất
+            </button>
+          )}
           {p.deliveredQty !== null && `, giao ${p.deliveredQty}`}
           {p.acceptedQty !== null && `, nhận ${p.acceptedQty}`}
         </span>
@@ -75,6 +116,12 @@ function PortionBlock({ p, children }: { p: PortionLine; children?: React.ReactN
           {p.dishes.map((d) => <li key={d.dishCode}>{d.dishName}: {d.qty} phần</li>)}
         </ul>
       )}
+      {orderId !== undefined && (
+        <Button type="button" variant="outline" size="sm" aria-expanded={open} aria-controls={`dang-ky-${p.lineId}`} onClick={toggle}>
+          {open ? "Ẩn" : "Xem"}
+        </Button>
+      )}
+      {orderId !== undefined && open && <PortionRegistrations orderId={orderId} p={p} />}
       {children}
     </div>
   );
@@ -158,7 +205,7 @@ function CompanyActions({ order: o }: { order: OrderDetail }) {
   if (!open) {
     return (
       <section className={`${card} space-y-4`} aria-label="Số suất theo gói và phần">
-        {o.portions.map((p) => <PortionBlock key={p.lineId} p={p} />)}
+        {o.portions.map((p) => <PortionBlock key={p.lineId} p={p} orderId={o.id} />)}
       </section>
     );
   }
@@ -183,7 +230,7 @@ function CompanyActions({ order: o }: { order: OrderDetail }) {
         </p>
       )}
       {problem && <p role="alert" className={alertBox}>{problem}</p>}
-      {o.portions.map((p) => <PortionBlock key={p.lineId} p={p}>{q.input(p, "Số thực nhận")}</PortionBlock>)}
+      {o.portions.map((p) => <PortionBlock key={p.lineId} p={p} orderId={o.id}>{q.input(p, "Số thực nhận")}</PortionBlock>)}
       {short && (
         <div className="space-y-1.5">
           <Label htmlFor="receipt-note">Lý do chênh lệch</Label>

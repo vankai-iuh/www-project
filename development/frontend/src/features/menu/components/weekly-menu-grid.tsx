@@ -14,7 +14,7 @@ import {
   type CellView, type DayShift, type MissingCell, type SkippedMenu, type WeeklyMenuDetail,
 } from "../api/weekly-menus";
 import { WEEKDAY_NAME } from "../shift-schema";
-import { weekLabel } from "../week";
+import { weekLabel } from "@/lib/week";
 import { WeeklyStatusBadge } from "./weekly-menu-picker";
 
 const card = "rounded-2xl bg-card p-4 shadow-card md:p-5";

@@ -1223,7 +1223,8 @@ Thông báo: người nhận của từng sự kiện theo bảng sự kiện th
 - BR-32.10: Mã QR nhận suất (UC-40, Q-51) thuộc giai đoạn 2.
 - BR-32.11: Màn hình thực đơn và đặt món phản hồi trong 2 giây khi có ít nhất 100 người dùng đồng thời (NFR-04).
 - BR-32.12: Khi hợp đồng bị hủy (`CANCELLED`) hoặc chuyển `TERMINATED`, lượt đặt `PLACED` của các ngày ngoài thời hạn bị hủy và nhân viên nhận thông báo (UC-21, Q-68, Q-69). Nhân viên còn mã NV tạm (vd `ADMIN-01`) vẫn đặt món được (Q-62).
-- BR-32.13: Màn hình thực đơn mặc định hiện các ngày có ca đang mở hoặc sắp mở trong 7 ngày tới, không giới hạn trong một tuần, và có nút chuyển tuần; nhờ vậy, Chủ Nhật nhân viên vẫn thấy ca của Thứ Hai tuần sau (Q-80). Ca chỉ mở cho ngày thuộc thực đơn tuần đã công bố (BR-29.5).
+- BR-32.13: Màn hình thực đơn hiện theo thực đơn tuần, từ Thứ Hai đến Chủ Nhật (tuần ISO 8601), mặc định là tuần hiện tại, và có nút chuyển sang tuần trước, tuần sau; không lùi về trước tuần hiện tại. Ca của Thứ Hai tuần sau đã mở từ Chủ Nhật thì nhân viên bấm "Tuần sau" để xem và đặt (sửa Q-80, 01/12/2026). Ca chỉ mở cho ngày thuộc thực đơn tuần đã công bố (BR-29.5).
+- BR-32.14: Nhân viên xem được danh sách "Suất đã đặt" của chính mình theo khoảng ngày, mặc định từ 30 ngày trước tới 13 ngày sau hôm nay, tối đa 92 ngày một lần xem. Danh sách gồm cả lượt đã chốt và đã hủy, mỗi dòng ghi ngày phục vụ, loại bữa, NCC, gói, phần, các món đã chọn và trạng thái, không kèm giá (BR-32.2). Lượt vẫn hiện khi thực đơn tuần hay hợp đồng không còn hiển thị trên màn hình thực đơn (bổ sung 01/12/2026).
 
 **Đặc tả use case**
 
@@ -1235,16 +1236,18 @@ Thông báo: người nhận của từng sự kiện theo bảng sự kiện th
 | **Hậu điều kiện:** | Lượt đặt được lưu ở trạng thái `PLACED` (hoặc được cập nhật, hoặc chuyển `CANCELLED` nếu nhân viên hủy). |
 | **Luồng sự kiện chính (Basic flows)** | |
 | **Nhân viên** | **Hệ thống** |
-| 1. Nhân viên chọn "Thực đơn". | 2. Hệ thống hiển thị thực đơn đã công bố của các ngày có ca đang mở hoặc sắp mở trong 7 ngày tới (BR-32.13), theo ngày. Mỗi ca ghi tên NCC, "Giao tại: …", tình trạng ca (chưa mở, đang mở đến giờ đóng, đã đóng) và lượt đặt hiện có của nhân viên. |
+| 1. Nhân viên chọn "Thực đơn". | 2. Hệ thống hiển thị thực đơn đã công bố của các ngày có ca trong tuần đang xem, từ Thứ Hai đến Chủ Nhật (BR-32.13), theo ngày. Mỗi ca ghi tên NCC, "Giao tại: …", tình trạng ca (chưa mở, đang mở đến giờ đóng, đã đóng) và lượt đặt hiện có của nhân viên. |
 | 3. Nhân viên chọn một ngày và ca đang mở (vd Trưa Thứ Hai 26/10), hoặc bấm chuyển tuần để xem tuần khác. | 4. Hệ thống hiển thị các gói (không kèm giá). Mỗi gói gồm các phần; mỗi nhóm có lựa chọn (món chính hay món phụ) hiển thị ô chọn (vd "Chọn 1 trong 2"), các nhóm đi kèm hiển thị danh sách món. |
 | 5. Nhân viên chọn gói, phần và từ 1 tới n món ở mỗi nhóm có lựa chọn (vd Suất thường, Phần mặn, Cá basa sốt cà), rồi bấm "Đặt món". | 6. Hệ thống kiểm tra ca còn mở, nhân viên chưa có suất cùng loại bữa trong ngày đó, và lựa chọn đúng cơ cấu (mỗi nhóm có lựa chọn từ 1 tới n món). |
 | | 7. Hệ thống lưu lượt đặt ở trạng thái `PLACED`, ghi người đặt là chính nhân viên, và thông báo: "Đã đặt <tên gói>, <tên phần>, <các món đã chọn> cho bữa <loại bữa> <thứ, ngày phục vụ>." |
 | **Luồng sự kiện thay thế (Alternative Flows)** | |
 | **Nhân viên** | **Hệ thống** |
+| 1a.1 Nhân viên chọn "Suất đã đặt" và chọn khoảng ngày. | 1a.2 Hệ thống hiển thị các lượt đặt của chính nhân viên trong khoảng ngày đó, mới nhất trước (BR-32.14). Kết thúc use case. |
 | 3a.1 Nhân viên chọn một lượt đặt `PLACED` của ca đang mở, đổi gói, phần hoặc món, rồi bấm "Lưu". | 3a.2 Hệ thống kiểm tra như bước 6 và cập nhật lượt đặt. Kết thúc use case. |
 | 3b.1 Nhân viên chọn một lượt đặt `PLACED` của ca đang mở, bấm "Hủy đặt món" và xác nhận. | 3b.2 Hệ thống kiểm tra ca còn mở và chuyển lượt đặt sang `CANCELLED`. Kết thúc use case. |
 | **Luồng sự kiện ngoại lệ (Exception Flows)** | |
-| | 2.1 Nếu không có ca nào đang mở hoặc sắp mở trong 7 ngày tới. Hệ thống thông báo: "Không có ca nào đang mở hoặc sắp mở." và kết thúc use case. |
+| | 1a.2.1 Nếu khoảng ngày không hợp lệ (ngày bắt đầu sau ngày kết thúc hoặc dài hơn 92 ngày). Hệ thống thông báo: "Khoảng ngày không hợp lệ, tối đa 92 ngày." và quay lại bước 1a.1. |
+| | 2.1 Nếu tuần đang xem không có ca nào. Hệ thống thông báo: "Không có ca nào đang mở hoặc sắp mở." và kết thúc use case. |
 | | 6.1 Nếu ca đã đóng đặt món (kể cả khi đổi hoặc hủy ở luồng 3a, 3b). Hệ thống thông báo: "Ca đã đóng đặt món lúc <giờ đóng>. Không thể đặt hoặc sửa." và kết thúc use case. |
 | | 6.2 Nếu nhân viên đã có suất cùng loại bữa trong ngày (kể cả của NCC khác). Hệ thống thông báo: "Bạn đã có suất bữa <loại bữa> ngày <ngày phục vụ> của <tên NCC>." và quay lại bước 3. |
 | | 6.3 Nếu có nhóm có lựa chọn chưa chọn món nào hoặc chọn quá số lượng cho phép. Hệ thống thông báo: "Vui lòng chọn ít nhất 1 và tối đa <n> món ở nhóm <tên nhóm món> của <tên phần>." và quay lại bước 5. |
@@ -1384,6 +1387,7 @@ Thông báo: người nhận của từng sự kiện theo bảng sự kiện th
 - BR-38.4: Khi đơn `COMPLETED`, giá trị đơn bằng số suất chấp nhận nhân đơn giá đã lưu khi chốt.
 - BR-38.5: Khiếu nại trong 24 giờ sau khi đơn hoàn thành (UC-39, Q-30) thuộc giai đoạn 2; ở giai đoạn 1 số suất chốt một lần khi nhận hàng.
 - BR-38.6: Với chu kỳ Ngày, hệ thống tự lập bảng kê của đơn ngay khi đơn `COMPLETED` (UC-22 luồng 1a), và doanh nghiệp thanh toán trước khi người giao hàng bàn giao (Q-54, Q-94, UC-22).
+- BR-38.7: Ở chi tiết một đơn, Admin doanh nghiệp xem được danh sách nhân viên đã đặt trong đơn (lượt đã chốt): mã nhân viên, họ tên, phòng ban, gói, phần và các món đã chọn, để phát suất và đối chiếu khi nhận hàng. Chỉ xem được đơn của doanh nghiệp mình; NCC không thấy danh sách này vì là dữ liệu cá nhân của nhân viên (bổ sung 01/12/2026).
 
 **Đặc tả use case**
 
@@ -1401,6 +1405,7 @@ Thông báo: người nhận của từng sự kiện theo bảng sự kiện th
 | **Luồng sự kiện thay thế (Alternative Flows)** | |
 | **Admin doanh nghiệp** | **Hệ thống** |
 | 1a.1 Người giao hàng quên bấm Đã giao. Admin mở một đơn `DELIVERING` đã nhận hàng thực tế và bấm "Xác nhận nhận hàng". | 1a.2 Hệ thống ghi giờ giao thực tế bằng thời điểm hiện tại, đánh dấu "Giờ giao do doanh nghiệp ghi", lấy số giao bằng số suất của đơn (BR-38.2), hiển thị ô nhập số suất thực nhận và quay lại bước 3. |
+| 2a.1 Admin bấm số suất hoặc nút "Xem" của một dòng gói và phần (vd Suất thường, Phần mặn: 30 suất). | 2a.2 Hệ thống hiển thị danh sách nhân viên đã đặt trong dòng đó, sắp theo mã nhân viên (BR-38.7). Admin quay lại bước 3. |
 | | 5a.1 Nếu hợp đồng dùng chu kỳ Ngày, hệ thống tự lập bảng kê của đơn (UC-22 luồng 1a) và hiển thị số tiền cần thanh toán; người giao hàng bàn giao sau khi doanh nghiệp tạo phiếu thanh toán và NCC xác nhận đã thu. Kết thúc use case. |
 | **Luồng sự kiện ngoại lệ (Exception Flows)** | |
 | | 2.1 Nếu đơn không còn ở `DELIVERED` vì NCC đã đánh dấu hoàn thành. Hệ thống thông báo: "Đơn đã được nhà cung cấp đánh dấu hoàn thành; số suất đã giao được coi là số suất chấp nhận." và kết thúc use case. |

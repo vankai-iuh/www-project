@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { addDays, isoWeek, mondayOf, weekLabel } from "./week";
+import { addDays, isoWeek, mondayOf, weekLabel } from "@/lib/week";
 
 describe("tuần ISO 8601", () => {
   it("T6-34 nhãn tuần ISO (Tuần 53/2026, 28/12/2026 đến 03/01/2027)", () => {

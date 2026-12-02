@@ -23,7 +23,7 @@ test("T7-50 T7-51 T7-53 T7-56 T7-57 T7-59 T7-61 T8-22 xuất giao, đã giao, x�
   const meal = await publishedWeek(request, sup, contractId, tomorrow);
   const com = await bearer(request, companyEmail);
   const menu = await (await request.get(`/api/employee/menu?from=${tomorrow}`, { headers: com })).json();
-  const shift = menu.days[0].shifts[0];
+  const shift = menu.days.find((d: { date: string }) => d.date === tomorrow).shifts[0];
   expect((await request.post("/api/employee/bookings", { headers: com,
     data: { shiftDayId: shift.shiftDayId, servingMenuId: shift.menus[0].servingMenuId, portionName: "Phần mặn", dishIds: [] } })).ok()).toBeTruthy();
   setBillingCycle(contractId, "DAY");

@@ -33,6 +33,14 @@ export const useEmployeeMenu = (from: string | undefined) =>
     queryFn: () => unwrap<EmployeeMenu>(api.GET("/api/employee/menu", { params: { query: { from } } })),
   });
 
+/** BR-32.14: "Suất đã đặt" của chính nhân viên; from, to trống thì backend lấy mặc định. */
+export type MyBooking = Req<S["MyBooking"]>;
+export const useMyBookings = (from: string, to: string) =>
+  useQuery({
+    queryKey: [...KEY, "mine", from, to],
+    queryFn: () => unwrap<MyBooking[]>(api.GET("/api/employee/bookings", { params: { query: { from, to } } })),
+  });
+
 function useWrite<V, R>(fn: (v: V) => Promise<R>) {
   const qc = useQueryClient();
   return useMutation({ mutationFn: fn, onSettled: () => qc.invalidateQueries({ queryKey: KEY }) });
