@@ -1,6 +1,6 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useState } from "react";
-import { Controller, useFieldArray, useForm, useWatch } from "react-hook-form";
+import { Controller, useForm, useWatch } from "react-hook-form";
 import { Link } from "react-router";
 import { toast } from "sonner";
 import { ConfirmDialog } from "@/components/confirm-dialog";
@@ -10,7 +10,6 @@ import { ProvinceWardFields } from "@/components/province-ward-fields";
 import { ReasonDialog } from "@/components/reason-dialog";
 import { TextInput } from "@/components/text-input";
 import { Button } from "@/components/ui/button";
-import { Checkbox } from "@/components/ui/checkbox";
 import { Field, FieldError, FieldLabel } from "@/components/ui/field";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
@@ -18,10 +17,10 @@ import { ApiError } from "@/lib/api/client";
 import { openFile } from "@/lib/open-file";
 import { contractFile, useCancelContract, useSaveContract, useSendContract, type ContractDetail } from "../api/contracts";
 import {
-  BILLING_CYCLES, contractSchema, emptyScope, MSG, toFormValues, toRequest, WEEKDAYS, WEEKDAY_LABEL,
-  type BillingCycle, type ContractFormValues,
+  BILLING_CYCLES, contractSchema, MSG, toFormValues, toRequest, type BillingCycle, type ContractFormValues,
 } from "../contract-schema";
 import { card, PartyInfo } from "./contract-body";
+import { ContractScopeRows } from "./contract-scope-rows";
 import { ContractBadge } from "./status-badge";
 
 const SKIP = "contract-not-saved";
@@ -33,19 +32,23 @@ export function ContractEditor({ detail }: { detail: ContractDetail }) {
   const send = useSendContract(id);
   const cancel = useCancelContract(id);
   const form = useForm<ContractFormValues>({ resolver: zodResolver(contractSchema), defaultValues: toFormValues(detail) });
-  const scopes = useFieldArray({ control: form.control, name: "scopes" });
   const cycle = useWatch({ control: form.control, name: "billingCycle" });
   const [banner, setBanner] = useState<string>();
   const [warnings, setWarnings] = useState<string[]>([]);
   const [dialog, setDialog] = useState<"send" | "cancel">();
 
-  // 409 trạng thái đã đổi: toast, hook đã tải lại chi tiết. Lỗi theo trường tô đúng ô; câu 6.2 nằm dưới ô "Ngày bắt đầu".
-  const fail = (e: unknown) => {
+  /** Lỗi theo trường tô đúng ô (câu 6.2 trùng thời hạn backend trả trong errors.startDate); trả lỗi đã chuẩn hóa. */
+  const markFields = (e: unknown) => {
     const err = e instanceof ApiError ? e : new ApiError(undefined);
-    if (err.status === 409 && err.message === MSG.stale) return void toast.error(err.message);
     Object.entries(err.errors).forEach(([k, message]) => form.setError(k as never, { message }));
-    if (err.message.startsWith("Thời hạn giao với")) form.setError("startDate", { message: err.message });
-    else setBanner(err.message);
+    return err;
+  };
+  const isStale = (err: ApiError) => err.status === 409 && err.message === MSG.stale;
+  // 409 trạng thái đã đổi: toast, hook đã tải lại chi tiết. Câu lỗi đã nằm dưới một ô thì không lặp ở khung báo.
+  const fail = (e: unknown) => {
+    const err = markFields(e);
+    if (isStale(err)) return void toast.error(err.message);
+    if (!Object.values(err.errors).includes(err.message)) setBanner(err.message);
   };
 
   /** Kiểm đủ rồi lưu; trả hợp đồng đã lưu hoặc undefined khi có lỗi (lỗi đã hiện). */
@@ -76,8 +79,6 @@ export function ContractEditor({ detail }: { detail: ContractDetail }) {
     }, `${detail.contractNo}.pdf`).catch((e: Error) => { if (e.message !== SKIP) toast.error(e.message); });
   };
   const busy = save.isPending || send.isPending;
-  const errors = form.formState.errors;
-  const scopesError = errors.scopes?.root?.message ?? errors.scopes?.message;
   const area = (name: "delivery.note" | "partBText", label: string, props: React.ComponentProps<"textarea"> = {}) => (
     <Controller name={name} control={form.control} render={({ field, fieldState }) => (
       <Field data-invalid={fieldState.invalid}>
@@ -121,44 +122,7 @@ export function ContractEditor({ detail }: { detail: ContractDetail }) {
       <section aria-label="Phạm vi phục vụ" className={card}>
         <h2 className="text-[1.0625rem] font-semibold">Phạm vi phục vụ</h2>
         <TextInput control={form.control} name="servingTarget" label="Đối tượng phục vụ" props={{ placeholder: "Toàn bộ nhân viên khối văn phòng" }} />
-        {scopes.fields.map((f, i) => (
-          <div key={f.id} role="group" aria-label={`Dòng phạm vi ${i + 1}`} className="space-y-3 rounded-xl border p-3">
-            <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
-              <Controller name={`scopes.${i}.mealTypeId`} control={form.control} render={({ field, fieldState }) => (
-                <Field data-invalid={fieldState.invalid}>
-                  <FieldLabel htmlFor={field.name}>Loại bữa</FieldLabel>
-                  <Select value={field.value} onValueChange={field.onChange}>
-                    <SelectTrigger id={field.name} className="w-full" aria-invalid={fieldState.invalid}><SelectValue placeholder="Chọn loại bữa" /></SelectTrigger>
-                    <SelectContent>{detail.supplierMealTypes.map((m) => <SelectItem key={m.id} value={String(m.id)}>{m.name}</SelectItem>)}</SelectContent>
-                  </Select>
-                  {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
-                </Field>
-              )} />
-              <TextInput control={form.control} name={`scopes.${i}.expectedMin`} label="Số suất dự kiến tối thiểu" props={{ inputMode: "numeric" }} />
-              <TextInput control={form.control} name={`scopes.${i}.expectedMax`} label="Số suất dự kiến tối đa" props={{ inputMode: "numeric" }} />
-            </div>
-            <Controller name={`scopes.${i}.weekdays`} control={form.control} render={({ field, fieldState }) => (
-              <Field data-invalid={fieldState.invalid}>
-                <span className="text-sm font-medium">Ngày phục vụ</span>
-                <div className="flex flex-wrap gap-4">
-                  {WEEKDAYS.map((w) => (
-                    <label key={w} className="flex items-center gap-2 text-[0.9375rem]">
-                      <Checkbox
-                        aria-label={`${WEEKDAY_LABEL[w]} dòng ${i + 1}`} checked={field.value.includes(w)}
-                        onCheckedChange={(c) => field.onChange(c ? [...field.value, w] : field.value.filter((x) => x !== w))}
-                      />
-                      {WEEKDAY_LABEL[w]}
-                    </label>
-                  ))}
-                </div>
-                {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
-              </Field>
-            )} />
-            <Button type="button" size="sm" variant="outline" aria-label={`Xóa dòng ${i + 1}`} onClick={() => scopes.remove(i)}>Xóa dòng</Button>
-          </div>
-        ))}
-        {scopesError && <p role="alert" className="text-[0.8125rem] text-destructive">{scopesError}</p>}
-        <Button type="button" variant="outline" onClick={() => scopes.append(emptyScope())}>Thêm dòng</Button>
+        <ContractScopeRows form={form} mealTypes={detail.supplierMealTypes} />
       </section>
 
       <section aria-label="Địa chỉ giao hàng" className={card}>
@@ -216,7 +180,14 @@ export function ContractEditor({ detail }: { detail: ContractDetail }) {
           title="Gửi hợp đồng" confirmLabel="Gửi" onClose={() => setDialog(undefined)}
           description={`Gửi hợp đồng ${detail.contractNo} kèm file PDF tới Admin của ${detail.partyA.legalName}?`}
           onConfirm={async () => {
-            try { toast.success((await send.mutateAsync()).message); } catch (e) { fail(e); }
+            try {
+              toast.success((await send.mutateAsync()).message);
+            } catch (e) {
+              // Gửi thất bại: hộp thoại giữ mở và hiện câu lỗi (ConfirmDialog), lỗi theo trường vẫn tô ô; chỉ 409 cũ thì đóng.
+              const err = markFields(e);
+              if (isStale(err)) return void toast.error(err.message);
+              throw err;
+            }
           }}
         />
       )}

@@ -11,10 +11,11 @@ import { openFile } from "@/lib/open-file";
 import { FILE_ERROR, validFile } from "@/lib/validation";
 import {
   contractFile, useActivateContract, useConfirmContract, useRejectContract, useWithdrawContract,
-  type ContractDetail, type ContractFile, type ContractResult,
+  type ContractDetail, type ContractFile,
 } from "../api/contracts";
 import type { Side } from "../api/price-lists";
 import { MSG } from "../contract-schema";
+import { runAction as run } from "../run-action";
 import { ContractBody, Info } from "./contract-body";
 import { ContractBadge } from "./status-badge";
 import { TerminationPanel } from "./termination-panel";
@@ -37,14 +38,6 @@ export function ContractView({ side, detail: d }: { side: Side; detail: Contract
   const supplier = side === "supplier";
   const back = supplier ? `/supplier/customers/${d.partnershipId}?tab=contracts` : `/company/partners/${d.partnershipId}?tab=contracts`;
 
-  // 409 (trạng thái đã đổi): toast lỗi, hook đã tải lại chi tiết; lỗi khác ném tiếp để hộp thoại hiện câu lỗi.
-  const run = async (call: () => Promise<ContractResult>) => {
-    try {
-      toast.success((await call()).message);
-    } catch (e) {
-      if (e instanceof ApiError && e.status === 409) toast.error(e.message); else throw e;
-    }
-  };
   const download = (kind: ContractFile, name: string) =>
     void openFile(contractFile(side, d.id, kind), name).catch((e: Error) => toast.error(e.message));
   const pick = (f: File | null) => { setScan(f); setScanError(f && !validFile(f) ? FILE_ERROR : undefined); };
@@ -52,13 +45,15 @@ export function ContractView({ side, detail: d }: { side: Side; detail: Contract
     try {
       toast.success((await confirm.mutateAsync(scan)).message);
     } catch (e) {
-      if (e instanceof ApiError && e.status === 400) { setScanError(e.message); return; }
+      // Chỉ lỗi của trường scan về ô chọn file; lỗi khác hiện trong hộp thoại.
+      if (e instanceof ApiError && e.errors.scan) { setScanError(e.errors.scan); return; }
       if (e instanceof ApiError && e.status === 409) { toast.error(e.message); return; }
       throw e;
     }
   };
   const today = todayIso();
-  const canActivate = !supplier && d.status === "CONFIRMED" && !!d.startDate && d.startDate <= today;
+  // Như backend: đã tới ngày bắt đầu và chưa quá ngày kết thúc.
+  const canActivate = !supplier && d.status === "CONFIRMED" && !!d.startDate && d.startDate <= today && (!d.endDate || d.endDate >= today);
   const sent = d.status === "SENT";
 
   return (
