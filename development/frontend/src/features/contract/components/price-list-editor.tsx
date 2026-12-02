@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { Link } from "react-router";
+import { useEffect, useState } from "react";
+import { Link, useNavigate } from "react-router";
 import { toast } from "sonner";
 import { ConfirmDialog } from "@/components/confirm-dialog";
 import { ErrorBox } from "@/components/error-box";
@@ -9,8 +9,9 @@ import { Field, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { ApiError } from "@/lib/api/client";
+import { todayIso } from "@/lib/format";
 import { useAddPackage, useRemovePackage, useSavePriceList, useSendPriceList, type PriceListDetail } from "../api/price-lists";
-import { parsePrice, portionLines, reformatPrice, formatPrice } from "../price-list-schema";
+import { formatPrice, parsePrice, portionLines, reformatPrice, validateBeforeSend } from "../price-list-schema";
 import { AddPackageDialog } from "./add-package-dialog";
 import { PriceListDiffBlock } from "./price-list-diff";
 import { PriceListBadge } from "./status-badge";
@@ -33,6 +34,9 @@ export function PriceListEditor({ detail }: { detail: PriceListDetail }) {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [banner, setBanner] = useState<string>();
   const [dialog, setDialog] = useState<"add" | { drop: number } | { dropped: Dropped }>();
+  const [leaveTo, setLeaveTo] = useState<string>(); // đã lưu nháp xong, đang chuyển sang trang sửa cơ cấu
+  const navigate = useNavigate();
+  useEffect(() => { if (leaveTo) void navigate(leaveTo); }, [leaveTo, navigate]);
 
   const priceOf = (itemId: number, unitPrice: number | null) => edits[itemId] ?? formatPrice(unitPrice);
   const dirty = date !== (detail.proposedEffectiveDate ?? "") || note !== (detail.note ?? "") || reason !== (detail.adjustmentReason ?? "")
@@ -41,6 +45,8 @@ export function PriceListEditor({ detail }: { detail: PriceListDetail }) {
     proposedEffectiveDate: date || null, note, adjustmentReason: reason,
     prices: detail.packages.map((p) => ({ itemId: p.itemId, unitPrice: parsePrice(priceOf(p.itemId, p.unitPrice)) })),
   });
+
+  const busy = save.isPending || send.isPending || add.isPending || remove.isPending;
 
   const fail = (e: unknown) => {
     const err = e instanceof ApiError ? e : new ApiError(undefined);
@@ -59,18 +65,38 @@ export function PriceListEditor({ detail }: { detail: PriceListDetail }) {
   };
   const submit = async (confirmDropped: boolean) => {
     setErrors({}); setBanner(undefined);
+    const b = body();
+    if (!confirmDropped) {
+      // Kiểm trước như backend để báo mọi lỗi một lần, không gửi yêu cầu khi đã biết chắc bị từ chối.
+      const found = validateBeforeSend({ ...b, requiresReason: detail.requiresReason }, todayIso());
+      if (Object.keys(found.errors).length > 0) { setErrors(found.errors); setBanner(found.banner); return; }
+    }
     try {
-      await save.mutateAsync(body());
+      await save.mutateAsync(b);
       setEdits({});
       const r = await send.mutateAsync(confirmDropped);
       toast.success(r.message);
-    } catch (e) { fail(e); }
+    } catch (e) {
+      // Từ hộp thoại "Vẫn gửi": ném tiếp để hộp thoại giữ mở và hiện câu lỗi, không đóng như đã gửi được.
+      if (confirmDropped) { if (e instanceof ApiError) setErrors(e.errors); throw e; }
+      fail(e);
+    }
   };
-  const busy = save.isPending || send.isPending;
+  /** Còn thay đổi chưa lưu thì lưu nháp trước rồi mới sang trang sửa cơ cấu, để không mất giá vừa nhập. */
+  const editStructure = async (e: React.MouseEvent, to: string) => {
+    if (!dirty) return;
+    e.preventDefault();
+    if (busy) return;
+    setErrors({}); setBanner(undefined);
+    try {
+      await save.mutateAsync(body());
+      setLeaveTo(to);
+    } catch (x) { fail(x); }
+  };
 
   return (
     <div className="space-y-4">
-      <LeaveGuard dirty={dirty} />
+      <LeaveGuard dirty={dirty && !leaveTo} />
       <div className="flex flex-wrap items-center gap-3">
         <Link to={`/supplier/customers/${detail.partnershipId}`} className="text-[0.9375rem] text-status-info underline-offset-4 hover:underline">Quay về đối tác</Link>
         {detail.versionNo !== null && <span className="text-[0.9375rem] font-semibold">Phiên bản {detail.versionNo}</span>}
@@ -85,7 +111,7 @@ export function PriceListEditor({ detail }: { detail: PriceListDetail }) {
         <h2 className="text-[1.0625rem] font-semibold">Thông tin chung</h2>
         <Field>
           <FieldLabel htmlFor="proposed-date">Ngày áp dụng đề xuất</FieldLabel>
-          <Input id="proposed-date" type="date" className="md:w-56" aria-invalid={!!errors.proposedEffectiveDate} value={date} onChange={(e) => setDate(e.target.value)} />
+          <Input id="proposed-date" type="date" min={todayIso()} className="md:w-56" aria-invalid={!!errors.proposedEffectiveDate} value={date} onChange={(e) => setDate(e.target.value)} />
           <FieldError>{errors.proposedEffectiveDate}</FieldError>
         </Field>
         <Field>
@@ -103,7 +129,7 @@ export function PriceListEditor({ detail }: { detail: PriceListDetail }) {
       <section aria-label="Các gói" className="space-y-3">
         <div className="flex items-center justify-between gap-3">
           <h2 className="text-[1.0625rem] font-semibold">Các gói</h2>
-          <Button type="button" variant="outline" onClick={() => setDialog("add")}>Thêm gói</Button>
+          <Button type="button" variant="outline" disabled={busy} onClick={() => setDialog("add")}>Thêm gói</Button>
         </div>
         <FieldError>{errors.packages}</FieldError>
         {detail.packages.map((p) => {
@@ -118,15 +144,20 @@ export function PriceListEditor({ detail }: { detail: PriceListDetail }) {
                 <Field>
                   <FieldLabel htmlFor={`price-${p.itemId}`}>Đơn giá (đ/suất)</FieldLabel>
                   <Input
-                    id={`price-${p.itemId}`} inputMode="numeric" aria-label={`Đơn giá ${p.code} (đ/suất)`} aria-invalid={!!err}
+                    id={`price-${p.itemId}`} inputMode="numeric" maxLength={10} aria-label={`Đơn giá ${p.code} (đ/suất)`} aria-invalid={!!err}
                     value={priceOf(p.itemId, p.unitPrice)} onChange={(e) => setEdits((s) => ({ ...s, [p.itemId]: reformatPrice(e.target.value) }))}
                   />
                 </Field>
               </div>
               <FieldError>{err}</FieldError>
               <div className="flex flex-wrap gap-2">
-                <Button asChild size="sm" variant="outline"><Link to={`/supplier/price-lists/${id}/packages/${p.itemId}`} aria-label={`Sửa cơ cấu gói ${p.code}`}>Sửa cơ cấu</Link></Button>
-                <Button type="button" size="sm" variant="outline" aria-label={`Bỏ gói ${p.code}`} onClick={() => setDialog({ drop: p.itemId })}>Bỏ gói</Button>
+                <Button asChild size="sm" variant="outline">
+                  <Link
+                    to={`/supplier/price-lists/${id}/packages/${p.itemId}`} aria-label={`Sửa cơ cấu gói ${p.code}`}
+                    onClick={(e) => void editStructure(e, `/supplier/price-lists/${id}/packages/${p.itemId}`)}
+                  >Sửa cơ cấu</Link>
+                </Button>
+                <Button type="button" size="sm" variant="outline" disabled={busy} aria-label={`Bỏ gói ${p.code}`} onClick={() => setDialog({ drop: p.itemId })}>Bỏ gói</Button>
               </div>
             </div>
           );

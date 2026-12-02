@@ -33,7 +33,8 @@ export type PriceListDetail = {
 export type PriceListUpdate = { proposedEffectiveDate: string | null; note: string; adjustmentReason: string; prices: { itemId: number; unitPrice: number | null }[] };
 export type ActionResult = { priceList: PriceListDetail; message: string };
 
-const KEYS = ["template-prices", "partners", "partner", "price-lists", "supplier-dashboard", "company-dashboard"];
+// "price-list" (chi tiết) phải có: queryKey so theo tiền tố nên "price-lists" không khớp ["price-list", side, id].
+const KEYS = ["template-prices", "partners", "partner", "price-lists", "price-list", "supplier-dashboard", "company-dashboard"];
 const invalidateAll = (qc: QueryClient) => Promise.all(KEYS.map((k) => qc.invalidateQueries({ queryKey: [k] })));
 
 export const useTemplatePrices = () =>
