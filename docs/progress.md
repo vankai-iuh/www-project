@@ -3,6 +3,13 @@
 > Mỗi lần thay đổi tài liệu hoặc code thì thêm **một mục ở đầu file**. File này là "ảnh chụp" tiến độ theo thời gian; trạng thái hiện tại xem `docs/STATUS.md`.
 > Mẫu: `## YYYY-MM-DD HH:MM — <người> — <tóm tắt>` · Nội dung · Mã liên quan · File · Tiến độ.
 
+## 2026-12-03, Mai Văn Khai và Claude: thêm bản báo cáo đặc tả hoàn chỉnh
+
+- Nội dung: thêm bản báo cáo đặc tả hệ thống hoàn chỉnh của nhóm (bản final, khoảng 14 MB) vào `analysis/report/`, đặt cạnh bản làm việc `DacTaHeThong - Nhom 14.docx`.
+- Mã liên quan: không có.
+- File: `analysis/report/DacTaHeThong - Nhom 14 (final).docx` (mới).
+- Tiến độ Q-xx: 93/94 đã chốt (không đổi).
+
 ## 2026-12-02, Mai Văn Khai và Claude: sửa lỗi nút Lưu thực đơn phục vụ không phản hồi
 
 - Nội dung: khi thêm thực đơn phục vụ (thiết lập khung), chọn gói rồi bỏ trống món mặc định ở một dòng cơ cấu món, bấm Lưu không gửi yêu cầu và không có thông báo. Nguyên nhân: ô món mặc định chưa chạm tới có giá trị `undefined`, lược đồ Zod chỉ nhận chuỗi nên bước kiểm báo lỗi ở ô không hiển thị lỗi. Lỗi xảy ra với mọi gói mới chọn (ví dụ gói của bảng giá có hiệu lực 07/12/2026), không riêng gói chưa tới ngày hiệu lực; backend không đổi. Sửa: lược đồ nhận `undefined` và bỏ dòng không có món khi gửi; lỗi chung từ máy chủ hiện thêm thông báo nổi vì khung lỗi ở đầu biểu mẫu có thể nằm ngoài màn hình. Thêm test tái hiện (thất bại trước khi sửa, đạt sau khi sửa). Vitest 154/154, `tsc -b`, ESLint qua.
