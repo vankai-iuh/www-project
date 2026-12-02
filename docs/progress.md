@@ -3,6 +3,13 @@
 > Mỗi lần thay đổi tài liệu hoặc code thì thêm **một mục ở đầu file**. File này là "ảnh chụp" tiến độ theo thời gian; trạng thái hiện tại xem `docs/STATUS.md`.
 > Mẫu: `## YYYY-MM-DD HH:MM — <người> — <tóm tắt>` · Nội dung · Mã liên quan · File · Tiến độ.
 
+## 2026-12-02, Mai Văn Khai và Claude: sửa lỗi nút Lưu thực đơn phục vụ không phản hồi
+
+- Nội dung: khi thêm thực đơn phục vụ (thiết lập khung), chọn gói rồi bỏ trống món mặc định ở một dòng cơ cấu món, bấm Lưu không gửi yêu cầu và không có thông báo. Nguyên nhân: ô món mặc định chưa chạm tới có giá trị `undefined`, lược đồ Zod chỉ nhận chuỗi nên bước kiểm báo lỗi ở ô không hiển thị lỗi. Lỗi xảy ra với mọi gói mới chọn (ví dụ gói của bảng giá có hiệu lực 07/12/2026), không riêng gói chưa tới ngày hiệu lực; backend không đổi. Sửa: lược đồ nhận `undefined` và bỏ dòng không có món khi gửi; lỗi chung từ máy chủ hiện thêm thông báo nổi vì khung lỗi ở đầu biểu mẫu có thể nằm ngoài màn hình. Thêm test tái hiện (thất bại trước khi sửa, đạt sau khi sửa). Vitest 154/154, `tsc -b`, ESLint qua.
+- Mã liên quan: UC-27, BR-27.5, BR-27.7.
+- File: `development/frontend/src/features/menu/shift-schema.ts`, `serving-menu-form.tsx`, `serving-menu-form.test.tsx` (mới).
+- Tiến độ Q-xx: 93/94 đã chốt (không đổi).
+
 ## 2026-12-02, Mai Văn Khai và Claude: hồ sơ nhà cung cấp trong trang xác minh
 
 - Nội dung: trang chi tiết xác minh của quản trị nền tảng thêm mục "Hồ sơ nhà cung cấp" dùng chung thành phần với "Xem trước hồ sơ" (UC-11): ảnh đại diện, khu vực giao, năng lực, loại hình, ca phục vụ, khoảng giá, bếp, liên hệ công việc, sản lượng, thời gian chuẩn bị, chứng nhận an toàn thực phẩm, ảnh thực đơn mẫu, gói suất mẫu. Thêm API `GET /api/admin/supplier-verifications/{supplierId}/profile`, `/avatar`, `/menu-photos/{photoId}` (dựng hồ sơ bằng cùng mã với hồ sơ công khai nhưng bỏ điều kiện công khai). `PublicSupplierProfile` thêm `servesSavory`. Kiểm thử: `SupplierVerificationTests` 16/16 (thêm test hồ sơ, ảnh, phân quyền), `SupplierSearchTests` 13/13, `InvitationTests` 12/12, `SupplierSemanticSearchTests` 7/7, Vitest 153/153, `tsc -b`, ESLint qua; chưa xem giao diện trên trình duyệt, E2E chưa chạy.
