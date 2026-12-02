@@ -99,5 +99,38 @@ export function diffLines(p: PackageDiff): string[] {
 
 export const diffSummary = (d: PriceListDiff) => (d.structureChanged ? "Phiên bản này đổi cơ cấu suất." : "Phiên bản này chỉ đổi giá.");
 
+// Câu thông báo của bước gửi, trùng PriceListService (UC-16 6.1 đến 6.3).
+export const SEND_MSG = {
+  checkPackages: "Vui lòng kiểm tra giá và cơ cấu của các gói được đánh dấu.",
+  price: "Vui lòng nhập đơn giá lớn hơn 0.",
+  noPackage: "Phiên bản phải có ít nhất một gói.",
+  dateRequired: "Vui lòng nhập ngày áp dụng.",
+  datePast: "Ngày áp dụng không được ở quá khứ.",
+  reason: "Vui lòng nhập lý do điều chỉnh.",
+};
+
+export type SendDraft = {
+  proposedEffectiveDate: string | null; adjustmentReason: string; requiresReason: boolean;
+  prices: { itemId: number; unitPrice: number | null }[];
+};
+
+/**
+ * Kiểm phiên bản nháp trước khi gửi, cùng điều kiện với backend nhưng báo mọi lỗi một lần.
+ * Khóa lỗi theo backend: "packages", "packages.<itemId>", "proposedEffectiveDate", "adjustmentReason".
+ * Cơ cấu gói chỉ backend kiểm. `today` dạng yyyy-MM-dd.
+ */
+export function validateBeforeSend(d: SendDraft, today: string): { errors: Record<string, string>; banner?: string } {
+  const errors: Record<string, string> = {};
+  if (d.prices.length === 0) errors.packages = SEND_MSG.noPackage;
+  for (const p of d.prices) {
+    if (p.unitPrice === null || p.unitPrice <= 0 || p.unitPrice > MAX_PRICE) errors[`packages.${p.itemId}`] = SEND_MSG.price;
+  }
+  const banner = Object.keys(errors).length > 0 ? SEND_MSG.checkPackages : undefined;
+  if (!d.proposedEffectiveDate) errors.proposedEffectiveDate = SEND_MSG.dateRequired;
+  else if (d.proposedEffectiveDate < today) errors.proposedEffectiveDate = SEND_MSG.datePast;
+  if (d.requiresReason && d.adjustmentReason.trim() === "") errors.adjustmentReason = SEND_MSG.reason;
+  return { errors, banner };
+}
+
 /** "Phiên bản 2" hoặc "Nháp" khi chưa được cấp số. */
 export const versionLabel = (versionNo: number | null) => (versionNo === null ? "Nháp" : `Phiên bản ${versionNo}`);
