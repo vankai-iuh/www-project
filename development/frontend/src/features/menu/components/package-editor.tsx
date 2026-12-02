@@ -201,6 +201,17 @@ export function PackageEditor({ defaultValues, cancelTo = "/supplier/packages", 
   const values = useWatch({ control: form.control }) as PackageFormValues;
 
   useEffect(() => {
+    if (!dirty) return;
+    const onBeforeUnload = (e: BeforeUnloadEvent) => {
+      if (bypass.current) return;
+      e.preventDefault();
+      e.returnValue = "";
+    };
+    window.addEventListener("beforeunload", onBeforeUnload);
+    return () => window.removeEventListener("beforeunload", onBeforeUnload);
+  }, [dirty]);
+
+  useEffect(() => {
     document.querySelector("[data-error]")?.scrollIntoView?.({ block: "center", behavior: "smooth" });
   }, [errors, problem]);
 
