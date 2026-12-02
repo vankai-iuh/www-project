@@ -69,11 +69,23 @@ public class OutboxSender {
         try {
             var message = mailSender.createMimeMessage();
             boolean attachment = email.getAttachmentFileKey() != null;
-            var helper = new MimeMessageHelper(message, attachment, "UTF-8");
-            helper.setFrom(mail.from());
+            // MimeMessageHelper hỗ trợ định dạng nội dung mail phức tạp như: HTML, attachment, image...
+            var helper = new MimeMessageHelper(message, attachment, "UTF-8"); // helper giữ một THAM CHIẾU đến chính đối tượng message
+            if (email.getSenderName() == null) {
+                helper.setFrom(mail.from());
+            } else {
+                // Địa chỉ vẫn của nền tảng (không giả tên miền tổ chức), chỉ tên hiển thị và Reply-To là của tổ chức.
+                String name = (email.getSenderName() + " qua " + mail.platformName()).replaceAll("[\\r\\n]+", " ");
+                helper.setFrom(mail.from(), name);
+            }
+            if (email.getReplyTo() != null) {
+                helper.setReplyTo(email.getReplyTo());
+            }
             helper.setTo(email.getRecipientEmail());
             helper.setSubject(email.getSubject().replaceAll("[\\r\\n]+", " "));   // tên tổ chức có xuống dòng không tách header
             helper.setText(email.getBody(), true);
+
+            // Gửi mail với file đính kèm
             if (attachment) {
                 // File thiếu trên đĩa làm send ném MailException: ghi lỗi, thử lại như lỗi SMTP.
                 helper.addAttachment(email.getAttachmentName(),
@@ -81,7 +93,7 @@ public class OutboxSender {
             }
             mailSender.send(message);
             return null;
-        } catch (MailException | MessagingException e) {
+        } catch (MailException | MessagingException | java.io.UnsupportedEncodingException e) {
             log.warn("Sending outbox email {} failed (attempt {}): {}", email.getId(), email.getAttempts() + 1,
                     e.getMessage());
             String msg = String.valueOf(e.getMessage());

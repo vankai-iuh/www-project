@@ -2,12 +2,16 @@ package www.n14.supplier;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.hamcrest.Matchers.contains;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import com.jayway.jsonpath.JsonPath;
+import jakarta.mail.internet.InternetAddress;
+import jakarta.mail.internet.MimeMessage;
 import java.util.List;
 import java.util.concurrent.Callable;
 import java.util.concurrent.ExecutorService;
@@ -15,12 +19,17 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.mockito.ArgumentCaptor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
+import org.springframework.mail.javamail.JavaMailSender;
+import org.springframework.mail.javamail.JavaMailSenderImpl;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MvcResult;
 import org.springframework.test.web.servlet.ResultActions;
 import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder;
+import www.n14.scheduler.OutboxSender;
 import www.n14.service.supplier.InvitationService;
 import www.n14.support.IntegrationTest;
 
@@ -36,6 +45,8 @@ class InvitationTests extends IntegrationTest {
     static final String NOT_PENDING = "Lời mời không còn ở trạng thái chờ phản hồi.";
 
     @Autowired InvitationService invitationService;
+    @Autowired OutboxSender outboxSender;
+    @MockitoBean JavaMailSender mailSender;
 
     String company;
     long companyId;
@@ -109,6 +120,28 @@ class InvitationTests extends IntegrationTest {
         as(company, get(COMPANY)).andExpect(jsonPath("$[0].status").value("SENT"))
                 .andExpect(jsonPath("$[0].supplierName").value("Phúc Lộc"));
         as(company, get("/api/company/dashboard")).andExpect(jsonPath("$.pendingInvitations").value(1));
+    }
+
+    @Test
+    @org.junit.jupiter.api.DisplayName("Email lời mời và phản hồi gửi thay tổ chức: tên hiển thị qua nền tảng, Reply-To là email liên hệ hoặc tài khoản NCC")
+    void invitationEmailIsSentOnBehalfOfCompany() throws Exception {
+        when(mailSender.createMimeMessage()).thenAnswer(i -> new JavaMailSenderImpl().createMimeMessage());
+        send();
+        outboxSender.sendPending();
+        ArgumentCaptor<MimeMessage> mail = ArgumentCaptor.forClass(MimeMessage.class);
+        verify(mailSender).send(mail.capture());
+        InternetAddress from = (InternetAddress) mail.getValue().getFrom()[0];
+        assertThat(from.getPersonal()).isEqualTo("Công ty An Phát qua E-Catering");
+        assertThat(from.getAddress()).isEqualTo("no-reply@ecatering.local");
+        assertThat(((InternetAddress) mail.getValue().getReplyTo()[0]).getAddress()).isEqualTo("lan@anphat.vn");
+
+        org.mockito.Mockito.clearInvocations(mailSender);
+        as(supplier, post(SUPPLIER + "/{id}/accept", jdbc.queryForObject("select id from invitation", Long.class)))
+                .andExpect(status().isOk());
+        outboxSender.sendPending();
+        verify(mailSender).send(mail.capture());
+        assertThat(((InternetAddress) mail.getValue().getFrom()[0]).getPersonal()).isEqualTo("Phúc Lộc qua E-Catering");
+        assertThat(((InternetAddress) mail.getValue().getReplyTo()[0]).getAddress()).isEqualTo("tam@phucloc.vn");
     }
 
     @Test
